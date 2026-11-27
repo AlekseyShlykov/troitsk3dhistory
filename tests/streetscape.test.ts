@@ -13,10 +13,48 @@ import type {Batches} from '../src/environment/batch';
 import type {WorldData,Road,Year} from '../src/world/types';
 import raw from '../public/data/world.json';
 import dem from '../public/data/elevation.json';
+import {busShelter,stopPlatform,stopPoint,stopsAt} from '../src/environment/stops';
+import {entranceDesign,entryRise} from '../src/buildings/entrance';
 const data=raw as unknown as WorldData;
 installElevation(dem);
 
 describe('observed roads, sidewalks and raised edges',()=>{
+ it('keeps shelter fronts open, backs solid and platforms grounded in the observed era',()=>{
+  expect(stopsAt(data,2005)).toEqual([]);expect(stopsAt(data,1985)).toEqual([]);expect(stopsAt(data,2025)).toHaveLength(5);
+  for(const stop of stopsAt(data,2025)){
+   const collision=new CollisionWorld(),fake={add:()=>{}} as unknown as Batches;
+   busShelter(stop,fake,{},collision);
+   const front=stopPoint(stop,0,.25),back=stopPoint(stop,0,-stop.depth/2),platform=stopPlatform(stop);
+   expect(collision.isFree(front)).toBe(true);expect(collision.isFree(back)).toBe(false);
+   expect(platform.some(q=>stripHeight(q,...front)!>terrainHeight(...front)+.12)).toBe(true);
+   expect(data.evidence.some(e=>e.id===stop.evidence[0])).toBe(true);
+  }
+ });
+ it('distinguishes the straight ramp at Sol2 from steps and retains all six Central30 courtyard entrances',()=>{
+  const b=data.buildings.find(b=>b.id==='osm-way-44104625')!,ramp=entranceDesign(b,b.entrances!.value.find(e=>e.label==='1'));
+  const run=ramp.straightRamp!.length,start=ramp.landingDepth;
+  expect(entryRise(ramp,0,start)).toBeCloseTo(ramp.landingHeight);
+  expect(entryRise(ramp,0,start+run/2)).toBeCloseTo(ramp.landingHeight/2);
+  expect(entryRise(ramp,0,start+run)).toBe(0);expect(entryRise(ramp,0,start+run+.01)).toBeNull();
+  const central=data.buildings.find(b=>b.id==='osm-way-44104616')!;expect(central.entrances!.value).toHaveLength(6);
+  expect(roadsAt(data,2025).filter(r=>r.id.startsWith('south-entry-')).length).toBe(12);
+  const earlier=roadsAt(data,2005).find(r=>r.id==='osm-way-41817335')!;
+  expect(earlier.width).toBeLessThan(roadsAt(data,2025).find(r=>r.id===earlier.id)!.width);
+  expect(earlier.points.length).toBeLessThan(data.roads.find(r=>r.id===earlier.id)!.points.length);
+ });
+ it('retains the school multipolygon, low shops and evidence-limited end walls',()=>{
+  const school=data.buildings.find(b=>b.id==='osm-relation-2611805')!;
+  expect(school.address).toBe('Октябрьский проспект, 6');expect(school.footprint.length).toBeGreaterThan(30);expect(school.floors.value).toBe(3);
+  expect(snapshot(data,1985).some(b=>b.id===school.id)).toBe(false);expect(snapshot(data,2025).some(b=>b.id===school.id)).toBe(true);
+  for(const id of ['osm-way-137804988','osm-way-1223026889'])expect(data.buildings.find(b=>b.id===id)!.floors.value).toBe(1);
+  for(const id of ['osm-way-44104622','osm-way-44104623']){
+   const end=data.buildings.find(b=>b.id===id)!.wallFinishes!.value.find(f=>f.edges.includes(3))!;
+   expect(end.finish).toBe('aggregate');expect(end.windowColumns).toEqual([.5]);expect(end.from).toBe(2025);
+  }
+  const back=roadsAt(data,2025).find(r=>r.id==='observed-14-back-walk')!;
+  expect(back.points[0]).toEqual([-12.475,208.535]);expect(back.points.at(-1)).toEqual([6.481,142.545]);
+  expect(roadsAt(data,2005).some(r=>r.id===back.id)).toBe(false);
+ });
  it('keeps the road below its kerb and the raised sidewalk',()=>{
   const road:Road={id:'probe',name:'',kind:'service',width:4,points:[[0,0],[0,10]],crossSection:{kerbSides:['left'],kerbLift:.17}};
   const spec=crossSection(road),roadQ=stripQuads(road.points,4,spec.lift),kerbQ=stripQuads(road.points,.18,spec.kerbLift,2.09),walkQ=stripQuads([[ -3,0],[-3,10]],1.6,.15);

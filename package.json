@@ -21,8 +21,9 @@
     "earcut": "3.0.2"
   },
   "devDependencies": {
-    "@types/earcut": "3.0.0",
     "@playwright/test": "1.56.1",
+    "@types/earcut": "3.0.0",
+    "@types/node": "22.20.7",
     "typescript": "5.9.3",
     "vite": "7.1.9",
     "vitest": "3.2.4"

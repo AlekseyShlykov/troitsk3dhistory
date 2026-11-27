@@ -37,6 +37,12 @@ export function inPolygon(p: Point, polygon: Point[]): boolean {
   return inside;
 }
 export const inLand=(p:Point,land:Pick<Land,'points'|'holes'>)=>inPolygon(p,land.points)&&!land.holes?.some(ring=>inPolygon(p,ring));
+/** Winding, unlike a centroid test, also works on concave building wings. */
+export function outwardNormal(points:Point[],edge:number):Point {
+  const a=points[edge],b=points[(edge+1)%points.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)||1;
+  const area=points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1];},0);
+  return area>0?[dz/length,-dx/length]:[-dz/length,dx/length];
+}
 export const center = (points: Point[]): Point => {
   const p=points.length>1 && points[0][0]===points.at(-1)![0] && points[0][1]===points.at(-1)![1] ? points.slice(0,-1) : points;
   return [p.reduce((a,b)=>a+b[0],0)/p.length, p.reduce((a,b)=>a+b[1],0)/p.length];

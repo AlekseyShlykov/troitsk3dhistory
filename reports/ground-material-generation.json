@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-27",
+  "mode": "Built-in image_gen via imagegen skill",
+  "prompts": [
+    {
+      "name": "asphalt",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless square diffuse albedo tile for a Babylon.js walking simulator. Create a weathered dark neutral-gray residential road asphalt surface, natural fine crushed-stone aggregate, subtle tar variation and a few extremely fine repaired hairline cracks, no strong black cracks. A four-metre-wide material sample. Orthographic top-down flat material surface, edge-to-edge, perfectly seamless on four sides, even diffuse overcast illumination. Physically plausible photorealistic microtexture, restrained contrast, natural quiet colors. NO cast shadows, NO directional lighting or vignette, NO perspective, NO surrounding objects, NO borders, NO letters, NO watermarks. Original synthetic material, not an archival reconstruction or a copy of any reference image. 1024x1024 square."
+    },
+    {
+      "name": "curb",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless square diffuse albedo tile for a Babylon.js walking simulator. Create pale gray weathered precast kerbstone concrete material, fine pores, tiny darker aggregate flecks, soft neutral-gray mineral variation. No seams or block outlines: the game supplies actual curb geometry and joints. A two-metre-wide flat material sample. Orthographic top-down flat material surface, edge-to-edge, perfectly seamless on four sides, even diffuse overcast illumination. Physically plausible photorealistic microtexture, restrained contrast, natural quiet colors. NO cast shadows, NO directional lighting or vignette, NO perspective, NO surrounding objects, NO borders, NO letters, NO watermarks. Original synthetic material, not an archival reconstruction or a copy of any reference image. 1024x1024 square."
+    },
+    {
+      "name": "paving",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless square diffuse albedo tile for a Babylon.js walking simulator. Create gray concrete rectangular sidewalk pavers laid in staggered running bond, realistic lightly worn edges and narrow dusty gray joints, each stone muted neutral gray with very subtle individual value variation, no weeds. A two-metre-wide material sample. Orthographic top-down flat material surface, edge-to-edge, perfectly seamless on four sides, even diffuse overcast illumination. Physically plausible photorealistic microtexture, restrained contrast, natural quiet colors. NO cast shadows, NO directional lighting or vignette, NO perspective, NO surrounding objects, NO borders, NO letters, NO watermarks. Original synthetic material, not an archival reconstruction or a copy of any reference image. 1024x1024 square."
+    },
+    {
+      "name": "grass",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless square diffuse albedo tile for a Babylon.js walking simulator. Create natural temperate suburban lawn seen directly from above, small grass blades and varied green leaf clusters, muted medium olive and fresh green mixed with a little dry straw and occasional tiny soil glimpses. Short irregular cut grass, no obvious flowers, tufts or isolated focal features. A two-metre-wide ground material sample. Orthographic top-down flat material surface, edge-to-edge, perfectly seamless on four sides, even diffuse overcast illumination. Physically plausible photorealistic microtexture, restrained contrast, natural quiet colors. NO cast shadows, NO directional lighting or vignette, NO perspective, NO surrounding objects, NO borders, NO letters, NO watermarks. Original synthetic material, not an archival reconstruction or a copy of any reference image. 1024x1024 square."
+    }
+  ],
+  "note": "Original synthetic material examples, no archival/panorama pixels. Not evidence of historical surface state.",
+  "assets": [
+    {
+      "path": "public/assets/materials/asphalt-v1.jpg",
+      "width": 1024,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 599255,
+      "sha256": "ecf407163bad96fa8da708333521b25ecb308af2e5fca69838bdae14174a06ff"
+    },
+    {
+      "path": "public/assets/materials/curb-v1.jpg",
+      "width": 1024,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 551218,
+      "sha256": "1c33e5f40cd0b39da91d9b9bb58365eb3dea620b37fea0192f32e79383c3c944"
+    },
+    {
+      "path": "public/assets/materials/paving-v1.jpg",
+      "width": 1024,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 458341,
+      "sha256": "0405c3cd0f44faf4eb448d493fb898cc7e36b97f87d57fb5ffb613df4cd93118"
+    },
+    {
+      "path": "public/assets/materials/grass-v1.jpg",
+      "width": 1024,
+      "height": 1024,
+      "format": "JPEG",
+      "bytes": 738937,
+      "sha256": "010dec81a191a282c404faa3560816a2c4f713951137cf790c3fc96403f3149c"
+    }
+  ],
+  "conversion": "Native sips JPEG85 from original1024px PNG; no resizing or external photo input.",
+  "inspection": "All four original images visually inspected. Natural quiet microtexture; runtime metric UVs, curb joints and lighter asphalt sidewalk wash remain authored. No claim of exact source-photo material transfer."
+}

@@ -1,0 +1,86 @@
+{
+  "source": "Selected unchanged nodes from map.osm",
+  "license": "ODbL-1.0",
+  "elements": [
+    {
+      "type": "node",
+      "id": 518639902,
+      "lon": 37.2926967,
+      "lat": 55.4728261,
+      "tags": {
+        "bench": "yes",
+        "bin": "yes",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "lit": "no",
+        "name": "Октябрьский проспект",
+        "old_name": "Больница РАН",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "tactile_paving": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 518639905,
+      "lon": 37.2917184,
+      "lat": 55.4716967,
+      "tags": {
+        "bench": "yes",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "Октябрьский проспект",
+        "name:en": "Oktiabrskiy prospekt",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 538158972,
+      "lon": 37.2913734,
+      "lat": 55.4695166,
+      "tags": {
+        "bench": "yes",
+        "bin": "yes",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "Солнечная улица",
+        "name:en": "Solnechnaya (Sunny street)",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "tactile_paving": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 538158973,
+      "lon": 37.2912171,
+      "lat": 55.4691599,
+      "tags": {
+        "bench": "yes",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "Солнечная улица",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10809810095,
+      "lon": 37.2920984,
+      "lat": 55.4675154,
+      "tags": {
+        "bench": "yes",
+        "bin": "yes",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "Троицкий храм",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    }
+  ],
+  "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=37.283,55.465,37.3,55.474"
+}

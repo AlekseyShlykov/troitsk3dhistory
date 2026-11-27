@@ -7,9 +7,12 @@ import { seeded } from '../world/math';
 import type { Year } from '../world/types';
 
 let panelSurface:HTMLImageElement|undefined;
+const groundSurfaces=new Map<string,HTMLImageElement>();
 export async function loadSurfaceTextures() {
-  const image=new Image();image.src=import.meta.env.BASE_URL+'assets/materials/weathered-panel-v1.png';
-  await image.decode();panelSurface=image;
+  await Promise.all(['weathered-panel-v1.png','asphalt-v1.jpg','curb-v1.jpg','paving-v1.jpg','grass-v1.jpg'].map(async file=>{
+    const image=new Image();image.src=import.meta.env.BASE_URL+'assets/materials/'+file;await image.decode();
+    if(file==='weathered-panel-v1.png')panelSurface=image;else groundSurfaces.set(file.split('-')[0],image);
+  }));
 }
 
 export const color=(hex:string)=>Color3.FromHexString(hex);
@@ -37,8 +40,21 @@ export function entranceBrick(scene:Scene) {
   }
   texture.update(false);return m;
 }
-export function groundMaterial(scene:Scene,kind:'asphalt'|'paving'|'curb'|'cycleway') {
-  const m=noiseMaterial(scene,'ground-'+kind,{asphalt:'#50595a',paving:'#b0ada0',curb:'#b9b9ab',cycleway:'#895e53'}[kind],1,57);
+export function grassMaterial(scene:Scene) {
+  const m=material(scene,'summer-grass','#ffffff'),t=new DynamicTexture('grass-original-albedo',1024,scene,true),c=t.getContext() as CanvasRenderingContext2D;
+  const source=groundSurfaces.get('grass');if(source)c.drawImage(source,0,0,1024,1024);else {c.fillStyle='#727c50';c.fillRect(0,0,1024,1024);}
+  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.update(false);m.diffuseTexture=t;return m;
+}
+export function groundMaterial(scene:Scene,kind:'asphalt'|'paving'|'curb'|'cycleway'|'sidewalk') {
+  const source=groundSurfaces.get(kind==='sidewalk'?'asphalt':kind);
+  if(source){
+    const m=material(scene,'ground-'+kind,'#ffffff'),t=new DynamicTexture('original-'+kind,1024,scene,true),c=t.getContext() as CanvasRenderingContext2D;
+    c.drawImage(source,0,0,1024,1024);
+    if(kind==='sidewalk'){c.fillStyle='rgba(205,204,193,.24)';c.fillRect(0,0,1024,1024);}
+    if(kind==='curb'){c.fillStyle='rgba(55,59,53,.25)';for(let x=0;x<1024;x+=256)c.fillRect(x,0,2,1024);}
+    t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.uScale=t.vScale=kind==='paving'?2:1;t.update(false);m.diffuseTexture=t;return m;
+  }
+  const m=noiseMaterial(scene,'ground-'+kind,{asphalt:'#50595a',sidewalk:'#777b74',paving:'#b0ada0',curb:'#b9b9ab',cycleway:'#895e53'}[kind],1,57);
   const t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(81);
   if(kind==='paving') {
     c.strokeStyle='rgba(59,62,56,.30)';c.lineWidth=1.1;
@@ -61,6 +77,25 @@ export function loggiaCladding(scene:Scene) {
   const m=noiseMaterial(scene,'ribbed-gray-loggia','#9caaa9',1,44),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D;
   for(let x=0;x<256;x+=4){c.fillStyle='rgba(47,61,61,.19)';c.fillRect(x,0,1,256);c.fillStyle='rgba(230,235,228,.15)';c.fillRect(x+1,0,1,256);}
   t.uScale=3;t.update(false);return m;
+}
+/** Original reference-informed surfaces, with metric UVs; no panorama pixels. */
+export function wallMaterial(scene:Scene,finish:string,base:string) {
+  const m=noiseMaterial(scene,'wall-'+finish+'-'+base,base,1,66),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(92);
+  if(finish==='aggregate') {
+    for(let i=0;i<19000;i++){
+      c.fillStyle=['#b5bdc3','#626e7a','#d2d5d3','#8d9aa8'][Math.floor(r()*4)];c.globalAlpha=.3+r()*.3;
+      c.fillRect(r()*256,r()*256,.8+r()*1.2,.8+r()*1.2);
+    }c.globalAlpha=1;
+    c.fillStyle='#8f8f80';c.fillRect(0,0,256,2);c.fillRect(0,0,2,256);
+  }else if(finish==='brick'){
+    c.fillStyle='rgba(213,189,157,.65)';
+    for(let row=0;row<24;row++){const y=row*256/24;c.fillRect(0,y,256,1);for(let x=-32;x<256;x+=32)c.fillRect(x+(row%2)*16,y,1,256/24);}
+  }else if(finish==='metal'){
+    for(let x=0;x<256;x+=8){c.fillStyle='rgba(30,35,34,.18)';c.fillRect(x,0,1,256);c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+2,0,1,256);}
+  }else {
+    c.strokeStyle='rgba(95,100,94,.2)';c.lineWidth=1.5;c.strokeRect(0,0,256,256);
+  }
+  t.update(false);return m;
 }
 /** A four-bay, four-floor atlas with actual frames, reveals, curtains and panel joints. */
 export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,overrideColor?:string) {

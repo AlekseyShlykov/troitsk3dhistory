@@ -11,13 +11,14 @@ import { elevation } from '../world/elevation';
 import { landAt, roadsAt } from '../timeline/environment';
 import {courtsAt} from './courts';
 import type {GroundStrip} from './surfaces';
+import {stopsAt} from './stops';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial) {
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
   const mesh=new Mesh('dem-relief',scene),positions:number[]=[],indices:number[]=[],uvs:number[]=[];
   for(let j=0;j<grid.rows;j++)for(let i=0;i<grid.columns;i++) {
     const x=grid.x0+i*grid.step,z=grid.z0+j*grid.step;
-    positions.push(x,terrainHeight(x,z),z);uvs.push(i/(grid.columns-1),j/(grid.rows-1));
+    positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);
     if(i<grid.columns-1&&j<grid.rows-1){const a=j*grid.columns+i,b=a+1,c=a+grid.columns,d=c+1;indices.push(a,b,c,b,d,c);}
   }
   const colors:number[]=[];
@@ -69,7 +70,8 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
   for(const [index,q] of quads.entries()) {
     const p=q.points.map((p,i)=>[p[0],q.heights[i],p[1]]);
     const length=Math.hypot(p[2][0]-p[0][0],p[2][2]-p[0][2]),curb=name.includes('-curb-');
-    face(p,curb?[[along/4,0],[along/4,1],[(along+length)/4,0],[(along+length)/4,1]]:q.points.map(p=>[p[0]/4,p[1]/4]));
+    const scale=name.includes('grass-apron')?2:4;
+    face(p,curb?[[along/4,0],[along/4,1],[(along+length)/4,0],[(along+length)/4,1]]:q.points.map(p=>[p[0]/scale,p[1]/scale]));
     if(solid) {
       const sides=[[0,2],[3,1],...(index===0?[[1,0]]:[]),...(index===quads.length-1?[[2,3]]:[])];
       for(const [a,b] of sides)face([p[a],p[b],[p[a][0],terrainHeight(p[a][0],p[a][2])+.015,p[a][2]],[p[b][0],terrainHeight(p[b][0],p[b][2])+.015,p[b][2]]],[[along/4,0],[(along+length)/4,0],[along/4,1],[(along+length)/4,1]]);
@@ -93,7 +95,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     const size=6+random()*6,rotation=random()*Math.PI*2,variant=Math.floor(random()*3),accept=random();
     const court=courtsAt(data,year).some(c=>inPolygon([x,z],c.points));
     const forest=!court&&forestPolygons.some(l=>inLand([x,z],l));
-    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||roadDistance([x,z],roads)<2.4||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5))continue;
+    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||roadDistance([x,z],roads)<2.4||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stopsAt(data,year).some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
     const h=size*age,y=terrainHeight(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);
@@ -139,6 +141,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       for(let d=carried;d<length;d+=28) {
         const p:Point=[a[0]+dx*d,a[1]+dz*d];
         if(taken.some(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<22))continue;
+        if(stopsAt(data,year).some(s=>Math.hypot(s.position[0]-p[0],s.position[1]-p[1])<12))continue;
         taken.push(p);
         for(const side of [-1,1]) {
           const x=p[0]+nx*(road.width/2+3.2)*side,z=p[1]+nz*(road.width/2+3.2)*side,y=terrainHeight(x,z);
@@ -185,6 +188,16 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       for(const side of [-1,1])batches.add('observed-exercise-posts','cylinder',mats.play,new Vector3(x+side*1.2,y+1.2,z),new Vector3(.1,2.4,.1),yaw);
       batches.add('observed-exercise-bars','box',mats.play,new Vector3(x,y+2.35,z),new Vector3(2.5,.09,.09),yaw);
       batches.add('observed-exercise-seat','box',mats.rubber,new Vector3(x,y+.6,z),new Vector3(.6,.1,.4),yaw);
+    } else if(object.kind==='playground') {
+      const at=(a:number,h:number,b:number)=>new Vector3(x+Math.cos(yaw)*a+Math.sin(yaw)*b,y+h,z-Math.sin(yaw)*a+Math.cos(yaw)*b);
+      for(const a of [-1,1])for(const b of [-1,1])batches.add('observed-play-tower-posts','cylinder',mats.play,at(a,1.25,b),new Vector3(.1,2.5,.1));
+      batches.add('observed-play-platform','box',mats.playYellow,at(0,1.1,0),new Vector3(2.1,.15,2.1),yaw);
+      batches.add('observed-play-roof','cone',mats.playYellow,at(0,2.65,0),new Vector3(3,1,3),yaw);
+      batches.add('observed-play-slide','box',mats.playRed,at(0,.65,2.4),new Vector3(.8,.1,3.2),yaw,.36);
+      for(let h=.2;h<1.2;h+=.2)batches.add('observed-play-ladder','box',mats.playYellow,at(0,h,-1.3),new Vector3(.8,.05,.13),yaw);
+      for(const a of [-1,1]){batches.add('observed-play-swing-posts','cylinder',mats.play,at(5+a*1.8,1.35,0),new Vector3(.1,2.7,.1));batches.add('observed-play-chains','cylinder',mats.metal,at(5+a*.45,1.6,0),new Vector3(.025,2,.025));}
+      batches.add('observed-play-swing-beam','box',mats.playYellow,at(5,2.7,0),new Vector3(3.8,.12,.15),yaw);
+      batches.add('observed-play-swing-seat','box',mats.rubber,at(5,.6,0),new Vector3(1,.08,.35),yaw);
     } else if(object.kind==='fence') {
       const length=object.length??4;
       const at=(s:number,h:number)=>new Vector3(x+Math.cos(yaw)*s,y+h,z-Math.sin(yaw)*s);

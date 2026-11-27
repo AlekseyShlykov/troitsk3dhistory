@@ -28,6 +28,7 @@ import { CommentsPanel } from './comments/panel';
 import { commentPlace, type CommentPlace } from './comments/place';
 import { buildingHTML } from './historical-inspector/inspector';
 import { createSky } from './environment/sky';
+import {loadReferences} from './research-references';
 import {loadSurfaceTextures} from './environment/materials';
 import type { Building, Elevation, Point, WorldData, Year } from './world/types';
 
@@ -213,6 +214,11 @@ async function start() {
     setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
     inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,
     diagnostics:()=>({renderer:engine.getGlInfo(),memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
+  const viewId=new URLSearchParams(location.search).get('view');
+  if(viewId){
+    const view=(await loadReferences()).views.find(v=>v.id===viewId);
+    if(view){await changeYear(view.year);player.teleport(world.collision.safePosition(view.position));player.heading=view.yaw;player.root.rotation.y=view.yaw;orbit.yaw=view.yaw;orbit.pitch=view.pitch;orbit.desiredDistance=view.distance;orbit.update(1,player.root.position,[0,0,0],settings,true);toast('Ракурс для сравнения · '+view.title);}
+  }
   scene.executeWhenReady(()=>{$('#loading').classList.add('finished');setTimeout(()=>$('#loading')?.remove(),800);});canvas.focus();
 }
 type MeshBuilderMesh={thinInstanceCount?:number};

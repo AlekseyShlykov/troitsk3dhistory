@@ -12,9 +12,30 @@ export class Bicycle {
   readonly root:TransformNode;readonly wheels:Mesh[]=[];readonly crank:TransformNode;
   phase=0;private nodes=new Map<string,TransformNode>();
   private rest:{node:TransformNode;p:Vector3;q:Quaternion}[]=[];
+  private sides=new Map<string,number>();
+  private legEnds=new Map<string,string>();
   constructor(scene:Scene,private riderRoot:TransformNode,nodes:TransformNode[]) {
     this.root=new TransformNode('bicycle',scene);this.root.parent=riderRoot;
     for(const node of nodes){this.nodes.set(node.name,node);this.rest.push({node,p:node.position.clone(),q:node.rotationQuaternion?.clone()??Quaternion.FromEulerVector(node.rotation)});}
+    // glTF conversion may reflect the source skeleton. Resolve anatomical sides
+    // in the bicycle's coordinates instead of assuming that L means positive X.
+    const inverse=riderRoot.computeWorldMatrix(true).clone().invert();
+    for(const side of ['L','R'])for(const limb of ['UpperLeg','UpperArm']){
+      const node=this.nodes.get(limb+'.'+side);node?.computeWorldMatrix(true);
+      const x=node?Vector3.TransformCoordinates(node.absolutePosition,inverse).x:0;
+      this.sides.set(limb+'.'+side,Math.sign(x)||(side==='L'?-1:1));
+    }
+    for(const side of ['L','R']){
+      const foot=this.nodes.get('Foot.'+side),lower=this.nodes.get('LowerLeg.'+side);
+      if(foot&&lower&&foot.parent!==lower){
+        // This exported control rig has independent feet. Preserve a virtual
+        // ankle on the shin for IK, then place the independent foot at it.
+        lower.computeWorldMatrix(true);foot.computeWorldMatrix(true);
+        const ankle=new TransformNode('bicycle-ankle.'+side,scene);ankle.parent=lower;
+        ankle.position.copyFrom(Vector3.TransformCoordinates(foot.absolutePosition,lower.getWorldMatrix().clone().invert()));
+        this.nodes.set(ankle.name,ankle);this.legEnds.set(side,ankle.name);
+      }else this.legEnds.set(side,'Foot.'+side);
+    }
     const material=(name:string,hex:string)=>{const m=new StandardMaterial(name,scene);m.diffuseColor=Color3.FromHexString(hex);return m;};
     const red=material('bike-enamel','#943e32'),rubber=material('bike-rubber','#272c29'),silver=material('bike-alloy','#a7b0aa');
     const parts:Mesh[]=[];
@@ -69,17 +90,28 @@ export class Bicycle {
   }
   pose(){
     this.restore();
-    this.position('Hips',this.point(new Vector3(0,.99,-.19)));
+    this.position(this.nodes.has('Body')?'Body':'Hips',this.point(new Vector3(0,this.nodes.has('Body')?.95:.99,-.19)));
     const torso=this.nodes.get('Torso'),neck=this.nodes.get('Neck');if(torso&&neck)this.aim(torso,neck,this.point(new Vector3(0,1.58,.08)));
     const forward=Vector3.TransformNormal(new Vector3(0,0,1),this.riderRoot.getWorldMatrix()).normalize();
     const back=forward.scale(-1);
-    for(const [side,sign] of [['L',1],['R',-1]] as const){
+    for(const side of ['L','R']){
+      const sign=this.sides.get('UpperLeg.'+side)!;
       const angle=this.phase+(sign<0?Math.PI:0);
       const footTarget=this.point(new Vector3(sign*.17,.39+Math.sin(angle)*.16,-.03+Math.cos(angle)*.16));
-      this.limb('UpperLeg.'+side,'LowerLeg.'+side,'Foot.'+side,footTarget,forward);
+      const end=this.legEnds.get(side)!;
+      this.limb('UpperLeg.'+side,'LowerLeg.'+side,end,footTarget,forward);
+      if(end!=='Foot.'+side){const ankle=this.nodes.get(end)!;ankle.computeWorldMatrix(true);this.position('Foot.'+side,ankle.absolutePosition);}
       const foot=this.nodes.get('Foot.'+side),toe=this.nodes.get('Foot.'+side+'_end');if(foot&&toe)this.aim(foot,toe,footTarget.add(forward.scale(.22)));
-      this.limb('UpperArm.'+side,'LowerArm.'+side,'Palm.'+side,this.point(new Vector3(sign*.25,1.08,.48)),back);
+      const handSign=this.sides.get('UpperArm.'+side)!;
+      this.limb('UpperArm.'+side,'LowerArm.'+side,'Palm.'+side,this.point(new Vector3(handSign*.25,1.08,.48)),back);
     }
   }
-  get debug(){return {visible:this.root.isEnabled(),speedKmh:movementConfig.bikeSpeed*3.6,phase:this.phase,wheelAngle:this.wheels[0].rotation.x};}
+  get debug(){
+    const inverse=this.riderRoot.computeWorldMatrix(true).clone().invert();
+    const joints=Object.fromEntries(['L','R'].map(side=>[side,Object.fromEntries(['UpperLeg','LowerLeg','Foot','Palm'].map(name=>{
+      const n=this.nodes.get(name+'.'+side);n?.computeWorldMatrix(true);
+      return [name,n?Vector3.TransformCoordinates(n.absolutePosition,inverse).asArray():null];
+    }))]));
+    return {visible:this.root.isEnabled(),speedKmh:movementConfig.bikeSpeed*3.6,phase:this.phase,wheelAngle:this.wheels[0].rotation.x,joints};
+  }
 }

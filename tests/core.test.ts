@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CollisionWorld } from '../src/player/collision';
-import { angleDifference, damp, geoToLocal, inPolygon, localToGeo, seeded } from '../src/world/math';
+import { angleDifference, damp, geoToLocal, inPolygon, localToGeo, seeded,outwardNormal } from '../src/world/math';
 import { dateBounds, deepMerge, snapshot, stageAt } from '../src/timeline/snapshot';
 import { gaitSpeed, locomotionWeights } from '../src/player/animation';
 import world from '../public/data/world.json';
@@ -9,6 +9,13 @@ const data=world as unknown as WorldData;
 const building=(patch:Partial<Building>={})=>({...data.buildings[0],completed:{value:1986,confidence:'inferred',evidence:[]},started:{value:null,confidence:'unknown',evidence:[]},demolished:{value:null,confidence:'unknown',evidence:[]},states:[],...patch}) as Building;
 
 describe('geography and reproducibility',()=>{
+  it('projects facade details outward on concave building wings in either winding',()=>{
+    const ring:[number,number][]=[[0,0],[8,0],[8,2],[2,2],[2,8],[0,8]];
+    for(const points of [ring,[...ring].reverse()])for(let i=0;i<points.length;i++){
+      const a=points[i],b=points[(i+1)%points.length],[nx,nz]=outwardNormal(points,i);
+      expect(inPolygon([(a[0]+b[0])/2+nx*.05,(a[1]+b[1])/2+nz*.05],points)).toBe(false);
+    }
+  });
   it('uses a shared metric origin at the Moscow Troitsk street',()=>{
     expect(geoToLocal(37.2921,55.4686,data.meta.origin)).toEqual([0,0]);
     const local=geoToLocal(37.293,55.47,data.meta.origin),roundtrip=localToGeo(...local,data.meta.origin);

@@ -41,3 +41,19 @@ The public catalogue contains the printed **«Троицку — 25! 1977–2002
 The rink near **Solnechnaya 4**, also listed near 2 in later event notices, has an OSM footprint approximately **59 × 29 m**, centred at approximately **37.29419 E, 55.46735 N**. The 2024 local newspaper explicitly calls it «Хоккейная коробка (Солнечная, 4)»; the 2025 Yandex panorama shows white boards and a blue enclosure behind the low utilities. Rendered in 2025 only: summer asphalt, white boards, blue posts/net, two estimated goal frames and an open 2 m gate. Board/fence heights, rounded corners, goal placement and the 6 m approach slope are modelling estimates. Physics shares the same flat surface and ramp triangles. There is no evidence here for a 1985 or 2005 rink, so it is not backdated.
 
 Four mature birches interpreted from the kindergarten frontage bring photographic placements to **50**; metric positions and species remain inferred. The additional rink approach raises the 2025 road/path inventory to **170 lines, including 71 pedestrian/cycle lines**. All previous 1985 evidence limitations remain unchanged.
+
+
+## October block / house14 rear passage (2026-11-27)
+
+The added longitudinal paved passage east of Solnechnaya14 joins the already mapped cross-paths at local `[-12.475,208.535]` and `[6.481,142.545]`. It was manually interpreted in public Wayback release2025-12-18 (actual capture2024-09-17), with canopy occlusion, roof parallax and stated5m imagery accuracy retained as limitations. Width2.7m is estimated; motor access was not established, so it is classified as a paved pedestrian corridor. No historical continuity to1985/2005 is asserted.
+
+Eight observed October entrance approaches plus this passage raise2025 coverage to179 lines,80 pedestrian/cycle.1985 remains6 and2005 remains7 lines. Dated woodland masks and road exclusions are retained. The northern playable extension needed for the school changes the deterministic sampling rectangle: current default forest populations2240/1931/1827 in1985/2005/2025. All procedural trunks remain at least2.4m outside selected road/footway edges.
+
+
+## Latest southern access, stops and2005 check
+
+Current network195 lines/96 pedestrian-cycle, with81 explicit photo trees/24 objects. Twelve southern door approaches, three frontage walks and the Central30 end passage were compared with2025 panoramas and local2024-09-17 Wayback capture. Widths/covered portions remain inferred. Five visible glass/flat-roof shelters use OSM platform nodes, authored geometry, raised platforms and working open fronts; exact dimensions/kerb gaps are not surveyed.
+
+2005 now has9 lines: two added narrower frontage drives at October4 and8/10 use municipal2004/2007 repair/widening descriptions. The latter is explicitly a two-year continuity inference, not proof of a2005 survey. Modern eastern extension, parking bays and curbs are excluded.2004 documents a new1500m² October sidewalk but does not locate it; no arbitrary line was placed. Detailed forest footpaths and2005 shelter forms remain unresolved.
+
+TrV №692/27Dec2005 page1 mentions preparation of the Solnechnaya court. User testimony supplies low wooden boards; eleven winter2005 issues were inspected without finding an identified photo of that box.2005 model uses0.8m timber boards, no modern high net. Board finish/outline/gate/goals and summer compacted surface are inferred. A6m grass grading apron blends the flat rink into coarse DEM terrain, avoiding a false concrete retaining plinth; it is modelling, not historical earthwork evidence.

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-27",
+  "sources": [
+    "troitsk-plan-2002",
+    "municipal-2004",
+    "municipal-2005",
+    "municipal-2007",
+    "october-stop-pre2007",
+    "troitsk-photo-2005"
+  ],
+  "roadsAdded2005": [
+    "osm-way-1139282785",
+    "osm-way-41817335"
+  ],
+  "limits": [
+    "2002 printed scheme resolves main street topology, not narrow paths",
+    "Municipal2004 confirms sidewalks/roads at October4 and a new1500m² October sidewalk, but supplies no sidewalk alignment; no invented line placed for that unlocated sidewalk",
+    "2007 widening establishes a preexisting October8/10 drive; carrying to2005 is explicitly inferred, not proof it predates2006",
+    "Solnechnaya/Centralnaya shelter replacements in2007 prevent inferring2005 forms from2010/current views",
+    "PreJan2007 photo shows arched shelter along October but exact stop and capture date unresolved; no falsely precise2005 shelter placed",
+    "2005 titled window view has occluded ground/unresolved location; no traced paths",
+    "Forest footpaths remain incomplete; absence from model is not evidence of absence"
+  ]
+}

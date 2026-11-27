@@ -318,6 +318,56 @@
           "note": "Named street corridor shown on the printed 2002 anniversary town plan. Carried three years to 2005 at the user’s requested tolerance. Modern OSM centreline approximates the corridor; widths, junction changes and minor shifts are not resolved by the schematic source. No modern sidewalks/curbs copied."
         }
       ]
+    },
+    "osm-way-1139282785": {
+      "periods": [
+        {
+          "year": 2005,
+          "width": 3.5,
+          "confidence": "inferred",
+          "evidence": [
+            "municipal-2004",
+            "troitsk-plan-2002"
+          ],
+          "note": "2004 report explicitly records repairs to roads/sidewalks at October4. Contemporary frontage-drive alignment is an interpretation of this address-level evidence; exact2005 edges and any relocation are unresolved. One-year continuity inferred. No modern parking bays or curbs copied."
+        }
+      ]
+    },
+    "osm-way-41817335": {
+      "periods": [
+        {
+          "year": 2005,
+          "width": 3.2,
+          "confidence": "inferred",
+          "evidence": [
+            "municipal-2007",
+            "troitsk-plan-2002"
+          ],
+          "note": "2007 report describes widening the EXISTING drive by October8/10. Earlier narrow access inferred for2005 with two-year continuity uncertainty, using only the frontage section of the contemporary centreline. Width estimated;2007 parking pockets, east school extension and modern kerbs excluded.",
+          "points": [
+            [
+              2.24,
+              399.214
+            ],
+            [
+              11.579,
+              393.871
+            ],
+            [
+              26.919,
+              381.904
+            ],
+            [
+              106.851,
+              325.843
+            ],
+            [
+              113.256,
+              313.153
+            ]
+          ]
+        }
+      ]
     }
   },
   "land": [

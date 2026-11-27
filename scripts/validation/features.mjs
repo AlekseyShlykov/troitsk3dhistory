@@ -12,7 +12,7 @@ await mkdir('reports/screenshots',{recursive:true});
 let api;const root=resolve('dist');
 const server=createServer(async(req,res)=>{
   if(req.url.startsWith('/api/comments')){api.emit('request',req,res);return;}
-  try {const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!path.startsWith(root+'/'))throw Error('Invalid path');const content=await readFile(path);res.setHeader('Content-Type',({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.glb':'model/gltf-binary'})[extname(path)]??'application/octet-stream');res.end(content);}catch{res.writeHead(404);res.end();}
+  try {const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html'));if(!path.startsWith(root+'/'))throw Error('Invalid path');const content=await readFile(path);res.setHeader('Content-Type',({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.glb':'model/gltf-binary'})[extname(path)]??'application/octet-stream');res.end(content);}catch{res.writeHead(404);res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;api=createCommentsServer({database:':memory:',origins:[origin]});
 const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -29,9 +29,18 @@ try {
   await page.keyboard.press('x');check('X mounts a visible bicycle',(await state()).riding&&(await state()).bike.visible);
   const rideStart=await state(),rideStarted=performance.now();await page.keyboard.down('w');await page.waitForTimeout(1200);const riding=await state();report.measurements.ridingWallFps=(riding.frames-rideStart.frames)/((performance.now()-rideStarted)/1000);report.measurements.renderer=await page.evaluate(()=>window.__SOLNECHNAYA__.diagnostics().renderer);await page.keyboard.up('w');
   check('Bicycle reaches 75.6 km/h',Math.abs(riding.speed*3.6-75.6)<.4);check('Bicycle is three times faster than measured running',Math.abs(riding.speed/running.speed-3)<.02);report.measurements.bikeToRunRatio=riding.speed/running.speed;check('Rider pedals and wheels rotate',riding.animation.state==='cycle'&&Math.abs(riding.bike.wheelAngle)>1);report.measurements.bikeSpeedKmh=riding.speed*3.6;
+  const pedalSamples=[];
+  // Exercise the imported, reflected character rig over multiple crank phases.
+  await page.keyboard.down('w');
+  for(let i=0;i<20;i++){await page.waitForTimeout(65);pedalSamples.push((await state()).bike);}
+  await page.keyboard.up('w');
+  check('Each leg stays on its own side throughout pedalling',pedalSamples.every(b=>['L','R'].every(side=>{const j=b.joints[side];return j.UpperLeg[0]*j.Foot[0]>0&&j.UpperLeg[0]*j.LowerLeg[0]>0&&Math.abs(Math.abs(j.Foot[0])-.17)<.015;})));
+  check('Feet follow opposite physical pedal positions',pedalSamples.every(b=>['L','R'].every(side=>{const f=b.joints[side].Foot,angle=b.phase+(f[0]<0?Math.PI:0);return Math.abs(f[1]-(.39+.16*Math.sin(angle)))<.025&&Math.abs(f[2]-(-.03+.16*Math.cos(angle)))<.025;})));
+  report.measurements.pedalSamples=pedalSamples;
   await page.keyboard.down('d');await page.waitForTimeout(650);await page.keyboard.up('d');const turned=await state();check('A/D rear camera behavior is preserved on the bike',Math.abs(turned.heading-turned.camera.yaw)<.001&&turned.camera.yaw>riding.camera.yaw+.8);
   await page.evaluate(()=>window.__SOLNECHNAYA__.setCamera(1.2,.3,6));await page.screenshot({path:'reports/screenshots/bicycle-rider.png'});
   await page.keyboard.press('x');await page.waitForTimeout(500);await page.keyboard.down('w');await page.waitForTimeout(900);const walking=await state();await page.keyboard.up('w');check('X dismounts and restores 4.5 m/s walking',!walking.riding&&!walking.bike.visible&&walking.speed>4.35&&walking.speed<4.65&&walking.animation.state==='walk');
+  await page.evaluate(()=>window.__SOLNECHNAYA__.teleport(window.__SOLNECHNAYA__.data.meta.spawn));
   await page.keyboard.press('e');await page.locator('#comment-author').fill('Посетитель А');await page.locator('#comment-body').fill('Проверка <img src=x onerror=alert(1)>');await page.locator('#comment-body').press('x');
   const typing=await state();check('Typing shortcuts in comments does not activate the bike',!typing.riding&&typing.year===walking.year);
   await page.locator('#comment-submit').click();await page.locator('.place-comment').first().waitFor();

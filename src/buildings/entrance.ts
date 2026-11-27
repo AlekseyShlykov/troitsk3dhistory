@@ -6,13 +6,18 @@ import earcut from 'earcut';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from '../environment/batch';
 import { terrainHeight } from '../world/math';
-import type { Building, Entrance, EntranceDesign, Year } from '../world/types';
+import type { Building, Entrance, EntranceDesign, Year,Point } from '../world/types';
 
-export const entranceDesign=(b:Building,entry?:Entrance):EntranceDesign=>entry?.design??b.entranceDesign?.value??{kind:'generic',observedFrom:2025,width:2.05,depth:.35,doorWidth:1.35,landingHeight:b.entrances?.value.length ? .36 : 0,landingDepth:.55,steps:2,tread:.275};
+export const entranceDesign=(b:Building,entry?:Entrance,year?:Year):EntranceDesign=>{
+  const design=entry?.design??b.entranceDesign?.value??{kind:'generic',observedFrom:2025,width:2.05,depth:.35,doorWidth:1.35,landingHeight:b.entrances?.value.length ? .36 : 0,landingDepth:.55,steps:2,tread:.275};
+  return year!==undefined&&year<design.observedFrom?{...design,serviceDoor:undefined,straightRamp:undefined,...(design.straightRamp?{landingHeight:.18,steps:1}: {})}:design;
+};
 
 /** Coordinates are along the facade (s) and outward from it (d). */
 export function entryRise(design:EntranceDesign,s:number,d:number):number|null {
   const h=design.landingHeight,run=design.steps*design.tread;
+  if(design.serviceDoor&&Math.abs(s-design.serviceDoor.side*design.serviceDoor.offset)<=design.serviceDoor.width/2+.4&&d>=0&&d<=1.7)return .025;
+  if(design.straightRamp&&Math.abs(s)<=design.straightRamp.width/2&&d>=design.landingDepth&&d<=design.landingDepth+design.straightRamp.length)return h*(1-(d-design.landingDepth)/design.straightRamp.length);
   if(Math.abs(s)<=design.width/2&&d>=0&&d<=design.landingDepth+run) {
     return d<=design.landingDepth?h:Math.ceil((run-(d-design.landingDepth))/design.tread)*h/Math.max(1,design.steps);
   }
@@ -26,21 +31,21 @@ export function entryRise(design:EntranceDesign,s:number,d:number):number|null {
   return null;
 }
 
-export function entranceSurface(b:Building,entry:Entrance,x:number,z:number):number|null {
+export function entranceSurface(b:Building,entry:Entrance,x:number,z:number,year?:Year):number|null {
   const dx=x-entry.position[0],dz=z-entry.position[1],[nx,nz]=entry.normal;
-  const rise=entryRise(entranceDesign(b,entry),dx*nz-dz*nx,dx*nx+dz*nz);
+  const rise=entryRise(entranceDesign(b,entry,year),dx*nz-dz*nx,dx*nx+dz*nz);
   return rise===null?null:terrainHeight(...entry.position)+rise;
 }
 
 export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,batch:Batches,m:Record<string,StandardMaterial>) {
-  const style=entranceDesign(b,entry),[nx,nz]=entry.normal,[x,z]=entry.position,ground=terrainHeight(x,z),yaw=Math.atan2(nx,nz);
+  const style=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,ground=terrainHeight(x,z),yaw=Math.atan2(nx,nz);
   const at=(s:number,y:number,d:number)=>new Vector3(x+nz*s+nx*d,ground+y,z-nx*s+nz*d);
   const box=(key:string,mat:StandardMaterial,s:number,y:number,d:number,w:number,h:number,depth:number)=>batch.add(key+'-'+mat.name,'box',mat,at(s,y,d),new Vector3(w,h,depth),yaw);
   const beam=(key:string,mat:StandardMaterial,a:Vector3,b:Vector3,w=.045,h=.045)=>{
     const delta=b.subtract(a),length=Math.hypot(delta.x,delta.z);
     batch.add(key+'-'+mat.name,'box',mat,a.add(b).scale(.5),new Vector3(w,h,delta.length()),Math.atan2(delta.x,delta.z),-Math.atan2(delta.y,length));
   };
-  const modern=year>=style.observedFrom,doorMat=modern?m.entryGray:m.door,wall=style.kind==='tower-brick'?m.entryBrick:m.entryWall,landing=style.landingHeight;
+  const modern=year>=style.observedFrom,doorMat=modern?m.entryGray:m.door,wall=style.kind==='tower-brick'||style.brickwork?m.entryBrick:m.entryWall,landing=style.landingHeight;
   const tower=style.kind.startsWith('tower'),brick=style.kind==='tower-brick',depth=style.depth;
   // Real panel entrances are shallow enclosed vestibules with two unequal
   // metal leaves, a narrow glazed strip and a low concrete threshold.
@@ -69,11 +74,30 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
   } else if(tower&&!brick)for(const side of [-1,1])box('entry-canopy-posts',m.metal,side*(canopyWidth/2-.25),landing+1.2,canopyDepth-.22,.1,2.4,.1);
   if(landing>0) {
     box('entry-landings',m.trim,0,landing/2,style.landingDepth/2,total,landing,style.landingDepth);
-    for(let i=0;i<style.steps;i++) {
+    for(let i=0;!style.straightRamp&&i<style.steps;i++) {
       const rise=landing*(style.steps-i)/style.steps,d=style.landingDepth+(i+.5)*style.tread;
       box('entry-stair-treads',m.trim,0,rise/2,d,total,rise,style.tread);
       if(civic)for(const side of [-1,1])box('entry-brick-stair-cheeks',m.entryBrick,side*(total/2+.15),rise/2,d,.3,rise,style.tread);
     }
+  }
+  if(style.straightRamp){
+    const {length,width}=style.straightRamp,start=style.landingDepth,end=start+length;
+    beam('entry-straight-ramp-deck',m.entryGray,at(0,landing-.04,start),at(0,-.04,end),width,.08);
+    for(const side of [-1,1]){
+      beam('entry-straight-ramp-rail',m.oxide,at(side*width/2,landing+.9,start),at(side*width/2,.9,end));
+      for(let d=0;d<=length;d+=1.5)box('entry-straight-ramp-posts',m.oxide,side*width/2,landing*(1-d/length)+.45,start+d,.035,.9,.035);
+    }
+  }
+  if(modern&&style.serviceDoor){
+    const s=style.serviceDoor,side=s.side,offset=side*s.offset,doorHeight=s.height;
+    box('entry-service-surrounds',m.entryWall,offset,doorHeight/2+.08,.075,s.width+.22,doorHeight+.16,.12);
+    box('entry-service-doors',m.entryGray,offset,doorHeight/2+.05,.15,s.width,doorHeight,.055);
+    box('entry-service-latches',m.metal,offset-side*s.width*.3,1,.19,.12,.045,.04);
+    for(const y of [.26,.34,.42])box('entry-service-vents',m.metal,offset,y,.18,s.width*.65,.024,.018);
+    const wing=offset+side*(s.width/2+.19);
+    box('entry-service-wingwalls',m.entryWall,wing,s.wingHeight/2,s.wingDepth/2,.18,s.wingHeight,s.wingDepth);
+    box('entry-service-canopies',m.entryWall,offset,s.wingHeight-.08,s.wingDepth*.4,s.width+.5,.14,s.wingDepth*.8);
+    box('entry-service-aprons',m.sidewalk,offset,.0125,.85,s.width+.8,.025,1.7);
   }
   if(tower)for(const side of [-1,1]) {
     const s=side*(total/2-.08),end=style.landingDepth+style.steps*style.tread;
@@ -114,4 +138,11 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
   // A small approach apron, never a newly invented historical network path.
   box('entry-aprons',m.sidewalk,0,.025,style.landingDepth+style.steps*style.tread+.6,total+.65,.05,1.2);
   return ground+landing;
+}
+
+export function serviceWall(b:Building,entry:Entrance,year:Year){
+  const design=entranceDesign(b,entry,year),s=design.serviceDoor;if(!s)return null;
+  const offset=s.side*(s.offset+s.width/2+.19),[nx,nz]=entry.normal;
+  const polygon:Point[]=[[-.09,0],[.09,0],[.09,s.wingDepth],[-.09,s.wingDepth]].map(([a,d])=>[entry.position[0]+nz*(offset+a)+nx*d,entry.position[1]-nx*(offset+a)+nz*d]);
+  const bottom=terrainHeight(...entry.position);return {polygon,bottom,top:bottom+s.wingHeight};
 }

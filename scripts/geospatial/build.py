@@ -67,9 +67,37 @@ def read_osm():
     return elements, 'current extract 2026-11-27 (2025 geometry inferred)'
 
 
+def building_relations(elements):
+    """Join split outer ways; never silently fill unsupported inner courtyards."""
+    ways={e['id']:e for e in elements if e['type']=='way'}
+    result=[]
+    for relation in elements:
+        if relation['type']!='relation' or 'building' not in relation.get('tags',{}):continue
+        members=relation.get('members',[])
+        if any(m.get('role')=='inner' for m in members):raise ValueError('Building relation holes require explicit support')
+        remaining=[copy.deepcopy(ways[int(m['ref'])]['geometry']) for m in members if m['type']=='way' and m.get('role')=='outer']
+        if not remaining:continue
+        ring=remaining.pop(0)
+        while remaining:
+            for i,part in enumerate(remaining):
+                if ring[-1]==part[0]:ring.extend(part[1:]);break
+                if ring[-1]==part[-1]:ring.extend(part[-2::-1]);break
+                if ring[0]==part[-1]:ring=part[:-1]+ring;break
+                if ring[0]==part[0]:ring=part[:0:-1]+ring;break
+            else:raise ValueError('Disconnected building relation '+str(relation['id']))
+            remaining.pop(i)
+        if ring[0]!=ring[-1]:raise ValueError('Unclosed building relation '+str(relation['id']))
+        result.append(dict(type='relation',id=relation['id'],tags=relation['tags'],geometry=ring))
+    return result
+
+
 def main():
+    references=ROOT/'data/processed/evidence/photo-archives.json'
+    if references.exists():(ROOT/'public/data/photo-archives.json').write_text(references.read_text())
     elements, stamp = read_osm()
-    ways = [e for e in elements if e['type'] == 'way' and len(e.get('geometry', [])) > 1]
+    supplement=ROOT/'data/raw/osm/okt-school-relation.json'
+    if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
+    ways = [e for e in elements if e['type'] in ['way','relation'] and len(e.get('geometry', [])) > 1]
     street = [e for e in ways if e.get('tags', {}).get('name') == CONFIG['streetName']]
     if not street:
         raise SystemExit('No Solnechnaya Street in actual source data')
@@ -78,6 +106,7 @@ def main():
     buffer = CONFIG['bufferMetres']
     bounds = [min(p[0] for p in all_points)-buffer, min(p[1] for p in all_points)-buffer,
               max(p[0] for p in all_points)+buffer, max(p[1] for p in all_points)+buffer]
+    bounds[3]=max(bounds[3],CONFIG.get('northPlayableLimit',bounds[3]))
     def distance(p):
         return min(segment_distance(p, line[i], line[i+1]) for line in lines for i in range(len(line)-1))
     buildings, roads, land = [], [], []
@@ -88,7 +117,7 @@ def main():
         c = [sum(p[i] for p in points)/len(points) for i in (0, 1)]
         if distance(c) > CONFIG['backgroundBufferMetres'] and not ('natural' in t or 'landuse' in t):
             continue
-        id = 'osm-way-' + str(e['id'])
+        id = 'osm-' + e['type'] + '-' + str(e['id'])
         if 'building' in t and len(points) > 3:
             if points[0] == points[-1]:
                 points = points[:-1]
@@ -120,7 +149,7 @@ def main():
         if 'landuse' in t or 'natural' in t or 'leisure' in t:
             periods = [dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'])] if e.get('evidence')=='osm-versions-2025' else []
             land.append(dict(id=id, kind=t.get('landuse', t.get('natural', t.get('leisure'))), points=points,periods=periods))
-    buildings.extend(copy.deepcopy(b) for id,b in overrides.items() if not id.startswith('osm-way-'))
+    buildings.extend(copy.deepcopy(b) for id,b in overrides.items() if not id.startswith(('osm-way-','osm-relation-')))
     for building in buildings:
         if 'verticalProfile' in building:
             profile=building['verticalProfile']['value']
@@ -173,8 +202,6 @@ def main():
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))
     for r in roads+data['environment']['paths']:
         geo['features'].append(dict(type='Feature', id=r['id'], properties=dict(name=r['name'], highway=r['kind'],width=r['width'],surface=r.get('surface'),periods=r.get('periods',[])), geometry=dict(type='LineString', coordinates=r['points'])))
-    for r in data['environment']['paths']:
-        geo['features'].append(dict(type='Feature',id=r['id'],properties=dict(name=r['name'],highway=r['kind'],periods=r.get('periods',[])),geometry=dict(type='LineString',coordinates=r['points'])))
     for folder in ['public/data', 'data/processed/geography', 'data/processed/historical']:
         (ROOT / folder).mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))

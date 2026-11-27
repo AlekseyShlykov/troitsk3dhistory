@@ -4,6 +4,7 @@ import { snapshot, stageAt } from './timeline/snapshot';
 import { buildingHTML, escapeHTML, formatDate } from './historical-inspector/inspector';
 import type { Building, Elevation, WorldData, Year } from './world/types';
 import { roadsAt, landAt } from './timeline/environment';
+import {loadReferences} from './research-references';
 
 const app=document.querySelector<HTMLDivElement>('#research-app')!;
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
@@ -12,6 +13,7 @@ async function start(){
   const data:WorldData=await response.json();let year:Year=2025,query='',selected:Building|undefined;
   const dem:Elevation=await (await fetch(`${import.meta.env.BASE_URL}data/elevation.json`)).json();
   const photos:{id:string;runtime_file:string;source_url:string;photographer:string;description:string;visible_buildings:string[]}[]=await (await fetch(`${import.meta.env.BASE_URL}data/photographs.json`)).json();
+  const references=await loadReferences();
   app.innerHTML=`<header class="atlas-header"><a class="atlas-brand" href="./">Солнечная<span>.</span></a><span class="atlas-label">RESEARCH ATLAS</span><a class="return-link" href="./">Take a walk</a></header>
     <main class="atlas"><div class="atlas-intro"><div class="eyebrow">TROITSK, MOSCOW · 55.4686° N, 37.2921° E</div><h1>A street, pieced together.</h1><p>Explore the evidence behind the reconstruction. Every attribute has its own confidence; gaps and disagreements stay visible.</p></div>
     <div class="atlas-toolbar"><div class="atlas-years" aria-label="Research period">${[1985,2005,2025].map(y=>`<button data-year="${y}" class="${y===2025?'active':''}" aria-pressed="${y===2025}">${y}</button>`).join('')}</div><label class="atlas-search"><span>Find a building</span><input id="building-search" placeholder="Address, house number, or OSM ID" type="search" /></label><label class="color-toggle"><input id="confidence-toggle" type="checkbox" checked />Confidence colors</label><button id="download-data" class="subtle-button">Download dataset</button></div>
@@ -25,11 +27,17 @@ async function start(){
     <section class="atlas-section limitations"><div class="eyebrow">WORK STILL TO DO</div><h2>The gaps are part of the record.</h2><ul>${data.meta.limitations.map(n=>`<li>${escapeHTML(n)}</li>`).join('')}<li>The 1984 public aerial viewer was visually reviewed; original USGS scene ID and independent georeferencing error remain unknown. No raster is redistributed.</li><li>Open Landsat crops for 1985/2005 and bare-earth FABDEM are integrated as data. Proprietary panorama images are not integrated. Historical facade finishes and exact footpaths remain incompletely evidenced.</li></ul><p class="snapshot-note">Geographic baseline: ${escapeHTML(data.meta.osmSnapshot)}.</p></section>
     <footer class="atlas-footer"><span>Solnechnaya · An evolving reconstruction</span><a href="./">Return to the street</a></footer></main>`;
   const map=new MapView($<HTMLCanvasElement>('#atlas-map'),data,dem);map.research=true;
+  const referenceSection=document.createElement('section');referenceSection.className='atlas-section';referenceSection.id='photo-archives';
+  referenceSection.innerHTML=`<div class="eyebrow">ТРОИЦК, МОСКВА · ФОТОАРХИВЫ</div><h2>Источники и ракурсы для сравнения</h2><p>${escapeHTML(references.comparisonNote)}</p>
+    <div class="source-grid">${references.archives.map(a=>`<article class="source-card"><span class="source-kind">${escapeHTML(a.period)}</span><h3><a href="${escapeHTML(a.url)}" target="_blank" rel="noreferrer">${escapeHTML(a.name)}</a></h3><p>${escapeHTML(a.use)}</p><div>${escapeHTML(a.status)}<br/>${escapeHTML(a.limits)}</div></article>`).join('')}</div>
+    <h3>Отобранные старые кадры</h3><div class="source-grid">${references.references.map(r=>`<article class="source-card"><h3><a href="${escapeHTML(r.url)}" target="_blank" rel="noreferrer">${escapeHTML(r.title)}</a></h3><p>${escapeHTML(r.date)}</p><div>${escapeHTML(r.use)}. Точная точка камеры не установлена.</div></article>`).join('')}</div>
+    <h3>Открыть ракурс в модели</h3><div id="reference-views" class="source-grid">${references.views.map(v=>`<article class="source-card"><h3>${escapeHTML(v.title)}</h3><p>${v.year} · приблизительный наземный ракурс</p><a href="./?view=${encodeURIComponent(v.id)}" target="_blank" rel="noreferrer">Открыть модель</a> · <a href="${escapeHTML(v.source)}" target="_blank" rel="noreferrer">Открыть источник</a></article>`).join('')}</div>`;
+  document.querySelector('.photo-grid')!.closest('section')!.after(referenceSection);
   function download(value:unknown,name:string){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function choose(b:Building){
     selected=b;map.selected=b.id;$('#selected-title').textContent=b.name??b.address;
     $('#selected-info').innerHTML=buildingHTML(b,data.evidence,year)+`<button id="export-override" class="subtle-button">Export editable override</button><p class="note">Merge this record into data/overrides/buildings.json, then run npm run data:build. Overrides survive future collection.</p>`;
-    $('#export-override').onclick=()=>download({buildings:{[b.id]:{completed:b.completed,started:b.started,demolished:b.demolished,floors:b.floors,height:b.height,series:b.series,facade:b.facade,entrances:b.entrances,stairwells:b.stairwells,entranceDesign:b.entranceDesign,appearance:b.appearance,verticalProfile:b.verticalProfile,lowRise:b.lowRise,observedPeriods:b.observedPeriods,states:b.states}}},b.id+'-override.json');
+    $('#export-override').onclick=()=>download({buildings:{[b.id]:{completed:b.completed,started:b.started,demolished:b.demolished,floors:b.floors,height:b.height,series:b.series,facade:b.facade,entrances:b.entrances,stairwells:b.stairwells,entranceDesign:b.entranceDesign,appearance:b.appearance,verticalProfile:b.verticalProfile,lowRise:b.lowRise,facadeWindows:b.facadeWindows,wallFinishes:b.wallFinishes,observedPeriods:b.observedPeriods,states:b.states}}},b.id+'-override.json');
     draw();
   }
   function draw(){map.year=year;map.draw(snapshot(data,year),null,0,true);}

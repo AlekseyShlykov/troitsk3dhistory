@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-27",
+  "sources": [
+    "mniitep-ii57-2011",
+    "entry-service-panorama-2025",
+    "tower-endwalls-2025"
+  ],
+  "panelRows": [
+    {
+      "id": "osm-way-44104625",
+      "address": "Солнечная улица, 2",
+      "frontEdges": [
+        1
+      ],
+      "rearEdges": [
+        3
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-44104617",
+      "address": "Солнечная улица, 4",
+      "frontEdges": [
+        1
+      ],
+      "rearEdges": [
+        3
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-116967651",
+      "address": "Солнечная улица, 6",
+      "frontEdges": [
+        0
+      ],
+      "rearEdges": [
+        2
+      ],
+      "sectionsPerEdge": 5,
+      "ordinaryColumnsPerEdge": 20,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-116967650",
+      "address": "Солнечная улица, 8",
+      "frontEdges": [
+        1
+      ],
+      "rearEdges": [
+        3
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-44104608",
+      "address": "Солнечная улица, 14",
+      "frontEdges": [
+        3
+      ],
+      "rearEdges": [
+        1
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-44104639",
+      "address": "Октябрьский проспект, 2",
+      "frontEdges": [
+        2
+      ],
+      "rearEdges": [
+        0
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-44104637",
+      "address": "Октябрьский проспект, 8",
+      "frontEdges": [
+        2
+      ],
+      "rearEdges": [
+        0
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    },
+    {
+      "id": "osm-way-44104616",
+      "address": "Центральная улица, 30",
+      "frontEdges": [
+        0,
+        6
+      ],
+      "rearEdges": [
+        2,
+        4
+      ],
+      "sectionsPerEdge": 3,
+      "ordinaryColumnsPerEdge": 12,
+      "stairWindowsPerColumn": 23,
+      "scope": "Panorama-visible module + standard-section interpretation; hidden/altered bays unresolved",
+      "exactWholeBuildingCount": false
+    }
+  ],
+  "towers": {
+    "ids": [
+      "osm-way-44104622",
+      "osm-way-44104623",
+      "osm-way-44104640"
+    ],
+    "note": "One visible narrow window column on each staggered end face; long loggia interior openings partly concealed. Existing end-wall columns retained; no false claim of a complete interior glazing count."
+  },
+  "remaining": "School6 hidden wings, low shops/utility unseen elevations and generic context buildings still have incomplete opening counts. Generic textured edges now use integer window bays to avoid accidental cropped extra windows. Exact all-building counts are not established.",
+  "mniitepReference": {
+    "pdfPage": 39,
+    "printedSheet": 45,
+    "sha256": "9ad754c09affe7e61156f1a1ab7d02b70a327b925befd32ef30cae8d3b0f0f5a"
+  }
+}

@@ -58,3 +58,15 @@ Bicycle frame, wheels, pedals, procedural riding pose and hockey enclosure geome
 The rink footprint is derived from © OpenStreetMap contributors, way 116967649, ODbL 1.0. Raw API extract is retained separately at `data/raw/osm/hockey-current.osm`; the 2023 OSM edit timestamp is not a construction date. Public 2025 Yandex views and the local newspaper listing from 2024 supply reference observations only.
 
 The printed **«Троицку — 25! 1977–2002»** schematic town plan is viewed through the [local map catalogue](https://xn----ftbnafed0afniox8a.xn--p1ai/wiki/436/). No source raster is distributed. Major street topology is interpreted as approximate 2005 evidence, with explicit three-year continuity uncertainty; this source cannot locate individual footpaths. Reference URL/hash and observations: `data/processed/evidence/town-plan-2002-review.json`.
+
+
+2026-11-27 October-block update: `data/raw/osm/okt-school-relation.json` retains the official OSM API source URL and ODbL-1.0 for relation2611805 / split outer ways44104648 and194002210. Public2025 Yandex panorama references and the nearest2024-09-17 Wayback imagery were viewed only; no pixels are packaged. Gray aggregate end-wall, brick, painted and corrugated shop surfaces are original deterministic Canvas2D code in `src/environment/materials.ts`. New play equipment and commercial/entrance geometry are original simplified meshes. Observations and uncertainty: `data/processed/evidence/october-panorama-review.json`.
+
+
+## Ground materials, archive catalogue and latest entrances
+
+`public/assets/materials/asphalt-v1.jpg`, `curb-v1.jpg`, `paving-v1.jpg`, `grass-v1.jpg`: original synthetic1024px albedos generated with built-in OpenAI image_gen/imagegen skill, no source photographs supplied. Native sips JPEG85 conversion; complete prompts/hashes/inspection at reports/ground-material-generation.json. Metric UVs, curb joints and lighter sidewalk wash are authored. Clouds, glass shelters, service doors/wing walls, wooden2005 boards and grading geometry are original code.
+
+OSM platform source nodes: data/raw/osm/bus-platforms.json, © OpenStreetMap contributors, ODbL1.0. Current coordinates are cross-checked against2025 references; edit dates are not construction dates. Contemporary/historical photo links and individual usage limits are retained in photo-archives.json. © cdexsw/Panoramio photographs are reference-only, with no pixels redistributed. Museum/Telegram/newspaper collections are linked, not copied into assets.
+
+MNIITEP2011 standard-solutions catalogue, printed45/PDF39, II-57 section: reference copy https://tipdoma.com/wp-content/uploads/MNIITEP.pdf. Original labelled GUP MNIITEP drawing/photo reviewed only; no scan redistributed. Generic section interpretation does not verify every address elevation. Additional Yandex views supply service-door/staircase-window observations only. Wayback public tile layer13192 was viewed when the app renderer failed; source image dates/terms and canopy/parallax limits remain unchanged.

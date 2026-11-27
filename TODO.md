@@ -67,3 +67,31 @@
 - [ ] Deploy a persistent public comments API and connect it to an authorized public site when its destination is available. No external publication has happened; local shared comments are ready.
 
 - [x] Apply revised bicycle requirement: **21 m/s (75.6 km/h), 3× running**, derived from the shared run speed; update help/debug output and verify actual speed ratio plus rear-camera/dismount behavior.
+
+
+## October block and bicycle pose checkpoint
+
+- [x] Review modern October2/4/8 street/courtyard references and school6 street view; preserve exact source viewpoints and occlusion limits.
+- [x] Join the missing school multipolygon and correct relation source links; keep its unknown earlier presence out of old snapshots.
+- [x] Add observed entrance approaches, per-address profiles/loggias, low shop models/materials and gray-blue aggregate tower end walls with narrow window columns.
+- [x] Add inferred paved passage behind14, observed4/8 playground/fence gap and modern tree/furniture placements.
+- [x] Correct reflected left/right pedals, independent foot controls and Body pelvis; verify full crank cycles on the actual asset hierarchy.
+- [ ] Obtain readable school interior/all-side elevations and different gym/wing heights; exact entrances/hidden walls are not established.
+- [ ] Measure October2/4/8 floor/plinth/roof heights, remaining door assembly details and low-shop roof/arch geometry; current values and facade colors remain interpretations.
+- [ ] Verify exact playground footprint/equipment/fence dimensions, all curb gaps, and whether the path behind14 permits vehicles. Keep historical presence/finish dates separate.
+
+
+## Latest requested continuation
+
+- [x] Integrate original1024px ground textures, metric UVs and six clouds; retain generation prompts/hashes.
+- [x] Review/rebuild Solnechnaya2/4 and Centralnaya30 entries, facades, twelve approaches, frontage/end paths and observed trees/props.
+- [x] Search2005/nearby maps/reports and dated winter newspapers; add two supported frontage accesses with temporal/geometry uncertainty.
+- [x] Review/model five visible2025 bus shelters; keep modern replacement dates separate from2005 appearance.
+- [x] Add eight archive leads, selected old-photo links and four approximate model/source comparison viewpoints.
+- [x] Add2005 low timber hockey box from user testimony plus independent dated existence evidence; keep its unphotographed dimensions/finish inferred.
+- [x] Replace uniform grids at eight panel addresses with differentiated section/stair window layouts, correct integer fallback bays and maintain a full93-building audit.
+- [x] Add service doors/wing walls/canopies to modern panel entries; use shared grounding/collision and do not backdate newly observed details.
+- [ ] Obtain an identified2005 photo of the Solnechnaya box: board color/height/outline/gate remain uncertain.
+- [ ] Resolve2005 shelter shapes/locations and individual pedestrian routes; a new1500m² October sidewalk is documented in2004 but cannot yet be placed precisely.
+- [ ] Verify every concealed/altered opening and entrance individually, especially school6, low utility/shop hidden sides and generic context. Current module counts are partial/inferred, not a complete counted elevation survey.
+- [x] Final functional/browser checks (43 unit + 2 API, 44 acceptance + 21 feature + 26 focused browser checks), deterministic regeneration, generated reports and coherent Git checkpoint. Final standing-view FPS30.0–33.9 on Iris Plus655; full environment/limits in reports/performance.md.

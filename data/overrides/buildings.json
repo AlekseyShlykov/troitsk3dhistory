@@ -19,7 +19,26 @@
               0.650895,
               0.759168
             ],
-            "label": "3"
+            "label": "3",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.12,
+              "landingDepth": 0.7,
+              "steps": 1,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
           },
           {
             "position": [
@@ -30,7 +49,26 @@
               0.650895,
               0.759168
             ],
-            "label": "2"
+            "label": "2",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.12,
+              "landingDepth": 0.7,
+              "steps": 1,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
           },
           {
             "position": [
@@ -41,35 +79,85 @@
               0.650895,
               0.759168
             ],
-            "label": "1"
+            "label": "1",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.18,
+              "landingDepth": 0.7,
+              "steps": 1,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
           }
         ],
         "confidence": "inferred",
         "evidence": [
-          "domdata-4",
-          "panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
       },
       "appearance": {
         "value": {
           "from": 2025,
-          "facadeColor": "#deded5",
+          "facadeColor": "#e1e1da",
           "balconyEdges": [
             1,
             3
           ],
           "balconyEvery": 3,
-          "balconyWidth": 2.8,
-          "balconyDepth": 0.75,
+          "balconyWidth": 3.4,
+          "balconyDepth": 0.4,
           "roofRooms": true,
-          "pairedBalconies": true
+          "pairedBalconies": false,
+          "blankEdges": [
+            0,
+            2
+          ],
+          "balconyColumns": [
+            {
+              "edge": 1,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 3,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
+          ],
+          "plinthColor": "#8d8d7c",
+          "plinthHeight": 0.85
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred."
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
       },
       "verticalProfile": {
         "value": {
@@ -111,19 +199,300 @@
         "value": {
           "kind": "panel-vestibule",
           "observedFrom": 2025,
-          "width": 2.55,
-          "depth": 0.65,
-          "doorWidth": 1.75,
-          "landingHeight": 0.09,
-          "landingDepth": 0.95,
+          "width": 2.4,
+          "depth": 0.45,
+          "doorWidth": 1.4,
+          "landingHeight": 0.12,
+          "landingDepth": 0.7,
           "steps": 1,
-          "tread": 0.35
+          "tread": 0.3,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "south-houses-panorama-2025",
+          "entry-service-panorama-2025"
         ],
-        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "background": false,
+      "stairwells": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              2
+            ],
+            "finish": "paint",
+            "color": "#daddd8",
+            "windowColumns": []
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 1,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 3,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
       }
     },
     "osm-way-44104622": {
@@ -277,6 +646,52 @@
           "passport-10"
         ],
         "note": "One staircase section in passport does not mean only one exterior doorway."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2,
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-endwalls-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
       }
     },
     "osm-way-44104623": {
@@ -432,6 +847,52 @@
           "passport-12"
         ],
         "note": "One staircase section in passport does not mean only one exterior doorway."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2,
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-endwalls-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
       }
     },
     "osm-way-116967650": {
@@ -501,7 +962,33 @@
           "balconyWidth": 2.8,
           "balconyDepth": 0.75,
           "roofRooms": true,
-          "pairedBalconies": true
+          "pairedBalconies": false,
+          "balconyColumns": [
+            {
+              "edge": 1,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 3,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
+          ]
         },
         "confidence": "inferred",
         "evidence": [
@@ -555,13 +1042,266 @@
           "landingHeight": 0.09,
           "landingDepth": 0.95,
           "steps": 1,
-          "tread": 0.35
+          "tread": 0.35,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "panorama-2025",
+          "entry-service-panorama-2025"
         ],
         "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 1,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 3,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
       }
     },
     "osm-way-44104608": {
@@ -627,16 +1367,43 @@
           "from": 2025,
           "facadeColor": "#deded5",
           "balconyEdges": [
+            3,
             1
           ],
           "balconyEvery": 3,
           "balconyWidth": 2.8,
           "balconyDepth": 0.75,
           "roofRooms": true,
-          "pairedBalconies": true,
+          "pairedBalconies": false,
           "blankEdges": [
             0,
             2
+          ],
+          "balconyColumns": [
+            {
+              "edge": 3,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 1,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
           ]
         },
         "confidence": "inferred",
@@ -692,13 +1459,266 @@
           "landingHeight": 0.09,
           "landingDepth": 0.95,
           "steps": 1,
-          "tread": 0.35
+          "tread": 0.35,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "panorama-2025",
+          "entry-service-panorama-2025"
         ],
         "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 3,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 1,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
       }
     },
     "osm-way-503221002": {
@@ -740,7 +1760,26 @@
               0.65074,
               0.759301
             ],
-            "label": "3"
+            "label": "3",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
           },
           {
             "position": [
@@ -751,7 +1790,26 @@
               0.65074,
               0.759301
             ],
-            "label": "2"
+            "label": "2",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
           },
           {
             "position": [
@@ -762,35 +1820,89 @@
               0.65074,
               0.759301
             ],
-            "label": "1"
+            "label": "1",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.48,
+              "landingDepth": 0.7,
+              "steps": 0,
+              "tread": 0.3,
+              "straightRamp": {
+                "length": 6.5,
+                "width": 1.25
+              },
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
           }
         ],
         "confidence": "inferred",
         "evidence": [
-          "municipal-2013",
-          "panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
       },
       "appearance": {
         "value": {
           "from": 2025,
-          "facadeColor": "#deded5",
+          "facadeColor": "#e1e1da",
           "balconyEdges": [
             1,
             3
           ],
           "balconyEvery": 3,
-          "balconyWidth": 2.8,
-          "balconyDepth": 0.75,
+          "balconyWidth": 3.4,
+          "balconyDepth": 0.4,
           "roofRooms": true,
-          "pairedBalconies": true
+          "pairedBalconies": false,
+          "blankEdges": [
+            0,
+            2
+          ],
+          "balconyColumns": [
+            {
+              "edge": 1,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 3,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
+          ],
+          "plinthColor": "#8d8d7c",
+          "plinthHeight": 0.85
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred."
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
       },
       "verticalProfile": {
         "value": {
@@ -832,19 +1944,300 @@
         "value": {
           "kind": "panel-vestibule",
           "observedFrom": 2025,
-          "width": 2.55,
-          "depth": 0.65,
-          "doorWidth": 1.75,
-          "landingHeight": 0.09,
-          "landingDepth": 0.95,
-          "steps": 1,
-          "tread": 0.35
+          "width": 2.4,
+          "depth": 0.45,
+          "doorWidth": 1.4,
+          "landingHeight": 0.42,
+          "landingDepth": 0.7,
+          "steps": 3,
+          "tread": 0.3,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "south-houses-panorama-2025",
+          "entry-service-panorama-2025"
         ],
-        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "background": false,
+      "stairwells": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              2
+            ],
+            "finish": "paint",
+            "color": "#daddd8",
+            "windowColumns": []
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 1,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 3,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
       }
     },
     "osm-way-116967651": {
@@ -925,7 +2318,41 @@
           "balconyWidth": 2.8,
           "balconyDepth": 0.75,
           "roofRooms": true,
-          "pairedBalconies": true
+          "pairedBalconies": false,
+          "balconyColumns": [
+            {
+              "edge": 0,
+              "fractions": [
+                0.014,
+                0.186,
+                0.214,
+                0.386,
+                0.414,
+                0.586,
+                0.614,
+                0.786,
+                0.814,
+                0.986
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 2,
+              "fractions": [
+                0.046,
+                0.154,
+                0.246,
+                0.354,
+                0.446,
+                0.554,
+                0.646,
+                0.754,
+                0.846,
+                0.954
+              ],
+              "width": 2.8
+            }
+          ]
         },
         "confidence": "inferred",
         "evidence": [
@@ -979,13 +2406,414 @@
           "landingHeight": 0.09,
           "landingDepth": 0.95,
           "steps": 1,
-          "tread": 0.35
+          "tread": 0.35,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
         },
         "confidence": "inferred",
         "evidence": [
-          "panorama-2025"
+          "panorama-2025",
+          "entry-service-panorama-2025"
         ],
         "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 0,
+            "columns": [
+              {
+                "fraction": 0.046,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.072,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.128,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.154,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.1,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.246,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.272,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.328,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.354,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.3,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.446,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.472,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.528,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.554,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.646,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.672,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.728,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.754,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.846,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.872,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.928,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.954,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 2,
+            "columns": [
+              {
+                "fraction": 0.014,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.078,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.122,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.186,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.214,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.278,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.322,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.386,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.414,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.478,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.522,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.586,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.614,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.678,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.722,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.814,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.878,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.922,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.986,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
       }
     },
     "osm-way-503210194": {
@@ -1867,6 +3695,2206 @@
           "context-panorama-2025"
         ],
         "note": "Sirenevy 9 kindergarten: low two-storey working interpretation from the partially tree-obscured 2025 views at 37.295562,55.469639 and 37.295758,55.470157, and the mapped H-shaped footprint. Full facade count remains obscured; 7.2 m height is estimated, not surveyed."
+      }
+    },
+    "osm-way-44104639": {
+      "background": false,
+      "stairwells": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -30.424,
+              237.233
+            ],
+            "normal": [
+              -0.81536,
+              0.578954
+            ],
+            "label": "1",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.3,
+              "depth": 0.55,
+              "doorWidth": 1.4,
+              "landingHeight": 0.6,
+              "landingDepth": 0.7,
+              "steps": 4,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              -17.366,
+              255.623
+            ],
+            "normal": [
+              -0.81536,
+              0.578954
+            ],
+            "label": "2",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.3,
+              "depth": 0.55,
+              "doorWidth": 1.4,
+              "landingHeight": 0.6,
+              "landingDepth": 0.7,
+              "steps": 4,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              -4.308,
+              274.013
+            ],
+            "normal": [
+              -0.81536,
+              0.578954
+            ],
+            "label": "3",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.3,
+              "depth": 0.55,
+              "doorWidth": 1.4,
+              "landingHeight": 0.6,
+              "landingDepth": 0.7,
+              "steps": 4,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.3,
+          "depth": 0.55,
+          "doorWidth": 1.4,
+          "landingHeight": 0.6,
+          "landingDepth": 0.7,
+          "steps": 4,
+          "tread": 0.3,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e1e2dc",
+          "balconyEdges": [
+            2,
+            0
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.7,
+          "balconyDepth": 0.45,
+          "pairedBalconies": false,
+          "blankEdges": [
+            1,
+            3
+          ],
+          "roofRooms": true,
+          "balconyColumns": [
+            {
+              "edge": 2,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 0,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.64,
+          "plinth": 0.7,
+          "roofSlab": 0.25,
+          "technicalHeight": 1.3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Twelve floors observed/reported, 2.8 m pitch and roof/plinth estimated, no address-specific section."
+      },
+      "height": {
+        "value": 35.85,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              3
+            ],
+            "finish": "paint",
+            "color": "#dddeda",
+            "windowColumns": []
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 2,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 0,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+      }
+    },
+    "osm-way-44104637": {
+      "background": false,
+      "stairwells": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              51.479,
+              342.756
+            ],
+            "normal": [
+              0.571372,
+              0.820691
+            ],
+            "label": "1",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.65,
+              "depth": 0.55,
+              "doorWidth": 1.4,
+              "landingHeight": 0.3,
+              "landingDepth": 0.7,
+              "steps": 2,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              69.728,
+              330.051
+            ],
+            "normal": [
+              0.571372,
+              0.820691
+            ],
+            "label": "2",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.65,
+              "depth": 0.55,
+              "doorWidth": 1.4,
+              "landingHeight": 0.3,
+              "landingDepth": 0.7,
+              "steps": 2,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              87.977,
+              317.346
+            ],
+            "normal": [
+              0.571372,
+              0.820691
+            ],
+            "label": "3",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.65,
+              "depth": 0.55,
+              "doorWidth": 1.4,
+              "landingHeight": 0.3,
+              "landingDepth": 0.7,
+              "steps": 2,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.65,
+          "depth": 0.55,
+          "doorWidth": 1.4,
+          "landingHeight": 0.3,
+          "landingDepth": 0.7,
+          "steps": 2,
+          "tread": 0.3,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e1e2dc",
+          "balconyEdges": [
+            2,
+            0
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.7,
+          "balconyDepth": 0.45,
+          "pairedBalconies": false,
+          "blankEdges": [
+            1,
+            3,
+            4
+          ],
+          "roofRooms": true,
+          "balconyColumns": [
+            {
+              "edge": 2,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 0,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.64,
+          "plinth": 0.7,
+          "roofSlab": 0.25,
+          "technicalHeight": 1.3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Twelve floors observed/reported, 2.8 m pitch and roof/plinth estimated, no address-specific section."
+      },
+      "height": {
+        "value": 35.85,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              3,
+              4
+            ],
+            "finish": "paint",
+            "color": "#dddeda",
+            "windowColumns": []
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 2,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 0,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+      }
+    },
+    "osm-way-44104640": {
+      "background": false,
+      "stairwells": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              1.272,
+              301.025
+            ],
+            "normal": [
+              -0.578489,
+              -0.81569
+            ],
+            "label": "1",
+            "design": {
+              "kind": "tower-stair",
+              "observedFrom": 2025,
+              "width": 3.3,
+              "depth": 0.75,
+              "doorWidth": 1.6,
+              "landingHeight": 1.25,
+              "landingDepth": 1.6,
+              "steps": 8,
+              "tread": 0.29,
+              "brickwork": true
+            }
+          },
+          {
+            "position": [
+              14.909,
+              309.02
+            ],
+            "normal": [
+              0.81551,
+              -0.578742
+            ],
+            "label": "вход со двора",
+            "design": {
+              "kind": "tower-stair",
+              "observedFrom": 2025,
+              "width": 2.5,
+              "depth": 0.75,
+              "doorWidth": 1.6,
+              "landingHeight": 0.95,
+              "landingDepth": 1.6,
+              "steps": 6,
+              "tread": 0.29,
+              "brickwork": true
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a4aeb5",
+          "balconyEdges": [
+            2,
+            6
+          ],
+          "balconyEvery": 1,
+          "balconyWidth": 3.1,
+          "balconyDepth": 0.3,
+          "roofRooms": true,
+          "bands": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.48,
+          "plinth": 1.15,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.2
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Sixteen floors reported, II-68-like proportions visually interpreted; metric height remains estimated."
+      },
+      "height": {
+        "value": 45.79,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              4
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-endwalls-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      }
+    },
+    "osm-way-137804988": {
+      "background": false,
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "height": {
+        "value": 4.3,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "lowRise": {
+        "value": {
+          "kind": "shop",
+          "wallColor": "#d8d8ce",
+          "roofColor": "#885452",
+          "roofHeight": 1.2,
+          "observedFrom": 2025,
+          "doorEdge": 3,
+          "shopStyle": "pizza"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      }
+    },
+    "osm-way-1223026889": {
+      "background": false,
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "height": {
+        "value": 3.7,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "lowRise": {
+        "value": {
+          "kind": "shop",
+          "wallColor": "#d7dad8",
+          "roofColor": "#7e8584",
+          "roofHeight": 0.15,
+          "observedFrom": 2025,
+          "doorEdge": 2,
+          "shopStyle": "flat"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      }
+    },
+    "osm-way-144480152": {
+      "background": false,
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "height": {
+        "value": 3.1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "lowRise": {
+        "value": {
+          "kind": "shop",
+          "wallColor": "#b8bcbc",
+          "roofColor": "#7e8584",
+          "roofHeight": 0.15,
+          "observedFrom": 2025,
+          "doorEdge": 0,
+          "shopStyle": "flat"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      }
+    },
+    "osm-way-158469832": {
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Narrow kiosk-sized footprint; storey count inferred from scale/partial occlusion, not an unobstructed facade."
+      },
+      "height": {
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "lowRise": {
+        "value": {
+          "kind": "utility",
+          "wallColor": "#bfc1b7",
+          "roofColor": "#717971",
+          "roofHeight": 0.15
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      }
+    },
+    "osm-relation-2611805": {
+      "background": false,
+      "floors": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Three-storey school block partly visible behind trees; gym/cross-wings simplified to the main height."
+      },
+      "height": {
+        "value": 11.1,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "observedPeriods": [
+        2025
+      ],
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "presence": {
+        "value": "2025 school verified by map/panorama; earlier presence remains unestablished.",
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#dddacf",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 2.9,
+          "floorHeight": 3.3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+      },
+      "entrances": {
+        "value": [],
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "School fence/interior trees obscure the exact entrance assemblies; no guessed doorway added."
+      },
+      "stairwells": {
+        "value": 0,
+        "confidence": "inferred",
+        "evidence": [
+          "october-panorama-2025"
+        ],
+        "note": "Not a surveyed staircase count; no residential entrance generation for the school."
+      }
+    },
+    "osm-way-44104616": {
+      "background": false,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              204.661,
+              -190.084
+            ],
+            "normal": [
+              -0.763376,
+              0.645954
+            ],
+            "label": "3",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              219.176,
+              -172.93
+            ],
+            "normal": [
+              -0.763376,
+              0.645954
+            ],
+            "label": "2",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              233.692,
+              -155.775
+            ],
+            "normal": [
+              -0.763376,
+              0.645954
+            ],
+            "label": "1",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              151.808,
+              -233.865
+            ],
+            "normal": [
+              -0.763335,
+              0.646003
+            ],
+            "label": "6",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              166.363,
+              -216.666
+            ],
+            "normal": [
+              -0.763335,
+              0.646003
+            ],
+            "label": "5",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          },
+          {
+            "position": [
+              180.918,
+              -199.468
+            ],
+            "normal": [
+              -0.763335,
+              0.646003
+            ],
+            "label": "4",
+            "design": {
+              "kind": "panel-vestibule",
+              "observedFrom": 2025,
+              "width": 2.4,
+              "depth": 0.45,
+              "doorWidth": 1.4,
+              "landingHeight": 0.42,
+              "landingDepth": 0.7,
+              "steps": 3,
+              "tread": 0.3,
+              "serviceDoor": {
+                "side": -1,
+                "offset": 2.05,
+                "width": 0.9,
+                "height": 1.95,
+                "wingDepth": 0.95,
+                "wingHeight": 2.65
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.4,
+          "depth": 0.45,
+          "doorWidth": 1.4,
+          "landingHeight": 0.42,
+          "landingDepth": 0.7,
+          "steps": 3,
+          "tread": 0.3,
+          "serviceDoor": {
+            "side": -1,
+            "offset": 2.05,
+            "width": 0.9,
+            "height": 1.95,
+            "wingDepth": 0.95,
+            "wingHeight": 2.65
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "stairwells": {
+        "value": 6,
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e1e1da",
+          "balconyEdges": [
+            0,
+            6,
+            2,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 3.4,
+          "balconyDepth": 0.4,
+          "roofRooms": true,
+          "pairedBalconies": false,
+          "blankEdges": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "balconyColumns": [
+            {
+              "edge": 0,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 6,
+              "fractions": [
+                0.023333,
+                0.31,
+                0.356667,
+                0.643333,
+                0.69,
+                0.976667
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 2,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            },
+            {
+              "edge": 4,
+              "fractions": [
+                0.076667,
+                0.256667,
+                0.41,
+                0.59,
+                0.743333,
+                0.923333
+              ],
+              "width": 2.8
+            }
+          ],
+          "plinthColor": "#9a9b91",
+          "plinthHeight": 0.85
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              3,
+              5,
+              7
+            ],
+            "finish": "paint",
+            "color": "#daddd8",
+            "windowColumns": []
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.64,
+          "plinth": 0.7,
+          "roofSlab": 0.25,
+          "technicalHeight": 1.3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Twelve storeys observed, pitch/plinth/roof estimated; no measured section."
+      },
+      "height": {
+        "value": 35.85,
+        "confidence": "inferred",
+        "evidence": [
+          "south-houses-panorama-2025"
+        ],
+        "note": "Visible public2025 reference; metric placement/shape estimated, not surveyed."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 0,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 6,
+            "columns": [
+              {
+                "fraction": 0.076667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.213333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.256667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.166667,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.453333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.546667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.743333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.786667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.923333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.833333,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 2,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 4,
+            "columns": [
+              {
+                "fraction": 0.023333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.203333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.356667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.463333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.536667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.643333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.796667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.976667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "mniitep-ii57-2011",
+          "entry-service-panorama-2025"
+        ],
+        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
       }
     }
   }
