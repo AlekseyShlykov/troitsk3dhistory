@@ -1,0 +1,18 @@
+{
+  "description": "Applied after every import. Keys are stable OSM way IDs. An override may replace any Building field; attribute patches preserve provenance.",
+  "buildings": {
+    "osm-way-44104617": {"series":{"value":"II-57 (reported)","confidence":"inferred","evidence":["domdata-4"]}},
+    "osm-way-44104622": {"completed":{"value":1986,"confidence":"inferred","evidence":["municipal-2013","osm"],"note":"Municipal indexed record; original document access pending. Construction stage in 1985 unknown."}},
+    "osm-way-44104623": {"completed":{"value":1987,"confidence":"inferred","evidence":["municipal-2013","osm"],"note":"Do not display a fabricated construction site in 1985; start year unknown."}},
+    "osm-way-116967650": {"completed":{"value":1976,"confidence":"inferred","evidence":["municipal-2013","mos-repairs","osm"],"note":"Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection."}},
+    "osm-way-44104608": {"completed":{"value":1977,"confidence":"inferred","evidence":["municipal-2008","mos-repairs","osm"],"note":"Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred."}},
+    "osm-way-503221002": {
+      "name":"Church of the Life-Giving Trinity",
+      "address":"Солнечная улица, 1 · каменный храм",
+      "kind":"church",
+      "completed":{"value":2017,"confidence":"verified","evidence":["church"],"note":"Consecrated 23 July 2017; completion year represented by consecration."},
+      "started":{"value":2011,"confidence":"verified","evidence":["church"],"note":"Autumn 2011, primary parish history."},
+      "height":{"value":30,"confidence":"procedural","evidence":[],"note":"Approximate silhouette, not surveyed."}
+    }
+  }
+}

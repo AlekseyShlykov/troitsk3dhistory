@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+.playwright-mcp/
+.cache/
+*.log
+data/raw/satellite/*
+data/raw/photographs/*
+!**/.gitkeep
+reports/screenshots/
+__pycache__/
+*.pyc

@@ -1,0 +1,199 @@
+import './ui/style.css';
+// Register Babylon's material, shader, and rendering side effects before scene creation.
+import '@babylonjs/core';
+import { Engine } from '@babylonjs/core/Engines/engine';
+import { Scene } from '@babylonjs/core/scene';
+import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
+import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
+import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
+import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
+import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
+import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
+import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
+import '@babylonjs/core/Rendering/edgesRenderer';
+import '@babylonjs/core/Rendering/outlineRenderer';
+import { World } from './world/world';
+import { Player } from './player/controller';
+import { Input } from './player/input';
+import { OrbitCamera } from './camera/orbit';
+import { MapView } from './minimap/map';
+import { Ambience } from './audio/ambience';
+import { localToGeo, terrainHeight } from './world/math';
+import { loadSettings, saveSettings } from './ui/settings';
+import { buildingHTML } from './historical-inspector/inspector';
+import { createSky } from './environment/sky';
+import type { Building, Point, WorldData, Year } from './world/types';
+
+const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
+let toastTimer:ReturnType<typeof setTimeout>;
+function toast(message:string){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000);}
+
+async function start() {
+  const canvas=$<HTMLCanvasElement>('#game');
+  if(!Engine.isSupported())throw new Error('WebGL is unavailable. Enable hardware acceleration in your browser and reload.');
+  const response=await fetch(`${import.meta.env.BASE_URL}data/world.json`);
+  if(!response.ok)throw new Error('Could not load the local street dataset. Run npm run data:build.');
+  const data:WorldData=await response.json(),settings=loadSettings();
+  const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'low-power'},false);
+  engine.renderEvenInBackground=true;
+  const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
+  const instrumentation=new SceneInstrumentation(scene);
+  createSky(scene);
+  scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogColor=new Color3(.77,.83,.79);scene.fogStart=100;scene.fogEnd=480;
+  scene.ambientColor=new Color3(.26,.29,.24);scene.skipPointerMovePicking=true;
+  scene.imageProcessingConfiguration.contrast=1.07;scene.imageProcessingConfiguration.exposure=1.05;
+  const ambient=new HemisphericLight('summer-sky',new Vector3(0,1,0),scene);ambient.intensity=.82;ambient.diffuse=new Color3(.88,.93,1);ambient.groundColor=new Color3(.36,.37,.26);
+  const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
+  sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
+  const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0007;shadow.normalBias=.025;shadow.setDarkness(.24);
+  const world=new World(scene,data);world.generate(1985,settings);
+  const player=new Player(scene,world.collision,(x,z)=>world.heightAt(x,z));
+  $('#loading-message').textContent='Getting ready to take a walk…';
+  const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
+  const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
+  const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data),ambience=new Ambience();
+  // Soft contact shadow anchors the character even when hardware shadow quality is low.
+  const contact=MeshBuilder.CreateGround('character-contact-shadow',{width:1.3,height:1.3},scene);
+  const contactMat=new StandardMaterial('contact-shadow-material',scene),contactTexture=new DynamicTexture('contact-shadow',64,scene,false);
+  const ctx=contactTexture.getContext() as CanvasRenderingContext2D,gradient=ctx.createRadialGradient(32,32,2,32,32,30);
+  gradient.addColorStop(0,'rgba(20,27,17,.3)');gradient.addColorStop(1,'rgba(20,27,17,0)');ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);contactTexture.update();contactTexture.hasAlpha=true;
+  contactMat.diffuseTexture=contactTexture;contactMat.useAlphaFromDiffuseTexture=true;contactMat.disableLighting=true;contactMat.emissiveColor=Color3.White();contact.material=contactMat;contact.isPickable=false;
+  const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
+  let year:Year=1985,switching=false,mapExpanded=false,inspected:Building|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false;
+  let elapsed=0,frames=0,switches=0,lastSwitch=0;
+  function configure() {
+    const resolution=settings.quality==='low'?1.8:settings.quality==='high'?1:1.3;
+    engine.setHardwareScalingLevel(resolution);
+    shadow.getShadowMap()!.renderList=[...world.shadowMeshes(),...playerMeshes];
+    shadow.getShadowMap()!.refreshRate=settings.quality==='high'?1:2;
+    sun.setEnabled(true);
+    scene.shadowsEnabled=settings.shadows;scene.fogEnd=settings.renderDistance*.95;scene.fogStart=Math.min(150,scene.fogEnd*.4);
+    ambience.volume(settings.volume);
+  }
+  configure();
+  function setResearch() {
+    world.setResearch(!world.research);map.research=world.research;
+    $('#research-legend').hidden=!world.research;$('#research-toggle').setAttribute('aria-pressed',String(world.research));
+  }
+  function toggleMap() {
+    mapExpanded=!mapExpanded;$('#map-panel').classList.toggle('expanded',mapExpanded);
+    $('#map-toggle').setAttribute('aria-label',mapExpanded?'Collapse map':'Expand map');input.release();canvas.focus();
+  }
+  function inspect(building?:Building) {
+    if(!building){toast('Walk closer to a building to discover its history.');return;}
+    inspected=building;$('#inspector').hidden=false;$('#building-title').textContent=building.name??building.address;
+    $('#building-info').innerHTML=buildingHTML(building,data.evidence,year);map.selected=building.id;input.release();
+  }
+  function closeInspector(){inspected=undefined;$('#inspector').hidden=true;map.selected=null;canvas.focus();}
+  async function changeYear(next:Year) {
+    if(next===year||switching)return;
+    switching=true;input.clear();$('#time-transition').classList.add('traveling');
+    const start=performance.now();
+    await new Promise(resolve=>setTimeout(resolve,170));
+    try {
+      const position=player.position;
+      world.generate(next,settings);year=next;
+      if(!world.collision.isFree(position)) {
+        const safe=world.collision.safePosition(position);player.teleport(safe);toast('This place changed. You have been moved to the nearest open space.');
+      } else player.root.position.y=world.heightAt(...position);
+      configure();switches++;lastSwitch=performance.now()-start;
+      for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]')) {
+        const active=Number(button.dataset.year)===year;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+      }
+      const era={1985:'THE LATE SOVIET YEARS',2005:'A CHANGING CITY',2025:'A NEW CHAPTER'};
+      $('#era-name').textContent=era[year];$('#era-detail').textContent='Summer, '+year;
+      if(inspected){const b=world.buildings.find(b=>b.id===inspected!.id);if(b)inspect(b);else closeInspector();}
+      map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
+    } finally {
+      $('#time-transition').classList.remove('traveling');switching=false;
+    }
+  }
+  function shortcut(code:string) {
+    if(code==='Escape'){
+      if(dialogs.some(d=>d.open))return;
+      if(inspected)closeInspector();else if(mapExpanded)toggleMap();input.release();return;
+    }
+    if(dialogs.some(d=>d.open))return;
+    if(code==='Digit1')void changeYear(1985);if(code==='Digit2')void changeYear(2005);if(code==='Digit3')void changeYear(2025);
+    if(code==='KeyM')toggleMap();if(code==='KeyR')setResearch();if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
+    if(code==='Slash'){input.release();$<HTMLDialogElement>('#help-dialog').showModal();}
+  }
+  const focusCanvas=(fn:()=>void)=>()=>{fn();canvas.focus();};
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]'))button.onclick=focusCanvas(()=>{void changeYear(Number(button.dataset.year) as Year);});
+  $('#research-toggle').onclick=focusCanvas(setResearch);$('#map-toggle').onclick=toggleMap;
+  $('#inspect-nearby').onclick=()=>inspect(world.nearestBuilding(player.position,70));$('#inspector-close').onclick=closeInspector;
+  $('#minimap').addEventListener('click',e=>{if(mapExpanded)inspect(map.hit(e.clientX,e.clientY,world.buildings));});
+  for(const name of ['settings','help'])$('#'+name+'-toggle').onclick=()=>{
+    input.release();$<HTMLDialogElement>('#'+name+'-dialog').showModal();
+    if(name==='settings'){settings.distance=orbit.desiredDistance;syncForm();}
+  };
+  for(const dialog of dialogs) {
+    dialog.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>dialog.close();
+    dialog.addEventListener('close',()=>canvas.focus());
+  }
+  $('#audio-toggle').onclick=focusCanvas(()=>{void ambience.toggle(settings.volume).then(on=>{
+    const button=$('#audio-toggle');button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',on?'Mute ambience':'Enable ambience');button.title=on?'Mute ambience':'Enable ambience';
+    button.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 6 6m0-6-6 6"/></svg>';
+  });});
+  const form=$<HTMLFormElement>('#settings-form');
+  function syncForm(){
+    for(const [key,value] of Object.entries(settings)) {
+      const el=form.elements.namedItem(key) as HTMLInputElement|HTMLSelectElement;
+      if(el instanceof HTMLInputElement&&el.type==='checkbox')el.checked=Boolean(value);else el.value=String(value);
+      const output=document.getElementById(key+'-value');if(output)output.textContent=key==='distance'?Number(value).toFixed(1)+' m':key==='renderDistance'?value+' m':key==='volume'||key==='vegetation'?Math.round(Number(value)*100)+'%':Number(value).toFixed(1)+'×';
+    }
+  }
+  form.addEventListener('input',e=>{
+    const el=e.target as HTMLInputElement,key=el.name as keyof typeof settings;
+    if(!key)return;
+    if(key==='shadows')settings.shadows=el.checked;else if(key==='quality')settings.quality=el.value as typeof settings.quality;
+    else settings[key]=Number(el.value);
+    if(key==='distance')orbit.desiredDistance=settings.distance;
+    syncForm();saveSettings(settings);
+    if(key!=='vegetation')configure();
+  });
+  form.addEventListener('change',e=>{if((e.target as HTMLInputElement).name==='vegetation'){world.generate(year,settings);player.teleport(player.position);configure();}});
+  $('#reset-position').onclick=()=>{player.teleport(data.meta.spawn);orbit.update(1,player.root.position,[0,0,0],settings,true);toast('Back on Solnechnaya Street.');$<HTMLDialogElement>('#settings-dialog').close();};
+  syncForm();orbit.update(1,player.root.position,[0,0,0],settings,true);map.draw(world.buildings,player.position,orbit.yaw);
+  let previous=performance.now();
+  engine.runRenderLoop(()=>{
+    if(disposed)return;
+    const now=performance.now(),dt=Math.min((now-previous)/1000,.05);previous=now;elapsed+=dt;frames++;
+    const modal=dialogs.some(d=>d.open),look=input.consumeLook();
+    player.update(dt,input,orbit.yaw,!modal&&!switching&&!mapExpanded);
+    orbit.update(dt,player.root.position,modal?[0,0,0]:look,settings);
+    if(look[2]){settings.distance=orbit.desiredDistance;saveSettings(settings);}
+    contact.position.set(player.root.position.x,world.heightAt(...player.position)+.008,player.root.position.z);
+    sun.position.copyFrom(player.root.position).addInPlace(new Vector3(60,100,-40));
+    ambience.update(dt,player.speed,year);
+    if(now-lastMapUpdate>100){map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);lastMapUpdate=now;}
+    if(now-lastUIUpdate>600){
+      const [lon,lat]=localToGeo(...player.position,data.meta.origin);$('#coordinates').textContent=lat.toFixed(4)+'° N · '+lon.toFixed(4)+'° E';
+      const nearby=world.nearestBuilding(player.position,70);$('#nearby-address').textContent=nearby?.name??nearby?.address??'Walk closer to a building';lastUIUpdate=now;
+    }
+    scene.render();
+  });
+  window.addEventListener('resize',()=>engine.resize());
+  window.addEventListener('pagehide',()=>{disposed=true;ambience.dispose();world.dispose();scene.dispose();engine.dispose();});
+  const state=()=>({ready:true,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
+    animation:player.animation.debug,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
+    buildings:world.buildings.length,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
+    activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
+    drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,
+    character:{skeletons:scene.skeletons.length,bones:scene.skeletons.reduce((n,s)=>n+s.bones.length,0),skinnedMeshes:playerMeshes.filter(m=>m.skeleton).length},
+    settings:{...settings},free:world.collision.isFree(player.position),mapExpanded,research:world.research});
+  // Explicit test API for reproducible browser interaction and regression evidence.
+  (window as unknown as {__SOLNECHNAYA__:unknown}).__SOLNECHNAYA__={state,setYear:changeYear,teleport:(p:Point)=>{player.teleport(p);orbit.update(1,player.root.position,[0,0,0],settings,true);},
+    setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
+    inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,
+    diagnostics:()=>({renderer:engine.getGlInfo(),memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
+  scene.executeWhenReady(()=>{$('#loading').classList.add('finished');setTimeout(()=>$('#loading')?.remove(),800);});canvas.focus();
+}
+type MeshBuilderMesh={thinInstanceCount?:number};
+void start().catch(error=>{
+  console.error(error);$('#loading-message').textContent=error instanceof Error?error.message:String(error);
+  const line=document.querySelector('.loading-line');line?.remove();
+});

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c302b" />
+    <meta name="description" content="Walk through Solnechnaya Street in Troitsk, Moscow, and travel between 1985, 2005 and 2025." />
+    <title>Solnechnaya · A Journey Through Time</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c302b'/%3E%3Cpath d='M17 45V20h30v25M25 20v25M38 20v25M17 29h30M17 37h30' stroke='%23efca8d' fill='none' stroke-width='3'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="game" tabindex="0" aria-label="Third-person walking simulator. Use W A S D to walk, Shift to run, drag to orbit, and 1 2 3 to travel in time."></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <main id="hud">
+      <header class="masthead">
+        <div class="identity"><div class="eyebrow">A JOURNEY THROUGH TIME</div><h1>Солнечная<span class="title-dot">.</span></h1><p>One street. Three lifetimes.</p></div>
+        <div class="location"><span class="location-mark" aria-hidden="true">⌖</span><div>TROITSK, MOSCOW<span>SOLNECHNAYA STREET</span></div></div>
+        <nav class="tools" aria-label="Game tools">
+          <button id="audio-toggle" class="icon-button" title="Enable ambience" aria-label="Enable ambience" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 6 6m0-6-6 6"/></svg></button>
+          <button id="research-toggle" class="icon-button" title="Research colors (R)" aria-label="Research colors" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg></button>
+          <button id="help-toggle" class="icon-button" title="Controls (?)" aria-label="Controls"><span>?</span></button>
+          <button id="settings-toggle" class="icon-button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="m9 3-1 3-3 1v3l-2 2 2 2v3l3 1 1 3h6l1-3 3-1v-3l2-2-2-2V7l-3-1-1-3H9Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </nav>
+      </header>
+      <div class="year-context"><span class="small-rule"></span><span id="era-name">THE LATE SOVIET YEARS</span><span id="era-detail">Summer, 1985</span></div>
+      <div id="research-legend" class="research-legend" hidden><strong>Construction date confidence</strong><span><i style="--swatch:#66b8a2"></i>Verified</span><span><i style="--swatch:#d5ad65"></i>Inferred</span><span><i style="--swatch:#a4a0d6"></i>Procedural</span><span><i style="--swatch:#c38e8a"></i>Unknown</span></div>
+      <aside id="map-panel" class="map-panel"><div class="map-top"><span>THE NEIGHBOURHOOD</span><button id="map-toggle" aria-label="Expand map" title="Expand map (M)">⛶</button></div><canvas id="minimap" aria-label="Street map with building footprints and player position"></canvas><div class="map-bottom"><span id="coordinates">55.4686° N · 37.2921° E</span><kbd>M</kbd></div></aside>
+      <section class="timeline" aria-label="Historical timeline"><div class="timeline-caption"><span></span> CHOOSE A MOMENT <span></span></div><div class="years">
+        <button data-year="1985" class="year active" aria-pressed="true"><span class="year-number">1985</span><span class="year-label">Soviet neighbourhood</span><kbd>1</kbd></button>
+        <button data-year="2005" class="year" aria-pressed="false"><span class="year-number">2005</span><span class="year-label">A changing city</span><kbd>2</kbd></button>
+        <button data-year="2025" class="year" aria-pressed="false"><span class="year-number">2025</span><span class="year-label">A new chapter</span><kbd>3</kbd></button>
+      </div><p class="timeline-note">The same place. A different time.</p></section>
+      <div class="walk-hint"><div class="key-row"><kbd>W</kbd><span></span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div><strong>Take a walk</strong><p><kbd>SHIFT</kbd> run <span>·</span> drag to look <span>·</span> scroll to zoom</p></div></div>
+      <button id="inspect-nearby" class="inspect-hint"><kbd>E</kbd><span>Discover this place<small id="nearby-address">Walk closer to a building</small></span></button>
+      <footer class="credits"><span>EXPERIMENTAL HISTORICAL RECONSTRUCTION</span><div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a><span>·</span><a href="research.html" target="_blank" rel="noreferrer">Sources & research</a></div></footer>
+    </main>
+    <aside id="inspector" class="inspector" hidden aria-label="Historical building information"><button class="close-button" id="inspector-close" aria-label="Close building information">×</button><div class="eyebrow">A PLACE IN TIME</div><h2 id="building-title"></h2><div id="building-info"></div></aside>
+    <dialog id="settings-dialog"><button class="close-button" data-close aria-label="Close settings">×</button><div class="eyebrow">MAKE YOURSELF AT HOME</div><h2>Your walk, your pace.</h2><form id="settings-form">
+      <label>Mouse sensitivity<output id="sensitivity-value"></output><input name="sensitivity" type="range" min="0.3" max="2" step="0.1" /></label>
+      <label>Camera distance<output id="distance-value"></output><input name="distance" type="range" min="2" max="8" step="0.1" /></label>
+      <label class="select-label">Graphics quality<select name="quality"><option value="low">Low · integrated graphics</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+      <label>View distance<output id="renderDistance-value"></output><input name="renderDistance" type="range" min="180" max="700" step="20" /></label>
+      <label>Vegetation density<output id="vegetation-value"></output><input name="vegetation" type="range" min="0.2" max="1" step="0.1" /></label>
+      <label class="checkbox-label">Soft shadows<input name="shadows" type="checkbox" /></label>
+      <label>Ambience volume<output id="volume-value"></output><input name="volume" type="range" min="0" max="1" step="0.05" /></label>
+      <button type="button" id="reset-position" class="text-button">Return to the starting point</button>
+    </form><p class="dialog-footnote">Settings are saved on this device.</p></dialog>
+    <dialog id="help-dialog"><button class="close-button" data-close aria-label="Close controls">×</button><div class="eyebrow">WELCOME TO SOLNECHNAYA</div><h2>Some places stay with you.</h2><p>Explore a real street in Troitsk, Moscow. Change the year to see buildings appear and the neighbourhood grow around you.</p><dl class="controls"><dt><kbd>W A S D</kbd></dt><dd>Walk relative to the camera</dd><dt><kbd>SHIFT</kbd></dt><dd>Hold to run</dd><dt>Mouse drag</dt><dd>Look around independently</dd><dt>Double-click</dt><dd>Capture mouse · Escape releases</dd><dt>Scroll</dt><dd>Move the camera closer or farther</dd><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Travel to 1985, 2005, or 2025</dd><dt><kbd>M</kbd> / <kbd>E</kbd> / <kbd>R</kbd></dt><dd>Map / inspect / research colors</dd></dl><p class="dialog-footnote">Footprints follow OSM. Historical details mix evidence and procedural interpretation. Open a building or the research dashboard to see what is known.</p></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="time-transition" aria-hidden="true"></div>
+    <div id="loading"><div class="loading-word">Солнечная<span>.</span></div><p id="loading-message">Finding our way home…</p><span class="loading-line"></span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

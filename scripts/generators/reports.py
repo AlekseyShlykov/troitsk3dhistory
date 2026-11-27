@@ -1,0 +1,167 @@
+"""Generate inventories, temporal footprint maps, and honest coverage reports."""
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+data = json.loads((ROOT / 'public/data/world.json').read_text())
+buildings = data['buildings']
+folder = ROOT / 'reports'
+folder.mkdir(exist_ok=True)
+
+
+def write(name, body):
+    (folder / name).write_text(body.strip() + '\n')
+
+
+def date_bounds(value):
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return value, value
+    approximate = value.get('approximate')
+    return (value.get('earliest', approximate-1 if approximate is not None else -float('inf')),
+            value.get('latest', approximate+1 if approximate is not None else float('inf')))
+
+
+def state_at(b, year):
+    return next((s for s in b['states'] if s['from'] <= year and (s.get('to') is None or year <= s['to'])), None)
+
+
+def stage_at(b, year):
+    demolished = date_bounds(b['demolished']['value'])
+    if demolished and year >= demolished[1]:
+        return 'absent'
+    state = state_at(b, year)
+    if state and state.get('stage') in ['construction', 'complete', 'demolished']:
+        return 'absent' if state['stage'] == 'demolished' else state['stage']
+    end = date_bounds(b['completed']['value'])
+    if end and year < end[1]:
+        start = date_bounds(b['started']['value'])
+        return 'construction' if start and year >= start[0] else 'absent'
+    return 'complete'
+
+
+counts = {}
+for year in [1985, 2005, 2025]:
+    selection = [b for b in buildings if stage_at(b, year) != 'absent']
+    counts[year] = len(selection)
+    out = ROOT / 'data/generated' / str(year)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'inventory.json').write_text(json.dumps([dict(id=b['id'], address=b['address'], stage=stage_at(b, year), completed=b['completed'], presence=b['presence']) for b in selection], ensure_ascii=False, indent=2))
+    features = []
+    for b in selection:
+        points = (state_at(b, year) or {}).get('geometry', b['footprint'])
+        features.append(dict(type='Feature', id=b['id'], geometry=dict(type='Polygon', coordinates=[points+[points[0]]]), properties=dict(address=b['address'], confidence=b['completed']['confidence'])))
+    (out / 'footprints.geojson').write_text(json.dumps(dict(type='FeatureCollection', origin=data['meta']['origin'], units='local metres, east/north', year=year, features=features), ensure_ascii=False))
+
+source_table = '\n'.join('| ['+s['title']+']('+s['url']+') | '+s['kind']+' | '+s['status']+' | '+s['license']+' |' for s in data['evidence'])
+write('source_inventory.md', '# Source inventory\n\nCollected/reviewed 2026-11-27. Index-only observations remain inferred.\n\n| Source | Type | Access | License / usage |\n|---|---|---|---|\n'+source_table)
+dated = sum(b['completed']['value'] is not None for b in buildings)
+verified = sum(b['completed']['confidence'] == 'verified' for b in buildings)
+write('data_coverage.md', f'''# Data coverage
+
+{len(buildings)} building footprints, {len(data['roads'])} roads/paths and {len(data['land'])} land polygons. The full named street is in the extract, with a 180 m playable bounding buffer and simplified context up to 340 m from its centerline. This is a first prototype, not a surveyed historical reconstruction.
+
+{dated} buildings have reported completion dates; {verified} have directly verified date evidence. The remaining historical presence is unknown or inferred. Period inventory sizes: 1985: {counts[1985]}, 2005: {counts[2005]}, 2025: {counts[2025]}.
+
+Baseline: {data['meta']['osmSnapshot']}. Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. 2025 roads and facades are not verified by a dated image survey.
+
+Integrated archival photographs: 0. Georeferenced historical aerials: 0. Measured elevation rasters: 0. Exact facade photographic matches: 0. These are explicitly uncompleted research tasks.
+''')
+write('historical_changes.md', f'''# Historical changes
+
+| Object | 1985 | 2005 | 2025 | Basis |
+|---|---|---|---|---|
+| Solnechnaya 10 | Omitted; construction stage unknown | Present | Present | Reported completion 1986, municipal indexed record + OSM |
+| Solnechnaya 12 | Omitted; construction stage unknown | Present | Present | Reported completion 1987, municipal indexed record + OSM |
+| Solnechnaya 5 | Omitted | Omitted | Present | OSM start_date 2015, inferred |
+| Solnechnaya 7 / 9 | Omitted | Omitted | Present | OSM start_date 2016, inferred |
+| Stone Trinity church | Absent | Absent | Present | Primary parish history: construction 2011; consecration 2017 |
+
+Total generated building inventory: {counts}. Machine-readable inventories and footprint maps live in data/generated/<year>/.
+
+Persistent trees grow using a deterministic candidate sequence; new building footprints remove overlapping trees. Balcony glazing, parked fleet density, playground paint and lamps vary by period under procedural rules. They do not assert exact historic placements or facade colors. No fabricated business names are used.
+
+The mayor's report for 2014, published by TrV-Gorod on 12 March 2015, documents landscaping of a forest square near Solnechnaya with paths, benches and lights. The exact footprint remains unlocated, so this is stored as an evidence-backed event rather than used to claim individual prop positions. See events.json and the source inventory.
+''')
+write('conflicting_evidence.md', '''# Conflicting evidence
+
+- **Solnechnaya 14**: municipal indexed 2008 and Moscow repair inventories report **1977**, as does OSM. Jkhdom and the user lead report **1978**. The dataset prefers 1977 with **inferred** confidence and preserves both source links. Direct original-document inspection is still needed.
+- **Solnechnaya 8**: indexed municipal 2013 and official repair inventories report **1976**; Tvoyadres reports **1977**. Prefer the municipal indexed record, retain inferred confidence. Both dates put the building before 1985.
+- **Solnechnaya 6**: the original user lead was 1977; OSM reports 1976. The original municipal row should be inspected before upgrading confidence.
+- A repair programme's scheduled year is not evidence that a facade renovation actually took place then. No such completion is asserted.
+- A building completion year does not establish its construction start year. Houses 10/12 do not receive invented 1985 construction stages.
+- Sandyfoto is excluded: its author explicitly identifies the city as Troitsk in Chelyabinsk oblast, not Moscow's Troitsk.
+
+Source links and access status: [source inventory](source_inventory.md), data/processed/evidence/sources.json and building-level notes in the dashboard.
+''')
+write('missing_data.md', '''# Missing data and next tasks
+
+1. Retrieve an original 1984 USGS scene ID and verify 1984-10-03, local coverage, spatial resolution, reuse terms and availability. Do not rely on an indexed title alone.
+2. Identify dated 1980s, 2000s and 2025 local photographs. Catalog per-image authorship, date ranges, camera locations, visible buildings, licenses and permitted uses.
+3. Inspect original municipal inventories rather than search snippets. Resolve years for houses 6/8/14 and architectural series for each major block.
+4. Establish construction start dates for towers completed 1986/1987, including whether they were construction sites in 1985.
+5. Survey Mapillary (token required) and KartaView coverage; find legally reusable street-level evidence. No credentials are configured.
+6. Obtain a freely licensed elevation raster and georeference aerials with CPU tools. Current relief is synthetic.
+7. Record renovations, original entrances, balcony patterns, garage sites, kiosk locations, road widths by era, forest boundaries and church proportions.
+8. Improve the civilian's facial and clothing detail, transitional start/stop/turn animation clips, vehicle silhouettes and vegetation. Current authored Idle/Walk/Run are functional; acceleration and turning use blends and root rotation.
+9. Validate recognizability with someone familiar with the street. No such review has occurred.
+''')
+write('licensing.md', '''# Licensing
+
+- Player: [Quaternius Man](https://poly.pizza/m/HMnuH5geEG), specifically listed CC0. Original GLB retained; local adaptation and preparation script included.
+- Geography: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Visible attribution in game and research dashboard. Preserve source and attribution with derivative databases.
+- Original procedural textures, mesh generation, interface and Web Audio synthesis contain no proprietary street-view material.
+- Historical documents are linked as references. No archival photograph or satellite pixels are redistributed. Their licenses remain unknown until individually verified.
+- Dependencies retain their npm package licenses. No claim is made to own external assets or geographical data.
+
+Full asset register: ASSET_LICENSES.md. Request provenance: data/raw/requests.jsonl and data/raw/osm/*.source.json.
+''')
+confidence = {c: sum(b['completed']['confidence'] == c for b in buildings) for c in ['verified', 'inferred', 'procedural', 'unknown']}
+write('reconstruction_confidence.md', f'''# Reconstruction confidence
+
+Construction date confidence counts: {confidence}.
+
+Confidence is stored per attribute: completion, construction start, demolition, floors, height, series, facade and historical presence each have their own evidence IDs and notes. A known completion date does not verify a historical facade.
+
+The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for the other attributes. Current generic facades, entrances, balconies, vegetation, furniture, vehicles, road paint and relief are procedural.
+
+Unknown-age objects are carried into earlier snapshots, with unknown historical presence. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
+''')
+character = json.loads((ROOT / 'assets/characters/player/runtime-report.json').read_text())
+write('character_assets.md', f'''# Character assets
+
+Integrated CC0 Quaternius civilian, {character['triangles']} triangles, {character['bones']} bones, authored {', '.join(character['clips'])} skeletal clips. Runtime scale is normalized to 1.75 m. Clothing is muted sweatshirt/trousers; source remains unchanged.
+
+The Blender pipeline welds imported flat-normal seams before subdivision, preserves weights and exports only locomotion clips. A browser-found seam defect was fixed and visually retested. Meshes are not constructed from visible primitive limbs.
+
+Animation loops use continuous weighted blending, gait synchronization and speed scaling. Smooth acceleration/deceleration covers start and stop; character root rotation covers turns. Dedicated authored start/stop/turn clips and higher realism remain future work. This limitation is not represented as a completed animation library.
+
+Far Space's controller, rig loader and camera were inspected read-only. No soldier or science-fiction assets were copied. See docs/far-space-analysis.md.
+''')
+perf = ROOT / 'reports/browser-results.json'
+if perf.exists():
+    p = json.loads(perf.read_text())
+    rows = '\n'.join('| '+s['name']+' | '+str(round(s['fps'], 1))+' | '+str(s['drawCalls'])+' | '+str(s['activeMeshes'])+' | '+str(round(s['triangles']))+' |' for s in p.get('samples', []))
+    switches = p.get('switches', [])
+    ranges = (f"Generation {min(s['generationMs'] for s in switches):.1f}–{max(s['generationMs'] for s in switches):.1f} ms; switch including 170 ms transition {min(s['totalMs'] for s in switches):.1f}–{max(s['totalMs'] for s in switches):.1f} ms." if switches else 'Switch benchmark incomplete.')
+    write('performance.md', f'''# Measured performance
+
+Date: {p.get('date')}. Environment: {json.dumps(p.get('environment', {}))}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims.
+
+Renderer: {json.dumps(p.get('diagnostics', {}).get('renderer', {}))}.
+
+Initial readiness (navigation through 30 rendered frames, local server): {p.get('initialReadyMs', 0):.1f} ms. This includes shader warmup; it is not an internet download benchmark.
+
+| View | Engine FPS sample | Draw calls incl. shadow pass | Active meshes | Scene triangles incl. instances |
+|---|---:|---:|---:|---:|
+{rows}
+
+{ranges}
+
+12-switch resource stability check is {'passed' if p.get('success') else 'not fully passed; inspect browser-results.json'}. JS heap sample if supported: {p.get('diagnostics', {}).get('memory')} bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: {p.get('lowQualityWallFps', 0):.1f}.
+
+Full measurements, resource counts and assertions: reports/browser-results.json. Reproduce with `npm run build && npm run qa`. Screenshots are saved in reports/screenshots/ and intentionally excluded from Git.
+''')
+else:
+    write('performance.md', '# Performance\n\nProduction browser benchmark has not run yet. Do not claim a measured frame rate. Run npm run build && npm run qa, then rerun this report generator.')
+print('Generated reports and 3 temporal footprint inventories:', counts)

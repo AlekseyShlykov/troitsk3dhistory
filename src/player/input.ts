@@ -1,0 +1,39 @@
+export class Input {
+  readonly keys=new Set<string>();
+  lookX=0; lookY=0; wheel=0; dragging=false; locked=false;
+  private lastX=0; private lastY=0;
+  constructor(readonly canvas: HTMLCanvasElement,private shortcut:(key: string)=>void) {
+    window.addEventListener('keydown',e=>{
+      if((e.target as HTMLElement)?.matches('input,select,textarea,button,a')) return;
+      if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+      this.keys.add(e.code);
+      if(!e.repeat) this.shortcut(e.code);
+    });
+    window.addEventListener('keyup',e=>this.keys.delete(e.code));
+    window.addEventListener('blur',()=>this.clear());
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.clear();});
+    document.addEventListener('pointerlockchange',()=>{this.locked=document.pointerLockElement===canvas;});
+    canvas.addEventListener('pointerdown',e=>{
+      if(e.button!==0&&e.button!==2) return;
+      this.dragging=true; this.lastX=e.clientX;this.lastY=e.clientY;
+      canvas.focus();canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('dblclick',()=>{canvas.requestPointerLock?.();});
+    window.addEventListener('pointerup',()=>{this.dragging=false;});
+    window.addEventListener('pointermove',e=>{
+      if(this.locked) {this.lookX+=e.movementX;this.lookY+=e.movementY;}
+      else if(this.dragging) {this.lookX+=e.clientX-this.lastX;this.lookY+=e.clientY-this.lastY;}
+      this.lastX=e.clientX;this.lastY=e.clientY;
+    });
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+    canvas.addEventListener('wheel',e=>{e.preventDefault();this.wheel+=e.deltaY;},{passive:false});
+  }
+  clear(){this.keys.clear();this.dragging=false;this.lookX=this.lookY=this.wheel=0;}
+  release(){document.exitPointerLock?.();this.clear();}
+  consumeLook(){const look=[this.lookX,this.lookY,this.wheel];this.lookX=this.lookY=this.wheel=0;return look;}
+  get movement(){
+    let x=Number(this.keys.has('KeyD')||this.keys.has('ArrowRight'))-Number(this.keys.has('KeyA')||this.keys.has('ArrowLeft'));
+    let z=Number(this.keys.has('KeyW')||this.keys.has('ArrowUp'))-Number(this.keys.has('KeyS')||this.keys.has('ArrowDown'));
+    const l=Math.hypot(x,z);if(l>1){x/=l;z/=l;}return {x,z,running:this.keys.has('ShiftLeft')||this.keys.has('ShiftRight')};
+  }
+}

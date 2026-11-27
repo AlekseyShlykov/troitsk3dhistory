@@ -1,0 +1,457 @@
+{
+  "date": "2026-11-27T11:05:17.977Z",
+  "url": "http://127.0.0.1:4173",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "Chrome headless, installed channel",
+  "checks": [
+    "Complete skinned human loaded",
+    "Character begins grounded on open terrain",
+    "Walking speed reaches 1.5 m/s",
+    "Walk skeletal animation plays",
+    "Camera heading remains independent during walking",
+    "Deceleration returns to idle",
+    "Running reaches 4 m/s with run animation",
+    "Diagonal movement stays normalized",
+    "Mouse orbit changes camera without turning the idle player",
+    "Mouse wheel adjusts orbit distance",
+    "Camera retracts before entering a building",
+    "Character stops at a real building footprint",
+    "Camera distance restores after obstruction",
+    "Location and camera preserved in 1985",
+    "Location and camera preserved in 2005",
+    "Location and camera preserved in 2025",
+    "Historical inventories differ in real geometry",
+    "A newly appearing building relocates the player safely",
+    "Safe relocation preserves player orientation",
+    "12 repeated switches preserve stable mesh, material, texture and skeleton counts",
+    "M opens the full map",
+    "R enables attribute confidence visualization",
+    "E opens a source-backed building inspector",
+    "Optional ambience can be enabled",
+    "Settings persist after reload",
+    "Independent research dashboard lists all buildings",
+    "Address catalog is searchable",
+    "Research selection exposes construction evidence",
+    "Research timeline filters historical presence",
+    "Research dashboard loads without Babylon.js",
+    "Timeline remains visible in a narrow viewport",
+    "No browser runtime or shader errors"
+  ],
+  "errors": [],
+  "samples": [
+    {
+      "name": "1985 initial",
+      "ready": true,
+      "year": 1985,
+      "position": [
+        -28.002999999999997,
+        26.015
+      ],
+      "y": -0.06977440707942428,
+      "heading": -0.28,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "walkFrame": 0
+      },
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 68,
+      "meshes": 189,
+      "materials": 49,
+      "textures": 27,
+      "activeMeshes": 101,
+      "triangles": 581369,
+      "drawCalls": 190,
+      "fps": 59.92808629626597,
+      "frames": 199,
+      "elapsed": 3.4835000000000016,
+      "switches": 0,
+      "switchMs": 0,
+      "generationMs": 329.79999999701977,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "1985",
+      "ready": true,
+      "year": 1985,
+      "position": [
+        -28.002999999999997,
+        26.015
+      ],
+      "y": -0.06977440707942428,
+      "heading": 2.4365659798009047,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 0.999999999999997,
+          "walk": 2.9518254971900567e-15,
+          "run": 4.760019898943374e-41
+        },
+        "walkFrame": 54.34415226105216
+      },
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 68,
+      "meshes": 189,
+      "materials": 49,
+      "textures": 27,
+      "activeMeshes": 101,
+      "triangles": 581369,
+      "drawCalls": 190,
+      "fps": 59.976009595804406,
+      "frames": 767,
+      "elapsed": 13.160000000007482,
+      "switches": 0,
+      "switchMs": 0,
+      "generationMs": 329.79999999701977,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.2,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "2005",
+      "ready": true,
+      "year": 2005,
+      "position": [
+        -28.002999999999997,
+        26.015
+      ],
+      "y": -0.06977440707942428,
+      "heading": 2.4365659798009047,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 1.9717459960318331e-22,
+          "run": 3.179574871789633e-48
+        },
+        "walkFrame": 10.746314645270104
+      },
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 74,
+      "meshes": 205,
+      "materials": 50,
+      "textures": 29,
+      "activeMeshes": 109,
+      "triangles": 596685,
+      "drawCalls": 198,
+      "fps": 59.95203836948332,
+      "frames": 821,
+      "elapsed": 14.19260000000153,
+      "switches": 1,
+      "switchMs": 452.69999999552965,
+      "generationMs": 281,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.2,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "2025",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        -28.002999999999997,
+        26.015
+      ],
+      "y": -0.06977440707942428,
+      "heading": 2.4365659798009047,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 1.2694898077918758e-29,
+          "run": 2.0471388814641876e-55
+        },
+        "walkFrame": 34.32595464523786
+      },
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 90,
+      "meshes": 244,
+      "materials": 57,
+      "textures": 35,
+      "activeMeshes": 113,
+      "triangles": 619926,
+      "drawCalls": 202,
+      "fps": 55.99104143368224,
+      "frames": 874,
+      "elapsed": 15.227500000000049,
+      "switches": 2,
+      "switchMs": 584.8999999985099,
+      "generationMs": 412.80000000447035,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.2,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "low quality",
+      "ready": true,
+      "year": 1985,
+      "position": [
+        -28.002999999999997,
+        26.015
+      ],
+      "y": -0.06977440707942428,
+      "heading": -0.28,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "walkFrame": 0
+      },
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 68,
+      "meshes": 189,
+      "materials": 49,
+      "textures": 27,
+      "activeMeshes": 101,
+      "triangles": 581369,
+      "drawCalls": 190,
+      "fps": 60.0120024006588,
+      "frames": 276,
+      "elapsed": 4.735300000004472,
+      "switches": 0,
+      "switchMs": 0,
+      "generationMs": 291.80000000447035,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "low",
+        "renderDistance": 500,
+        "shadows": false,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    }
+  ],
+  "switches": [
+    {
+      "year": 1985,
+      "totalMs": 359.1000000014901,
+      "generationMs": 187.20000000298023,
+      "meshes": 189,
+      "materials": 48,
+      "textures": 27
+    },
+    {
+      "year": 2005,
+      "totalMs": 348.40000000596046,
+      "generationMs": 176.29999999701977,
+      "meshes": 205,
+      "materials": 50,
+      "textures": 29
+    },
+    {
+      "year": 2025,
+      "totalMs": 401.20000000298023,
+      "generationMs": 227.60000000149012,
+      "meshes": 244,
+      "materials": 57,
+      "textures": 35
+    },
+    {
+      "year": 1985,
+      "totalMs": 666.3999999985099,
+      "generationMs": 494.20000000298023,
+      "meshes": 189,
+      "materials": 48,
+      "textures": 27
+    },
+    {
+      "year": 2005,
+      "totalMs": 415.20000000298023,
+      "generationMs": 242.79999999701977,
+      "meshes": 205,
+      "materials": 50,
+      "textures": 29
+    },
+    {
+      "year": 2025,
+      "totalMs": 539.1999999955297,
+      "generationMs": 359.8999999985099,
+      "meshes": 244,
+      "materials": 57,
+      "textures": 35
+    },
+    {
+      "year": 1985,
+      "totalMs": 369.29999999701977,
+      "generationMs": 193.79999999701977,
+      "meshes": 189,
+      "materials": 48,
+      "textures": 27
+    },
+    {
+      "year": 2005,
+      "totalMs": 388.6000000014901,
+      "generationMs": 209.5,
+      "meshes": 205,
+      "materials": 50,
+      "textures": 29
+    },
+    {
+      "year": 2025,
+      "totalMs": 483,
+      "generationMs": 308.09999999403954,
+      "meshes": 244,
+      "materials": 57,
+      "textures": 35
+    },
+    {
+      "year": 1985,
+      "totalMs": 362.19999999552965,
+      "generationMs": 189.69999999552965,
+      "meshes": 189,
+      "materials": 48,
+      "textures": 27
+    },
+    {
+      "year": 2005,
+      "totalMs": 356.6000000014901,
+      "generationMs": 185.09999999403954,
+      "meshes": 205,
+      "materials": 50,
+      "textures": 29
+    },
+    {
+      "year": 2025,
+      "totalMs": 378.8999999985099,
+      "generationMs": 207.10000000149012,
+      "meshes": 244,
+      "materials": 57,
+      "textures": 35
+    }
+  ],
+  "environment": {
+    "platform": "darwin",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "chrome": "158.0.8127.37"
+  },
+  "initialReadyMs": 1750.4563819999998,
+  "diagnostics": {
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "memory": 40278029
+  },
+  "lowQualityWallFps": 61.04670508613232,
+  "success": true
+}

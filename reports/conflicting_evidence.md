@@ -1,0 +1,10 @@
+# Conflicting evidence
+
+- **Solnechnaya 14**: municipal indexed 2008 and Moscow repair inventories report **1977**, as does OSM. Jkhdom and the user lead report **1978**. The dataset prefers 1977 with **inferred** confidence and preserves both source links. Direct original-document inspection is still needed.
+- **Solnechnaya 8**: indexed municipal 2013 and official repair inventories report **1976**; Tvoyadres reports **1977**. Prefer the municipal indexed record, retain inferred confidence. Both dates put the building before 1985.
+- **Solnechnaya 6**: the original user lead was 1977; OSM reports 1976. The original municipal row should be inspected before upgrading confidence.
+- A repair programme's scheduled year is not evidence that a facade renovation actually took place then. No such completion is asserted.
+- A building completion year does not establish its construction start year. Houses 10/12 do not receive invented 1985 construction stages.
+- Sandyfoto is excluded: its author explicitly identifies the city as Troitsk in Chelyabinsk oblast, not Moscow's Troitsk.
+
+Source links and access status: [source inventory](source_inventory.md), data/processed/evidence/sources.json and building-level notes in the dashboard.

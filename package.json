@@ -1,0 +1,28 @@
+{
+  "name": "solnechnaya-through-time",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "data:collect": "python3 scripts/collectors/osm.py",
+    "data:build": "python3 scripts/geospatial/build.py",
+    "reports": "python3 scripts/generators/reports.py",
+    "qa": "node scripts/validation/browser.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.26.0",
+    "@babylonjs/loaders": "8.26.0",
+    "earcut": "3.0.2"
+  },
+  "devDependencies": {
+    "@types/earcut": "3.0.0",
+    "@playwright/test": "1.56.1",
+    "typescript": "5.9.3",
+    "vite": "7.1.9",
+    "vitest": "3.2.4"
+  }
+}
