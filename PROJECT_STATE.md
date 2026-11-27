@@ -26,4 +26,6 @@ Primary parish history establishes church construction from 2011 and 2017 consec
 
 Milestones 0–2 are playable and validated; later milestones have functional foundations. Historical/photo accuracy, measured elevation, per-building facade matching and recognizability review remain unfinished. Do not call the entire reconstruction complete. Continue from TODO.md, reports/missing_data.md and docs/source-access.md; preserve the tested game while adding evidence.
 
-Final housekeeping: rebuild after the address-plate orientation correction, review its screenshot, generate fresh reports and save the Git checkpoint. No automatic continuation service has been configured.
+Implementation checkpoint: **01de70c** (`Implement playable Solnechnaya historical walking prototype`). Final production build and corrected address-plate screenshot were reviewed. The game and independent atlas also loaded successfully under `/solnechnaya/`, a GitHub Pages-style subpath, with 90 inventory rows, 14 evidence sources and no runtime/HTTP errors. Reports were regenerated and data determinism rechecked. The GitHub Actions workflow uses revisions from the current official Vite Pages guide; it has not run on GitHub because no remote is configured.
+
+The local development server is stopped at handoff; restart with `npm run dev`. No automatic continuation service has been configured. Screenshots are preserved locally but excluded from Git; the original/derived assets, benchmark JSON, data, scripts and reports are committed.

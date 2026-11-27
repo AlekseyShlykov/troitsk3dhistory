@@ -12,7 +12,7 @@
 - [x] Test movement, animation, collisions, relocation, switching, deterministic generation, and production build.
 - [x] Capture comparable screenshots and actual benchmark data, including entrances and courtyards.
 - [x] Prepare GitHub Pages workflow and README.
-- [ ] Commit the final checkpoint after the last build and visual review.
+- [x] Commit the final checkpoint after the last build and visual review.
 
 ## Next historical and visual improvements
 
