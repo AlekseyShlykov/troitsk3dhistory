@@ -2,6 +2,7 @@ import { inPolygon } from '../world/math';
 import { confidenceColors } from '../world/confidence';
 import type { Building, Elevation, Point, WorldData, Year } from '../world/types';
 import { roadsAt, landAt } from '../timeline/environment';
+import {courtsAt} from '../environment/courts';
 import {isPedestrian,isUnpaved} from '../environment/surfaces';
 
 // Canvas2D only; no map tiles, runtime API key, or backend required.
@@ -46,6 +47,7 @@ export class MapView {
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
       ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
     }
+    for(const court of courtsAt(this.data,this.year)){ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText('Хоккей',c[0],c[1]);}}
     for(const building of buildings) {
       ctx.beginPath();building.footprint.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();
       ctx.fillStyle=this.selected===building.id?'#f2c475':this.research?confidenceColors[building.completed.confidence]:'#b6baab';ctx.fill();

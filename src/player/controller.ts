@@ -8,12 +8,14 @@ import { Input } from './input';
 import { Locomotion } from './animation';
 import { damp } from '../world/math';
 import type { Point } from '../world/types';
+import { Bicycle } from './bicycle';
 import { movementConfig } from './config';
 
 export { movementConfig } from './config';
 export class Player {
   readonly root:TransformNode;
   animation!:Locomotion;
+  riding=false;private bicycle!:Bicycle;
   speed=0; heading=0; verticalSpeed=0;grounded=true;
   private vx=0;private vz=0;
   constructor(private scene:Scene,readonly collision:CollisionWorld,private heightAt:(x:number,z:number)=>number) {
@@ -38,8 +40,12 @@ export class Player {
       if(!g) throw new Error(`Missing ${name} animation`);return g;
     };
     this.animation=new Locomotion(clip('Idle'),clip('Walk'),clip('Run'));
-    return container.meshes;
+    this.bicycle=new Bicycle(this.scene,this.root,container.transformNodes);
+    this.scene.onBeforeRenderObservable.add(()=>{if(this.riding)this.bicycle.pose();});
+    return [...container.meshes,...this.bicycle.meshes];
   }
+  toggleBike(){this.riding=!this.riding;this.bicycle.enabled=this.riding;this.animation.setRiding(this.riding);this.vx=this.vz=this.speed=0;}
+  get bikeDebug(){return this.bicycle.debug;}
   teleport(p:Point){
     const safe=this.collision.safePosition(p);
     this.root.position.set(safe[0],this.heightAt(...safe),safe[1]);
@@ -47,7 +53,7 @@ export class Player {
   }
   update(dt:number,input:Input,yaw:number,enabled=true) {
     const m=enabled?input.movement:{x:0,z:0,turn:0,running:false};
-    const speed=m.running?movementConfig.runSpeed:movementConfig.walkSpeed;
+    const speed=this.riding?movementConfig.bikeSpeed:m.running?movementConfig.runSpeed:movementConfig.walkSpeed;
     const tx=(Math.sin(yaw)*m.z+Math.cos(yaw)*m.x)*speed;
     const tz=(Math.cos(yaw)*m.z-Math.sin(yaw)*m.x)*speed;
     const rate=(m.x||m.z)?movementConfig.acceleration:movementConfig.deceleration;
@@ -69,7 +75,8 @@ export class Player {
       this.heading=yaw;
       this.root.rotation.y=this.heading;
     }
-    this.animation?.update(actualSpeed,dt,m.z<0,m.running);
+    if(this.riding)this.bicycle.advance(actualSpeed*dt*(m.z<0?-1:1));
+    else this.animation?.update(actualSpeed,dt,m.z<0,m.running);
   }
   get position():Point {return [this.root.position.x,this.root.position.z];}
 }

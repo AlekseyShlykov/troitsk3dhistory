@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "vitest run",
+    "test": "vitest run && node --test server/validation.mjs",
     "data:collect": "python3 scripts/collectors/osm.py",
     "data:build": "python3 scripts/geospatial/build.py",
     "reports": "python3 scripts/generators/reports.py",
-    "qa": "node scripts/validation/browser.mjs"
+    "qa": "node scripts/validation/browser.mjs",
+    "comments:serve": "node server/comments.mjs",
+    "qa:features": "node scripts/validation/features.mjs"
   },
   "dependencies": {
     "@babylonjs/core": "8.26.0",
@@ -24,5 +26,8 @@
     "typescript": "5.9.3",
     "vite": "7.1.9",
     "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

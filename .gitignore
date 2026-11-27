@@ -9,4 +9,7 @@ data/raw/photographs/*
 !**/.gitkeep
 reports/screenshots/
 __pycache__/
+.local/
+.env.local
+.env.*.local
 *.pyc

@@ -348,5 +348,55 @@
     "status": "Metadata checked; visual reference, no exact historical path confirmation",
     "notes": "User-suggested reference. Official documentation gives 30m Web Mercator pixels for 1984–2014; pre-1999 missing pixels may be temporally interpolated. Does not resolve individual 1–2m footpaths or entrance aprons. Annual composite is not a dated single aerial exposure.",
     "accessed": "2026-11-27"
+  },
+  {
+    "id": "troitsk-plan-2002",
+    "title": "Троицку — 25! 1977–2002 · схематичный план города",
+    "url": "https://xn----ftbnafed0afniox8a.xn--p1ai/wiki/436/",
+    "kind": "dated town plan",
+    "license": "Reference viewing only; raster not redistributed",
+    "status": "inspected",
+    "accessed": "2026-11-27",
+    "notes": "Anniversary 2002 date is printed in the image. Public catalogue posted 2013-03-04. Schematic plan supports named street corridors, not exact widths or individual footpaths. Three-year continuity to 2005 is inferred. No plan pixels distributed."
+  },
+  {
+    "id": "hockey-solnechnaya-2024",
+    "title": "Городской ритм №3(975), 24 января 2024 · Хоккейная коробка, Солнечная 4",
+    "url": "https://xn--h1aafjecekgm2au.xn--80adxhks/wp-content/uploads/2024/01/%D0%B3%D1%80%E2%84%963.pdf",
+    "kind": "local newspaper",
+    "license": "Reference viewing only; raster not redistributed",
+    "status": "inspected",
+    "accessed": "2026-11-27",
+    "notes": "Event listing on page 7 explicitly names Солнечная, 4. This proves a nearby 2024 use, not a construction year."
+  },
+  {
+    "id": "hockey-map-panorama-2025",
+    "title": "Хоккейная коробка у Солнечной 4 · карта и панорама 2025",
+    "url": "https://yandex.com/maps/org/khokkeynaya_korobka/109708056468/",
+    "kind": "map and panorama",
+    "license": "Reference viewing only; raster not redistributed",
+    "status": "inspected",
+    "accessed": "2026-11-27",
+    "notes": "Map POI 37.294086,55.467361. Public 2025 panorama from 37.293658,55.467037 towards 55° shows white boards, blue posts/upper enclosure behind the two low service buildings. Heights, gate, goals and summer surface inferred, unseen sides simplified."
+  },
+  {
+    "id": "osm-hockey-footprint",
+    "title": "OpenStreetMap way 116967649 · sports pitch footprint",
+    "url": "https://www.openstreetmap.org/way/116967649",
+    "kind": "geography",
+    "license": "ODbL-1.0",
+    "status": "inspected",
+    "accessed": "2026-11-27",
+    "notes": "Official public map API, way version 2 dated 2023-11-11. Edit timestamp is not construction. Current node coordinates interpreted for 2025 after comparison with the Yandex map; no 1985/2005 presence inferred."
+  },
+  {
+    "id": "context-panorama-2025",
+    "title": "Дополнительный обзор низкой застройки · Яндекс, 2025",
+    "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.287600%2C55.470100&panorama%5Bdirection%5D=270%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.289736%2C55.470316&z=18",
+    "kind": "panorama reference",
+    "license": "Reference viewing only; raster not redistributed",
+    "status": "inspected",
+    "accessed": "2026-11-27",
+    "notes": "Observed one-storey garage rows behind two-storey street-front commercial volumes at Cherenkova; detailed inner garage elevations occluded. At 37.293658,55.467037 direction 55°, Centralnaya 30A is a one-storey service building, with high glass-block windows, pale walls and flat roof. Dimensions estimated. At 37.295562,55.469639 direction 90°, Sirenevy 7 has two brick storeys. Views west and from 37.295758,55.470157 partly obscure the kindergarten with mature birches; its two-storey profile remains an interpretation. Four inferred birch placements were added at this frontage."
   }
 ]

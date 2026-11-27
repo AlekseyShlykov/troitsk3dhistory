@@ -6,7 +6,7 @@ export class Input {
   constructor(readonly canvas: HTMLCanvasElement,private shortcut:(key: string)=>void) {
     window.addEventListener('keydown',e=>{
       if((e.target as HTMLElement)?.matches('input,select,textarea')||document.querySelector('dialog[open]')) return;
-      if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+      if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','KeyX'].includes(e.code)) e.preventDefault();
       this.keys.add(e.code);
       if(!e.repeat) this.shortcut(e.code);
     });

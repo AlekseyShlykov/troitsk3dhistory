@@ -62,7 +62,7 @@ describe('positive period-specific landscape evidence',()=>{
     const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
     expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
     expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
-    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.includes('municipal-2004')))).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>['municipal-2004','troitsk-plan-2002'].includes(id))))).toBe(true);
   });
   it('keeps the years different and preserves unknown historical footpath coverage',()=>{
     expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);

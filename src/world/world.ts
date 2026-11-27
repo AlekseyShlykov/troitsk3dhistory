@@ -13,6 +13,7 @@ import { snapshot, stageAt } from '../timeline/snapshot';
 import type { Building, Confidence, Settings, WorldData, Year } from './types';
 import { confidenceColors } from './confidence';
 import { roadsAt, landAt } from '../timeline/environment';
+import {courtsAt,courtSurface,courtRamp,hockeyCourt} from '../environment/courts';
 import { buildingProfile } from '../buildings/profile';
 import { entranceSurface } from '../buildings/entrance';
 
@@ -40,7 +41,7 @@ export class World {
       plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
       rail:year===2025?loggiaCladding(this.scene):material(this.scene,'balcony-rail','#b1afa0'),balconyGlass:material(this.scene,'balcony-glass','#718080'),
       door:material(this.scene,'entrance-door',year===1985?'#49645b':'#4f625c'),
-      entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
+      rinkBlue:material(this.scene,'rink-blue','#3678b9'),entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
       entryBrick:entranceBrick(this.scene),
       utilityWhite:noiseMaterial(this.scene,'utility-white-brick','#d0d1c8',1),bin:material(this.scene,'green-wheelie-bin','#3d6b43'),
       bark:noiseMaterial(this.scene,'rough-bark','#645b46',1),birch:noiseMaterial(this.scene,'birch-bark','#c7c9b6',1),
@@ -70,6 +71,7 @@ export class World {
       // Sidewalks are separate, dated OSM ways or manual observations. Never
       // invent a parallel footway on both sides of every vehicular road.
     }
+    for(const court of courtsAt(this.data,year)){const q=courtSurface(court.points),ramp=courtRamp(court.points);this.surfaces.push(q,ramp);addRoad(surfaceMesh(this.scene,court.id,[q],mats.asphalt,true),mats.asphalt);addRoad(surfaceMesh(this.scene,court.id+'-approach',[ramp],mats.asphalt,true),mats.asphalt);}
     for(const [mat,meshes] of roadGroups) {
       const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,true);
       if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(merged);}
@@ -95,6 +97,7 @@ export class World {
       }
       this.collision.colliders.push({id:b.id,polygon:b.footprint,bottom:Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4,top:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+height+2});
     }
+    for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision);
     vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision);
     streetFurniture(this.data,year,batches,mats,this.collision);
     batches.finish();

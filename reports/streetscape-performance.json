@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27T17:09:46.948Z",
+  "date": "2026-11-27T21:01:19.994Z",
   "url": "http://127.0.0.1:4173",
   "environment": {
     "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
@@ -30,9 +30,16 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 140.6480095374584,
+        "idleFrame": 137.58800953656436,
         "walkFrame": 0,
         "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 25,
+        "phase": 0,
+        "wheelAngle": 0
       },
       "coverage": {
         "roads": 6,
@@ -49,18 +56,18 @@
         "obstruction": null
       },
       "buildings": 68,
-      "meshes": 213,
-      "materials": 72,
-      "textures": 44,
-      "activeMeshes": 121,
-      "triangles": 1552059,
-      "drawCalls": 330,
-      "fps": 45.59963520353804,
-      "frames": 304,
-      "elapsed": 6.612199999988087,
+      "meshes": 218,
+      "materials": 95,
+      "textures": 45,
+      "activeMeshes": 122,
+      "triangles": 1554079,
+      "drawCalls": 124,
+      "fps": 52.539404553415025,
+      "frames": 337,
+      "elapsed": 6.534399999991054,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 528.3999999910593,
+      "generationMs": 582.7000000029802,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -78,7 +85,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 46.18458051158153
+      "wallFps": 52.409191380233345
     },
     {
       "ready": true,
@@ -98,12 +105,19 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 22.530028610229465,
+        "idleFrame": 22.986028609871823,
         "walkFrame": 0,
         "runFrame": 0
       },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 25,
+        "phase": 0,
+        "wheelAngle": 0
+      },
       "coverage": {
-        "roads": 1,
+        "roads": 7,
         "footways": 0,
         "forests": 3
       },
@@ -117,18 +131,18 @@
         "obstruction": null
       },
       "buildings": 74,
-      "meshes": 254,
-      "materials": 75,
-      "textures": 48,
-      "activeMeshes": 151,
-      "triangles": 1393313,
-      "drawCalls": 150,
-      "fps": 47.37091425886811,
-      "frames": 588,
-      "elapsed": 12.582699999988076,
+      "meshes": 259,
+      "materials": 98,
+      "textures": 49,
+      "activeMeshes": 152,
+      "triangles": 1396729,
+      "drawCalls": 405,
+      "fps": 54.44646098003619,
+      "frames": 655,
+      "elapsed": 12.538299999997022,
       "switches": 1,
-      "switchMs": 544.4000000059605,
-      "generationMs": 373.1000000089407,
+      "switchMs": 596.0999999940395,
+      "generationMs": 410.80000001192093,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -146,7 +160,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 48.46556527645303
+      "wallFps": 54.161123181072725
     },
     {
       "ready": true,
@@ -166,13 +180,20 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 181.3220381471515,
+        "idleFrame": 182.9960381466151,
         "walkFrame": 0,
         "runFrame": 0
       },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 25,
+        "phase": 0,
+        "wheelAngle": 0
+      },
       "coverage": {
-        "roads": 169,
-        "footways": 70,
+        "roads": 170,
+        "footways": 71,
         "forests": 8
       },
       "elevation": 197.21072420000002,
@@ -185,18 +206,18 @@
         "obstruction": null
       },
       "buildings": 92,
-      "meshes": 339,
-      "materials": 90,
-      "textures": 59,
-      "activeMeshes": 189,
-      "triangles": 1449938,
-      "drawCalls": 586,
-      "fps": 45.099218280014355,
-      "frames": 854,
-      "elapsed": 18.54770000000293,
+      "meshes": 354,
+      "materials": 113,
+      "textures": 60,
+      "activeMeshes": 190,
+      "triangles": 1467990,
+      "drawCalls": 258,
+      "fps": 51.020408163265095,
+      "frames": 954,
+      "elapsed": 18.519399999991055,
       "switches": 2,
-      "switchMs": 994.7999999970198,
-      "generationMs": 821,
+      "switchMs": 1019,
+      "generationMs": 839.7999999970198,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -214,16 +235,16 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 45.701586618336506
+      "wallFps": 50.93055425391374
     }
   ],
-  "initialReadyMs": 2047.976272,
+  "initialReadyMs": 2055.7077289999997,
   "diagnostics": {
     "renderer": {
       "vendor": "Google Inc. (Intel)",
       "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     },
-    "memory": 84230161
+    "memory": 70007839
   }
 }

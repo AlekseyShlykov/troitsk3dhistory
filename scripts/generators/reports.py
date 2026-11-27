@@ -1,11 +1,33 @@
 """Generate inventories, temporal footprint maps, and honest coverage reports."""
 import json
+import csv
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 data = json.loads((ROOT / 'public/data/world.json').read_text())
 buildings = data['buildings']
 folder = ROOT / 'reports'
 folder.mkdir(exist_ok=True)
+
+# Inventory every building while keeping panorama coverage separate from metrics.
+with (folder/'height_audit.csv').open('w', newline='') as stream:
+    writer=csv.writer(stream)
+    writer.writerow(['id','address','storeys','model_height_m','floor_confidence','height_confidence','review_status','evidence_urls'])
+    sources={s['id']:s['url'] for s in data['evidence']}
+    for building in buildings:
+        ids=set(building['floors']['evidence']+building['height']['evidence'])
+        for key in ['appearance','entrances','lowRise']:
+            ids.update(building.get(key,{}).get('evidence',[]))
+        if building['kind']=='garages' and 'context-panorama-2025' in ids:
+            status='Garage group observed; inner volumes occluded; dimensions inferred'
+        elif 'context-panorama-2025' in ids:
+            status='Context view reviewed; dimensions inferred; check attribute notes for obstruction'
+        elif 'panorama-2025' in ids:
+            status='Panorama appearance references reviewed; metric heights inferred'
+        elif building['floors']['confidence']=='procedural':
+            status='Floor fallback: still needs a readable panorama or measured source'
+        else:
+            status='Attributed floor count; full panorama elevation review incomplete'
+        writer.writerow([building['id'],building['address'],building['floors']['value'],building['height']['value'],building['floors']['confidence'],building['height']['confidence'],status,';'.join(sources[i] for i in sorted(ids) if i in sources)])
 
 
 def write(name, body):
@@ -78,7 +100,7 @@ write('data_coverage.md', f'''# Data coverage
 
 Baseline: {data['meta']['osmSnapshot']}. Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. The 2025 set selects historical versions of surviving current way IDs and a woodland multipolygon; it is not a complete survey of deleted/unmapped features.
 
-Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 and the west entrance frontage of 14 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0. Twenty-one added 2025 observed corridor/entrance lines supplement the 148 OSM roads. Raised cross-sections and concrete curbs are inferred from panorama observations. Esri Wayback release 2025-12-18 contains local 2024-09-17 imagery, not a 2025 capture. Google Earth Timelapse 1985/2005 was inspected as a broad woodland/urban-pattern cross-check, without unsupported individual path/building-date inference.
+Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 and the west entrance frontage of 14 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0. Twenty-two added 2025 observed corridor/entrance lines supplement the 148 OSM roads, including the rink approach. The 2005 layer now contains seven lines: named street corridors and a southern connection inferred from the printed 2002 town plan, with three-year continuity explicitly uncertain. Individual 2005 pedestrian alignments remain unresolved. Raised cross-sections and concrete curbs are inferred from panorama observations. Esri Wayback release 2025-12-18 contains local 2024-09-17 imagery, not a 2025 capture. Google Earth Timelapse 1985/2005 was inspected as a broad woodland/urban-pattern cross-check, without unsupported individual path/building-date inference.
 ''')
 write('historical_changes.md', f'''# Historical changes
 
@@ -92,7 +114,7 @@ write('historical_changes.md', f'''# Historical changes
 
 Total generated building inventory: {counts}. Machine-readable inventories and footprint maps live in data/generated/<year>/.
 
-Woodland changes use separate 1985/2005 reviewed Landsat masks and dated 2025 OSM geometry, including the large multipolygon. Trees are sampled only inside the selected woodland, excluding holes, roads and active buildings. Tree ages are not reduced simply because the date is earlier. Forest tree positions, species and heights remain procedural. The separate 46 photographic tree placements are 2025-only inferences; six dated 2025 observed objects supplement the procedural background furniture and vehicles.
+Woodland changes use separate 1985/2005 reviewed Landsat masks and dated 2025 OSM geometry, including the large multipolygon. Trees are sampled only inside the selected woodland, excluding holes, roads and active buildings. Tree ages are not reduced simply because the date is earlier. Forest tree positions, species and heights remain procedural. The separate 50 photographic tree placements are 2025-only inferences; six dated 2025 observed objects supplement the procedural background furniture and vehicles.
 
 Roads and footways require positive year-specific evidence; modern cycleways and automatic sidewalks are not backdated. The sparse 1985/2005 network is partial coverage, not a claim that omitted paths did not exist. See landscape_evidence.md and generated per-year roads.geojson/woodland.geojson.
 
@@ -116,7 +138,7 @@ write('missing_data.md', '''# Missing data and next tasks
 2. Identify dated 1980s, 2000s and 2025 local photographs. Catalog per-image authorship, date ranges, camera locations, visible buildings, licenses and permitted uses.
 3. Inspect original municipal inventories rather than search snippets. Resolve years for houses 6/8/14 and architectural series for each major block.
 4. Establish construction start dates for towers completed 1986/1987, including whether they were construction sites in 1985.
-5. Obtain reusable detailed dated 2005 aerial/plan evidence for courtyard and pedestrian routes. Google Earth has a public 2005 mosaic, but its terms prohibit reconstructing 3D models or similar content from its output; it is linked only, never digitised. The municipal 2004 report confirms a lit forest pedestrian connection from Sirenevy Boulevard to Solnechnaya, with exact alignment still unknown. Landsat 30 m confirms woodland but cannot resolve footpaths. Unconfirmed lines are hidden. The 1985 paths use a 1984 reference with explicit one-year uncertainty.
+5. The 2002 anniversary town plan now supplies the main 2005 street network, with schematic geometry and a three-year date uncertainty. Obtain more detailed dated evidence for courtyard and pedestrian routes. Google Earth has a public 2005 mosaic, but its terms prohibit reconstructing 3D models or similar content from its output; it is linked only, never digitised. The municipal 2004 report confirms a lit forest pedestrian connection from Sirenevy Boulevard to Solnechnaya, with exact alignment still unknown. Landsat 30 m confirms woodland but cannot resolve footpaths. Unconfirmed lines are hidden. The 1985 paths use a 1984 reference with explicit one-year uncertainty.
 6. Survey-grade ground elevations and period-specific earthworks remain unavailable. Bare-earth FABDEM is integrated, with ~30 m source resolution; SRTM comparison shows larger local building/canopy artifacts; it is not centimetre-accurate street surveying.
 7. Obtain address-specific vertical sections: current panel floor pitch 2.80 m and II-68-family tower pitch 2.70 m, plinth and rooftop dimensions are estimates. Clear ceilings II-57 (2.64 m) / II-68 (2.48 m) are kept separate. Record renovation dates, exact entrance positions, balcony layouts and church proportions. Current 2025 volumes use panorama reference and passport counts, not an exact photographic reconstruction.
 8. Improve the civilian's facial and clothing detail, transitional start/stop/turn animation clips, vehicle silhouettes and vegetation. Current authored Idle/Walk/Run are functional; acceleration and turning use blends and root rotation.
@@ -203,4 +225,26 @@ Date: {final['date']}. Same 1440×900, medium/shadows/.6 vegetation on {json.dum
 
 The full acceptance run above is retained with its different contention conditions. Forest crown simplification reduces the dense scene from 2.8–3.3 million to 1.39–1.55 million inventory triangles without reducing tree count. GPU memory is not measured. Reproduce with `node scripts/validation/performance.mjs`; raw result: reports/streetscape-performance.json.
 """)
+features_path=folder/'features-results.json'
+performance_path=folder/'streetscape-performance.json'
+if features_path.exists() and performance_path.exists():
+    feature_checks=json.loads(features_path.read_text())
+    measured=json.loads(performance_path.read_text())
+    environment=measured['environment']
+    rows='\n'.join(f"| {s['year']} | {s['wallFps']:.1f} | {s['generationMs']:.0f} | {s['triangles']:,} |" for s in measured['samples'])
+    with (folder/'performance.md').open('a') as stream:
+        stream.write(f'''
+
+## Bicycle, shared comments and rink measurement
+
+Latest focused sample: {measured['date']}. Native Chrome {environment['chrome']}, 1440 × 900, medium quality, shadows on and vegetation .6; {environment['cpu']}, {environment['memoryGiB']} GiB RAM, Iris Plus 655 / ANGLE Metal on macOS. The final run followed completion of builds and browser QA.
+
+| Period | Wall FPS (4 s) | Generation ms | Inventory triangles |
+|---|---:|---:|---:|
+{rows}
+
+Feature browser checks: {len(feature_checks['checks'])}, errors: {len(feature_checks['errors'])}; date {feature_checks['date']}. Measured bicycle speed: {feature_checks['measurements']['bikeSpeedKmh']:.4f} km/h. Two isolated visitor contexts share an in-memory test API, leaving user comments untouched. Walking after dismount, rear-camera turning, shared replies, draft retention, timeline continuity and grounded rink entry are covered.
+
+FPS samples are standing reference views; they are not worst-case guarantees for every riding angle or courtyard. GPU memory is not measured. Raw records: streetscape-performance.json and features-results.json. Reproduce with `node scripts/validation/performance.mjs` and `npm run qa:features`.
+''')
 print('Generated reports and 3 temporal footprint inventories:', counts)

@@ -792,6 +792,74 @@
         "panorama-2025"
       ],
       "note": "Birch grove visible north of utilities; representative trunks positioned approximately, not a tree inventory."
+    },
+    {
+      "id": "observed-sirenevy9-birch-0",
+      "position": [
+        209,
+        109
+      ],
+      "height": 12,
+      "species": "birch",
+      "crownRadius": 2.8,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "context-panorama-2025"
+      ],
+      "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+      "from": 2025
+    },
+    {
+      "id": "observed-sirenevy9-birch-1",
+      "position": [
+        207,
+        118
+      ],
+      "height": 14,
+      "species": "birch",
+      "crownRadius": 2.8,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "context-panorama-2025"
+      ],
+      "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+      "from": 2025
+    },
+    {
+      "id": "observed-sirenevy9-birch-2",
+      "position": [
+        208,
+        127
+      ],
+      "height": 13,
+      "species": "birch",
+      "crownRadius": 2.8,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "context-panorama-2025"
+      ],
+      "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+      "from": 2025
+    },
+    {
+      "id": "observed-sirenevy9-birch-3",
+      "position": [
+        214,
+        136
+      ],
+      "height": 12,
+      "species": "birch",
+      "crownRadius": 2.8,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "context-panorama-2025"
+      ],
+      "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+      "from": 2025
     }
   ],
   "objects": [
@@ -1803,7 +1871,106 @@
         }
       ],
       "geometryNote": "Visible 2025 paved corridor; coordinates and width estimated against OSM facades and panorama ground references. Only the short visible access is interpreted; hidden branches are not generated."
+    },
+    {
+      "id": "observed-hockey-approach",
+      "name": "Подход к хоккейной коробке",
+      "kind": "footway",
+      "width": 3,
+      "points": [
+        [
+          98.313,
+          -174.0
+        ],
+        [
+          98,
+          -153
+        ],
+        [
+          109,
+          -145
+        ],
+        [
+          118.5,
+          -154.5
+        ]
+      ],
+      "surface": "asphalt",
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "hockey-map-panorama-2025"
+          ],
+          "note": "Paved approach visible between low service volumes and white rink boards. Ground trace estimated from the public panorama; no backdating. Terminal 6 m slope to the flat court is a terrain-conditioning estimate, not a measured ramp."
+        }
+      ]
+    },
+    {
+      "id": "historical-2005-south-junction",
+      "name": "Соединение Солнечной с Физической · план 2002",
+      "kind": "residential",
+      "width": 6.5,
+      "points": [
+        [
+          76.53,
+          -284.967
+        ],
+        [
+          143.583,
+          -311.873
+        ],
+        [
+          180.851,
+          -323.127
+        ]
+      ],
+      "surface": "asphalt",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "note": "Schematic 2002 connection carried to 2005. Approximate centreline and width; modern roundabout geometry is not projected backwards."
+        }
+      ]
     }
   ],
-  "removed_ids": []
+  "removed_ids": [],
+  "courts": [
+    {
+      "id": "hockey-solnechnaya-4",
+      "name": "Хоккейная коробка · Солнечная, 4",
+      "points": [
+        [
+          100.333,
+          -130.266
+        ],
+        [
+          119.636,
+          -108.392
+        ],
+        [
+          163.826,
+          -147.398
+        ],
+        [
+          144.517,
+          -169.272
+        ]
+      ],
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "osm-hockey-footprint",
+        "hockey-solnechnaya-2024",
+        "hockey-map-panorama-2025"
+      ],
+      "note": "Approximately 59 × 29 m from the mapped footprint. 2025 white boards/blue enclosure observed; 1.1 m board height, 3.4 m fence top, rounded corners, gate and goals estimated. Summer scene, no ice. No 1985/2005 presence claimed.",
+      "from": 2025
+    }
+  ]
 }

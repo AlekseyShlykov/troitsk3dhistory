@@ -31,7 +31,7 @@ export interface Building {
   appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[]}>;
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
-  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed'}>;
+  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed'}>;
 }
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
@@ -46,6 +46,7 @@ export interface WorldData {
   environment?: {
     trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise';position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
+    courts?: {id:string;name:string;points:Point[];from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
   };
 }

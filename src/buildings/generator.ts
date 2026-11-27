@@ -145,6 +145,9 @@ function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:B
       const y=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
       if(nx<-.5)for(const f of [.23,.55,.83])batch.add('pavilion-shopfront','box',m.balconyGlass,new Vector3(a[0]+(p[0]-a[0])*f+nx*.03,base+1.45,a[1]+(p[1]-a[1])*f+nz*.03),new Vector3(f===.55?1.1:1.5,f===.55?2.4:1.3,.06),y);
     }
+  } else if(spec.kind==='garage') {
+    const lengths=points.map((a,i)=>Math.hypot(points[(i+1)%points.length][0]-a[0],points[(i+1)%points.length][1]-a[1]));
+    for(let i=0;i<points.length;i++){if(lengths[i]<Math.max(...lengths)*.7)continue;const a=points[i],b=points[(i+1)%points.length],n=Math.max(1,Math.round(lengths[i]/3.2)),yaw=Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2;for(let j=0;j<n;j++){const f=(j+.5)/n;batch.add('garage-row-doors','box',m.entryGray,new Vector3(a[0]+(b[0]-a[0])*f,base+1.15,a[1]+(b[1]-a[1])*f),new Vector3(lengths[i]/n-.18,2.15,.09),yaw);}}
   } else if(spec.kind==='ventilation') {
     batch.add('ventilation-cap','box',roof,new Vector3(...[c[0],base+height,c[1]]),new Vector3(length+.3,.12,5.8),yaw);
     for(const side of [-1,1]) {

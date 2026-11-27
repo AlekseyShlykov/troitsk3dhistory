@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-27T20:58:28.661Z",
+  "checks": [
+    "X mounts a visible bicycle",
+    "Bicycle reaches 25 km/h",
+    "Rider pedals and wheels rotate",
+    "A/D rear camera behavior is preserved on the bike",
+    "X dismounts and restores 4.5 m/s walking",
+    "Typing shortcuts in comments does not activate the bike",
+    "E publishes a signed location comment",
+    "Comment markup is rendered literally",
+    "Another visitor sees the same published comment",
+    "Shared replies appear without reloading the game",
+    "Draft survives opening another location",
+    "Building discussion remains shared across timeline years",
+    "Outdoor points can be discussed",
+    "Player can enter the rink through its gate",
+    "Court approach stays grounded",
+    "2005 has sourced additional streets",
+    "No runtime errors in new features"
+  ],
+  "errors": [],
+  "measurements": {
+    "bikeSpeedKmh": 24.999564721358606,
+    "rinkGateSamples": [
+      {
+        "position": [
+          118.08542945936475,
+          -154.68656545645007
+        ],
+        "y": -3.1148225923097725,
+        "grounded": true
+      },
+      {
+        "position": [
+          118.62735165111557,
+          -154.0724637094492
+        ],
+        "y": -3.0938664146849884,
+        "grounded": true
+      },
+      {
+        "position": [
+          119.16445220051084,
+          -153.46382580769966
+        ],
+        "y": -2.9898301010346,
+        "grounded": true
+      },
+      {
+        "position": [
+          119.7356902121632,
+          -152.81650361597383
+        ],
+        "y": -2.879181364934433,
+        "grounded": true
+      },
+      {
+        "position": [
+          120.27880019004702,
+          -152.20105587954785
+        ],
+        "y": -2.7739810256880917,
+        "grounded": true
+      },
+      {
+        "position": [
+          120.84238646703736,
+          -151.56240457027533
+        ],
+        "y": -2.664363092053802,
+        "grounded": true
+      },
+      {
+        "position": [
+          121.39232186143644,
+          -150.93922232828777
+        ],
+        "y": -2.554372003880428,
+        "grounded": true
+      },
+      {
+        "position": [
+          121.95447317760726,
+          -150.3021971047515
+        ],
+        "y": -2.441937642292764,
+        "grounded": true
+      },
+      {
+        "position": [
+          122.52734508135168,
+          -149.6530234000162
+        ],
+        "y": -2.2154903999999944,
+        "grounded": true
+      },
+      {
+        "position": [
+          123.05704343253534,
+          -149.05277360807756
+        ],
+        "y": -2.2154903999999944,
+        "grounded": true
+      },
+      {
+        "position": [
+          123.61413489178565,
+          -148.421482172568
+        ],
+        "y": -2.2154903999999944,
+        "grounded": true
+      },
+      {
+        "position": [
+          124.18224313541201,
+          -147.77770660809188
+        ],
+        "y": -2.2154903999999944,
+        "grounded": true
+      }
+    ]
+  }
+}

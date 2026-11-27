@@ -20,6 +20,7 @@ export class Locomotion {
     run.syncAllAnimationsWith(walk.animatables[0]);
     idle.goToFrame(idle.from);
   }
+  setRiding(on:boolean){for(const group of [this.idle,this.walk,this.run]){if(on)group.pause();else group.play(true);}if(on)this.state='cycle';}
   update(speed:number,dt:number,backwards=false,running=false) {
     const normalized=gaitSpeed(speed,running),target=locomotionWeights(normalized);
     for(const k of ['idle','walk','run'] as const) this.weights[k]=damp(this.weights[k],target[k],16,dt);

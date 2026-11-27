@@ -1,12 +1,12 @@
 # Solnechnaya — A Journey Through Time
 
-A playable browser-based third-person walk through Solnechnaya Street in **Troitsk, Moscow**. Travel between **1985, 2005 and 2025** at the same location. Babylon.js, TypeScript and Vite; static hosting, no backend or API key at runtime.
+A playable browser-based third-person walk through Solnechnaya Street in **Troitsk, Moscow**. Travel between **1985, 2005 and 2025** at the same location. Babylon.js, TypeScript and Vite; static game hosting, with an optional persistent API for shared location comments. No map API key is needed at runtime.
 
 This is an evidence-aware first prototype. Real OSM footprints and roads are integrated; historical facade details and much of the environment remain procedural. It is not yet a photographically verified historical reconstruction. See the in-game inspector, research atlas and [coverage report](reports/data_coverage.md).
 
 ## Run locally
 
-Requires Node 22.12+ (tested 22.18), npm and Python 3.8+ for offline data preparation. The prepared character and geographical data are included, so Blender and network access are unnecessary to play.
+Requires Node 22.18+ (tested 22.18), npm and Python 3.8+ for offline data preparation. The prepared character and geographical data are included, so Blender and network access are unnecessary to play.
 
 ```bash
 npm ci
@@ -21,7 +21,9 @@ npm run build
 npm run preview
 ```
 
-`dist/` is the complete static website. Serve over HTTP; opening index.html via file:// does not support asset fetches. All production asset URLs are relative, including the GLB and dataset, for repository-based GitHub Pages hosting.
+`npm run dev` starts the game and the shared comments API together. `npm run comments:serve` starts the API separately for preview. Details and online setup: [shared comments](docs/comments.md).
+
+`dist/` is the complete static website; shared publication uses the separately hosted API. Serve over HTTP; opening index.html via file:// does not support asset fetches. All production asset URLs are relative, including the GLB and dataset, for repository-based GitHub Pages hosting.
 
 ## Controls
 
@@ -35,7 +37,8 @@ npm run preview
 | Mouse wheel | Camera distance, 2–8 m |
 | 1 / 2 / 3 | 1985 / 2005 / 2025 |
 | M | Expand/collapse the map |
-| E | Inspect a nearby building |
+| E | Open signed, shared comments for a place and building information |
+| X / visible bicycle button | Mount/dismount bicycle · 25 km/h |
 | R | Color buildings by construction-date confidence |
 | ? | Help |
 

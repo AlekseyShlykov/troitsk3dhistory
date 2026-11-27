@@ -24,6 +24,8 @@ import { Ambience } from './audio/ambience';
 import { localToGeo, terrainHeight } from './world/math';
 import { installElevation, absoluteHeight } from './world/elevation';
 import { loadSettings, saveSettings } from './ui/settings';
+import { CommentsPanel } from './comments/panel';
+import { commentPlace, type CommentPlace } from './comments/place';
 import { buildingHTML } from './historical-inspector/inspector';
 import { createSky } from './environment/sky';
 import {loadSurfaceTextures} from './environment/materials';
@@ -61,6 +63,7 @@ async function start() {
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
   const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience();
+  const comments=new CommentsPanel($('#place-comments'));
   // Soft contact shadow anchors the character even when hardware shadow quality is low.
   const contact=MeshBuilder.CreateGround('character-contact-shadow',{width:1.3,height:1.3},scene);
   const contactMat=new StandardMaterial('contact-shadow-material',scene),contactTexture=new DynamicTexture('contact-shadow',64,scene,false);
@@ -68,7 +71,7 @@ async function start() {
   gradient.addColorStop(0,'rgba(20,27,17,.3)');gradient.addColorStop(1,'rgba(20,27,17,0)');ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);contactTexture.update();contactTexture.hasAlpha=true;
   contactMat.diffuseTexture=contactTexture;contactMat.useAlphaFromDiffuseTexture=true;contactMat.disableLighting=true;contactMat.emissiveColor=Color3.White();contact.material=contactMat;contact.isPickable=false;
   const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
-  let year:Year=1985,switching=false,mapExpanded=false,inspected:Building|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false;
+  let year:Year=1985,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false;
   let elapsed=0,frames=0,switches=0,lastSwitch=0;
   function configure() {
     const resolution=settings.quality==='low'?1.8:settings.quality==='high'?1:1.3;
@@ -88,12 +91,17 @@ async function start() {
     mapExpanded=!mapExpanded;$('#map-panel').classList.toggle('expanded',mapExpanded);
     $('#map-toggle').setAttribute('aria-label',mapExpanded?'Collapse map':'Expand map');input.release();canvas.focus();
   }
-  function inspect(building?:Building) {
-    if(!building){toast('Walk closer to a building to discover its history.');return;}
-    inspected=building;$('#inspector').hidden=false;$('#building-title').textContent=building.name??building.address;
-    $('#building-info').innerHTML=buildingHTML(building,data.evidence,year);map.selected=building.id;input.release();
+  function inspect(building?:Building,place?:CommentPlace) {
+    inspected=building;selectedPlace=place??commentPlace(player.position,data.meta.origin,building);
+    $('#inspector').hidden=false;$('#building-title').textContent=selectedPlace.title;
+    const [lon,lat]=selectedPlace.coordinates;$('#place-coordinates').textContent=`${lat.toFixed(5)}° N · ${lon.toFixed(5)}° E`;
+    $('#building-info').innerHTML=building?buildingHTML(building,data.evidence,year):'<p>Точка на карте. Комментарии объединены в пределах участка 10 × 10 м.</p>';
+    comments.open(selectedPlace,year);map.selected=building?.id??null;input.release();
   }
-  function closeInspector(){inspected=undefined;$('#inspector').hidden=true;map.selected=null;canvas.focus();}
+  function closeInspector(){comments.close();inspected=undefined;selectedPlace=undefined;$('#inspector').hidden=true;map.selected=null;canvas.focus();}
+  $('#inspector').addEventListener('focusin',()=>input.clear());
+  $('#inspector').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeInspector();}});
+  $('#comment-this-point').onclick=()=>inspect();
   async function changeYear(next:Year) {
     if(next===year||switching)return;
     switching=true;input.clear();$('#time-transition').classList.add('traveling');
@@ -111,7 +119,7 @@ async function start() {
       }
       const era={1985:'THE LATE SOVIET YEARS',2005:'A CHANGING CITY',2025:'A NEW CHAPTER'};
       $('#era-name').textContent=era[year];$('#era-detail').textContent='Summer, '+year;
-      if(inspected){const b=world.buildings.find(b=>b.id===inspected!.id);if(b)inspect(b);else closeInspector();}
+      if(selectedPlace){const b=world.buildings.find(b=>b.id===selectedPlace!.buildingId);inspect(b||undefined,selectedPlace);}
       map.year=year;updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
     } finally {
       $('#time-transition').classList.remove('traveling');switching=false;
@@ -120,16 +128,19 @@ async function start() {
   function shortcut(code:string) {
     if(code==='Escape'){
       if(dialogs.some(d=>d.open))return;
-      if(inspected)closeInspector();else if(mapExpanded)toggleMap();input.release();return;
+      if(selectedPlace)closeInspector();else if(mapExpanded)toggleMap();input.release();return;
     }
     if(dialogs.some(d=>d.open))return;
     if(code==='Digit1')void changeYear(1985);if(code==='Digit2')void changeYear(2005);if(code==='Digit3')void changeYear(2025);
     if(code==='KeyM')toggleMap();if(code==='KeyR')setResearch();if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
+    if(code==='KeyX')toggleBike();
     if(code==='Slash'){input.release();$<HTMLDialogElement>('#help-dialog').showModal();}
   }
   const focusCanvas=(fn:()=>void)=>()=>{fn();canvas.focus();};
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]'))button.onclick=focusCanvas(()=>{void changeYear(Number(button.dataset.year) as Year);});
   $('#research-toggle').onclick=focusCanvas(setResearch);$('#map-toggle').onclick=toggleMap;
+  function toggleBike(){player.toggleBike();$('#bike-toggle').setAttribute('aria-pressed',String(player.riding));$('#bike-toggle').textContent=player.riding?'Пешком · X':'Велосипед · X';toast(player.riding?'Велосипед · 25 км/ч · W/S — ехать, A/D — поворот':'Пешком · 4,5 м/с');}
+  $('#bike-toggle').onclick=focusCanvas(toggleBike);
   function updateRun(){const on=input.movement.running;$('#run-toggle').setAttribute('aria-pressed',String(on));$('#run-toggle').textContent=on?'Бег · 7 м/с':'Бег · Shift';}
   $('#run-toggle').onclick=focusCanvas(()=>{input.runToggled=!input.runToggled;updateRun();});
   function updateCoverage(){const c=world.coverage;$('#layer-status').textContent=`${year}: дороги ${c.roads-c.footways} · пешие ${c.footways} · леса ${c.forests}. ${year<2025?'Исторический слой неполный.':'OSM и наблюдения 2025.'}`;}
@@ -172,7 +183,7 @@ async function start() {
   engine.runRenderLoop(()=>{
     if(disposed)return;
     const now=performance.now(),dt=Math.min((now-previous)/1000,.05);previous=now;elapsed+=dt;frames++;
-    const modal=dialogs.some(d=>d.open),look=input.consumeLook();
+    const modal=dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
     player.update(dt,input,orbit.yaw,!modal&&!switching&&!mapExpanded);
     orbit.update(dt,player.root.position,modal?[0,0,0]:look,settings);
@@ -184,14 +195,14 @@ async function start() {
     if(now-lastUIUpdate>600){
       const [lon,lat]=localToGeo(...player.position,data.meta.origin);$('#coordinates').textContent=lat.toFixed(4)+'° N · '+lon.toFixed(4)+'° E';
       $('#elevation-readout').textContent=`≈${absoluteHeight(...player.position).toFixed(1)} м · ${dem.name??'SRTM'} · сглаженный рельеф`;updateRun();
-      const nearby=world.nearestBuilding(player.position,70);$('#nearby-address').textContent=nearby?.name??nearby?.address??'Walk closer to a building';lastUIUpdate=now;
+      const nearby=world.nearestBuilding(player.position,70);$('#nearby-address').textContent=nearby?.name??nearby?.address??'Точка на карте';lastUIUpdate=now;
     }
     scene.render();
   });
   window.addEventListener('resize',()=>engine.resize());
-  window.addEventListener('pagehide',()=>{disposed=true;ambience.dispose();world.dispose();scene.dispose();engine.dispose();});
+  window.addEventListener('pagehide',()=>{disposed=true;comments.close();ambience.dispose();world.dispose();scene.dispose();engine.dispose();});
   const state=()=>({ready:true,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
-    animation:player.animation.debug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
+    animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
     buildings:world.buildings.length,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,

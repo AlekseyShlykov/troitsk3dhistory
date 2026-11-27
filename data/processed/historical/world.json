@@ -169,14 +169,20 @@
       ],
       "kind": "retail",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Public 2025 panorama at 37.295562,55.469639 facing 90° clearly shows two storeys of the orange-brick Sirenevy 7 retail volume, rather than the old five-storey fallback. Overall 7.3 m height estimated."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 7.3,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Public 2025 panorama at 37.295562,55.469639 facing 90° clearly shows two storeys of the orange-brick Sirenevy 7 retail volume, rather than the old five-storey fallback. Overall 7.3 m height estimated."
       },
       "completed": {
         "value": null,
@@ -199,9 +205,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Public 2025 panorama at 37.295562,55.469639 facing 90° clearly shows two storeys of the orange-brick Sirenevy 7 retail volume, rather than the old five-storey fallback. Overall 7.3 m height estimated."
       },
       "presence": {
         "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -216,7 +225,19 @@
         "addr:street": "Сиреневый бульвар",
         "building": "retail"
       },
-      "background": true
+      "background": true,
+      "architecture": {
+        "value": {
+          "floorHeight": 3.15,
+          "bayWidth": 3.5,
+          "facadeColor": "#b47a4a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Public 2025 panorama at 37.295562,55.469639 facing 90° clearly shows two storeys of the orange-brick Sirenevy 7 retail volume, rather than the old five-storey fallback. Overall 7.3 m height estimated."
+      }
     },
     {
       "id": "osm-way-41902202",
@@ -414,16 +435,22 @@
           175.25
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -461,7 +488,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104602",
@@ -486,16 +526,22 @@
           163.462
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -533,7 +579,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104603",
@@ -558,16 +617,22 @@
           152.085
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -605,7 +670,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104604",
@@ -630,16 +708,22 @@
           140.296
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -679,7 +763,20 @@
         "addr:street": "улица Академика Черенкова",
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104605",
@@ -704,16 +801,22 @@
           128.285
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -751,7 +854,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104606",
@@ -776,16 +892,22 @@
           116.496
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -825,7 +947,20 @@
         "addr:street": "улица Академика Черенкова",
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104607",
@@ -854,16 +989,22 @@
           234.316
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -901,7 +1042,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104608",
@@ -1131,16 +1285,22 @@
           211.897
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -1178,7 +1338,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104610",
@@ -1203,16 +1376,22 @@
           200.108
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -1250,7 +1429,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104611",
@@ -1275,16 +1467,22 @@
           187.896
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -1322,7 +1520,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104612",
@@ -1347,16 +1558,22 @@
           224.966
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -1394,7 +1611,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104613",
@@ -1423,16 +1653,22 @@
           298.548
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -1470,7 +1706,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104614",
@@ -1503,16 +1752,22 @@
           297.713
         ]
       ],
-      "kind": "yes",
+      "kind": "garages",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
       },
       "completed": {
         "value": null,
@@ -1550,7 +1805,20 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "lowRise": {
+        "value": {
+          "kind": "garage",
+          "wallColor": "#b9b7a7",
+          "roofColor": "#797c77",
+          "roofHeight": 0.12
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
+      }
     },
     {
       "id": "osm-way-44104616",
@@ -2886,14 +3154,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Centralnaya 30A: one-storey pale service building with high glass-block windows and flat roof, visible right of the 2025 view from 37.293658,55.467037 towards 55°. 4.1 m total height estimated."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.1,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Centralnaya 30A: one-storey pale service building with high glass-block windows and flat roof, visible right of the 2025 view from 37.293658,55.467037 towards 55°. 4.1 m total height estimated."
       },
       "completed": {
         "value": null,
@@ -2933,7 +3207,20 @@
         "addr:street": "Центральная улица",
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "lowRise": {
+        "value": {
+          "kind": "utility",
+          "wallColor": "#c8c5ad",
+          "roofColor": "#797c74",
+          "roofHeight": 0.15
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Centralnaya 30A: one-storey pale service building with high glass-block windows and flat roof, visible right of the 2025 view from 37.293658,55.467037 towards 55°. 4.1 m total height estimated."
+      }
     },
     {
       "id": "osm-way-44104627",
@@ -3312,14 +3599,20 @@
       ],
       "kind": "kindergarten",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Sirenevy 9 kindergarten: low two-storey working interpretation from the partially tree-obscured 2025 views at 37.295562,55.469639 and 37.295758,55.470157, and the mapped H-shaped footprint. Full facade count remains obscured; 7.2 m height is estimated, not surveyed."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 7.2,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Sirenevy 9 kindergarten: low two-storey working interpretation from the partially tree-obscured 2025 views at 37.295562,55.469639 and 37.295758,55.470157, and the mapped H-shaped footprint. Full facade count remains obscured; 7.2 m height is estimated, not surveyed."
       },
       "completed": {
         "value": null,
@@ -4939,12 +5232,12 @@
       ],
       "kind": "kiosk",
       "floors": {
-        "value": 5,
+        "value": 1,
         "confidence": "procedural",
         "evidence": []
       },
       "height": {
-        "value": 15.35,
+        "value": 3.95,
         "confidence": "procedural",
         "evidence": []
       },
@@ -5495,12 +5788,12 @@
       ],
       "kind": "hut",
       "floors": {
-        "value": 5,
+        "value": 1,
         "confidence": "procedural",
         "evidence": []
       },
       "height": {
-        "value": 15.35,
+        "value": 3.95,
         "confidence": "procedural",
         "evidence": []
       },
@@ -9199,8 +9492,18 @@
             "osm-versions-2025"
           ],
           "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "width": 6.5,
+          "note": "Named street corridor shown on the printed 2002 anniversary town plan. Carried three years to 2005 at the user’s requested tolerance. Modern OSM centreline approximates the corridor; widths, junction changes and minor shifts are not resolved by the schematic source. No modern sidewalks/curbs copied."
         }
-      ]
+      ],
+      "geometryNote": ""
     },
     {
       "id": "osm-way-27950554",
@@ -10243,6 +10546,15 @@
             "aerial-1984"
           ],
           "note": "Visible in the 1984 image, carried one year forward; no 1985 ground survey."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "width": 6.5,
+          "note": "Named street corridor shown on the printed 2002 anniversary town plan. Carried three years to 2005 at the user’s requested tolerance. Modern OSM centreline approximates the corridor; widths, junction changes and minor shifts are not resolved by the schematic source. No modern sidewalks/curbs copied."
         }
       ],
       "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
@@ -10728,8 +11040,18 @@
             "osm-versions-2025"
           ],
           "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "width": 6.5,
+          "note": "Named street corridor shown on the printed 2002 anniversary town plan. Carried three years to 2005 at the user’s requested tolerance. Modern OSM centreline approximates the corridor; widths, junction changes and minor shifts are not resolved by the schematic source. No modern sidewalks/curbs copied."
         }
-      ]
+      ],
+      "geometryNote": ""
     },
     {
       "id": "osm-way-144304570",
@@ -14841,8 +15163,18 @@
             "osm-versions-2025"
           ],
           "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "width": 6.5,
+          "note": "Named street corridor shown on the printed 2002 anniversary town plan. Carried three years to 2005 at the user’s requested tolerance. Modern OSM centreline approximates the corridor; widths, junction changes and minor shifts are not resolved by the schematic source. No modern sidewalks/curbs copied."
         }
-      ]
+      ],
+      "geometryNote": ""
     },
     {
       "id": "osm-way-1163613384",
@@ -15425,8 +15757,18 @@
             "osm-versions-2025"
           ],
           "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "width": 6.5,
+          "note": "Named street corridor shown on the printed 2002 anniversary town plan. Carried three years to 2005 at the user’s requested tolerance. Modern OSM centreline approximates the corridor; widths, junction changes and minor shifts are not resolved by the schematic source. No modern sidewalks/curbs copied."
         }
-      ]
+      ],
+      "geometryNote": ""
     },
     {
       "id": "osm-way-1431986891",
@@ -19785,6 +20127,74 @@
           "panorama-2025"
         ],
         "note": "Birch grove visible north of utilities; representative trunks positioned approximately, not a tree inventory."
+      },
+      {
+        "id": "observed-sirenevy9-birch-0",
+        "position": [
+          209,
+          109
+        ],
+        "height": 12,
+        "species": "birch",
+        "crownRadius": 2.8,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+        "from": 2025
+      },
+      {
+        "id": "observed-sirenevy9-birch-1",
+        "position": [
+          207,
+          118
+        ],
+        "height": 14,
+        "species": "birch",
+        "crownRadius": 2.8,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+        "from": 2025
+      },
+      {
+        "id": "observed-sirenevy9-birch-2",
+        "position": [
+          208,
+          127
+        ],
+        "height": 13,
+        "species": "birch",
+        "crownRadius": 2.8,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+        "from": 2025
+      },
+      {
+        "id": "observed-sirenevy9-birch-3",
+        "position": [
+          214,
+          136
+        ],
+        "height": 12,
+        "species": "birch",
+        "crownRadius": 2.8,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "context-panorama-2025"
+        ],
+        "note": "Mature birches observed west of the Sirenevy access lane in 2025, in front of the kindergarten fence. Positions, species and heights estimated from the panorama; no planting year inferred.",
+        "from": 2025
       }
     ],
     "objects": [
@@ -20796,9 +21206,108 @@
           }
         ],
         "geometryNote": "Visible 2025 paved corridor; coordinates and width estimated against OSM facades and panorama ground references. Only the short visible access is interpreted; hidden branches are not generated."
+      },
+      {
+        "id": "observed-hockey-approach",
+        "name": "Подход к хоккейной коробке",
+        "kind": "footway",
+        "width": 3,
+        "points": [
+          [
+            98.313,
+            -174.0
+          ],
+          [
+            98,
+            -153
+          ],
+          [
+            109,
+            -145
+          ],
+          [
+            118.5,
+            -154.5
+          ]
+        ],
+        "surface": "asphalt",
+        "periods": [
+          {
+            "year": 2025,
+            "confidence": "inferred",
+            "evidence": [
+              "hockey-map-panorama-2025"
+            ],
+            "note": "Paved approach visible between low service volumes and white rink boards. Ground trace estimated from the public panorama; no backdating. Terminal 6 m slope to the flat court is a terrain-conditioning estimate, not a measured ramp."
+          }
+        ]
+      },
+      {
+        "id": "historical-2005-south-junction",
+        "name": "Соединение Солнечной с Физической · план 2002",
+        "kind": "residential",
+        "width": 6.5,
+        "points": [
+          [
+            76.53,
+            -284.967
+          ],
+          [
+            143.583,
+            -311.873
+          ],
+          [
+            180.851,
+            -323.127
+          ]
+        ],
+        "surface": "asphalt",
+        "periods": [
+          {
+            "year": 2005,
+            "confidence": "inferred",
+            "evidence": [
+              "troitsk-plan-2002"
+            ],
+            "note": "Schematic 2002 connection carried to 2005. Approximate centreline and width; modern roundabout geometry is not projected backwards."
+          }
+        ]
       }
     ],
-    "removed_ids": []
+    "removed_ids": [],
+    "courts": [
+      {
+        "id": "hockey-solnechnaya-4",
+        "name": "Хоккейная коробка · Солнечная, 4",
+        "points": [
+          [
+            100.333,
+            -130.266
+          ],
+          [
+            119.636,
+            -108.392
+          ],
+          [
+            163.826,
+            -147.398
+          ],
+          [
+            144.517,
+            -169.272
+          ]
+        ],
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "osm-hockey-footprint",
+          "hockey-solnechnaya-2024",
+          "hockey-map-panorama-2025"
+        ],
+        "note": "Approximately 59 × 29 m from the mapped footprint. 2025 white boards/blue enclosure observed; 1.1 m board height, 3.4 m fence top, rounded corners, gate and goals estimated. Summer scene, no ice. No 1985/2005 presence claimed.",
+        "from": 2025
+      }
+    ]
   },
   "evidence": [
     {
@@ -21150,6 +21659,56 @@
       "status": "Metadata checked; visual reference, no exact historical path confirmation",
       "notes": "User-suggested reference. Official documentation gives 30m Web Mercator pixels for 1984–2014; pre-1999 missing pixels may be temporally interpolated. Does not resolve individual 1–2m footpaths or entrance aprons. Annual composite is not a dated single aerial exposure.",
       "accessed": "2026-11-27"
+    },
+    {
+      "id": "troitsk-plan-2002",
+      "title": "Троицку — 25! 1977–2002 · схематичный план города",
+      "url": "https://xn----ftbnafed0afniox8a.xn--p1ai/wiki/436/",
+      "kind": "dated town plan",
+      "license": "Reference viewing only; raster not redistributed",
+      "status": "inspected",
+      "accessed": "2026-11-27",
+      "notes": "Anniversary 2002 date is printed in the image. Public catalogue posted 2013-03-04. Schematic plan supports named street corridors, not exact widths or individual footpaths. Three-year continuity to 2005 is inferred. No plan pixels distributed."
+    },
+    {
+      "id": "hockey-solnechnaya-2024",
+      "title": "Городской ритм №3(975), 24 января 2024 · Хоккейная коробка, Солнечная 4",
+      "url": "https://xn--h1aafjecekgm2au.xn--80adxhks/wp-content/uploads/2024/01/%D0%B3%D1%80%E2%84%963.pdf",
+      "kind": "local newspaper",
+      "license": "Reference viewing only; raster not redistributed",
+      "status": "inspected",
+      "accessed": "2026-11-27",
+      "notes": "Event listing on page 7 explicitly names Солнечная, 4. This proves a nearby 2024 use, not a construction year."
+    },
+    {
+      "id": "hockey-map-panorama-2025",
+      "title": "Хоккейная коробка у Солнечной 4 · карта и панорама 2025",
+      "url": "https://yandex.com/maps/org/khokkeynaya_korobka/109708056468/",
+      "kind": "map and panorama",
+      "license": "Reference viewing only; raster not redistributed",
+      "status": "inspected",
+      "accessed": "2026-11-27",
+      "notes": "Map POI 37.294086,55.467361. Public 2025 panorama from 37.293658,55.467037 towards 55° shows white boards, blue posts/upper enclosure behind the two low service buildings. Heights, gate, goals and summer surface inferred, unseen sides simplified."
+    },
+    {
+      "id": "osm-hockey-footprint",
+      "title": "OpenStreetMap way 116967649 · sports pitch footprint",
+      "url": "https://www.openstreetmap.org/way/116967649",
+      "kind": "geography",
+      "license": "ODbL-1.0",
+      "status": "inspected",
+      "accessed": "2026-11-27",
+      "notes": "Official public map API, way version 2 dated 2023-11-11. Edit timestamp is not construction. Current node coordinates interpreted for 2025 after comparison with the Yandex map; no 1985/2005 presence inferred."
+    },
+    {
+      "id": "context-panorama-2025",
+      "title": "Дополнительный обзор низкой застройки · Яндекс, 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.287600%2C55.470100&panorama%5Bdirection%5D=270%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.289736%2C55.470316&z=18",
+      "kind": "panorama reference",
+      "license": "Reference viewing only; raster not redistributed",
+      "status": "inspected",
+      "accessed": "2026-11-27",
+      "notes": "Observed one-storey garage rows behind two-storey street-front commercial volumes at Cherenkova; detailed inner garage elevations occluded. At 37.293658,55.467037 direction 55°, Centralnaya 30A is a one-storey service building, with high glass-block windows, pale walls and flat roof. Dimensions estimated. At 37.295562,55.469639 direction 90°, Sirenevy 7 has two brick storeys. Views west and from 37.295758,55.470157 partly obscure the kindergarten with mature birches; its two-storey profile remains an interpretation. Four inferred birch placements were added at this frontage."
     }
   ]
 }

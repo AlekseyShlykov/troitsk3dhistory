@@ -49,3 +49,19 @@
 - [ ] Replace synthetic facade interpretation with reusable, rectified address-specific photo materials if genuinely licensed dated source photography is obtained. Current house models are not exact photographic replicas.
 
 - [x] Pass 32 unit tests, production build, 44 acceptance checks, six focused streetscape checks and deterministic data regeneration. Record final isolated 45.7–48.5 FPS on Iris Plus 655; retain density while reducing forest crown tessellation.
+
+
+## Bicycle, comments and map checkpoint
+
+- [x] X toggles an original bicycle with a seated animated rider at exactly 25 km/h; preserve 4.5/7 m/s foot movement and rear camera.
+- [x] E opens persistent shared comments with an author name, era tag and building/outdoor location identity; verify separate visitor contexts, restart persistence, drafts, idempotence, validation and safe literal text.
+- [x] Start comments API with local development; prepare Pages API URL configuration, Dockerfile and persistent-volume documentation.
+- [x] Find the dated 2002 town plan and add evidenced main street corridors to 2005 (7 lines total); retain schematic/date uncertainty and avoid modern roundabout backdating.
+- [x] Locate the hockey rink at Solnechnaya 4 and build its 2025 surface, white/blue enclosure, goals, open gate, shared grounding and minimap outline.
+- [x] Fix 18 inflated context structures; generate a 92-row height audit and explicitly preserve 35 remaining floor fallbacks.
+- [x] Add four observed frontage birches; retain photographic/historical uncertainty.
+- [x] Pass 36 unit + 2 API tests, production build, 44 browser acceptance checks, 17 feature checks, and deterministic generation.
+- [ ] Finish readable all-side panorama/primary dimension checks for remaining context buildings, especially Fizicheskaya campus interior, unnamed services and the small Solnechnaya 1 volume. Kindergarten 9 still partly obscured; inner garage rows inferred from the group.
+- [ ] Locate exact 2005 pedestrian/courtyard route evidence: the 2002 plan resolves street topology, not individual narrow paths. Do not project the full modern network backwards.
+- [ ] Survey the remaining 2025 path edges, curb gaps, utility openings and rink gate/goals dimensions; current inferred placement is not a measured reconstruction.
+- [ ] Deploy a persistent public comments API and connect it to an authorized public site when its destination is available. No external publication has happened; local shared comments are ready.

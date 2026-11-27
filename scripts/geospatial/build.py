@@ -93,7 +93,7 @@ def main():
             if points[0] == points[-1]:
                 points = points[:-1]
             try:
-                floors = int(float(t.get('building:levels', '1' if t['building'] in ['garages', 'garage', 'service'] else '5')))
+                floors = int(float(t.get('building:levels', '1' if t['building'] in ['garages', 'garage', 'service', 'kiosk', 'hut', 'shed', 'roof', 'transformer_tower'] else '5')))
             except ValueError:
                 floors = 5
             year = t.get('start_date', '')

@@ -50,3 +50,11 @@ Google Earth Timelapse annual mosaics, **CC BY 4.0**: credit **Google Earth Time
 ## Generated material
 
 `public/assets/materials/weathered-panel-v1.png`: original synthetic painted-concrete albedo generated for this project using OpenAI image generation. No third-party photograph or proprietary panorama pixels were input. Prompt, hash, generation mode and visual inspection in `reports/material-generation.json`. Material appearance is illustrative; it is not a historical surface record or a photograph transferred onto the five buildings. Authored windows, panel seams, floor intervals and geometry remain separate.
+
+## Bicycle, comments and additional map references
+
+Bicycle frame, wheels, pedals, procedural riding pose and hockey enclosure geometry are original project code; no new third-party model or panorama pixels are included. The rider continues to use the credited CC0 Quaternius civilian asset.
+
+The rink footprint is derived from © OpenStreetMap contributors, way 116967649, ODbL 1.0. Raw API extract is retained separately at `data/raw/osm/hockey-current.osm`; the 2023 OSM edit timestamp is not a construction date. Public 2025 Yandex views and the local newspaper listing from 2024 supply reference observations only.
+
+The printed **«Троицку — 25! 1977–2002»** schematic town plan is viewed through the [local map catalogue](https://xn----ftbnafed0afniox8a.xn--p1ai/wiki/436/). No source raster is distributed. Major street topology is interpreted as approximate 2005 evidence, with explicit three-year continuity uncertainty; this source cannot locate individual footpaths. Reference URL/hash and observations: `data/processed/evidence/town-plan-2002-review.json`.

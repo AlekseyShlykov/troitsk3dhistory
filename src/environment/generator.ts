@@ -9,6 +9,7 @@ import type { Building, Point, Road, WorldData, Year } from '../world/types';
 import type { CollisionWorld } from '../player/collision';
 import { elevation } from '../world/elevation';
 import { landAt, roadsAt } from '../timeline/environment';
+import {courtsAt} from './courts';
 import type {GroundStrip} from './surfaces';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial) {
@@ -90,7 +91,8 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   for(let i=0;i<14400;i++) {
     const x=bounds[0]-100+random()*(bounds[2]-bounds[0]+200),z=bounds[1]-100+random()*(bounds[3]-bounds[1]+200);
     const size=6+random()*6,rotation=random()*Math.PI*2,variant=Math.floor(random()*3),accept=random();
-    const forest=forestPolygons.some(l=>inLand([x,z],l));
+    const court=courtsAt(data,year).some(c=>inPolygon([x,z],c.points));
+    const forest=!court&&forestPolygons.some(l=>inLand([x,z],l));
     if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||roadDistance([x,z],roads)<2.4||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5))continue;
     const h=size*age,y=terrainHeight(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
