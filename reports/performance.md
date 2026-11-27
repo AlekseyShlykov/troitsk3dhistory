@@ -43,6 +43,8 @@ Latest focused sample: 2026-11-27T21:01:19.994Z. Native Chrome 158.0.8127.37, 14
 | 2005 | 54.2 | 411 | 1,396,729 |
 | 2025 | 50.9 | 840 | 1,467,990 |
 
-Feature browser checks: 17, errors: 0; date 2026-11-27T20:58:28.661Z. Measured bicycle speed: 24.9996 km/h. Two isolated visitor contexts share an in-memory test API, leaving user comments untouched. Walking after dismount, rear-camera turning, shared replies, draft retention, timeline continuity and grounded rink entry are covered.
+Feature browser checks: 19, errors: 0; date 2026-11-27T21:15:14.925Z. Measured bicycle speed: 75.5987 km/h. Two isolated visitor contexts share an in-memory test API, leaving user comments untouched. Walking after dismount, rear-camera turning, shared replies, draft retention, timeline continuity and grounded rink entry are covered.
 
 FPS samples are standing reference views; they are not worst-case guarantees for every riding angle or courtyard. GPU memory is not measured. Raw records: streetscape-performance.json and features-results.json. Reproduce with `node scripts/validation/performance.mjs` and `npm run qa:features`.
+
+Bicycle speed-correction QA: 49.5 wall FPS during the approximately 1.2 s acceleration/speed sample at 75.6 km/h, same medium / 1440×900 environment recorded in features-results.json. Actual measured run/bike ratio 3.0000. This brief moving-view sample is distinct from the older 4 s standing-view table above.

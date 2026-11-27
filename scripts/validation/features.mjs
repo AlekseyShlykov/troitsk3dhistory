@@ -1,6 +1,8 @@
 import {chromium} from '@playwright/test';
 import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import os from 'node:os';
+import {performance} from 'node:perf_hooks';
 import {resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
 import {createCommentsServer} from '../../server/comments.mjs';
@@ -14,16 +16,19 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;api=createCommentsServer({database:':memory:',origins:[origin]});
 const browser=await chromium.launch({channel:'chrome',headless:true});
-const report={date:new Date().toISOString(),checks:[],errors:[],measurements:{}};
+const report={date:new Date().toISOString(),environment:{cpu:os.cpus()[0]?.model,memoryGiB:os.totalmem()/1024**3,platform:os.platform(),chrome:browser.version(),viewport:{width:1440,height:900}},checks:[],errors:[],measurements:{}};
 const check=(name,value)=>{assert.ok(value,name);report.checks.push(name);console.log('PASS '+name);};
 try {
   const first=await browser.newContext({viewport:{width:1440,height:900}}),page=await first.newPage();
   page.on('pageerror',e=>report.errors.push(e.message));
   const state=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
   await page.goto(origin);await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);
+  await page.keyboard.down('Shift');await page.keyboard.down('w');await page.waitForTimeout(1200);const running=await state();await page.keyboard.up('w');await page.keyboard.up('Shift');
+  check('Running still reaches 7 m/s',Math.abs(running.speed-7)<.1);report.measurements.runSpeedMps=running.speed;
+  await page.evaluate(()=>window.__SOLNECHNAYA__.teleport(window.__SOLNECHNAYA__.data.meta.spawn));
   await page.keyboard.press('x');check('X mounts a visible bicycle',(await state()).riding&&(await state()).bike.visible);
-  await page.keyboard.down('w');await page.waitForTimeout(1200);const riding=await state();await page.keyboard.up('w');
-  check('Bicycle reaches 25 km/h',Math.abs(riding.speed*3.6-25)<.3);check('Rider pedals and wheels rotate',riding.animation.state==='cycle'&&Math.abs(riding.bike.wheelAngle)>1);report.measurements.bikeSpeedKmh=riding.speed*3.6;
+  const rideStart=await state(),rideStarted=performance.now();await page.keyboard.down('w');await page.waitForTimeout(1200);const riding=await state();report.measurements.ridingWallFps=(riding.frames-rideStart.frames)/((performance.now()-rideStarted)/1000);report.measurements.renderer=await page.evaluate(()=>window.__SOLNECHNAYA__.diagnostics().renderer);await page.keyboard.up('w');
+  check('Bicycle reaches 75.6 km/h',Math.abs(riding.speed*3.6-75.6)<.4);check('Bicycle is three times faster than measured running',Math.abs(riding.speed/running.speed-3)<.02);report.measurements.bikeToRunRatio=riding.speed/running.speed;check('Rider pedals and wheels rotate',riding.animation.state==='cycle'&&Math.abs(riding.bike.wheelAngle)>1);report.measurements.bikeSpeedKmh=riding.speed*3.6;
   await page.keyboard.down('d');await page.waitForTimeout(650);await page.keyboard.up('d');const turned=await state();check('A/D rear camera behavior is preserved on the bike',Math.abs(turned.heading-turned.camera.yaw)<.001&&turned.camera.yaw>riding.camera.yaw+.8);
   await page.evaluate(()=>window.__SOLNECHNAYA__.setCamera(1.2,.3,6));await page.screenshot({path:'reports/screenshots/bicycle-rider.png'});
   await page.keyboard.press('x');await page.waitForTimeout(500);await page.keyboard.down('w');await page.waitForTimeout(900);const walking=await state();await page.keyboard.up('w');check('X dismounts and restores 4.5 m/s walking',!walking.riding&&!walking.bike.visible&&walking.speed>4.35&&walking.speed<4.65&&walking.animation.state==='walk');

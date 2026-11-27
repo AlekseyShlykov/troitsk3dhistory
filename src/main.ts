@@ -139,7 +139,7 @@ async function start() {
   const focusCanvas=(fn:()=>void)=>()=>{fn();canvas.focus();};
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]'))button.onclick=focusCanvas(()=>{void changeYear(Number(button.dataset.year) as Year);});
   $('#research-toggle').onclick=focusCanvas(setResearch);$('#map-toggle').onclick=toggleMap;
-  function toggleBike(){player.toggleBike();$('#bike-toggle').setAttribute('aria-pressed',String(player.riding));$('#bike-toggle').textContent=player.riding?'Пешком · X':'Велосипед · X';toast(player.riding?'Велосипед · 25 км/ч · W/S — ехать, A/D — поворот':'Пешком · 4,5 м/с');}
+  function toggleBike(){player.toggleBike();$('#bike-toggle').setAttribute('aria-pressed',String(player.riding));$('#bike-toggle').textContent=player.riding?'Пешком · X':'Велосипед · X';toast(player.riding?`Велосипед · ${(movementConfig.bikeSpeed*3.6).toLocaleString('ru-RU',{maximumFractionDigits:1})} км/ч · W/S — ехать, A/D — поворот`:'Пешком · 4,5 м/с');}
   $('#bike-toggle').onclick=focusCanvas(toggleBike);
   function updateRun(){const on=input.movement.running;$('#run-toggle').setAttribute('aria-pressed',String(on));$('#run-toggle').textContent=on?'Бег · 7 м/с':'Бег · Shift';}
   $('#run-toggle').onclick=focusCanvas(()=>{input.runToggled=!input.runToggled;updateRun();});

@@ -38,7 +38,7 @@ npm run preview
 | 1 / 2 / 3 | 1985 / 2005 / 2025 |
 | M | Expand/collapse the map |
 | E | Open signed, shared comments for a place and building information |
-| X / visible bicycle button | Mount/dismount bicycle · 25 km/h |
+| X / visible bicycle button | Mount/dismount bicycle · 21 m/s (75.6 km/h), 3× running speed |
 | R | Color buildings by construction-date confidence |
 | ? | Help |
 

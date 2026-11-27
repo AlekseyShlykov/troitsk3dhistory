@@ -30,8 +30,8 @@ describe('place discussions',()=>{
   });
 });
 describe('riding and observed sports geometry',()=>{
-  it('uses 25 km/h and rotates wheels only with distance travelled',()=>{
-    expect(movementConfig.bikeSpeed*3.6).toBeCloseTo(25,10);expect(movementConfig.walkSpeed).toBe(4.5);expect(movementConfig.runSpeed).toBe(7);
+  it('rides at three times running speed and rotates wheels only with distance travelled',()=>{
+    expect(movementConfig.bikeSpeed).toBe(movementConfig.runSpeed*3);expect(movementConfig.bikeSpeed*3.6).toBeCloseTo(75.6,10);expect(movementConfig.walkSpeed).toBe(4.5);expect(movementConfig.runSpeed).toBe(7);
     const engine=new NullEngine(),scene=new Scene(engine),bike=new Bicycle(scene,new TransformNode('player',scene),[]);
     bike.enabled=true;bike.advance(2);const before=bike.debug;bike.advance(0);expect(bike.debug).toEqual(before);bike.advance(-2);expect(bike.debug.wheelAngle).toBeCloseTo(0,10);bike.enabled=false;expect(bike.debug.visible).toBe(false);scene.dispose();engine.dispose();
   });

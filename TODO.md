@@ -65,3 +65,5 @@
 - [ ] Locate exact 2005 pedestrian/courtyard route evidence: the 2002 plan resolves street topology, not individual narrow paths. Do not project the full modern network backwards.
 - [ ] Survey the remaining 2025 path edges, curb gaps, utility openings and rink gate/goals dimensions; current inferred placement is not a measured reconstruction.
 - [ ] Deploy a persistent public comments API and connect it to an authorized public site when its destination is available. No external publication has happened; local shared comments are ready.
+
+- [x] Apply revised bicycle requirement: **21 m/s (75.6 km/h), 3× running**, derived from the shared run speed; update help/debug output and verify actual speed ratio plus rear-camera/dismount behavior.

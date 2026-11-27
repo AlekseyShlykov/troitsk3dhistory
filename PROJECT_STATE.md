@@ -4,7 +4,7 @@ Updated 2026-11-27. Playable static Babylon.js / TypeScript walking simulator an
 
 ## Current implementation
 
-- **X toggles a bicycle at 25 km/h (6.944444 m/s)**, original frame/wheels, distance-driven pedal/wheel animation and a seated IK rider pose. A/D rear camera is preserved; dismount restores foot animations.
+- **X toggles a bicycle at 21 m/s (75.6 km/h), exactly 3× the 7 m/s run speed**, original frame/wheels, distance-driven pedal/wheel animation and a seated IK rider pose. A/D rear camera is preserved; dismount restores foot animations.
 - **E opens shared, signed location comments.** Persistent SQLite API at localhost:8787; Vite proxies it. Stable building discussions across eras and 10 m outdoor cells; year tags, drafts, safe text rendering, pagination and idempotent posting. Browser storage holds drafts/name only. `npm run dev` starts both services. Public API deployment remains unconfigured; see docs/comments.md.
 - Walk **4.5 m/s**, run **7 m/s**, Shift or visible run toggle. Separate gait selection prevents fast walking from selecting Run. Continuous authored CC0 Idle/Walk/Run blends, acceleration, backwards playback and 1.75 m character. A/D turns player and orbit together, including on the spot, retaining the rear view. Mouse orbit stays independent. Collision, gravity, stair/ramp grounding, camera obstruction and safe year relocation are preserved.
 - Geography uses official OSM way/node histories at **2025-12-31** for surviving current IDs, plus woodland relation 1639716 with holes. This is not a complete survey: deleted and unmapped features are missing. Runtime inventory: **92 buildings/structures, 148 roads, 35 land polygons**. Building snapshots: **68 / 74 / 92** in 1985/2005/2025. Unknown-age OSM buildings retain explicitly unknown historic presence.
@@ -56,3 +56,10 @@ Final verification for this checkpoint: **32 unit tests**, production build, **4
 Performance and final startup results are appended to reports/performance.md after the last isolated run. The earlier streetscape checkpoint remains historical evidence; current runtime source/coverage figures above supersede its counts.
 
 Final isolated 1440×900 / medium / shadows / .6 vegetation result: **50.9–54.2 wall FPS**, generation **411–840 ms**, Chrome 158.0.8127.37 on i5-8259U / 8 GiB / Iris Plus 655. Standing reference views; no worst-case claim. Working localhost:5173 and comments:8787 were restarted together via `npm run dev`.
+
+
+## Bicycle speed correction (2026-11-27)
+
+User revised the bicycle requirement to three times running speed. The shared movement configuration now derives bicycle speed as `runSpeed * 3`: **21 m/s / 75.6 km/h**, superseding the previous 25 km/h setting. Toast/help text, debug telemetry, controls documentation and existing speed checks were updated. Walking stays 4.5 m/s and running 7 m/s. See the latest features-results.json for the measured run/bike ratio and riding FPS environment.
+
+Speed correction validation: 36 unit tests + 2 API integration tests, production build and 19 focused browser checks passed, with no runtime errors. Actual bicycle 75.5987 km/h vs run 6.9999 m/s, ratio 3.0000. Riding sample 49.5 wall FPS over approximately 1.2 s (brief QA sample, not a broad benchmark), Chrome 158.0.8127.37, 1440×900, medium, shadows, .6 vegetation on i5-8259U / 8 GiB / Iris Plus 655.

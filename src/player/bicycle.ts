@@ -4,6 +4,7 @@ import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {MeshBuilder} from '@babylonjs/core/Meshes/meshBuilder';
 import {Matrix,Quaternion,Vector3} from '@babylonjs/core/Maths/math.vector';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import {movementConfig} from './config';
 import {Color3} from '@babylonjs/core/Maths/math.color';
 
 /** Original metric bicycle. Wheels and crank follow travelled distance. */
@@ -80,5 +81,5 @@ export class Bicycle {
       this.limb('UpperArm.'+side,'LowerArm.'+side,'Palm.'+side,this.point(new Vector3(sign*.25,1.08,.48)),back);
     }
   }
-  get debug(){return {visible:this.root.isEnabled(),speedKmh:25,phase:this.phase,wheelAngle:this.wheels[0].rotation.x};}
+  get debug(){return {visible:this.root.isEnabled(),speedKmh:movementConfig.bikeSpeed*3.6,phase:this.phase,wheelAngle:this.wheels[0].rotation.x};}
 }
