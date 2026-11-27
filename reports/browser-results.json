@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27T16:15:16.518Z",
+  "date": "2026-11-27T17:06:12.413Z",
   "url": "http://127.0.0.1:4173",
   "viewport": {
     "width": 1440,
@@ -62,7 +62,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.038724200000007154,
+      "y": 0.04872419999999343,
       "heading": -0.28,
       "speed": 0,
       "grounded": true,
@@ -73,7 +73,7 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 194.89200000017883,
+        "idleFrame": 207.37200000017882,
         "walkFrame": 0,
         "runFrame": 0
       },
@@ -93,17 +93,17 @@
       },
       "buildings": 68,
       "meshes": 213,
-      "materials": 68,
-      "textures": 40,
+      "materials": 72,
+      "textures": 44,
       "activeMeshes": 121,
-      "triangles": 1215213,
-      "drawCalls": 123,
-      "fps": 59.94005994005994,
-      "frames": 193,
-      "elapsed": 3.3362999999970206,
+      "triangles": 1552059,
+      "drawCalls": 330,
+      "fps": 46.88232536399307,
+      "frames": 156,
+      "elapsed": 3.5386999999880806,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 489,
+      "generationMs": 719.5999999940395,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -130,20 +130,20 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.038724200000007154,
+      "y": 0.04872419999999343,
       "heading": 2.279575635420577,
       "speed": 0,
       "grounded": true,
       "animation": {
         "state": "idle",
         "weights": {
-          "idle": 0.9999999999999999,
-          "walk": 7.229074723576474e-59,
-          "run": 1.5441357069146567e-68
+          "idle": 1,
+          "walk": 1.6090445990853115e-53,
+          "run": 2.102389356355662e-71
         },
-        "idleFrame": 64.7620476838947,
-        "walkFrame": 34.84391043828191,
-        "runFrame": 29.268885884676195
+        "idleFrame": 170.6560476833581,
+        "walkFrame": 11.705591953947305,
+        "runFrame": 9.832697616403385
       },
       "coverage": {
         "roads": 6,
@@ -161,17 +161,17 @@
       },
       "buildings": 68,
       "meshes": 213,
-      "materials": 68,
-      "textures": 40,
+      "materials": 72,
+      "textures": 44,
       "activeMeshes": 121,
-      "triangles": 1215213,
-      "drawCalls": 123,
-      "fps": 60.03602161439997,
-      "frames": 1215,
-      "elapsed": 20.579899999991092,
+      "triangles": 1552059,
+      "drawCalls": 330,
+      "fps": 37.101162503365245,
+      "frames": 876,
+      "elapsed": 21.734299999937456,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 489,
+      "generationMs": 719.5999999940395,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -189,7 +189,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 60.11637115098713
+      "wallFps": 29.95023024980774
     },
     {
       "name": "2005",
@@ -207,12 +207,12 @@
         "state": "idle",
         "weights": {
           "idle": 1,
-          "walk": 2.587481364281411e-101,
-          "run": 5.526879328737251e-111
+          "walk": 1.3003253361626079e-95,
+          "run": 1.6990145258260283e-113
         },
-        "idleFrame": 232.81205722063783,
-        "walkFrame": 47.59291282246795,
-        "runFrame": 39.9780482959146
+        "idleFrame": 102.7340667566657,
+        "walkFrame": 26.97963433810105,
+        "runFrame": 22.66289370852567
       },
       "coverage": {
         "roads": 1,
@@ -230,17 +230,17 @@
       },
       "buildings": 74,
       "meshes": 254,
-      "materials": 71,
-      "textures": 44,
+      "materials": 75,
+      "textures": 48,
       "activeMeshes": 151,
-      "triangles": 1098517,
+      "triangles": 1393313,
       "drawCalls": 150,
-      "fps": 59.99999999999994,
-      "frames": 1572,
-      "elapsed": 26.68839999999101,
+      "fps": 33.76477208778838,
+      "frames": 1064,
+      "elapsed": 27.791899999946416,
       "switches": 1,
-      "switchMs": 583.7000000029802,
-      "generationMs": 410.59999999403954,
+      "switchMs": 823.4000000059605,
+      "generationMs": 650.3000000119209,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -258,7 +258,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 59.92571952380719
+      "wallFps": 28.95375585737292
     },
     {
       "name": "2025",
@@ -268,7 +268,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.038724200000007154,
+      "y": 0.04872419999998456,
       "heading": 2.279575635420577,
       "speed": 0,
       "grounded": true,
@@ -276,16 +276,16 @@
         "state": "idle",
         "weights": {
           "idle": 1,
-          "walk": 8.05782730315058e-144,
-          "run": 1.721157870780861e-153
+          "walk": 6.94455974751502e-139,
+          "run": 9.073812190197363e-157
         },
-        "idleFrame": 180.80207629412416,
-        "walkFrame": 3.2311175908394034,
-        "runFrame": 2.7141388798412804
+        "idleFrame": 70.7940858301522,
+        "walkFrame": 48.73043672228687,
+        "runFrame": 40.933568408212686
       },
       "coverage": {
-        "roads": 148,
-        "footways": 50,
+        "roads": 169,
+        "footways": 70,
         "forests": 8
       },
       "elevation": 197.21072420000002,
@@ -298,18 +298,18 @@
         "obstruction": null
       },
       "buildings": 92,
-      "meshes": 319,
-      "materials": 86,
-      "textures": 54,
-      "activeMeshes": 175,
-      "triangles": 1160642,
-      "drawCalls": 230,
-      "fps": 60.00000000000007,
-      "frames": 1914,
-      "elapsed": 32.8056000000089,
+      "meshes": 339,
+      "materials": 90,
+      "textures": 59,
+      "activeMeshes": 189,
+      "triangles": 1449938,
+      "drawCalls": 257,
+      "fps": 33.986631924661474,
+      "frames": 1248,
+      "elapsed": 34.01929999998215,
       "switches": 2,
-      "switchMs": 930.1000000089407,
-      "generationMs": 756.9000000059605,
+      "switchMs": 1221.5,
+      "generationMs": 1045.2999999970198,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -327,7 +327,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 57.843605568358015
+      "wallFps": 28.40125536030062
     },
     {
       "name": "low quality",
@@ -337,7 +337,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.038724200000007154,
+      "y": 0.04872419999999343,
       "heading": -0.28,
       "speed": 0,
       "grounded": true,
@@ -348,7 +348,7 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 18.218009536564352,
+        "idleFrame": 22.44800953656437,
         "walkFrame": 0,
         "runFrame": 0
       },
@@ -368,17 +368,17 @@
       },
       "buildings": 68,
       "meshes": 213,
-      "materials": 68,
-      "textures": 40,
+      "materials": 72,
+      "textures": 44,
       "activeMeshes": 121,
-      "triangles": 1215213,
+      "triangles": 1552059,
       "drawCalls": 123,
-      "fps": 60.00000000000007,
-      "frames": 271,
-      "elapsed": 4.552299999997023,
+      "fps": 60.036021612609765,
+      "frames": 273,
+      "elapsed": 4.640399999991062,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 331.5,
+      "generationMs": 581.5,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -401,99 +401,99 @@
   "switches": [
     {
       "year": 1985,
-      "totalMs": 423.90000000596046,
-      "generationMs": 251.70000000298023,
+      "totalMs": 1069.2000000029802,
+      "generationMs": 767.2999999970198,
       "meshes": 213,
-      "materials": 67,
-      "textures": 40
-    },
-    {
-      "year": 2005,
-      "totalMs": 408.80000001192093,
-      "generationMs": 236.59999999403954,
-      "meshes": 254,
       "materials": 71,
       "textures": 44
     },
     {
+      "year": 2005,
+      "totalMs": 935.2000000029802,
+      "generationMs": 685.1000000089407,
+      "meshes": 254,
+      "materials": 75,
+      "textures": 48
+    },
+    {
       "year": 2025,
-      "totalMs": 555.0999999940395,
-      "generationMs": 380.29999999701977,
-      "meshes": 319,
-      "materials": 86,
-      "textures": 54
+      "totalMs": 1335.4000000059605,
+      "generationMs": 1159.5,
+      "meshes": 339,
+      "materials": 90,
+      "textures": 59
     },
     {
       "year": 1985,
-      "totalMs": 415,
-      "generationMs": 243.19999998807907,
+      "totalMs": 843.9000000059605,
+      "generationMs": 670.3000000119209,
       "meshes": 213,
-      "materials": 67,
-      "textures": 40
-    },
-    {
-      "year": 2005,
-      "totalMs": 402.90000000596046,
-      "generationMs": 230.70000000298023,
-      "meshes": 254,
       "materials": 71,
       "textures": 44
     },
     {
+      "year": 2005,
+      "totalMs": 733.2999999970198,
+      "generationMs": 559.2000000029802,
+      "meshes": 254,
+      "materials": 75,
+      "textures": 48
+    },
+    {
       "year": 2025,
-      "totalMs": 647.5,
-      "generationMs": 475.59999999403954,
-      "meshes": 319,
-      "materials": 86,
-      "textures": 54
+      "totalMs": 1362.7999999970198,
+      "generationMs": 1188.6000000089407,
+      "meshes": 339,
+      "materials": 90,
+      "textures": 59
     },
     {
       "year": 1985,
-      "totalMs": 398.59999999403954,
-      "generationMs": 227.20000000298023,
+      "totalMs": 675.2999999970198,
+      "generationMs": 501.70000000298023,
       "meshes": 213,
-      "materials": 67,
-      "textures": 40
-    },
-    {
-      "year": 2005,
-      "totalMs": 396.8999999910593,
-      "generationMs": 224.79999999701977,
-      "meshes": 254,
       "materials": 71,
       "textures": 44
     },
     {
+      "year": 2005,
+      "totalMs": 1307.2000000029802,
+      "generationMs": 1133.0999999940395,
+      "meshes": 254,
+      "materials": 75,
+      "textures": 48
+    },
+    {
       "year": 2025,
-      "totalMs": 545.7999999970198,
-      "generationMs": 373.19999998807907,
-      "meshes": 319,
-      "materials": 86,
-      "textures": 54
+      "totalMs": 1225.5999999940395,
+      "generationMs": 1051.7999999970198,
+      "meshes": 339,
+      "materials": 90,
+      "textures": 59
     },
     {
       "year": 1985,
-      "totalMs": 400.29999999701977,
-      "generationMs": 226.20000000298023,
+      "totalMs": 676.0999999940395,
+      "generationMs": 501.79999999701977,
       "meshes": 213,
-      "materials": 67,
-      "textures": 40
-    },
-    {
-      "year": 2005,
-      "totalMs": 404.59999999403954,
-      "generationMs": 232,
-      "meshes": 254,
       "materials": 71,
       "textures": 44
     },
     {
+      "year": 2005,
+      "totalMs": 624,
+      "generationMs": 450.59999999403954,
+      "meshes": 254,
+      "materials": 75,
+      "textures": 48
+    },
+    {
       "year": 2025,
-      "totalMs": 526.2000000029802,
-      "generationMs": 354.09999999403954,
-      "meshes": 319,
-      "materials": 86,
-      "textures": 54
+      "totalMs": 989.7000000029802,
+      "generationMs": 813.2999999970198,
+      "meshes": 339,
+      "materials": 90,
+      "textures": 59
     }
   ],
   "environment": {
@@ -503,15 +503,15 @@
     "memoryGiB": 8,
     "chrome": "158.0.8127.37"
   },
-  "initialReadyMs": 2032.9789740000006,
+  "initialReadyMs": 2764.6538189999997,
   "diagnostics": {
     "renderer": {
       "vendor": "Google Inc. (Intel)",
       "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     },
-    "memory": 73161389
+    "memory": 93595291
   },
-  "lowQualityWallFps": 59.91441410182386,
+  "lowQualityWallFps": 60.14797428432303,
   "success": true
 }

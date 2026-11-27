@@ -1,0 +1,44 @@
+import type {Point,Road} from '../world/types';
+import {terrainHeight} from '../world/math';
+
+export const isPedestrian=(r:Road)=>['footway','path','cycleway','pedestrian','steps'].includes(r.kind);
+export const isUnpaved=(r:Road)=>['unpaved','ground','dirt','earth','grass','gravel','fine_gravel','sand'].includes(r.surface??'')||r.kind==='path'&&!r.surface;
+export interface GroundStrip {points:Point[];heights:number[];bounds:number[]}
+export function crossSection(r:Road) {
+  return {lift:isUnpaved(r)?.022:isPedestrian(r)?.055:.035,kerbWidth:.18,kerbLift:.17,...r.crossSection};
+}
+/** Shared mesh/grounding quads. Mitres are calculated before densifying, so
+ * neighbouring sections meet without rounded gaps. Widths and lifts are metres. */
+export function stripQuads(points:Point[],width:number,lift:number,offset=0):GroundStrip[] {
+  const clean=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1])>1e-5);
+  if(clean.length<2)return [];
+  const edges=clean.map((p,i)=>{
+    const normal=(a:Point,b:Point):Point=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return [-(b[1]-a[1])/d,(b[0]-a[0])/d];};
+    const before=normal(clean[Math.max(0,i-1)],clean[i===0?1:i]),after=normal(clean[i===clean.length-1?i-1:i],clean[Math.min(clean.length-1,i+1)]);
+    let nx=before[0]+after[0],nz=before[1]+after[1],len=Math.hypot(nx,nz);
+    if(len<.01){nx=after[0];nz=after[1];len=1;}
+    nx/=len;nz/=len;const divisor=Math.max(.4,nx*after[0]+nz*after[1]);
+    return [-.5,.5].map(s=>[p[0]+nx*(offset+width*s)/divisor,p[1]+nz*(offset+width*s)/divisor] as Point);
+  });
+  const result:GroundStrip[]=[];
+  for(let i=1;i<edges.length;i++) {
+    const count=Math.max(1,Math.ceil(Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1])/1));
+    const at=(t:number,s:number):Point=>[edges[i-1][s][0]*(1-t)+edges[i][s][0]*t,edges[i-1][s][1]*(1-t)+edges[i][s][1]*t];
+    for(let j=0;j<count;j++) {
+      const q=[at(j/count,0),at(j/count,1),at((j+1)/count,0),at((j+1)/count,1)];
+      result.push({points:q,heights:q.map(p=>terrainHeight(...p)+lift),bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]});
+    }
+  }
+  return result;
+}
+/** Triangle interpolation exactly matches the surface mesh, including edges. */
+export function stripHeight(q:GroundStrip,x:number,z:number):number|null {
+  if(x<q.bounds[0]-1e-7||z<q.bounds[1]-1e-7||x>q.bounds[2]+1e-7||z>q.bounds[3]+1e-7)return null;
+  for(const [a,b,c] of [[0,2,1],[1,2,3]]) {
+    const p=q.points[a],r=q.points[b],s=q.points[c],den=(r[1]-s[1])*(p[0]-s[0])+(s[0]-r[0])*(p[1]-s[1]);
+    if(Math.abs(den)<1e-10)continue;
+    const u=((r[1]-s[1])*(x-s[0])+(s[0]-r[0])*(z-s[1]))/den,v=((s[1]-p[1])*(x-s[0])+(p[0]-s[0])*(z-s[1]))/den,w=1-u-v;
+    if(Math.min(u,v,w)>=-1e-7)return u*q.heights[a]+v*q.heights[b]+w*q.heights[c];
+  }
+  return null;
+}

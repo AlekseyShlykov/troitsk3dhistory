@@ -131,7 +131,12 @@ def main():
     for road in roads:
         if road['id'] in historical['roads']:
             patch=historical['roads'][road['id']]
-            road['periods'].extend(patch['periods'])
+            # A manual period patch augments that year's evidence, never a
+            # parallel duplicate whose first entry would silently win at runtime.
+            for period in patch['periods']:
+                existing=next((p for p in road['periods'] if p['year']==period['year']),None)
+                if existing is None:road['periods'].append(copy.deepcopy(period))
+                else:existing.update(copy.deepcopy(period))
             road['geometryNote']=patch.get('geometryNote','')
     woodland = ROOT/'data/processed/geography/woodland.json'
     if woodland.exists():
@@ -166,8 +171,10 @@ def main():
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))
-    for r in roads:
-        geo['features'].append(dict(type='Feature', id=r['id'], properties=dict(name=r['name'], highway=r['kind']), geometry=dict(type='LineString', coordinates=r['points'])))
+    for r in roads+data['environment']['paths']:
+        geo['features'].append(dict(type='Feature', id=r['id'], properties=dict(name=r['name'], highway=r['kind'],width=r['width'],surface=r.get('surface'),periods=r.get('periods',[])), geometry=dict(type='LineString', coordinates=r['points'])))
+    for r in data['environment']['paths']:
+        geo['features'].append(dict(type='Feature',id=r['id'],properties=dict(name=r['name'],highway=r['kind'],periods=r.get('periods',[])),geometry=dict(type='LineString',coordinates=r['points'])))
     for folder in ['public/data', 'data/processed/geography', 'data/processed/historical']:
         (ROOT / folder).mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))

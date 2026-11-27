@@ -2,6 +2,7 @@ import { inPolygon } from '../world/math';
 import { confidenceColors } from '../world/confidence';
 import type { Building, Elevation, Point, WorldData, Year } from '../world/types';
 import { roadsAt, landAt } from '../timeline/environment';
+import {isPedestrian,isUnpaved} from '../environment/surfaces';
 
 // Canvas2D only; no map tiles, runtime API key, or backend required.
 export class MapView {
@@ -43,7 +44,7 @@ export class MapView {
     }
     for(const r of roadsAt(this.data,this.year)) {
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
-      ctx.strokeStyle=r.kind==='footway'||r.kind==='path'?'#5e6c5a':'#829084';ctx.lineWidth=Math.max(.7,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+      ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
     }
     for(const building of buildings) {
       ctx.beginPath();building.footprint.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();
@@ -56,6 +57,13 @@ export class MapView {
       ctx.beginPath();ctx.moveTo(0,-8*ratio);ctx.lineTo(-5*ratio,5*ratio);ctx.lineTo(0,2*ratio);ctx.lineTo(5*ratio,5*ratio);ctx.closePath();ctx.fillStyle='#efca8d';ctx.fill();ctx.restore();
     }
     ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px sans-serif`;ctx.textAlign='center';ctx.fillText('N',w-20*ratio,22*ratio);
+    if(full) {
+      ctx.fillStyle='rgba(18,31,28,.88)';ctx.fillRect(10*ratio,8*ratio,178*ratio,70*ratio);
+      [['#7f8d96','Автомобильный проезд'],['#e1cfaa','Пешеходная дорожка'],['#c4a46e','Грунтовая тропинка']].forEach(([color,label],i)=>{
+        ctx.strokeStyle=color;ctx.lineWidth=3*ratio;ctx.setLineDash(i===2?[3*ratio,2*ratio]:[]);ctx.beginPath();ctx.moveTo(18*ratio,(23+i*20)*ratio);ctx.lineTo(40*ratio,(23+i*20)*ratio);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#e2e4d6';ctx.textAlign='left';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText(label,48*ratio,(26+i*20)*ratio);
+      });
+    }
     const metres=full?100:25,pixels=metres*this.scale;
     ctx.strokeStyle='#b5c1b0';ctx.lineWidth=ratio;ctx.beginPath();ctx.moveTo(14*ratio,h-18*ratio);ctx.lineTo(14*ratio+pixels,h-18*ratio);ctx.stroke();
     ctx.textAlign='left';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText(metres+' m',14*ratio,h-24*ratio);

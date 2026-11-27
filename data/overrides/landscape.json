@@ -23,6 +23,24 @@
           ],
           "note": "Continuity inferred between dated observations; exact 2005 alignment is not independently surveyed. Earlier two-lane road; width 6.5 m is an estimate, not a measured edge survey. The 2017 article describes a proposed widening, not its completion.",
           "width": 6.5
+        },
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "panorama-2025",
+            "osm-versions-2025"
+          ],
+          "note": "Concrete curbs visible in 2025 street/courtyard panorama views at 6/8/10/12/14. Continuity between viewpoints, width .18 m and rise .17 m are modelling estimates; lowered crossings not fully surveyed.",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.18,
+            "kerbLift": 0.17
+          }
         }
       ],
       "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
@@ -65,6 +83,180 @@
         }
       ],
       "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
+    },
+    "osm-way-41817332": {
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "panorama-2025",
+            "osm-versions-2025"
+          ],
+          "note": "Concrete curbs visible in 2025 street/courtyard panorama views at 6/8/10/12/14. Continuity between viewpoints, width .18 m and rise .17 m are modelling estimates; lowered crossings not fully surveyed.",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.18,
+            "kerbLift": 0.17
+          }
+        }
+      ]
+    },
+    "osm-way-41817334": {
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "panorama-2025",
+            "osm-versions-2025"
+          ],
+          "note": "Concrete curbs visible in 2025 street/courtyard panorama views at 6/8/10/12/14. Continuity between viewpoints, width .18 m and rise .17 m are modelling estimates; lowered crossings not fully surveyed.",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.18,
+            "kerbLift": 0.17
+          }
+        }
+      ]
+    },
+    "osm-way-1431986892": {
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "panorama-2025",
+            "osm-versions-2025"
+          ],
+          "note": "Concrete curbs visible in 2025 street/courtyard panorama views at 6/8/10/12/14. Continuity between viewpoints, width .18 m and rise .17 m are modelling estimates; lowered crossings not fully surveyed.",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.18,
+            "kerbLift": 0.17
+          }
+        }
+      ]
+    },
+    "osm-way-144315521": {
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "osm-versions-2025",
+            "panorama-2025",
+            "wayback-2025"
+          ],
+          "points": [
+            [
+              201.763,
+              655.483
+            ],
+            [
+              142.914,
+              569.076
+            ],
+            [
+              11.579,
+              393.871
+            ],
+            [
+              -14.192,
+              356.0
+            ],
+            [
+              -22.162,
+              344.935
+            ],
+            [
+              -28.529,
+              335.294
+            ],
+            [
+              -47.03,
+              309.479
+            ],
+            [
+              -71.519,
+              264.963
+            ],
+            [
+              -62.142,
+              221.092
+            ],
+            [
+              -44.537,
+              129.03
+            ],
+            [
+              -23.272,
+              47.444
+            ],
+            [
+              -22.761,
+              44.929
+            ],
+            [
+              18.887,
+              -154.122
+            ],
+            [
+              25.165,
+              -184.913
+            ],
+            [
+              31.229,
+              -198.65
+            ],
+            [
+              39.351,
+              -210.839
+            ],
+            [
+              73.224,
+              -240.261
+            ],
+            [
+              90.804,
+              -255.523
+            ],
+            [
+              111.761,
+              -271.074
+            ],
+            [
+              120.828,
+              -277.798
+            ],
+            [
+              148.896,
+              -274.469
+            ],
+            [
+              169.783,
+              -252.851
+            ],
+            [
+              173.588,
+              -249.178
+            ]
+          ],
+          "note": "Local westward 4m correction for street-side cycle corridor alongside houses 12/14: raw OSM centre lines overlap the vehicular service strip at interpreted widths. Panorama separates the corridors; ground imagery supports the frontage arrangement. Adjustment remains inferred, within 5m stated imagery accuracy; raw OSM points retained. No historical cycle designation inferred."
+        }
+      ]
     }
   },
   "land": [

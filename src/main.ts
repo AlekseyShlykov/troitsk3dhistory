@@ -26,6 +26,7 @@ import { installElevation, absoluteHeight } from './world/elevation';
 import { loadSettings, saveSettings } from './ui/settings';
 import { buildingHTML } from './historical-inspector/inspector';
 import { createSky } from './environment/sky';
+import {loadSurfaceTextures} from './environment/materials';
 import type { Building, Elevation, Point, WorldData, Year } from './world/types';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
@@ -41,6 +42,7 @@ async function start() {
   const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
   if(!demResponse.ok)throw new Error('Elevation data unavailable');
   const dem:Elevation=await demResponse.json();installElevation(dem);
+  await loadSurfaceTextures();
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'low-power'},false);
   engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
@@ -130,7 +132,7 @@ async function start() {
   $('#research-toggle').onclick=focusCanvas(setResearch);$('#map-toggle').onclick=toggleMap;
   function updateRun(){const on=input.movement.running;$('#run-toggle').setAttribute('aria-pressed',String(on));$('#run-toggle').textContent=on?'Бег · 7 м/с':'Бег · Shift';}
   $('#run-toggle').onclick=focusCanvas(()=>{input.runToggled=!input.runToggled;updateRun();});
-  function updateCoverage(){const c=world.coverage;$('#layer-status').textContent=`${year}: дороги ${c.roads-c.footways} · пешие ${c.footways} · леса ${c.forests}. ${year<2025?'Исторический слой неполный.':'По версиям OSM.'}`;}
+  function updateCoverage(){const c=world.coverage;$('#layer-status').textContent=`${year}: дороги ${c.roads-c.footways} · пешие ${c.footways} · леса ${c.forests}. ${year<2025?'Исторический слой неполный.':'OSM и наблюдения 2025.'}`;}
   updateCoverage();
   $('#inspect-nearby').onclick=()=>inspect(world.nearestBuilding(player.position,70));$('#inspector-close').onclick=closeInspector;
   $('#minimap').addEventListener('click',e=>{if(mapExpanded)inspect(map.hit(e.clientX,e.clientY,world.buildings));});

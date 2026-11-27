@@ -1,0 +1,229 @@
+{
+  "date": "2026-11-27T17:09:46.948Z",
+  "url": "http://127.0.0.1:4173",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "platform": "darwin",
+    "chrome": "158.0.8127.37",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "samples": [
+    {
+      "ready": true,
+      "year": 1985,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": 0.04872419999999343,
+      "heading": -0.28,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 140.6480095374584,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "coverage": {
+        "roads": 6,
+        "footways": 1,
+        "forests": 3
+      },
+      "elevation": 197.21072420000002,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 68,
+      "meshes": 213,
+      "materials": 72,
+      "textures": 44,
+      "activeMeshes": 121,
+      "triangles": 1552059,
+      "drawCalls": 330,
+      "fps": 45.59963520353804,
+      "frames": 304,
+      "elapsed": 6.612199999988087,
+      "switches": 0,
+      "switchMs": 0,
+      "generationMs": 528.3999999910593,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false,
+      "wallFps": 46.18458051158153
+    },
+    {
+      "ready": true,
+      "year": 2005,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": -0.0062757999999928414,
+      "heading": -0.28,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 22.530028610229465,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "coverage": {
+        "roads": 1,
+        "footways": 0,
+        "forests": 3
+      },
+      "elevation": 197.21072420000002,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 74,
+      "meshes": 254,
+      "materials": 75,
+      "textures": 48,
+      "activeMeshes": 151,
+      "triangles": 1393313,
+      "drawCalls": 150,
+      "fps": 47.37091425886811,
+      "frames": 588,
+      "elapsed": 12.582699999988076,
+      "switches": 1,
+      "switchMs": 544.4000000059605,
+      "generationMs": 373.1000000089407,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false,
+      "wallFps": 48.46556527645303
+    },
+    {
+      "ready": true,
+      "year": 2025,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": 0.04872419999998456,
+      "heading": -0.28,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 181.3220381471515,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "coverage": {
+        "roads": 169,
+        "footways": 70,
+        "forests": 8
+      },
+      "elevation": 197.21072420000002,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildings": 92,
+      "meshes": 339,
+      "materials": 90,
+      "textures": 59,
+      "activeMeshes": 189,
+      "triangles": 1449938,
+      "drawCalls": 586,
+      "fps": 45.099218280014355,
+      "frames": 854,
+      "elapsed": 18.54770000000293,
+      "switches": 2,
+      "switchMs": 994.7999999970198,
+      "generationMs": 821,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false,
+      "wallFps": 45.701586618336506
+    }
+  ],
+  "initialReadyMs": 2047.976272,
+  "diagnostics": {
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "memory": 84230161
+  }
+}

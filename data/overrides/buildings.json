@@ -1,5 +1,4 @@
 {
-  "description": "Applied after every import. Keys are stable OSM way IDs. An override may replace any Building field; attribute patches preserve provenance.",
   "buildings": {
     "osm-way-44104617": {
       "series": {
@@ -580,44 +579,48 @@
         "value": [
           {
             "position": [
-              -26.185,
-              197.139
+              -38.187,
+              194.623
             ],
             "normal": [
-              0.978735,
-              0.20513
+              -0.978735,
+              -0.20513
             ],
-            "label": "3"
+            "label": "3",
+            "side": "west"
           },
           {
             "position": [
-              -21.534,
-              174.95
+              -33.536,
+              172.433
             ],
             "normal": [
-              0.978735,
-              0.20513
+              -0.978735,
+              -0.20513
             ],
-            "label": "2"
+            "label": "2",
+            "side": "west"
           },
           {
             "position": [
-              -16.883,
-              152.76
+              -28.885,
+              150.244
             ],
             "normal": [
-              0.978735,
-              0.20513
+              -0.978735,
+              -0.20513
             ],
-            "label": "1"
+            "label": "1",
+            "side": "west"
           }
         ],
         "confidence": "inferred",
         "evidence": [
           "passport-14",
-          "panorama-2025"
+          "panorama-2025",
+          "local-observation-2026"
         ],
-        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+        "note": "User correction 2026-11-27: all three entrances are on the opposite (west/street-facing) side of house 14. Prior east-side inference was incorrect. Count retained; bay positions and metric dimensions remain estimated. Approach paths must follow the west side."
       },
       "appearance": {
         "value": {
@@ -1097,16 +1100,21 @@
       "lowRise": {
         "value": {
           "kind": "utility",
-          "wallColor": "#a9aaa1",
-          "roofColor": "#737d73",
-          "roofHeight": 0,
-          "utilityType": "heating"
+          "wallColor": "#d1d0c5",
+          "roofColor": "#a0a49c",
+          "roofHeight": 0.2,
+          "utilityType": "heating",
+          "observedFrom": 2025,
+          "observedWallColor": "#deded5",
+          "observedFace": 3,
+          "doorEdge": 3,
+          "roofForm": "shed"
         },
         "confidence": "inferred",
         "evidence": [
           "panorama-2025"
         ],
-        "note": "Separate original low-service model, flat parapet, metal access doors and ventilation. Exact all-side photographs, dimensions, functional assignment to CTP-50 / TP-501 and 1985/2005 finishes are unresolved."
+        "note": "2025 north-courtyard panorama shows white upper walls, gray metal access, transformer double bays/high vents or heating building high single window/door/flue. Geometry, measured heights and hidden elevations remain inferred; exact function not independently established. Before 2025 only the generic uncertain fallback is used."
       },
       "presence": {
         "value": "Current OSM footprint; presence in 1985/2005 unresolved.",
@@ -1145,16 +1153,21 @@
       "lowRise": {
         "value": {
           "kind": "utility",
-          "wallColor": "#a9aaa1",
-          "roofColor": "#737d73",
-          "roofHeight": 0,
-          "utilityType": "transformer"
+          "wallColor": "#9c9e97",
+          "roofColor": "#a0a49c",
+          "roofHeight": 0.3,
+          "utilityType": "transformer",
+          "observedFrom": 2025,
+          "observedWallColor": "#deded5",
+          "observedFace": 2,
+          "doorEdge": 2,
+          "roofForm": "gable"
         },
         "confidence": "inferred",
         "evidence": [
           "panorama-2025"
         ],
-        "note": "Separate original low-service model, flat parapet, metal access doors and ventilation. Exact all-side photographs, dimensions, functional assignment to CTP-50 / TP-501 and 1985/2005 finishes are unresolved."
+        "note": "2025 north-courtyard panorama shows white upper walls, gray metal access, transformer double bays/high vents or heating building high single window/door/flue. Geometry, measured heights and hidden elevations remain inferred; exact function not independently established. Before 2025 only the generic uncertain fallback is used."
       },
       "presence": {
         "value": "Current OSM footprint; presence in 1985/2005 unresolved.",

@@ -62,7 +62,7 @@ for year in [1985, 2005, 2025]:
             p=supported(f)
             if not p:continue
             rings=[f['points']]+f.get('holes',[])
-            geometry=dict(type='LineString',coordinates=f['points']) if name=='roads' else dict(type='Polygon',coordinates=[r if r[0]==r[-1] else r+[r[0]] for r in rings])
+            geometry=dict(type='LineString',coordinates=p.get('points',f['points'])) if name=='roads' else dict(type='Polygon',coordinates=[r if r[0]==r[-1] else r+[r[0]] for r in rings])
             features.append(dict(type='Feature',id=f['id'],geometry=geometry,properties=dict(kind=f['kind'],evidence=p['evidence'],confidence=p['confidence'],note=p.get('note',''),**({'widthMetres':p.get('width',f['width'])} if name=='roads' else {}))))
         (out/(name+'.geojson')).write_text(json.dumps(dict(type='FeatureCollection',origin=data['meta']['origin'],units='local metres, east/north',year=year,features=features),ensure_ascii=False))
 
@@ -78,7 +78,7 @@ write('data_coverage.md', f'''# Data coverage
 
 Baseline: {data['meta']['osmSnapshot']}. Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. The 2025 set selects historical versions of surviving current way IDs and a woodland multipolygon; it is not a complete survey of deleted/unmapped features.
 
-Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0.
+Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 and the west entrance frontage of 14 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0. Twenty-one added 2025 observed corridor/entrance lines supplement the 148 OSM roads. Raised cross-sections and concrete curbs are inferred from panorama observations. Esri Wayback release 2025-12-18 contains local 2024-09-17 imagery, not a 2025 capture. Google Earth Timelapse 1985/2005 was inspected as a broad woodland/urban-pattern cross-check, without unsupported individual path/building-date inference.
 ''')
 write('historical_changes.md', f'''# Historical changes
 
@@ -92,7 +92,7 @@ write('historical_changes.md', f'''# Historical changes
 
 Total generated building inventory: {counts}. Machine-readable inventories and footprint maps live in data/generated/<year>/.
 
-Woodland changes use separate 1985/2005 reviewed Landsat masks and dated 2025 OSM geometry, including the large multipolygon. Trees are sampled only inside the selected woodland, excluding holes, roads and active buildings. Tree ages are not reduced simply because the date is earlier. Forest tree positions, species and heights remain procedural. The separate 38 photographic tree placements are 2025-only inferences; street furniture and vehicle placements remain procedural.
+Woodland changes use separate 1985/2005 reviewed Landsat masks and dated 2025 OSM geometry, including the large multipolygon. Trees are sampled only inside the selected woodland, excluding holes, roads and active buildings. Tree ages are not reduced simply because the date is earlier. Forest tree positions, species and heights remain procedural. The separate 46 photographic tree placements are 2025-only inferences; six dated 2025 observed objects supplement the procedural background furniture and vehicles.
 
 Roads and footways require positive year-specific evidence; modern cycleways and automatic sidewalks are not backdated. The sparse 1985/2005 network is partial coverage, not a claim that omitted paths did not exist. See landscape_evidence.md and generated per-year roads.geojson/woodland.geojson.
 
@@ -126,7 +126,7 @@ write('licensing.md', '''# Licensing
 
 - Player: [Quaternius Man](https://poly.pizza/m/HMnuH5geEG), specifically listed CC0. Original GLB retained; local adaptation and preparation script included.
 - Geography: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Visible attribution in game and research dashboard. Preserve source and attribution with derivative databases.
-- Original procedural textures, mesh generation, interface and Web Audio synthesis contain no proprietary street-view material.
+- Original procedural textures, mesh generation, interface and Web Audio synthesis contain no proprietary street-view material. Original generated painted-concrete texture in public/assets/materials; exact prompt and asset hash in reports/material-generation.json. It is not a photographic facade transfer or historical evidence.
 - Elevation: FABDEM V1-2, University of Bristol / Neal, Hawker et al., CC BY-NC-SA 4.0. Runtime crop, 100 m Gaussian smoothing, 10 m interpolation and inferred building aprons are a noncommercial share-alike derivative with visible attribution. Source tile hash retained. SRTM public-domain comparison data is archived separately.
 - Landsat: USGS public-domain Collection 2 data via Planetary Computer. Only small band/QA crops and interpreted woodland vectors are retained. SAS access tokens are never saved in source data or URLs.
 - Historical aerial: reference observations with georeferencing credit to etomesto.com; source raster not redistributed. Their public terms section 3.3 describes research reference use.
@@ -134,6 +134,7 @@ write('licensing.md', '''# Licensing
 - Google Earth: public 2005 historical mosaic located and linked for viewing. Google / Maxar attribution and date-range label recorded. No data digitised or models derived from it; geo-guidelines prohibit such reconstruction.
 - Photographic references: nine Artem Svetlov / Panoramio images from Commons, CC BY 3.0, individually credited in the atlas and photo catalog. Public PastVu references are metadata-only in the repository.
 - Additional western footprint: Microsoft ML Buildings via Overture 2026-11-18.0, ODbL 1.0; approximate match to the photographed pavilion.
+- Esri Wayback manual reference viewing/vector interpretation: Esri World Imagery Uses Permitted section 3; imagery not packaged. Google Earth Timelapse is a separate CC BY 4.0 annual dataset, credited Google Earth Timelapse (Google, Landsat, Copernicus); not the restricted detailed Google Earth 2005 mosaic.
 - Dependencies retain their npm package licenses. No claim is made to own external assets or geographical data.
 
 Full asset register: ASSET_LICENSES.md. Request provenance: data/raw/requests.jsonl and data/raw/osm/*.source.json.
@@ -145,7 +146,7 @@ Construction date confidence counts: {confidence}.
 
 Confidence is stored per attribute: completion, construction start, demolition, floors, height, series, facade and historical presence each have their own evidence IDs and notes. A known completion date does not verify a historical facade.
 
-The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for other attributes, reported entrance counts and vertical profiles. Selected facades/loggia volumes are inferred from 2025 reference observations; materials remain procedural. Heights derived from floor profiles are explicitly estimates. Terrain uses bare-earth FABDEM (CC BY-NC-SA 4.0); woodland uses dated interpreted data. Furniture, forest tree positions, vehicles and road paint are procedural. The 38 individually placed photographic trees have inferred positions, species and heights and are limited to 2025.
+The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for other attributes, reported entrance counts and vertical profiles. Selected facades/loggia volumes are inferred from 2025 reference observations; materials remain procedural. Heights derived from floor profiles are explicitly estimates. Terrain uses bare-earth FABDEM (CC BY-NC-SA 4.0); woodland uses dated interpreted data. Furniture, forest tree positions, vehicles and road paint are procedural. The 46 individually placed photographic trees have inferred positions, species and heights and are limited to 2025.
 
 Unknown-age OSM objects are carried into earlier snapshots, with unknown historical presence. The two manually added western structures use observedPeriods=[2025] and are hidden in earlier years without asserting nonexistence. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
 ''')
@@ -186,4 +187,20 @@ Full measurements, resource counts and assertions: reports/browser-results.json.
 ''')
 else:
     write('performance.md', '# Performance\n\nProduction browser benchmark has not run yet. Do not claim a measured frame rate. Run npm run build && npm run qa, then rerun this report generator.')
+final_performance = ROOT/'reports/streetscape-performance.json'
+if final_performance.exists():
+    final = json.loads(final_performance.read_text())
+    table = '\n'.join(f"| {v['year']} | {v['wallFps']:.1f} | {v['triangles']} | {v['generationMs']:.1f} |" for v in final['samples'])
+    performance_path = folder/'performance.md'
+    performance_path.write_text(performance_path.read_text()+f"""
+## Final isolated streetscape measurement
+
+Date: {final['date']}. Same 1440×900, medium/shadows/.6 vegetation on {json.dumps(final['environment'])}. Research map/panorama tabs closed, no simultaneous game/QA window. Each period waited 1.8 s, then counted frames over 4 s wall time. Forest density remains tripled. Measurements vary with GPU/OS contention and are not a performance guarantee.
+
+| Year | Wall FPS | Scene triangles incl. instances | Generation ms |
+|---|---:|---:|---:|
+{table}
+
+The full acceptance run above is retained with its different contention conditions. Forest crown simplification reduces the dense scene from 2.8–3.3 million to 1.39–1.55 million inventory triangles without reducing tree count. GPU memory is not measured. Reproduce with `node scripts/validation/performance.mjs`; raw result: reports/streetscape-performance.json.
+""")
 print('Generated reports and 3 temporal footprint inventories:', counts)

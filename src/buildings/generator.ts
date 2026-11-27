@@ -47,7 +47,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
 }
 
 export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[]) {
-  if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes);return;}
+  if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes,year);return;}
   if(b.background||b.kind==='church'||b.floors.value<4)return;
   const random=seeded(hash(b.id)),points=b.footprint,c=center(points);
   const appearance=b.appearance&&year>=b.appearance.value.from?b.appearance.value:undefined;
@@ -129,7 +129,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
   }
 }
 
-function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:Batches,m:Record<string,StandardMaterial>,meshes:Mesh[]) {
+function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:Batches,m:Record<string,StandardMaterial>,meshes:Mesh[],year:Year) {
   const spec=b.lowRise!.value,points=b.footprint,c=center(points),a=points[0],p=points[1],length=Math.hypot(p[0]-a[0],p[1]-a[1]),yaw=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
   const roof=material(scene,'low-roof-'+b.id,spec.roofColor);
   if(spec.kind==='pavilion') {
@@ -153,13 +153,43 @@ function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:B
       pipe.material=roof;pipe.isPickable=false;meshes.push(pipe);
     }
   } else {
+    const observed=spec.observedFrom!==undefined&&year>=spec.observedFrom;
+    if(observed&&spec.roofForm) {
+      const p=points,positions=p.flatMap(v=>[v[0],base+height,v[1]]),indices:number[]=[];
+      if(spec.roofForm==='gable') {
+        positions.push((p[0][0]+p[1][0])/2,base+height+spec.roofHeight,(p[0][1]+p[1][1])/2,(p[2][0]+p[3][0])/2,base+height+spec.roofHeight,(p[2][1]+p[3][1])/2);
+        indices.push(0,3,4,3,5,4,4,5,1,5,2,1,0,4,1,3,2,5);
+      } else {positions[1]+=spec.roofHeight;positions[4]+=spec.roofHeight;indices.push(0,2,1,0,3,2);}
+      const mesh=new Mesh('observed-utility-roof-'+b.id,scene),v=new VertexData(),n:number[]=[];VertexData.ComputeNormals(positions,indices,n);v.positions=positions;v.indices=indices;v.normals=n;v.applyToMesh(mesh);mesh.material=roof;roof.backFaceCulling=false;mesh.isPickable=false;meshes.push(mesh);
+    }
     // Distinct small service volumes, with no repeated residential window atlas.
     for(let i=0;i<points.length;i++) {
       const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
       let nx=-(p[1]-a[1])/len,nz=(p[0]-a[0])/len;if((a[0]-c[0])*nx+(a[1]-c[1])*nz<0){nx=-nx;nz=-nz;}
       const y=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
       const at=(f:number,h:number)=>new Vector3(a[0]+(p[0]-a[0])*f+nx*.08,base+h,a[1]+(p[1]-a[1])*f+nz*.08);
-      batch.add('utility-parapets','box',roof,at(.5,height+.12),new Vector3(len,.24,.25),y);
+      batch.add('utility-parapets','box',observed?m.entryWall:roof,at(.5,height-.03),new Vector3(len,.16,.25),y);
+      if(observed) {
+        // Only the photographed service facade receives specific openings.
+        // Unseen sides retain plain walls instead of invented repeated windows.
+        batch.add('utility-white-upper','box',m.utilityWhite,at(.5,height-.72),new Vector3(len,1.35,.06),y);
+        if(i===(spec.doorEdge??0)) {
+          if(spec.utilityType==='transformer')for(const f of [.25,.75]) {
+            batch.add('observed-transformer-doors','box',m.entryGray,at(f,.95),new Vector3(len*.43,1.9,.13),y);
+            batch.add('observed-transformer-vents','box',m.metal,at(f,2.4),new Vector3(1.6,.43,.16),y);
+            for(let h=2.24;h<2.6;h+=.075)batch.add('utility-vent-slats','box',m.entryGray,at(f,h),new Vector3(1.5,.025,.19),y);
+            batch.add('utility-door-seams','box',m.metal,at(f,.95),new Vector3(.025,1.85,.17),y);
+          } else {
+            batch.add('observed-heating-door','box',m.entryGray,at(.32,1.45),new Vector3(3.2,2.9,.16),y);
+            batch.add('utility-door-seams','box',m.metal,at(.32,1.45),new Vector3(.035,2.85,.19),y);
+            batch.add('utility-high-window','box',m.carGlass,at(.77,2.95),new Vector3(1.25,.75,.13),y);
+            batch.add('utility-lintel','box',m.entryBrick,at(.32,3.05),new Vector3(3.5,.22,.14),y);
+            batch.add('utility-doorstep','box',m.trim,at(.32,.10),new Vector3(3.5,.20,.8),y);
+            const v=at(.32,height+.6);batch.add('utility-flue','cylinder',m.entryGray,v,new Vector3(.24,1.4,.24));
+          }
+        }
+        continue;
+      }
       if(i===0)for(const f of [.27,.73]) {
         batch.add('utility-metal-doors','box',m.entryGray,at(f,1.25),new Vector3(spec.utilityType==='transformer'?2.1:1.6,2.5,.12),y);
         for(let h=1.6;h<2.3;h+=.12)batch.add('utility-door-louvres','box',m.metal,at(f,h),new Vector3(1.3,.035,.15),y);

@@ -6,5 +6,5 @@ export function supportedIn<T extends {periods?:{year:Year;confidence:string;evi
 }
 export const roadsAt=(data:WorldData,year:Year):Road[]=>supportedIn([...data.roads,...(data.environment?.paths??[])],year)
   .filter(r=>!data.environment?.removed_ids.includes(r.id))
-  .map(r=>{const width=r.periods?.find(p=>p.year===year)?.width;return width===undefined?r:{...r,width};});
+  .map(r=>{const p=r.periods?.find(p=>p.year===year);return {...r,width:p?.width??r.width,points:p?.points??r.points,crossSection:p?.crossSection??r.crossSection};});
 export const landAt=(data:WorldData,year:Year):Land[]=>supportedIn(data.land,year);

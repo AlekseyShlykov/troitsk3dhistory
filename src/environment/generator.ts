@@ -9,6 +9,7 @@ import type { Building, Point, Road, WorldData, Year } from '../world/types';
 import type { CollisionWorld } from '../player/collision';
 import { elevation } from '../world/elevation';
 import { landAt, roadsAt } from '../timeline/environment';
+import type {GroundStrip} from './surfaces';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial) {
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
@@ -58,6 +59,27 @@ export function roadDistance(p:Point,roads:Road[]) {
   return result;
 }
 
+/** The mesh and grounding share these triangles. Raised paving has vertical
+ * sides; networks and curbs are merged to keep draw calls bounded. */
+export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false) {
+  const mesh=new Mesh(name,scene),positions:number[]=[],uvs:number[]=[],indices:number[]=[];
+  const face=(p:number[][],uv:number[][])=>{const i=positions.length/3;positions.push(...p.flat());uvs.push(...uv.flat());indices.push(i,i+2,i+1,i+1,i+2,i+3);};
+  let along=0;
+  for(const [index,q] of quads.entries()) {
+    const p=q.points.map((p,i)=>[p[0],q.heights[i],p[1]]);
+    const length=Math.hypot(p[2][0]-p[0][0],p[2][2]-p[0][2]),curb=name.includes('-curb-');
+    face(p,curb?[[along/4,0],[along/4,1],[(along+length)/4,0],[(along+length)/4,1]]:q.points.map(p=>[p[0]/4,p[1]/4]));
+    if(solid) {
+      const sides=[[0,2],[3,1],...(index===0?[[1,0]]:[]),...(index===quads.length-1?[[2,3]]:[])];
+      for(const [a,b] of sides)face([p[a],p[b],[p[a][0],terrainHeight(p[a][0],p[a][2])+.015,p[a][2]],[p[b][0],terrainHeight(p[b][0],p[b][2])+.015,p[b][2]]],[[along/4,0],[(along+length)/4,0],[along/4,1],[(along+length)/4,1]]);
+    }
+    along+=length;
+  }
+  const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
+  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
+  mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;mat.backFaceCulling=false;return mesh;
+}
+
 export function vegetation(data:WorldData,buildings:Building[],year:Year,density:number,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld) {
   const random=seeded(data.meta.seed),bounds=data.meta.bounds;
   const age=1; // A forest in 1985 was not necessarily younger than a forest in 2025.
@@ -65,7 +87,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   // Rejection sampling uses a fixed candidate sequence for all periods and settings.
-  for(let i=0;i<4800;i++) {
+  for(let i=0;i<14400;i++) {
     const x=bounds[0]-100+random()*(bounds[2]-bounds[0]+200),z=bounds[1]-100+random()*(bounds[3]-bounds[1]+200);
     const size=6+random()*6,rotation=random()*Math.PI*2,variant=Math.floor(random()*3),accept=random();
     const forest=forestPolygons.some(l=>inLand([x,z],l));
@@ -152,9 +174,30 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
     if(data.environment?.removed_ids.includes(object.id)||object.from!==undefined&&year<object.from||object.to!==undefined&&year>object.to)continue;
     const [x,z]=object.position,y=terrainHeight(x,z),yaw=object.yaw??0;
     if(object.kind==='bench')bench(batches,mats,x,z,yaw);
-    else {
-      const width=object.kind==='fence'?4:3.4,depth=object.kind==='fence'?.1:5.5,height=object.kind==='fence'?1.4:2.5;
-      batches.add('override-'+object.kind,'box',object.kind==='fence'?mats.metal:mats.plinth,new Vector3(x,y+height/2,z),new Vector3(width,height,depth),yaw);
+    else if(object.kind==='bin') {
+      const h=1.06;
+      batches.add('observed-wheelie-bins','box',mats.bin,new Vector3(x,y+h/2+.08,z),new Vector3(.62,h,.73),yaw);
+      batches.add('observed-bin-lids','box',mats.bin,new Vector3(x,y+h+.09,z),new Vector3(.69,.08,.8),yaw);
+      for(const side of [-1,1])batches.add('observed-bin-wheels','sphere',mats.rubber,new Vector3(x+side*.29,y+.13,z+.25),new Vector3(.15,.25,.25),yaw);
+    } else if(object.kind==='exercise') {
+      for(const side of [-1,1])batches.add('observed-exercise-posts','cylinder',mats.play,new Vector3(x+side*1.2,y+1.2,z),new Vector3(.1,2.4,.1),yaw);
+      batches.add('observed-exercise-bars','box',mats.play,new Vector3(x,y+2.35,z),new Vector3(2.5,.09,.09),yaw);
+      batches.add('observed-exercise-seat','box',mats.rubber,new Vector3(x,y+.6,z),new Vector3(.6,.1,.4),yaw);
+    } else if(object.kind==='fence') {
+      const length=object.length??4;
+      const at=(s:number,h:number)=>new Vector3(x+Math.cos(yaw)*s,y+h,z-Math.sin(yaw)*s);
+      for(let d=-length/2;d<=length/2+.01;d+=2)batches.add('observed-fence-posts','cylinder',mats.play,at(d,.7),new Vector3(.055,1.4,.055));
+      for(const h of [.24,1.25])batches.add('observed-fence-rails','box',mats.play,at(0,h),new Vector3(length,.045,.045),yaw);
+      for(let d=-length/2;d<length/2;d+=.22)batches.add('observed-fence-bars','box',mats.play,at(d,.75),new Vector3(.018,1,.018),yaw);
+      const c=Math.cos(yaw),s=Math.sin(yaw),polygon:Point[]=[[-length/2,-.05],[length/2,-.05],[length/2,.05],[-length/2,.05]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
+      collision.colliders.push({id:object.id,polygon,bottom:y,top:y+1.4});
+    }
+    else if(object.kind==='lamp') {
+      batches.add('observed-lamp-poles','cylinder',mats.metal,new Vector3(x,y+3.4,z),new Vector3(.12,6.8,.12));
+      batches.add('observed-lamp-heads','box',mats.light,new Vector3(x,y+6.8,z),new Vector3(.7,.16,.35),yaw);
+    } else {
+      const width=3.4,depth=5.5,height=2.5;
+      batches.add('override-'+object.kind,'box',mats.plinth,new Vector3(x,y+height/2,z),new Vector3(width,height,depth),yaw);
       const c=Math.cos(yaw),s=Math.sin(yaw),polygon:Point[]=[[-width/2,-depth/2],[width/2,-depth/2],[width/2,depth/2],[-width/2,depth/2]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
       collision.colliders.push({id:object.id,polygon,bottom:y,top:y+height});
     }

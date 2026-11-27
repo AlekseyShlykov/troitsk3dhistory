@@ -1,0 +1,30 @@
+{
+  "source": "earth-timelapse",
+  "url": "https://earthengine.google.com/timelapse/#v=55.469,37.292,13.5,latLng",
+  "documentation": "https://developers.google.com/earth-engine/timelapse/about",
+  "license": "CC BY 4.0",
+  "attribution": "Google Earth Timelapse (Google, Landsat, Copernicus)",
+  "yearsReviewed": [
+    1985,
+    2005
+  ],
+  "method": "Public viewer paused and timeline advanced using visible controls; centered at 55.469,37.292. No hidden APIs, tiles or pixel exports used.",
+  "observations": [
+    {
+      "year": 1985,
+      "forest": "Broad continuous dark-green eastern and western woodland masses around developed Troitsk corridor, with clearings and major linear routes. Consistent with existing conservative Landsat 1985 masks.",
+      "buildings": "Developed linear settlement visible, but separate Solnechnaya 6/8/10/12/14 and utility pair not reliably separable at this viewing scale. No per-building completion-year update justified."
+    },
+    {
+      "year": 2005,
+      "forest": "Eastern and western forest cores remain visible; more open/built texture in urban corridor than 1985. Existing Landsat 2005 masks retained; exact narrow clearing boundaries not newly surveyed.",
+      "buildings": "Denser built corridor visible. Cannot identify individual neighbouring roof footprints confidently enough to replace address/passport evidence. No construction year inferred from one composite."
+    }
+  ],
+  "limits": [
+    "1984–2014 mosaics: 30 m Web Mercator pixels, not individual 1–2 m path evidence.",
+    "Before 1999, missing observations can be temporally interpolated. Annual mosaic is not a single precisely dated photograph.",
+    "No individual house dates or exact footpath alignments added on the basis of these frames.",
+    "2025 is not available in this Timelapse viewer; last displayed year 2022. 2025 model uses OSM and 2025 panoramas; Esri release 2025 contains 2024-09-17 image here."
+  ]
+}

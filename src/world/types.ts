@@ -8,7 +8,8 @@ export interface Elevation {
   x0:number;z0:number;step:number;columns:number;rows:number;reference:number;min:number;max:number;heights:number[];
 }
 export interface PeriodEvidence {year:Year;confidence:Confidence;evidence:string[];note?:string}
-export interface RoadPeriod extends PeriodEvidence {width?:number}
+export interface CrossSection {lift?:number;kerbSides?:('left'|'right')[];kerbWidth?:number;kerbLift?:number}
+export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];crossSection?:CrossSection}
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean}
 export interface Entrance {position:Point;normal:Point;label:string;design?:EntranceDesign;side?:string}
 export type HistoricalDate = number | { earliest?: number; latest?: number; approximate?: number } | null;
@@ -30,9 +31,9 @@ export interface Building {
   appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[]}>;
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
-  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer'}>;
+  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed'}>;
 }
-export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string }
+export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
   id: string; title: string; url: string; kind: string; license: string;
@@ -44,7 +45,7 @@ export interface WorldData {
   buildings: Building[]; roads: Road[]; land: Land[]; evidence: Evidence[];
   environment?: {
     trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
-    objects: {id:string;kind:'bench'|'fence'|'garage';position:Point;yaw?:number;from?:number;to?:number}[];
+    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise';position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
   };
 }

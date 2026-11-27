@@ -297,7 +297,7 @@
     "license": "User-provided factual correction",
     "status": "Received 2026-11-27; corroborated by both-side panorama review",
     "accessed": "2026-11-27",
-    "notes": "Houses 10 and 12 each have two exterior entrances on different sides. Passport count one refers to a staircase section, not the number of exterior doors. User correction supersedes the earlier one-door interpretation. Exact historic layouts and surveyed coordinates remain unverified."
+    "notes": "Houses 10 and 12 each have two exterior entrances on different sides. Passport count one refers to a staircase section, not the number of exterior doors. User correction supersedes the earlier one-door interpretation. Exact historic layouts and surveyed coordinates remain unverified. User also corrected house 14 entrances to WEST/street side, corroborated in public 2025 panorama at 37.290927,55.470335. User also corrected house 14 entrances to WEST/street side, corroborated in public 2025 panorama at 37.290927,55.470335."
   },
   {
     "id": "commons-svetlov-2013",
@@ -327,6 +327,26 @@
     "license": "Rights per photograph; reference only; no pixels redistributed",
     "status": "Public metadata and displayed previews reviewed",
     "notes": "Full record dates the tower photograph 1980–1990, not exactly 1980: nearest-photo API omits year2. Comment suggesting 1984–85 is a recollection, not a construction record. Other records: 662508 (1977), 2264519 (1976), 1079608 (2000). Dates/positions are community annotations. Do not override passport completion dates or infer exact 1985 tree positions from this range.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "wayback-2025",
+    "title": "Esri Wayback 2025 release · actual capture 2024-09-17",
+    "url": "https://livingatlas.arcgis.com/wayback/#mapCenter=37.2921%2C55.4696%2C18&active=13192",
+    "kind": "satellite reference",
+    "license": "Esri World Imagery Uses Permitted §3: manual vector tracing; no imagery redistribution",
+    "status": "Metadata checked; visual reference, no exact historical path confirmation",
+    "notes": "2025-12-18 release contains WorldView-2/Vantor 2024-09-17 imagery, .5m resolution, 5m stated accuracy. Manually viewed; roof parallax pronounced. No satellite pixels packaged; no sub-metre survey claimed.",
+    "accessed": "2026-11-27"
+  },
+  {
+    "id": "earth-timelapse",
+    "title": "Google Earth Timelapse · annual mosaics 1985 / 2005",
+    "url": "https://earthengine.google.com/timelapse/#v=55.469,37.292,13.5,latLng",
+    "kind": "satellite reference",
+    "license": "CC BY 4.0 · Google Earth Timelapse (Google, Landsat, Copernicus)",
+    "status": "Metadata checked; visual reference, no exact historical path confirmation",
+    "notes": "User-suggested reference. Official documentation gives 30m Web Mercator pixels for 1984–2014; pre-1999 missing pixels may be temporally interpolated. Does not resolve individual 1–2m footpaths or entrance aprons. Annual composite is not a dated single aerial exposure.",
     "accessed": "2026-11-27"
   }
 ]

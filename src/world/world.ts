@@ -2,13 +2,13 @@ import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
-import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { CollisionWorld } from '../player/collision';
-import { entranceBrick, facadeMaterial, leafSpray, material, noiseMaterial } from '../environment/materials';
+import { entranceBrick, facadeMaterial, groundMaterial, leafSpray, loggiaCladding, material, noiseMaterial } from '../environment/materials';
 import { Batches } from '../environment/batch';
-import { makeTerrain, ribbon, streetFurniture, vegetation } from '../environment/generator';
+import { makeTerrain, surfaceMesh, streetFurniture, vegetation } from '../environment/generator';
+import {crossSection,isPedestrian,isUnpaved,stripQuads,stripHeight,type GroundStrip} from '../environment/surfaces';
 import { church, details, footprintMesh } from '../buildings/generator';
-import { center, hash, nearestOnSegment, terrainHeight } from './math';
+import { center, hash, terrainHeight } from './math';
 import { snapshot, stageAt } from '../timeline/snapshot';
 import type { Building, Confidence, Settings, WorldData, Year } from './types';
 import { confidenceColors } from './confidence';
@@ -23,7 +23,7 @@ export class World {
   private buildingMeshes=new Map<string,Mesh>();
   private originalMaterials=new Map<string,StandardMaterial>();
   private researchMaterials=new Map<Confidence,StandardMaterial>();
-  private surfaces:{a:[number,number];b:[number,number];halfWidth:number;sidewalk:boolean;bounds:number[]}[]=[];
+  private surfaces:GroundStrip[]=[];
   research=false;
   constructor(readonly scene:Scene,readonly data:WorldData) {this.collision.bounds=data.meta.bounds;}
   generate(year:Year,settings:Settings) {
@@ -32,15 +32,17 @@ export class World {
     const materialStart=new Set(this.scene.materials);
     const mats:Record<string,StandardMaterial>={
       grass:noiseMaterial(this.scene,'summer-grass','#727c50',180),
-      asphalt:noiseMaterial(this.scene,'worn-asphalt',year===2005?'#777972':'#777b77',1),
+      asphalt:year===2025?groundMaterial(this.scene,'asphalt'):noiseMaterial(this.scene,'worn-asphalt',year===2005?'#626661':'#50595a',1),
       path:noiseMaterial(this.scene,'gravel-footpath','#aaa18a',1),
-      sidewalk:noiseMaterial(this.scene,'sidewalk','#b6b6a7',1),
-      curb:material(this.scene,'curb','#a4a79c'),trim:material(this.scene,'concrete-trim','#ceccbe'),
+      sidewalk:noiseMaterial(this.scene,'sidewalk','#aaa99b',1),
+      paving:groundMaterial(this.scene,'paving'),cycleway:groundMaterial(this.scene,'cycleway'),
+      curb:groundMaterial(this.scene,'curb'),trim:material(this.scene,'concrete-trim','#ceccbe'),
       plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
-      rail:material(this.scene,'balcony-rail','#b1afa0'),balconyGlass:material(this.scene,'balcony-glass','#718080'),
+      rail:year===2025?loggiaCladding(this.scene):material(this.scene,'balcony-rail','#b1afa0'),balconyGlass:material(this.scene,'balcony-glass','#718080'),
       door:material(this.scene,'entrance-door',year===1985?'#49645b':'#4f625c'),
       entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
       entryBrick:entranceBrick(this.scene),
+      utilityWhite:noiseMaterial(this.scene,'utility-white-brick','#d0d1c8',1),bin:material(this.scene,'green-wheelie-bin','#3d6b43'),
       bark:noiseMaterial(this.scene,'rough-bark','#645b46',1),birch:noiseMaterial(this.scene,'birch-bark','#c7c9b6',1),
       leaf0:noiseMaterial(this.scene,'leaf-ash','#657647',1,4),leaf1:noiseMaterial(this.scene,'leaf-linden','#75804d',1,7),leaf2:noiseMaterial(this.scene,'leaf-birch','#83905b',1,12),
       spray0:leafSpray(this.scene,0),spray1:leafSpray(this.scene,1),spray2:leafSpray(this.scene,2),
@@ -57,13 +59,14 @@ export class World {
     for(const r of roadsAt(this.data,year)) {
       if(this.data.environment?.removed_ids.includes(r.id))continue;
       if(r.points.length<2)continue;
-      const foot=['footway','path','cycleway','pedestrian'].includes(r.kind);
-      for(let i=0;i<r.points.length-1;i++) {
-        const a=r.points[i],b=r.points[i+1],margin=r.width/2+2.5;
-        this.surfaces.push({a,b,halfWidth:r.width/2,sidewalk:false,bounds:[Math.min(a[0],b[0])-margin,Math.min(a[1],b[1])-margin,Math.max(a[0],b[0])+margin,Math.max(a[1],b[1])+margin]});
+      const section=crossSection(r),quads=stripQuads(r.points,r.width,section.lift);
+      this.surfaces.push(...quads);
+      const mat=isUnpaved(r)?mats.path:r.surface==='paving_stones'?mats.paving:r.kind==='cycleway'?mats.cycleway:isPedestrian(r)?mats.sidewalk:mats.asphalt;
+      addRoad(surfaceMesh(this.scene,r.id,quads,mat,section.lift>.08),mat);
+      for(const side of section.kerbSides??[]) {
+        const curb=stripQuads(r.points,section.kerbWidth,section.kerbLift,(side==='left'?1:-1)*(r.width/2+section.kerbWidth/2));
+        this.surfaces.push(...curb);addRoad(surfaceMesh(this.scene,r.id+'-curb-'+side,curb,mats.curb,true),mats.curb);
       }
-      const mat=foot?(r.surface==='unpaved'||r.kind==='path'?mats.path:mats.sidewalk):mats.asphalt;
-      addRoad(ribbon(this.scene,r.id,r.points,r.width,mat,.045),mat);
       // Sidewalks are separate, dated OSM ways or manual observations. Never
       // invent a parallel footway on both sides of every vehicular road.
     }
@@ -122,15 +125,10 @@ export class World {
     return nearest;
   }
   heightAt(x:number,z:number){
-    let lift=0;
+    let ground=terrainHeight(x,z)+.005;
     for(const s of this.surfaces) {
-      if(x<s.bounds[0]||z<s.bounds[1]||x>s.bounds[2]||z>s.bounds[3])continue;
-      const p=nearestOnSegment([x,z],s.a,s.b),distance=Math.hypot(x-p[0],z-p[1]);
-      if(distance<=s.halfWidth)lift=Math.max(lift,.045);
-      if(s.sidewalk&&distance>=s.halfWidth+.13&&distance<=s.halfWidth+.31)lift=Math.max(lift,.13);
-      if(s.sidewalk&&distance>=s.halfWidth+.3&&distance<=s.halfWidth+2.3)lift=Math.max(lift,.115);
+      const h=stripHeight(s,x,z);if(h!==null)ground=Math.max(ground,h+.005);
     }
-    let ground=terrainHeight(x,z)+lift+.005;
     for(const b of this.buildings)for(const entry of b.entrances?.value??[]) {
       const height=entranceSurface(b,entry,x,z);if(height!==null)ground=Math.max(ground,height+.005);
     }

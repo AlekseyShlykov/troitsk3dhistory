@@ -40,3 +40,13 @@ PastVu: public displayed previews were viewed for research only. Community metad
 ## Additional open footprint
 
 Overture 2026-11-18.0, Microsoft ML Buildings, ODbL 1.0: one western pavilion footprint. Small-bbox response and provenance in `data/raw/overture/`. Model adaptation and approximate photo matching are documented in overrides. This current footprint is not a 2025 survey.
+
+## Additional 2025 streetscape sources
+
+Esri World Imagery Wayback release **2025-12-18**: local capture **2024-09-17**, WorldView-2 / Vantor, 0.5 m source resolution, stated 5 m horizontal accuracy. Metadata and release identifiers in `data/processed/evidence/wayback-2025-*.json`. Manual feature interpretation in the public ArcGIS Wayback application is permitted by [Esri World Imagery Uses Permitted, section 3](https://www.arcgis.com/sharing/rest/content/items/8e90a00a0a6845a49262e0b756f57a10/data). No imagery tiles, exports or screenshots are distributed. Roof parallax and occlusion prevent precise ground tracing under the buildings. Vector changes remain inferred.
+
+Google Earth Timelapse annual mosaics, **CC BY 4.0**: credit **Google Earth Timelapse (Google, Landsat, Copernicus)**. [Official dataset and license](https://developers.google.com/earth-engine/datasets/catalog/projects_ee-earth-timelapse_assets_annual). 1985/2005 were viewed as a broad woodland/urban-pattern comparison; no pixels are packaged. This open dataset is separate from the restricted high-resolution Google Earth historical mosaic mentioned elsewhere. See `data/processed/evidence/timelapse-review.json`.
+
+## Generated material
+
+`public/assets/materials/weathered-panel-v1.png`: original synthetic painted-concrete albedo generated for this project using OpenAI image generation. No third-party photograph or proprietary panorama pixels were input. Prompt, hash, generation mode and visual inspection in `reports/material-generation.json`. Material appearance is illustrative; it is not a historical surface record or a photograph transferred onto the five buildings. Authored windows, panel seams, floor intervals and geometry remain separate.
