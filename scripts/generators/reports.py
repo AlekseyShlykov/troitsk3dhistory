@@ -27,6 +27,8 @@ def state_at(b, year):
 
 
 def stage_at(b, year):
+    if b.get('observedPeriods') is not None and year not in b['observedPeriods']:
+        return 'absent'
     demolished = date_bounds(b['demolished']['value'])
     if demolished and year >= demolished[1]:
         return 'absent'
@@ -52,6 +54,17 @@ for year in [1985, 2005, 2025]:
         points = (state_at(b, year) or {}).get('geometry', b['footprint'])
         features.append(dict(type='Feature', id=b['id'], geometry=dict(type='Polygon', coordinates=[points+[points[0]]]), properties=dict(address=b['address'], confidence=b['completed']['confidence'])))
     (out / 'footprints.geojson').write_text(json.dumps(dict(type='FeatureCollection', origin=data['meta']['origin'], units='local metres, east/north', year=year, features=features), ensure_ascii=False))
+    def supported(f):
+        return next((p for p in f.get('periods',[]) if p['year']==year and p['confidence'] in ['verified','inferred'] and p['evidence']),None)
+    for name,items in [('roads',data['roads']+data.get('environment',{}).get('paths',[])),('woodland',[l for l in data['land'] if l['kind'] in ['wood','forest']])]:
+        features=[]
+        for f in items:
+            p=supported(f)
+            if not p:continue
+            rings=[f['points']]+f.get('holes',[])
+            geometry=dict(type='LineString',coordinates=f['points']) if name=='roads' else dict(type='Polygon',coordinates=[r if r[0]==r[-1] else r+[r[0]] for r in rings])
+            features.append(dict(type='Feature',id=f['id'],geometry=geometry,properties=dict(kind=f['kind'],evidence=p['evidence'],confidence=p['confidence'],note=p.get('note',''),**({'widthMetres':p.get('width',f['width'])} if name=='roads' else {}))))
+        (out/(name+'.geojson')).write_text(json.dumps(dict(type='FeatureCollection',origin=data['meta']['origin'],units='local metres, east/north',year=year,features=features),ensure_ascii=False))
 
 source_table = '\n'.join('| ['+s['title']+']('+s['url']+') | '+s['kind']+' | '+s['status']+' | '+s['license']+' |' for s in data['evidence'])
 write('source_inventory.md', '# Source inventory\n\nCollected/reviewed 2026-11-27. Index-only observations remain inferred.\n\n| Source | Type | Access | License / usage |\n|---|---|---|---|\n'+source_table)
@@ -63,9 +76,9 @@ write('data_coverage.md', f'''# Data coverage
 
 {dated} buildings have reported completion dates; {verified} have directly verified date evidence. The remaining historical presence is unknown or inferred. Period inventory sizes: 1985: {counts[1985]}, 2005: {counts[2005]}, 2025: {counts[2025]}.
 
-Baseline: {data['meta']['osmSnapshot']}. Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. 2025 roads and facades are not verified by a dated image survey.
+Baseline: {data['meta']['osmSnapshot']}. Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. The 2025 set selects historical versions of surviving current way IDs and a woodland multipolygon; it is not a complete survey of deleted/unmapped features.
 
-Integrated archival photographs: 0. Georeferenced historical aerials: 0. Measured elevation rasters: 0. Exact facade photographic matches: 0. These are explicitly uncompleted research tasks.
+Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0.
 ''')
 write('historical_changes.md', f'''# Historical changes
 
@@ -79,7 +92,9 @@ write('historical_changes.md', f'''# Historical changes
 
 Total generated building inventory: {counts}. Machine-readable inventories and footprint maps live in data/generated/<year>/.
 
-Persistent trees grow using a deterministic candidate sequence; new building footprints remove overlapping trees. Balcony glazing, parked fleet density, playground paint and lamps vary by period under procedural rules. They do not assert exact historic placements or facade colors. No fabricated business names are used.
+Woodland changes use separate 1985/2005 reviewed Landsat masks and dated 2025 OSM geometry, including the large multipolygon. Trees are sampled only inside the selected woodland, excluding holes, roads and active buildings. Tree ages are not reduced simply because the date is earlier. Forest tree positions, species and heights remain procedural. The separate 38 photographic tree placements are 2025-only inferences; street furniture and vehicle placements remain procedural.
+
+Roads and footways require positive year-specific evidence; modern cycleways and automatic sidewalks are not backdated. The sparse 1985/2005 network is partial coverage, not a claim that omitted paths did not exist. See landscape_evidence.md and generated per-year roads.geojson/woodland.geojson.
 
 The mayor's report for 2014, published by TrV-Gorod on 12 March 2015, documents landscaping of a forest square near Solnechnaya with paths, benches and lights. The exact footprint remains unlocated, so this is stored as an evidence-backed event rather than used to claim individual prop positions. See events.json and the source inventory.
 ''')
@@ -89,6 +104,7 @@ write('conflicting_evidence.md', '''# Conflicting evidence
 - **Solnechnaya 8**: indexed municipal 2013 and official repair inventories report **1976**; Tvoyadres reports **1977**. Prefer the municipal indexed record, retain inferred confidence. Both dates put the building before 1985.
 - **Solnechnaya 6**: the original user lead was 1977; OSM reports 1976. The original municipal row should be inspected before upgrading confidence.
 - A repair programme's scheduled year is not evidence that a facade renovation actually took place then. No such completion is asserted.
+- PastVu photo 660332 has a full date interval **1980–1990**, not exactly 1980 (the nearest-photo API omits year2). A commenter recalls 1984–85 tower completion, but this does not resolve the 1986/1987 completion records.
 - A building completion year does not establish its construction start year. Houses 10/12 do not receive invented 1985 construction stages.
 - Sandyfoto is excluded: its author explicitly identifies the city as Troitsk in Chelyabinsk oblast, not Moscow's Troitsk.
 
@@ -96,13 +112,13 @@ Source links and access status: [source inventory](source_inventory.md), data/pr
 ''')
 write('missing_data.md', '''# Missing data and next tasks
 
-1. Retrieve an original 1984 USGS scene ID and verify 1984-10-03, local coverage, spatial resolution, reuse terms and availability. Do not rely on an indexed title alone.
+1. Identify the original USGS scene behind the now-viewed 1984 aerial. The publisher reports 1984-10-03; independent capture-date verification and georeferencing residuals remain open. Only reference observations, no raster redistribution.
 2. Identify dated 1980s, 2000s and 2025 local photographs. Catalog per-image authorship, date ranges, camera locations, visible buildings, licenses and permitted uses.
 3. Inspect original municipal inventories rather than search snippets. Resolve years for houses 6/8/14 and architectural series for each major block.
 4. Establish construction start dates for towers completed 1986/1987, including whether they were construction sites in 1985.
-5. Survey Mapillary (token required) and KartaView coverage; find legally reusable street-level evidence. No credentials are configured.
-6. Obtain a freely licensed elevation raster and georeference aerials with CPU tools. Current relief is synthetic.
-7. Record renovations, original entrances, balcony patterns, garage sites, kiosk locations, road widths by era, forest boundaries and church proportions.
+5. Obtain reusable detailed dated 2005 aerial/plan evidence for courtyard and pedestrian routes. Google Earth has a public 2005 mosaic, but its terms prohibit reconstructing 3D models or similar content from its output; it is linked only, never digitised. The municipal 2004 report confirms a lit forest pedestrian connection from Sirenevy Boulevard to Solnechnaya, with exact alignment still unknown. Landsat 30 m confirms woodland but cannot resolve footpaths. Unconfirmed lines are hidden. The 1985 paths use a 1984 reference with explicit one-year uncertainty.
+6. Survey-grade ground elevations and period-specific earthworks remain unavailable. Bare-earth FABDEM is integrated, with ~30 m source resolution; SRTM comparison shows larger local building/canopy artifacts; it is not centimetre-accurate street surveying.
+7. Obtain address-specific vertical sections: current panel floor pitch 2.80 m and II-68-family tower pitch 2.70 m, plinth and rooftop dimensions are estimates. Clear ceilings II-57 (2.64 m) / II-68 (2.48 m) are kept separate. Record renovation dates, exact entrance positions, balcony layouts and church proportions. Current 2025 volumes use panorama reference and passport counts, not an exact photographic reconstruction.
 8. Improve the civilian's facial and clothing detail, transitional start/stop/turn animation clips, vehicle silhouettes and vegetation. Current authored Idle/Walk/Run are functional; acceleration and turning use blends and root rotation.
 9. Validate recognizability with someone familiar with the street. No such review has occurred.
 ''')
@@ -111,7 +127,13 @@ write('licensing.md', '''# Licensing
 - Player: [Quaternius Man](https://poly.pizza/m/HMnuH5geEG), specifically listed CC0. Original GLB retained; local adaptation and preparation script included.
 - Geography: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Visible attribution in game and research dashboard. Preserve source and attribution with derivative databases.
 - Original procedural textures, mesh generation, interface and Web Audio synthesis contain no proprietary street-view material.
-- Historical documents are linked as references. No archival photograph or satellite pixels are redistributed. Their licenses remain unknown until individually verified.
+- Elevation: FABDEM V1-2, University of Bristol / Neal, Hawker et al., CC BY-NC-SA 4.0. Runtime crop, 100 m Gaussian smoothing, 10 m interpolation and inferred building aprons are a noncommercial share-alike derivative with visible attribution. Source tile hash retained. SRTM public-domain comparison data is archived separately.
+- Landsat: USGS public-domain Collection 2 data via Planetary Computer. Only small band/QA crops and interpreted woodland vectors are retained. SAS access tokens are never saved in source data or URLs.
+- Historical aerial: reference observations with georeferencing credit to etomesto.com; source raster not redistributed. Their public terms section 3.3 describes research reference use.
+- Yandex panoramas: public interface viewing only. No downloaded panorama tiles, textures, screenshots or photogrammetric models are packaged with the game. Original procedural materials and attributed geometric interpretations remain clearly distinguished from measured data.
+- Google Earth: public 2005 historical mosaic located and linked for viewing. Google / Maxar attribution and date-range label recorded. No data digitised or models derived from it; geo-guidelines prohibit such reconstruction.
+- Photographic references: nine Artem Svetlov / Panoramio images from Commons, CC BY 3.0, individually credited in the atlas and photo catalog. Public PastVu references are metadata-only in the repository.
+- Additional western footprint: Microsoft ML Buildings via Overture 2026-11-18.0, ODbL 1.0; approximate match to the photographed pavilion.
 - Dependencies retain their npm package licenses. No claim is made to own external assets or geographical data.
 
 Full asset register: ASSET_LICENSES.md. Request provenance: data/raw/requests.jsonl and data/raw/osm/*.source.json.
@@ -123,9 +145,9 @@ Construction date confidence counts: {confidence}.
 
 Confidence is stored per attribute: completion, construction start, demolition, floors, height, series, facade and historical presence each have their own evidence IDs and notes. A known completion date does not verify a historical facade.
 
-The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for the other attributes. Current generic facades, entrances, balconies, vegetation, furniture, vehicles, road paint and relief are procedural.
+The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for other attributes, reported entrance counts and vertical profiles. Selected facades/loggia volumes are inferred from 2025 reference observations; materials remain procedural. Heights derived from floor profiles are explicitly estimates. Terrain uses bare-earth FABDEM (CC BY-NC-SA 4.0); woodland uses dated interpreted data. Furniture, forest tree positions, vehicles and road paint are procedural. The 38 individually placed photographic trees have inferred positions, species and heights and are limited to 2025.
 
-Unknown-age objects are carried into earlier snapshots, with unknown historical presence. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
+Unknown-age OSM objects are carried into earlier snapshots, with unknown historical presence. The two manually added western structures use observedPeriods=[2025] and are hidden in earlier years without asserting nonexistence. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
 ''')
 character = json.loads((ROOT / 'assets/characters/player/runtime-report.json').read_text())
 write('character_assets.md', f'''# Character assets
@@ -141,19 +163,19 @@ Far Space's controller, rig loader and camera were inspected read-only. No soldi
 perf = ROOT / 'reports/browser-results.json'
 if perf.exists():
     p = json.loads(perf.read_text())
-    rows = '\n'.join('| '+s['name']+' | '+str(round(s['fps'], 1))+' | '+str(s['drawCalls'])+' | '+str(s['activeMeshes'])+' | '+str(round(s['triangles']))+' |' for s in p.get('samples', []))
+    rows = '\n'.join('| '+s['name']+' | '+str(round(s['fps'], 1))+' | '+(str(round(s['wallFps'],1)) if 'wallFps' in s else '—')+' | '+str(s['drawCalls'])+' | '+str(s['activeMeshes'])+' | '+str(round(s['triangles']))+' |' for s in p.get('samples', []))
     switches = p.get('switches', [])
     ranges = (f"Generation {min(s['generationMs'] for s in switches):.1f}–{max(s['generationMs'] for s in switches):.1f} ms; switch including 170 ms transition {min(s['totalMs'] for s in switches):.1f}–{max(s['totalMs'] for s in switches):.1f} ms." if switches else 'Switch benchmark incomplete.')
     write('performance.md', f'''# Measured performance
 
-Date: {p.get('date')}. Environment: {json.dumps(p.get('environment', {}))}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims.
+Date: {p.get('date')}. Environment: {json.dumps(p.get('environment', {}))}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
 
 Renderer: {json.dumps(p.get('diagnostics', {}).get('renderer', {}))}.
 
 Initial readiness (navigation through 30 rendered frames, local server): {p.get('initialReadyMs', 0):.1f} ms. This includes shader warmup; it is not an internet download benchmark.
 
-| View | Engine FPS sample | Draw calls incl. shadow pass | Active meshes | Scene triangles incl. instances |
-|---|---:|---:|---:|---:|
+| View | Engine FPS sample | 4 s wall FPS | Draw calls incl. shadow pass | Active meshes | Scene triangles incl. instances |
+|---|---:|---:|---:|---:|---:|
 {rows}
 
 {ranges}

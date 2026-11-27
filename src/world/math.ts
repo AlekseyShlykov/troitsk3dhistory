@@ -1,4 +1,5 @@
-import type { Point } from './types';
+import type { Point, Land } from './types';
+import { groundHeight } from './elevation';
 
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 export const damp = (a: number, b: number, rate: number, dt: number) => a + (b-a) * (1-Math.exp(-rate*dt));
@@ -35,9 +36,10 @@ export function inPolygon(p: Point, polygon: Point[]): boolean {
   }
   return inside;
 }
+export const inLand=(p:Point,land:Pick<Land,'points'|'holes'>)=>inPolygon(p,land.points)&&!land.holes?.some(ring=>inPolygon(p,ring));
 export const center = (points: Point[]): Point => {
   const p=points.length>1 && points[0][0]===points.at(-1)![0] && points[0][1]===points.at(-1)![1] ? points.slice(0,-1) : points;
   return [p.reduce((a,b)=>a+b[0],0)/p.length, p.reduce((a,b)=>a+b[1],0)/p.length];
 };
-/** Gentle synthetic relief. Elevation has not yet been measured for this site. */
-export const terrainHeight = (x: number,z: number) => .0012*x + .0007*z + .22*Math.sin(x/100)*Math.cos(z/120);
+/** Real georeferenced DEM, relative to the shared origin's orthometric height. */
+export const terrainHeight = groundHeight;

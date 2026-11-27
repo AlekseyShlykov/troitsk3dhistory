@@ -2,6 +2,15 @@ export type Year = 1985 | 2005 | 2025;
 export type Confidence = 'verified' | 'inferred' | 'procedural' | 'unknown';
 export type Point = [number, number];
 export interface Attribute<T> { value: T; confidence: Confidence; evidence: string[]; note?: string }
+export interface Elevation {
+  name?:string;license?:string;
+  source:string;url:string;sourceResolutionMetres:number;verticalDatum:string;
+  x0:number;z0:number;step:number;columns:number;rows:number;reference:number;min:number;max:number;heights:number[];
+}
+export interface PeriodEvidence {year:Year;confidence:Confidence;evidence:string[];note?:string}
+export interface RoadPeriod extends PeriodEvidence {width?:number}
+export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean}
+export interface Entrance {position:Point;normal:Point;label:string;design?:EntranceDesign;side?:string}
 export type HistoricalDate = number | { earliest?: number; latest?: number; approximate?: number } | null;
 export interface HistoricalState {
   from: number; to?: number; stage?: 'construction' | 'complete' | 'demolished';
@@ -15,9 +24,16 @@ export interface Building {
   facade: Attribute<string>; presence: Attribute<string>; states: HistoricalState[];
   tags: Record<string, string>; background?: boolean;
   architecture?: Attribute<{bayWidth?:number;floorHeight?:number;balconyEvery?:number;balconyDepth?:number;facadeColor?:string}>;
+  entrances?:Attribute<Entrance[]>;
+  stairwells?:Attribute<number>;
+  entranceDesign?:Attribute<EntranceDesign>;
+  appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[]}>;
+  verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
+  observedPeriods?:Year[];
+  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer'}>;
 }
-export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string }
-export interface Land { id: string; kind: string; points: Point[] }
+export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string }
+export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
   id: string; title: string; url: string; kind: string; license: string;
   status: string; notes: string; accessed: string;
@@ -27,7 +43,7 @@ export interface WorldData {
     spawn: Point; heading: number; osmSnapshot: string; seed: number; limitations: string[] };
   buildings: Building[]; roads: Road[]; land: Land[]; evidence: Evidence[];
   environment?: {
-    trees: {id:string;position:Point;height:number;from?:number;to?:number}[];
+    trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     objects: {id:string;kind:'bench'|'fence'|'garage';position:Point;yaw?:number;from?:number;to?:number}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
   };

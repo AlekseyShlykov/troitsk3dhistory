@@ -1,0 +1,346 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.2918518,
+              55.469801
+            ],
+            [
+              37.2917567,
+              55.4697898
+            ],
+            [
+              37.2917878,
+              55.4697052
+            ],
+            [
+              37.2918829,
+              55.4697165
+            ],
+            [
+              37.2918518,
+              55.469801
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "95934949-cbc5-4b4a-950f-cbfd519ed6b4",
+        "sources": [
+          {
+            "property": "",
+            "dataset": "Microsoft ML Buildings",
+            "license": "ODbL-1.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "microsoft",
+            "resource": "ml_buildings",
+            "version": "2026-08-11"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.2922146,
+              55.4693561
+            ],
+            [
+              37.2924041,
+              55.4693799
+            ],
+            [
+              37.2922893,
+              55.4696735
+            ],
+            [
+              37.2922061,
+              55.4696631
+            ],
+            [
+              37.2921966,
+              55.4696875
+            ],
+            [
+              37.2920129,
+              55.4696644
+            ],
+            [
+              37.2921257,
+              55.4693758
+            ],
+            [
+              37.2922031,
+              55.4693855
+            ],
+            [
+              37.2922146,
+              55.4693561
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "db21d812-8917-4ff6-aa0e-810f3b1a0d00",
+        "sources": [
+          {
+            "property": "",
+            "dataset": "OpenStreetMap",
+            "license": "ODbL-1.0",
+            "record_id": "w44104623@4",
+            "update_time": "2024-06-11T09:50:59.000Z",
+            "confidence": null,
+            "between": null,
+            "provider": "osm",
+            "resource": "planet",
+            "version": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "is_underground": false,
+        "num_floors": 16,
+        "subtype": "residential",
+        "class": "apartments",
+        "has_parts": false,
+        "version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.292851,
+              55.4697375
+            ],
+            [
+              37.2926257,
+              55.4697118
+            ],
+            [
+              37.2926822,
+              55.4695526
+            ],
+            [
+              37.2929076,
+              55.4695783
+            ],
+            [
+              37.292851,
+              55.4697375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "2bf03d39-8958-45a8-a94f-c75bf370a075",
+        "sources": [
+          {
+            "property": "",
+            "dataset": "OpenStreetMap",
+            "license": "ODbL-1.0",
+            "record_id": "w1139282794@1",
+            "update_time": "2023-02-08T12:24:07.000Z",
+            "confidence": null,
+            "between": null,
+            "provider": "osm",
+            "resource": "planet",
+            "version": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.2926787,
+              55.4698856
+            ],
+            [
+              37.2925621,
+              55.4698721
+            ],
+            [
+              37.2925916,
+              55.4697905
+            ],
+            [
+              37.2927082,
+              55.469804
+            ],
+            [
+              37.2926787,
+              55.4698856
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "8acb6715-bae2-417f-a7b5-91317df3dab7",
+        "sources": [
+          {
+            "property": "",
+            "dataset": "OpenStreetMap",
+            "license": "ODbL-1.0",
+            "record_id": "w1139282793@1",
+            "update_time": "2023-02-08T12:24:07.000Z",
+            "confidence": null,
+            "between": null,
+            "provider": "osm",
+            "resource": "planet",
+            "version": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.2916482,
+              55.4704706
+            ],
+            [
+              37.291458,
+              55.470448
+            ],
+            [
+              37.2916791,
+              55.46985
+            ],
+            [
+              37.2918693,
+              55.4698726
+            ],
+            [
+              37.2916482,
+              55.4704706
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "db43f5e0-b9f4-4e4a-82d7-622cc9117cb0",
+        "sources": [
+          {
+            "property": "",
+            "dataset": "OpenStreetMap",
+            "license": "ODbL-1.0",
+            "record_id": "w44104608@6",
+            "update_time": "2025-12-18T23:12:35.000Z",
+            "confidence": null,
+            "between": null,
+            "provider": "osm",
+            "resource": "planet",
+            "version": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "is_underground": false,
+        "num_floors": 12,
+        "subtype": "residential",
+        "class": "apartments",
+        "has_parts": false,
+        "version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.2928959,
+              55.4689302
+            ],
+            [
+              37.2930855,
+              55.468954
+            ],
+            [
+              37.2929707,
+              55.4692477
+            ],
+            [
+              37.2928875,
+              55.4692372
+            ],
+            [
+              37.292878,
+              55.4692616
+            ],
+            [
+              37.2926943,
+              55.4692386
+            ],
+            [
+              37.2928071,
+              55.4689499
+            ],
+            [
+              37.2928844,
+              55.4689596
+            ],
+            [
+              37.2928959,
+              55.4689302
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "60d8f6c9-4b29-4234-8a7b-e044cd59a140",
+        "sources": [
+          {
+            "property": "",
+            "dataset": "OpenStreetMap",
+            "license": "ODbL-1.0",
+            "record_id": "w44104622@4",
+            "update_time": "2024-06-11T09:50:59.000Z",
+            "confidence": null,
+            "between": null,
+            "provider": "osm",
+            "resource": "planet",
+            "version": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "is_underground": false,
+        "num_floors": 16,
+        "subtype": "residential",
+        "class": "apartments",
+        "has_parts": false,
+        "version": 1
+      }
+    }
+  ]
+}

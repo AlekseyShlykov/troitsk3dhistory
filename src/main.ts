@@ -16,16 +16,17 @@ import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import '@babylonjs/core/Rendering/edgesRenderer';
 import '@babylonjs/core/Rendering/outlineRenderer';
 import { World } from './world/world';
-import { Player } from './player/controller';
+import { Player, movementConfig } from './player/controller';
 import { Input } from './player/input';
 import { OrbitCamera } from './camera/orbit';
 import { MapView } from './minimap/map';
 import { Ambience } from './audio/ambience';
 import { localToGeo, terrainHeight } from './world/math';
+import { installElevation, absoluteHeight } from './world/elevation';
 import { loadSettings, saveSettings } from './ui/settings';
 import { buildingHTML } from './historical-inspector/inspector';
 import { createSky } from './environment/sky';
-import type { Building, Point, WorldData, Year } from './world/types';
+import type { Building, Elevation, Point, WorldData, Year } from './world/types';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
 let toastTimer:ReturnType<typeof setTimeout>;
@@ -37,8 +38,11 @@ async function start() {
   const response=await fetch(`${import.meta.env.BASE_URL}data/world.json`);
   if(!response.ok)throw new Error('Could not load the local street dataset. Run npm run data:build.');
   const data:WorldData=await response.json(),settings=loadSettings();
+  const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
+  if(!demResponse.ok)throw new Error('Elevation data unavailable');
+  const dem:Elevation=await demResponse.json();installElevation(dem);
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'low-power'},false);
-  engine.renderEvenInBackground=true;
+  engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
   const instrumentation=new SceneInstrumentation(scene);
   createSky(scene);
@@ -48,13 +52,13 @@ async function start() {
   const ambient=new HemisphericLight('summer-sky',new Vector3(0,1,0),scene);ambient.intensity=.82;ambient.diffuse=new Color3(.88,.93,1);ambient.groundColor=new Color3(.36,.37,.26);
   const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
-  const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0007;shadow.normalBias=.025;shadow.setDarkness(.24);
+  const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
   const world=new World(scene,data);world.generate(1985,settings);
   const player=new Player(scene,world.collision,(x,z)=>world.heightAt(x,z));
   $('#loading-message').textContent='Getting ready to take a walk…';
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
-  const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data),ambience=new Ambience();
+  const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience();
   // Soft contact shadow anchors the character even when hardware shadow quality is low.
   const contact=MeshBuilder.CreateGround('character-contact-shadow',{width:1.3,height:1.3},scene);
   const contactMat=new StandardMaterial('contact-shadow-material',scene),contactTexture=new DynamicTexture('contact-shadow',64,scene,false);
@@ -106,7 +110,7 @@ async function start() {
       const era={1985:'THE LATE SOVIET YEARS',2005:'A CHANGING CITY',2025:'A NEW CHAPTER'};
       $('#era-name').textContent=era[year];$('#era-detail').textContent='Summer, '+year;
       if(inspected){const b=world.buildings.find(b=>b.id===inspected!.id);if(b)inspect(b);else closeInspector();}
-      map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
+      map.year=year;updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
     } finally {
       $('#time-transition').classList.remove('traveling');switching=false;
     }
@@ -124,6 +128,10 @@ async function start() {
   const focusCanvas=(fn:()=>void)=>()=>{fn();canvas.focus();};
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]'))button.onclick=focusCanvas(()=>{void changeYear(Number(button.dataset.year) as Year);});
   $('#research-toggle').onclick=focusCanvas(setResearch);$('#map-toggle').onclick=toggleMap;
+  function updateRun(){const on=input.movement.running;$('#run-toggle').setAttribute('aria-pressed',String(on));$('#run-toggle').textContent=on?'Бег · 7 м/с':'Бег · Shift';}
+  $('#run-toggle').onclick=focusCanvas(()=>{input.runToggled=!input.runToggled;updateRun();});
+  function updateCoverage(){const c=world.coverage;$('#layer-status').textContent=`${year}: дороги ${c.roads-c.footways} · пешие ${c.footways} · леса ${c.forests}. ${year<2025?'Исторический слой неполный.':'По версиям OSM.'}`;}
+  updateCoverage();
   $('#inspect-nearby').onclick=()=>inspect(world.nearestBuilding(player.position,70));$('#inspector-close').onclick=closeInspector;
   $('#minimap').addEventListener('click',e=>{if(mapExpanded)inspect(map.hit(e.clientX,e.clientY,world.buildings));});
   for(const name of ['settings','help'])$('#'+name+'-toggle').onclick=()=>{
@@ -163,6 +171,7 @@ async function start() {
     if(disposed)return;
     const now=performance.now(),dt=Math.min((now-previous)/1000,.05);previous=now;elapsed+=dt;frames++;
     const modal=dialogs.some(d=>d.open),look=input.consumeLook();
+    if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
     player.update(dt,input,orbit.yaw,!modal&&!switching&&!mapExpanded);
     orbit.update(dt,player.root.position,modal?[0,0,0]:look,settings);
     if(look[2]){settings.distance=orbit.desiredDistance;saveSettings(settings);}
@@ -172,6 +181,7 @@ async function start() {
     if(now-lastMapUpdate>100){map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);lastMapUpdate=now;}
     if(now-lastUIUpdate>600){
       const [lon,lat]=localToGeo(...player.position,data.meta.origin);$('#coordinates').textContent=lat.toFixed(4)+'° N · '+lon.toFixed(4)+'° E';
+      $('#elevation-readout').textContent=`≈${absoluteHeight(...player.position).toFixed(1)} м · ${dem.name??'SRTM'} · сглаженный рельеф`;updateRun();
       const nearby=world.nearestBuilding(player.position,70);$('#nearby-address').textContent=nearby?.name??nearby?.address??'Walk closer to a building';lastUIUpdate=now;
     }
     scene.render();
@@ -179,7 +189,7 @@ async function start() {
   window.addEventListener('resize',()=>engine.resize());
   window.addEventListener('pagehide',()=>{disposed=true;ambience.dispose();world.dispose();scene.dispose();engine.dispose();});
   const state=()=>({ready:true,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
-    animation:player.animation.debug,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
+    animation:player.animation.debug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
     buildings:world.buildings.length,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,

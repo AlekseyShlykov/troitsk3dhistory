@@ -1,18 +1,1357 @@
 {
   "description": "Applied after every import. Keys are stable OSM way IDs. An override may replace any Building field; attribute patches preserve provenance.",
   "buildings": {
-    "osm-way-44104617": {"series":{"value":"II-57 (reported)","confidence":"inferred","evidence":["domdata-4"]}},
-    "osm-way-44104622": {"completed":{"value":1986,"confidence":"inferred","evidence":["municipal-2013","osm"],"note":"Municipal indexed record; original document access pending. Construction stage in 1985 unknown."}},
-    "osm-way-44104623": {"completed":{"value":1987,"confidence":"inferred","evidence":["municipal-2013","osm"],"note":"Do not display a fabricated construction site in 1985; start year unknown."}},
-    "osm-way-116967650": {"completed":{"value":1976,"confidence":"inferred","evidence":["municipal-2013","mos-repairs","osm"],"note":"Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection."}},
-    "osm-way-44104608": {"completed":{"value":1977,"confidence":"inferred","evidence":["municipal-2008","mos-repairs","osm"],"note":"Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred."}},
+    "osm-way-44104617": {
+      "series": {
+        "value": "II-57 (reported)",
+        "confidence": "inferred",
+        "evidence": [
+          "domdata-4"
+        ]
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              49.746,
+              -162.17
+            ],
+            "normal": [
+              0.650895,
+              0.759168
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              66.651,
+              -176.664
+            ],
+            "normal": [
+              0.650895,
+              0.759168
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              83.556,
+              -191.158
+            ],
+            "normal": [
+              0.650895,
+              0.759168
+            ],
+            "label": "1"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "domdata-4",
+          "panorama-2025"
+        ],
+        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#deded5",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.8,
+          "balconyDepth": 0.75,
+          "roofRooms": true,
+          "pairedBalconies": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.8,
+          "clearHeight": 2.64
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017"
+        ],
+        "note": "Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "height": {
+        "value": 36.0,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017",
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.55,
+          "depth": 0.65,
+          "doorWidth": 1.75,
+          "landingHeight": 0.09,
+          "landingDepth": 0.95,
+          "steps": 1,
+          "tread": 0.35
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      }
+    },
+    "osm-way-44104622": {
+      "completed": {
+        "value": 1986,
+        "confidence": "inferred",
+        "evidence": [
+          "municipal-2013",
+          "osm"
+        ],
+        "note": "Municipal indexed record; original document access pending. Construction stage in 1985 unknown."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              41.061,
+              55.02
+            ],
+            "normal": [
+              -0.97634,
+              -0.216242
+            ],
+            "label": "1",
+            "side": "west"
+          },
+          {
+            "position": [
+              56.537,
+              64.909
+            ],
+            "normal": [
+              0.976323,
+              0.216317
+            ],
+            "label": "1",
+            "side": "east",
+            "design": {
+              "kind": "tower-brick",
+              "observedFrom": 2025,
+              "width": 3.25,
+              "depth": 1.0,
+              "doorWidth": 1.9,
+              "landingHeight": 0.9,
+              "landingDepth": 1.6,
+              "steps": 6,
+              "tread": 0.3,
+              "roundOpening": true,
+              "rampSide": -1
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025",
+          "local-observation-2026"
+        ],
+        "note": "Two exterior entrances, west and east, confirmed by user clarification and both-side panorama review. Passport counts one staircase section. East entrance lies toward the northern end, not the facade midpoint. Exact coordinates, dimensions, step counts and earlier configurations remain inferred."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#999f99",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 1,
+          "balconyWidth": 3.1,
+          "balconyDepth": 0.3,
+          "roofRooms": true,
+          "bands": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Towers have continuous horizontal loggia bands, unlike the nearby 12-floor blocks. Procedural interpretation of visible 2025 volumes; precise glazing varies by flat."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "plinth": 1.35,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.2,
+          "clearHeight": 2.48
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-ii68-2018",
+          "citycard-series-12"
+        ],
+        "note": "II-68 reference catalogue lists 2.48 m clear ceilings; 2.70 m floor pitch includes an inferred slab allowance. Raised plinth and rooftop are estimated from entrance proportions, not a measured address-specific section. Do not confuse ceiling height with floor pitch."
+      },
+      "height": {
+        "value": 45.99,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-ii68-2018",
+          "citycard-series-12"
+        ],
+        "note": "Derived from the estimated vertical profile, not a measured total height."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "tower-stair",
+          "observedFrom": 2025,
+          "width": 3.25,
+          "depth": 0.8,
+          "doorWidth": 2.0,
+          "landingHeight": 1.35,
+          "landingDepth": 1.8,
+          "steps": 9,
+          "tread": 0.3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "West: raised glazed vestibule and broad exterior stair beneath a supported canopy. East: brick wing wall, gray metal doors with transom, stairs and access ramp. House 10 has a round opening in the brick wing; house 12 has a plain wing. Both sides viewed in 2025 panoramas. Metric dimensions and prior-period layouts remain estimates."
+      },
+      "series": {
+        "value": "II-68 family (inferred)",
+        "confidence": "inferred",
+        "evidence": [
+          "citycard-series-12"
+        ],
+        "note": "Address-specific II-68 record at 12; identical tower footprint and facade family at 10 suggest the same series, exact modification unverified."
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "passport-10"
+        ],
+        "note": "One staircase section in passport does not mean only one exterior doorway."
+      }
+    },
+    "osm-way-44104623": {
+      "completed": {
+        "value": 1987,
+        "confidence": "inferred",
+        "evidence": [
+          "municipal-2013",
+          "osm"
+        ],
+        "note": "Do not display a fabricated construction site in 1985; start year unknown."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -1.937,
+              102.425
+            ],
+            "normal": [
+              -0.976323,
+              -0.216319
+            ],
+            "label": "1",
+            "side": "west"
+          },
+          {
+            "position": [
+              13.539,
+              112.311
+            ],
+            "normal": [
+              0.976306,
+              0.216393
+            ],
+            "label": "1",
+            "side": "east",
+            "design": {
+              "kind": "tower-brick",
+              "observedFrom": 2025,
+              "width": 3.25,
+              "depth": 1.0,
+              "doorWidth": 1.9,
+              "landingHeight": 0.9,
+              "landingDepth": 1.6,
+              "steps": 6,
+              "tread": 0.3,
+              "roundOpening": false,
+              "rampSide": -1
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025",
+          "local-observation-2026"
+        ],
+        "note": "Two exterior entrances, west and east, confirmed by user clarification and both-side panorama review. Passport counts one staircase section. East entrance lies toward the northern end, not the facade midpoint. Exact coordinates, dimensions, step counts and earlier configurations remain inferred."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#999f99",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 1,
+          "balconyWidth": 3.1,
+          "balconyDepth": 0.3,
+          "roofRooms": true,
+          "bands": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Towers have continuous horizontal loggia bands, unlike the nearby 12-floor blocks. Procedural interpretation of visible 2025 volumes; precise glazing varies by flat."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "plinth": 1.2,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.2,
+          "clearHeight": 2.48
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-ii68-2018",
+          "citycard-series-12"
+        ],
+        "note": "II-68 reference catalogue lists 2.48 m clear ceilings; 2.70 m floor pitch includes an inferred slab allowance. Raised plinth and rooftop are estimated from entrance proportions, not a measured address-specific section. Do not confuse ceiling height with floor pitch."
+      },
+      "height": {
+        "value": 45.84,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-ii68-2018",
+          "citycard-series-12"
+        ],
+        "note": "Derived from the estimated vertical profile, not a measured total height."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "tower-stair",
+          "observedFrom": 2025,
+          "width": 3.8,
+          "depth": 0.8,
+          "doorWidth": 2.0,
+          "landingHeight": 2.1,
+          "landingDepth": 1.8,
+          "steps": 14,
+          "tread": 0.3,
+          "civicCanopy": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025",
+          "commons-svetlov-2013"
+        ],
+        "note": "West: raised glazed vestibule and broad exterior stair beneath a supported canopy. East: brick wing wall, gray metal doors with transom, stairs and access ramp. House 10 has a round opening in the brick wing; house 12 has a plain wing. Both sides viewed in 2025 panoramas. Metric dimensions and prior-period layouts remain estimates. Licensed photographs 128/130/138/155 show the west civic entrance: broad brick-sided flight, deep canopy and a tall white pylon. Rise ~2.1 m, 14 steps and canopy proportions are estimates; crest represented as a simple relief, not a faithful emblem."
+      },
+      "series": {
+        "value": "II-68 (reported)",
+        "confidence": "inferred",
+        "evidence": [
+          "citycard-series-12"
+        ],
+        "note": "Address-specific II-68 record at 12; identical tower footprint and facade family at 10 suggest the same series, exact modification unverified."
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "passport-12"
+        ],
+        "note": "One staircase section in passport does not mean only one exterior doorway."
+      }
+    },
+    "osm-way-116967650": {
+      "completed": {
+        "value": 1976,
+        "confidence": "inferred",
+        "evidence": [
+          "municipal-2013",
+          "mos-repairs",
+          "osm"
+        ],
+        "note": "Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              10.753,
+              22.381
+            ],
+            "normal": [
+              0.975245,
+              0.221127
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              15.915,
+              -0.384
+            ],
+            "normal": [
+              0.975245,
+              0.221127
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              21.076,
+              -23.149
+            ],
+            "normal": [
+              0.975245,
+              0.221127
+            ],
+            "label": "1"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tvoyadres-conflict",
+          "panorama-2025",
+          "municipal-2013"
+        ],
+        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#deded5",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.8,
+          "balconyDepth": 0.75,
+          "roofRooms": true,
+          "pairedBalconies": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.8,
+          "clearHeight": 2.64
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017"
+        ],
+        "note": "Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "height": {
+        "value": 36.0,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017",
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.55,
+          "depth": 0.65,
+          "doorWidth": 1.75,
+          "landingHeight": 0.09,
+          "landingDepth": 0.95,
+          "steps": 1,
+          "tread": 0.35
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      }
+    },
+    "osm-way-44104608": {
+      "completed": {
+        "value": 1977,
+        "confidence": "inferred",
+        "evidence": [
+          "municipal-2008",
+          "mos-repairs",
+          "osm"
+        ],
+        "note": "Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -26.185,
+              197.139
+            ],
+            "normal": [
+              0.978735,
+              0.20513
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              -21.534,
+              174.95
+            ],
+            "normal": [
+              0.978735,
+              0.20513
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -16.883,
+              152.76
+            ],
+            "normal": [
+              0.978735,
+              0.20513
+            ],
+            "label": "1"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "passport-14",
+          "panorama-2025"
+        ],
+        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#deded5",
+          "balconyEdges": [
+            1
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.8,
+          "balconyDepth": 0.75,
+          "roofRooms": true,
+          "pairedBalconies": true,
+          "blankEdges": [
+            0,
+            2
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025",
+          "commons-svetlov-2013"
+        ],
+        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred. House 14: plain gable panels and street-side window facade distinguished from the balcony-bearing courtyard side using the licensed Svetlov photographs published by 2013. Exact capture date and individual glazing dates remain uncertain."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.8,
+          "clearHeight": 2.64
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017"
+        ],
+        "note": "Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "height": {
+        "value": 36.0,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017",
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.55,
+          "depth": 0.65,
+          "doorWidth": 1.75,
+          "landingHeight": 0.09,
+          "landingDepth": 0.95,
+          "steps": 1,
+          "tread": 0.35
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      }
+    },
     "osm-way-503221002": {
-      "name":"Church of the Life-Giving Trinity",
-      "address":"Солнечная улица, 1 · каменный храм",
-      "kind":"church",
-      "completed":{"value":2017,"confidence":"verified","evidence":["church"],"note":"Consecrated 23 July 2017; completion year represented by consecration."},
-      "started":{"value":2011,"confidence":"verified","evidence":["church"],"note":"Autumn 2011, primary parish history."},
-      "height":{"value":30,"confidence":"procedural","evidence":[],"note":"Approximate silhouette, not surveyed."}
+      "name": "Church of the Life-Giving Trinity",
+      "address": "Солнечная улица, 1 · каменный храм",
+      "kind": "church",
+      "completed": {
+        "value": 2017,
+        "confidence": "verified",
+        "evidence": [
+          "church"
+        ],
+        "note": "Consecrated 23 July 2017; completion year represented by consecration."
+      },
+      "started": {
+        "value": 2011,
+        "confidence": "verified",
+        "evidence": [
+          "church"
+        ],
+        "note": "Autumn 2011, primary parish history."
+      },
+      "height": {
+        "value": 30,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Approximate silhouette, not surveyed."
+      }
+    },
+    "osm-way-44104625": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              93.276,
+              -215.847
+            ],
+            "normal": [
+              0.65074,
+              0.759301
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              110.183,
+              -230.337
+            ],
+            "normal": [
+              0.65074,
+              0.759301
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              127.09,
+              -244.827
+            ],
+            "normal": [
+              0.65074,
+              0.759301
+            ],
+            "label": "1"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "municipal-2013",
+          "panorama-2025"
+        ],
+        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#deded5",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.8,
+          "balconyDepth": 0.75,
+          "roofRooms": true,
+          "pairedBalconies": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.8,
+          "clearHeight": 2.64
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017"
+        ],
+        "note": "Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "height": {
+        "value": 36.0,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017",
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.55,
+          "depth": 0.65,
+          "doorWidth": 1.75,
+          "landingHeight": 0.09,
+          "landingDepth": 0.95,
+          "steps": 1,
+          "tread": 0.35
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      }
+    },
+    "osm-way-116967651": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              14.462,
+              -48.257
+            ],
+            "normal": [
+              0.979664,
+              0.200645
+            ],
+            "label": "5"
+          },
+          {
+            "position": [
+              18.94,
+              -70.12
+            ],
+            "normal": [
+              0.979664,
+              0.200645
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              23.418,
+              -91.983
+            ],
+            "normal": [
+              0.979664,
+              0.200645
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              27.895,
+              -113.846
+            ],
+            "normal": [
+              0.979664,
+              0.200645
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              32.373,
+              -135.709
+            ],
+            "normal": [
+              0.979664,
+              0.200645
+            ],
+            "label": "1"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "municipal-2013",
+          "panorama-2025"
+        ],
+        "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#deded5",
+          "balconyEdges": [
+            0,
+            2
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.8,
+          "balconyDepth": 0.75,
+          "roofRooms": true,
+          "pairedBalconies": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Light panel facade and grouped projecting balconies observed on houses 4, 8 and 14; related volumes on 2 and 6 are inferred. Procedural material, no panorama pixels. Original finishes and precise bay locations not verified. Balcony stacks are paired within entrance sections, rather than uniformly scattered. Photographic reference at 6/8 now reviewed on both street and courtyard sides; concealed bay details remain inferred."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.8,
+          "clearHeight": 2.64
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017"
+        ],
+        "note": "Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "height": {
+        "value": 36.0,
+        "confidence": "inferred",
+        "evidence": [
+          "mka-series-2017",
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Floor-to-floor pitch includes the slab, not just clear ceiling height. II-57 catalogue gives 2.64 m clear height; 2.80 m pitch is an estimate with slab allowance. Address-level section drawings, plinth and rooftop dimensions are not surveyed."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "panel-vestibule",
+          "observedFrom": 2025,
+          "width": 2.55,
+          "depth": 0.65,
+          "doorWidth": 1.75,
+          "landingHeight": 0.09,
+          "landingDepth": 0.95,
+          "steps": 1,
+          "tread": 0.35
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Shallow white vestibule, unequal gray metal leaves with narrow glazed strip, flat canopy and low concrete threshold observed at 4 and 8. Related series at 2/6/14 inferred, not separately measured. Dimensions are estimated. Modern finish applied in 2025; earlier entrance geometry is an inference, older finishes remain procedural."
+      }
+    },
+    "osm-way-503210194": {
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      },
+      "height": {
+        "value": 19.6,
+        "confidence": "procedural",
+        "evidence": [
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      }
+    },
+    "osm-way-503210197": {
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      },
+      "height": {
+        "value": 19.6,
+        "confidence": "procedural",
+        "evidence": [
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      }
+    },
+    "osm-way-503210199": {
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "plinth": 0.36,
+          "roofSlab": 0.24,
+          "technicalHeight": 1.0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      },
+      "height": {
+        "value": 19.6,
+        "confidence": "procedural",
+        "evidence": [
+          "osm"
+        ],
+        "note": "Derived overall model height including rooftop overrun. Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      }
+    },
+    "osm-way-1139282794": {
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025",
+          "local-observation-2026"
+        ],
+        "note": "One of the two northern low buildings clarified by the user on 2026-11-27. OSM has no storey count; one storey is an estimate from the reference context, not a measured survey."
+      },
+      "height": {
+        "value": 4.2,
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Estimated, not surveyed."
+      },
+      "facade": {
+        "value": "utility",
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ]
+      },
+      "lowRise": {
+        "value": {
+          "kind": "utility",
+          "wallColor": "#a9aaa1",
+          "roofColor": "#737d73",
+          "roofHeight": 0,
+          "utilityType": "heating"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Separate original low-service model, flat parapet, metal access doors and ventilation. Exact all-side photographs, dimensions, functional assignment to CTP-50 / TP-501 and 1985/2005 finishes are unresolved."
+      },
+      "presence": {
+        "value": "Current OSM footprint; presence in 1985/2005 unresolved.",
+        "confidence": "unknown",
+        "evidence": [
+          "osm"
+        ]
+      },
+      "address": "Низкое служебное здание северо-восточнее Солнечной, 12"
+    },
+    "osm-way-1139282793": {
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025",
+          "local-observation-2026"
+        ],
+        "note": "One of the two northern low buildings clarified by the user on 2026-11-27. OSM has no storey count; one storey is an estimate from the reference context, not a measured survey."
+      },
+      "height": {
+        "value": 3.3,
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Estimated, not surveyed."
+      },
+      "facade": {
+        "value": "utility",
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ]
+      },
+      "lowRise": {
+        "value": {
+          "kind": "utility",
+          "wallColor": "#a9aaa1",
+          "roofColor": "#737d73",
+          "roofHeight": 0,
+          "utilityType": "transformer"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "panorama-2025"
+        ],
+        "note": "Separate original low-service model, flat parapet, metal access doors and ventilation. Exact all-side photographs, dimensions, functional assignment to CTP-50 / TP-501 and 1985/2005 finishes are unresolved."
+      },
+      "presence": {
+        "value": "Current OSM footprint; presence in 1985/2005 unresolved.",
+        "confidence": "unknown",
+        "evidence": [
+          "osm"
+        ]
+      },
+      "address": "Малая подстанция севернее Солнечной, 12"
+    },
+    "reference-pavilion-12a": {
+      "id": "reference-pavilion-12a",
+      "osmId": 0,
+      "address": "Солнечная улица, 12А · павильон",
+      "footprint": [
+        [
+          -15.662,
+          133.695
+        ],
+        [
+          -21.663,
+          132.448
+        ],
+        [
+          -19.701,
+          123.03
+        ],
+        [
+          -13.7,
+          124.288
+        ]
+      ],
+      "kind": "service",
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ]
+      },
+      "height": {
+        "value": 3.85,
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ],
+        "note": "Green hipped roof, pale walls and glazed shop front from licensed photographs 128/141. Footprint from Microsoft/Overture 2026, matched approximately to the 2013 pavilion; exact 2025 outline and rear details remain uncertain. About 6.4 × 9.6 m; height estimated."
+      },
+      "completed": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "demolished": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "series": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "facade": {
+        "value": "utility",
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ]
+      },
+      "presence": {
+        "value": "Only 2025 rendered. Documented by 2013 photographs; presence in 1985/2005 remains unresolved. No construction year inferred from company registration.",
+        "confidence": "unknown",
+        "evidence": [
+          "commons-svetlov-2013",
+          "local-observation-2026"
+        ]
+      },
+      "states": [],
+      "tags": {},
+      "background": false,
+      "observedPeriods": [
+        2025
+      ],
+      "lowRise": {
+        "value": {
+          "kind": "pavilion",
+          "wallColor": "#d3c59d",
+          "roofColor": "#32734f",
+          "roofHeight": 1.0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013",
+          "overture-west-12"
+        ],
+        "note": "Green hipped roof, pale walls and glazed shop front from licensed photographs 128/141. Footprint from Microsoft/Overture 2026, matched approximately to the 2013 pavilion; exact 2025 outline and rear details remain uncertain. About 6.4 × 9.6 m; height estimated."
+      }
+    },
+    "reference-ventilation-12": {
+      "id": "reference-ventilation-12",
+      "osmId": 0,
+      "address": "Солнечная, 12 · низкое сооружение с вентиляцией",
+      "footprint": [
+        [
+          -23.979,
+          83.49
+        ],
+        [
+          -19.562,
+          84.603
+        ],
+        [
+          -18.3,
+          79.037
+        ],
+        [
+          -22.717,
+          77.924
+        ]
+      ],
+      "kind": "service",
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ]
+      },
+      "height": {
+        "value": 1.65,
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ],
+        "note": "Green sheet-metal enclosure with two curved ventilation cowls, visible in licensed photograph 130 west of house 12. Location (~5–10 m uncertainty) and dimensions inferred from the camera view; functional identification and equivalence to the second user-requested structure remain unverified. Current presence inferred from user confirmation, not a new survey."
+      },
+      "completed": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "demolished": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "series": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "facade": {
+        "value": "utility",
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ]
+      },
+      "presence": {
+        "value": "Only 2025 rendered. Documented by 2013 photographs; presence in 1985/2005 remains unresolved. No construction year inferred from company registration.",
+        "confidence": "unknown",
+        "evidence": [
+          "commons-svetlov-2013",
+          "local-observation-2026"
+        ],
+        "note": "User clarified on 2026-11-27 that this is NOT the second requested low building. Retained solely as a visible photographic courtyard detail."
+      },
+      "states": [],
+      "tags": {},
+      "background": false,
+      "observedPeriods": [
+        2025
+      ],
+      "lowRise": {
+        "value": {
+          "kind": "ventilation",
+          "wallColor": "#276448",
+          "roofColor": "#30533f",
+          "roofHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013"
+        ],
+        "note": "Green sheet-metal enclosure with two curved ventilation cowls, visible in licensed photograph 130 west of house 12. Location (~5–10 m uncertainty) and dimensions inferred from the camera view; User explicitly states this is not the second requested low building. Retained as an additional photographic detail; survival into 2025 is inferred from the pre-2013 photo, not confirmed by that clarification."
+      }
     }
   }
 }

@@ -12,3 +12,14 @@
 - Surface grounding samples road/curb/sidewalk heights, rather than applying a fixed pavement offset on grass. Camera clearance uses actual footprint segments, vertical extents and multiple boom probes.
 - Current-map API succeeded. Historical Overpass failed with 406/502/timeouts; ohsome extraction returned 403. Keep their failures and the inferred 2025 baseline visible; do not bypass them.
 - Indexed municipal records and housing databases remain inferred until original documents are inspected. The parish's construction history is direct evidence. Sandyfoto was excluded after identifying the wrong Troitsk.
+
+## 2026-11-27 evidence and locomotion checkpoint
+
+- User-selected speeds are walk 4.5 m/s and run 7 m/s. Gait selection is independent of speed magnitude, so faster walking retains Walk. A/D rotates yaw for both player and camera, including on the spot; mouse orbit remains independent.
+- Official OSM version histories supply a surviving-feature 2025 baseline; deleted/unmapped features remain unrecovered. Road/footway and woodland rendering requires positive period evidence. No automatic parallel sidewalks.
+- Raw SRTM and FABDEM are retained. FABDEM source crop is unchanged; runtime terrain uses 100 m Gaussian smoothing and inferred building aprons, at vertical/horizontal scale 1. This avoids treating coarse satellite bumps as multi-metre foundations. It is not new survey data. Grounding interpolates the same triangles as the visible mesh.
+- Floor pitches, clear ceilings, plinth and rooftop overruns are separate. Height is derived from the stored vertical profile during generation, never manually inconsistent. Towers 10/12 have two exterior entrances but one staircase section.
+- Nine CC BY 3.0 Svetlov photographs are packaged with per-image attribution. Their publication date is not assumed to be a capture date. Restricted PastVu/Google/Yandex pixels are not packaged. The Google 2005 mosaic is linked only because its terms prohibit deriving this 3D map.
+- The user corrected the low-building target to the two volumes north/northeast of 12 (OSM 1139282793/1139282794). The western Vel pavilion remains important and is additionally modelled; the ventilation enclosure is an extra photo detail, not the requested second building. Metric details and hidden utility elevations remain inferred.
+- 38 photographic tree placements have explicit 2025-only intervals. Older photos showing clearance or forest do not prove modern planting positions or the existence of every current footpath.
+- Keep the authorized development server on 127.0.0.1:5173 running at handoff. QA uses a temporary production preview on 4173 and closes it.

@@ -6,3 +6,14 @@
 @media(max-width:750px){.masthead{left:18px;right:18px;top:18px}.identity h1{font-size:2.15rem}.identity .eyebrow{font-size:.5rem}.identity p{font-size:.64rem}.tools{gap:5px}.icon-button{width:34px;height:34px}.icon-button svg{width:17px}.tools #research-toggle{display:none}.year-context{top:143px;left:20px;font-size:.55rem}.map-panel{left:18px;bottom:180px;width:130px}.map-panel canvas{height:115px}.map-top{font-size:.44rem;padding:0 7px;height:28px}.map-bottom{height:24px;font-size:.44rem;padding:0 6px}.map-bottom kbd{display:none}.timeline{width:min(370px,90vw);bottom:55px}.timeline-caption{font-size:.5rem;margin-bottom:8px}.year-number{font-size:2.2rem}.year-label{font-size:.55rem}.year{min-width:100px;padding-bottom:13px}.timeline-note{font-size:.75rem;margin-top:13px}.walk-hint{display:none}.inspect-hint{right:18px;bottom:192px;width:140px}.inspect-hint small{font-size:.55rem}.credits{left:18px;right:18px;font-size:.45rem;bottom:12px}.inspector{left:18px;right:18px;width:auto;top:100px;bottom:155px;padding:24px}.research-legend{right:18px;top:100px}.loading-word{font-size:3rem}}
 @media(max-height:650px){.map-panel{bottom:70px}.map-panel canvas{height:110px}.timeline{bottom:48px}.year-context{display:none}.walk-hint{bottom:28px}.inspect-hint{bottom:75px}.credits{bottom:9px}.identity h1{font-size:2.3rem}.identity p{display:none}.inspector{bottom:160px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Movement and geographic evidence remain visible without opening a menu. */
+#run-toggle{pointer-events:auto;margin-top:8px;border:1px solid #b3bf9c70;border-radius:6px;padding:6px 13px;background:#20372ed9;color:#f0e7d3;font:inherit;cursor:pointer}
+#run-toggle[aria-pressed="true"]{background:#efca8d;color:#1c302b;border-color:#efca8d}
+.data-status{position:absolute;left:40px;top:230px;max-width:310px;display:grid;gap:5px;font-size:11px;line-height:1.5;color:#e2e5d8;text-shadow:0 1px 4px #000;background:#1c302bbb;padding:9px 12px;border-radius:6px;pointer-events:auto}
+.data-status a{color:#efca8d}
+.map-panel:not(.expanded){bottom:145px}
+.walk-hint strong{font-family:Arial,sans-serif;font-size:.74rem}
+@media(min-width:1700px){.data-status{top:250px;left:50px}}
+@media(max-width:1100px){.data-status{top:205px;left:25px}}
+@media(max-width:760px){.data-status{top:168px;left:18px;max-width:240px;font-size:10px}.data-status #layer-status{display:none}.map-panel:not(.expanded){bottom:180px}.walk-hint{display:flex;left:18px;bottom:83px}.walk-hint .key-row,.walk-hint strong,.walk-hint p{display:none}.walk-hint #run-toggle{padding:8px 12px}}
+@media(max-height:650px) and (min-width:761px){.data-status{top:130px;font-size:10px;max-width:270px}.map-panel:not(.expanded){bottom:130px}.walk-hint{bottom:28px}}

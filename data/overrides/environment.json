@@ -1,7 +1,773 @@
 {
   "description": "Optional hand corrections in local metres. These are loaded after OSM generation. Add stable IDs; do not edit runtime generator source.",
-  "trees": [],
+  "trees": [
+    {
+      "id": "observed-6-street-spruce-0",
+      "position": [
+        -5,
+        -127
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-1",
+      "position": [
+        -10,
+        -112
+      ],
+      "height": 16,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-2",
+      "position": [
+        -9,
+        -94
+      ],
+      "height": 15,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-3",
+      "position": [
+        -12,
+        -76
+      ],
+      "height": 16,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-4",
+      "position": [
+        -15,
+        -56
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-5",
+      "position": [
+        -14,
+        -39
+      ],
+      "height": 15,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-6",
+      "position": [
+        -3,
+        -70
+      ],
+      "height": 13,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-street-spruce-7",
+      "position": [
+        3,
+        -120
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-courtyard-0",
+      "position": [
+        40,
+        -121
+      ],
+      "height": 13,
+      "species": "spruce",
+      "crownRadius": 2.8,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-courtyard-1",
+      "position": [
+        39,
+        -96
+      ],
+      "height": 14,
+      "species": "birch",
+      "crownRadius": 2.8,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-courtyard-2",
+      "position": [
+        32,
+        -75
+      ],
+      "height": 12,
+      "species": "broadleaf",
+      "crownRadius": 2.8,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-courtyard-3",
+      "position": [
+        26,
+        -49
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.8,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-6-courtyard-4",
+      "position": [
+        36,
+        -64
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.8,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-0",
+      "position": [
+        -23,
+        -13
+      ],
+      "height": 12,
+      "species": "broadleaf",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-1",
+      "position": [
+        -19,
+        -2
+      ],
+      "height": 13,
+      "species": "broadleaf",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-2",
+      "position": [
+        -24,
+        10
+      ],
+      "height": 14,
+      "species": "birch",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-3",
+      "position": [
+        -31,
+        21
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-4",
+      "position": [
+        -20,
+        31
+      ],
+      "height": 12,
+      "species": "birch",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-5",
+      "position": [
+        -10,
+        -25
+      ],
+      "height": 11,
+      "species": "spruce",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-6",
+      "position": [
+        36,
+        -10
+      ],
+      "height": 13,
+      "species": "birch",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-7",
+      "position": [
+        31,
+        13
+      ],
+      "height": 12,
+      "species": "broadleaf",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-8-8",
+      "position": [
+        22,
+        28
+      ],
+      "height": 12,
+      "species": "birch",
+      "crownRadius": 3.0,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-10-east-56",
+      "position": [
+        70,
+        56
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-10-east-70",
+      "position": [
+        69,
+        70
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-10-east-42",
+      "position": [
+        74,
+        42
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-12-east-102",
+      "position": [
+        28,
+        102
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-12-east-118",
+      "position": [
+        31,
+        118
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "observed-12-east-91",
+      "position": [
+        25,
+        91
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "panorama-2025"
+      ],
+      "note": "Individual tree/group observed in 2025 public panorama. Position, species and metric crown/height estimated relative to facade and sidewalk; no exact inventory and no planting year inferred."
+    },
+    {
+      "id": "photo-tree-14-12a-0",
+      "position": [
+        -37.861,
+        151.395
+      ],
+      "height": 13,
+      "species": "broadleaf",
+      "crownRadius": 2.86,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-1",
+      "position": [
+        -44.803,
+        166.979
+      ],
+      "height": 14,
+      "species": "birch",
+      "crownRadius": 3.08,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-2",
+      "position": [
+        -49.22,
+        183.677
+      ],
+      "height": 12,
+      "species": "broadleaf",
+      "crownRadius": 2.64,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-3",
+      "position": [
+        -53.637,
+        197.035
+      ],
+      "height": 15,
+      "species": "broadleaf",
+      "crownRadius": 3.3,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-4",
+      "position": [
+        -6.31,
+        156.96
+      ],
+      "height": 13,
+      "species": "birch",
+      "crownRadius": 2.86,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-5",
+      "position": [
+        -10.096,
+        173.658
+      ],
+      "height": 12,
+      "species": "broadleaf",
+      "crownRadius": 2.64,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-6",
+      "position": [
+        -16.407,
+        193.696
+      ],
+      "height": 15,
+      "species": "birch",
+      "crownRadius": 3.3,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-7",
+      "position": [
+        -24.61,
+        209.281
+      ],
+      "height": 13,
+      "species": "broadleaf",
+      "crownRadius": 2.86,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-8",
+      "position": [
+        -29.027,
+        134.697
+      ],
+      "height": 11,
+      "species": "broadleaf",
+      "crownRadius": 2.42,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    },
+    {
+      "id": "photo-tree-14-12a-9",
+      "position": [
+        -8.834,
+        129.131
+      ],
+      "height": 10,
+      "species": "birch",
+      "crownRadius": 2.2,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "Approximate planting group visible in licensed photographs 105/128/130/133/172. Position, species, height and survival into 2025 inferred; never backdated automatically."
+    }
+  ],
   "objects": [],
-  "paths": [],
+  "paths": [
+    {
+      "id": "historical-east-sidewalk",
+      "name": "Восточный тротуар Солнечной",
+      "kind": "footway",
+      "width": 1.8,
+      "points": [
+        [
+          -68,
+          265
+        ],
+        [
+          -41,
+          129
+        ],
+        [
+          -23,
+          47
+        ],
+        [
+          19,
+          -154
+        ],
+        [
+          25,
+          -185
+        ],
+        [
+          39,
+          -211
+        ],
+        [
+          73,
+          -240
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984"
+          ],
+          "note": "Visible sidewalk corridor in 1984; interpreted centre line and estimated width. No claim of cycling designation in 1985."
+        }
+      ]
+    },
+    {
+      "id": "historical-courtyard-2-8",
+      "name": "Дворовый проезд 2–8",
+      "kind": "service",
+      "width": 3.8,
+      "points": [
+        [
+          25,
+          56
+        ],
+        [
+          32,
+          25
+        ],
+        [
+          37,
+          -26
+        ],
+        [
+          32,
+          -46
+        ],
+        [
+          33,
+          -51
+        ],
+        [
+          46,
+          -114
+        ],
+        [
+          44,
+          -140
+        ],
+        [
+          66,
+          -160
+        ],
+        [
+          108,
+          -188
+        ],
+        [
+          112,
+          -209
+        ],
+        [
+          133,
+          -229
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984"
+          ],
+          "note": "Visible paved courtyard corridor in 1984; current OSM vertices used for the visually matching part only."
+        }
+      ]
+    }
+  ],
   "removed_ids": []
 }

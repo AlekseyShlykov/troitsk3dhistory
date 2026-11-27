@@ -1,26 +1,38 @@
 import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
-import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from './batch';
-import { inPolygon, nearestOnSegment, seeded, terrainHeight } from '../world/math';
+import { inLand, inPolygon, nearestOnSegment, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, Road, WorldData, Year } from '../world/types';
 import type { CollisionWorld } from '../player/collision';
+import { elevation } from '../world/elevation';
+import { landAt, roadsAt } from '../timeline/environment';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial) {
-  const mesh=MeshBuilder.CreateGround('synthetic-relief',{width:1800,height:1800,subdivisions:90,updatable:true},scene);
-  const positions=mesh.getVerticesData('position')!;
-  const cx=(bounds[0]+bounds[2])/2,cz=(bounds[1]+bounds[3])/2;
-  for(let i=0;i<positions.length;i+=3){positions[i]+=cx;positions[i+2]+=cz;positions[i+1]=terrainHeight(positions[i],positions[i+2]);}
+  const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
+  const mesh=new Mesh('dem-relief',scene),positions:number[]=[],indices:number[]=[],uvs:number[]=[];
+  for(let j=0;j<grid.rows;j++)for(let i=0;i<grid.columns;i++) {
+    const x=grid.x0+i*grid.step,z=grid.z0+j*grid.step;
+    positions.push(x,terrainHeight(x,z),z);uvs.push(i/(grid.columns-1),j/(grid.rows-1));
+    if(i<grid.columns-1&&j<grid.rows-1){const a=j*grid.columns+i,b=a+1,c=a+grid.columns,d=c+1;indices.push(a,b,c,b,d,c);}
+  }
   const colors:number[]=[];
   for(let i=0;i<positions.length;i+=3){const v=.93+.055*Math.sin(positions[i]/23)*Math.cos(positions[i+2]/31);colors.push(v,v,.98*v,1);}
-  mesh.setVerticesData('color',colors);
-  mesh.updateVerticesData('position',positions);mesh.refreshBoundingInfo();mesh.createNormals(true);mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;mesh.freezeWorldMatrix();return mesh;
+  const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
+  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.colors=colors;vd.uvs=uvs;vd.applyToMesh(mesh);
+  mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;mesh.freezeWorldMatrix();return mesh;
 }
 
 export function ribbon(scene:Scene,name:string,points:Point[],width:number,mat:StandardMaterial,lift=.035,offset=0) {
+  // Keep long OSM segments on the measured slope instead of bridging valleys.
+  const dense:Point[]=[];
+  for(let i=0;i<points.length-1;i++) {
+    const a=points[i],b=points[i+1],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2);
+    for(let j=0;j<n;j++)dense.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);
+  }
+  dense.push(points.at(-1)!);points=dense;
   const positions:number[]=[],uvs:number[]=[],indices:number[]=[];
   let along=0;
   for(let i=0;i<points.length;i++) {
@@ -48,14 +60,16 @@ export function roadDistance(p:Point,roads:Road[]) {
 
 export function vegetation(data:WorldData,buildings:Building[],year:Year,density:number,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld) {
   const random=seeded(data.meta.seed),bounds=data.meta.bounds;
-  const age=year===1985?.68:year===2005?.86:1;
+  const age=1; // A forest in 1985 was not necessarily younger than a forest in 2025.
+  const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind));
   const trees:{id:string;position:Point;size:number}[]=[];
+  const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   // Rejection sampling uses a fixed candidate sequence for all periods and settings.
-  for(let i=0;i<1600;i++) {
+  for(let i=0;i<4800;i++) {
     const x=bounds[0]-100+random()*(bounds[2]-bounds[0]+200),z=bounds[1]-100+random()*(bounds[3]-bounds[1]+200);
     const size=6+random()*6,rotation=random()*Math.PI*2,variant=Math.floor(random()*3),accept=random();
-    const forest=data.land.some(l=>['forest','wood'].includes(l.kind)&&inPolygon([x,z],l.points));
-    if(data.environment?.removed_ids.includes('tree-'+i)||accept>density*(forest?1:.44)||buildings.some(b=>inPolygon([x,z],b.footprint))||roadDistance([x,z],data.roads)<2.4)continue;
+    const forest=forestPolygons.some(l=>inLand([x,z],l));
+    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||roadDistance([x,z],roads)<2.4||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5))continue;
     const h=size*age,y=terrainHeight(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);
@@ -72,8 +86,13 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   for(const tree of data.environment?.trees??[]) {
     if(data.environment?.removed_ids.includes(tree.id)||tree.from!==undefined&&year<tree.from||tree.to!==undefined&&year>tree.to)continue;
     const [x,z]=tree.position,y=terrainHeight(x,z),h=tree.height*age;
-    batches.add('tree-trunks-0','cylinder',mats.birch,new Vector3(x,y+h*.4,z),new Vector3(.25,h*.8,.25));
-    batches.add('canopy-0','sphere',mats.leaf0,new Vector3(x,y+h*.75,z),new Vector3(h*.6,h*.7,h*.6));
+    const spruce=tree.species==='spruce',radius=tree.crownRadius??h*.22;
+    batches.add('observed-trunks-'+(tree.species??'birch'),'cylinder',tree.species==='birch'?mats.birch:mats.bark,new Vector3(x,y+h*.4,z),new Vector3(spruce?.34:.27,h*.8,spruce?.34:.27));
+    if(spruce)for(let layer=0;layer<4;layer++)batches.add('observed-conifers','cone',mats.leaf0,new Vector3(x,y+h*(.45+layer*.145),z),new Vector3(radius*(2-layer*.36),h*.5,radius*(2-layer*.36)));
+    else for(let layer=0;layer<5;layer++) {
+      const angle=layer*2.4,rad=layer===0?0:radius*.5;
+      batches.add('observed-canopy-'+(tree.species??'birch'),'sphere',mats.leaf1,new Vector3(x+Math.cos(angle)*rad,y+h*(.69+layer%2*.12),z+Math.sin(angle)*rad),new Vector3(radius*1.6,h*.38,radius*1.6));
+    }
     collision.colliders.push({id:tree.id,polygon:[[x-.16,z-.16],[x+.16,z-.16],[x+.16,z+.16],[x-.16,z+.16]],bottom:y,top:y+h*.8});
     trees.push({id:tree.id,position:tree.position,size:h});
   }
@@ -81,7 +100,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
 }
 
 export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld) {
-  const street=data.roads.filter(r=>r.name===data.meta.streetName&&r.points.length>4);
+  const street=roadsAt(data,year).filter(r=>r.name===data.meta.streetName&&r.points.length>4);
   const random=seeded(179),taken:Point[]=[];
   for(const road of street) {
     let carried=0;
@@ -118,7 +137,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
     }
   }
   // Courtyard equipment anchored to actual OSM playground polygons.
-  for(const playground of data.land.filter(l=>l.kind==='playground')) {
+  for(const playground of landAt(data,year).filter(l=>l.kind==='playground')) {
     const x=playground.points.reduce((s,p)=>s+p[0],0)/playground.points.length,z=playground.points.reduce((s,p)=>s+p[1],0)/playground.points.length,y=terrainHeight(x,z);
     const paint=year===1985?mats.oxide:mats.play;
     for(const side of [-1,1]) {

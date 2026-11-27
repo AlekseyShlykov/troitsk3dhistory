@@ -41,16 +41,24 @@ try {
   results.samples.push({name:'1985 initial',...await state()});
   await screen('character-idle');
   await page.keyboard.down('w');await page.waitForTimeout(1500);s=await state();
-  check('Walking speed reaches 1.5 m/s',s.speed>1.35&&s.speed<1.65);
+  check('Walking speed reaches 4.5 m/s',s.speed>4.35&&s.speed<4.65);
   check('Walk skeletal animation plays',s.animation.state==='walk'&&s.animation.weights.walk>.85&&s.animation.walkFrame>0);
   check('Camera heading remains independent during walking',Math.abs(s.camera.yaw-data.meta.heading)<.001);
   await screen('character-walking');await page.keyboard.up('w');await page.waitForTimeout(450);
   check('Deceleration returns to idle',(await state()).animation.state==='idle');
   await page.keyboard.down('Shift');await page.keyboard.down('w');await page.waitForTimeout(1300);s=await state();
-  check('Running reaches 4 m/s with run animation',s.speed>3.8&&s.speed<4.2&&s.animation.state==='run'&&s.animation.weights.run>.85);
+  check('Running reaches 7 m/s with run animation',s.speed>6.8&&s.speed<7.2&&s.animation.state==='run'&&s.animation.weights.run>.85);
+  const runFrame=s.animation.runFrame;await page.waitForTimeout(300);s=await state();check('Run skeleton advances through its authored clip',Math.abs(s.animation.runFrame-runFrame)>.1);
   await screen('character-running');await page.keyboard.up('w');await page.keyboard.up('Shift');await page.waitForTimeout(350);
   await page.keyboard.down('w');await page.keyboard.down('d');await page.waitForTimeout(900);s=await state();
-  check('Diagonal movement stays normalized',s.speed>1.35&&s.speed<1.65);await page.keyboard.up('w');await page.keyboard.up('d');await page.waitForTimeout(400);
+  check('Forward movement with D stays at walking speed',s.speed>4.35&&s.speed<4.65);
+  check('D turns player and camera together, preserving rear view',Math.abs(s.heading-s.camera.yaw)<.001&&s.camera.yaw>data.meta.heading+.9);
+  await page.keyboard.up('w');await page.keyboard.up('d');await page.waitForTimeout(400);
+  const stationary=await state();await page.keyboard.down('a');await page.waitForTimeout(700);await page.keyboard.up('a');s=await state();
+  check('A turns on the spot with the camera behind the character',Math.hypot(s.position[0]-stationary.position[0],s.position[1]-stationary.position[1])<.03&&s.camera.yaw<stationary.camera.yaw-.9&&Math.abs(s.heading-s.camera.yaw)<.001);
+  await page.locator('#run-toggle').click();await page.keyboard.down('w');await page.waitForTimeout(800);s=await state();
+  check('Visible run toggle works without holding Shift',s.runToggled&&s.speed>6.8);await page.keyboard.up('w');await page.locator('#run-toggle').click();await page.waitForTimeout(400);
+  await camera(data.meta.heading);
   const heading=(await state()).heading;
   await page.mouse.move(750,350);await page.mouse.down();await page.mouse.move(950,390,{steps:10});await page.mouse.up();await page.waitForTimeout(200);s=await state();
   check('Mouse orbit changes camera without turning the idle player',Math.abs(s.camera.yaw-data.meta.heading)>.3&&Math.abs(s.heading-heading)<.01);
@@ -74,11 +82,30 @@ try {
   // Compare historical views at precisely the same position and camera angle.
   const counts=[];
   for(const y of [1985,2005,2025]) {
-    await year(y);await page.waitForTimeout(700);s=await state();counts.push(s.buildings);
+    await year(y);await page.waitForTimeout(1800);s=await state();counts.push(s.buildings);
     check('Location and camera preserved in '+y,Math.hypot(s.position[0]-spawnPoint[0],s.position[1]-spawnPoint[1])<.001&&Math.abs(s.camera.yaw-data.meta.heading)<.001&&Math.abs(s.camera.desired-4.8)<.001);
-    await screen(String(y));results.samples.push({name:String(y),...s});
+    const started=performance.now(),frames=s.frames;
+    await page.waitForTimeout(4000);s=await state();
+    const wallFps=(s.frames-frames)/((performance.now()-started)/1000);
+    await screen(String(y));results.samples.push({name:String(y),...s,wallFps});
   }
   check('Historical inventories differ in real geometry',counts[0]<counts[1]&&counts[1]<counts[2]);
+  const landscape=[];for(const y of [1985,2005,2025]){await year(y);landscape.push((await state()).coverage);}
+  check('Road and forest layers change with their dated evidence',landscape.every(c=>c.forests>0)&&landscape[2].roads>landscape[0].roads&&landscape[1].footways===0);
+  check('Real absolute elevation is visible in the HUD',await page.locator('#elevation-readout').textContent().then(t=>t.includes('FABDEM')));
+  for(const number of [10,12]) {
+    const building=data.buildings.find(b=>b.address==='Солнечная улица, '+number);
+    check('House '+number+' has two exterior entrances and one staircase section',building.entrances.value.length===2&&building.stairwells.value===1);
+    for(const entry of building.entrances.value) {
+      const [nx,nz]=entry.normal;
+      await teleport([entry.position[0]+nx*8,entry.position[1]+nz*8]);await camera(Math.atan2(-nx,-nz),.16,5.5);await page.waitForTimeout(250);await screen('house-'+number+'-'+entry.side);
+    }
+    const entry=building.entrances.value[0],[nx,nz]=entry.normal,style=building.entranceDesign.value;
+    await teleport([entry.position[0]+nx*(style.landingDepth+style.steps*style.tread+.4),entry.position[1]+nz*(style.landingDepth+style.steps*style.tread+.4)]);
+    const below=(await state()).y;
+    await teleport([entry.position[0]+nx*1.2,entry.position[1]+nz*1.2]);s=await state();
+    check('House '+number+' landing grounds the character at the visible stair height',s.grounded&&s.free&&Math.abs(s.y-below-style.landingHeight)<.45);
+  }
   // Place the player inside a future tower footprint in 1985, then let the tower appear.
   await year(1985);
   const tower=data.buildings.find(b=>b.id==='osm-way-44104622');
@@ -112,6 +139,8 @@ try {
   await atlas.locator('#building-search').fill('Солнечная улица, 10');check('Address catalog is searchable',await atlas.locator('#inventory tr').count()===1);
   await atlas.locator('#inventory button').click();check('Research selection exposes construction evidence',(await atlas.locator('#selected-info').textContent()).includes('1986'));
   await atlas.locator('[data-year="1985"]').click();check('Research timeline filters historical presence',(await atlas.locator('#inventory').textContent()).includes('absent'));
+  check('Atlas explains historical road coverage with sources',(await atlas.locator('#landscape-inventory tr').count())>0&&(await atlas.locator('#landscape-coverage').textContent()).includes('1985'));
+  check('Atlas exposes licensed photographic references and their date uncertainty',await atlas.locator('.photo-grid img').count()===9&&(await atlas.locator('.atlas').textContent()).includes('Дата съёмки не установлена'));
   await atlas.locator('#building-search').fill('');await atlas.screenshot({path:output+'/research-dashboard.png',fullPage:true});
   const scriptResources=await atlas.evaluate(()=>performance.getEntriesByType('resource').filter(r=>r.initiatorType==='script').map(r=>r.name));
   check('Research dashboard loads without Babylon.js',!scriptResources.some(s=>s.includes('babylon')));

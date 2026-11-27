@@ -7,6 +7,9 @@ export function dateBounds(date: HistoricalDate): [number, number] | null {
   return [date.earliest??-Infinity,date.latest??Infinity];
 }
 export function stageAt(building: Building, year: number): 'absent' | 'construction' | 'complete' {
+  // Unresolved historical presence of manually added structures is hidden;
+  // this is a coverage boundary, never a fabricated construction date.
+  if(building.observedPeriods&&!building.observedPeriods.includes(year as Year))return 'absent';
   const demolished=dateBounds(building.demolished.value);
   if(demolished && year>=demolished[1]) return 'absent';
   const state=building.states.find(s=>year>=s.from && (s.to===undefined||year<=s.to));

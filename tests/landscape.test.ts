@@ -1,0 +1,132 @@
+import {describe,it,expect} from 'vitest';
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {Scene} from '@babylonjs/core/scene';
+import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import {installElevation,sampleElevation} from '../src/world/elevation';
+import {terrainHeight,inPolygon,inLand} from '../src/world/math';
+import {makeTerrain} from '../src/environment/generator';
+import {roadsAt,landAt,supportedIn} from '../src/timeline/environment';
+import {buildingProfile} from '../src/buildings/profile';
+import {entranceDesign,entryRise} from '../src/buildings/entrance';
+import {snapshot} from '../src/timeline/snapshot';
+import raw from '../public/data/world.json';
+import dem from '../public/data/elevation.json';
+import sourceDem from '../data/processed/geography/elevation-fabdem.json';
+import type {WorldData} from '../src/world/types';
+const data=raw as unknown as WorldData;
+
+describe('georeferenced elevation and visible ground',()=>{
+  it('retains source resolution, absolute datum and non-synthetic local heights',()=>{
+    expect(dem.sourceResolutionMetres).toBe(30);expect(dem.verticalDatum).toContain('EGM2008');
+    expect(dem.heights.length).toBe(dem.rows*dem.columns);expect(dem.min).toBeGreaterThan(150);expect(dem.max).toBeLessThan(250);
+    installElevation(dem);expect(terrainHeight(0,0)).toBeCloseTo(0,6);
+    expect(sampleElevation(dem,0,0)).toBeCloseTo(dem.reference,3);
+  });
+  it('matches physics to the rendered triangles, whose normals face upward',()=>{
+    installElevation(dem);const engine=new NullEngine(),scene=new Scene(engine);
+    const mesh=makeTerrain(scene,data.meta.bounds,new StandardMaterial('ground',scene));
+    const positions=mesh.getVerticesData('position')!,normals=mesh.getVerticesData('normal')!,indices=mesh.getIndices()!;
+    expect(normals.filter((_,i)=>i%3===1).every(y=>y>0)).toBe(true);
+    for(let t=0;t<indices.length;t+=597) {
+      const a=indices[t]*3,b=indices[t+1]*3,c=indices[t+2]*3;
+      const x=positions[a]*.2+positions[b]*.3+positions[c]*.5,z=positions[a+2]*.2+positions[b+2]*.3+positions[c+2]*.5;
+      expect(terrainHeight(x,z)).toBeCloseTo(positions[a+1]*.2+positions[b+1]*.3+positions[c+1]*.5,4);
+    }
+    scene.dispose();engine.dispose();
+  });
+  it('keeps metre scale and source heights while removing unsupported DEM foundation spikes',()=>{
+    expect(dem.conditioning.verticalScale).toBe(1);expect(dem.conditioning.horizontalScale).toBe(1);
+    expect(dem.conditioning.confidence).toBe('inferred');expect(sourceDem.step).toBe(20);
+    const b=data.buildings.find(b=>b.id==='osm-way-116967651')!;
+    const range=(grid:typeof sourceDem)=>{const values=b.footprint.map(p=>sampleElevation(grid,...p));return Math.max(...values)-Math.min(...values);};
+    expect(range(dem)).toBeLessThan(range(sourceDem)*.4);
+    expect(dem.min).toBeGreaterThanOrEqual(sourceDem.min);expect(dem.max).toBeLessThanOrEqual(sourceDem.max);
+  });
+});
+describe('positive period-specific landscape evidence',()=>{
+  it('keeps photographic trees and new west-side references within their evidenced periods',()=>{
+    const ids=new Set(data.evidence.map(e=>e.id));
+    expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
+    for(const tree of data.environment!.trees) {
+      expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);
+      expect(tree.evidence!.length).toBeGreaterThan(0);
+      for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);
+      expect(data.buildings.some(b=>inPolygon(tree.position,b.footprint)),tree.id).toBe(false);
+    }
+    for(const year of [1985,2005] as const)expect(snapshot(data,year).some(b=>b.id.startsWith('reference-'))).toBe(false);
+    const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;
+    expect(pavilion.floors.value).toBe(1);expect(pavilion.height.value).toBeLessThan(4.5);expect(pavilion.completed.value).toBeNull();
+  });
+  it('never backdates an undated feature or a modern cycleway',()=>{
+    expect(supportedIn([{periods:undefined}],1985)).toEqual([]);
+    const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
+    expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
+    expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.includes('municipal-2004')))).toBe(true);
+  });
+  it('keeps the years different and preserves unknown historical footpath coverage',()=>{
+    expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);
+    expect(roadsAt(data,1985).some(r=>r.id==='historical-east-sidewalk')).toBe(true);
+    expect(roadsAt(data,2005).some(r=>r.kind==='footway')).toBe(false);
+    const wood=(year:1985|2005|2025)=>landAt(data,year).filter(l=>l.kind==='wood');
+    expect(wood(1985).some(l=>l.id.startsWith('woodland-1985'))).toBe(true);
+    expect(wood(2005).some(l=>l.id.startsWith('woodland-2005'))).toBe(true);
+    expect(wood(2025).some(l=>l.id.startsWith('osm-relation-1639716'))).toBe(true);
+  });
+  it('does not copy the wider modern road into the two-lane historical street',()=>{
+    const main=(year:1985|2005|2025)=>roadsAt(data,year).find(r=>r.id==='osm-way-47521029')!;
+    const original=data.roads.find(r=>r.id==='osm-way-47521029')!.width;
+    expect(main(1985).width).toBe(6.5);expect(main(2005).width).toBe(6.5);
+    expect(main(2025).width).toBeGreaterThan(main(2005).width);
+    expect(data.roads.find(r=>r.id==='osm-way-47521029')!.width).toBe(original);
+  });
+  it('retains forest clearings as holes and resolves all displayed evidence IDs',()=>{
+    const clearing={points:[[0,0],[10,0],[10,10],[0,10]] as [number,number][],holes:[[[4,4],[6,4],[6,6],[4,6]]] as [number,number][][]};
+    expect(inLand([5,5],clearing)).toBe(false);expect(inLand([2,2],clearing)).toBe(true);
+    const ids=new Set(data.evidence.map(e=>e.id));
+    for(const f of [...data.roads,...data.land,...data.environment!.paths])for(const p of f.periods??[]) {
+      expect(p.evidence.length).toBeGreaterThan(0);for(const id of p.evidence)expect(ids.has(id),id).toBe(true);
+    }
+  });
+});
+describe('building proportions and observed entrance counts',()=>{
+  it('uses exactly one vertical interval per floor and includes the rooftop in total height',()=>{
+    for(const b of data.buildings.filter(b=>b.verticalProfile)) {
+      const p=buildingProfile(b);expect(p.levels.length).toBe(b.floors.value+1);
+      expect(p.levels.every((y,i)=>i===0||y>p.levels[i-1])).toBe(true);
+      expect(p.totalHeight).toBeCloseTo(b.height.value,8);
+      expect(p.bodyHeight).toBeLessThan(p.totalHeight);
+      expect(b.height.confidence).not.toBe('verified');
+    }
+  });
+  it('does not substitute clear ceiling height for floor-to-floor pitch',()=>{
+    const b=data.buildings.find(b=>b.id==='osm-way-44104617')!,v=b.verticalProfile!.value;
+    expect(v.floorHeights[0]).toBeGreaterThan(v.clearHeight!);
+    const tower=data.buildings.find(b=>b.id==='osm-way-44104622')!;
+    expect(buildingProfile(tower).totalHeight).toBeGreaterThan(buildingProfile(b).totalHeight);
+    expect(tower.verticalProfile!.value.floorHeights[0]).toBeGreaterThan(tower.verticalProfile!.value.clearHeight!);
+    expect(tower.verticalProfile!.value.plinth).toBeGreaterThan(b.verticalProfile!.value.plinth);
+  });
+  it('distinguishes multiple exterior doors from the passport staircase count',()=>{
+    for(const [id,count] of [['44104617',3],['116967651',5],['116967650',3],['44104622',2],['44104623',2]] as const) {
+      const b=data.buildings.find(b=>b.id==='osm-way-'+id)!;expect(b.entrances!.value.length).toBe(count);
+      for(const e of b.entrances!.value){expect(Math.hypot(...e.normal)).toBeCloseTo(1,5);expect(inPolygon([e.position[0]+e.normal[0],e.position[1]+e.normal[1]],b.footprint)).toBe(false);}
+    }
+  });
+  it('distinguishes low panel thresholds from raised tower stairs and the return ramp',()=>{
+    const get=(id:string)=>data.buildings.find(b=>b.id==='osm-way-'+id)!;
+    const panel=entranceDesign(get('44104617')),stair=entranceDesign(get('44104622')),ramp=entranceDesign(get('44104623'),get('44104623').entrances!.value[1]);
+    expect(panel.kind).toBe('panel-vestibule');expect(entryRise(panel,0,.8)).toBeLessThan(.15);
+    expect(entryRise(stair,0,1)).toBeGreaterThan(1);expect(entryRise(stair,5,1)).toBeNull();
+    expect(stair.landingHeight/stair.steps).toBeLessThan(.2);
+    expect(entryRise(ramp,-8,1.6)).toBeCloseTo(entryRise(ramp,-8,2.8)!,6);
+    expect(entryRise(ramp,-2,1.6)).toBeCloseTo(ramp.landingHeight);expect(entryRise(ramp,-2,2.8)).toBe(0);
+    expect(get('44104622').entrances!.value[0].normal[0]).toBeLessThan(0);
+    expect(get('44104623').entrances!.value[0].normal[0]).toBeLessThan(0);
+    for(const id of ['44104622','44104623']) {
+      const b=get(id);expect(b.entrances!.value[1].normal[0]).toBeGreaterThan(0);expect(b.stairwells!.value).toBe(1);
+    }
+    expect(get('44104622').entrances!.value[1].design!.roundOpening).toBe(true);
+    expect(get('44104623').entrances!.value[1].design!.roundOpening).toBe(false);
+  });
+});

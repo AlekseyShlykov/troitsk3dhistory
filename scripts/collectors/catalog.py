@@ -12,7 +12,7 @@ from client import Collector, ROOT
 FIELDS = ['id', 'source_url', 'image_url', 'photographer', 'capture_date', 'coordinates',
           'camera_position', 'camera_direction', 'visible_buildings', 'visible_elements',
           'period', 'description', 'license', 'permitted_uses', 'confidence']
-ALLOWED = {'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0', 'Public Domain'}
+ALLOWED = {'CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'CC-BY-SA-4.0', 'Public Domain'}
 
 
 def main():

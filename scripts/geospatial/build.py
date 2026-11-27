@@ -36,6 +36,22 @@ def segment_distance(p, a, b):
     return math.hypot(p[0]-a[0]-t*dx, p[1]-a[1]-t*dz)
 
 
+def clip_ring(points, bounds):
+    """Sutherland–Hodgman clipping to the local background rectangle."""
+    for axis, bound, greater in [(0,bounds[0],True),(0,bounds[2],False),(1,bounds[1],True),(1,bounds[3],False)]:
+        output=[]
+        if not points:break
+        for a,b in zip(points,points[1:]+points[:1]):
+            ia=a[axis]>=bound if greater else a[axis]<=bound
+            ib=b[axis]>=bound if greater else b[axis]<=bound
+            if ia:output.append(a)
+            if ia!=ib:
+                t=(bound-a[axis])/(b[axis]-a[axis])
+                output.append([round(a[i]+t*(b[i]-a[i]),3) for i in [0,1]])
+        points=output
+    return points
+
+
 def read_osm():
     snapshot = ROOT / 'data/raw/osm/2025.json'
     if snapshot.exists():
@@ -70,7 +86,7 @@ def main():
         t = e.get('tags', {})
         points = [local(p['lon'], p['lat']) for p in e['geometry']]
         c = [sum(p[i] for p in points)/len(points) for i in (0, 1)]
-        if distance(c) > CONFIG['backgroundBufferMetres']:
+        if distance(c) > CONFIG['backgroundBufferMetres'] and not ('natural' in t or 'landuse' in t):
             continue
         id = 'osm-way-' + str(e['id'])
         if 'building' in t and len(points) > 3:
@@ -99,20 +115,51 @@ def main():
                 width = float(t.get('width', str(widths.get(kind, 4))))
             except ValueError:
                 width = widths.get(kind, 4)
-            roads.append(dict(id=id, name=t.get('name', ''), kind=kind, width=width, points=points, surface=t.get('surface')))
+            periods = [dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'],note='Mapped in the selected 2025 OSM version; mapping is not a ground survey.')] if e.get('evidence')=='osm-versions-2025' else []
+            roads.append(dict(id=id, name=t.get('name', ''), kind=kind, width=width, points=points, surface=t.get('surface'),sidewalk=t.get('sidewalk'),periods=periods))
         if 'landuse' in t or 'natural' in t or 'leisure' in t:
-            land.append(dict(id=id, kind=t.get('landuse', t.get('natural', t.get('leisure'))), points=points))
+            periods = [dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'])] if e.get('evidence')=='osm-versions-2025' else []
+            land.append(dict(id=id, kind=t.get('landuse', t.get('natural', t.get('leisure'))), points=points,periods=periods))
+    buildings.extend(copy.deepcopy(b) for id,b in overrides.items() if not id.startswith('osm-way-'))
+    for building in buildings:
+        if 'verticalProfile' in building:
+            profile=building['verticalProfile']['value']
+            if len(profile['floorHeights']) != building['floors']['value'] or any(h<=0 for h in profile['floorHeights']):
+                raise ValueError('Invalid floor profile: '+building['id'])
+            building['height']['value']=round(sum(profile['floorHeights'])+profile['plinth']+profile['roofSlab']+profile['technicalHeight'],4)
+    historical = json.loads((ROOT/'data/overrides/landscape.json').read_text())
+    for road in roads:
+        if road['id'] in historical['roads']:
+            patch=historical['roads'][road['id']]
+            road['periods'].extend(patch['periods'])
+            road['geometryNote']=patch.get('geometryNote','')
+    woodland = ROOT/'data/processed/geography/woodland.json'
+    if woodland.exists():
+        land.extend(json.loads(woodland.read_text())['polygons'])
+    large_wood=ROOT/'data/raw/osm/woodland-2025.json'
+    if large_wood.exists():
+        rings=json.loads(large_wood.read_text())['rings']
+        clip=[-900,-1000,900,1000]
+        holes=[p for r in rings['inner'] if len(p:=clip_ring(r,clip))>=3]
+        for i,ring in enumerate(rings['outer']):
+            points=clip_ring(ring,clip)
+            if len(points)<3:continue
+            land.append(dict(id='osm-relation-1639716-'+str(i),kind='wood',points=points,holes=holes,
+                periods=[dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'],note='Historical multipolygon including inner clearings, clipped to the local background. OSM mapped woodland, not a tree survey.')]))
     # Real street midpoint on the eastern sidewalk, facing along the street to the north.
     line = max(lines, key=len)
     middle = min(line, key=lambda p: abs(p[1]+40))
-    spawn = [middle[0]+10.3, middle[1]]
+    spawn = [middle[0]+19, middle[1]]
     data = dict(meta=dict(name=CONFIG['name'], streetName=CONFIG['streetName'], origin=ORIGIN, bounds=bounds,
         spawn=spawn, heading=CONFIG['heading'], osmSnapshot=stamp, seed=CONFIG['seed'], limitations=[
-            'Historical surfaces, facade details, vehicle placement, vegetation and street furniture are procedural.',
-            'Synthetic gentle relief; no measured elevation data yet.',
+            'Historical road/woodland coverage is partial. Unobserved paths are hidden, not claimed absent. See period-specific evidence.',
+            'Real bare-earth FABDEM terrain (~30 m source, EGM2008), based on Copernicus 2011–2015, shared by all periods; historic earthworks and curb-scale heights unresolved. CC BY-NC-SA 4.0.',
+            'Woodland boundaries are dated; forest tree positions are procedural. Manually placed photographic trees have inferred coordinates/species/heights and explicit period limits, not surveyed positions.',
+            'Panoramas were viewed as references, no proprietary pixels/textures/photogrammetry are integrated. Entrances have reported counts and inferred positions; older facade finishes remain uncertain.',
+            'Historical road alignments use modern OSM centre lines where visually matched to the 1984 image; widths are estimates unless tagged.',
             'Unknown-age buildings use contemporary geometry with unknown historical presence.',
             'Construction stages in 1985 for houses 10 and 12 are unknown; they are omitted rather than invented.',
-            'Current OSM baseline is not a verified 2025 survey.' if '2026' in stamp else 'OSM snapshot describes mapping, not historical construction.'
+            '2025 geometry reconstructs historical versions of surviving current OSM way IDs; already deleted ways and unmapped features are not recovered.'
         ]), buildings=buildings, roads=roads, land=land,
         environment=json.loads((ROOT / 'data/overrides/environment.json').read_text()),
         evidence=json.loads((ROOT / 'data/processed/evidence/sources.json').read_text()))
@@ -125,13 +172,19 @@ def main():
         (ROOT / folder).mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (ROOT / 'public/data/world.json').write_text(text)
+    photos=ROOT/'data/processed/evidence/photographs.json'
+    (ROOT/'public/data/photographs.json').write_text(photos.read_text())
+    terrain = ROOT/'data/processed/geography'/('elevation-fabdem.json' if CONFIG.get('elevationSource')=='fabdem' else 'elevation.json')
+    from terrain import condition
+    processed=condition(json.loads(terrain.read_text()),buildings,CONFIG['terrainProcessing'])
+    (ROOT/'public/data/elevation.json').write_text(json.dumps(processed,separators=(',',':')))
     (ROOT / 'data/processed/historical/world.json').write_text(json.dumps(data, ensure_ascii=False, indent=2))
     (ROOT / 'data/processed/geography/local.geojson').write_text(json.dumps(geo, ensure_ascii=False))
     with (ROOT / 'reports/building_inventory.csv').open('w') as f:
-        writer = csv.writer(f)
-        writer.writerow(['id', 'address', 'floors', 'completed', 'confidence', 'background', 'evidence'])
+        writer = csv.writer(f,lineterminator='\n')
+        writer.writerow(['id', 'address', 'floors', 'completed', 'confidence', 'background', 'evidence', 'modelHeightMetres', 'floorToFloorMetres', 'heightConfidence'])
         for b in buildings:
-            writer.writerow([b['id'], b['address'], b['floors']['value'], b['completed']['value'], b['completed']['confidence'], b['background'], ';'.join(b['completed']['evidence'])])
+            writer.writerow([b['id'], b['address'], b['floors']['value'], b['completed']['value'], b['completed']['confidence'], b['background'], ';'.join(b['completed']['evidence']),b['height']['value'],';'.join(str(h) for h in b.get('verticalProfile',{}).get('value',{}).get('floorHeights',[])),b['height']['confidence']])
     print('Generated', len(buildings), 'buildings,', len(roads), 'roads/paths,', len(land), 'land polygons. Spawn:', spawn)
     for b in buildings:
         if b['address'].startswith('Солнечная'):

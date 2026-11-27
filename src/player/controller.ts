@@ -6,10 +6,11 @@ import '@babylonjs/loaders/glTF';
 import { CollisionWorld } from './collision';
 import { Input } from './input';
 import { Locomotion } from './animation';
-import { angleDifference, damp } from '../world/math';
+import { damp } from '../world/math';
 import type { Point } from '../world/types';
+import { movementConfig } from './config';
 
-export const movementConfig={walkSpeed:1.5,runSpeed:4,acceleration:9,deceleration:12,rotationSpeed:12,height:1.75,radius:.32,gravity:18,stepHeight:.24};
+export { movementConfig } from './config';
 export class Player {
   readonly root:TransformNode;
   animation!:Locomotion;
@@ -45,7 +46,7 @@ export class Player {
     this.vx=this.vz=this.speed=this.verticalSpeed=0;
   }
   update(dt:number,input:Input,yaw:number,enabled=true) {
-    const m=enabled?input.movement:{x:0,z:0,running:false};
+    const m=enabled?input.movement:{x:0,z:0,turn:0,running:false};
     const speed=m.running?movementConfig.runSpeed:movementConfig.walkSpeed;
     const tx=(Math.sin(yaw)*m.z+Math.cos(yaw)*m.x)*speed;
     const tz=(Math.cos(yaw)*m.z-Math.sin(yaw)*m.x)*speed;
@@ -64,12 +65,11 @@ export class Player {
     if(p.y<=floor||floor-p.y<=movementConfig.stepHeight&&this.grounded) {
       p.y=floor;this.verticalSpeed=0;this.grounded=true;
     } else this.grounded=false;
-    if(actualSpeed>.04) {
-      const angle=Math.atan2(p.x-oldX,p.z-oldZ);
-      this.heading+=angleDifference(this.heading,angle)*(1-Math.exp(-movementConfig.rotationSpeed*dt));
+    if(m.turn||m.z) {
+      this.heading=yaw;
       this.root.rotation.y=this.heading;
     }
-    this.animation?.update(actualSpeed,dt);
+    this.animation?.update(actualSpeed,dt,m.z<0,m.running);
   }
   get position():Point {return [this.root.position.x,this.root.position.z];}
 }

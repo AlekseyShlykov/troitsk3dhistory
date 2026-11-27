@@ -4,6 +4,7 @@
 - **Solnechnaya 8**: indexed municipal 2013 and official repair inventories report **1976**; Tvoyadres reports **1977**. Prefer the municipal indexed record, retain inferred confidence. Both dates put the building before 1985.
 - **Solnechnaya 6**: the original user lead was 1977; OSM reports 1976. The original municipal row should be inspected before upgrading confidence.
 - A repair programme's scheduled year is not evidence that a facade renovation actually took place then. No such completion is asserted.
+- PastVu photo 660332 has a full date interval **1980–1990**, not exactly 1980 (the nearest-photo API omits year2). A commenter recalls 1984–85 tower completion, but this does not resolve the 1986/1987 completion records.
 - A building completion year does not establish its construction start year. Houses 10/12 do not receive invented 1985 construction stages.
 - Sandyfoto is excluded: its author explicitly identifies the city as Troitsk in Chelyabinsk oblast, not Moscow's Troitsk.
 

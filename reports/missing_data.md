@@ -1,11 +1,11 @@
 # Missing data and next tasks
 
-1. Retrieve an original 1984 USGS scene ID and verify 1984-10-03, local coverage, spatial resolution, reuse terms and availability. Do not rely on an indexed title alone.
+1. Identify the original USGS scene behind the now-viewed 1984 aerial. The publisher reports 1984-10-03; independent capture-date verification and georeferencing residuals remain open. Only reference observations, no raster redistribution.
 2. Identify dated 1980s, 2000s and 2025 local photographs. Catalog per-image authorship, date ranges, camera locations, visible buildings, licenses and permitted uses.
 3. Inspect original municipal inventories rather than search snippets. Resolve years for houses 6/8/14 and architectural series for each major block.
 4. Establish construction start dates for towers completed 1986/1987, including whether they were construction sites in 1985.
-5. Survey Mapillary (token required) and KartaView coverage; find legally reusable street-level evidence. No credentials are configured.
-6. Obtain a freely licensed elevation raster and georeference aerials with CPU tools. Current relief is synthetic.
-7. Record renovations, original entrances, balcony patterns, garage sites, kiosk locations, road widths by era, forest boundaries and church proportions.
+5. Obtain reusable detailed dated 2005 aerial/plan evidence for courtyard and pedestrian routes. Google Earth has a public 2005 mosaic, but its terms prohibit reconstructing 3D models or similar content from its output; it is linked only, never digitised. The municipal 2004 report confirms a lit forest pedestrian connection from Sirenevy Boulevard to Solnechnaya, with exact alignment still unknown. Landsat 30 m confirms woodland but cannot resolve footpaths. Unconfirmed lines are hidden. The 1985 paths use a 1984 reference with explicit one-year uncertainty.
+6. Survey-grade ground elevations and period-specific earthworks remain unavailable. Bare-earth FABDEM is integrated, with ~30 m source resolution; SRTM comparison shows larger local building/canopy artifacts; it is not centimetre-accurate street surveying.
+7. Obtain address-specific vertical sections: current panel floor pitch 2.80 m and II-68-family tower pitch 2.70 m, plinth and rooftop dimensions are estimates. Clear ceilings II-57 (2.64 m) / II-68 (2.48 m) are kept separate. Record renovation dates, exact entrance positions, balcony layouts and church proportions. Current 2025 volumes use panorama reference and passport counts, not an exact photographic reconstruction.
 8. Improve the civilian's facial and clothing detail, transitional start/stop/turn animation clips, vehicle silhouettes and vegetation. Current authored Idle/Walk/Run are functional; acceleration and turning use blends and root rotation.
 9. Validate recognizability with someone familiar with the street. No such review has occurred.

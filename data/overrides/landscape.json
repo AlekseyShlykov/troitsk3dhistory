@@ -1,0 +1,182 @@
+{
+  "description": "Positive observations only. 1984 image visually compared using the georeferencing of etomesto.com; no image tiles redistributed. Historical presence and approximate geometry remain inferred. Unmapped is not absent.",
+  "roads": {
+    "osm-way-47521029": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "road-plan-2017"
+          ],
+          "note": "Visible in the 1984 image, carried one year forward; no 1985 ground survey. Earlier two-lane road; width 6.5 m is an estimate, not a measured edge survey. The 2017 article describes a proposed widening, not its completion.",
+          "width": 6.5
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "municipal-2004",
+            "road-plan-2017"
+          ],
+          "note": "Continuity inferred between dated observations; exact 2005 alignment is not independently surveyed. Earlier two-lane road; width 6.5 m is an estimate, not a measured edge survey. The 2017 article describes a proposed widening, not its completion.",
+          "width": 6.5
+        }
+      ],
+      "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
+    },
+    "osm-way-49055865": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984"
+          ],
+          "note": "Visible in the 1984 image, carried one year forward; no 1985 ground survey."
+        }
+      ],
+      "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
+    },
+    "osm-way-41792317": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984"
+          ],
+          "note": "Visible in the 1984 image, carried one year forward; no 1985 ground survey."
+        }
+      ],
+      "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
+    },
+    "osm-way-41792321": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984"
+          ],
+          "note": "Visible in the 1984 image, carried one year forward; no 1985 ground survey."
+        }
+      ],
+      "geometryNote": "Modern OSM centre line visually matched to the 1984 corridor; approximate alignment, widths and minor realignments unresolved."
+    }
+  },
+  "land": [
+    {
+      "id": "historical-western-forest",
+      "kind": "wood",
+      "points": [
+        [
+          -620,
+          -440
+        ],
+        [
+          -620,
+          550
+        ],
+        [
+          -175,
+          550
+        ],
+        [
+          -111,
+          286
+        ],
+        [
+          -72,
+          95
+        ],
+        [
+          -20,
+          -145
+        ],
+        [
+          -4,
+          -226
+        ],
+        [
+          15,
+          -275
+        ],
+        [
+          -125,
+          -400
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "landsat-1985"
+          ],
+          "note": "Conservative woodland core interpreted from 1984 high-resolution reference and clear 1985 Landsat. Boundary approximate; individual trees procedural."
+        }
+      ]
+    },
+    {
+      "id": "historical-eastern-woodland-core",
+      "kind": "wood",
+      "points": [
+        [
+          80,
+          17
+        ],
+        [
+          103,
+          51
+        ],
+        [
+          154,
+          40
+        ],
+        [
+          187,
+          18
+        ],
+        [
+          209,
+          -30
+        ],
+        [
+          211,
+          -67
+        ],
+        [
+          164,
+          -108
+        ],
+        [
+          123,
+          -94
+        ],
+        [
+          99,
+          -66
+        ],
+        [
+          82,
+          -24
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "landsat-1985"
+          ],
+          "note": "Conservative woodland core interpreted from 1984 high-resolution reference and clear 1985 Landsat. Boundary approximate; individual trees procedural."
+        }
+      ]
+    }
+  ]
+}

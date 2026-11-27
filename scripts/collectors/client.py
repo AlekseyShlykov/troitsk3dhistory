@@ -21,10 +21,10 @@ class Collector:
         self.delay = delay
         self.last = 0
 
-    def get(self, url, source, license, timeout=45, robots=False):
+    def get(self, url, source, license, timeout=45, robots=False, cache=True):
         key = hashlib.sha256(url.encode()).hexdigest()
         path = self.cache / key
-        if path.exists():
+        if cache and path.exists():
             return path.read_bytes()
         if robots:
             from urllib.parse import urlsplit
@@ -45,7 +45,8 @@ class Collector:
                 with urllib.request.urlopen(req, timeout=timeout, context=context) as response:
                     body = response.read()
                     entry.update(status=response.status, sha256=hashlib.sha256(body).hexdigest(), bytes=len(body))
-                path.write_bytes(body)
+                if cache:
+                    path.write_bytes(body)
                 self._log(entry)
                 return body
             except Exception as error:

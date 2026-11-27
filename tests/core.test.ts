@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CollisionWorld } from '../src/player/collision';
 import { angleDifference, damp, geoToLocal, inPolygon, localToGeo, seeded } from '../src/world/math';
 import { dateBounds, deepMerge, snapshot, stageAt } from '../src/timeline/snapshot';
-import { locomotionWeights } from '../src/player/animation';
+import { gaitSpeed, locomotionWeights } from '../src/player/animation';
 import world from '../public/data/world.json';
 import type { Building, WorldData } from '../src/world/types';
 const data=world as unknown as WorldData;
@@ -70,5 +70,10 @@ describe('movement and animation',()=>{
   it('blends idle, walk and run with normalized weights',()=>{
     for(const speed of [0,.2,1.5,2.5,4]){const w=locomotionWeights(speed);expect(w.idle+w.walk+w.run).toBeCloseTo(1);}
     expect(locomotionWeights(0).idle).toBe(1);expect(locomotionWeights(1.5).walk).toBe(1);expect(locomotionWeights(4).run).toBe(1);
+  });
+  it('keeps the requested 4.5 m/s walk distinct from the 7 m/s running gait',()=>{
+    expect(locomotionWeights(gaitSpeed(4.5,false)).walk).toBe(1);
+    expect(locomotionWeights(gaitSpeed(7,true)).run).toBe(1);
+    expect(locomotionWeights(gaitSpeed(0,false)).idle).toBe(1);
   });
 });

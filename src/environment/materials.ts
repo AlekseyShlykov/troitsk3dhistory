@@ -22,6 +22,15 @@ export function noiseMaterial(scene:Scene,name:string,base:string,scale:number,s
   texture.update(false);texture.uScale=texture.vScale=scale;texture.anisotropicFilteringLevel=4;
   m.diffuseTexture=texture;return m;
 }
+export function entranceBrick(scene:Scene) {
+  const m=noiseMaterial(scene,'entry-red-brick','#ae7050',1),texture=m.diffuseTexture as DynamicTexture,ctx=texture.getContext() as CanvasRenderingContext2D;
+  ctx.fillStyle='rgba(192,172,143,.65)';
+  for(let row=0;row<12;row++) {
+    const y=row*256/12;ctx.fillRect(0,y,256,1.3);
+    for(let col=-1;col<5;col++)ctx.fillRect(col*64+(row%2)*32,y,1.3,256/12);
+  }
+  texture.update(false);return m;
+}
 /** A four-bay, four-floor atlas with actual frames, reveals, curtains and panel joints. */
 export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,overrideColor?:string) {
   const m=material(scene,`facade-${year}-${kind}-${variant}`,'#ffffff');

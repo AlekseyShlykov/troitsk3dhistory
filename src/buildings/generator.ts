@@ -10,16 +10,29 @@ import { center, hash, seeded, terrainHeight } from '../world/math';
 import { Batches } from '../environment/batch';
 import { color, material } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
+import { buildingProfile } from './profile';
+import { renderEntrance } from './entrance';
 
-export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value) {
-  const points=b.footprint,c=center(points),base=terrainHeight(...c)-.22;
+export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[]) {
+  const points=b.footprint,heights=points.map(p=>terrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
+  // A coarse DEM's highest corner is not a surveyed finished-floor level.
+  const base=(heights[Math.floor((n-1)/2)]+heights[Math.floor(n/2)])/2-.05,bottom=heights[0]-.4;
   const positions:number[]=[],indices:number[]=[],uvs:number[]=[];
+  const profile=buildingProfile(b),factor=height/profile.bodyHeight;
+  const levels=[bottom-base,...profile.levels.map(y=>y*factor),height];
+  const vLevels=[(bottom-base-profile.levels[0])/(profile.levels[1]-profile.levels[0])/4,0,...profile.levels.slice(1).map((_,i)=>(i+1)/4),b.floors.value/4+.001];
   for(let i=0;i<points.length;i++) {
-    const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]),start=positions.length/3;
-    positions.push(a[0],base,a[1],p[0],base,p[1],p[0],base+height,p[1],a[0],base+height,a[1]);
-    const bayWidth=b.architecture?.value.bayWidth??3,floorHeight=b.architecture?.value.floorHeight??2.85;
-    uvs.push(0,0,len/(bayWidth*4),0,len/(bayWidth*4),height/(floorHeight*4),0,height/(floorHeight*4));
-    indices.push(start,start+2,start+1,start,start+3,start+2);
+    const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
+    const bayWidth=b.architecture?.value.bayWidth??3;
+    for(let floor=0;floor<levels.length-1;floor++) {
+      const start=positions.length/3;
+      positions.push(a[0],base+levels[floor],a[1],p[0],base+levels[floor],p[1],p[0],base+levels[floor+1],p[1],a[0],base+levels[floor+1],a[1]);
+      // Below-grade foundations and roof slabs must never repeat residential
+      // windows, which would falsely add storeys on sloping terrain.
+      const plain=floor===0||floor===levels.length-2||blankEdges.includes(i),v0=plain ? .01 : vLevels[floor],v1=plain ? .01 : vLevels[floor+1];
+      uvs.push(0,v0,len/(bayWidth*4),v0,len/(bayWidth*4),v1,0,v1);
+      indices.push(start,start+2,start+1,start,start+3,start+2);
+    }
   }
   const mesh=new Mesh(b.id,scene),vd=new VertexData(),normals:number[]=[];
   VertexData.ComputeNormals(positions,indices,normals);
@@ -34,10 +47,13 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
 }
 
 export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[]) {
+  if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes);return;}
   if(b.background||b.kind==='church'||b.floors.value<4)return;
   const random=seeded(hash(b.id)),points=b.footprint,c=center(points);
-  const eligible=points.map((a,i)=>({a,b:points[(i+1)%points.length]})).filter(({a,b})=>Math.hypot(a[0]-b[0],a[1]-b[1])>10);
-  for(const {a,b:p} of eligible) {
+  const appearance=b.appearance&&year>=b.appearance.value.from?b.appearance.value:undefined;
+  const profile=buildingProfile(b);
+  const eligible=points.map((a,i)=>({a,b:points[(i+1)%points.length],index:i})).filter(({a,b})=>Math.hypot(a[0]-b[0],a[1]-b[1])>10);
+  for(const {a,b:p,index} of eligible) {
     const length=Math.hypot(p[0]-a[0],p[1]-a[1]),dx=(p[0]-a[0])/length,dz=(p[1]-a[1])/length;
     let nx=-dz,nz=dx;
     if((a[0]-c[0])*nx+(a[1]-c[1])*nz<0){nx=-nx;nz=-nz;}
@@ -46,39 +62,111 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
     for(const [y,h,depth,mat] of [[height,.24,.28,mats.trim],[.4,.8,.08,mats.plinth]] as const) {
       batches.add('building-'+mat.name,'box',mat,new Vector3((a[0]+p[0])/2+nx*.06,base+y,(a[1]+p[1])/2+nz*.06),new Vector3(length,h,depth),yaw);
     }
+    if(appearance?.blankEdges?.includes(index)) {
+      for(const level of profile.levels.slice(1))batches.add('blank-gable-panel-joints','box',mats.plinth,new Vector3((a[0]+p[0])/2+nx*.012,base+level,(a[1]+p[1])/2+nz*.012),new Vector3(length,.022,.026),yaw);
+      continue;
+    }
     if(length<13)continue;
-    const bays=Math.floor(length/(b.architecture?.value.bayWidth??3.1)),every=b.architecture?.value.balconyEvery??3;
-    for(let col=1;col<bays;col++) {
-      if(every===0||col%every!==1%every||random()<.18)continue;
-      const balconyDepth=b.architecture?.value.balconyDepth??.9;
-      const x=a[0]+dx*(col+.5)*length/bays+nx*balconyDepth/2,z=a[1]+dz*(col+.5)*length/bays+nz*balconyDepth/2;
+    if(appearance&&!appearance.balconyEdges.includes(index))continue;
+    // Towers have full-width loggia bands. Their silhouette must differ from
+    // the shorter blocks' separate projecting balconies.
+    if(appearance?.bands) {
       for(let floor=1;floor<b.floors.value;floor++) {
-        const y=base+floor*(b.architecture?.value.floorHeight??2.85)+1.05;
-        batches.add('balcony-slabs','box',mats.trim,new Vector3(x,y,z),new Vector3(2.15,.12,balconyDepth),yaw);
+        const y=base+profile.levels[floor]+.12,x=(a[0]+p[0])/2+nx*.18,z=(a[1]+p[1])/2+nz*.18;
+        batches.add('loggia-bands','box',mats.trim,new Vector3(x,y,z),new Vector3(length,.16,.55),yaw);
+        batches.add('loggia-panels','box',mats.rail,new Vector3(x+nx*.16,y+.48,z+nz*.16),new Vector3(length-.2,.85,.09),yaw);
+        batches.add('loggia-glazing','box',mats.balconyGlass,new Vector3(x,y+1.6,z),new Vector3(length-.4,1.3,.06),yaw);
+        for(let d=.7;d<length;d+=2.8)batches.add('loggia-frames','box',mats.trim,new Vector3(a[0]+dx*d+nx*.24,y+1.05,a[1]+dz*d+nz*.24),new Vector3(.055,2.1,.08),yaw);
+      }
+      continue;
+    }
+    const bays=Math.floor(length/(b.architecture?.value.bayWidth??3.1)),every=appearance?.balconyEvery??b.architecture?.value.balconyEvery??3;
+    const sections=b.stairwells?.value??b.entrances?.value.length??3;
+    const columns=appearance?.pairedBalconies?Array.from({length:sections},(_,i)=>[(i+.4)/sections,(i+.6)/sections]).flat()
+      :Array.from({length:Math.max(0,bays-1)},(_,i)=>i+1).filter(col=>every!==0&&col%every===1%every&&(appearance||random()>=.18)).map(col=>(col+.5)/bays);
+    for(const fraction of columns) {
+      const balconyDepth=appearance?.balconyDepth??b.architecture?.value.balconyDepth??.9,bw=appearance?.balconyWidth??2.15;
+      const x=a[0]+dx*fraction*length+nx*balconyDepth/2,z=a[1]+dz*fraction*length+nz*balconyDepth/2;
+      for(let floor=1;floor<b.floors.value;floor++) {
+        const y=base+profile.levels[floor]+.12;
+        batches.add('balcony-slabs','box',mats.trim,new Vector3(x,y,z),new Vector3(bw,.12,balconyDepth),yaw);
         const glazed=year>1985&&random()<(year===2005?.45:.75);
         const edge=balconyDepth/2-.03;
-        batches.add(glazed?'balcony-glazed':'balcony-rails','box',glazed?mats.balconyGlass:mats.rail,new Vector3(x+nx*edge,y+(glazed?.85:.48),z+nz*edge),new Vector3(2.05,glazed?1.58:.88,.08),yaw);
+        batches.add(glazed?'balcony-glazed':'balcony-rails','box',glazed?mats.balconyGlass:mats.rail,new Vector3(x+nx*edge,y+(glazed?.85:.48),z+nz*edge),new Vector3(bw-.1,glazed?1.58:.88,.08),yaw);
+        for(const side of [-1,1])batches.add('balcony-cheeks','box',mats.trim,new Vector3(x+dx*side*(bw/2-.05),y+.48,z+dz*side*(bw/2-.05)),new Vector3(.1,.85,balconyDepth),yaw);
         if(glazed)batches.add('balcony-mullions','box',mats.trim,new Vector3(x+nx*(edge+.06),y+.85,z+nz*(edge+.06)),new Vector3(.055,1.65,.07),yaw);
       }
     }
   }
-  // Entrance at the midpoint of the longest facade; placement explicitly procedural.
+  // Context buildings retain a procedural fallback. Address overrides select
+  // observed facade sides and distinct panel/tower entrance assemblies.
   const edge=eligible.sort((x,y)=>Math.hypot(y.a[0]-y.b[0],y.a[1]-y.b[1])-Math.hypot(x.a[0]-x.b[0],x.a[1]-x.b[1]))[0];
   if(!edge)return;
-  const mid:Point=[(edge.a[0]+edge.b[0])/2,(edge.a[1]+edge.b[1])/2];
+  const fallback:Point=[(edge.a[0]+edge.b[0])/2,(edge.a[1]+edge.b[1])/2];
   const len=Math.hypot(edge.b[0]-edge.a[0],edge.b[1]-edge.a[1]);let nx=-(edge.b[1]-edge.a[1])/len,nz=(edge.b[0]-edge.a[0])/len;
-  if((mid[0]-c[0])*nx+(mid[1]-c[1])*nz<0){nx=-nx;nz=-nz;}
-  const yaw=Math.atan2(edge.b[0]-edge.a[0],edge.b[1]-edge.a[1])+Math.PI/2;
-  batches.add('doors','box',mats.door,new Vector3(mid[0]+nx*.12,base+1.17,mid[1]+nz*.12),new Vector3(1.35,2.35,.18),yaw);
-  batches.add('canopies','box',mats.roof,new Vector3(mid[0]+nx*.7,base+2.6,mid[1]+nz*.7),new Vector3(2.7,.16,1.7),yaw);
-  if(b.address.startsWith('Солнечная')) {
-    const sign=MeshBuilder.CreatePlane('address-'+b.id,{width:2.7,height:.46,sideOrientation:Mesh.DOUBLESIDE},scene);
-    const tex=new DynamicTexture('address-text-'+b.id,{width:512,height:96},scene,false),ctx=tex.getContext() as CanvasRenderingContext2D;
+  if((fallback[0]-c[0])*nx+(fallback[1]-c[1])*nz<0){nx=-nx;nz=-nz;}
+  const entrances=b.entrances?.value??[{position:fallback,normal:[nx,nz] as Point,label:''}];
+  for(const [number,entry] of entrances.entries()) {
+    const mid=entry.position,[nx,nz]=entry.normal,doorY=renderEntrance(scene,b,entry,year,batches,mats);
+    if(b.address.startsWith('Солнечная')) {
+    const sign=MeshBuilder.CreatePlane('address-'+b.id+'-'+number,{width:2.7,height:.46,sideOrientation:Mesh.DOUBLESIDE},scene);
+    const tex=new DynamicTexture('address-text-'+b.id+'-'+number,{width:512,height:96},scene,false),ctx=tex.getContext() as CanvasRenderingContext2D;
     ctx.fillStyle=year===1985?'#234b61':'#28525c';ctx.fillRect(0,0,512,96);ctx.fillStyle='#f0ede3';ctx.textAlign='center';ctx.font='30px sans-serif';
-    ctx.fillText('СОЛНЕЧНАЯ  '+(b.tags['addr:housenumber']??''),256,59);tex.update();
-    const mat=material(scene,'address-plate-'+b.id,'#ffffff');mat.diffuseTexture=tex;mat.emissiveColor=color('#333333');sign.material=mat;
-    sign.position.set(mid[0]+nx*.24,base+3.1,mid[1]+nz*.24);sign.rotation.y=Math.atan2(nx,nz)+Math.PI;
+    ctx.font='26px sans-serif';ctx.fillText('СОЛНЕЧНАЯ '+(b.tags['addr:housenumber']??'')+(entry.label?' · ПОДЪЕЗД '+entry.label:''),256,59);tex.update();
+    const mat=material(scene,'address-plate-'+b.id+'-'+number,'#ffffff');mat.diffuseTexture=tex;mat.emissiveColor=color('#333333');sign.material=mat;
+    sign.position.set(mid[0]+nx*.24,doorY+3.1,mid[1]+nz*.24);sign.rotation.y=Math.atan2(nx,nz)+Math.PI;
     sign.isPickable=false;meshes.push(sign);
+  }
+  }
+  if(appearance?.roofRooms||profile.technicalHeight>0) {
+    // Lift overruns follow the reported entrance sections; dimensions inferred.
+    for(const entry of b.stairwells?.value===1?entrances.slice(0,1):entrances) {
+      const [nx,nz]=entry.normal,x=entry.position[0]-nx*4,z=entry.position[1]-nz*4,yaw=Math.atan2(nx,nz);
+      const h=profile.technicalHeight||1.8;
+      batches.add('lift-overruns','box',mats.plinth,new Vector3(x,base+height+h/2-.08,z),new Vector3(3.7,h-.16,3.6),yaw);
+      batches.add('lift-overrun-caps','box',mats.roof,new Vector3(x,base+height+h-.08,z),new Vector3(4.1,.16,4),yaw);
+    }
+  }
+}
+
+function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:Batches,m:Record<string,StandardMaterial>,meshes:Mesh[]) {
+  const spec=b.lowRise!.value,points=b.footprint,c=center(points),a=points[0],p=points[1],length=Math.hypot(p[0]-a[0],p[1]-a[1]),yaw=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
+  const roof=material(scene,'low-roof-'+b.id,spec.roofColor);
+  if(spec.kind==='pavilion') {
+    // Four sloped roof planes, original geometry inferred from licensed photos.
+    const expanded=points.map(p=>[c[0]+(p[0]-c[0])*1.12,c[1]+(p[1]-c[1])*1.08]);
+    const r=new Mesh('hipped-roof-'+b.id,scene),vd=new VertexData(),positions=expanded.flatMap(p=>[p[0],base+height,p[1]]),indices:number[]=[];
+    positions.push(c[0],base+height+spec.roofHeight,c[1]);
+    for(let i=0;i<points.length;i++)indices.push(i,(i+1)%points.length,points.length);
+    const normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.applyToMesh(r);roof.backFaceCulling=false;r.material=roof;r.isPickable=false;r.receiveShadows=true;meshes.push(r);
+    for(let i=0;i<points.length;i++) {
+      const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
+      let nx=-(p[1]-a[1])/len,nz=(p[0]-a[0])/len;if((a[0]-c[0])*nx+(a[1]-c[1])*nz<0){nx=-nx;nz=-nz;}
+      const y=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
+      if(nx<-.5)for(const f of [.23,.55,.83])batch.add('pavilion-shopfront','box',m.balconyGlass,new Vector3(a[0]+(p[0]-a[0])*f+nx*.03,base+1.45,a[1]+(p[1]-a[1])*f+nz*.03),new Vector3(f===.55?1.1:1.5,f===.55?2.4:1.3,.06),y);
+    }
+  } else if(spec.kind==='ventilation') {
+    batch.add('ventilation-cap','box',roof,new Vector3(...[c[0],base+height,c[1]]),new Vector3(length+.3,.12,5.8),yaw);
+    for(const side of [-1,1]) {
+      const x=c[0]+side*.9;
+      const pipe=MeshBuilder.CreateTube('green-vent-cowl-'+side,{path:[new Vector3(x,base+height,c[1]),new Vector3(x,base+height+.8,c[1]),new Vector3(x,base+height+1.2,c[1]+.3),new Vector3(x,base+height+1.35,c[1]+.8)],radius:.28,tessellation:10,cap:Mesh.CAP_START},scene);
+      pipe.material=roof;pipe.isPickable=false;meshes.push(pipe);
+    }
+  } else {
+    // Distinct small service volumes, with no repeated residential window atlas.
+    for(let i=0;i<points.length;i++) {
+      const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
+      let nx=-(p[1]-a[1])/len,nz=(p[0]-a[0])/len;if((a[0]-c[0])*nx+(a[1]-c[1])*nz<0){nx=-nx;nz=-nz;}
+      const y=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
+      const at=(f:number,h:number)=>new Vector3(a[0]+(p[0]-a[0])*f+nx*.08,base+h,a[1]+(p[1]-a[1])*f+nz*.08);
+      batch.add('utility-parapets','box',roof,at(.5,height+.12),new Vector3(len,.24,.25),y);
+      if(i===0)for(const f of [.27,.73]) {
+        batch.add('utility-metal-doors','box',m.entryGray,at(f,1.25),new Vector3(spec.utilityType==='transformer'?2.1:1.6,2.5,.12),y);
+        for(let h=1.6;h<2.3;h+=.12)batch.add('utility-door-louvres','box',m.metal,at(f,h),new Vector3(1.3,.035,.15),y);
+      }
+      if(spec.utilityType==='heating'&&len>14)for(const f of [.2,.4,.6,.8])batch.add('utility-upper-glazing','box',m.carGlass,at(f,3),new Vector3(1.5,.7,.12),y);
+      if(spec.utilityType==='transformer'&&i===2)for(const f of [.25,.75])batch.add('transformer-vents','box',m.metal,at(f,2.2),new Vector3(1.3,.65,.15),y);
+    }
   }
 }
 

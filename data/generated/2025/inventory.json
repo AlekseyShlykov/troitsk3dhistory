@@ -1474,7 +1474,7 @@
   },
   {
     "id": "osm-way-1139282793",
-    "address": "Unidentified building",
+    "address": "Малая подстанция севернее Солнечной, 12",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -1482,7 +1482,7 @@
       "evidence": []
     },
     "presence": {
-      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "value": "Current OSM footprint; presence in 1985/2005 unresolved.",
       "confidence": "unknown",
       "evidence": [
         "osm"
@@ -1491,7 +1491,7 @@
   },
   {
     "id": "osm-way-1139282794",
-    "address": "Unidentified building",
+    "address": "Низкое служебное здание северо-восточнее Солнечной, 12",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -1499,7 +1499,7 @@
       "evidence": []
     },
     "presence": {
-      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "value": "Current OSM footprint; presence in 1985/2005 unresolved.",
       "confidence": "unknown",
       "evidence": [
         "osm"
@@ -1542,7 +1542,7 @@
   },
   {
     "id": "osm-way-1251989321",
-    "address": "Физическая улица, 4",
+    "address": "Unidentified building",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -1606,6 +1606,43 @@
       "evidence": [
         "osm"
       ]
+    }
+  },
+  {
+    "id": "reference-pavilion-12a",
+    "address": "Солнечная улица, 12А · павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only 2025 rendered. Documented by 2013 photographs; presence in 1985/2005 remains unresolved. No construction year inferred from company registration.",
+      "confidence": "unknown",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ]
+    }
+  },
+  {
+    "id": "reference-ventilation-12",
+    "address": "Солнечная, 12 · низкое сооружение с вентиляцией",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only 2025 rendered. Documented by 2013 photographs; presence in 1985/2005 remains unresolved. No construction year inferred from company registration.",
+      "confidence": "unknown",
+      "evidence": [
+        "commons-svetlov-2013",
+        "local-observation-2026"
+      ],
+      "note": "User clarified on 2026-11-27 that this is NOT the second requested low building. Retained solely as a visible photographic courtyard detail."
     }
   }
 ]

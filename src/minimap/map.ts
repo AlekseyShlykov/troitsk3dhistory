@@ -1,12 +1,28 @@
 import { inPolygon } from '../world/math';
 import { confidenceColors } from '../world/confidence';
-import type { Building, Point, WorldData } from '../world/types';
+import type { Building, Elevation, Point, WorldData, Year } from '../world/types';
+import { roadsAt, landAt } from '../timeline/environment';
 
 // Canvas2D only; no map tiles, runtime API key, or backend required.
 export class MapView {
   selected:string|null=null;research=false;expanded=false;
+  year:Year=1985;
+  private relief?:HTMLCanvasElement;
   private scale=1;private cx=0;private cz=0;private w=0;private h=0;
-  constructor(readonly canvas:HTMLCanvasElement,readonly data:WorldData) {}
+  constructor(readonly canvas:HTMLCanvasElement,readonly data:WorldData,readonly dem?:Elevation) {
+    if(dem) {
+      this.relief=document.createElement('canvas');this.relief.width=dem.columns;this.relief.height=dem.rows;
+      const c=this.relief.getContext('2d')!,im=c.createImageData(dem.columns,dem.rows);
+      for(let j=0;j<dem.rows;j++)for(let i=0;i<dem.columns;i++) {
+        const at=(x:number,z:number)=>dem.heights[Math.max(0,Math.min(dem.rows-1,z))*dem.columns+Math.max(0,Math.min(dem.columns-1,x))];
+        const h=at(i,j),shade=Math.max(.45,Math.min(1.3,1+(at(i-1,j)-at(i+1,j))*.12+(at(i,j+1)-at(i,j-1))*.08));
+        const contour=Math.floor(h/5)!==Math.floor(at(i+1,j)/5)||Math.floor(h/5)!==Math.floor(at(i,j+1)/5);
+        const p=((dem.rows-1-j)*dem.columns+i)*4,t=(h-dem.min)/(dem.max-dem.min);
+        im.data[p]=(contour?45:45+t*42)*shade;im.data[p+1]=(contour?64:62+t*36)*shade;im.data[p+2]=(contour?43:47+t*18)*shade;im.data[p+3]=255;
+      }
+      c.putImageData(im,0,0);
+    }
+  }
   draw(buildings:Building[],player:Point|null=null,yaw=0,full=false) {
     const rect=this.canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio,1.5);
     const w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);
@@ -17,11 +33,15 @@ export class MapView {
     this.cx=full||!player?(b[0]+b[2])/2:player[0];this.cz=full||!player?(b[1]+b[3])/2:player[1];
     const at=(p:Point)=>this.project(p);
     ctx.fillStyle='#1c302b';ctx.fillRect(0,0,w,h);
-    for(const l of this.data.land) {
-      if(!['forest','wood','grass','playground'].includes(l.kind))continue;
-      ctx.beginPath();l.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=l.kind==='playground'?'#42534a':'#2d4437';ctx.fill();
+    if(this.relief&&this.dem) {
+      const d=this.dem,p=at([d.x0,d.z0+(d.rows-1)*d.step]);
+      ctx.imageSmoothingEnabled=true;ctx.drawImage(this.relief,...p,(d.columns-1)*d.step*this.scale,(d.rows-1)*d.step*this.scale);
     }
-    for(const r of this.data.roads) {
+    for(const l of landAt(this.data,this.year)) {
+      if(!['forest','wood','grass','playground'].includes(l.kind))continue;
+      ctx.beginPath();for(const ring of [l.points,...(l.holes??[])]){ring.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();}ctx.fillStyle=l.kind==='playground'?'#42534a':'#2d4437';ctx.fill('evenodd');
+    }
+    for(const r of roadsAt(this.data,this.year)) {
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
       ctx.strokeStyle=r.kind==='footway'||r.kind==='path'?'#5e6c5a':'#829084';ctx.lineWidth=Math.max(.7,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
     }
