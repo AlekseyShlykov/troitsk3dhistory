@@ -1,0 +1,625 @@
+{
+  "description": "Primary service-building height/chronology and separately attributed modern visual interpretations. No source imagery is redistributed.",
+  "buildings": {
+    "osm-way-1066977044": {
+      "floors": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ],
+        "note": "Reported above-ground main-building floors. The attached garage has one level; metric heights and the internal roof split remain inferred."
+      },
+      "completed": {
+        "value": 2018,
+        "confidence": "verified",
+        "evidence": [
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ],
+        "note": "Operating since25May2018 in the contemporaneous report; official ambulance chronology independently records commissioning in2018. Not an OSM edit date."
+      },
+      "height": {
+        "value": 11.6,
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024",
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ],
+        "note": "Estimated three-storey administrative volume, not a surveyed dimension."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.6,
+            3.6,
+            3.6
+          ],
+          "plinth": 0.48,
+          "roofSlab": 0.32,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ],
+        "note": "Floor pitch/plinth inferred from the photograph, separate from reported floor count."
+      },
+      "observedPeriods": [
+        2025
+      ],
+      "presence": {
+        "value": "Modern substation completed2018; absent in1985 and2005.",
+        "confidence": "verified",
+        "evidence": [
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ],
+        "note": "Light composite-panel cladding with brown lower infill and green glazing; load-bearing wall material is not established."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.3,
+          "floorHeight": 3.6,
+          "balconyEvery": 0,
+          "facadeColor": "#e7e3d2"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e7e3d2",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 2,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": [],
+          "lowerHeight": 4.1,
+          "trimColor": "#e7e3d2",
+          "frameColor": "#315c53",
+          "blankEdges": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11
+          ],
+          "faces": [
+            {
+              "edge": 9,
+              "bays": 3,
+              "windowWidth": 1.5,
+              "rows": [
+                {
+                  "center": 2.15,
+                  "height": 0.85
+                }
+              ]
+            },
+            {
+              "edge": 10,
+              "bays": 12,
+              "windowWidth": 2.8,
+              "rows": [
+                {
+                  "center": 2.15,
+                  "height": 3.1
+                }
+              ]
+            }
+          ],
+          "panels": [
+            {
+              "edge": 9,
+              "fraction": 0.18,
+              "width": 5,
+              "color": "#82634e"
+            }
+          ],
+          "wings": [
+            {
+              "points": [
+                [
+                  -235.422,
+                  388.026
+                ],
+                [
+                  -198.059,
+                  393.949
+                ],
+                [
+                  -200.463,
+                  409.089
+                ],
+                [
+                  -237.826,
+                  403.166
+                ]
+              ],
+              "height": 11.6,
+              "levels": 3,
+              "facade": {
+                "frameColor": "#315c53",
+                "blankEdges": [
+                  2,
+                  3
+                ],
+                "faces": [
+                  {
+                    "edge": 0,
+                    "bays": 12,
+                    "windowWidth": 2.8,
+                    "rows": [
+                      {
+                        "center": 1.85,
+                        "height": 2.7
+                      },
+                      {
+                        "center": 5.15,
+                        "height": 2.7
+                      }
+                    ]
+                  },
+                  {
+                    "edge": 1,
+                    "bays": 3,
+                    "windowWidth": 2.1,
+                    "rows": [
+                      {
+                        "center": 1.85,
+                        "height": 0.7
+                      },
+                      {
+                        "center": 5.15,
+                        "height": 0.7
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024",
+          "ambulance-shape-review",
+          "ambulance-2015-project"
+        ],
+        "note": "Southern high wing and northern low garage interpreted against the retained2025 OSM outline and current public satellite roof view. Roof split, metre dimensions and hidden elevations are approximate; current satellite capture date is unknown. Photograph publication is August2024, not a verified capture date."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -199.294,
+              401.74
+            ],
+            "normal": [
+              0.987672,
+              0.156538
+            ],
+            "label": "",
+            "side": "east",
+            "noPlate": true,
+            "design": {
+              "kind": "generic",
+              "observedFrom": 2025,
+              "width": 3.8,
+              "depth": 0.05,
+              "doorWidth": 1.8,
+              "landingHeight": 0.6,
+              "landingDepth": 1.8,
+              "steps": 4,
+              "tread": 0.3,
+              "canopy": {
+                "width": 6.2,
+                "depth": 3.2,
+                "thickness": 0.38,
+                "height": 3.2,
+                "cladding": "concrete",
+                "posts": true,
+                "postSides": [
+                  1
+                ],
+                "postWidth": 0.65,
+                "sign": [
+                  {
+                    "text": "СКОРАЯ ПОМОЩЬ",
+                    "color": "#ece8d7",
+                    "textColor": "#ac302b"
+                  }
+                ]
+              },
+              "railings": [
+                -1,
+                1
+              ]
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024",
+          "ambulance-shape-review"
+        ],
+        "note": "East-side public entrance marker and visible shallow entrance/canopy/one rectangular column. Position hand-aligned to selected OSM contour; step count, heights and dimensions estimated. Additional doors and exact ramp geometry remain unreviewed."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "finish": "cladding",
+            "color": "#e7e3d2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ],
+        "note": "Original procedural light cladding and metric panel seams; no panorama pixels. Exact panel joint spacing unmeasured."
+      }
+    },
+    "osm-way-161888574": {
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "One visible above-ground level in2023 institutional photographs and2025 panorama; older conditional geometry inferred, construction date unknown."
+      },
+      "height": {
+        "value": 3.25,
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "Estimated eave/parapet height; no surveyed dimension."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.85
+          ],
+          "plinth": 0.15,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "Observed orange brick piers and pale fascia; hidden faces remain simplified."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3,
+          "floorHeight": 2.85,
+          "balconyEvery": 0,
+          "facadeColor": "#bd7955"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#bd7955",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 1,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": [],
+          "trimColor": "#dcdad0",
+          "frameColor": "#e4e0d7",
+          "blankEdges": [
+            2,
+            3
+          ],
+          "faces": [
+            {
+              "edge": 0,
+              "bays": 1,
+              "windowWidth": 2.6,
+              "rows": [
+                {
+                  "center": 1.55,
+                  "height": 1.4
+                }
+              ]
+            },
+            {
+              "edge": 1,
+              "bays": 1,
+              "windowWidth": 1.8,
+              "rows": [
+                {
+                  "center": 1.55,
+                  "height": 1.4
+                }
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "Small flat-roofed gatehouse, observed street/driveway windows only; exact opening totals and other sides are unresolved. Modern finish is not a verified historical finish."
+      }
+    },
+    "osm-way-899470613": {
+      "name": "Воскресная школа «Лествица»",
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "One tall main storey over a partly exposed basement, not two full residential floors. Count interpreted from the2019 exterior photograph; current meeting directions also describe two levels."
+      },
+      "completed": {
+        "value": 2019,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "New building opened1September2019. The parish school began in2011 in a different small wooden building; that date is not assigned to this footprint."
+      },
+      "started": {
+        "value": 2018,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Construction reported to start October2018; no exact starting day inferred."
+      },
+      "observedPeriods": [
+        2025
+      ],
+      "presence": {
+        "value": "New2018-2019 school building; absent from1985/2005. Earlier small wooden school location is unresolved.",
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ]
+      },
+      "height": {
+        "value": 6.5,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Estimated total including the shallow hipped roof, not a surveyed dimension."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            1.65,
+            3.45
+          ],
+          "plinth": 0.1,
+          "roofSlab": 0.2,
+          "technicalHeight": 1.1
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Partly exposed basement and high main level are modelled separately; roof rise is an estimate."
+      },
+      "facade": {
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Pale plaster above a brown stone plinth in the2019 exterior photograph; no photographic texture projection."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3,
+          "floorHeight": 3.1,
+          "balconyEvery": 0,
+          "facadeColor": "#e2ded2"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e2ded2",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 1,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "finish": "stucco",
+            "color": "#e2ded2",
+            "brickBase": 1.65,
+            "baseColor": "#865e54"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Original fine stucco over a dark reddish plinth, interpreted from the2019 source photograph. Exact colour and plinth height estimated."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": [],
+          "trimColor": "#d0cfc4",
+          "frameColor": "#644e3e",
+          "blankEdges": [
+            0,
+            3
+          ],
+          "hippedRoof": {
+            "from": 2025,
+            "rise": 1.1,
+            "overhang": 0.3
+          },
+          "faces": [
+            {
+              "edge": 1,
+              "bays": 3,
+              "windowWidth": 1.25,
+              "rows": [
+                {
+                  "center": 3.3,
+                  "height": 1.8,
+                  "archHeight": 0.25
+                },
+                {
+                  "center": 0.85,
+                  "height": 0.7
+                }
+              ]
+            },
+            {
+              "edge": 2,
+              "bays": 6,
+              "windowWidth": 1.25,
+              "rows": [
+                {
+                  "center": 3.3,
+                  "height": 1.8,
+                  "archHeight": 0.25
+                },
+                {
+                  "center": 0.85,
+                  "height": 0.7
+                }
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "East short elevation: three high arched windows, small plinth openings and shallow hip roof. South long elevation partly readable; six bays interpreted, not a complete window census. North/west, exact doors/ramp and roof dormer remain simplified."
+      }
+    }
+  },
+  "paths": [
+    {
+      "id": "context-ambulance-approach",
+      "name": "Подход к подстанции скорой помощи №55",
+      "kind": "footway",
+      "surface": "paving_stones",
+      "width": 2.2,
+      "points": [
+        [
+          -199.294,
+          401.74
+        ],
+        [
+          -184.3,
+          404.8
+        ]
+      ],
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "ambulance-photo-2024",
+            "ambulance-shape-review"
+          ],
+          "note": "Visible paved entrance apron and existing mapped circulation. Hand-aligned to the2025 footprint; width/material boundary estimated, modern-only."
+        }
+      ]
+    }
+  ]
+}

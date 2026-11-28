@@ -153,3 +153,17 @@
 - [x] Verify all13 approaches remain reachable and grounded; preserve the modern-only Sportivnaya3/5 renovation blocks. Check walking, riding, rear camera, comments and photo dismissal.
 - [ ] Recheck numbered Yandex markers/panoramas for these five buildings once the public interface is readable; this session returned a limited page. Locate the three precise Shkolnaya entrance approaches and measure their porches rather than inferring extra tracks.
 - [ ] Resolve Central10's7/8 staircase count, the stated Yubileynaya4 pitched-roof metadata versus its simplified model, and exact historic geometry/finishes. Source facts and limits: reports/entrance_source_review.md.
+
+## Service buildings and dated parish school — 2026-11-28
+
+- [x] Replace the five-storey substation55 fallback with its3-storey main wing and low garage; review the2024 published facade photograph and east entrance marker. Add observed canopy/one support, estimated steps and a modern paved approach.
+- [x] Date substation55 to2018 and the new parish school to2019; remove both from1985/2005. Keep the earlier2011 wooden school separate. Era inventories84/94/151.
+- [x] Correct the ISAN gatehouse to one visible storey using the2025 panorama and2023 institutional album; preserve its unknown construction date/historic-presence uncertainty.
+- [x] Give the parish school an exposed basement, high main level, arched east windows, pale stucco/dark plinth and shallow hipped roof. Keep metre heights and partly hidden long-facade bays inferred.
+- [x] Share high/low civic wing geometry with camera collision; preserve one photographed rectangular canopy support in both rendering and collision. Add data-driven smooth stucco/cladding without external photo textures.
+- [x] Add the institutional ISAN archive, six1988–2018 booklet links and three model/reference viewpoints to the atlas. Mark the booklet set as incompletely reviewed.
+- [x] Pass81 Vitest +4 API tests, production build,44 full/14 service/12 frontage/21 feature browser checks, deterministic regeneration and scope clipping. Record nine isolated performance views with environment and retain working movement/camera/comments.
+- [ ] Match the ISAN old/new laboratory wings and warehouses unambiguously to photographs/plans before replacing their remaining floor fallbacks. Current2013/2018 front references do not safely identify every volume.
+- [ ] Measure the substation's garage roof split, doors/window totals, canopy and exact ramp/stair geometry; survey its complete perimeter and finishes. Current metric dimensions are inferred.
+- [ ] Verify the parish school's hidden north/west entrances, ramps and roof dormer; locate the former wooden school. Do not use the parish's2011 start as the new building's completion date.
+- [ ] Continue the remaining37 context floor counts and24 residential entrance reviews. This checkpoint resolves three service-height fallbacks, not the whole reconstruction.

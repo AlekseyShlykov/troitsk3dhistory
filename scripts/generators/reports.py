@@ -19,7 +19,13 @@ with (folder/'height_audit.csv').open('w', newline='') as stream:
         ids=set(building['floors']['evidence']+building['height']['evidence'])
         for key in ['appearance','entrances','lowRise','wallFinishes','facadeWindows','civic']:
             ids.update(building.get(key,{}).get('evidence',[]))
-        if building['kind']=='garages' and 'context-panorama-2025' in ids:
+        if 'parish-school-2019' in ids:
+            status='2019 dated exterior photo: main storey over exposed basement, arch windows and hip roof; hidden openings/metrics inferred'
+        elif 'ambulance-photo-2024' in ids:
+            status='Reported3-storey main wing and1-storey garage;2024 photo/east marker inspected; roof split and metrics inferred, hidden elevations unresolved'
+        elif 'isan-gate-2025' in ids:
+            status='Single-storey gatehouse in2023 album/2025 street view; partly obscured; metric height and historical form inferred'
+        elif building['kind']=='garages' and 'context-panorama-2025' in ids:
             status='Garage group observed; inner volumes occluded; dimensions inferred'
         elif 'context-panorama-2025' in ids:
             status='Context view reviewed; dimensions inferred; check attribute notes for obstruction'
@@ -265,7 +271,7 @@ if features_path.exists() and performance_path.exists():
     feature_checks=json.loads(features_path.read_text())
     measured=json.loads(performance_path.read_text())
     environment=measured['environment']
-    rows='\n'.join(f"| {s['year']} | {s['wallFps']:.1f} | {s['generationMs']:.0f} | {s['triangles']:,} |" for s in measured['samples'])
+    rows='\n'.join(f"| {s['year']} / {s.get('view','original-spawn')} | {s['wallFps']:.1f} | {s['generationMs']:.0f} | {s['triangles']:,} |" for s in measured['samples'])
     with (folder/'performance.md').open('a') as stream:
         stream.write(f'''
 
@@ -273,7 +279,7 @@ if features_path.exists() and performance_path.exists():
 
 Latest focused sample: {measured['date']}. Native Chrome {environment['chrome']}, 1440 × 900, medium quality, shadows on and vegetation .6; {environment['cpu']}, {environment['memoryGiB']} GiB RAM, Iris Plus 655 / ANGLE Metal on macOS. The final run followed completion of builds and browser QA.
 
-| Period | Wall FPS (4 s) | Generation ms | Inventory triangles |
+| Period / view | Wall FPS (4 s) | Generation ms | Inventory triangles |
 |---|---:|---:|---:|
 {rows}
 

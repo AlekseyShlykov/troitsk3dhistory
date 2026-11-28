@@ -1128,5 +1128,85 @@
     "status": "13 nodes matched to five selected2025 building footprints",
     "accessed": "2026-11-28",
     "notes": "Exact source node/version/timestamp and per-node history URL in data/raw/osm/entrance-nodes-2025.json. Mapping date is not construction date. Source labels are absent; no entrance numbers are invented."
+  },
+  {
+    "id": "ambulance-2018-report",
+    "title": "Moscow24,29June2018: substation55 operating in Troitsk",
+    "url": "https://www.m24.ru/news/29062018/37117",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Contemporaneous public report; full HTML retained in ignored cache. Main building3storeys; operation since25May2018. Header photograph shows a vehicle and was not used as an architectural reference.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "ambulance-history-2018",
+    "title": "Official Moscow ambulance institutional chronology",
+    "url": "https://www.mos03.ru/history/",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Official public chronology independently records commissioning of substations55/59/31 in2018; no exact opening day inferred from it.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "ambulance-2015-project",
+    "title": "Interfax: official statement about Troitsk ambulance construction",
+    "url": "https://www.interfax-russia.ru/realty/news/v-troicke-nachali-stroit-stanciyu-skoroy-pomoshchi",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Search-index text quotes the head of the new-territories department describing a3-storey building and attached1-storey garage for10vehicles. Direct collected response is a2247-byte challenge page, not the article. Project geometry is not treated as an as-built survey.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "ambulance-photo-2024",
+    "title": "Substation55: east entrance photograph, Viktor Semikin",
+    "url": "https://yandex.com.tr/maps/org/ambulance_and_emergency_medical_care_station_named_after_a_s_puchkov_branch_55/228190706973/gallery/?photos%5Bbusiness%5D=228190706973&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A14033308_2a000001910da6f74ac8fc5f829a22f510e8",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Public image individually viewed. Interface says August2024 (publication, capture date unverified). Light cream panels, brown low infill, green glass, canopy with one broad support and stair. Reference only; no pixels redistributed.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "ambulance-shape-review",
+    "title": "Substation55 public map entrance/roof layout",
+    "url": "https://yandex.com.tr/maps/org/ambulance_and_emergency_medical_care_station_named_after_a_s_puchkov_branch_55/228190706973/?ll=37.2888%2C55.47238&z=19",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Public Show entrances marker viewed at east side. Hybrid roof layout viewed manually; capture date unknown. High southern wing versus lower northern garage interpreted from source geometry/shadow, remains inferred. Street2025 view at37.291038,55.471299 was tree-obscured and does not verify hidden elevations.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "isan-gate-2025",
+    "title": "ISAN gatehouse: Fizicheskaya2025 public panorama",
+    "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297747%2C55.466105&panorama%5Bdirection%5D=172.989037%2C0&panorama%5Bfull%5D=true",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Public2025 view individually inspected: a single low storey behind green fencing, partly tree-obscured. Orange brick piers, pale fascia/window surrounds. No five-storey block. Metric height and hidden faces unmeasured.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "isan-grounds-2023",
+    "title": "ISAN institutional photo album: grounds15June2023",
+    "url": "https://isan.troitsk.ru/institut/fotogalereya/subbotnik-isan-15-iyunya-2023-g.html",
+    "kind": "building reference",
+    "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+    "status": "public reference inspected; limits in notes",
+    "notes": "Album viewed in public browser; gatehouse appears behind the work party, with one storey and flat pale fascia. Exact hidden door/window totals remain unresolved. No image bytes included in the project.",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "parish-school-2019",
+    "title": "New parish school at Solnechnaya1, opening September2019",
+    "url": "https://foma.ru/vladimir-medinskij-otkryl-novoe-zdanie-voskresnoj-shkoly-pri-hrame-troiczka.html",
+    "kind": "dated building report/photo",
+    "license": "Viktor Vasenin/Ministry of Culture photo: reference only; no redistribution",
+    "accessed": "2026-11-28",
+    "status": "Full syndicated report and exterior photo viewed; parish primary search-index corroboration",
+    "notes": "Viktor Vasenin Ministry photograph shows the school south of the church, matching the current rectangle: one high occupied storey above a partly exposed basement, pale walls, brown plinth, three arched windows on the short east face and a shallow hip roof. Full Foma report2September2019 records October2018 start and opening by1September2019; the primary parish article independently matches these dates in the public search index, but now redirects to the homepage: https://www.troitsk-hram.ru/news/otkrytie-i-osvyaschenie-novogo-zdaniya-voskresnoy-/ . The earlier2011 wooden school is a different phase, not this structure. Metric heights, obscured faces/doors and roof dormer remain unmeasured."
   }
 ]

@@ -73,6 +73,15 @@
       "status": "Официальная страница учреждения проверена",
       "use": "Первичный хранитель музейных фотографий и исходных подписей",
       "limits": "Открытый полный цифровой каталог не найден; переписку с музеем не начинали."
+    },
+    {
+      "id": "isan",
+      "name": "ИСАН · юбилейные издания и фотогалерея",
+      "url": "https://isan.troitsk.ru/institut/istoriya/istoriya.html",
+      "period": "Издания1988,1993,2003,2008,2013,2018; фото2022–2023",
+      "status": "Каталог просмотрен; выборочные страницы2003 и альбом2023 открыты",
+      "use": "Первичные материалы института для проверки корпусов, старых ракурсов и окружения",
+      "limits": "Все книги целиком ещё не проверены. Год основания института не является датой строительства каждого корпуса. Фотографии только по ссылкам, без копирования в проект."
     }
   ],
   "references": [
@@ -165,6 +174,48 @@
       "url": "https://pastvu.com/p/1458494",
       "date": "1980 (card range); uploaded 2021-11-20",
       "use": "Stadium1980: worn bare field, simple goal, forest edge, plain fence/posts. Caption notes bath not yet built.",
+      "cameraKnown": false
+    },
+    {
+      "title": "ИСАН · юбилейное издание1988",
+      "url": "https://isan.troitsk.ru/assets/files/pdf/history-20-let.pdf",
+      "date": "1988 — дата издания; даты снимков проверять отдельно",
+      "use": "Архивный источник для дальнейшей проверки; полный фотообзор не выполнен.",
+      "cameraKnown": false
+    },
+    {
+      "title": "ИСАН · юбилейное издание1993",
+      "url": "https://isan.troitsk.ru/assets/files/pdf/history-25-let.pdf",
+      "date": "1993 — дата издания; даты снимков проверять отдельно",
+      "use": "Архивный источник для дальнейшей проверки; полный фотообзор не выполнен.",
+      "cameraKnown": false
+    },
+    {
+      "title": "ИСАН · юбилейное издание2003",
+      "url": "https://isan.troitsk.ru/assets/files/pdf/history-35-let.pdf",
+      "date": "2003 — дата издания; даты снимков проверять отдельно",
+      "use": "Архивный источник для дальнейшей проверки; полный фотообзор не выполнен.",
+      "cameraKnown": false
+    },
+    {
+      "title": "ИСАН · юбилейное издание2008",
+      "url": "https://isan.troitsk.ru/assets/files/pdf/history-40-let.pdf",
+      "date": "2008 — дата издания; даты снимков проверять отдельно",
+      "use": "Архивный источник для дальнейшей проверки; полный фотообзор не выполнен.",
+      "cameraKnown": false
+    },
+    {
+      "title": "ИСАН · юбилейное издание2013",
+      "url": "https://isan.troitsk.ru/assets/files/pdf/2013-isan-45.pdf",
+      "date": "2013 — дата издания; даты снимков проверять отдельно",
+      "use": "Архивный источник для дальнейшей проверки; полный фотообзор не выполнен.",
+      "cameraKnown": false
+    },
+    {
+      "title": "ИСАН · юбилейное издание2018",
+      "url": "https://isan.troitsk.ru/assets/images/other-image/nauchnyie-dostizheniya-isan-50-let.pdf",
+      "date": "2018 — дата издания; даты снимков проверять отдельно",
+      "use": "Архивный источник для дальнейшей проверки; полный фотообзор не выполнен.",
       "cameraKnown": false
     }
   ],
@@ -337,6 +388,45 @@
       "pitch": -0.08,
       "distance": 6,
       "source": "https://yandex.ru/maps/20674/troitsk/?ll=37.300%2C55.474&l=stv%2Csta&z=17"
+    },
+    {
+      "id": "ambulance2025",
+      "title": "Подстанция скорой помощи №55",
+      "year": 2025,
+      "position": [
+        -189.4,
+        403.3
+      ],
+      "yaw": -1.73,
+      "pitch": 0.12,
+      "distance": 7,
+      "source": "https://yandex.com.tr/maps/org/228190706973/gallery/?photos%5Bbusiness%5D=228190706973&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A14033308_2a000001910da6f74ac8fc5f829a22f510e8"
+    },
+    {
+      "id": "parish2025",
+      "title": "Воскресная школа на Солнечной,1",
+      "year": 2025,
+      "position": [
+        -12,
+        -353
+      ],
+      "yaw": -1.57,
+      "pitch": 0.08,
+      "distance": 6,
+      "source": "https://foma.ru/vladimir-medinskij-otkryl-novoe-zdanie-voskresnoj-shkoly-pri-hrame-troiczka.html"
+    },
+    {
+      "id": "isan-gate2025",
+      "title": "Проходная ИСАН",
+      "year": 2025,
+      "position": [
+        359,
+        -304
+      ],
+      "yaw": 3.14,
+      "pitch": 0.03,
+      "distance": 6,
+      "source": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297747%2C55.466105&panorama%5Bdirection%5D=172.989037%2C0&panorama%5Bfull%5D=true"
     }
   ],
   "comparisonNote": "Точки модели — приблизительные наземные ракурсы. Высота/объектив панорамы и камера от третьего лица различаются; точная фотограмметрическая калибровка не заявлена. Для старых кадров точка камеры не установлена."

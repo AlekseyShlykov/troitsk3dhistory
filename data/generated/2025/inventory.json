@@ -1826,15 +1826,18 @@
     "address": "Солнечная улица, 1",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
+      "value": 2019,
+      "confidence": "inferred",
+      "evidence": [
+        "parish-school-2019"
+      ],
+      "note": "New building opened1September2019. The parish school began in2011 in a different small wooden building; that date is not assigned to this footprint."
     },
     "presence": {
-      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-      "confidence": "unknown",
+      "value": "New2018-2019 school building; absent from1985/2005. Earlier small wooden school location is unresolved.",
+      "confidence": "inferred",
       "evidence": [
-        "osm"
+        "parish-school-2019"
       ]
     }
   },
@@ -1843,15 +1846,20 @@
     "address": "улица Академика Черенкова, 4",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
+      "value": 2018,
+      "confidence": "verified",
+      "evidence": [
+        "ambulance-2018-report",
+        "ambulance-history-2018"
+      ],
+      "note": "Operating since25May2018 in the contemporaneous report; official ambulance chronology independently records commissioning in2018. Not an OSM edit date."
     },
     "presence": {
-      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-      "confidence": "unknown",
+      "value": "Modern substation completed2018; absent in1985 and2005.",
+      "confidence": "verified",
       "evidence": [
-        "osm"
+        "ambulance-2018-report",
+        "ambulance-history-2018"
       ]
     }
   },

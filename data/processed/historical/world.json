@@ -14196,14 +14196,22 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "One visible above-ground level in2023 institutional photographs and2025 panorama; older conditional geometry inferred, construction date unknown."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.25,
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "Estimated eave/parapet height; no surveyed dimension."
       },
       "completed": {
         "value": null,
@@ -14226,9 +14234,13 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "Observed orange brick piers and pale fascia; hidden faces remain simplified."
       },
       "presence": {
         "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -14247,7 +14259,93 @@
         "name": "Проходная",
         "old_name": "Проходная ИСАН"
       },
-      "background": false
+      "background": false,
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.85
+          ],
+          "plinth": 0.15,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ]
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3,
+          "floorHeight": 2.85,
+          "balconyEvery": 0,
+          "facadeColor": "#bd7955"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#bd7955",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 1,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": [],
+          "trimColor": "#dcdad0",
+          "frameColor": "#e4e0d7",
+          "blankEdges": [
+            2,
+            3
+          ],
+          "faces": [
+            {
+              "edge": 0,
+              "bays": 1,
+              "windowWidth": 2.6,
+              "rows": [
+                {
+                  "center": 1.55,
+                  "height": 1.4
+                }
+              ]
+            },
+            {
+              "edge": 1,
+              "bays": 1,
+              "windowWidth": 1.8,
+              "rows": [
+                {
+                  "center": 1.55,
+                  "height": 1.4
+                }
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "isan-gate-2025",
+          "isan-grounds-2023"
+        ],
+        "note": "Small flat-roofed gatehouse, observed street/driveway windows only; exact opening totals and other sides are unresolved. Modern finish is not a verified historical finish."
+      }
     },
     {
       "id": "osm-way-161888576",
@@ -17637,7 +17735,7 @@
       "id": "osm-way-899470613",
       "osmId": 899470613,
       "address": "Солнечная улица, 1",
-      "name": null,
+      "name": "Воскресная школа «Лествица»",
       "footprint": [
         [
           -49.693,
@@ -17658,24 +17756,36 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "One tall main storey over a partly exposed basement, not two full residential floors. Count interpreted from the2019 exterior photograph; current meeting directions also describe two levels."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 6.5,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Estimated total including the shallow hipped roof, not a surveyed dimension."
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 2019,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "New building opened1September2019. The parish school began in2011 in a different small wooden building; that date is not assigned to this footprint."
       },
       "started": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 2018,
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Construction reported to start October2018; no exact starting day inferred."
       },
       "demolished": {
         "value": null,
@@ -17688,15 +17798,18 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Pale plaster above a brown stone plinth in the2019 exterior photograph; no photographic texture projection."
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-        "confidence": "unknown",
+        "value": "New2018-2019 school building; absent from1985/2005. Earlier small wooden school location is unresolved.",
+        "confidence": "inferred",
         "evidence": [
-          "osm"
+          "parish-school-2019"
         ]
       },
       "states": [],
@@ -17705,7 +17818,131 @@
         "addr:street": "Солнечная улица",
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "observedPeriods": [
+        2025
+      ],
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            1.65,
+            3.45
+          ],
+          "plinth": 0.1,
+          "roofSlab": 0.2,
+          "technicalHeight": 1.1
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Partly exposed basement and high main level are modelled separately; roof rise is an estimate."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3,
+          "floorHeight": 3.1,
+          "balconyEvery": 0,
+          "facadeColor": "#e2ded2"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e2ded2",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 1,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "finish": "stucco",
+            "color": "#e2ded2",
+            "brickBase": 1.65,
+            "baseColor": "#865e54"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "Original fine stucco over a dark reddish plinth, interpreted from the2019 source photograph. Exact colour and plinth height estimated."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": [],
+          "trimColor": "#d0cfc4",
+          "frameColor": "#644e3e",
+          "blankEdges": [
+            0,
+            3
+          ],
+          "hippedRoof": {
+            "from": 2025,
+            "rise": 1.1,
+            "overhang": 0.3
+          },
+          "faces": [
+            {
+              "edge": 1,
+              "bays": 3,
+              "windowWidth": 1.25,
+              "rows": [
+                {
+                  "center": 3.3,
+                  "height": 1.8,
+                  "archHeight": 0.25
+                },
+                {
+                  "center": 0.85,
+                  "height": 0.7
+                }
+              ]
+            },
+            {
+              "edge": 2,
+              "bays": 6,
+              "windowWidth": 1.25,
+              "rows": [
+                {
+                  "center": 3.3,
+                  "height": 1.8,
+                  "archHeight": 0.25
+                },
+                {
+                  "center": 0.85,
+                  "height": 0.7
+                }
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "parish-school-2019"
+        ],
+        "note": "East short elevation: three high arched windows, small plinth openings and shallow hip roof. South long elevation partly readable; six bays interpreted, not a complete window census. North/west, exact doors/ramp and roof dormer remain simplified."
+      }
     },
     {
       "id": "osm-way-1066977044",
@@ -17764,19 +18001,32 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ],
+        "note": "Reported above-ground main-building floors. The attached garage has one level; metric heights and the internal roof split remain inferred."
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 11.6,
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024",
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ],
+        "note": "Estimated three-storey administrative volume, not a surveyed dimension."
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 2018,
+        "confidence": "verified",
+        "evidence": [
+          "ambulance-2018-report",
+          "ambulance-history-2018"
+        ],
+        "note": "Operating since25May2018 in the contemporaneous report; official ambulance chronology independently records commissioning in2018. Not an OSM edit date."
       },
       "started": {
         "value": null,
@@ -17795,14 +18045,18 @@
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ],
+        "note": "Light composite-panel cladding with brown lower infill and green glazing; load-bearing wall material is not established."
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-        "confidence": "unknown",
+        "value": "Modern substation completed2018; absent in1985 and2005.",
+        "confidence": "verified",
         "evidence": [
-          "osm"
+          "ambulance-2018-report",
+          "ambulance-history-2018"
         ]
       },
       "states": [],
@@ -17813,7 +18067,262 @@
         "building": "yes",
         "name": "Подстанция скорой помощи №55"
       },
-      "background": false
+      "background": false,
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.6,
+            3.6,
+            3.6
+          ],
+          "plinth": 0.48,
+          "roofSlab": 0.32,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ],
+        "note": "Floor pitch/plinth inferred from the photograph, separate from reported floor count."
+      },
+      "observedPeriods": [
+        2025
+      ],
+      "architecture": {
+        "value": {
+          "bayWidth": 3.3,
+          "floorHeight": 3.6,
+          "balconyEvery": 0,
+          "facadeColor": "#e7e3d2"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e7e3d2",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 2,
+          "balconyDepth": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": [],
+          "lowerHeight": 4.1,
+          "trimColor": "#e7e3d2",
+          "frameColor": "#315c53",
+          "blankEdges": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11
+          ],
+          "faces": [
+            {
+              "edge": 9,
+              "bays": 3,
+              "windowWidth": 1.5,
+              "rows": [
+                {
+                  "center": 2.15,
+                  "height": 0.85
+                }
+              ]
+            },
+            {
+              "edge": 10,
+              "bays": 12,
+              "windowWidth": 2.8,
+              "rows": [
+                {
+                  "center": 2.15,
+                  "height": 3.1
+                }
+              ]
+            }
+          ],
+          "panels": [
+            {
+              "edge": 9,
+              "fraction": 0.18,
+              "width": 5,
+              "color": "#82634e"
+            }
+          ],
+          "wings": [
+            {
+              "points": [
+                [
+                  -235.422,
+                  388.026
+                ],
+                [
+                  -198.059,
+                  393.949
+                ],
+                [
+                  -200.463,
+                  409.089
+                ],
+                [
+                  -237.826,
+                  403.166
+                ]
+              ],
+              "height": 11.6,
+              "levels": 3,
+              "facade": {
+                "frameColor": "#315c53",
+                "blankEdges": [
+                  2,
+                  3
+                ],
+                "faces": [
+                  {
+                    "edge": 0,
+                    "bays": 12,
+                    "windowWidth": 2.8,
+                    "rows": [
+                      {
+                        "center": 1.85,
+                        "height": 2.7
+                      },
+                      {
+                        "center": 5.15,
+                        "height": 2.7
+                      }
+                    ]
+                  },
+                  {
+                    "edge": 1,
+                    "bays": 3,
+                    "windowWidth": 2.1,
+                    "rows": [
+                      {
+                        "center": 1.85,
+                        "height": 0.7
+                      },
+                      {
+                        "center": 5.15,
+                        "height": 0.7
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024",
+          "ambulance-shape-review",
+          "ambulance-2015-project"
+        ],
+        "note": "Southern high wing and northern low garage interpreted against the retained2025 OSM outline and current public satellite roof view. Roof split, metre dimensions and hidden elevations are approximate; current satellite capture date is unknown. Photograph publication is August2024, not a verified capture date."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -199.294,
+              401.74
+            ],
+            "normal": [
+              0.987672,
+              0.156538
+            ],
+            "label": "",
+            "side": "east",
+            "noPlate": true,
+            "design": {
+              "kind": "generic",
+              "observedFrom": 2025,
+              "width": 3.8,
+              "depth": 0.05,
+              "doorWidth": 1.8,
+              "landingHeight": 0.6,
+              "landingDepth": 1.8,
+              "steps": 4,
+              "tread": 0.3,
+              "canopy": {
+                "width": 6.2,
+                "depth": 3.2,
+                "thickness": 0.38,
+                "height": 3.2,
+                "cladding": "concrete",
+                "posts": true,
+                "postSides": [
+                  1
+                ],
+                "postWidth": 0.65,
+                "sign": [
+                  {
+                    "text": "СКОРАЯ ПОМОЩЬ",
+                    "color": "#ece8d7",
+                    "textColor": "#ac302b"
+                  }
+                ]
+              },
+              "railings": [
+                -1,
+                1
+              ]
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024",
+          "ambulance-shape-review"
+        ],
+        "note": "East-side public entrance marker and visible shallow entrance/canopy/one rectangular column. Position hand-aligned to selected OSM contour; step count, heights and dimensions estimated. Additional doors and exact ramp geometry remain unreviewed."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "finish": "cladding",
+            "color": "#e7e3d2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "ambulance-photo-2024"
+        ],
+        "note": "Original procedural light cladding and metric panel seams; no panorama pixels. Exact panel joint spacing unmeasured."
+      }
     },
     {
       "id": "osm-way-1067987564",
@@ -55162,6 +55671,34 @@
             "note": "Named street on2002 plan and2005 repair report. Geometry follows surviving corridor, widths estimated."
           }
         ]
+      },
+      {
+        "id": "context-ambulance-approach",
+        "name": "Подход к подстанции скорой помощи №55",
+        "kind": "footway",
+        "surface": "paving_stones",
+        "width": 2.2,
+        "points": [
+          [
+            -199.294,
+            401.74
+          ],
+          [
+            -184.3,
+            404.8
+          ]
+        ],
+        "periods": [
+          {
+            "year": 2025,
+            "confidence": "inferred",
+            "evidence": [
+              "ambulance-photo-2024",
+              "ambulance-shape-review"
+            ],
+            "note": "Visible paved entrance apron and existing mapped circulation. Hand-aligned to the2025 footprint; width/material boundary estimated, modern-only."
+          }
+        ]
       }
     ],
     "removed_ids": [],
@@ -57497,6 +58034,86 @@
       "status": "13 nodes matched to five selected2025 building footprints",
       "accessed": "2026-11-28",
       "notes": "Exact source node/version/timestamp and per-node history URL in data/raw/osm/entrance-nodes-2025.json. Mapping date is not construction date. Source labels are absent; no entrance numbers are invented."
+    },
+    {
+      "id": "ambulance-2018-report",
+      "title": "Moscow24,29June2018: substation55 operating in Troitsk",
+      "url": "https://www.m24.ru/news/29062018/37117",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Contemporaneous public report; full HTML retained in ignored cache. Main building3storeys; operation since25May2018. Header photograph shows a vehicle and was not used as an architectural reference.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "ambulance-history-2018",
+      "title": "Official Moscow ambulance institutional chronology",
+      "url": "https://www.mos03.ru/history/",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Official public chronology independently records commissioning of substations55/59/31 in2018; no exact opening day inferred from it.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "ambulance-2015-project",
+      "title": "Interfax: official statement about Troitsk ambulance construction",
+      "url": "https://www.interfax-russia.ru/realty/news/v-troicke-nachali-stroit-stanciyu-skoroy-pomoshchi",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Search-index text quotes the head of the new-territories department describing a3-storey building and attached1-storey garage for10vehicles. Direct collected response is a2247-byte challenge page, not the article. Project geometry is not treated as an as-built survey.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "ambulance-photo-2024",
+      "title": "Substation55: east entrance photograph, Viktor Semikin",
+      "url": "https://yandex.com.tr/maps/org/ambulance_and_emergency_medical_care_station_named_after_a_s_puchkov_branch_55/228190706973/gallery/?photos%5Bbusiness%5D=228190706973&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A14033308_2a000001910da6f74ac8fc5f829a22f510e8",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Public image individually viewed. Interface says August2024 (publication, capture date unverified). Light cream panels, brown low infill, green glass, canopy with one broad support and stair. Reference only; no pixels redistributed.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "ambulance-shape-review",
+      "title": "Substation55 public map entrance/roof layout",
+      "url": "https://yandex.com.tr/maps/org/ambulance_and_emergency_medical_care_station_named_after_a_s_puchkov_branch_55/228190706973/?ll=37.2888%2C55.47238&z=19",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Public Show entrances marker viewed at east side. Hybrid roof layout viewed manually; capture date unknown. High southern wing versus lower northern garage interpreted from source geometry/shadow, remains inferred. Street2025 view at37.291038,55.471299 was tree-obscured and does not verify hidden elevations.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "isan-gate-2025",
+      "title": "ISAN gatehouse: Fizicheskaya2025 public panorama",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297747%2C55.466105&panorama%5Bdirection%5D=172.989037%2C0&panorama%5Bfull%5D=true",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Public2025 view individually inspected: a single low storey behind green fencing, partly tree-obscured. Orange brick piers, pale fascia/window surrounds. No five-storey block. Metric height and hidden faces unmeasured.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "isan-grounds-2023",
+      "title": "ISAN institutional photo album: grounds15June2023",
+      "url": "https://isan.troitsk.ru/institut/fotogalereya/subbotnik-isan-15-iyunya-2023-g.html",
+      "kind": "building reference",
+      "license": "Reference only; rights remain with publisher/photographer; no imagery redistributed",
+      "status": "public reference inspected; limits in notes",
+      "notes": "Album viewed in public browser; gatehouse appears behind the work party, with one storey and flat pale fascia. Exact hidden door/window totals remain unresolved. No image bytes included in the project.",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": "parish-school-2019",
+      "title": "New parish school at Solnechnaya1, opening September2019",
+      "url": "https://foma.ru/vladimir-medinskij-otkryl-novoe-zdanie-voskresnoj-shkoly-pri-hrame-troiczka.html",
+      "kind": "dated building report/photo",
+      "license": "Viktor Vasenin/Ministry of Culture photo: reference only; no redistribution",
+      "accessed": "2026-11-28",
+      "status": "Full syndicated report and exterior photo viewed; parish primary search-index corroboration",
+      "notes": "Viktor Vasenin Ministry photograph shows the school south of the church, matching the current rectangle: one high occupied storey above a partly exposed basement, pale walls, brown plinth, three arched windows on the short east face and a shallow hip roof. Full Foma report2September2019 records October2018 start and opening by1September2019; the primary parish article independently matches these dates in the public search index, but now redirects to the homepage: https://www.troitsk-hram.ru/news/otkrytie-i-osvyaschenie-novogo-zdaniya-voskresnoy-/ . The earlier2011 wooden school is a different phase, not this structure. Metric heights, obscured faces/doors and roof dormer remain unmeasured."
     }
   ]
 }

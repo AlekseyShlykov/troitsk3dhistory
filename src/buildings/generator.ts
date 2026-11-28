@@ -31,9 +31,9 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   for(let i=0;i<points.length;i++) {
     const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
     const windowLayout=b.facadeWindows?.value.find(f=>year>=f.from&&f.edge===i);
-    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,brickLower:undefined,windowColumns:[],windowWidth:undefined,windowHeight:undefined}:undefined);
+    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,brickLower:undefined,baseColor:undefined,windowColumns:[],windowWidth:undefined,windowHeight:undefined}:undefined);
     if(finish){
-      const surface=finishMaterial(finish.finish,finish.color),brick=finish.brickBase?finishMaterial('brick','#b36d48'):undefined;
+      const surface=finishMaterial(finish.finish,finish.color),brick=finish.brickBase?finishMaterial('brick',finish.baseColor??'#b36d48'):undefined;
       const groups=finishGroups;
       const face=(material:StandardMaterial,y0:number,y1:number)=>{
         if(!groups.has(material))groups.set(material,{p:[],i:[],uv:[]});const g=groups.get(material)!,start=g.p.length/3;

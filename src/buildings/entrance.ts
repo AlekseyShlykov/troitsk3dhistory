@@ -99,7 +99,7 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     box('entry-canopy-soffits',m.trim,off,y+.04,c.depth/2,c.width,.08,c.depth);
     box('entry-canopy-bodies',clad,off,y+c.thickness/2,c.depth/2,c.width-.06,c.thickness-.04,c.depth-.06);
     box('entry-canopy-caps',m.roof,off,y+c.thickness+.03,c.depth/2,c.width+.08,.06,c.depth+.08);
-    if(c.posts)for(const side of [-1,1])batch.add('entry-canopy-columns-'+m.entryGray.name,'cylinder',m.entryGray,at(off+side*(c.width/2-.45),y/2,c.depth-.45),new Vector3(.22,y,.22));
+    if(c.posts)for(const side of c.postSides??[-1,1]){const w=c.postWidth??.22,mat=c.postWidth?wall:m.entryGray;batch.add('entry-canopy-columns-'+mat.name,c.postWidth?'box':'cylinder',mat,at(off+side*(c.width/2-.45),y/2,c.depth-.45),new Vector3(w,y,w));}
     if(c.sign?.length){
       const segment=c.width/c.sign.length;
       for(const [i,part] of c.sign.entries()){
@@ -251,6 +251,6 @@ export function entranceColliders(b:Building,entry:Entrance,year:Year){
     line(design.width/2,r.inner+r.width/2+r.gap/2,r.innerEnd,r.innerEnd);
   }
   const c=design.canopy;
-  if(c?.posts){const off=c.offset??0,y=c.height??design.landingHeight+2.5;for(const side of [-1,1]){const s=off+side*(c.width/2-.45);out.push({polygon:rect(s-.13,s+.13,c.depth-.58,c.depth-.32),bottom,top:bottom+y});}}
+  if(c?.posts){const off=c.offset??0,y=c.height??design.landingHeight+2.5,w=(c.postWidth??.26)/2;for(const side of c.postSides??[-1,1]){const s=off+side*(c.width/2-.45),d=c.depth-.45;out.push({polygon:rect(s-w,s+w,d-w,d+w),bottom,top:bottom+y});}}
   return out;
 }

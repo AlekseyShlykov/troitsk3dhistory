@@ -7,6 +7,8 @@ import type {Building,Year} from '../world/types';
 import type {Batches} from '../environment/batch';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {outwardNormal} from '../world/math';
+import {civicWings} from './civic-profile';
+import {hippedRoofGeometry} from './civic-roof';
 
 /** Visible public-building character, without residential balconies/doors.
  * The data retains the unmeasured dimensions and hidden-elevation limits. */
@@ -44,6 +46,13 @@ export function civicDetails(scene:Scene,b:Building,base:number,height:number,ye
         for(const side of [-1,1]){box('window-surround',frame,f+side*(w+.075)/2/len,y,.075,h+.15);box('window-surround',frame,f,y+side*(h+.075)/2,w+.15,.075);}
         box('glazing',m.balconyGlass,f,y,w,h,.11);
         box('window-mullion',frame,f,y,.055,h,.13);
+        const archHeight='archHeight' in row&&typeof row.archHeight==='number'?row.archHeight:0;
+        if(archHeight){
+          const spring=y+h/2;
+          batch.add('civic-arched-surround-'+frame.name,'arch',frame,at(f,spring,.08),new Vector3(w+.15,archHeight+.075,1),yaw);
+          batch.add('civic-arched-glass','arch',m.balconyGlass,at(f,spring,.115),new Vector3(w,archHeight,1),yaw);
+          box('arched-mullion',frame,f,spring+archHeight/2,.055,archHeight,.14);
+        }
       }
       if(spec.kind==='bathhouse'&&spec.glazedEdges.includes(i)){
         batch.add('civic-bath-transom','arch',m.balconyGlass,at(f,height-1.9,.10),new Vector3(Math.min(len/count-.5,3.2),.75,1),yaw);
@@ -58,16 +67,20 @@ export function civicDetails(scene:Scene,b:Building,base:number,height:number,ye
       for(const f of [.16,.5,.84])batch.add('civic-school-canopy-post','box',m.metal,at(f,1.6,1.4),new Vector3(.1,3.2,.1));
     }
   }
-  const wings=[...(spec.wings??[]),...(spec.upperWing?[{...spec.upperWing,levels:spec.upperWing.levels??4}]:[])];
+  const wings=[...civicWings(b,height,year),...(spec.upperWing?[{...spec.upperWing,levels:spec.upperWing.levels??4,offset:0,upperHeight:spec.upperWing.height,upperLevels:spec.upperWing.levels??4,facade:undefined}]:[])];
   for(const wing of wings){
     const p=wing.points,[a,c,d]=p,w=Math.hypot(c[0]-a[0],c[1]-a[1]),depth=Math.hypot(d[0]-c[0],d[1]-c[1]),x=p.reduce((s,p)=>s+p[0],0)/p.length,z=p.reduce((s,p)=>s+p[1],0)/p.length,yaw=-Math.atan2(c[1]-a[1],c[0]-a[0]);
     // Explicit school wings extend only above the shared lower body. Drawing
     // another complete wall/window stack at the same plane causes z-fighting.
-    const offset=spec.wings?.includes(wing)?height:0,h=wing.height-offset,levels=offset?Math.max(1,Math.round(wing.levels*h/wing.height)):wing.levels;
+    const offset=wing.offset,h=wing.upperHeight,levels=wing.upperLevels;
     batch.add('civic-upper-wing-'+b.id,'box',spec.kind==='fire-station'?m.entryBrick:trim,new Vector3(x,base+offset+h/2,z),new Vector3(w,h,depth),yaw);
-    civicDetails(scene,{...b,footprint:p,floors:{...b.floors,value:levels},civic:{...b.civic!,value:{kind:'centre',from:spec.from,glazedEdges:[],frameColor:spec.frameColor}}},base+offset,h,year,batch,m,meshes);
+    civicDetails(scene,{...b,footprint:p,floors:{...b.floors,value:levels},civic:{...b.civic!,value:{kind:'centre',from:spec.from,glazedEdges:[],frameColor:spec.frameColor,...wing.facade}}},base+offset,h,year,batch,m,meshes);
   }
   if(vault)meshes.push(vaultedHall(scene,b,base,height,batch,m,frame,vault));
+  if(spec.hippedRoof&&year>=spec.hippedRoof.from){
+    const geometry=hippedRoofGeometry(b.footprint,base+height,spec.hippedRoof.rise,spec.hippedRoof.overhang),mesh=new Mesh('civic-hipped-roof-'+b.id,scene),vd=new VertexData(),normals:number[]=[];
+    VertexData.ComputeNormals(geometry.positions,geometry.indices,normals);vd.positions=geometry.positions;vd.indices=geometry.indices;vd.normals=normals;vd.uvs=geometry.uvs;vd.applyToMesh(mesh);mesh.material=m.roof;mesh.isPickable=false;mesh.receiveShadows=true;mesh.freezeWorldMatrix();meshes.push(mesh);
+  }
   if(spec.drillTower){
     const {position:[x,z],height:h}=spec.drillTower;
     batch.add('civic-fire-drill-tower','box',m.entryBrick,new Vector3(x,base+h/2,z),new Vector3(4.5,h,4.5));

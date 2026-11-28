@@ -92,7 +92,15 @@ export function loggiaCladding(scene:Scene) {
 /** Original reference-informed surfaces, with metric UVs; no panorama pixels. */
 export function wallMaterial(scene:Scene,finish:string,base:string) {
   const m=noiseMaterial(scene,'wall-'+finish+'-'+base,base,1,66),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(92);
-  if(finish==='aggregate') {
+  if(finish==='cladding'||finish==='stucco') {
+    // Smooth civic finishes should not inherit the rough concrete grain.
+    c.fillStyle=base;c.fillRect(0,0,256,256);
+    for(let i=0;i<7000;i++){c.fillStyle=r()>.5?'rgba(255,255,255,.025)':'rgba(0,0,0,.018)';c.fillRect(r()*256,r()*256,1,1);}
+    if(finish==='cladding'){
+      c.fillStyle='rgba(72,74,67,.15)';for(let y=0;y<256;y+=32)c.fillRect(0,y,256,1);
+      for(let x=0;x<256;x+=128)c.fillRect(x,0,1,256);
+    }
+  }else if(finish==='aggregate') {
     for(let i=0;i<19000;i++){
       c.fillStyle=['#b5bdc3','#626e7a','#d2d5d3','#8d9aa8'][Math.floor(r()*4)];c.globalAlpha=.3+r()*.3;
       c.fillRect(r()*256,r()*256,.8+r()*1.2,.8+r()*1.2);

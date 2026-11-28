@@ -12,7 +12,7 @@ export interface CrossSection {lift?:number;kerbSides?:('left'|'right')[];kerbWi
 export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];crossSection?:CrossSection}
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
   /** Explicit observed canopy; replaces the default porch slab. `siding` is the ribbed grey cladding, `posts` adds front columns. */
-  canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;sign?:{text:string;color:string;textColor:string}[]};
+  canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;postSides?:number[];postWidth?:number;sign?:{text:string;color:string;textColor:string}[]};
   /** Closed brick vestibule in front of the door; its front face carries the door at `offset` along the facade. */
   vestibule?:{width:number;depth:number;height:number;offset?:number;clerestory?:boolean};
   /** Ramp running along the facade from the landing (`side` ±1), optionally with a brick parapet. */
@@ -30,15 +30,16 @@ export interface CivicSpec {
   kind:'bookshop'|'centre'|'school-art'|'kindergarten'|'fire-station'|'bathhouse'|'vaulted-mall'|'school';
   from:number;glazedEdges:number[];lowerHeight?:number;
   bayWidth?:number;frameColor?:string;trimColor?:string;blankEdges?:number[];historicTrimColor?:string;historicBefore?:number;
-  rows?:{center:number;height:number}[];
+  rows?:{center:number;height:number;archHeight?:number}[];
+  hippedRoof?:{from:number;rise:number;overhang:number};
   verticalGlazing?:{edge:number;fraction:number;width:number}[];
   panels?:{edge:number;fraction:number;width:number;color:string}[];
   upperRotunda?:{position:Point;radius:number;height:number};
   upperWing?:{points:Point[];height:number;levels?:number};
-  wings?:{points:Point[];height:number;levels:number}[];
+  wings?:{points:Point[];height:number;levels:number;facade?:Pick<CivicSpec,'frameColor'|'trimColor'|'glazedEdges'|'blankEdges'|'rows'|'faces'|'bayWidth'>}[];
   drillTower?:{position:Point;height:number};
   vault?:{edge:number;rise:number;bow:number;from:number};
-  faces?:{edge:number;bays:number;windowWidth?:number;rows?:{center:number;height:number}[]}[];
+  faces?:{edge:number;bays:number;windowWidth?:number;rows?:{center:number;height:number;archHeight?:number}[]}[];
 }
 export interface Building {
   id: string; osmId: number; address: string; name?: string; footprint: Point[];
@@ -55,7 +56,7 @@ export interface Building {
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
   facadeWindows?:Attribute<{from:number;edge:number;columns:{fraction:number;width:number;height:number;offsets:number[];skipGroundLow?:boolean}[]}[]>;
-  wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal'|'mosaic';color:string;windowColumns?:number[];windowWidth?:number;windowHeight?:number;brickBase?:number;brickLower?:number}[]>;
+  wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal'|'mosaic'|'cladding'|'stucco';color:string;windowColumns?:number[];windowWidth?:number;windowHeight?:number;brickBase?:number;brickLower?:number;baseColor?:string}[]>;
   lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
   civic?:Attribute<CivicSpec>;
   towerDetail?:Attribute<TowerDetail>;

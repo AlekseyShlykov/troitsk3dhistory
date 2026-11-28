@@ -31,7 +31,7 @@ export class Batches {
       }
       // Thin facade strips retain lighting and cast shadows onto walls/ground;
       // avoid unstable self-shadow comparison on their shallow coplanar faces.
-      mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=!/^(loggia-|balcony-|building-|blank-gable|entry-|utility-|observed-transformer-|civic-glazing|civic-window|bookshop-exterior-stair)/.test(key);
+      mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=!/^(loggia-|balcony-|building-|blank-gable|entry-|utility-|observed-transformer-|civic-(glazing|window|arched-|colour-cladding|roof-fascia)|bookshop-exterior-stair)/.test(key);
       entry={mesh,matrices:[]};this.entries.set(key,entry);this.meshes.push(mesh);
     }
     if(kind==='arch')mat.backFaceCulling=false;

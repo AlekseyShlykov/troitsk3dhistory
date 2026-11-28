@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-28",
+  "imageryRedistributed": false,
+  "buildings": [
+    {
+      "building": "osm-way-1066977044",
+      "sourceIds": [
+        "ambulance-2018-report",
+        "ambulance-history-2018",
+        "ambulance-2015-project",
+        "ambulance-photo-2024",
+        "ambulance-shape-review"
+      ],
+      "observed": {
+        "mainFloors": 3,
+        "garageFloors": 1,
+        "completedYear": 2018,
+        "entranceSide": "east"
+      },
+      "estimated": {
+        "mainHeightMetres": 11.6,
+        "garageHeightMetres": 4.1,
+        "steps": 4,
+        "landingRiseMetres": 0.6
+      },
+      "limits": [
+        "Satellite capture date unknown; high/low split approximate.",
+        "Photograph publication August2024 is not proof of capture date.",
+        "Hidden walls, garage doors, full opening totals and precise ramp geometry unreviewed.",
+        "2020 NEWS.ru report contains unidentified brick-door context; rejected for facade assignment without geolocation."
+      ]
+    },
+    {
+      "building": "osm-way-161888574",
+      "sourceIds": [
+        "isan-gate-2025",
+        "isan-grounds-2023"
+      ],
+      "observed": {
+        "floors": 1,
+        "roof": "flat"
+      },
+      "estimated": {
+        "heightMetres": 3.25
+      },
+      "limits": [
+        "Only street/driveway elevations partly readable.",
+        "Construction year unknown; original baseline presence uncertainty retained.",
+        "Current finish applies2025 only; no exact historic porch claim."
+      ]
+    },
+    {
+      "building": "osm-way-899470613",
+      "sourceIds": [
+        "parish-school-2019"
+      ],
+      "observed": {
+        "mainAboveGroundLevels": 1,
+        "exposedBasement": true,
+        "startedYear": 2018,
+        "openedYear": 2019,
+        "roof": "shallow hip"
+      },
+      "estimated": {
+        "totalHeightMetres": 6.5,
+        "roofRiseMetres": 1.1
+      },
+      "limits": [
+        "Metric height, hidden north/west faces and full opening totals unmeasured.",
+        "Earlier2011 wooden school is not this building; its location is unresolved.",
+        "Primary parish article now redirects; original text is still indexed and matches the independently read syndicated Ministry report/photo."
+      ]
+    }
+  ],
+  "unresolvedCampus": {
+    "buildings": [
+      "osm-way-161888573",
+      "osm-way-161888576",
+      "osm-way-161888578",
+      "osm-way-161888581"
+    ],
+    "note": "Front photo2013 and slide2018 show a low/high institute ensemble, but old/new OSM-wing correspondence and exact floor totals are not safely resolved. Third-floor tender room is a lead, not proof of which source volume. Five-floor fallbacks remain explicitly procedural pending a matched plan/all-side view."
+  },
+  "archiveCatalogue": {
+    "url": "https://isan.troitsk.ru/institut/istoriya/istoriya.html",
+    "bookletYears": [
+      1988,
+      1993,
+      2003,
+      2008,
+      2013,
+      2018
+    ],
+    "status": "Catalogue links read; selected2003 pages1/4/6/131 opened, not a complete photographic survey."
+  }
+}
