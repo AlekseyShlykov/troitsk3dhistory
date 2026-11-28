@@ -958,5 +958,95 @@
     "status": "Reviewed",
     "accessed": "2026-11-28",
     "notes": "Completion 2004,17 levels,2 staircase sections. Metric height inferred."
+  },
+  {
+    "id": "yubileynaya-panorama-2025",
+    "title": "Yandex2025 · Yubileynaya frontage and second bookshop plaza survey",
+    "url": "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true",
+    "kind": "panorama reference",
+    "license": "reference only; no pixels redistributed",
+    "status": "18 displayed2025 viewpoints visually inspected",
+    "accessed": "2026-11-28",
+    "notes": "Per-building viewpoints/occlusion in yubileynaya-review.json. Heights, window layouts and hidden rear fences inferred; not a complete all-side survey."
+  },
+  {
+    "id": "yubileynaya-osm-2025",
+    "title": "Official OSM · additional frontage, sports and barrier versions at2025-12-31",
+    "url": "https://www.openstreetmap.org/copyright",
+    "kind": "geography",
+    "license": "ODbL-1.0",
+    "status": "downloaded; surviving IDs resolved to cutoff",
+    "accessed": "2026-11-28",
+    "notes": "119 elements, raw discovery and selected versions retained separately. Edit dates not construction dates; deleted/unmapped objects not recovered."
+  },
+  {
+    "id": "troitsk-baths-operator",
+    "title": "Troitskie Bani · operator facade and address October14",
+    "url": "https://troitskiebani.ru/kak-dobratsya/",
+    "kind": "operator photo reference",
+    "license": "reference only; no source image redistributed",
+    "status": "official facade photo visually inspected",
+    "accessed": "2026-11-28",
+    "notes": "https://troitskiebani.ru/img/fasad.jpg shows tall brick facade, two rectangular window tiers, arched transoms, central doors, steps and rails. Capture date unknown; matches2025 panorama form. OSM1-level tag conflicts."
+  },
+  {
+    "id": "sportivnaya-renovation",
+    "title": "Mosrenstroy · Sportivnaya renovation site",
+    "url": "https://www.gk-mrs.ru/objects/project.php?id=sportivnaya",
+    "kind": "developer project record",
+    "license": "reference only",
+    "status": "primary project page inspected",
+    "accessed": "2026-11-28",
+    "notes": "Two blocks, each11 above-ground floors, listed commissioningQ3/2025. Site replaces old1/3/5. Street-number correspondence/wing dimensions inferred with2025 panorama; old1967 five-floor passport not assigned to current block."
+  },
+  {
+    "id": "october4-panoramas-2025",
+    "title": "Октябрьский 4 · все четыре стороны, панорамы Яндекс 2025",
+    "url": "https://yandex.ru/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.291903%2C55.471577&panorama%5Bdirection%5D=125%2C8",
+    "notes": "Nine viewpoints around the tower reviewed 2026-11-28 (street, parking, courtyard, north drive): five-bay loggia bands with ribbed parapets, raised clinic entrance with broad stair/canopy/ramp, courtyard подъезд 1 brick vestibule under a grey-clad canopy, stepped mosaic ends over a two-tone brick base, blue laboratory annex, brick ramp door, round-opening notch porch, shop porch and brick drive walls. Details in data/processed/evidence/october4-review.json. Dimensions estimated; 2025 only.",
+    "kind": "panorama / aerial reference",
+    "license": "Reference viewing only; no source pixels redistributed",
+    "status": "inspected",
+    "accessed": "2026-11-28"
+  },
+  {
+    "id": "yandex-entry-map-2026",
+    "title": "Yandex public map numbered entrances",
+    "url": "https://yandex.ru/maps/20674/troitsk/?ll=37.297%2C55.470&z=19&l=map",
+    "kind": "public photographic/map reference",
+    "license": "Reference facts/links only; image rights remain with original holders",
+    "status": "Reviewed with explicit uncertainty",
+    "accessed": "2026-11-28",
+    "notes": "Numbered entry markers individually read in the public map; see entrance-map-review.json. Only facade side/count corroborated; fractions hand-aligned to independent OSM footprint, not surveyed coordinates."
+  },
+  {
+    "id": "user-entrance-continuity-2026",
+    "title": "User: entrance locations are unchanged across eras",
+    "url": "https://pastvu.com/",
+    "kind": "reference / testimony",
+    "license": "Reference facts/links only; image rights remain with original holders",
+    "status": "Reviewed with explicit uncertainty",
+    "accessed": "2026-11-28",
+    "notes": "Explicit user instruction28Nov2026: reuse verified current entrance positions whenever a building exists in1985/2005/2025. This is testimony/continuity inference, not a measured dated photograph."
+  },
+  {
+    "id": "user-12-storey-series-2026",
+    "title": "User: common entrance assembly for12-storey houses",
+    "url": "https://pastvu.com/",
+    "kind": "reference / testimony",
+    "license": "Reference facts/links only; image rights remain with original holders",
+    "status": "Reviewed with explicit uncertainty",
+    "accessed": "2026-11-28",
+    "notes": "User identifies all12-storey blocks as the same series. Reuse common white vestibule/canopy/service chamber assembly; surveyed metric dimensions and a formal series designation remain unverified."
+  },
+  {
+    "id": "pastvu-review-2026",
+    "title": "PastVu dated Troitsk photo comparison",
+    "url": "https://pastvu.com/?g=55.4715,37.2988&z=16",
+    "kind": "public photographic/map reference",
+    "license": "Reference facts/links only; image rights remain with original holders",
+    "status": "Reviewed with explicit uncertainty",
+    "accessed": "2026-11-28",
+    "notes": "758 geotagged discovery cards;8 individually viewed previews with full date ranges, upload dates, authors and limits. Historic school presence, bath by2000,1980 stadium and1984/1998-2000 plaza. See pastvu-review.json; no source pixels distributed."
   }
 ]

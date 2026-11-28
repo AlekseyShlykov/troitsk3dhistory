@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {photoStore} from './photos.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
@@ -6,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export function createCommentsServer({database=resolve(root,'.local/comments.sqlite'),origins=['http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:4173','http://localhost:4173'],postLimit=15,trustProxy=false}={}) {
+export function createCommentsServer({database=resolve(root,'.local/comments.sqlite'),origins=['http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:4173','http://localhost:4173'],postLimit=15,trustProxy=false,photoQuotaBytes,photoUploadLimit}={}) {
   if(database!==':memory:')mkdirSync(dirname(database),{recursive:true,mode:0o700});
   const db=new DatabaseSync(database);db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
   db.exec(`CREATE TABLE IF NOT EXISTS comments (
@@ -14,6 +15,7 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
     place_id TEXT NOT NULL,author TEXT NOT NULL,body TEXT NOT NULL,year INTEGER NOT NULL,created_at TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS comments_place_sequence ON comments(place_id,sequence);`);
   const world=JSON.parse(readFileSync(resolve(root,'public/data/world.json'),'utf8'));
+  const photos=photoStore(db,world,{quotaBytes:photoQuotaBytes,uploadLimit:photoUploadLimit});
   const buildings=new Set(world.buildings.map(b=>'building:'+b.id)),rates=new Map();
   const allowed=new Set(origins),row=r=>({id:r.id,placeId:r.place_id,author:r.author,body:r.body,year:r.year,createdAt:r.created_at,sequence:r.sequence});
   function validPlace(id) {
@@ -27,7 +29,7 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
   const send=(res,status,data,headers={})=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers});res.end(JSON.stringify(data));};
   const server=http.createServer(async(req,res)=>{
     const origin=req.headers.origin;
-    if(origin&&!allowed.has(origin)){send(res,403,{error:'Этот адрес сайта не подключён к общим комментариям.'});return;}
+    if(origin&&!allowed.has(origin)){send(res,403,{error:'Этот адрес сайта не подключён к серверу проекта.'});return;}
     if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');}
     if(req.method==='OPTIONS'){
       if(!origin){send(res,403,{error:'Origin required'});return;}
@@ -35,8 +37,9 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
     }
     const url=new URL(req.url,'http://localhost');
     if(url.pathname==='/api/comments/health'&&req.method==='GET'){send(res,200,{ok:true});return;}
-    if(url.pathname!=='/api/comments'){send(res,404,{error:'Not found'});return;}
     try {
+      if(await photos(req,res,url,send,trustProxy?String(req.headers['x-forwarded-for']??req.socket.remoteAddress).split(',')[0].trim():req.socket.remoteAddress))return;
+      if(url.pathname!=='/api/comments'){send(res,404,{error:'Not found'});return;}
       if(req.method==='GET') {
         const placeId=url.searchParams.get('place'),before=Number(url.searchParams.get('before')??Number.MAX_SAFE_INTEGER);
         if(!validPlace(placeId)||!Number.isSafeInteger(before)||before<1){send(res,400,{error:'Неизвестная локация.'});return;}
@@ -69,9 +72,9 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
       db.prepare('INSERT INTO comments(id,request_id,place_id,author,body,year,created_at) VALUES(?,?,?,?,?,?,?)').run(id,requestId,placeId,author,body,year,createdAt);
       send(res,201,{comment:row(db.prepare('SELECT * FROM comments WHERE id=?').get(id))});
 
-    }catch(error){console.error('Comments API:',error.message);if(!res.headersSent)send(res,500,{error:'Сервер не смог сохранить комментарий. Текст можно отправить повторно.'});else res.end();}
+    }catch(error){console.error('Comments API:',error.message);if(!res.headersSent)send(res,500,{error:'Сервер не смог сохранить данные. Отправку можно повторить.'});else res.end();}
   });
-  server.requestTimeout=15000;server.headersTimeout=10000;server.maxHeadersCount=40;
+  server.requestTimeout=60000;server.headersTimeout=10000;server.maxHeadersCount=40;
   server.on('close',()=>db.close());return server;
 }
 

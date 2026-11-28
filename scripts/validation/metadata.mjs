@@ -18,7 +18,7 @@ try {
  check('Manual pavilion explains missing historical-period coverage',(await info.textContent()).includes('Показано только для 2025'));
  await page.locator('#building-search').fill('Солнечная улица, 10');await page.locator('#inventory button').click();
  check('OSM tower keeps its actual footprint link',await info.locator('a[href="https://www.openstreetmap.org/way/44104622"]').count()===1);
- await page.goto(base);await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);
+ await page.goto(base);await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
  check('Final production game starts without runtime errors',result.errors.length===0);
  result.success=true;
 } finally {if(browser)await browser.close();server.kill('SIGTERM');await fs.writeFile('reports/metadata-results.json',JSON.stringify(result,null,2));console.log(result);}

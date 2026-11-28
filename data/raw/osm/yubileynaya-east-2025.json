@@ -1,0 +1,42 @@
+{
+  "osmSnapshotDate": "2025-12-31T23:59:59Z",
+  "license": "ODbL-1.0",
+  "source": "data/raw/osm/expansion-current.osm",
+  "note": "Existing source way and nodes all predate2025 cutoff. Sportivnaya3 modern block; chronology interpreted separately.",
+  "elements": [
+    {
+      "type": "way",
+      "id": 44104681,
+      "version": 8,
+      "timestamp": "2025-11-08T05:41:42Z",
+      "tags": {
+        "addr:housenumber": "3",
+        "addr:street": "Спортивная улица",
+        "building": "apartments"
+      },
+      "geometry": [
+        {
+          "lon": 37.3061535,
+          "lat": 55.4738273
+        },
+        {
+          "lon": 37.3059836,
+          "lat": 55.4737157
+        },
+        {
+          "lon": 37.3054736,
+          "lat": 55.4739653
+        },
+        {
+          "lon": 37.3056434,
+          "lat": 55.4740768
+        },
+        {
+          "lon": 37.3061535,
+          "lat": 55.4738273
+        }
+      ],
+      "evidence": "osm-versions-2025"
+    }
+  ]
+}

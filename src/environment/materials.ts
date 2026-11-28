@@ -101,6 +101,17 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
   }else if(finish==='brick'){
     c.fillStyle='rgba(213,189,157,.65)';
     for(let row=0;row<24;row++){const y=row*256/24;c.fillRect(0,y,256,1);for(let x=-32;x<256;x+=32)c.fillRect(x+(row%2)*16,y,1,256/24);}
+  }else if(finish==='mosaic'){
+    // Original authored small-tile ceramic mosaic: pale/blue speckle with
+    // beige panel joints, interpreted from 2025 public views; no source pixels.
+    const tones=['#eef1f2','#e2e8ec','#d3dbe2','#bfcad5','#9fb0c3','#7487a0','#4f6380','#334562','#f6f5ef'],weights=[.26,.2,.14,.1,.07,.06,.05,.03,.09];
+    c.fillStyle='#d6dce0';c.fillRect(0,0,256,256);
+    for(let y=0;y<256;y+=2.56)for(let x=0;x<256;x+=2.56){
+      let pick=r(),k=0;while(k<weights.length-1&&pick>weights[k]){pick-=weights[k];k++;}
+      c.fillStyle=tones[k];c.fillRect(x,y,2.1,2.1);
+    }
+    c.fillStyle='rgba(196,182,150,.9)';c.fillRect(0,0,256,3);c.fillRect(0,0,3,256);
+    c.fillStyle='rgba(120,110,90,.35)';c.fillRect(0,3,256,1);c.fillRect(3,0,1,256);
   }else if(finish==='metal'){
     for(let x=0;x<256;x+=8){c.fillStyle='rgba(30,35,34,.18)';c.fillRect(x,0,1,256);c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+2,0,1,256);}
   }else {
@@ -165,4 +176,31 @@ export function leafSpray(scene:Scene,variant:number) {
     ctx.fillStyle=colors[Math.floor(random()*colors.length)];ctx.beginPath();ctx.ellipse(x,y,3+random()*4,1.7+random()*2,random()*Math.PI,0,Math.PI*2);ctx.fill();
   }
   tex.hasAlpha=true;tex.update(false);m.diffuseTexture=tex;m.useAlphaFromDiffuseTexture=true;m.transparencyMode=StandardMaterial.MATERIAL_ALPHATEST;m.alphaCutOff=.4;m.backFaceCulling=false;return m;
+}
+
+/** Teal shopfront glazing with white diagonal (diamond) mullions. One texture
+ * tile is one 2.4 m bay; authored from 2025 public views, no source pixels. */
+export function latticeGlazing(scene:Scene){
+  const m=material(scene,'lattice-shopfront-glazing','#ffffff'),t=new DynamicTexture('lattice-shopfront',256,scene,true),c=t.getContext() as CanvasRenderingContext2D;
+  const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#4f8f96');g.addColorStop(1,'#2f6c74');c.fillStyle=g;c.fillRect(0,0,256,256);
+  c.fillStyle='rgba(222,236,232,.28)';c.beginPath();c.moveTo(128,20);c.lineTo(236,128);c.lineTo(128,236);c.lineTo(20,128);c.closePath();c.fill();
+  c.strokeStyle='#e9ece6';c.lineWidth=7;c.beginPath();c.moveTo(0,0);c.lineTo(256,256);c.moveTo(256,0);c.lineTo(0,256);c.stroke();
+  c.lineWidth=10;c.strokeRect(0,0,256,256);
+  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.update(false);m.diffuseTexture=t;m.specularColor.set(.25,.25,.25);return m;
+}
+/** Painted circles on a low annex plinth (original authored pattern). */
+export function muralMaterial(scene:Scene){
+  const m=material(scene,'painted-mural-plinth','#ffffff'),t=new DynamicTexture('painted-mural',256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(404);
+  c.fillStyle='#c98f63';c.fillRect(0,0,256,256);
+  const colors=['#d9473e','#3a78b5','#e9c650','#5ba06b','#f0ede0','#8e4fa0','#e48a3a'];
+  for(let i=0;i<46;i++){const x=r()*256,y=r()*256,rad=10+r()*26;for(let k=4;k>0;k--){c.fillStyle=colors[Math.floor(r()*colors.length)];c.beginPath();c.arc(x,y,rad*k/4,0,Math.PI*2);c.fill();}}
+  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.update(false);m.diffuseTexture=t;return m;
+}
+/** Original sign plate texture; generic wording only (no logos reproduced). */
+export function signMaterial(scene:Scene,name:string,text:string,background:string,foreground:string){
+  const m=material(scene,'sign-'+name,'#ffffff'),t=new DynamicTexture('sign-text-'+name,{width:512,height:128},scene,true),c=t.getContext() as CanvasRenderingContext2D;
+  c.fillStyle=background;c.fillRect(0,0,512,128);c.fillStyle=foreground;c.textAlign='center';c.textBaseline='middle';
+  let size=64;c.font=`bold ${size}px sans-serif`;while(c.measureText(text).width>470&&size>20){size-=4;c.font=`bold ${size}px sans-serif`;}
+  // Rotated sign planes sample this canvas upside down, so draw it inverted.
+  c.save();c.translate(0,128);c.scale(1,-1);c.fillText(text,256,68);c.restore();t.update(false);m.diffuseTexture=t;m.emissiveColor=color('#3a3a3a');return m;
 }

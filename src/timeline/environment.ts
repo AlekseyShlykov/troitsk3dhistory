@@ -11,3 +11,8 @@ export const landAt=(data:WorldData,year:Year):Land[]=>supportedIn(data.land,yea
 export const spacesAt=(data:WorldData,year:Year)=>(data.environment?.spaces??[]).filter(s=>year>=s.from&&year<=s.to);
 export const landmarksAt=(data:WorldData,year:Year)=>(data.environment?.landmarks??[]).filter(s=>year>=s.from&&year<=s.to);
 export const courtsAt=(data:WorldData,year:Year)=>(data.environment?.courts??[]).filter(s=>year>=s.from&&year<=s.to);
+
+export const fencesAt=(data:WorldData,year:Year)=>(data.environment?.fences??[]).filter(s=>year>=s.from&&year<=s.to);
+export const sportsAt=(data:WorldData,year:Year)=>(data.environment?.sports??[]).filter(s=>year>=s.from&&year<=s.to);
+
+export const terrainCutsAt=(data:WorldData,year:Year)=>(data.environment?.terrainCuts??[]).filter(c=>year>=c.from&&year<=c.to);

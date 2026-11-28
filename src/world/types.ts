@@ -3,19 +3,42 @@ export type Confidence = 'verified' | 'inferred' | 'procedural' | 'unknown';
 export type Point = [number, number];
 export interface Attribute<T> { value: T; confidence: Confidence; evidence: string[]; note?: string }
 export interface Elevation {
-  name?:string;license?:string;
+  name?:string;license?:string;conditioning?:{gaussianSigmaMetres:number};
   source:string;url:string;sourceResolutionMetres:number;verticalDatum:string;
   x0:number;z0:number;step:number;columns:number;rows:number;reference:number;min:number;max:number;heights:number[];
 }
 export interface PeriodEvidence {year:Year;confidence:Confidence;evidence:string[];note?:string}
 export interface CrossSection {lift?:number;kerbSides?:('left'|'right')[];kerbWidth?:number;kerbLift?:number}
 export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];crossSection?:CrossSection}
-export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number}}
-export interface Entrance {position:Point;normal:Point;label:string;design?:EntranceDesign;side?:string}
+export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
+  /** Explicit observed canopy; replaces the default porch slab. `siding` is the ribbed grey cladding, `posts` adds front columns. */
+  canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;sign?:{text:string;color:string;textColor:string}[]};
+  /** Closed brick vestibule in front of the door; its front face carries the door at `offset` along the facade. */
+  vestibule?:{width:number;depth:number;height:number;offset?:number;clerestory?:boolean};
+  /** Ramp running along the facade from the landing (`side` ±1), optionally with a brick parapet. */
+  sideRamp?:{side:number;length:number;width:number;gap?:number;brick?:boolean};
+  brickCheeks?:number[];railings?:number[];
+  /** Two-run switchback ramp beside the stair (side ±1): outer run rises from outerEnd to a turn platform at d0, inner run continues up to innerEnd beside the landing. */
+  returnRamp?:{side:number;inner:number;width:number;gap:number;d0:number;turn:number;outerEnd:number;innerEnd:number}}
+export interface Entrance {position:Point;normal:Point;label:string;design?:EntranceDesign;side?:string;noPlate?:boolean}
 export type HistoricalDate = number | { earliest?: number; latest?: number; approximate?: number } | null;
 export interface HistoricalState {
   from: number; to?: number; stage?: 'construction' | 'complete' | 'demolished';
   geometry?: Point[]; facade?: string; function?: string; confidence: Confidence; evidence: string[];
+}
+export interface CivicSpec {
+  kind:'bookshop'|'centre'|'school-art'|'kindergarten'|'fire-station'|'bathhouse'|'vaulted-mall'|'school';
+  from:number;glazedEdges:number[];lowerHeight?:number;
+  bayWidth?:number;frameColor?:string;trimColor?:string;blankEdges?:number[];historicTrimColor?:string;historicBefore?:number;
+  rows?:{center:number;height:number}[];
+  verticalGlazing?:{edge:number;fraction:number;width:number}[];
+  panels?:{edge:number;fraction:number;width:number;color:string}[];
+  upperRotunda?:{position:Point;radius:number;height:number};
+  upperWing?:{points:Point[];height:number;levels?:number};
+  wings?:{points:Point[];height:number;levels:number}[];
+  drillTower?:{position:Point;height:number};
+  vault?:{edge:number;rise:number;bow:number;from:number};
+  faces?:{edge:number;bays:number;windowWidth?:number;rows?:{center:number;height:number}[]}[];
 }
 export interface Building {
   id: string; osmId: number; address: string; name?: string; footprint: Point[];
@@ -32,9 +55,22 @@ export interface Building {
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
   facadeWindows?:Attribute<{from:number;edge:number;columns:{fraction:number;width:number;height:number;offsets:number[];skipGroundLow?:boolean}[]}[]>;
-  wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal';color:string;windowColumns?:number[];brickBase?:number}[]>;
+  wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal'|'mosaic';color:string;windowColumns?:number[];windowWidth?:number;windowHeight?:number;brickBase?:number;brickLower?:number}[]>;
   lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
-  civic?:Attribute<{kind:'bookshop'|'centre'|'school-art'|'kindergarten'|'fire-station';from:number;glazedEdges:number[];lowerHeight?:number;upperRotunda?:{position:Point;radius:number;height:number};upperWing?:{points:Point[];height:number};drillTower?:{position:Point;height:number}}>;
+  civic?:Attribute<CivicSpec>;
+  towerDetail?:Attribute<TowerDetail>;
+}
+/** Address-specific observed tower details. Fractions run along footprint edge i
+ * from point i to point i+1; heights are metres above the building base. */
+export interface TowerDetail {
+  from:number;
+  loggias?:{edges:number[];bays:number;openShare?:number;woodShare?:number};
+  groundFloors?:{edge:number;start:number;end:number;kind:'lattice'|'windows'|'service-door';sill:number;height:number;count?:number;grilles?:boolean}[];
+  plinths?:{edge:number;start?:number;end?:number;height:number;color:string}[];
+  annexes?:{edge:number;start:number;end:number;depth:number;height:number;roofRise:number;overhang?:number;wallColor:string;roofColor:string;muralBase?:boolean}[];
+  /** Height is above the original (uncut) ground; walls reach down to any cut. `ledge` adds a low step on the left (+1) or right (-1) of travel. */
+  siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
+  roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
 export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving';lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns';position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
@@ -48,20 +84,32 @@ export interface BusStop {
   id:string;name:string;position:Point;platformPoint:Point;yaw:number;width:number;depth:number;height:number;
   platformWidth:number;platformDepth:number;platformOffset?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string;
 }
+export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
+export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface WorldData {
   meta: { name: string; streetName:string; origin: { lat: number; lon: number }; bounds: [number, number, number, number];
     spawn: Point; heading: number; osmSnapshot: string; seed: number; limitations: string[];playableAreas?:Point[][];vegetationBounds?:[number,number,number,number] };
   buildings: Building[]; roads: Road[]; land: Land[]; evidence: Evidence[];
   environment?: {
+    fences?:Fence[];sports?:SportsArea[];
     spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
     trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
-    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground';position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
+    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     courts?: {id:string;name:string;points:Point[];from:Year;to:Year;style?:'wood-low'|'modern';boardHeight?:number;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
+    terrainCuts?:TerrainCut[];
   };
 }
 export interface Settings {
   sensitivity: number; distance: number; quality: 'low' | 'medium' | 'high';
   renderDistance: number; shadows: boolean; vegetation: number; volume: number;
 }
+
+/** Local, evidenced earthwork below the coarse DEM (e.g. a walled drive cut).
+ * Each corridor lowers ground by its interpolated depth within halfWidth and
+ * fades over `blend` metres, except along hard (retaining-wall) arc ranges.
+ * Exclusion polygons keep their original ground. */
+export interface TerrainCut {id:string;from:Year;to:Year;
+  corridors:{points:Point[];depths:number[];halfWidth:number;blend:number;hard?:{side:number;start:number;end:number;fade?:number}[]}[];
+  exclusions?:Point[][];confidence:Confidence;evidence:string[];note:string}

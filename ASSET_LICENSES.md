@@ -78,3 +78,19 @@ MNIITEP2011 standard-solutions catalogue, printed45/PDF39, II-57 section: refere
 - Original *Architecture of the USSR*3/1985 bookshop plan/photo,1988 DetskiyMir journal, architect Lotov interview and2Aug2005 TrV671: reference viewing and linked factual interpretation only. [Bookshop sheet](https://ktogorod.ru/knizhnik), [architect](https://ktogorod.ru/view-lotov), [TrV671](https://trv.trovant.ru/arhiv/671/trv-671.pdf). No copyrighted scans included; metre geometry/old finishes remain inferred.
 -2024/2025 Yandex panorama observations: references only, no panorama tiles/textures, screenshots or photogrammetry distributed. Exact points/displayed years/occlusions in `expansion-review.json`. Modeled brick surfaces, paving, circle screen, stairs, civic subvolumes and monuments are original simplified geometry/materials, not photographic scans.
 - Extended terrain/woodland reuse the existing attributed FABDEM CC BY-NC-SA4.0 and Landsat public-domain source crops. Apron corrections and conservative woodland masks are uncertain derivatives, retaining sources and deterministic parameters. No restricted Google Earth imagery used for geometry.
+
+## 2025 Yubileynaya/plaza interpretation
+
+Additional official OSM raw/selected versions are ODbL1.0; source URLs/selected cutoff remain in `data/raw/osm/`. Eighteen Yandex2025 views and the bath operator facade photograph were viewed as research references; no source pixels are included. The arched transoms, bowed glazing/barrel roof, school wings, wire patterns and cladding are original code geometry/Canvas2D materials. Models, unmeasured metrics and hidden faces remain inferred. Details: `data/processed/evidence/yubileynaya-review.json` and `reports/yubileynaya_evidence.md`.
+
+## Visitor photo references
+
+Visitor uploads and frozen game views are stored separately in the local/shared SQLite database, not bundled as project assets or copied into Git. A visitor-selected era is not independently verified chronology, nor does upload assign an open license. Treat each submitted photo and its source note separately before any redistribution or texture integration. Current collection displays submitted references with their paired game views; code does not automatically apply them to the reconstruction.
+
+## PT Sans interface font
+
+PT Sans Regular, Bold, Italic and Bold Italic by ParaType, ©2009–2010 ParaType Ltd, SIL Open Font License1.1. Unmodified TTFs and OFL.txt are included in public/assets/fonts. Official Google Fonts source pinned to8b3f056a2e9e6099dbc5d2dbb6c8209662178525; URLs, byte counts and SHA256 in data/raw/pt-sans-source.json. Served locally, no external font request.
+
+## PastVu historical comparison
+
+Public map metadata and links only; photographs remain at PastVu with their respective authors/archives. No PastVu image pixels are distributed. Discovery index is not a set of verified observations; see reports/pastvu_review.md and data/processed/evidence/pastvu-review.json for individually viewed cards and date uncertainty.

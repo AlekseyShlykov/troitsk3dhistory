@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-28T10:45:00+01:00",
+  "building": "osm-way-44104640",
+  "address": "Октябрьский проспект, 4",
+  "environment": {
+    "cpu": "Intel Core i5-8259U @ 2.30GHz",
+    "gpu": "Intel Iris Plus Graphics 655",
+    "memoryGiB": 8,
+    "browser": "Installed Chrome (headed Playwright window)",
+    "viewport": "1440x900",
+    "quality": "default settings",
+    "build": "production vite preview on 127.0.0.1:4173"
+  },
+  "method": "Standing views at the street side, courtyard entrance and north drive; 1.8 s settle, frames counted over 4 s wall time. A/B: same build with only this building's previous override restored. Four alternating runs (new, old, new, old) after an initial pair.",
+  "ab": [
+    {
+      "variant": "new",
+      "street": 29.0,
+      "courtyard": 27.4,
+      "northDrive": 28.9,
+      "drawCallsStreet": 631,
+      "drawCallsCourtyard": 351
+    },
+    {
+      "variant": "old",
+      "street": 24.9,
+      "courtyard": 22.4,
+      "northDrive": 24.2,
+      "drawCallsStreet": 574,
+      "drawCallsCourtyard": 293
+    },
+    {
+      "variant": "new",
+      "street": 28.5,
+      "courtyard": 23.1,
+      "northDrive": 9.8,
+      "drawCallsStreet": 631,
+      "drawCallsCourtyard": 1297
+    },
+    {
+      "variant": "old",
+      "street": 21.5,
+      "courtyard": 19.9,
+      "northDrive": 20.5,
+      "drawCallsStreet": 1462,
+      "drawCallsCourtyard": 293
+    }
+  ],
+  "trianglesOld": 3834024,
+  "trianglesNew": 3854992,
+  "conclusion": "Run order/thermal drift dominates (old variant slower when run second); no FPS difference above noise is established. Measured cost: about +57 draw calls in view and +20,968 scene triangles (+0.5%). Single isolated 4 s samples, not worst-case guarantees.",
+  "walk": {
+    "clinicStair": {
+      "rise": 1.49,
+      "grounded": true
+    },
+    "clinicSideRamp": {
+      "rise": 1.27,
+      "grounded": true
+    },
+    "courtyardStairToVestibule": {
+      "rise": 0.98,
+      "grounded": true,
+      "stoppedByVestibule": true
+    },
+    "southWestBrickRamp": {
+      "rise": 0.92,
+      "grounded": true
+    },
+    "shopPorch": {
+      "rise": 0.8,
+      "grounded": true
+    }
+  },
+  "checks": [
+    "october.mjs 8/8 passed on dev server",
+    "7 new unit tests (tests/october4.test.ts)",
+    "walk test: all samples grounded",
+    "1985 view shows no 2025-only signs, ramps, annex or finishes"
+  ],
+  "siteUpdate": {
+    "date": "2026-11-28T11:50:00+01:00",
+    "method": "Same production build; variant 'nosite' removes only the terrain cut and the new playground objects. Alternating runs after a 60 s rest; macOS reported CPU_Speed_Limit 65 (thermal throttling) at the end.",
+    "ab": [
+      {
+        "variant": "nosite",
+        "street": 11.1,
+        "courtyard": 23.4,
+        "northDrive": 14.1
+      },
+      {
+        "variant": "site",
+        "street": 20.6,
+        "courtyard": 12.4,
+        "northDrive": 14.7
+      },
+      {
+        "variant": "nosite",
+        "street": 12.9,
+        "courtyard": 13.7,
+        "northDrive": 16.1
+      },
+      {
+        "variant": "site",
+        "street": 31.0,
+        "courtyard": 29.9,
+        "northDrive": 28.8
+      }
+    ],
+    "trianglesNoSite": 3850646,
+    "trianglesSite": 3927066,
+    "conclusion": "Thermal throttling dominates; no FPS loss above noise. Cost: +76,420 scene triangles (+2.0%, mostly the 0.5 m ground patch over the cut and playground pieces).",
+    "walk": {
+      "driveDown": {
+        "from": -5.88,
+        "lowest": -6.87,
+        "grounded": true
+      },
+      "upperStripBlockedByWall": true,
+      "switchbackOuterRun": {
+        "to": -4.5,
+        "grounded": true
+      },
+      "switchbackInnerRun": {
+        "to": -4.1,
+        "grounded": true,
+        "stopsAtRailing": true
+      }
+    }
+  }
+}

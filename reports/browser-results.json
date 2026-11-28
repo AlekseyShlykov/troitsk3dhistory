@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28T06:52:56.166Z",
+  "date": "2026-11-28T18:03:53.170Z",
   "url": "http://127.0.0.1:4173",
   "viewport": {
     "width": 1440,
@@ -18,7 +18,7 @@
     "Forward movement with D stays at walking speed",
     "D turns player and camera together, preserving rear view",
     "A turns on the spot with the camera behind the character",
-    "Visible run toggle works without holding Shift",
+    "Run toggle in controls works without holding Shift",
     "Mouse orbit changes camera without turning the idle player",
     "Mouse wheel adjusts orbit distance",
     "Camera retracts before entering a building",
@@ -29,7 +29,7 @@
     "Location and camera preserved in 2025",
     "Historical inventories differ in real geometry",
     "Road and forest layers change with their dated evidence",
-    "Real absolute elevation is visible in the HUD",
+    "Terrain technical readout is removed from the HUD",
     "House 10 has two exterior entrances and one staircase section",
     "House 10 landing grounds the character at the visible stair height",
     "House 12 has two exterior entrances and one staircase section",
@@ -62,7 +62,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.04872419999999343,
+      "y": 0.07205920000000295,
       "heading": -0.28,
       "speed": 0,
       "grounded": true,
@@ -73,7 +73,7 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 241.50600000053643,
+        "idleFrame": 225.57,
         "walkFrame": 0,
         "runFrame": 0
       },
@@ -87,45 +87,45 @@
           "L": {
             "UpperLeg": [
               -0.10960233051224577,
-              0.7608378864824772,
+              0.7633668333292007,
               0.039452521641635485
             ],
             "LowerLeg": [
-              -0.12360613527283704,
-              0.46582135930657387,
-              0.09019382073807947
+              -0.12382010426182433,
+              0.46746690571308136,
+              0.08469438861152412
             ],
             "Foot": [
               -0.11029913521747403,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.01395420628489319
             ],
             "Palm": [
-              -0.2229633039661394,
-              0.8076036311686039,
-              0.07273863183917229
+              -0.22132394820647505,
+              0.8104866296052933,
+              0.07723874988147372
             ]
           },
           "R": {
             "UpperLeg": [
               0.1144436158359099,
-              0.7608377672731876,
+              0.7633667141199112,
               0.039452503615791557
             ],
             "LowerLeg": [
-              0.13096837669036177,
-              0.46597937121987343,
-              0.09859620509689648
+              0.13111074679608237,
+              0.46749694645404816,
+              0.09326620172544153
             ],
             "Foot": [
               0.11374864419838104,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.013954751417315947
             ],
             "Palm": [
-              0.23331377618291071,
-              0.8265678025782108,
-              0.09073341822943348
+              0.23459211556252058,
+              0.8287387639284134,
+              0.08861537416208876
             ]
           }
         }
@@ -135,7 +135,7 @@
         "footways": 2,
         "forests": 5
       },
-      "elevation": 197.21072420000002,
+      "elevation": 199.4580592,
       "runToggled": false,
       "camera": {
         "yaw": -0.28,
@@ -144,19 +144,19 @@
         "actual": 4.8,
         "obstruction": null
       },
-      "buildings": 78,
-      "meshes": 521,
-      "materials": 133,
-      "textures": 79,
-      "activeMeshes": 243,
-      "triangles": 1929419,
-      "drawCalls": 746,
-      "fps": 30.048076923346002,
-      "frames": 122,
-      "elapsed": 3.9807000000029813,
+      "buildings": 79,
+      "meshes": 558,
+      "materials": 162,
+      "textures": 94,
+      "activeMeshes": 237,
+      "triangles": 1985351,
+      "drawCalls": 235,
+      "fps": 57.625816366391554,
+      "frames": 203,
+      "elapsed": 3.7336000000238405,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 982.8999999910593,
+      "generationMs": 1495.300000011921,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -183,20 +183,20 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.04872419999999343,
+      "y": 0.07205920000000295,
       "heading": 2.279575635420577,
       "speed": 0,
       "grounded": true,
       "animation": {
         "state": "idle",
         "weights": {
-          "idle": 1,
-          "walk": 1.4797488759990885e-54,
-          "run": 3.1859754321502864e-73
+          "idle": 0.9999999999999999,
+          "walk": 1.634863665662201e-58,
+          "run": 4.5447439194322164e-69
         },
-        "idleFrame": 191.21804768353695,
-        "walkFrame": 61.801068263524485,
-        "runFrame": 51.91289932168051
+        "idleFrame": 137.938047684431,
+        "walkFrame": 11.279414709728599,
+        "runFrame": 9.474708717603477
       },
       "riding": false,
       "bike": {
@@ -208,45 +208,45 @@
           "L": {
             "UpperLeg": [
               -0.10960143383476861,
-              0.7684094645082951,
+              0.7706590443849564,
               0.03945232306477919
             ],
             "LowerLeg": [
-              -0.12428903358704702,
-              0.4709163047373295,
-              0.07243249414977981
+              -0.12472799793079048,
+              0.4721691161394119,
+              0.06137567132384447
             ],
             "Foot": [
               -0.11029955170658923,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.01395556498971473
             ],
             "Palm": [
-              -0.22012411054765835,
-              0.816726241260767,
-              0.08820326182558347
+              -0.22729615581874896,
+              0.8207354098558426,
+              0.09697536721000688
             ]
           },
           "R": {
             "UpperLeg": [
               0.11444366722821542,
-              0.7684093452990055,
+              0.7706589251756668,
               0.039453097701880324
             ],
             "LowerLeg": [
-              0.1314236123336059,
-              0.4706564284861088,
-              0.08149309037924013
+              0.13166765793619106,
+              0.4717894345521927,
+              0.07251428496226708
             ],
             "Foot": [
               0.11374823884113994,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.01395499682200807
             ],
             "Palm": [
-              0.23519825402297556,
-              0.8322691060602665,
-              0.07593415013559479
+              0.23430287659118676,
+              0.8334814459085464,
+              0.05968971610116114
             ]
           }
         }
@@ -256,7 +256,7 @@
         "footways": 2,
         "forests": 5
       },
-      "elevation": 197.21072420000002,
+      "elevation": 199.4580592,
       "runToggled": false,
       "camera": {
         "yaw": -0.28,
@@ -265,19 +265,19 @@
         "actual": 4.8,
         "obstruction": null
       },
-      "buildings": 78,
-      "meshes": 521,
-      "materials": 133,
-      "textures": 79,
-      "activeMeshes": 243,
-      "triangles": 1929419,
-      "drawCalls": 746,
-      "fps": 30.135610246107525,
-      "frames": 744,
-      "elapsed": 22.557899999991104,
+      "buildings": 79,
+      "meshes": 558,
+      "materials": 162,
+      "textures": 94,
+      "activeMeshes": 237,
+      "triangles": 1985351,
+      "drawCalls": 235,
+      "fps": 58.09450038662589,
+      "frames": 1235,
+      "elapsed": 21.4110000000596,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 982.8999999910593,
+      "generationMs": 1495.300000011921,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -295,7 +295,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 30.101501901202663
+      "wallFps": 57.90264436113151
     },
     {
       "name": "2005",
@@ -305,7 +305,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": -0.0062757999999928414,
+      "y": 0.01705920000001015,
       "heading": 2.279575635420577,
       "speed": 0,
       "grounded": true,
@@ -313,12 +313,12 @@
         "state": "idle",
         "weights": {
           "idle": 1,
-          "walk": 1.0210346610911828e-98,
-          "run": 2.198340136203226e-117
+          "walk": 5.334011106068127e-102,
+          "run": 1.4827973151307326e-112
         },
-        "idleFrame": 153.5060667577386,
-        "walkFrame": 20.0129130320247,
-        "runFrame": 16.81084758818369
+        "idleFrame": 144.6440667575598,
+        "walkFrame": 39.986497093850176,
+        "runFrame": 33.58865884013979
       },
       "riding": false,
       "bike": {
@@ -330,13 +330,13 @@
           "L": {
             "UpperLeg": [
               -0.10960143383476861,
-              0.7703318269923329,
+              0.7705181315541267,
               0.03945232306477919
             ],
             "LowerLeg": [
-              -0.1246944268500556,
-              0.47191399056464434,
-              0.06235918878905977
+              -0.12471440862907457,
+              0.47205881029367447,
+              0.06179936571459166
             ],
             "Foot": [
               -0.11029955170658923,
@@ -344,31 +344,31 @@
               -0.01395556498971473
             ],
             "Palm": [
-              -0.2245881768799336,
-              0.8200544388964772,
-              0.09623452699406698
+              -0.2271796632579708,
+              0.8205710127949715,
+              0.09685415276624099
             ]
           },
           "R": {
             "UpperLeg": [
               0.11444366722821542,
-              0.7703317077830434,
+              0.7705180123448372,
               0.039453097701880324
             ],
             "LowerLeg": [
-              0.1316518182402433,
-              0.471546676941216,
-              0.07327705282636998
+              0.13166036691598038,
+              0.47168464213609695,
+              0.07284219024916183
             ],
             "Foot": [
               0.11374823884113994,
-              0.0183930154889822,
+              0.01839301735162735,
               -0.01395499682200807
             ],
             "Palm": [
-              0.23295936958231778,
-              0.8330306680873036,
-              0.061183398263779054
+              0.23275144337549136,
+              0.8331485465168953,
+              0.05990215233896379
             ]
           }
         }
@@ -378,7 +378,7 @@
         "footways": 2,
         "forests": 5
       },
-      "elevation": 197.21072420000002,
+      "elevation": 199.4580592,
       "runToggled": false,
       "camera": {
         "yaw": -0.28,
@@ -387,19 +387,19 @@
         "actual": 4.8,
         "obstruction": null
       },
-      "buildings": 88,
-      "meshes": 581,
-      "materials": 143,
-      "textures": 90,
-      "activeMeshes": 270,
-      "triangles": 1829493,
-      "drawCalls": 830,
-      "fps": 29.940119760479043,
-      "frames": 942,
-      "elapsed": 28.913199999988116,
+      "buildings": 89,
+      "meshes": 614,
+      "materials": 174,
+      "textures": 106,
+      "activeMeshes": 262,
+      "triangles": 1913559,
+      "drawCalls": 259,
+      "fps": 56.22188905609982,
+      "frames": 1574,
+      "elapsed": 27.669200000047635,
       "switches": 1,
-      "switchMs": 1290,
-      "generationMs": 1108.6000000089407,
+      "switchMs": 2087.9000000059605,
+      "generationMs": 1913.199999988079,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -417,7 +417,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 30.41275657510502
+      "wallFps": 55.40801221375883
     },
     {
       "name": "2025",
@@ -427,7 +427,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.04872419999998456,
+      "y": 0.07205920000000832,
       "heading": 2.279575635420577,
       "speed": 0,
       "grounded": true,
@@ -435,12 +435,12 @@
         "state": "idle",
         "weights": {
           "idle": 1,
-          "walk": 2.8513438020068906e-140,
-          "run": 6.139089847711123e-159
+          "walk": 7.917515160258459e-144,
+          "run": 2.200983460417296e-154
         },
-        "idleFrame": 247.1220858308675,
-        "walkFrame": 1.8637978003321223,
-        "runFrame": 1.5655902120015097
+        "idleFrame": 65.0321049052477,
+        "walkFrame": 18.156344246536264,
+        "runFrame": 15.251329748882522
       },
       "riding": false,
       "bike": {
@@ -452,55 +452,55 @@
           "L": {
             "UpperLeg": [
               -0.10960143383476861,
-              0.7599930502474308,
+              0.7677521258592606,
               0.03945232306477919
             ],
             "LowerLeg": [
-              -0.12354308921612756,
-              0.4652550555765629,
-              0.09180494620341051
+              -0.12422185374725814,
+              0.47045131027698517,
+              0.07415334068264201
             ],
             "Foot": [
               -0.11029955170658923,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.01395556498971473
             ],
             "Palm": [
-              -0.2234669990754128,
-              0.8066534735262394,
-              0.07131753583496447
+              -0.220097568668848,
+              0.8158453851938248,
+              0.08645222500888394
             ]
           },
           "R": {
             "UpperLeg": [
               0.11444366722821542,
-              0.7599929310381413,
+              0.767752006649971,
               0.039453097701880324
             ],
             "LowerLeg": [
-              0.13092029545805417,
-              0.46546951308846474,
-              0.10025670730260572
+              0.13137888230892258,
+              0.4702320843935013,
+              0.08313054673715214
             ],
             "Foot": [
               0.11374823884113994,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.01395499682200807
             ],
             "Palm": [
-              0.2326264922800192,
-              0.8257441855967045,
-              0.09095952437985488
+              0.23513668770374352,
+              0.8316821604967117,
+              0.07673559775048489
             ]
           }
         }
       },
       "coverage": {
-        "roads": 322,
-        "footways": 184,
-        "forests": 8
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
       },
-      "elevation": 197.21072420000002,
+      "elevation": 199.4580592,
       "runToggled": false,
       "camera": {
         "yaw": -0.28,
@@ -509,19 +509,19 @@
         "actual": 4.8,
         "obstruction": null
       },
-      "buildings": 133,
-      "meshes": 951,
-      "materials": 238,
-      "textures": 183,
-      "activeMeshes": 372,
-      "triangles": 3079430,
-      "drawCalls": 445,
-      "fps": 24.427978177791406,
-      "frames": 1107,
-      "elapsed": 34.89329999998208,
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 488,
+      "triangles": 4259256,
+      "drawCalls": 551,
+      "fps": 30.15681544083142,
+      "frames": 1759,
+      "elapsed": 33.68880000001186,
       "switches": 2,
-      "switchMs": 3403.300000011921,
-      "generationMs": 3218.0999999940395,
+      "switchMs": 9006.90000000596,
+      "generationMs": 8823.59999999404,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -539,7 +539,7 @@
       "free": true,
       "mapExpanded": false,
       "research": false,
-      "wallFps": 24.938899900988464
+      "wallFps": 29.445009258917032
     },
     {
       "name": "low quality",
@@ -549,7 +549,7 @@
         -19.302999999999997,
         26.015
       ],
-      "y": 0.04872419999999343,
+      "y": 0.07205920000000295,
       "heading": -0.28,
       "speed": 0,
       "grounded": true,
@@ -560,7 +560,7 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 32.22800953656434,
+        "idleFrame": 23.750009536743164,
         "walkFrame": 0,
         "runFrame": 0
       },
@@ -574,45 +574,45 @@
           "L": {
             "UpperLeg": [
               -0.10960233051224577,
-              0.7638123370707035,
+              0.7627031952142715,
               0.039452521641635485
             ],
             "LowerLeg": [
-              -0.12385876455209655,
-              0.4677613116800785,
-              0.08368341621081754
+              -0.12376311299755116,
+              0.46702899038791656,
+              0.08616251086118609
             ],
             "Foot": [
               -0.11029913521747403,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.01395420628489319
             ],
             "Palm": [
-              -0.2214042959497533,
-              0.8110136725008488,
-              0.07790487741738161
+              -0.2220521255765675,
+              0.8097210675477982,
+              0.07579692039502106
             ]
           },
           "R": {
             "UpperLeg": [
               0.1144436158359099,
-              0.763812217861414,
+              0.762703076004982,
               0.039452503615791557
             ],
             "LowerLeg": [
-              0.13113581121132256,
-              0.4677678681910038,
-              0.09229049027499059
+              0.1310730793412631,
+              0.46709342300891876,
+              0.0946881118399574
             ],
             "Foot": [
               0.11374864419838104,
-              0.01839301362633705,
+              0.018393009901046753,
               -0.013954751417315947
             ],
             "Palm": [
-              0.23451854021556073,
-              0.8290175534784794,
-              0.08725522199068791
+              0.2340727202129642,
+              0.8281487375497818,
+              0.08885205268819618
             ]
           }
         }
@@ -622,7 +622,7 @@
         "footways": 2,
         "forests": 5
       },
-      "elevation": 197.21072420000002,
+      "elevation": 199.4580592,
       "runToggled": false,
       "camera": {
         "yaw": -0.28,
@@ -631,19 +631,19 @@
         "actual": 5.499999999999999,
         "obstruction": null
       },
-      "buildings": 78,
-      "meshes": 521,
-      "materials": 133,
-      "textures": 79,
-      "activeMeshes": 243,
-      "triangles": 1929419,
-      "drawCalls": 243,
-      "fps": 48.146364949906975,
-      "frames": 222,
-      "elapsed": 4.763000000000003,
+      "buildings": 79,
+      "meshes": 558,
+      "materials": 162,
+      "textures": 94,
+      "activeMeshes": 237,
+      "triangles": 1985351,
+      "drawCalls": 235,
+      "fps": 59.98800239666012,
+      "frames": 273,
+      "elapsed": 4.663800000011916,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 931,
+      "generationMs": 1630.5999999940395,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -666,99 +666,99 @@
   "switches": [
     {
       "year": 1985,
-      "totalMs": 1292,
-      "generationMs": 1115.800000011921,
-      "meshes": 521,
-      "materials": 132,
-      "textures": 79
+      "totalMs": 1942.5,
+      "generationMs": 1767.5999999940395,
+      "meshes": 558,
+      "materials": 161,
+      "textures": 94
     },
     {
       "year": 2005,
-      "totalMs": 1330.1000000089407,
-      "generationMs": 1155.6000000089407,
-      "meshes": 581,
-      "materials": 143,
-      "textures": 90
+      "totalMs": 2175.7000000178814,
+      "generationMs": 2000.5999999940395,
+      "meshes": 614,
+      "materials": 174,
+      "textures": 106
     },
     {
       "year": 2025,
-      "totalMs": 3436.7999999970198,
-      "generationMs": 3257.5999999940395,
-      "meshes": 951,
-      "materials": 238,
-      "textures": 183
+      "totalMs": 9379.199999988079,
+      "generationMs": 9194.5,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249
     },
     {
       "year": 1985,
-      "totalMs": 1309.4000000059605,
-      "generationMs": 1113.2000000029802,
-      "meshes": 521,
-      "materials": 132,
-      "textures": 79
+      "totalMs": 2601.2999999821186,
+      "generationMs": 2417.899999976158,
+      "meshes": 558,
+      "materials": 161,
+      "textures": 94
     },
     {
       "year": 2005,
-      "totalMs": 1473.1000000089407,
-      "generationMs": 1296.4000000059605,
-      "meshes": 581,
-      "materials": 143,
-      "textures": 90
+      "totalMs": 2635.5,
+      "generationMs": 2458.7999999821186,
+      "meshes": 614,
+      "materials": 174,
+      "textures": 106
     },
     {
       "year": 2025,
-      "totalMs": 2969.1000000089407,
-      "generationMs": 2780.800000011921,
-      "meshes": 951,
-      "materials": 238,
-      "textures": 183
+      "totalMs": 9554.799999982119,
+      "generationMs": 9372.699999988079,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249
     },
     {
       "year": 1985,
-      "totalMs": 1360.1000000089407,
-      "generationMs": 1168.4000000059605,
-      "meshes": 521,
-      "materials": 132,
-      "textures": 79
+      "totalMs": 2022,
+      "generationMs": 1845.5,
+      "meshes": 558,
+      "materials": 161,
+      "textures": 94
     },
     {
       "year": 2005,
-      "totalMs": 1320.199999988079,
-      "generationMs": 1145.8999999910593,
-      "meshes": 581,
-      "materials": 143,
-      "textures": 90
+      "totalMs": 2170.7000000178814,
+      "generationMs": 1996.2000000178814,
+      "meshes": 614,
+      "materials": 174,
+      "textures": 106
     },
     {
       "year": 2025,
-      "totalMs": 3097.5999999940395,
-      "generationMs": 2918.2999999970198,
-      "meshes": 951,
-      "materials": 238,
-      "textures": 183
+      "totalMs": 9271.59999999404,
+      "generationMs": 9084.90000000596,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249
     },
     {
       "year": 1985,
-      "totalMs": 1256.6000000089407,
-      "generationMs": 1081.9000000059605,
-      "meshes": 521,
-      "materials": 132,
-      "textures": 79
+      "totalMs": 1876.9000000059605,
+      "generationMs": 1690.7999999821186,
+      "meshes": 558,
+      "materials": 161,
+      "textures": 94
     },
     {
       "year": 2005,
-      "totalMs": 1338.0999999940395,
-      "generationMs": 1162.9000000059605,
-      "meshes": 581,
-      "materials": 143,
-      "textures": 90
+      "totalMs": 2297.2999999821186,
+      "generationMs": 2121.7999999821186,
+      "meshes": 614,
+      "materials": 174,
+      "textures": 106
     },
     {
       "year": 2025,
-      "totalMs": 2918.800000011921,
-      "generationMs": 2739.5,
-      "meshes": 951,
-      "materials": 238,
-      "textures": 183
+      "totalMs": 8715.399999976158,
+      "generationMs": 8530.90000000596,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249
     }
   ],
   "environment": {
@@ -768,15 +768,15 @@
     "memoryGiB": 8,
     "chrome": "158.0.8127.37"
   },
-  "initialReadyMs": 2962.1010060000003,
+  "initialReadyMs": 3160.931086,
   "diagnostics": {
     "renderer": {
       "vendor": "Google Inc. (Intel)",
       "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     },
-    "memory": 60729297
+    "memory": 79664441
   },
-  "lowQualityWallFps": 47.40428409012011,
+  "lowQualityWallFps": 60.1010754549788,
   "success": true
 }

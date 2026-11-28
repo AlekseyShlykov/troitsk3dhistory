@@ -6,7 +6,7 @@ const report={date:new Date().toISOString(),checks:[],errors:[],rampSamples:[],v
 const check=(name,value)=>{assert.ok(value,name);report.checks.push(name);console.log('PASS '+name);};
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});page.on('pageerror',e=>report.errors.push(e.message));
- await page.goto(process.env.QA_URL??'http://127.0.0.1:4173');await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);
+ await page.goto(process.env.QA_URL??'http://127.0.0.1:4173');await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
  await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
  const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data);
  for(const id of ['osm-way-44104625','osm-way-44104617','osm-way-44104616']){

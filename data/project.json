@@ -23,7 +23,7 @@
   "heading": -0.28,
   "elevationSource": "fabdem",
   "terrainProcessing": {
-    "gaussianSigmaMetres": 100,
+    "gaussianSigmaMetres": 50,
     "runtimeStep": 10,
     "apronMetres": 8,
     "blendMetres": 55,
@@ -41,7 +41,7 @@
       "osm-way-39621940",
       "osm-way-44104668"
     ],
-    "reviewNote": "Expansion pads suppress coarse DEM tilt beneath large foundations (unconditioned spans0.67–1.46m). Level targets/aprons inferred, not measured slopes or historical earthworks."
+    "reviewNote": "Reduced100→50m low-pass after user review: retain more FABDEM local slope variation without vertical exaggeration. Source~30m; building aprons and street-scale heights remain inferred."
   },
   "northPlayableLimit": 490,
   "expansion": {
@@ -49,8 +49,8 @@
     "sourceBBox": [
       37.288,
       55.4642,
-      37.3056,
-      55.4761
+      37.3065,
+      55.477
     ],
     "polygonWgs84": [
       [
@@ -62,20 +62,32 @@
         55.4642
       ],
       [
-        37.3056,
-        55.47135
+        37.3065,
+        55.4728
       ],
       [
-        37.3039072,
-        55.4721223
+        37.3065,
+        55.4744
       ],
       [
-        37.3005455,
-        55.4737885
+        37.3039,
+        55.475
       ],
       [
-        37.2990393,
-        55.474524
+        37.302,
+        55.4755
+      ],
+      [
+        37.3009,
+        55.47625
+      ],
+      [
+        37.2985,
+        55.477
+      ],
+      [
+        37.297,
+        55.4765
       ],
       [
         37.2964743,
@@ -89,7 +101,8 @@
     "streetNames": [
       "Октябрьский проспект",
       "Центральная улица",
-      "Сиреневый бульвар"
+      "Сиреневый бульвар",
+      "Юбилейная улица"
     ],
     "corridorMetres": 240,
     "terminalStreet": "Юбилейная улица",
@@ -103,6 +116,6 @@
         55.4721223
       ]
     },
-    "note": "New coverage stops at Yubileynaya. Original Solnechnaya region retained; scope boundary is not a physical wall or historical feature."
+    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall."
   }
 }

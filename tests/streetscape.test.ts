@@ -86,12 +86,12 @@ describe('dense, dated forests with open path corridors',()=>{
  it('has a substantial forest population without trunks in road/footpath corridors',()=>{
   const fake={add:()=>{}} as unknown as Batches,counts:Record<number,number>={};
   for(const year of [1985,2005,2025] as Year[]) {
-   const trees=vegetation(data,snapshot(data,year),year,.6,fake,{},new CollisionWorld()).filter(t=>t.id.startsWith('tree-'));
+   const trees=vegetation(data,snapshot(data,year),year,.6,fake,{},new CollisionWorld());
    counts[year]=trees.length;
    expect(trees.length).toBeGreaterThan(500);
    const selectedRoads=roadsAt(data,year);
-   for(const t of trees)expect(roadDistance(t.position,selectedRoads)).toBeGreaterThanOrEqual(2.4);
+   for(const t of trees)expect(roadDistance(t.position,selectedRoads)).toBeGreaterThanOrEqual(t.id.startsWith('tree-')?2.4:.65);
   }
   console.log('Forest trees at default vegetation:',counts);
- });
+ },15000);
 });

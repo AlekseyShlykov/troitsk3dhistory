@@ -368,6 +368,54 @@
           ]
         }
       ]
+    },
+    "osm-way-1139282784": {
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "osm-versions-2025",
+            "october4-panoramas-2025"
+          ],
+          "note": "Drive centred between the two observed brick walls of the cut north of house 4 (OSM line lies ~1.4 m towards the house); geometry otherwise from OSM.",
+          "points": [
+            [
+              10.3,
+              285.9
+            ],
+            [
+              28.893,
+              313.029
+            ],
+            [
+              33.629,
+              323.157
+            ],
+            [
+              32.818,
+              329.618
+            ],
+            [
+              26.832,
+              335.006
+            ],
+            [
+              6.608,
+              349.359
+            ],
+            [
+              4.4,
+              349.0
+            ],
+            [
+              26.9,
+              381.9
+            ]
+          ]
+        }
+      ],
+      "geometryNote": "2025 points re-centred in the walled cut; see october4-review.json."
     }
   },
   "land": [

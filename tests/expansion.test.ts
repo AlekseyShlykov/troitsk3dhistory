@@ -24,13 +24,13 @@ describe('district expansion and evidence boundaries',()=>{
   const stopped=c.move([18,10],[30,30]);expect(c.isFree(stopped)).toBe(true);expect(stopped[0]).toBeLessThan(23);expect(stopped[1]).toBeLessThan(20);
   const scope=new CollisionWorld();scope.bounds=data.meta.bounds;scope.areas=data.meta.playableAreas;
   expect(scope.isFree([270,760])).toBe(true);expect(scope.isFree([720,370])).toBe(true);
-  expect(scope.isFree([730,700])).toBe(false);
+  expect(scope.isFree([885,580])).toBe(true);expect(scope.isFree([890,820])).toBe(false);
  });
  it('separates dated completion, construction and unobserved historical presence',()=>{
   const get=(id:string)=>data.buildings.find(b=>b.id==='osm-way-'+id)!;
   expect(stageAt(get('84301838'),1985)).toBe('complete');
   expect(stageAt(get('41902200'),1985)).toBe('absent');expect(stageAt(get('41902200'),2005)).toBe('complete');
-  expect(stageAt(get('138973020'),1985)).toBe('absent');expect(stageAt(get('138973020'),2005)).toBe('construction');expect(stageAt(get('138973020'),2025)).toBe('complete');
+  expect(stageAt(get('138973020'),1985)).toBe('absent');expect(stageAt(get('138973020'),2005)).toBe('absent');expect(stageAt(get('138973020'),2025)).toBe('complete');
   expect(get('44104666').floors.value).toBe(9);expect(get('144481259').floors.value).toBe(17);
   expect(get('138966478').civic!.value.lowerHeight).toBeLessThan(get('138966478').height.value/2);
   const unknown=data.buildings.filter(b=>b.observedPeriods?.length===1&&b.completed.value===null);

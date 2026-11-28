@@ -1,0 +1,957 @@
+{
+  "date": "2026-11-28T18:07:49.242Z",
+  "checks": [
+    "bath-front is free and grounded",
+    "stadium-west is free and grounded",
+    "school1-front is free and grounded",
+    "plaza-vault is free and grounded",
+    "new-sportivnaya is free and grounded",
+    "yubileynaya4 is free and grounded",
+    "All new principal buildings are solid",
+    "Stadium perimeter contains a usable mapped entrance",
+    "Player walks through real fence opening",
+    "Glinka school is completely omitted in2005",
+    "Modern fences are not backdated",
+    "No runtime errors"
+  ],
+  "errors": [],
+  "views": [
+    {
+      "name": "bath-front",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        324,
+        856
+      ],
+      "y": -10.648170699430471,
+      "heading": 1.5,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 123.01601907312875,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10964189829292081,
+              0.7709732055664062,
+              0.039447393558475596
+            ],
+            "LowerLeg": [
+              -0.12473609751668846,
+              0.47247791290283203,
+              0.06129126983159949
+            ],
+            "Foot": [
+              -0.11030820064115687,
+              0.018393516540527344,
+              -0.013953453350040945
+            ],
+            "Palm": [
+              -0.22313412569428692,
+              0.8206062316894531,
+              0.0965688012620376
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11443148704302075,
+              0.7709732055664062,
+              0.0394662582921228
+            ],
+            "LowerLeg": [
+              0.13165488377308066,
+              0.47202491760253906,
+              0.07180672025333479
+            ],
+            "Foot": [
+              0.11370214370390386,
+              0.018393516540527344,
+              -0.013960712291918753
+            ],
+            "Palm": [
+              0.23289995894356252,
+              0.8336181640625,
+              0.06028256309127755
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
+      },
+      "elevation": 188.7558,
+      "runToggled": false,
+      "camera": {
+        "yaw": 1.5,
+        "pitch": -0.08,
+        "desired": 7,
+        "actual": 6.999999999999985,
+        "obstruction": null
+      },
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 202,
+      "triangles": 4259256,
+      "drawCalls": 1176,
+      "fps": 36.381275770333204,
+      "frames": 65,
+      "elapsed": 1.9235999999940396,
+      "switches": 1,
+      "switchMs": 8285.199999988079,
+      "generationMs": 8096.9000000059605,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "stadium-west",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        395,
+        691
+      ],
+      "y": -8.387503678113818,
+      "heading": 1.5,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 186.1600190734863,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10963535668315672,
+              0.7690253257751465,
+              0.03944171621606074
+            ],
+            "LowerLeg": [
+              -0.12436692027995377,
+              0.47135210037231445,
+              0.07071348938916344
+            ],
+            "Foot": [
+              -0.11030165903139277,
+              0.018393516540527344,
+              -0.013959130692455801
+            ],
+            "Palm": [
+              -0.22030622712782133,
+              0.8175573348999023,
+              0.08975469690449245
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11443802865278485,
+              0.7690253257751465,
+              0.039460580949707946
+            ],
+            "LowerLeg": [
+              0.1314377014200545,
+              0.47104930877685547,
+              0.07986318741131981
+            ],
+            "Foot": [
+              0.11370868531366796,
+              0.018393516540527344,
+              -0.01396638963433361
+            ],
+            "Palm": [
+              0.23506319247690044,
+              0.8326473236083984,
+              0.0734324288141579
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
+      },
+      "elevation": 191.01850000000002,
+      "runToggled": false,
+      "camera": {
+        "yaw": 0.9,
+        "pitch": -0.08,
+        "desired": 7,
+        "actual": 6.999999999999983,
+        "obstruction": null
+      },
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 168,
+      "triangles": 4259256,
+      "drawCalls": 1120,
+      "fps": 31.776294883213975,
+      "frames": 99,
+      "elapsed": 2.7926999999880775,
+      "switches": 1,
+      "switchMs": 8285.199999988079,
+      "generationMs": 8096.9000000059605,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "school1-front",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        487,
+        612
+      ],
+      "y": -8.17249999999998,
+      "heading": 1.5,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 3.204028610587102,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10964501263561033,
+              0.7601103782653809,
+              0.03943773760602198
+            ],
+            "LowerLeg": [
+              -0.12356323501171573,
+              0.46535348892211914,
+              0.09167006010557088
+            ],
+            "Foot": [
+              -0.11031131498384639,
+              0.018393516540527344,
+              -0.013963109302494559
+            ],
+            "Palm": [
+              -0.2235243747459208,
+              0.806767463684082,
+              0.07125458697646536
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11442837270033124,
+              0.7601103782653809,
+              0.03945660233966919
+            ],
+            "LowerLeg": [
+              0.13090241478403186,
+              0.4655461311340332,
+              0.1000580730215006
+            ],
+            "Foot": [
+              0.11369902936121434,
+              0.018393516540527344,
+              -0.013970368244372366
+            ],
+            "Palm": [
+              0.23243331780577137,
+              0.8258194923400879,
+              0.09083880693833635
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
+      },
+      "elevation": 191.26850000000002,
+      "runToggled": false,
+      "camera": {
+        "yaw": 0.85,
+        "pitch": -0.08,
+        "desired": 7,
+        "actual": 7,
+        "obstruction": null
+      },
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 178,
+      "triangles": 4259256,
+      "drawCalls": 149,
+      "fps": 27.69571639616886,
+      "frames": 130,
+      "elapsed": 3.657999999970195,
+      "switches": 1,
+      "switchMs": 8285.199999988079,
+      "generationMs": 8096.9000000059605,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "plaza-vault",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        325,
+        -8
+      ],
+      "y": -4.526899999999998,
+      "heading": 1.5,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 65.0880286091566,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10960392120543361,
+              0.767758846282959,
+              0.03944895344255883
+            ],
+            "LowerLeg": [
+              -0.12422593593478837,
+              0.4704561233520508,
+              0.07413951031350052
+            ],
+            "Foot": [
+              -0.11030018904244798,
+              0.018393516540527344,
+              -0.013949768468137336
+            ],
+            "Palm": [
+              -0.22009910105191466,
+              0.8158543109893799,
+              0.08647589380859699
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11444425506851985,
+              0.767758846282959,
+              0.03946960587279591
+            ],
+            "LowerLeg": [
+              0.13137975710992578,
+              0.47023677825927734,
+              0.08311975002555982
+            ],
+            "Foot": [
+              0.1137453528608603,
+              0.018393516540527344,
+              -0.013959523439211807
+            ],
+            "Palm": [
+              0.23513487913271547,
+              0.8316869735717773,
+              0.07671039288652537
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
+      },
+      "elevation": 194.8341,
+      "runToggled": false,
+      "camera": {
+        "yaw": -2.3,
+        "pitch": -0.08,
+        "desired": 7,
+        "actual": 6.325863410692141,
+        "obstruction": 6.325863410692141
+      },
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 360,
+      "triangles": 4259256,
+      "drawCalls": 1412,
+      "fps": 25.301509656997176,
+      "frames": 155,
+      "elapsed": 4.421899999946353,
+      "switches": 1,
+      "switchMs": 8285.199999988079,
+      "generationMs": 8096.9000000059605,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "new-sportivnaya",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        811,
+        456
+      ],
+      "y": -7.675000000000007,
+      "heading": 1.5,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 128.9520286095143,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10961704509645642,
+              0.770848274230957,
+              0.03946251629622566
+            ],
+            "LowerLeg": [
+              -0.12477838382710615,
+              0.472318172454834,
+              0.060791052062540984
+            ],
+            "Foot": [
+              -0.11031594730411598,
+              0.018393516540527344,
+              -0.013966613015782059
+            ],
+            "Palm": [
+              -0.22544892216410517,
+              0.8207263946533203,
+              0.09681102831609678
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.1144258991080278,
+              0.770848274230957,
+              0.039483539757839026
+            ],
+            "LowerLeg": [
+              0.13166872438978316,
+              0.47193098068237305,
+              0.07209797190216705
+            ],
+            "Foot": [
+              0.11372699690036825,
+              0.018393516540527344,
+              -0.013945589554168691
+            ],
+            "Palm": [
+              0.2329837546149065,
+              0.833503246307373,
+              0.05983459267326907
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
+      },
+      "elevation": 191.766,
+      "runToggled": false,
+      "camera": {
+        "yaw": 0.2,
+        "pitch": -0.08,
+        "desired": 7,
+        "actual": 6.999999999999985,
+        "obstruction": null
+      },
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 183,
+      "triangles": 4259256,
+      "drawCalls": 141,
+      "fps": 27.1566941253948,
+      "frames": 184,
+      "elapsed": 5.265199999928472,
+      "switches": 1,
+      "switchMs": 8285.199999988079,
+      "generationMs": 8096.9000000059605,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "yubileynaya4",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        708,
+        410
+      ],
+      "y": -7.43880000000001,
+      "heading": 1.5,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 200.07602860987186,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.1096250768223399,
+              0.767209529876709,
+              0.03947750686438667
+            ],
+            "LowerLeg": [
+              -0.12419820818922744,
+              0.47006893157958984,
+              0.07557193117554561
+            ],
+            "Foot": [
+              -0.11032397902999946,
+              0.018393516540527344,
+              -0.013951622447621048
+            ],
+            "Palm": [
+              -0.21996754033352772,
+              0.8151578903198242,
+              0.08536163133567243
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11441786738214432,
+              0.767209529876709,
+              0.039498530326000036
+            ],
+            "LowerLeg": [
+              0.1313151735039355,
+              0.4698829650878906,
+              0.08449752869773874
+            ],
+            "Foot": [
+              0.11371896517448477,
+              0.018393516540527344,
+              -0.01393059898600768
+            ],
+            "Palm": [
+              0.23518309891278477,
+              0.8315019607543945,
+              0.08019117311869195
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 395,
+        "footways": 230,
+        "forests": 9
+      },
+      "elevation": 192.0022,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.4,
+        "pitch": -0.08,
+        "desired": 7,
+        "actual": 7,
+        "obstruction": null
+      },
+      "buildings": 151,
+      "meshes": 1273,
+      "materials": 345,
+      "textures": 249,
+      "activeMeshes": 241,
+      "triangles": 4259256,
+      "drawCalls": 1260,
+      "fps": 24.791339558836206,
+      "frames": 213,
+      "elapsed": 6.111899999946353,
+      "switches": 1,
+      "switchMs": 8285.199999988079,
+      "generationMs": 8096.9000000059605,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    }
+  ],
+  "success": true,
+  "withheldPhotoTrees": [
+    {
+      "id": "observed-6-street-spruce-0",
+      "position": [
+        -5,
+        -127
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-6-street-spruce-1",
+      "position": [
+        -10,
+        -112
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-6-street-spruce-2",
+      "position": [
+        -9,
+        -94
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-6-street-spruce-3",
+      "position": [
+        -12,
+        -76
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-6-street-spruce-4",
+      "position": [
+        -15,
+        -56
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-6-courtyard-4",
+      "position": [
+        36,
+        -64
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-8-3",
+      "position": [
+        -31,
+        21
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-8-4",
+      "position": [
+        -20,
+        31
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-8-6",
+      "position": [
+        36,
+        -10
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-8-7",
+      "position": [
+        31,
+        13
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-12-east-102",
+      "position": [
+        28,
+        102
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-12-east-91",
+      "position": [
+        25,
+        91
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "photo-tree-14-12a-1",
+      "position": [
+        -44.803,
+        166.979
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "photo-tree-14-12a-2",
+      "position": [
+        -49.22,
+        183.677
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "photo-tree-14-12a-3",
+      "position": [
+        -53.637,
+        197.035
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "photo-tree-14-12a-8",
+      "position": [
+        -29.027,
+        134.697
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-sirenevy9-birch-0",
+      "position": [
+        209,
+        109
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "observed-sirenevy9-birch-1",
+      "position": [
+        207,
+        118
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "october-tree-1",
+      "position": [
+        -28,
+        285
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "october-tree-2",
+      "position": [
+        -29,
+        296
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "october-tree-6",
+      "position": [
+        30,
+        288
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "october-tree-12",
+      "position": [
+        47,
+        365
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "south-house-tree-8",
+      "position": [
+        202,
+        -163
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "south-house-tree-9",
+      "position": [
+        218,
+        -150
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "south-house-tree-10",
+      "position": [
+        211,
+        -224
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    },
+    {
+      "id": "south-house-tree-11",
+      "position": [
+        229,
+        -202
+      ],
+      "note": "Withheld due to route/building/entry clearance; original evidence coordinate retained for manual review."
+    }
+  ]
+}

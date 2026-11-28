@@ -7,20 +7,39 @@ import { Batches } from './batch';
 import { inLand, inPolygon, nearestOnSegment, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, Road, WorldData, Year } from '../world/types';
 import type { CollisionWorld } from '../player/collision';
-import { elevation } from '../world/elevation';
+import { elevation, terrainCutBounds } from '../world/elevation';
 import { landAt, roadsAt } from '../timeline/environment';
 import {courtsAt} from './courts';
-import type {GroundStrip} from './surfaces';
+import {isPedestrian,type GroundStrip} from './surfaces';
+import type {SurfaceMask} from './surface-layout';
 import {stopsAt} from './stops';
-import {spacesAt} from '../timeline/environment';
+import {sportsAt,spacesAt} from '../timeline/environment';
 
-export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial) {
+export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mask?:SurfaceMask) {
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
   const mesh=new Mesh('dem-relief',scene),positions:number[]=[],indices:number[]=[],uvs:number[]=[];
+  // Cells touched by an installed local cut are subdivided (0.5 m) with the same
+  // diagonal, so rendered ground equals terrainHeight there and stays exact elsewhere.
+  const boxes=terrainCutBounds(),pad=grid.step;
+  const fine=(i:number,j:number)=>{const x=grid.x0+i*grid.step,z=grid.z0+j*grid.step;return boxes.some(([x0,z0,x1,z1])=>x+grid.step>=x0-pad&&x<=x1+pad&&z+grid.step>=z0-pad&&z<=z1+pad);};
   for(let j=0;j<grid.rows;j++)for(let i=0;i<grid.columns;i++) {
     const x=grid.x0+i*grid.step,z=grid.z0+j*grid.step;
     positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);
-    if(i<grid.columns-1&&j<grid.rows-1){const a=j*grid.columns+i,b=a+1,c=a+grid.columns,d=c+1;indices.push(a,b,c,b,d,c);}
+
+  }
+  const face=(a:number,b:number,c:number)=>{
+    if(!mask){indices.push(a,b,c);return;}
+    const ids=[a,b,c,c],points=ids.map(i=>[positions[i*3],positions[i*3+2]] as Point),q={points,heights:ids.map(i=>positions[i*3+1]),bounds:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]};
+    const fragments=mask.cut(q);if(fragments.length===1&&fragments[0]===q){indices.push(a,b,c);return;}
+    for(const f of fragments){const start=positions.length/3;for(let i=0;i<3;i++){const p=f.points[i];positions.push(p[0],f.heights[i],p[1]);uvs.push(p[0]/2,p[1]/2);}indices.push(start,start+1,start+2);}
+  };
+  for(let j=0;j<grid.rows-1;j++)for(let i=0;i<grid.columns-1;i++)if(!fine(i,j)){const a=j*grid.columns+i,b=a+1,c=a+grid.columns,d=c+1;face(a,b,c);face(b,d,c);}
+  const n=Math.round(grid.step*2);
+  for(let j=0;j<grid.rows-1;j++)for(let i=0;i<grid.columns-1;i++){
+    if(!fine(i,j))continue;
+    const start=positions.length/3,x0=grid.x0+i*grid.step,z0=grid.z0+j*grid.step;
+    for(let b=0;b<=n;b++)for(let a=0;a<=n;a++){const x=x0+a*grid.step/n,z=z0+b*grid.step/n;positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);}
+    for(let b=0;b<n;b++)for(let a=0;a<n;a++){const p=start+b*(n+1)+a,q=p+1,r=p+n+1,t=r+1;face(p,q,r);face(q,t,r);}
   }
   const colors:number[]=[];
   for(let i=0;i<positions.length;i+=3){const v=.93+.055*Math.sin(positions[i]/23)*Math.cos(positions[i+2]/31);colors.push(v,v,.98*v,1);}
@@ -93,7 +112,7 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
     const scale=name.includes('grass-apron')?2:4;
     face(p,curb?[[along/4,0],[along/4,1],[(along+length)/4,0],[(along+length)/4,1]]:q.points.map(p=>[p[0]/scale,p[1]/scale]));
     if(solid) {
-      const sides=[[0,2],[3,1],...(index===0?[[1,0]]:[]),...(index===quads.length-1?[[2,3]]:[])];
+      const sides=[[0,1],[1,3],[3,2],[2,0]].filter(([a,b])=>p[a].some((v,i)=>Math.abs(v-p[b][i])>1e-8));
       for(const [a,b] of sides)face([p[a],p[b],[p[a][0],terrainHeight(p[a][0],p[a][2])+.015,p[a][2]],[p[b][0],terrainHeight(p[b][0],p[b][2])+.015,p[b][2]]],[[along/4,0],[(along+length)/4,0],[along/4,1],[(along+length)/4,1]]);
     }
     along+=length;
@@ -109,16 +128,17 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const extendedCount=data.meta.vegetationBounds?Math.ceil(14400*(expanded[2]-expanded[0]+200)*(expanded[3]-expanded[1]+200)/((bounds[2]-bounds[0]+200)*(bounds[3]-bounds[1]+200))):0;
   const age=1; // A forest in 1985 was not necessarily younger than a forest in 2025.
   const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind));
-  const clearOfRoad=roadClearance(roads),spaces=spacesAt(data,year),stops=stopsAt(data,year),courts=courtsAt(data,year);
+  const clearOfRoad=roadClearance(roads),spaces=spacesAt(data,year),stops=stopsAt(data,year),courts=[...courtsAt(data,year),...sportsAt(data,year)];
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
+  const clearTrunk=roadClearance(roads,.65);
   // Rejection sampling uses a fixed candidate sequence for all periods and settings.
   for(let i=0;i<14400+extendedCount;i++) {
     const area=i<14400?bounds:expanded;
     const x=area[0]-100+random()*(area[2]-area[0]+200),z=area[1]-100+random()*(area[3]-area[1]+200);
     const size=6+random()*6,rotation=random()*Math.PI*2,variant=Math.floor(random()*3),accept=random();
     if(i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
-    const court=courts.some(c=>inPolygon([x,z],c.points));
+    const court=courts.some(c=>inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);}));
     const forest=!court&&!spaces.some(s=>inPolygon([x,z],s.points))&&forestPolygons.some(l=>inLand([x,z],l));
     if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||!clearOfRoad([x,z])||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
     const h=size*age,y=terrainHeight(x,z),id='tree-'+i;
@@ -136,6 +156,9 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   }
   for(const tree of data.environment?.trees??[]) {
     if(data.environment?.removed_ids.includes(tree.id)||tree.from!==undefined&&year<tree.from||tree.to!==undefined&&year>tree.to)continue;
+    // Photo-derived positions have metre-level uncertainty too. Preserve the
+    // evidence coordinate, but withhold any trunk that would occupy a route.
+    if(!clearTrunk(tree.position)||buildings.some(b=>inPolygon(tree.position,b.footprint))||buildings.some(b=>b.entrances?.value.some(e=>Math.hypot(tree.position[0]-e.position[0],tree.position[1]-e.position[1])<2.1)))continue;
     const [x,z]=tree.position,y=terrainHeight(x,z),h=tree.height*age;
     const spruce=tree.species==='spruce',radius=tree.crownRadius??h*.22;
     batches.add('observed-trunks-'+(tree.species??'birch'),'cylinder',tree.species==='birch'?mats.birch:mats.bark,new Vector3(x,y+h*.4,z),new Vector3(spruce?.34:.27,h*.8,spruce?.34:.27));
@@ -151,6 +174,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
 }
 
 export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld) {
+  const routes=roadsAt(data,year),clearPole=roadClearance(routes,.3),clearBench=roadClearance(routes,.9),clearCar=roadClearance(routes.filter(isPedestrian),2.6);
   const street=roadsAt(data,year).filter(r=>r.name===data.meta.streetName&&r.points.length>4);
   const random=seeded(179),taken:Point[]=[];
   for(const road of street) {
@@ -171,15 +195,17 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
         taken.push(p);
         for(const side of [-1,1]) {
           const x=p[0]+nx*(road.width/2+3.2)*side,z=p[1]+nz*(road.width/2+3.2)*side,y=terrainHeight(x,z);
+          if(!clearPole([x,z])||(data.environment?.objects??[]).some(o=>o.kind==='lamp'&&Math.hypot(o.position[0]-x,o.position[1]-z)<12))continue;
           const lampHeight=year===2025?6.8:7.8;
           batches.add('lamp-poles','cylinder',mats.metal,new Vector3(x,y+lampHeight/2,z),new Vector3(.12,lampHeight,.12));
           collision.colliders.push({id:'lamp-'+x+'-'+z,polygon:[[x-.07,z-.07],[x+.07,z-.07],[x+.07,z+.07],[x-.07,z+.07]],bottom:y,top:y+lampHeight});
           batches.add('lamp-heads','box',mats.light,new Vector3(x-nx*side*.55,y+lampHeight,z-nz*side*.55),new Vector3(year===2025?.65:.9,.16,.35),yaw);
-          if(side===1&&random()>.35) bench(batches,mats,x+dx*3,z+dz*3,yaw+Math.PI/2);
+          if(side===1&&random()>.35&&clearBench([x+dx*3,z+dz*3])) bench(batches,mats,x+dx*3,z+dz*3,yaw+Math.PI/2);
         }
         // Period-specific fleet density, silhouettes and muted colors are procedural.
         if(random()>(year===1985?.65:year===2005?.35:.1)) {
           const x=p[0]+nx*(road.width/2-1)*-1,z=p[1]+nz*(road.width/2-1)*-1;
+          if(!clearCar([x,z]))continue;
           car(batches,mats,year,x,z,yaw,Math.floor(random()*3));
           const width=1.85,len=4.4,c=Math.cos(yaw),s=Math.sin(yaw);
           const polygon:Point[]=[[-width/2,-len/2],[width/2,-len/2],[width/2,len/2],[-width/2,len/2]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
@@ -204,6 +230,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
   for(const object of data.environment?.objects??[]) {
     if(data.environment?.removed_ids.includes(object.id)||object.from!==undefined&&year<object.from||object.to!==undefined&&year>object.to)continue;
     const [x,z]=object.position,y=terrainHeight(x,z),yaw=object.yaw??0;
+    if(object.kind==='lamp'&&!clearPole([x,z])||object.kind==='bench'&&!clearBench([x,z])||object.kind==='bin'&&!clearPole([x,z]))continue;
     if(object.kind==='bench')bench(batches,mats,x,z,yaw);
     else if(object.kind==='bin') {
       const h=1.06;
@@ -224,14 +251,17 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       for(const a of [-1,1]){batches.add('observed-play-swing-posts','cylinder',mats.play,at(5+a*1.8,1.35,0),new Vector3(.1,2.7,.1));batches.add('observed-play-chains','cylinder',mats.metal,at(5+a*.45,1.6,0),new Vector3(.025,2,.025));}
       batches.add('observed-play-swing-beam','box',mats.playYellow,at(5,2.7,0),new Vector3(3.8,.12,.15),yaw);
       batches.add('observed-play-swing-seat','box',mats.rubber,at(5,.6,0),new Vector3(1,.08,.35),yaw);
+    } else if(object.kind.startsWith('play-')||object.kind==='sign-board') {
+      playEquipment(object,x,y,z,yaw,batches,mats);
     } else if(object.kind==='fence') {
-      const length=object.length??4;
+      const length=object.length??4,green=object.color==='green';
       const at=(s:number,h:number)=>new Vector3(x+Math.cos(yaw)*s,y+h,z-Math.sin(yaw)*s);
-      for(let d=-length/2;d<=length/2+.01;d+=2)batches.add('observed-fence-posts','cylinder',mats.play,at(d,.7),new Vector3(.055,1.4,.055));
-      for(const h of [.24,1.25])batches.add('observed-fence-rails','box',mats.play,at(0,h),new Vector3(length,.045,.045),yaw);
-      for(let d=-length/2;d<length/2;d+=.22)batches.add('observed-fence-bars','box',mats.play,at(d,.75),new Vector3(.018,1,.018),yaw);
+      const fm=green?mats.playGreen:mats.play,fh=green?1.1:1.4;
+      for(let d=-length/2;d<=length/2+.01;d+=green?2.5:2)batches.add('observed-fence-posts-'+fm.name,'cylinder',fm,at(d,fh/2),new Vector3(.055,fh,.055));
+      for(const h of green?[.12,fh-.06]:[.24,1.25])batches.add('observed-fence-rails-'+fm.name,'box',fm,at(0,h),new Vector3(length,.045,.045),yaw);
+      for(let d=-length/2;d<length/2;d+=green?.13:.22)batches.add('observed-fence-bars-'+fm.name,'box',fm,at(d,green?fh/2:.75),new Vector3(.018,green?fh-.12:1,.018),yaw);
       const c=Math.cos(yaw),s=Math.sin(yaw),polygon:Point[]=[[-length/2,-.05],[length/2,-.05],[length/2,.05],[-length/2,.05]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
-      collision.colliders.push({id:object.id,polygon,bottom:y,top:y+1.4});
+      collision.colliders.push({id:object.id,polygon,bottom:y,top:y+fh});
     }
     else if(object.kind==='lamp') {
       batches.add('observed-lamp-poles','cylinder',mats.metal,new Vector3(x,y+3.4,z),new Vector3(.12,6.8,.12));
@@ -260,5 +290,69 @@ function car(batch:Batches,mats:Record<string,StandardMaterial>,year:Year,x:numb
   for(const side of [-1,1])for(const end of [-1,1]) {
     const px=side*.87,pz=end*length*.32;
     batch.add('car-wheels','cylinder',mats.rubber,new Vector3(x+px*c+pz*s,y+.32,z-px*s+pz*c),new Vector3(.55,.18,.55),yaw+Math.PI/2,Math.PI/2);
+  }
+}
+
+type EnvObject=NonNullable<WorldData['environment']>['objects'][number];
+/** Original authored playground pieces interpreted from 2025 public views; sizes estimated. */
+function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batches,m:Record<string,StandardMaterial>){
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  // a: across (local x), w: along (local z), h: height above ground.
+  const at=(a:number,h:number,w:number)=>new Vector3(x+c*a+s*w,y+h,z-s*a+c*w);
+  const box=(key:string,mat:StandardMaterial,a:number,h:number,w:number,sx:number,sy:number,sz:number,pitch=0)=>b.add('play-'+key+'-'+mat.name,'box',mat,at(a,h,w),new Vector3(sx,sy,sz),yaw,pitch);
+  const post=(mat:StandardMaterial,a:number,w:number,h:number,r=.11)=>b.add('play-posts-'+mat.name,'cylinder',mat,at(a,h/2,w),new Vector3(r,h,r));
+  const roof=(mat:StandardMaterial,a:number,h:number,w:number,r:number,tall=.8)=>b.add('play-roofs-'+mat.name,'cone',mat,at(a,h+tall/2,w),new Vector3(r*2,tall,r*2),yaw);
+  const W=o.width??8,D=o.depth??5;
+  if(o.kind==='play-surface'){
+    box('surface',m.playRubber,0,.025,0,W,.05,D);
+    box('surface-edge',m.trim,0,.06,-D/2,W+.1,.12,.12);box('surface-edge',m.trim,0,.06,D/2,W+.1,.12,.12);
+    box('surface-edge',m.trim,-W/2,.06,0,.12,.12,D);box('surface-edge',m.trim,W/2,.06,0,.12,.12,D);
+  } else if(o.kind==='play-complex'){
+    // Multi-tower complex: blue panel walls, red climbing wall, teal mushroom roofs, slides.
+    const towers:[number,number,number][]=[[-W*.32,-D*.2,1.2],[0,D*.15,1.5],[W*.3,-D*.15,1.2],[W*.05,-D*.35,.9]];
+    for(const [a,w,h] of towers){
+      for(const da of [-.6,.6])for(const dw of [-.6,.6])post(m.playBlue,a+da,w+dw,h+1.6,.09);
+      box('decks',m.playYellow,a,h,w,1.3,.1,1.3);roof(m.playTeal,a,h+1.6,w,1.0,.55);
+      for(const dw of [-.62,.62])box('panels',m.playBlue,a,h+.45,w+dw,1.2,.7,.06);
+    }
+    box('bridges',m.playOrange,-W*.16,1.25,-D*.02,W*.3,.08,.9);box('bridges',m.playOrange,W*.15,1.3,0,W*.28,.08,.9);
+    for(const dw of [-.45,.45]){box('bridge-rails',m.playBlue,-W*.16,1.7,-D*.02+dw,W*.3,.05,.05);box('bridge-rails',m.playBlue,W*.15,1.75,dw,W*.28,.05,.05);}
+    box('climb-walls',m.playRed,-W*.08,.85,D*.42,1.5,1.7,.12,-.35);
+    for(let k=0;k<5;k++)b.add('play-holds-'+m.playYellow.name,'sphere',m.playYellow,at(-W*.08-.5+k*.25,.4+k*.28,D*.42-.05-k*.08),new Vector3(.12,.1,.1));
+    box('slides',m.playRed,W*.3+1.6,.7,-D*.15,.7,.08,2.9,0);b.add('play-slides-tilted-'+m.playRed.name,'box',m.playRed,at(W*.3+1.75,.68,-D*.15),new Vector3(2.9,.08,.7),yaw+Math.PI/2,.42);
+    b.add('play-slides-tilted-'+m.playYellow.name,'box',m.playYellow,at(-W*.32-1.65,.65,-D*.2),new Vector3(2.7,.08,.7),yaw-Math.PI/2,.42);
+    for(let k=0;k<5;k++)box('steps',m.playOrange,W*.05,.18+k*.18,-D*.35-.9-k*.22,.8,.06,.25);
+  } else if(o.kind==='play-tower'){
+    const h=1.3,mat=o.color==='orange'?m.playOrange:m.playYellow;
+    for(const da of [-.7,.7])for(const dw of [-.7,.7])post(mat,da,dw,h+(o.color==='orange'?1.4:1.9),.1);
+    box('decks',m.playBlue,0,h,0,1.5,.1,1.5);
+    if(o.color==='orange'){for(const h2 of [h+.5,h+1.0,h+1.4])box('tower-bars',m.playOrange,0,h2,.72,1.4,.05,.05);}
+    else roof(m.playYellow,0,h+1.9,0,1.1,.9);
+    b.add('play-slides-tilted-'+m.playRed.name,'box',m.playRed,at(0,h/2+.05,1.95),new Vector3(.75,.08,3.0),yaw,.45);
+    for(const da of [-.4,.4])b.add('play-slide-sides-'+m.playRed.name,'box',m.playRed,at(da,h/2+.2,1.95),new Vector3(.06,.25,3.0),yaw,.45);
+    for(let k=0;k<5;k++)box('ladders',m.playOrange,0,.25+k*.25,-.95,.7,.05,.05);
+    for(const da of [-.36,.36])b.add('play-ladder-rails-'+m.playOrange.name,'box',m.playOrange,at(da,.7,-1.0),new Vector3(.05,1.5,.05),yaw,-.2);
+  } else if(o.kind==='play-swing'){
+    for(const a of [-W/2,W/2])for(const dw of [-.6,.6])b.add('play-swing-legs-'+m.playOrange.name,'box',m.playOrange,at(a,1.2,dw*.9),new Vector3(.08,2.45,.08),yaw,dw>0?-.25:.25);
+    box('swing-beams',m.playOrange,0,2.4,0,W,.1,.1);
+    for(const a of [-W/4,W/4]){for(const dw of [-.2,.2])box('swing-chains',m.metal,a+dw,1.5,0,.02,1.8,.02);box('swing-seats',m.rubber,a,.55,0,.5,.06,.25);}
+  } else if(o.kind==='play-rocker'){
+    b.add('play-rocker-springs-'+m.metal.name,'cylinder',m.metal,at(0,.25,0),new Vector3(.16,.5,.16));
+    box('rocker-bodies',o.color==='blue'?m.playBlue:m.playYellow,0,.62,0,.3,.35,.8);box('rocker-heads',m.playRed,0,.85,.35,.25,.3,.12);
+  } else if(o.kind==='play-ring'){
+    b.add('play-rings-'+m.playYellow.name,'torus',m.playYellow,at(0,1.05,0),new Vector3(2.0,2.0,2.0),yaw,Math.PI/2);
+    for(let k=-2;k<=2;k++)box('ring-rungs',m.playOrange,0,1.05+k*.32,0,.05,.05,1.6);
+  } else if(o.kind==='play-arch'){
+    for(const a of [-.45,.45])post(m.playYellow,a,0,1.1,.07);box('arch-tops',m.playYellow,0,1.12,0,.98,.07,.07);
+  } else if(o.kind==='play-climber'){
+    for(const a of [-W/2,W/2])post(m.playYellow,a,0,2.1,.08);box('climber-beams',m.playYellow,0,2.1,0,W,.08,.08);
+    box('climber-panels',m.playGreen,-W/4,1.0,0,W/2-.1,1.8,.06);
+    for(let k=0;k<6;k++)box('climber-rungs',m.playYellow,W/4,.3+k*.32,0,W/2-.1,.04,.04);
+  } else if(o.kind==='play-carousel'){
+    b.add('play-carousel-discs-'+m.playBlue.name,'cylinder',m.playBlue,at(0,.25,0),new Vector3(1.6,.08,1.6));
+    b.add('play-carousel-posts-'+m.metal.name,'cylinder',m.metal,at(0,.6,0),new Vector3(.08,.7,.08));
+    b.add('play-carousel-rings-'+m.playRed.name,'torus',m.playRed,at(0,.85,0),new Vector3(1.2,1.2,1.2));
+  } else if(o.kind==='sign-board'){
+    for(const a of [-.45,.45])post(m.metal,a,0,1.9,.05);box('sign-boards',m.trim,0,1.45,0,1.0,.85,.04);
   }
 }

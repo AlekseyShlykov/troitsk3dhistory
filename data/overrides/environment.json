@@ -1489,107 +1489,6 @@
       "length": 10
     },
     {
-      "id": "october-playground-4-8",
-      "kind": "playground",
-      "position": [
-        38,
-        301
-      ],
-      "to": 2025,
-      "from": 2025,
-      "confidence": "inferred",
-      "evidence": [
-        "october-panorama-2025"
-      ],
-      "note": "Visible 2025 courtyard object; position, scale and simplified shape interpreted from panorama/map.",
-      "yaw": 0.6
-    },
-    {
-      "id": "october-fence-4-8-0",
-      "kind": "fence",
-      "position": [
-        37.5,
-        295.0
-      ],
-      "to": 2025,
-      "from": 2025,
-      "confidence": "inferred",
-      "evidence": [
-        "october-panorama-2025"
-      ],
-      "note": "Visible 2025 courtyard object; position, scale and simplified shape interpreted from panorama/map.",
-      "yaw": 0.0,
-      "length": 27.0
-    },
-    {
-      "id": "october-fence-4-8-1",
-      "kind": "fence",
-      "position": [
-        51.0,
-        303.5
-      ],
-      "to": 2025,
-      "from": 2025,
-      "confidence": "inferred",
-      "evidence": [
-        "october-panorama-2025"
-      ],
-      "note": "Visible 2025 courtyard object; position, scale and simplified shape interpreted from panorama/map.",
-      "yaw": -1.5707963267948966,
-      "length": 17.0
-    },
-    {
-      "id": "october-fence-4-8-2",
-      "kind": "fence",
-      "position": [
-        47.0,
-        312.0
-      ],
-      "to": 2025,
-      "from": 2025,
-      "confidence": "inferred",
-      "evidence": [
-        "october-panorama-2025"
-      ],
-      "note": "Visible 2025 courtyard object; position, scale and simplified shape interpreted from panorama/map.",
-      "yaw": 3.141592653589793,
-      "length": 8.0
-    },
-    {
-      "id": "october-fence-4-8-3",
-      "kind": "fence",
-      "position": [
-        30.5,
-        312.0
-      ],
-      "to": 2025,
-      "from": 2025,
-      "confidence": "inferred",
-      "evidence": [
-        "october-panorama-2025"
-      ],
-      "note": "Visible 2025 courtyard object; position, scale and simplified shape interpreted from panorama/map.",
-      "yaw": 3.141592653589793,
-      "length": 13.0
-    },
-    {
-      "id": "october-fence-4-8-4",
-      "kind": "fence",
-      "position": [
-        24.0,
-        303.5
-      ],
-      "to": 2025,
-      "from": 2025,
-      "confidence": "inferred",
-      "evidence": [
-        "october-panorama-2025"
-      ],
-      "note": "Visible 2025 courtyard object; position, scale and simplified shape interpreted from panorama/map.",
-      "yaw": 1.5707963267948966,
-      "length": 17.0
-    },
-    {
       "id": "october-bench-play",
       "kind": "bench",
       "position": [
@@ -1779,6 +1678,412 @@
         "south-houses-panorama-2025"
       ],
       "note": "Visible green bin/timber bench at the courtyard entrances; inferred metric location."
+    },
+    {
+      "id": "october4-play-fence-nw",
+      "kind": "fence",
+      "color": "green",
+      "position": [
+        34.552,
+        304.415
+      ],
+      "yaw": -0.9536,
+      "length": 24.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Green vertical-bar fence ~1.1 m; outline estimated, skewed like the adjacent footway."
+    },
+    {
+      "id": "october4-play-fence-ne",
+      "kind": "fence",
+      "color": "green",
+      "position": [
+        47.628,
+        305.129
+      ],
+      "yaw": 0.9977,
+      "length": 22.08,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Green vertical-bar fence ~1.1 m; outline estimated, skewed like the adjacent footway."
+    },
+    {
+      "id": "october4-play-fence-se",
+      "kind": "fence",
+      "color": "green",
+      "position": [
+        46.525,
+        285.863
+      ],
+      "yaw": 2.188,
+      "length": 24.5,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Green vertical-bar fence ~1.1 m; outline estimated, skewed like the adjacent footway."
+    },
+    {
+      "id": "october4-play-fence-sw",
+      "kind": "fence",
+      "color": "green",
+      "position": [
+        34.047,
+        284.221
+      ],
+      "yaw": 0.9977,
+      "length": 19.87,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Green vertical-bar fence ~1.1 m; outline estimated, skewed like the adjacent footway."
+    },
+    {
+      "id": "october4-lawn-fence-ne",
+      "kind": "fence",
+      "color": "green",
+      "position": [
+        29.059,
+        285.443
+      ],
+      "yaw": 0.9811,
+      "length": 22.47,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Green vertical-bar fence ~1.1 m; outline estimated, skewed like the adjacent footway."
+    },
+    {
+      "id": "october4-lawn-fence-nw",
+      "kind": "fence",
+      "color": "green",
+      "position": [
+        20.322,
+        291.275
+      ],
+      "yaw": -0.9536,
+      "length": 8.6,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Green vertical-bar fence ~1.1 m; outline estimated, skewed like the adjacent footway."
+    },
+    {
+      "id": "october4-play-surface",
+      "kind": "play-surface",
+      "position": [
+        40.526,
+        295.209
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "width": 22.0,
+      "depth": 18.0,
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-complex",
+      "kind": "play-complex",
+      "position": [
+        40.832,
+        294.256
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "width": 9.0,
+      "depth": 5.5,
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-tower-yellow",
+      "kind": "play-tower",
+      "position": [
+        35.573,
+        299.46
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "color": "yellow",
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-tower-orange",
+      "kind": "play-tower",
+      "position": [
+        33.46,
+        294.582
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "color": "orange",
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-tower-ne",
+      "kind": "play-tower",
+      "position": [
+        41.121,
+        306.068
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "color": "yellow",
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-ring",
+      "kind": "play-ring",
+      "position": [
+        40.3,
+        300.765
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-swing",
+      "kind": "play-swing",
+      "position": [
+        46.045,
+        299.875
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "width": 3.6,
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-arch-1",
+      "kind": "play-arch",
+      "position": [
+        38.574,
+        287.274
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-arch-2",
+      "kind": "play-arch",
+      "position": [
+        38.417,
+        285.67
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-climber",
+      "kind": "play-climber",
+      "position": [
+        35.16,
+        286.264
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "width": 2.4,
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-rocker-1",
+      "kind": "play-rocker",
+      "position": [
+        44.799,
+        289.479
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "color": "blue",
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-rocker-2",
+      "kind": "play-rocker",
+      "position": [
+        47.882,
+        292.441
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-carousel",
+      "kind": "play-carousel",
+      "position": [
+        48.442,
+        295.477
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-sign",
+      "kind": "sign-board",
+      "position": [
+        25.847,
+        294.222
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-bench-1",
+      "kind": "bench",
+      "position": [
+        31.764,
+        298.239
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-bench-2",
+      "kind": "bench",
+      "position": [
+        36.954,
+        288.792
+      ],
+      "yaw": 0.6172,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-bin-1",
+      "kind": "bin",
+      "position": [
+        29.749,
+        295.745
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
+    },
+    {
+      "id": "october4-play-bin-2",
+      "kind": "bin",
+      "position": [
+        35.152,
+        288.845
+      ],
+      "yaw": -0.9536,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Playground beside Октябрьский 4, seen from the courtyard drive in 2025 panoramas (37.292432,55.471305 dir 118/150; 37.292589,55.471458 dir 110-190). Position and size estimated from perspective; equipment simplified."
     }
   ],
   "paths": [
@@ -2975,17 +3280,17 @@
     },
     {
       "id": "october-entry-44104640-0",
-      "name": "Подход к Октябрьский проспект, 4 · 1",
+      "name": "Подход к Октябрьский проспект, 4 · торцевой пандус",
       "kind": "footway",
-      "width": 2.2,
+      "width": 1.6,
       "points": [
         [
-          -1.169,
-          297.583
+          6.619,
+          296.129
         ],
         [
-          -3.194,
-          294.728
+          4.741,
+          290.718
         ]
       ],
       "surface": "asphalt",
@@ -2994,9 +3299,9 @@
           "year": 2025,
           "confidence": "inferred",
           "evidence": [
-            "october-panorama-2025"
+            "october4-panoramas-2025"
           ],
-          "note": "Door approach observed; precise curb gaps and metric position estimated."
+          "note": "Foot of the observed south-west brick ramp to the service road; alignment estimated from 2025 panoramas."
         }
       ],
       "crossSection": {
@@ -3011,17 +3316,17 @@
     },
     {
       "id": "october-entry-44104640-1",
-      "name": "Подход к Октябрьский проспект, 4 · вход со двора",
+      "name": "Подход к Октябрьский проспект, 4 · подъезд 1",
       "kind": "footway",
-      "width": 2.2,
+      "width": 2.4,
       "points": [
         [
-          17.877,
-          306.913
+          19.515,
+          304.97
         ],
         [
-          20.732,
-          304.888
+          20.819,
+          304.044
         ]
       ],
       "surface": "asphalt",
@@ -3030,9 +3335,9 @@
           "year": 2025,
           "confidence": "inferred",
           "evidence": [
-            "october-panorama-2025"
+            "october4-panoramas-2025"
           ],
-          "note": "Door approach observed; precise curb gaps and metric position estimated."
+          "note": "Courtyard approach from the stair of подъезд 1 to the drive; widths estimated from 2025 panoramas."
         }
       ],
       "crossSection": {
@@ -3672,6 +3977,149 @@
       "crossSection": {
         "lift": 0.12
       }
+    },
+    {
+      "id": "october4-approach-clinic-stair",
+      "name": "Октябрьский проспект, 4 · подход к лестнице клиники",
+      "kind": "footway",
+      "width": 3.2,
+      "points": [
+        [
+          -3.436,
+          323.464
+        ],
+        [
+          -9.878,
+          328.036
+        ]
+      ],
+      "surface": "asphalt",
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "october4-panoramas-2025"
+          ],
+          "note": "Street-side approach from the parking strip to the broad clinic stair; 2025 panorama."
+        }
+      ],
+      "crossSection": {
+        "lift": 0.14,
+        "kerbSides": [
+          "left",
+          "right"
+        ],
+        "kerbWidth": 0.18,
+        "kerbLift": 0.17
+      }
+    },
+    {
+      "id": "october4-approach-clinic-ramp",
+      "name": "Октябрьский проспект, 4 · подход к пандусу",
+      "kind": "footway",
+      "width": 1.6,
+      "points": [
+        [
+          -5.799,
+          311.408
+        ],
+        [
+          -8.168,
+          308.674
+        ],
+        [
+          -19.091,
+          314.709
+        ]
+      ],
+      "surface": "asphalt",
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "october4-panoramas-2025"
+          ],
+          "note": "Foot of the long street-side ramp; exact alignment estimated."
+        }
+      ],
+      "crossSection": {
+        "lift": 0.14,
+        "kerbSides": [
+          "left",
+          "right"
+        ],
+        "kerbWidth": 0.18,
+        "kerbLift": 0.17
+      }
+    },
+    {
+      "id": "october4-approach-notch-porch",
+      "name": "Октябрьский проспект, 4 · вход с торца (северо-восток)",
+      "kind": "footway",
+      "width": 1.6,
+      "points": [
+        [
+          24.373,
+          326.556
+        ],
+        [
+          33.412,
+          325.763
+        ]
+      ],
+      "surface": "asphalt",
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "october4-panoramas-2025"
+          ],
+          "note": "Approach to the north-east notch porch from the courtyard drive; estimated."
+        }
+      ],
+      "crossSection": {
+        "lift": 0.14,
+        "kerbSides": [
+          "left",
+          "right"
+        ],
+        "kerbWidth": 0.18,
+        "kerbLift": 0.17
+      }
+    },
+    {
+      "id": "october4-playground-path",
+      "name": "Октябрьский проспект, 4 · плиточная дорожка у детской площадки",
+      "kind": "footway",
+      "width": 1.8,
+      "points": [
+        [
+          20.917,
+          298.334
+        ],
+        [
+          26.337,
+          293.875
+        ],
+        [
+          39.148,
+          274.605
+        ]
+      ],
+      "surface": "paving_stones",
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "october4-panoramas-2025"
+          ],
+          "note": "Paving-stone walk between the playground and the fenced lawn, seen from the courtyard drive in 2025; alignment estimated."
+        }
+      ]
     }
   ],
   "removed_ids": [],
@@ -3876,6 +4324,125 @@
       ],
       "note": "Visible flat-roof shelter; dimensions and centre offset from platform node inferred, not a measured survey. Open road-facing front, glass back/ends, one opaque information panel. No historical backdating. Platform front interpreted to meet mapped carriageway kerb; exact bay geometry unresolved.",
       "platformOffset": 1.626
+    }
+  ],
+  "terrainCuts": [
+    {
+      "id": "october4-north-drive-cut",
+      "from": 2025,
+      "to": 2025,
+      "corridors": [
+        {
+          "points": [
+            [
+              5.14,
+              350.401
+            ],
+            [
+              6.608,
+              349.359
+            ],
+            [
+              24.794,
+              336.453
+            ],
+            [
+              31.243,
+              331.717
+            ]
+          ],
+          "depths": [
+            0,
+            0,
+            1.25,
+            1.2
+          ],
+          "halfWidth": 2.28,
+          "blend": 6,
+          "hard": [
+            {
+              "side": 1,
+              "start": 0,
+              "end": 12.1,
+              "fade": 4
+            }
+          ]
+        },
+        {
+          "points": [
+            [
+              28.388,
+              333.743
+            ],
+            [
+              31.132,
+              329.833
+            ],
+            [
+              31.79,
+              323.849
+            ],
+            [
+              28.16,
+              313.55
+            ],
+            [
+              22.275,
+              303.011
+            ]
+          ],
+          "depths": [
+            1.2,
+            1.15,
+            0.95,
+            0.45,
+            0.0
+          ],
+          "halfWidth": 3.5,
+          "blend": 8
+        }
+      ],
+      "exclusions": [
+        [
+          [
+            1.15,
+            345.47
+          ],
+          [
+            3.494,
+            348.773
+          ],
+          [
+            23.393,
+            334.651
+          ],
+          [
+            24.227,
+            333.753
+          ],
+          [
+            24.637,
+            332.603
+          ],
+          [
+            24.588,
+            331.412
+          ],
+          [
+            24.179,
+            330.231
+          ],
+          [
+            23.74,
+            329.439
+          ]
+        ]
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        "october4-panoramas-2025"
+      ],
+      "note": "Walled drive between Октябрьский 4 and 4А descends from the street-side service road into the courtyard: ~0.9 m parapets at the top grow to ~2.1 m retaining walls at the bottom (2025 panoramas from both ends), so the drop is estimated at ~1.25 m. The ~30 m FABDEM (50 m smoothing) cannot resolve it; this local cut is an inferred earthwork, not a survey. House-side upper strip with the shop porch keeps original ground."
     }
   ]
 }

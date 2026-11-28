@@ -33,7 +33,7 @@
 - [ ] Replace coarse DEM conditioning with survey-grade ground levels if available; establish historic earthworks independently.
 - [ ] Improve foliage/canopy silhouettes, vehicles, fences, intersections and civilian realism from evidence; authored start/stop/turn clips remain open.
 - [ ] Obtain local recognizability review; exact reconstruction has not been established.
-- [ ] Connect a supplied GitHub destination and enable Pages only if requested. Keep localhost:5173 running; no hosted deployment currently exists.
+- [ ] Enable Pages only if requested. The supplied repository is https://github.com/AlekseyShlykov/troitsk3dhistory; keep localhost:5173 running. Shared photos/comments also need a persistent API.
 
 ## Streetscape checkpoint additions
 
@@ -106,7 +106,7 @@
 - [x] Review extended terrain at1:1 scale; add five inferred aprons, preserve original FABDEM crop and separate terrace steps from ground relief. Regenerate conservative northern Landsat forest region; extend deterministic sampling without diluting old density, keep paths clear.
 - [x] Optimize fixed-radius forest road exclusions and spatially cull180m forest batches. Preserve movement/camera and independent Canvas atlas.
 - [ ] Complete individually readable **all-side** survey of new buildings: low utility/clinic/kindergarten wings, hidden residential ends/door assemblies, exact window totals and facade colors remain unresolved. `reports/expansion_building_audit.csv` lists coverage for every new/revised object;43 floor counts remain procedural across the full context inventory.
-- [ ] Refine the plaza's curved west glazed hall, exact terrace/planter footprints, original roof lights, entrance doors, and the2005 large fountain from dated photographic evidence. Current scene is a sourced approximation, not an exact replica.
+- [ ] Refine the plaza's south glazed hall (Sirenevy1A; the north library is a separate ordinary brick volume), exact terrace/planter footprints, original roof lights, entrance doors, and the2005 large fountain from dated photographic evidence. Current scene is a sourced approximation, not an exact replica.
 - [ ] Find precise historic lateral/entrance paths and ground levels;2002 map/2005 newspaper support main corridors only. Full-resolution historical footprints/roof shapes and intra-year1985/2005 completion stages remain incomplete.
 - [ ] Obtain surveyed terrain/spot heights or a reliable engineering topo plan. Current~30m source, smoothing and inferred aprons do not verify street-scale/historic earthworks.
 - [ ] Resolve original USGS1984 aerial identity and visually verify the indexed1988 DetskiyMir caption (local sources disagree1986/1987); do not collapse the date range.
@@ -115,3 +115,31 @@
 - [ ] Resolve intra-year occupancy for buildings reported complete1985/2005; year-level passports do not establish the exact summer date shown by the UI.
 
 - [x] Expansion checkpoint validation:49 unit +2API, production build,44 full browser +16 expansion +21 feature +18 archive/south checks, deterministic source-preserving regeneration and closed GeoJSON rings. Isolated standing-view36.1–47.9FPS at1440×900/medium/.6/shadows on IrisPlus655; expanded-area samples and generation times retained.
+
+## Октябрьский 4 refinement — 2026-11-28
+
+- [x] Review all four sides of Октябрьский 4 from nine 2025 panorama viewpoints and the map entrance marker; record viewpoints, observations and limits.
+- [x] Correct stepped-end window columns, add mosaic/brick finishes, five-bay loggias, street shopfront/plinth, courtyard ground floor and rooftop room.
+- [x] Model courtyard подъезд 1 (vestibule + clad canopy) and the street clinic entrance (broad stair, column canopy, long ramp), plus SW ramp door, NE round porch, shop porch, lab annex and drive parapet walls, with walkable surfaces and colliders.
+- [x] Add 2025-only approaches without changing the eight `october-entry-*` ids; unit tests, walk test, October browser checks and A/B performance record.
+- [ ] Decide with the user whether the loggia structure and stepped-end layout (likely original panel structure) should also render in 1985/2005, labelled inferred.
+- [ ] Confirm exact end-wall window offsets (panoramas disagree, 0.62–0.75), vestibule/canopy sizes, step counts and the NE porch face on site or from a licensed photo.
+- [x] Resolve `#run-toggle` visibility in the new help panel and update browser interaction; all44 acceptance checks pass. The earlier failed report is superseded.
+- [x] Model the walled north drive as a dated terrain cut with proper street-end piers, continuous walls and estimated heights; re-centre the 2025 drive line.
+- [x] Add the подъезд 1 switchback ramp and replace the misplaced courtyard playground with the observed fenced layout and equipment.
+- [ ] Measure the drive drop, wall heights and playground outline on site (current values come from panorama perspective). Check whether the courtyard level elsewhere differs from FABDEM.
+
+## UI, paired photo references and surface consistency — 2026-11-28
+
+- [x] Introduce the Russian welcome tour, highlighted year selector, PT Sans with bundled OFL, region by era, a single actual street title, and the minimap at bottom left. Preserve help and movement controls.
+- [x] Add F uploads of original photo plus frozen game JPEG and camera/location metadata; store pairs atomically in the shared SQLite API. Add the independent gallery, saved-view restore and owner-side `photos:export` command. Document persistent online storage separately from static hosting.
+- [x] Add the NE Yubileynaya buildings, baths, stadium, former School1 and2025 fences/sports; remove the whole Glinka school placeholder from2005 as requested. Keep dates, user overrides and inferred shapes distinct.
+- [x] Index758 local PastVu metadata cards and separately review eight dated images. Add the evidenced historical school, bath and simple stadium field; keep old paving, modern cladding and exact dimensions unresolved.
+- [x] Review14 further Yandex entrance-marker groups and preserve those door coordinates in every present era, based separately on the user's continuity statement. Standardize the11 twelve-storey entrance assemblies without discarding each stair/ramp design.
+- [x] Audit all151 buildings: authored entrances cover25 of54 residential buildings. Keep29 unresolved buildings visible in `reports/entrance_audit.csv`; do not label their fallback entries verified.
+- [x] Reduce terrain conditioning sigma100→50m at1:1 scale, retaining raw FABDEM and dated local earthwork overrides.
+- [x] Cut overlapping route surfaces and the grass beneath them, share the resulting geometry with physics, and ground the player on the visible surface. Remove route-blocking tree/furniture candidates while retaining original evidence coordinates for review; improve depth precision for facade overlays.
+- [x] Add MIT with Aleksey Shlykov's authorship and an explicit Russian attribution requirement/example for reuse in games or other projects; add NOTICE, asset-license boundaries and a short Russian README.
+- [ ] Complete the remaining29 residential entrance-marker reviews and all-side/metric verification; facade/window counts, precise historic courtyard paths and surveyed ground levels remain incomplete.
+- [ ] Revisit the26 photographic tree candidates withheld by route/building/entrance clearance; confirm source location and survival instead of inventing a new position.
+- [ ] Provision a persistent public photo/comment API when public hosting is requested; GitHub Pages alone cannot store shared uploads.

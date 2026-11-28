@@ -1,0 +1,73 @@
+import type {Point} from '../world/types';
+import type {GroundStrip} from './surfaces';
+
+const EPS=1e-7;
+const area=(p:Point[])=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0)/2;
+const bounds=(p:Point[])=>[Math.min(...p.map(p=>p[0])),Math.min(...p.map(p=>p[1])),Math.max(...p.map(p=>p[0])),Math.max(...p.map(p=>p[1]))];
+const ring=(q:GroundStrip):Point[]=>q.points[2][0]===q.points[3][0]&&q.points[2][1]===q.points[3][1]?q.points.slice(0,3):[q.points[0],q.points[1],q.points[3],q.points[2]];
+const overlaps=(a:number[],b:number[])=>Math.min(a[2],b[2])-Math.max(a[0],b[0])>EPS&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>EPS;
+function half(p:Point[],a:Point,b:Point,sign:number,inside:boolean):Point[]{
+ if(p.length<3)return [];
+ const side=(p:Point)=>sign*((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]));
+ const out:Point[]=[];
+ for(let i=0;i<p.length;i++){
+  const c=p[i],d=p[(i+1)%p.length],u=side(c),v=side(d),cu=inside?u>=-EPS:u<=EPS,cv=inside?v>=-EPS:v<=EPS;
+  if(cu)out.push(c);
+  if(cu!==cv){const t=u/(u-v);out.push([c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t]);}
+ }
+ return out.filter((p,i)=>!i||Math.hypot(p[0]-out[i-1][0],p[1]-out[i-1][1])>EPS);
+}
+/** Convex subtraction produces disjoint convex fragments. Boundary-only
+ * intersections have zero area and never remove an adjacent road segment. */
+export function subtractSurface(subject:Point[],clip:Point[]):Point[][]{
+ const sign=area(clip)>=0?1:-1,out:Point[][]=[];let remaining=subject;
+ for(let i=0;i<clip.length&&remaining.length>=3;i++){
+  const a=clip[i],b=clip[(i+1)%clip.length],outside=half(remaining,a,b,sign,false);
+  if(outside.length>=3&&Math.abs(area(outside))>EPS)out.push(outside);
+  remaining=half(remaining,a,b,sign,true);
+ }
+ return out;
+}
+/** Broad phase is shared by road overlap resolution and terrain grass holes. */
+export class SurfaceMask {
+ private cell=12;private buckets=new Map<string,{p:Point[];b:number[]}[]>();
+ add(q:GroundStrip){const p=ring(q),b=q.bounds,item={p,b};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
+ private each(b:number[],fn:(key:string)=>void){for(let x=Math.floor(b[0]/this.cell);x<=Math.floor(b[2]/this.cell);x++)for(let z=Math.floor(b[1]/this.cell);z<=Math.floor(b[3]/this.cell);z++)fn(x+':'+z);}
+ cut(q:GroundStrip):GroundStrip[]{
+  const seen=new Set<object>();let pieces=[ring(q)];
+  this.each(q.bounds,key=>{for(const mask of this.buckets.get(key)??[]){
+   if(seen.has(mask)||!overlaps(q.bounds,mask.b))continue;seen.add(mask);
+   pieces=pieces.flatMap(p=>overlaps(bounds(p),mask.b)?subtractSurface(p,mask.p):[p]);
+  }});
+  if(!seen.size)return [q];
+  const result:GroundStrip[]=[];
+  const height=(p:Point)=>{
+   for(const ids of [[0,2,1],[1,2,3]]){
+    const [a,b,c]=ids.map(i=>q.points[i]),den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<EPS)continue;
+    const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/den,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/den,w=1-u-v;
+    if(Math.min(u,v,w)>-1e-5)return u*q.heights[ids[0]]+v*q.heights[ids[1]]+w*q.heights[ids[2]];
+   }
+   return q.heights[0];
+  };
+  // Split the input diagonal first: interpolation stays identical to the
+  // original mesh even where a new clip vertex crosses a sloping quad.
+  for(const p of pieces)for(const tri of [[0,2,1],[1,2,3]]){
+   const t=tri.map(i=>q.points[i]);if(Math.abs(area(t))<EPS)continue;
+   let clipped=p;const sign=area(t)>=0?1:-1;for(let i=0;i<3;i++)clipped=half(clipped,t[i],t[(i+1)%3],sign,true);
+   for(let i=1;i+1<clipped.length;i++){const points=[clipped[0],clipped[i],clipped[i+1],clipped[i+1]];if(Math.abs(area(points.slice(0,3)))<=EPS)continue;result.push({...q,points,heights:points.map(height),bounds:bounds(points)});}
+  }
+  return result;
+ }
+}
+export interface SurfaceLayer<T>{id:string;quads:GroundStrip[];material:T;priority:number;solid?:boolean}
+/** One visible material at every X/Z location. Raised kerbs/sidewalks win;
+ * grass grading yields to routes. Grounding consumes these same fragments. */
+export function resolveSurfaces<T>(layers:SurfaceLayer<T>[]){
+ const mask=new SurfaceMask(),out:SurfaceLayer<T>[]=[];
+ for(const layer of [...layers].sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id))){
+  const quads:GroundStrip[]=[];
+  for(const q of layer.quads){quads.push(...mask.cut(q));mask.add(q);}
+  out.push({...layer,quads});
+ }
+ return {layers:out,mask};
+}

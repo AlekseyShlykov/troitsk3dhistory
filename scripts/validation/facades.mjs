@@ -5,7 +5,7 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 try {
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  await page.goto(process.env.QA_URL??'http://127.0.0.1:5173');
- await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>10);
+ await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>10);await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
  await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
  const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data);
  await fs.mkdir('reports/screenshots',{recursive:true});

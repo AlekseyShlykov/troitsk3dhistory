@@ -1,4 +1,5 @@
-import type { Building } from '../world/types';
+import type { Building,Point,Year } from '../world/types';
+import {outwardNormal} from '../world/math';
 
 /** Floor-to-floor heights include slabs; they are not clear ceiling heights. */
 export function buildingProfile(b:Building) {
@@ -11,4 +12,17 @@ export function buildingProfile(b:Building) {
   // Existing unprofiled context retains its attributed overall height.
   if(!p){const factor=(bodyHeight-roofSlab-plinth)/(levels.at(-1)!-plinth);for(let i=1;i<levels.length;i++)levels[i]=plinth+(levels[i]-plinth)*factor;}
   return {levels,bodyHeight,technicalHeight,totalHeight:bodyHeight+technicalHeight};
+}
+
+/** The authored bowed facade projects beyond the source core footprint. Its
+ * collision edge must follow the same sin curve as the visible glass. */
+export function collisionFootprint(b:Building,year:Year):Point[]{
+ const v=b.civic?.value.vault;if(!v||year<v.from)return b.footprint;
+ const points:Point[]=[];
+ for(const [i,a] of b.footprint.entries()){
+  points.push(a);if(i!==v.edge)continue;
+  const c=b.footprint[(i+1)%b.footprint.length],[nx,nz]=outwardNormal(b.footprint,i);
+  for(let j=1;j<20;j++){const t=j/20,d=Math.sin(t*Math.PI)*v.bow;points.push([a[0]+(c[0]-a[0])*t+nx*d,a[1]+(c[1]-a[1])*t+nz*d]);}
+ }
+ return points;
 }

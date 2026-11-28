@@ -5,7 +5,11 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/geospatial'))
 from terrain import sample
 w=json.loads((ROOT/'public/data/world.json').read_text());dem=json.loads((ROOT/'public/data/elevation.json').read_text());old=set(json.loads((ROOT/'data/processed/evidence/expansion-baseline.json').read_text())['buildingIds']);review=json.loads((ROOT/'data/processed/evidence/expansion-review.json').read_text());overrides=json.loads((ROOT/'data/overrides/expansion.json').read_text())['buildings'];by_id={}
-for v in review['views']:
+frontage=ROOT/'data/processed/evidence/yubileynaya-review.json'
+frontage_review=json.loads(frontage.read_text()) if frontage.exists() else {'views':[]}
+frontage_overrides=ROOT/'data/overrides/yubileynaya.json'
+if frontage_overrides.exists():overrides.update(json.loads(frontage_overrides.read_text())['buildings'])
+for v in review['views']+frontage_review['views']:
  for id in v['buildings']:by_id.setdefault(id,[]).append(v)
 rows=[]
 for b in w['buildings']:

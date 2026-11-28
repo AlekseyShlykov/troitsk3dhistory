@@ -5,7 +5,7 @@ const browser=await chromium.launch({channel:'chrome',headless:true}),base=proce
 const out={date:new Date().toISOString(),checks:[],errors:[],views:[],stairSamples:[]},check=(name,value)=>{assert.ok(value,name);out.checks.push(name);console.log('PASS '+name);};
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});page.on('pageerror',e=>out.errors.push(e.message));
- await page.goto(base+'/?view=plaza2025');await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30&&window.__SOLNECHNAYA__.state().year===2025,null,{timeout:60000});
+ await page.goto(base+'/?view=plaza2025');await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30&&window.__SOLNECHNAYA__.state().year===2025,null,{timeout:60000});await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
  const state=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
  const view=async(name,position,yaw,pitch=-.1,distance=6)=>{await page.evaluate(({position,yaw,pitch,distance})=>{window.__SOLNECHNAYA__.teleport(position);window.__SOLNECHNAYA__.setCamera(yaw,pitch,distance);},{position,yaw,pitch,distance});await page.waitForTimeout(450);const s=await state();check(name+' is reachable and grounded',s.free&&s.grounded&&Math.hypot(s.position[0]-position[0],s.position[1]-position[1])<2);out.views.push({name,state:s});await page.screenshot({path:'reports/screenshots/'+name+'.png'});};
  await mkdir('reports/screenshots',{recursive:true});

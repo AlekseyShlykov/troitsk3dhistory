@@ -6,28 +6,32 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import earcut from 'earcut';
-import { center, hash, seeded, terrainHeight,outwardNormal } from '../world/math';
+import { center, hash, seeded, terrainHeight,outwardNormal,originalTerrainHeight } from '../world/math';
 import { Batches } from '../environment/batch';
 import { color, material, wallMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
 import { buildingProfile } from './profile';
 import { renderEntrance } from './entrance';
 import {civicDetails} from './civic';
+import {towerDetailAt,towerDetails} from './tower';
 
 export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
-  const points=b.footprint,heights=points.map(p=>terrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
-  // A coarse DEM's highest corner is not a surveyed finished-floor level.
-  const base=(heights[Math.floor((n-1)/2)]+heights[Math.floor(n/2)])/2-.05,bottom=heights[0]-.4;
+  const points=b.footprint,heights=points.map(p=>originalTerrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
+  // A coarse DEM's highest corner is not a surveyed finished-floor level. Local
+  // cuts beside a building lower only its exposed foundation, never its floors.
+  const base=(heights[Math.floor((n-1)/2)]+heights[Math.floor(n/2)])/2-.05,bottom=Math.min(heights[0],...points.map(p=>terrainHeight(...p)))-.4;
   const positions:number[]=[],indices:number[]=[],uvs:number[]=[],extra:Mesh[]=[];
   const profile=buildingProfile(b),factor=height/profile.bodyHeight;
   const levels=[bottom-base,...profile.levels.map(y=>y*factor),height];
   const vLevels=[(bottom-base-profile.levels[0])/(profile.levels[1]-profile.levels[0])/4,0,...profile.levels.slice(1).map((_,i)=>(i+1)/4),b.floors.value/4+.001];
   const finishGroups=new Map<StandardMaterial,{p:number[];i:number[];uv:number[]}>(),finishMaterials=new Map<string,StandardMaterial>();
+  // Observed ground-floor openings replace the atlas row on those edges only.
+  const tower=towerDetailAt(b,year),plainGround=new Set([...(tower?.groundFloors??[]).map(g=>g.edge),...(tower?.plinths??[]).map(p=>p.edge)]);
   const finishMaterial=(finish:string,tint:string)=>{const key=finish+tint;if(!finishMaterials.has(key))finishMaterials.set(key,wallMaterial(scene,finish,tint));return finishMaterials.get(key)!;};
   for(let i=0;i<points.length;i++) {
     const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
     const windowLayout=b.facadeWindows?.value.find(f=>year>=f.from&&f.edge===i);
-    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,windowColumns:[]}:undefined);
+    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,brickLower:undefined,windowColumns:[],windowWidth:undefined,windowHeight:undefined}:undefined);
     if(finish){
       const surface=finishMaterial(finish.finish,finish.color),brick=finish.brickBase?finishMaterial('brick','#b36d48'):undefined;
       const groups=finishGroups;
@@ -36,9 +40,10 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
         g.p.push(a[0],base+y0,a[1],p[0],base+y0,p[1],p[0],base+y1,p[1],a[0],base+y1,a[1]);g.i.push(start,start+2,start+1,start,start+3,start+2);
         g.uv.push(0,y0/2.7,len/2.7,y0/2.7,len/2.7,y1/2.7,0,y1/2.7);
       };
-      if(brick){face(brick,bottom-base,finish.brickBase!);face(surface,finish.brickBase!,height);}else face(surface,bottom-base,height);
+      if(brick&&finish.brickLower){face(finishMaterial('brick','#c98559'),bottom-base,finish.brickLower);face(brick,finish.brickLower,finish.brickBase!);face(surface,finish.brickBase!,height);}
+      else if(brick){face(brick,bottom-base,finish.brickBase!);face(surface,finish.brickBase!,height);}else face(surface,bottom-base,height);
       const [nx,nz]=outwardNormal(points,i);
-      const columns=windowLayout?.columns??(finish.windowColumns??[]).map(fraction=>({fraction,width:1.4,height:1.55,offsets:[.65],skipGroundLow:false}));
+      const columns=windowLayout?.columns??(finish.windowColumns??[]).map(fraction=>({fraction,width:finish.windowWidth??1.4,height:finish.windowHeight??1.55,offsets:[.65],skipGroundLow:false}));
       for(const column of columns)for(let floor=0;floor<b.floors.value;floor++)for(const offset of column.offsets){
         if(column.skipGroundLow&&floor===0&&offset<1)continue;
         const fraction=column.fraction,y0=profile.levels[floor]*factor+offset,y1=Math.min(y0+column.height,profile.levels[floor+1]*factor-.12),half=column.width/2/len;
@@ -54,7 +59,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
       positions.push(a[0],base+levels[floor],a[1],p[0],base+levels[floor],p[1],p[0],base+levels[floor+1],p[1],a[0],base+levels[floor+1],a[1]);
       // Below-grade foundations and roof slabs must never repeat residential
       // windows, which would falsely add storeys on sloping terrain.
-      const plain=floor===0||floor===levels.length-2||blankEdges.includes(i),v0=plain ? .01 : vLevels[floor],v1=plain ? .01 : vLevels[floor+1];
+      const plain=floor===0||floor===levels.length-2||blankEdges.includes(i)||(floor===1&&plainGround.has(i)),v0=plain ? .01 : vLevels[floor],v1=plain ? .01 : vLevels[floor+1];
       const bays=Math.max(1,Math.round(len/bayWidth));
       uvs.push(0,v0,bays/4,v0,bays/4,v1,0,v1);
       indices.push(start,start+2,start+1,start,start+3,start+2);
@@ -74,7 +79,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
 }
 
 export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[]) {
-  if(b.civic){civicDetails(b,base,height,year,batches,mats);return;}
+  if(b.civic){civicDetails(scene,b,base,height,year,batches,mats,meshes);for(const entry of b.entrances?.value??[])if(year>=b.civic.value.from)renderEntrance(scene,b,entry,year,batches,mats);return;}
   if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes,year);return;}
   if(b.background||b.kind==='church'||b.floors.value<2)return;
   const random=seeded(hash(b.id)),points=b.footprint,c=center(points);
@@ -82,6 +87,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
   const plinth=appearance?.plinthColor?wallMaterial(scene,'paint',appearance.plinthColor):mats.plinth;
   const profile=buildingProfile(b);
   const eligible=points.map((a,i)=>({a,b:points[(i+1)%points.length],index:i})).filter(({a,b})=>Math.hypot(a[0]-b[0],a[1]-b[1])>10);
+  const tower=towerDetailAt(b,year);
   for(const {a,b:p,index} of eligible) {
     const length=Math.hypot(p[0]-a[0],p[1]-a[1]),dx=(p[0]-a[0])/length,dz=(p[1]-a[1])/length;
     const [nx,nz]=outwardNormal(points,index);
@@ -95,6 +101,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
       continue;
     }
     if(length<13)continue;
+    if(tower?.loggias?.edges.includes(index))continue;
     if(appearance&&!appearance.balconyEdges.includes(index))continue;
     // Towers have full-width loggia bands. Their silhouette must differ from
     // the shorter blocks' separate projecting balconies.
@@ -136,7 +143,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
   const entrances=b.entrances?.value??[{position:fallback,normal:[nx,nz] as Point,label:''}];
   for(const [number,entry] of entrances.entries()) {
     const mid=entry.position,[nx,nz]=entry.normal,doorY=renderEntrance(scene,b,entry,year,batches,mats);
-    if(b.address.startsWith('Солнечная')||b.address.startsWith('Октябрьский')) {
+    if((b.address.startsWith('Солнечная')||b.address.startsWith('Октябрьский'))&&!(year>=(entry.design?.observedFrom??0)&&entry.design?.canopy?.sign)&&!entry.noPlate) {
     const sign=MeshBuilder.CreatePlane('address-'+b.id+'-'+number,{width:2.7,height:.46,sideOrientation:Mesh.DOUBLESIDE},scene);
     const tex=new DynamicTexture('address-text-'+b.id+'-'+number,{width:512,height:96},scene,false),ctx=tex.getContext() as CanvasRenderingContext2D;
     ctx.fillStyle=year===1985?'#234b61':'#28525c';ctx.fillRect(0,0,512,96);ctx.fillStyle='#f0ede3';ctx.textAlign='center';ctx.font='30px sans-serif';
@@ -146,7 +153,8 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
     sign.isPickable=false;meshes.push(sign);
   }
   }
-  if(appearance?.roofRooms||profile.technicalHeight>0) {
+  towerDetails(scene,b,base,height,batches,mats,year,meshes);
+  if(!tower?.roofRoom&&(appearance?.roofRooms||profile.technicalHeight>0)) {
     // Lift overruns follow the reported entrance sections; dimensions inferred.
     for(const entry of b.stairwells?.value===1?entrances.slice(0,1):entrances) {
       const [nx,nz]=entry.normal,x=entry.position[0]-nx*4,z=entry.position[1]-nz*4,yaw=Math.atan2(nx,nz);

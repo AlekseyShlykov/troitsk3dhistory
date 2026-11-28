@@ -12,7 +12,7 @@ export class OrbitCamera {
   obstruction:number|null=null;
   constructor(scene:Scene,private collision:CollisionWorld) {
     this.camera=new FreeCamera('orbit-camera',new Vector3(0,3,-5),scene);
-    this.camera.inputs.clear();this.camera.minZ=.06;this.camera.maxZ=800;this.camera.fov=Math.PI/3;
+    this.camera.inputs.clear();this.camera.minZ=.2;this.camera.maxZ=800;this.camera.fov=Math.PI/3;
     scene.activeCamera=this.camera;
   }
   update(dt:number,player:Vector3,look:number[],settings:Settings,snap=false) {

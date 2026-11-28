@@ -100,12 +100,17 @@ def main():
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
     expansion=CONFIG.get('expansion')
     scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
-    extension=ROOT/'data/raw/osm/expansion-2025.json'
-    if expansion and extension.exists():
-        extra=json.loads(extension.read_text())['elements']
-        existing={(e['type'],e['id']) for e in elements}
-        elements += [e for e in extra if e['type']=='way' and (e['type'],e['id']) not in existing]
-        elements += [e for e in building_relations(extra) if (e['type'],e['id']) not in existing]
+    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json']:
+        extension=ROOT/'data/raw/osm'/name
+        if expansion and extension.exists():
+            extra=json.loads(extension.read_text())['elements']
+            if name=='yubileynaya-2025.json':
+                # Southern extract supplies fences/paths; new buildings in this
+                # request are limited to the north frontage, not the institute.
+                extra=[e for e in extra if 'building' not in e.get('tags',{}) or not e.get('geometry') or sum(p['lat'] for p in e['geometry'])/len(e['geometry'])>=55.4715]
+            existing={(e['type'],e['id']) for e in elements}
+            elements += [e for e in extra if e['type']=='way' and (e['type'],e['id']) not in existing]
+            elements += [e for e in building_relations(extra) if (e['type'],e['id']) not in existing]
     ways = [e for e in elements if e['type'] in ['way','relation'] and len(e.get('geometry', [])) > 1]
     street = [e for e in ways if e.get('tags', {}).get('name') == CONFIG['streetName']]
     if not street:
@@ -129,6 +134,13 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
+    for override_name in ['yubileynaya','entrances','pastvu']:
+      frontage_file=ROOT/('data/overrides/'+override_name+'.json')
+      if not frontage_file.exists():continue
+      frontage=json.loads(frontage_file.read_text())
+      for key,value in frontage.items():
+            district[key]=district.get(key,[])+value if isinstance(value,list) else merge(district.get(key,{}),value) if isinstance(value,dict) else value
+
     overrides=merge(overrides,district.get('buildings',{}))
     for e in ways:
         t = e.get('tags', {})
@@ -234,6 +246,8 @@ def main():
         data['meta']['vegetationBounds']=original_bounds
         data['environment']['spaces']=copy.deepcopy(district.get('spaces',[]))
         data['environment']['landmarks']=copy.deepcopy(district.get('landmarks',[]))
+        data['environment']['fences']=copy.deepcopy(district.get('fences',[]))
+        data['environment']['sports']=copy.deepcopy(district.get('sports',[]))
         for key in ['paths','objects','trees']:
             data['environment'][key].extend(copy.deepcopy(district.get(key,[])))
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}

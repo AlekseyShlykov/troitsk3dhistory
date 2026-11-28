@@ -793,6 +793,24 @@
     }
   },
   {
+    "id": "osm-way-44104662",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
     "id": "osm-way-44104664",
     "address": "Центральная улица, 22",
     "stage": "complete",
@@ -2089,11 +2107,12 @@
       "evidence": []
     },
     "presence": {
-      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
-      "confidence": "unknown",
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
       "evidence": [
-        "osm-versions-2025"
-      ]
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
     }
   },
   {
@@ -2182,11 +2201,12 @@
       ]
     },
     "presence": {
-      "value": "Construction in2005; finished school opens2008. Actual2005 build phase is unknown.",
-      "confidence": "verified",
+      "value": "2005 layer intentionally omits this footprint at the user request. Reported construction start2004 is retained as a separate fact; the exact early build stage is not reconstructed.",
+      "confidence": "inferred",
       "evidence": [
         "glinki-building-history"
-      ]
+      ],
+      "note": "User presentation correction2026-11-28: no building or construction placeholder in2005. This is not a claim that construction began after2005."
     }
   },
   {
@@ -2362,6 +2382,332 @@
       "evidence": [
         "osm"
       ]
+    }
+  },
+  {
+    "id": "osm-way-40478057",
+    "address": "Юбилейная улица, 4",
+    "stage": "complete",
+    "completed": {
+      "value": 1967,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104634",
+    "address": "Школьная улица, 10А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104656",
+    "address": "Октябрьский проспект, 12",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104660",
+    "address": "Спортивная улица, 5",
+    "stage": "complete",
+    "completed": {
+      "value": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "sportivnaya-renovation"
+      ],
+      "note": "New block in panorama; old1967 passport is NOT used for this modern replacement. Developer timing refers to the renovation site, exact block mapping inferred."
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104661",
+    "address": "Спортивная улица, 7",
+    "stage": "complete",
+    "completed": {
+      "value": 1966,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104663",
+    "address": "Центральная улица, 10",
+    "stage": "complete",
+    "completed": {
+      "value": 1966,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104669",
+    "address": "Центральная улица, 12",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104672",
+    "address": "Школьная улица, 11",
+    "stage": "complete",
+    "completed": {
+      "value": 1968,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104673",
+    "address": "Школьная улица, 13",
+    "stage": "complete",
+    "completed": {
+      "value": 1967,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104674",
+    "address": "Спортивная улица, 9",
+    "stage": "complete",
+    "completed": {
+      "value": 1967,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104676",
+    "address": "Школьная улица, 9",
+    "stage": "complete",
+    "completed": {
+      "value": 1968,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104678",
+    "address": "Школьная улица, 10 · бывшая школа №1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "OSM address12/namePushkov conflicts with current Yandex address10 and 2021 municipal licensing record Shkolnaya10. Current institution tenant is not asserted; original tags preserved."
+    }
+  },
+  {
+    "id": "osm-way-47943446",
+    "address": "Октябрьский проспект, 16",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-144276426",
+    "address": "Октябрьский проспект, 14",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-144324767",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-521743963",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
+    }
+  },
+  {
+    "id": "osm-way-44104681",
+    "address": "Спортивная улица, 3",
+    "stage": "complete",
+    "completed": {
+      "value": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "sportivnaya-renovation"
+      ],
+      "note": "New block in panorama; old1967 passport is NOT used for this modern replacement. Developer timing refers to the renovation site, exact block mapping inferred."
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
     }
   },
   {

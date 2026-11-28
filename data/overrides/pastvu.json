@@ -1,0 +1,232 @@
+{
+  "buildings": {
+    "osm-way-44104678": {
+      "observedPeriods": [
+        1985,
+        2005,
+        2025
+      ],
+      "civic": {
+        "value": {
+          "from": 1985,
+          "glazedEdges": [],
+          "kind": "school",
+          "lowerHeight": 6.2,
+          "frameColor": "#e6e7df",
+          "trimColor": "#e1d6b6",
+          "rows": [
+            {
+              "center": 1.7,
+              "height": 2.1
+            },
+            {
+              "center": 4.5,
+              "height": 1.5
+            }
+          ],
+          "wings": [
+            {
+              "points": [
+                [
+                  511.261,
+                  632.707
+                ],
+                [
+                  522.285,
+                  623.734
+                ],
+                [
+                  560.052,
+                  670.132
+                ],
+                [
+                  549.015,
+                  679.105
+                ]
+              ],
+              "height": 10.5,
+              "levels": 3
+            },
+            {
+              "points": [
+                [
+                  527.333,
+                  603.919
+                ],
+                [
+                  538.925,
+                  594.491
+                ],
+                [
+                  590.512,
+                  657.887
+                ],
+                [
+                  578.926,
+                  667.305
+                ]
+              ],
+              "height": 10.5,
+              "levels": 3
+            }
+          ],
+          "faces": [
+            {
+              "edge": 11,
+              "bays": 4,
+              "windowWidth": 2.5,
+              "rows": [
+                {
+                  "center": 2.7,
+                  "height": 3.7
+                }
+              ]
+            }
+          ],
+          "historicTrimColor": "#c5b995",
+          "historicBefore": 2025
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yubileynaya-panorama-2025",
+          "pastvu-review-2026"
+        ],
+        "note": "Street entrance/low connector and three-storey wings visible behind trees. Wing split and dimensions interpreted from footprint; full courtyard elevations obscured. Earlier presence corroborated by dated PastVu card; present footprint/metric dimensions are continuity inferences."
+      },
+      "states": [
+        {
+          "from": 1985,
+          "to": 2005,
+          "stage": "complete",
+          "facade": "brick",
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-review-2026"
+          ]
+        }
+      ],
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "finish": "paint",
+            "color": "#e1d6b6"
+          },
+          {
+            "from": 1985,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "finish": "brick",
+            "color": "#c5b995"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "pastvu-review-2026",
+          "yubileynaya-panorama-2025"
+        ],
+        "note": "1984 class photograph exposes pale brick/glass-block bay; modern insulation is later. Metric texture is original interpretation."
+      }
+    },
+    "osm-way-144276426": {
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "civic": {
+        "value": {
+          "from": 2005,
+          "glazedEdges": [
+            4
+          ],
+          "kind": "bathhouse",
+          "frameColor": "#3b3f3a",
+          "rows": [
+            {
+              "center": 1.7,
+              "height": 1.8
+            },
+            {
+              "center": 4.7,
+              "height": 2.0
+            }
+          ],
+          "faces": [
+            {
+              "edge": 4,
+              "bays": 8,
+              "windowWidth": 2.5
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yubileynaya-panorama-2025",
+          "troitsk-baths-operator",
+          "pastvu-review-2026"
+        ],
+        "note": "Two high rectangular window tiers plus upper arched transoms in operator facade photograph and 2025 panorama; OSM building:levels=1 conflicts. 8.9 m total is estimated, not measured. Earlier presence corroborated by dated PastVu card; present footprint/metric dimensions are continuity inferences."
+      }
+    }
+  },
+  "sports": [
+    {
+      "id": "stadium-historic-field",
+      "name": "Городской стадион · малое поле",
+      "points": [
+        [
+          478.959,
+          732.616
+        ],
+        [
+          512.523,
+          705.933
+        ],
+        [
+          472.554,
+          655.672
+        ],
+        [
+          438.99,
+          682.366
+        ]
+      ],
+      "kind": "football",
+      "track": false,
+      "to": 2005,
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-review-2026"
+      ],
+      "note": "Football field seen1980; continuity to1985/2005 inferred. Approximate modern footprint reused for scale only, not verified old boundary. No modern track/nets/lights/stands or painted competition markings.",
+      "from": 1985,
+      "historic": true
+    }
+  ]
+}

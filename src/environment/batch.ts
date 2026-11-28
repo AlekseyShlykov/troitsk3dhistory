@@ -3,19 +3,27 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
 import { Material } from '@babylonjs/core/Materials/material';
+import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
+
+/** Original low-poly segmental transom, with a real curved upper outline. */
+function archMesh(name:string,scene:Scene){
+  const mesh=new Mesh(name,scene),p=[0,0,0],uv=[.5,0],idx:number[]=[];
+  for(let i=0;i<=20;i++){const a=i/20*Math.PI,x=Math.cos(a)/2,y=Math.sin(a);p.push(x,y,0);uv.push(x+.5,y);if(i)idx.push(0,i,i+1);}
+  const data=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(p,idx,normals);data.positions=p;data.indices=idx;data.normals=normals;data.uvs=uv;data.applyToMesh(mesh);return mesh;
+}
 
 /** Thin-instance batches keep hundreds of windows/trees/props to a few draw calls. */
 export class Batches {
   private entries=new Map<string,{mesh:Mesh;matrices:number[]}>();
   constructor(private scene:Scene,readonly meshes:Mesh[]) {}
-  add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
+  add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
     // Distant forest regions can be culled separately as the playable district
     // grows. Instance transforms, deterministic positions and density persist.
     if(/^(canopy-|leaves-|tree-trunks-)/.test(key))key+='-cell-'+Math.floor(p.x/180)+'-'+Math.floor(p.z/180);
     let entry=this.entries.get(key);
     if(!entry) {
-      const mesh=kind==='torus'?MeshBuilder.CreateTorus(key,{diameter:1,thickness:.1,tessellation:16},this.scene):kind==='plane'?MeshBuilder.CreatePlane(key,{size:1,sideOrientation:Mesh.DOUBLESIDE},this.scene):kind==='box'?MeshBuilder.CreateBox(key,{size:1},this.scene):kind==='cone'?MeshBuilder.CreateCylinder(key,{height:1,diameterTop:0,diameterBottom:1,tessellation:9},this.scene):kind==='cylinder'?MeshBuilder.CreateCylinder(key,{height:1,diameter:1,tessellation:7},this.scene):MeshBuilder.CreateSphere(key,{diameter:1,segments:key.startsWith('canopy-')?3:6},this.scene);
+      const mesh=kind==='arch'?archMesh(key,this.scene):kind==='torus'?MeshBuilder.CreateTorus(key,{diameter:1,thickness:.1,tessellation:16},this.scene):kind==='plane'?MeshBuilder.CreatePlane(key,{size:1,sideOrientation:Mesh.DOUBLESIDE},this.scene):kind==='box'?MeshBuilder.CreateBox(key,{size:1},this.scene):kind==='cone'?MeshBuilder.CreateCylinder(key,{height:1,diameterTop:0,diameterBottom:1,tessellation:9},this.scene):kind==='cylinder'?MeshBuilder.CreateCylinder(key,{height:1,diameter:1,tessellation:7},this.scene):MeshBuilder.CreateSphere(key,{diameter:1,segments:key.startsWith('canopy-')?3:6},this.scene);
       if(key.startsWith('canopy-')) {
         const positions=mesh.getVerticesData('position')!;
         for(let i=0;i<positions.length;i+=3){const x=positions[i],y=positions[i+1],z=positions[i+2],r=1+.10*Math.sin(x*43+y*31)*Math.cos(z*37-y*24);positions[i]*=r;positions[i+1]*=r;positions[i+2]*=r;}
@@ -26,13 +34,18 @@ export class Batches {
       mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=!/^(loggia-|balcony-|building-|blank-gable|entry-|utility-|observed-transformer-|civic-glazing|civic-window|bookshop-exterior-stair)/.test(key);
       entry={mesh,matrices:[]};this.entries.set(key,entry);this.meshes.push(mesh);
     }
+    if(kind==='arch')mat.backFaceCulling=false;
     const matrix=Matrix.Compose(scale,Quaternion.RotationYawPitchRoll(yaw,pitch,0),p);
     entry.matrices.push(...matrix.asArray());
   }
   finish(){
     for(const {mesh,matrices} of this.entries.values()) {
       mesh.thinInstanceSetBuffer('matrix',new Float32Array(matrices),16,true);
-      mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();
+      mesh.thinInstanceRefreshBoundingInfo(true);
+      // Solid crowns preserve every distant tree. Alpha leaf cards are only
+      // needed nearby; whole180m cells fade into the existing distance fog.
+      if(mesh.name.startsWith('leaves-'))mesh.addLODLevel(150+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
+      mesh.freezeWorldMatrix();
     }
   }
 }

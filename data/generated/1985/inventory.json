@@ -1396,5 +1396,23 @@
         "osm"
       ]
     }
+  },
+  {
+    "id": "osm-way-44104678",
+    "address": "Школьная улица, 10 · бывшая школа №1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "OSM address12/namePushkov conflicts with current Yandex address10 and 2021 municipal licensing record Shkolnaya10. Current institution tenant is not asserted; original tags preserved."
+    }
   }
 ]

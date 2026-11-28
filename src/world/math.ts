@@ -1,5 +1,5 @@
 import type { Point, Land } from './types';
-import { groundHeight } from './elevation';
+import { groundHeight, uncutGroundHeight } from './elevation';
 
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 export const damp = (a: number, b: number, rate: number, dt: number) => a + (b-a) * (1-Math.exp(-rate*dt));
@@ -49,3 +49,4 @@ export const center = (points: Point[]): Point => {
 };
 /** Real georeferenced DEM, relative to the shared origin's orthometric height. */
 export const terrainHeight = groundHeight;
+export const originalTerrainHeight = uncutGroundHeight;

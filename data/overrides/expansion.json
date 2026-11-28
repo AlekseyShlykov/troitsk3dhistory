@@ -3177,15 +3177,15 @@
         ]
       },
       "observedPeriods": [
-        2005,
         2025
       ],
       "presence": {
-        "value": "Construction in2005; finished school opens2008. Actual2005 build phase is unknown.",
-        "confidence": "verified",
+        "value": "2005 layer intentionally omits this footprint at the user request. Reported construction start2004 is retained as a separate fact; the exact early build stage is not reconstructed.",
+        "confidence": "inferred",
         "evidence": [
           "glinki-building-history"
-        ]
+        ],
+        "note": "User presentation correction2026-11-28: no building or construction placeholder in2005. This is not a claim that construction began after2005."
       }
     },
     "osm-way-27950159": {

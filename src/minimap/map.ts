@@ -4,7 +4,7 @@ import type { Building, Elevation, Point, WorldData, Year } from '../world/types
 import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt} from '../timeline/environment';
 import {isPedestrian,isUnpaved} from '../environment/surfaces';
-import {spacesAt} from '../timeline/environment';
+import {sportsAt,fencesAt,spacesAt} from '../timeline/environment';
 
 // Canvas2D only; no map tiles, runtime API key, or backend required.
 export class MapView {
@@ -51,7 +51,9 @@ export class MapView {
     for(const s of spacesAt(this.data,this.year)){
       ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=this.year===2025?'#b49a7b':'#aaa89b';ctx.fill();
     }
-    for(const court of courtsAt(this.data,this.year)){ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText('Хоккей',c[0],c[1]);}}
+    for(const court of courtsAt(this.data,this.year)){ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText('Хоккей',c[0],c[1]);}}
+    for(const s of sportsAt(this.data,this.year)){ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=s.kind==='football'?'#4e8958':'#7e9291';ctx.fill();ctx.strokeStyle='#d9dcc9';ctx.lineWidth=ratio;ctx.stroke();}
+    for(const f of fencesAt(this.data,this.year)){ctx.beginPath();f.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.strokeStyle='#a0b995';ctx.lineWidth=ratio;ctx.stroke();}
     for(const building of buildings) {
       ctx.beginPath();building.footprint.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();
       ctx.fillStyle=this.selected===building.id?'#f2c475':this.research?confidenceColors[building.completed.confidence]:'#b6baab';ctx.fill();
@@ -62,19 +64,19 @@ export class MapView {
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,30*ratio,-Math.PI/2-.4,-Math.PI/2+.4);ctx.closePath();ctx.fillStyle='rgba(240,204,142,.13)';ctx.fill();
       ctx.beginPath();ctx.moveTo(0,-8*ratio);ctx.lineTo(-5*ratio,5*ratio);ctx.lineTo(0,2*ratio);ctx.lineTo(5*ratio,5*ratio);ctx.closePath();ctx.fillStyle='#efca8d';ctx.fill();ctx.restore();
     }
-    ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px sans-serif`;ctx.textAlign='center';ctx.fillText('N',w-20*ratio,22*ratio);
+    ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px "PT Sans"`;ctx.textAlign='center';ctx.fillText('С',w-20*ratio,22*ratio);
     if(full) {
-      ctx.font=`${10*ratio}px sans-serif`;ctx.fillStyle='#f2e3c3';ctx.textAlign='center';
+      ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillStyle='#f2e3c3';ctx.textAlign='center';
       for(const [title,p] of [['Октябрьский проспект',[115,580]],['Центральная улица',[650,220]],['Сиреневый · пешеходный',[300,420]],['Площадь у Книжника',[305,5]]] as [string,Point][]){const q=at(p);ctx.fillText(title,...q);}
       ctx.fillStyle='rgba(18,31,28,.88)';ctx.fillRect(10*ratio,8*ratio,178*ratio,70*ratio);
       [['#7f8d96','Автомобильный проезд'],['#e1cfaa','Пешеходная дорожка'],['#c4a46e','Грунтовая тропинка']].forEach(([color,label],i)=>{
         ctx.strokeStyle=color;ctx.lineWidth=3*ratio;ctx.setLineDash(i===2?[3*ratio,2*ratio]:[]);ctx.beginPath();ctx.moveTo(18*ratio,(23+i*20)*ratio);ctx.lineTo(40*ratio,(23+i*20)*ratio);ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle='#e2e4d6';ctx.textAlign='left';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText(label,48*ratio,(26+i*20)*ratio);
+        ctx.fillStyle='#e2e4d6';ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(label,48*ratio,(26+i*20)*ratio);
       });
     }
     const metres=full?100:25,pixels=metres*this.scale;
     ctx.strokeStyle='#b5c1b0';ctx.lineWidth=ratio;ctx.beginPath();ctx.moveTo(14*ratio,h-18*ratio);ctx.lineTo(14*ratio+pixels,h-18*ratio);ctx.stroke();
-    ctx.textAlign='left';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText(metres+' m',14*ratio,h-24*ratio);
+    ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(metres+' м',14*ratio,h-24*ratio);
   }
   project(p:Point):Point{return [this.w/2+(p[0]-this.cx)*this.scale,this.h/2-(p[1]-this.cz)*this.scale];}
   hit(clientX:number,clientY:number,buildings:Building[]) {

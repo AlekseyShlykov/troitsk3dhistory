@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "region": "Троицк, Москва (бывш.Московская область); не Челябинская область",
   "archives": [
     {
@@ -7,7 +7,7 @@
       "name": "PastVu · карта старых фотографий",
       "url": "https://pastvu.com/?g=55.4686,37.2921&z=17",
       "period": "1970-е–2000-е в выбранном районе",
-      "status": "Карточки и публичные превью просмотрены",
+      "status": "758 indexed photo cards; 8 individually inspected on2026-11-28",
       "use": "Даты/диапазоны, геопривязка, ракурсы с домов и со двора",
       "limits": "Геометка может указывать объект, а не камеру. Проверять полный диапазон дат; оригиналы с запретом скачивания не загружать."
     },
@@ -116,6 +116,55 @@
       "url": "https://trv.trovant.ru/arhiv/671/trv-671.pdf",
       "date": "2 августа2005, стр.1",
       "use": "Пешеходный бульвар, изношенная плитка и ремонт дорог; точные кромки дорожек не указаны.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Сиреневый бульвар (площадь \"41-го км\")",
+      "url": "https://pastvu.com/p/1079395",
+      "date": "2000 (card range); uploaded 2020-03-20",
+      "use": "North plaza view: gray panel tower gables with narrow window columns; brick bookshop/circle wall, planted strips, foreground birch and small spruces.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Сиреневый бульвар. \"Детский мир\", Выставочный зал и книжный магазин",
+      "url": "https://pastvu.com/p/1081284",
+      "date": "1998-2000 (card range); uploaded 2020-03-23",
+      "use": "Winter: brick bookshop, true circular hole, bridge/gallery and front stair, slender lamps and tower gables.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Сиреневый б-р, 1 (западный и южный фасады Дома учёных Троицка МО)",
+      "url": "https://pastvu.com/p/1652972",
+      "date": "1996 (card range); uploaded 2022-10-20",
+      "use": "Card dates15October1996; publication TrV45(253),18October1996. Plain pale brick two-level south/west civic mass; rectangular windows; bus/people conceal lower facade.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Сиреневый бульвар",
+      "url": "https://pastvu.com/p/605064",
+      "date": "1984 (card range); uploaded 2017-05-04",
+      "use": "Autumn1984: brick circle opening/bridge, left slab relief, planted margins, two birches, construction crane. Caption explicitly identifies Sir11 under construction.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Задний фасад городской бани",
+      "url": "https://pastvu.com/p/2232814",
+      "date": "1999-2000 (card range); uploaded 2024-11-27",
+      "use": "Rear bath facade1999-2000: red brick, tall narrow rectangular windows and decorative arched blind recesses; winter trees.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Средняя школа № 1",
+      "url": "https://pastvu.com/p/1411216",
+      "date": "1984 (card range); uploaded 2021-09-08",
+      "use": "School1,1September1984: pale brick, broad windows and glass-block stair bay. Card notes later insulation panels.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Городской стадион",
+      "url": "https://pastvu.com/p/1458494",
+      "date": "1980 (card range); uploaded 2021-11-20",
+      "use": "Stadium1980: worn bare field, simple goal, forest edge, plain fence/posts. Caption notes bath not yet built.",
       "cameraKnown": false
     }
   ],
@@ -236,6 +285,58 @@
       "pitch": -0.08,
       "distance": 6,
       "source": "https://www.openstreetmap.org/node/306830719"
+    },
+    {
+      "id": "baths2025",
+      "title": "Троицкие бани · Октябрьский 14",
+      "year": 2025,
+      "position": [
+        324,
+        856
+      ],
+      "yaw": 1.5,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://yandex.ru/maps/20674/troitsk/?ll=37.300%2C55.474&l=stv%2Csta&z=17"
+    },
+    {
+      "id": "stadium2025",
+      "title": "Городской стадион",
+      "year": 2025,
+      "position": [
+        395,
+        691
+      ],
+      "yaw": 0.9,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://yandex.ru/maps/20674/troitsk/?ll=37.300%2C55.474&l=stv%2Csta&z=17"
+    },
+    {
+      "id": "school1-2025",
+      "title": "Бывшая школа №1",
+      "year": 2025,
+      "position": [
+        487,
+        612
+      ],
+      "yaw": 0.85,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://yandex.ru/maps/20674/troitsk/?ll=37.300%2C55.474&l=stv%2Csta&z=17"
+    },
+    {
+      "id": "sportivnaya-2025",
+      "title": "Новые дома на Спортивной",
+      "year": 2025,
+      "position": [
+        811,
+        456
+      ],
+      "yaw": 0.2,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://yandex.ru/maps/20674/troitsk/?ll=37.300%2C55.474&l=stv%2Csta&z=17"
     }
   ],
   "comparisonNote": "Точки модели — приблизительные наземные ракурсы. Высота/объектив панорамы и камера от третьего лица различаются; точная фотограмметрическая калибровка не заявлена. Для старых кадров точка камеры не установлена."

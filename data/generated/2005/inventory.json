@@ -1542,25 +1542,6 @@
     }
   },
   {
-    "id": "osm-way-138973020",
-    "address": "Октябрьский проспект, 12",
-    "stage": "construction",
-    "completed": {
-      "value": 2008,
-      "confidence": "verified",
-      "evidence": [
-        "glinki-building-history"
-      ]
-    },
-    "presence": {
-      "value": "Construction in2005; finished school opens2008. Actual2005 build phase is unknown.",
-      "confidence": "verified",
-      "evidence": [
-        "glinki-building-history"
-      ]
-    }
-  },
-  {
     "id": "osm-way-144481259",
     "address": "Октябрьский проспект, 3Б",
     "stage": "complete",
@@ -1597,6 +1578,42 @@
       "evidence": [
         "osm"
       ]
+    }
+  },
+  {
+    "id": "osm-way-44104678",
+    "address": "Школьная улица, 10 · бывшая школа №1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "OSM address12/namePushkov conflicts with current Yandex address10 and 2021 municipal licensing record Shkolnaya10. Current institution tenant is not asserted; original tags preserved."
+    }
+  },
+  {
+    "id": "osm-way-144276426",
+    "address": "Октябрьский проспект, 14",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
     }
   }
 ]

@@ -25,7 +25,7 @@ try {
   page.on('console',m=>{if(m.type()==='error')results.errors.push(m.text().slice(0,500));});
   const started=performance.now();
   await page.goto(base,{waitUntil:'load'});
-  await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30,null,{timeout:45000});
+  await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30,null,{timeout:45000});await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
   results.initialReadyMs=performance.now()-started;
   const state=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
   const teleport=p=>page.evaluate(p=>window.__SOLNECHNAYA__.teleport(p),p);
@@ -56,8 +56,8 @@ try {
   await page.keyboard.up('w');await page.keyboard.up('d');await page.waitForTimeout(400);
   const stationary=await state();await page.keyboard.down('a');await page.waitForTimeout(700);await page.keyboard.up('a');s=await state();
   check('A turns on the spot with the camera behind the character',Math.hypot(s.position[0]-stationary.position[0],s.position[1]-stationary.position[1])<.03&&s.camera.yaw<stationary.camera.yaw-.9&&Math.abs(s.heading-s.camera.yaw)<.001);
-  await page.locator('#run-toggle').click();await page.keyboard.down('w');await page.waitForTimeout(800);s=await state();
-  check('Visible run toggle works without holding Shift',s.runToggled&&s.speed>6.8);await page.keyboard.up('w');await page.locator('#run-toggle').click();await page.waitForTimeout(400);
+  await page.locator('#help-toggle').click();await page.locator('#run-toggle').click();await page.locator('#help-dialog [data-close]').click();await page.keyboard.down('w');await page.waitForTimeout(800);s=await state();
+  check('Run toggle in controls works without holding Shift',s.runToggled&&s.speed>6.8);await page.keyboard.up('w');await page.locator('#help-toggle').click();await page.locator('#run-toggle').click();await page.locator('#help-dialog [data-close]').click();await page.waitForTimeout(400);
   await camera(data.meta.heading);
   const heading=(await state()).heading;
   await page.mouse.move(750,350);await page.mouse.down();await page.mouse.move(950,390,{steps:10});await page.mouse.up();await page.waitForTimeout(200);s=await state();
@@ -92,7 +92,7 @@ try {
   check('Historical inventories differ in real geometry',counts[0]<counts[1]&&counts[1]<counts[2]);
   const landscape=[];for(const y of [1985,2005,2025]){await year(y);landscape.push((await state()).coverage);}
   check('Road and forest layers change with their dated evidence',landscape.every(c=>c.forests>0)&&landscape[2].roads>landscape[0].roads&&landscape[1].footways>=2&&landscape[2].footways>landscape[1].footways);
-  check('Real absolute elevation is visible in the HUD',await page.locator('#elevation-readout').textContent().then(t=>t.includes('FABDEM')));
+  check('Terrain technical readout is removed from the HUD',await page.locator('#elevation-readout').count()===0);
   for(const number of [10,12]) {
     const building=data.buildings.find(b=>b.address==='Солнечная улица, '+number);
     check('House '+number+' has two exterior entrances and one staircase section',building.entrances.value.length===2&&building.stairwells.value===1);
@@ -127,7 +127,7 @@ try {
   await page.keyboard.press('e');check('E opens a source-backed building inspector',await page.locator('#inspector').isVisible());await page.locator('#inspector-close').click();
   await page.locator('#audio-toggle').click();await page.waitForTimeout(200);check('Optional ambience can be enabled',await page.locator('#audio-toggle').getAttribute('aria-pressed')==='true');await page.locator('#audio-toggle').click();
   await page.locator('#settings-toggle').click();await page.locator('[name="quality"]').selectOption('low');await page.locator('[name="shadows"]').uncheck();await page.locator('#settings-dialog [data-close]').click();
-  await page.reload();await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);s=await state();
+  await page.reload();await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());s=await state();
   check('Settings persist after reload',s.settings.quality==='low'&&!s.settings.shadows);
   const sampleStart=performance.now(),frameStart=s.frames;await page.waitForTimeout(4000);s=await state();
   results.lowQualityWallFps=(s.frames-frameStart)/((performance.now()-sampleStart)/1000);results.samples.push({name:'low quality',...s});

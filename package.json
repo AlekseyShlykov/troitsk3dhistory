@@ -13,7 +13,8 @@
     "reports": "python3 scripts/generators/reports.py",
     "qa": "node scripts/validation/browser.mjs",
     "comments:serve": "node server/comments.mjs",
-    "qa:features": "node scripts/validation/features.mjs"
+    "qa:features": "node scripts/validation/features.mjs",
+    "photos:export": "node server/export-photos.mjs"
   },
   "dependencies": {
     "@babylonjs/core": "8.26.0",

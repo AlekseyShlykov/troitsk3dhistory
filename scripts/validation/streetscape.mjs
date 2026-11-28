@@ -7,7 +7,7 @@ const check=(label,value)=>{assert.ok(value,label);report.checks.push(label);con
 try {
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  page.on('pageerror',e=>report.errors.push(e.message));
- await page.goto(report.url);await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);
+ await page.goto(report.url);await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
  const api=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
  await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
  const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data);

@@ -6,6 +6,7 @@
 - A repair programme's scheduled year is not evidence that a facade renovation actually took place then. No such completion is asserted.
 - PastVu photo 660332 has a full date interval **1980–1990**, not exactly 1980 (the nearest-photo API omits year2). A commenter recalls 1984–85 tower completion, but this does not resolve the 1986/1987 completion records.
 - A building completion year does not establish its construction start year. Houses 10/12 do not receive invented 1985 construction stages.
+- PastVu photo664963 is captioned1984–1985 and attributed to a viewpoint from Solnechnaya10. This conflicts with the operator's1986 completion record. Both claims are retained; the caption is not used to invent a precise1985 tower stage.
 - Sandyfoto is excluded: its author explicitly identifies the city as Troitsk in Chelyabinsk oblast, not Moscow's Troitsk.
 
 Source links and access status: [source inventory](source_inventory.md), data/processed/evidence/sources.json and building-level notes in the dashboard.
