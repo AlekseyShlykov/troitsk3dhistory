@@ -133,6 +133,7 @@
 
 - [x] Introduce the Russian welcome tour, highlighted year selector, PT Sans with bundled OFL, region by era, a single actual street title, and the minimap at bottom left. Preserve help and movement controls.
 - [x] Add F uploads of original photo plus frozen game JPEG and camera/location metadata; store pairs atomically in the shared SQLite API. Add the independent gallery, saved-view restore and owner-side `photos:export` command. Document persistent online storage separately from static hosting.
+- [x] Close the F form by Escape or a backdrop click; retain inside clicks/drags and pending upload pairs.24 focused browser checks pass.
 - [x] Add the NE Yubileynaya buildings, baths, stadium, former School1 and2025 fences/sports; remove the whole Glinka school placeholder from2005 as requested. Keep dates, user overrides and inferred shapes distinct.
 - [x] Index758 local PastVu metadata cards and separately review eight dated images. Add the evidenced historical school, bath and simple stadium field; keep old paving, modern cladding and exact dimensions unresolved.
 - [x] Review14 further Yandex entrance-marker groups and preserve those door coordinates in every present era, based separately on the user's continuity statement. Standardize the11 twelve-storey entrance assemblies without discarding each stair/ramp design.

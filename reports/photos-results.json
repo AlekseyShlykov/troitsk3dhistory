@@ -1,15 +1,23 @@
 {
-  "date": "2026-11-28T17:55:32.829Z",
+  "date": "2026-11-28T18:20:05.780Z",
   "checks": [
     "F opens with an already captured game image",
     "Saved WebGL image contains the actual rendered scene, not a cleared buffer",
     "Upload dialog pauses movement and year shortcuts",
     "Photo period is independent of frozen game year",
     "Failed upload keeps both images and allows retry",
+    "Escape dismisses the form during an in-flight upload",
+    "Reopening an in-flight upload preserves its frozen pair",
+    "Backdrop click dismisses during upload without cancelling the saved pair",
     "Pair is saved successfully",
     "Server receives a paired photo and exact frozen capture",
     "Successful save cannot be accidentally duplicated by another click",
     "Reopening starts a new editable capture",
+    "Clicking inside the form keeps it open",
+    "Dragging from the form onto the backdrop keeps it open",
+    "Clicking outside dismisses the photo form",
+    "Closing returns keyboard focus to the game",
+    "Escape closes the photo form while its text field is focused",
     "Persisted pair is visible after server restart in a separate page",
     "User note is rendered as plain text",
     "Both stored raster images are retrievable",
@@ -22,7 +30,7 @@
   "success": true,
   "capture": {
     "schemaVersion": 1,
-    "capturedAt": "2026-11-28T17:55:48.649Z",
+    "capturedAt": "2026-11-28T18:20:20.064Z",
     "gameYear": 2025,
     "position": [
       321,
@@ -108,6 +116,6 @@
   },
   "imageBytes": {
     "photo": 9842,
-    "game": 135536
+    "game": 135494
   }
 }
