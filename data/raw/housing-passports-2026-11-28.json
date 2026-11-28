@@ -1,0 +1,133 @@
+{
+  "records": [
+    {
+      "building": "osm-way-40478057",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58827",
+      "title": "108840, Москва г, г. Троицк, ул. Юбилейная, д. 4",
+      "accessed": "2026-11-28T18:23:15.022756+00:00",
+      "sha256": "8854bf5227f0b5d16e489385d238e66795a337f51307884a3289971575769846",
+      "completed": 1967,
+      "floors": 5,
+      "entranceCounts": [
+        6
+      ],
+      "series": "447с-(33-38), Кирпичный"
+    },
+    {
+      "building": "osm-way-44104661",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58852",
+      "title": "108840, Москва г, г. Троицк, ул. Спортивная, д. 7",
+      "accessed": "2026-11-28T18:23:16.548824+00:00",
+      "sha256": "1ab0010874b1669ef96da1cd7cc9539176cd33f5ba2b1ec57f03233d7ac83300",
+      "completed": 1966,
+      "floors": 5,
+      "entranceCounts": [
+        4
+      ],
+      "series": "Панельный"
+    },
+    {
+      "building": "osm-way-44104663",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58856",
+      "title": "108840, Москва г, г. Троицк, ул. Центральная, д. 10",
+      "accessed": "2026-11-28T18:23:18.052745+00:00",
+      "sha256": "7eb1bb39f979e76929324589c67668137ba4c5f143e30edd5110da8a0480ee08",
+      "completed": 1966,
+      "floors": 5,
+      "entranceCounts": [
+        7,
+        8
+      ],
+      "series": "447с-(33-38), Кирпичный"
+    },
+    {
+      "building": "osm-way-44104672",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58823",
+      "title": "108840, Москва г, г. Троицк, ул. Школьная, д. 11",
+      "accessed": "2026-11-28T18:23:19.546033+00:00",
+      "sha256": "913e96e43987874a706da55354d4852d8fd1ce720bccc512036b090828079698",
+      "completed": 1968,
+      "floors": 9,
+      "entranceCounts": [
+        1
+      ],
+      "series": "II-29-41/37, Кирпичный"
+    },
+    {
+      "building": "osm-way-44104673",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58833",
+      "title": "108840, Москва г, г. Троицк, ул. Школьная, д. 13",
+      "accessed": "2026-11-28T18:23:21.187774+00:00",
+      "sha256": "74ddb2bb8941e3bbcdb9b693917574dfa6eaedf36f8833a8f7202506807ac895",
+      "completed": 1967,
+      "floors": 9,
+      "entranceCounts": [
+        1
+      ],
+      "series": "II-29-41/37, Кирпичный"
+    },
+    {
+      "building": "osm-way-44104674",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58861",
+      "title": "108840, Москва г, г. Троицк, ул. Спортивная, д. 9",
+      "accessed": "2026-11-28T18:23:22.616272+00:00",
+      "sha256": "65d9915660d9ed3bc4c7ff713b81f8e5fcd01d83483d78ba9fd5f6853fb6c667",
+      "completed": 1967,
+      "floors": 5,
+      "entranceCounts": [
+        4
+      ],
+      "series": "1-515-4/м-37, Панельный"
+    },
+    {
+      "building": "osm-way-44104676",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58830",
+      "title": "108840, Москва г, г. Троицк, ул. Школьная, д. 9",
+      "accessed": "2026-11-28T18:23:24.151337+00:00",
+      "sha256": "995319a0360bf89d840606f8470f2495efc6af14b84cf1912f20c3e44dfd87d8",
+      "completed": 1968,
+      "floors": 9,
+      "entranceCounts": [
+        1
+      ],
+      "series": "II-29-41/37, Кирпичный"
+    }
+  ],
+  "failures": [
+    {
+      "building": "osm-way-40478057",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58827",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    },
+    {
+      "building": "osm-way-44104661",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58852",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    },
+    {
+      "building": "osm-way-44104663",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58856",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    },
+    {
+      "building": "osm-way-44104672",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58823",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    },
+    {
+      "building": "osm-way-44104673",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58833",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    },
+    {
+      "building": "osm-way-44104674",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58861",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    },
+    {
+      "building": "osm-way-44104676",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58830",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1108)>"
+    }
+  ]
+}

@@ -20,18 +20,33 @@ class Collector:
         self.log = ROOT / 'data/raw/requests.jsonl'
         self.delay = delay
         self.last = 0
+        self.robots = {}
 
     def get(self, url, source, license, timeout=45, robots=False, cache=True):
         key = hashlib.sha256(url.encode()).hexdigest()
         path = self.cache / key
         if cache and path.exists():
             return path.read_bytes()
+        context = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if Path('/etc/ssl/cert.pem').exists() else ssl.create_default_context()
         if robots:
             from urllib.parse import urlsplit
             parts = urlsplit(url)
-            robot = urllib.robotparser.RobotFileParser(parts.scheme + '://' + parts.netloc + '/robots.txt')
+            origin = parts.scheme + '://' + parts.netloc
+            robot = self.robots.get(origin)
+            if robot is None:
+                robot = urllib.robotparser.RobotFileParser(origin + '/robots.txt')
+                # Use the same verified CA store for robots and page requests.
+                # RobotFileParser.read() otherwise uses macOS Python's missing
+                # default CA bundle, stopping before the actual source request.
+                try:
+                    request = urllib.request.Request(robot.url, headers={'User-Agent': USER_AGENT})
+                    with urllib.request.urlopen(request, timeout=timeout, context=context) as response:
+                        robot.parse(response.read().decode('utf-8', errors='replace').splitlines())
+                except urllib.error.HTTPError as error:
+                    if error.code == 404: robot.allow_all = True
+                    else: raise
+                self.robots[origin] = robot
             # Fail closed for crawlers; use documented public APIs separately.
-            robot.read()
             if not robot.can_fetch(USER_AGENT, url):
                 raise PermissionError('robots.txt does not permit ' + url)
         for attempt in range(3):
@@ -41,7 +56,6 @@ class Collector:
                          collected_at=datetime.now(timezone.utc).isoformat(), attempt=attempt + 1)
             try:
                 req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, 'Accept': '*/*'})
-                context = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if Path('/etc/ssl/cert.pem').exists() else ssl.create_default_context()
                 with urllib.request.urlopen(req, timeout=timeout, context=context) as response:
                     body = response.read()
                     entry.update(status=response.status, sha256=hashlib.sha256(body).hexdigest(), bytes=len(body))

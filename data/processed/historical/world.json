@@ -22103,10 +22103,11 @@
       "kind": "apartments",
       "floors": {
         "value": 5,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58827"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 14.65,
@@ -22117,10 +22118,11 @@
       },
       "completed": {
         "value": 1967,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58827"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -22133,9 +22135,12 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "447с-(33-38), Кирпичный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58827"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
         "value": "brick",
@@ -22145,12 +22150,12 @@
         ]
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58827"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -22238,6 +22243,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -22868,6 +22875,127 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              641.555,
+              511.58
+            ],
+            "normal": [
+              0.645699,
+              0.763592
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773583
+          },
+          {
+            "position": [
+              701.565,
+              461.085
+            ],
+            "normal": [
+              0.643359,
+              0.765565
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773584
+          },
+          {
+            "position": [
+              653.443,
+              501.472
+            ],
+            "normal": [
+              0.647767,
+              0.761838
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773585
+          },
+          {
+            "position": [
+              665.376,
+              491.42
+            ],
+            "normal": [
+              0.644254,
+              0.764811
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773586
+          },
+          {
+            "position": [
+              678.091,
+              480.789
+            ],
+            "normal": [
+              0.641436,
+              0.767177
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773587
+          },
+          {
+            "position": [
+              689.418,
+              471.293
+            ],
+            "normal": [
+              0.642451,
+              0.766327
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773588
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58827",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      },
+      "stairwells": {
+        "value": 6,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58827"
+        ],
+        "note": "Passport staircase sections; does not locate or number individual exterior doors."
       }
     },
     {
@@ -24217,10 +24345,11 @@
       "kind": "apartments",
       "floors": {
         "value": 5,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58852"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 14.65,
@@ -24231,10 +24360,11 @@
       },
       "completed": {
         "value": 1966,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58852"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -24247,24 +24377,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "Панельный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58852"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
-        "value": "brick",
+        "value": "panel",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58852"
+        ],
+        "note": "Operator specifies panel structure. Historic surface finish is inferred; separately dated modern cladding is retained."
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58852"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -24346,6 +24480,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -24812,6 +24948,14 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "stairwells": {
+        "value": 4,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58852"
+        ],
+        "note": "Passport staircase sections; does not locate or number individual exterior doors."
       }
     },
     {
@@ -24840,10 +24984,11 @@
       "kind": "apartments",
       "floors": {
         "value": 5,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58856"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 14.65,
@@ -24854,10 +24999,11 @@
       },
       "completed": {
         "value": 1966,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58856"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -24870,9 +25016,12 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "447с-(33-38), Кирпичный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58856"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
         "value": "brick",
@@ -24882,12 +25031,12 @@
         ]
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58856"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -24970,6 +25119,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -25991,10 +26142,11 @@
       "kind": "apartments",
       "floors": {
         "value": 9,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58823"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 26.0997,
@@ -26005,10 +26157,11 @@
       },
       "completed": {
         "value": 1968,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58823"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -26021,9 +26174,12 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-29-41/37, Кирпичный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58823"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
         "value": "brick",
@@ -26033,12 +26189,12 @@
         ]
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58823"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -26124,6 +26280,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -26404,6 +26562,57 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              643.871,
+              544.196
+            ],
+            "normal": [
+              -0.620652,
+              -0.784087
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "southwest",
+            "sourceNodeId": 5085721354
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58823",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58823"
+        ],
+        "note": "Passport staircase sections; does not locate or number individual exterior doors."
       }
     },
     {
@@ -26436,10 +26645,11 @@
       "kind": "apartments",
       "floors": {
         "value": 9,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58833"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 26.0997,
@@ -26450,10 +26660,11 @@
       },
       "completed": {
         "value": 1967,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58833"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -26466,9 +26677,12 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-29-41/37, Кирпичный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58833"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
         "value": "brick",
@@ -26478,12 +26692,12 @@
         ]
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58833"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -26569,6 +26783,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -26849,6 +27065,57 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              585.375,
+              545.365
+            ],
+            "normal": [
+              -0.620652,
+              -0.784087
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "southwest",
+            "sourceNodeId": 5085721353
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58833",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58833"
+        ],
+        "note": "Passport staircase sections; does not locate or number individual exterior doors."
       }
     },
     {
@@ -26893,10 +27160,11 @@
       "kind": "apartments",
       "floors": {
         "value": 5,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58861"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 14.65,
@@ -26907,10 +27175,11 @@
       },
       "completed": {
         "value": 1967,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58861"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -26923,24 +27192,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "1-515-4/м-37, Панельный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58861"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
-        "value": "brick",
+        "value": "panel",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58861"
+        ],
+        "note": "Operator specifies panel structure. Historic surface finish is inferred; separately dated modern cladding is retained."
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58861"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -27025,6 +27298,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -27485,6 +27760,99 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              700.657,
+              645.219
+            ],
+            "normal": [
+              -0.7587,
+              0.65144
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475001
+          },
+          {
+            "position": [
+              712.652,
+              659.189
+            ],
+            "normal": [
+              -0.757984,
+              0.652273
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475004
+          },
+          {
+            "position": [
+              687.411,
+              629.812
+            ],
+            "normal": [
+              -0.758283,
+              0.651926
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475006
+          },
+          {
+            "position": [
+              676.173,
+              616.732
+            ],
+            "normal": [
+              -0.758495,
+              0.651679
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475008
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58861",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      },
+      "stairwells": {
+        "value": 4,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58861"
+        ],
+        "note": "Passport staircase sections; does not locate or number individual exterior doors."
       }
     },
     {
@@ -27517,10 +27885,11 @@
       "kind": "apartments",
       "floors": {
         "value": 9,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "yubileynaya-panorama-2025"
-        ]
+          "operator-passport-58830"
+        ],
+        "note": "Operator-reported above-ground floors; metre heights remain inferred."
       },
       "height": {
         "value": 26.0997,
@@ -27531,10 +27900,11 @@
       },
       "completed": {
         "value": 1968,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "operator-passport-58830"
+        ],
+        "note": "Reported completion field, not the management-contract date; precise summer occupancy remains unknown."
       },
       "started": {
         "value": null,
@@ -27547,9 +27917,12 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-29-41/37, Кирпичный",
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58830"
+        ],
+        "note": "Original operator project/material field; not a measured all-side elevation."
       },
       "facade": {
         "value": "brick",
@@ -27559,12 +27932,12 @@
         ]
       },
       "presence": {
-        "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+        "value": "Existing before all three selected periods, inferred from operator completion and continuity.",
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-osm-2025"
+          "operator-passport-58830"
         ],
-        "note": "Older versions remain outside this research pass."
+        "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
       },
       "states": [],
       "tags": {
@@ -27650,6 +28023,8 @@
         ]
       },
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "facadeWindows": {
@@ -27930,6 +28305,57 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              632.254,
+              598.743
+            ],
+            "normal": [
+              -0.620431,
+              -0.784261
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "southwest",
+            "sourceNodeId": 5085721355
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58830",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58830"
+        ],
+        "note": "Passport staircase sections; does not locate or number individual exterior doors."
       }
     },
     {
@@ -56991,6 +57417,86 @@
       "status": "Reviewed with explicit uncertainty",
       "accessed": "2026-11-28",
       "notes": "758 geotagged discovery cards;8 individually viewed previews with full date ranges, upload dates, authors and limits. Historic school presence, bath by2000,1980 stadium and1984/1998-2000 plaza. See pastvu-review.json; no source pixels distributed."
+    },
+    {
+      "id": "operator-passport-58827",
+      "title": "108840, Москва г, г. Троицк, ул. Юбилейная, д. 4",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58827",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "operator-passport-58852",
+      "title": "108840, Москва г, г. Троицк, ул. Спортивная, д. 7",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58852",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "operator-passport-58856",
+      "title": "108840, Москва г, г. Троицк, ул. Центральная, д. 10",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58856",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "operator-passport-58823",
+      "title": "108840, Москва г, г. Троицк, ул. Школьная, д. 11",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58823",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "operator-passport-58833",
+      "title": "108840, Москва г, г. Троицк, ул. Школьная, д. 13",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58833",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "operator-passport-58861",
+      "title": "108840, Москва г, г. Троицк, ул. Спортивная, д. 9",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58861",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "operator-passport-58830",
+      "title": "108840, Москва г, г. Троицк, ул. Школьная, д. 9",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58830",
+      "kind": "primary record",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "Full operator passport read",
+      "accessed": "2026-11-28",
+      "notes": "Self-reported completion, floor count and staircase count. See data/raw/housing-passports-2026-11-28.json for facts and source hash. Conflicting counts are retained, not silently resolved."
+    },
+    {
+      "id": "osm-entrance-nodes-2025",
+      "title": "Selected pre2025 OSM staircase entrance nodes",
+      "url": "https://www.openstreetmap.org/copyright",
+      "kind": "geography",
+      "license": "ODbL-1.0",
+      "status": "13 nodes matched to five selected2025 building footprints",
+      "accessed": "2026-11-28",
+      "notes": "Exact source node/version/timestamp and per-node history URL in data/raw/osm/entrance-nodes-2025.json. Mapping date is not construction date. Source labels are absent; no entrance numbers are invented."
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "reviewed": "2026-11-28",
+  "source": "Retained official OSM nodes, independently corroborated staircase counts in seven operator passports. Yandex map access returned a limited page in this pass.",
+  "buildings": [
+    {
+      "building": "osm-way-40478057",
+      "address": "Юбилейная улица, 4",
+      "sourceNodes": [
+        5214773583,
+        5214773584,
+        5214773585,
+        5214773586,
+        5214773587,
+        5214773588
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/node/5214773583/history",
+        "https://www.openstreetmap.org/node/5214773584/history",
+        "https://www.openstreetmap.org/node/5214773585/history",
+        "https://www.openstreetmap.org/node/5214773586/history",
+        "https://www.openstreetmap.org/node/5214773587/history",
+        "https://www.openstreetmap.org/node/5214773588/history"
+      ],
+      "side": "northeast",
+      "passport": "https://ooo-tallion.ru/gis/houses/details/58827",
+      "staircaseCount": 6,
+      "numbering": "Unknown",
+      "porchGeometry": "Unverified neutral fallback",
+      "historicalLocations": "User statement of continuity, conditional on presence"
+    },
+    {
+      "building": "osm-way-44104672",
+      "address": "Школьная улица, 11",
+      "sourceNodes": [
+        5085721354
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/node/5085721354/history"
+      ],
+      "side": "southwest",
+      "passport": "https://ooo-tallion.ru/gis/houses/details/58823",
+      "staircaseCount": 1,
+      "numbering": "Unknown",
+      "porchGeometry": "Unverified neutral fallback",
+      "historicalLocations": "User statement of continuity, conditional on presence"
+    },
+    {
+      "building": "osm-way-44104673",
+      "address": "Школьная улица, 13",
+      "sourceNodes": [
+        5085721353
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/node/5085721353/history"
+      ],
+      "side": "southwest",
+      "passport": "https://ooo-tallion.ru/gis/houses/details/58833",
+      "staircaseCount": 1,
+      "numbering": "Unknown",
+      "porchGeometry": "Unverified neutral fallback",
+      "historicalLocations": "User statement of continuity, conditional on presence"
+    },
+    {
+      "building": "osm-way-44104674",
+      "address": "Спортивная улица, 9",
+      "sourceNodes": [
+        5075475001,
+        5075475004,
+        5075475006,
+        5075475008
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/node/5075475001/history",
+        "https://www.openstreetmap.org/node/5075475004/history",
+        "https://www.openstreetmap.org/node/5075475006/history",
+        "https://www.openstreetmap.org/node/5075475008/history"
+      ],
+      "side": "northwest",
+      "passport": "https://ooo-tallion.ru/gis/houses/details/58861",
+      "staircaseCount": 4,
+      "numbering": "Unknown",
+      "porchGeometry": "Unverified neutral fallback",
+      "historicalLocations": "User statement of continuity, conditional on presence"
+    },
+    {
+      "building": "osm-way-44104676",
+      "address": "Школьная улица, 9",
+      "sourceNodes": [
+        5085721355
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/node/5085721355/history"
+      ],
+      "side": "southwest",
+      "passport": "https://ooo-tallion.ru/gis/houses/details/58830",
+      "staircaseCount": 1,
+      "numbering": "Unknown",
+      "porchGeometry": "Unverified neutral fallback",
+      "historicalLocations": "User statement of continuity, conditional on presence"
+    }
+  ]
+}

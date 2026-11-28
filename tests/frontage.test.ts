@@ -23,7 +23,7 @@ describe('modern frontage and fences',()=>{
  it('limits new campus fences, sports and researched frontage to modern evidence',()=>{
   for(const y of [1985,2005] as const){expect(fencesAt(data,y)).toHaveLength(0);expect(sportsAt(data,y)).toHaveLength(1);expect(sportsAt(data,y)[0].historic).toBe(true);}
   expect(fencesAt(data,2025).some(f=>f.style==='picket')).toBe(true);expect(fencesAt(data,2025).some(f=>f.style==='mesh'&&f.height>=5)).toBe(true);
-  for(const id of [40478057,44104669]){const b=data.buildings.find(b=>b.osmId===id)!;expect(stageAt(b,2025)).toBe('complete');expect(stageAt(b,2005)).toBe('absent');}
+  const unconfirmed=data.buildings.find(b=>b.osmId===44104669)!;expect(stageAt(unconfirmed,2025)).toBe('complete');expect(stageAt(unconfirmed,2005)).toBe('absent');
   expect(stageAt(data.buildings.find(b=>b.osmId===138973020)!,2005)).toBe('absent');
  });
  it('keeps athletic surfaces outside pitch corners and matches visual grounding',()=>{

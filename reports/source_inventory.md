@@ -109,3 +109,11 @@ Collected/reviewed 2026-11-28. Index-only observations remain inferred.
 | [User: entrance locations are unchanged across eras](https://pastvu.com/) | reference / testimony | Reviewed with explicit uncertainty | Reference facts/links only; image rights remain with original holders |
 | [User: common entrance assembly for12-storey houses](https://pastvu.com/) | reference / testimony | Reviewed with explicit uncertainty | Reference facts/links only; image rights remain with original holders |
 | [PastVu dated Troitsk photo comparison](https://pastvu.com/?g=55.4715,37.2988&z=16) | public photographic/map reference | Reviewed with explicit uncertainty | Reference facts/links only; image rights remain with original holders |
+| [108840, Москва г, г. Троицк, ул. Юбилейная, д. 4](https://ooo-tallion.ru/gis/houses/details/58827) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [108840, Москва г, г. Троицк, ул. Спортивная, д. 7](https://ooo-tallion.ru/gis/houses/details/58852) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [108840, Москва г, г. Троицк, ул. Центральная, д. 10](https://ooo-tallion.ru/gis/houses/details/58856) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [108840, Москва г, г. Троицк, ул. Школьная, д. 11](https://ooo-tallion.ru/gis/houses/details/58823) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [108840, Москва г, г. Троицк, ул. Школьная, д. 13](https://ooo-tallion.ru/gis/houses/details/58833) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [108840, Москва г, г. Троицк, ул. Спортивная, д. 9](https://ooo-tallion.ru/gis/houses/details/58861) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [108840, Москва г, г. Троицк, ул. Школьная, д. 9](https://ooo-tallion.ru/gis/houses/details/58830) | primary record | Full operator passport read | Reference facts only; no source imagery redistributed |
+| [Selected pre2025 OSM staircase entrance nodes](https://www.openstreetmap.org/copyright) | geography | 13 nodes matched to five selected2025 building footprints | ODbL-1.0 |

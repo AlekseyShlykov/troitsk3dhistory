@@ -22,36 +22,36 @@ Full measurements, resource counts and assertions: reports/browser-results.json.
 
 ## Final isolated streetscape measurement
 
-Date: 2026-11-28T18:08:17.451Z. Same 1440×900, medium/shadows/.6 vegetation on {"cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "platform": "darwin", "chrome": "158.0.8127.37", "viewport": {"width": 1440, "height": 900}}. Research map/panorama tabs closed, no simultaneous game/QA window. Each period waited 1.8 s, then counted frames over 4 s wall time. Forest density remains tripled. Measurements vary with GPU/OS contention and are not a performance guarantee.
+Date: 2026-11-28T18:32:43.620Z. Same 1440×900, medium/shadows/.6 vegetation on {"cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "platform": "darwin", "chrome": "158.0.8127.37", "viewport": {"width": 1440, "height": 900}}. Research map/panorama tabs closed, no simultaneous game/QA window. Each period waited 1.8 s, then counted frames over 4 s wall time. Forest density remains tripled. Measurements vary with GPU/OS contention and are not a performance guarantee.
 
 | Year | Wall FPS | Scene triangles incl. instances | Generation ms |
 |---|---:|---:|---:|
-| 1985 / original-spawn | 53.6 | 1985351 | 1653.9 |
-| 2005 / original-spawn | 49.4 | 1913559 | 2136.1 |
-| 2025 / original-spawn | 30.8 | 4259256 | 8305.0 |
-| 2025 / bookshop-plaza | 30.6 | 4259256 | 8305.0 |
-| 2025 / expanded-woodland | 31.9 | 4259256 | 8305.0 |
-| 2025 / stadium | 31.6 | 4259256 | 8305.0 |
-| 2025 / baths | 27.8 | 4259256 | 8305.0 |
+| 1985 / original-spawn | 55.9 | 2010276 | 1551.5 |
+| 2005 / original-spawn | 51.9 | 1940548 | 1778.0 |
+| 2025 / original-spawn | 30.1 | 4260312 | 7534.5 |
+| 2025 / bookshop-plaza | 30.7 | 4260312 | 7534.5 |
+| 2025 / expanded-woodland | 29.8 | 4260312 | 7534.5 |
+| 2025 / stadium | 33.7 | 4260312 | 7534.5 |
+| 2025 / baths | 33.1 | 4260312 | 7534.5 |
 
 The full acceptance run above is retained with its different contention conditions. Forest crowns use low polygon batches culled in180m spatial cells. Expansion preserves original forest sampling and adds candidates for the new area; density is not diluted to fit the old budget. Scene inventory has grown; use the table above for current costs. GPU memory is not measured. Reproduce with `node scripts/validation/performance.mjs`; raw result: reports/streetscape-performance.json.
 
 
 ## Bicycle, shared comments and rink measurement
 
-Latest focused sample: 2026-11-28T18:08:17.451Z. Native Chrome 158.0.8127.37, 1440 × 900, medium quality, shadows on and vegetation .6; Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz, 8 GiB RAM, Iris Plus 655 / ANGLE Metal on macOS. The final run followed completion of builds and browser QA.
+Latest focused sample: 2026-11-28T18:32:43.620Z. Native Chrome 158.0.8127.37, 1440 × 900, medium quality, shadows on and vegetation .6; Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz, 8 GiB RAM, Iris Plus 655 / ANGLE Metal on macOS. The final run followed completion of builds and browser QA.
 
 | Period | Wall FPS (4 s) | Generation ms | Inventory triangles |
 |---|---:|---:|---:|
-| 1985 | 53.6 | 1654 | 1,985,351 |
-| 2005 | 49.4 | 2136 | 1,913,559 |
-| 2025 | 30.8 | 8305 | 4,259,256 |
-| 2025 | 30.6 | 8305 | 4,259,256 |
-| 2025 | 31.9 | 8305 | 4,259,256 |
-| 2025 | 31.6 | 8305 | 4,259,256 |
-| 2025 | 27.8 | 8305 | 4,259,256 |
+| 1985 | 55.9 | 1552 | 2,010,276 |
+| 2005 | 51.9 | 1778 | 1,940,548 |
+| 2025 | 30.1 | 7534 | 4,260,312 |
+| 2025 | 30.7 | 7534 | 4,260,312 |
+| 2025 | 29.8 | 7534 | 4,260,312 |
+| 2025 | 33.7 | 7534 | 4,260,312 |
+| 2025 | 33.1 | 7534 | 4,260,312 |
 
-Feature browser checks: 21, errors: 0; date 2026-11-28T18:06:33.279Z. Measured bicycle speed: 75.5987 km/h. Two isolated visitor contexts share an in-memory test API, leaving user comments untouched. Walking after dismount, rear-camera turning, shared replies, draft retention, timeline continuity and grounded rink entry are covered.
+Feature browser checks: 21, errors: 0; date 2026-11-28T18:31:57.160Z. Measured bicycle speed: 75.5984 km/h. Two isolated visitor contexts share an in-memory test API, leaving user comments untouched. Walking after dismount, rear-camera turning, shared replies, draft retention, timeline continuity and grounded rink entry are covered.
 
 FPS samples are standing reference views; they are not worst-case guarantees for every riding angle or courtyard. GPU memory is not measured. Raw records: streetscape-performance.json and features-results.json. Reproduce with `node scripts/validation/performance.mjs` and `npm run qa:features`.
 

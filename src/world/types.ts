@@ -20,7 +20,7 @@ export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ram
   brickCheeks?:number[];railings?:number[];
   /** Two-run switchback ramp beside the stair (side ±1): outer run rises from outerEnd to a turn platform at d0, inner run continues up to innerEnd beside the landing. */
   returnRamp?:{side:number;inner:number;width:number;gap:number;d0:number;turn:number;outerEnd:number;innerEnd:number}}
-export interface Entrance {position:Point;normal:Point;label:string;design?:EntranceDesign;side?:string;noPlate?:boolean}
+export interface Entrance {position:Point;normal:Point;label:string;design?:EntranceDesign;side?:string;noPlate?:boolean;sourceNodeId?:number}
 export type HistoricalDate = number | { earliest?: number; latest?: number; approximate?: number } | null;
 export interface HistoricalState {
   from: number; to?: number; stage?: 'construction' | 'complete' | 'demolished';

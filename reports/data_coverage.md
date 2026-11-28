@@ -2,7 +2,7 @@
 
 151 building footprints, 343 roads/paths and 64 land polygons. The original Solnechnaya region is retained. New coverage follows October/Central and pedestrian Sirenevy to Yubileynaya and its NE/left frontage including baths, stadium, formerSchool1 and Sportivnaya3/5, with240m context. Raw discovery extracts extend beyond the playable scope. This is a first prototype, not a surveyed historical reconstruction.
 
-58 buildings have reported completion dates; 26 have directly verified date evidence. The remaining historical presence is unknown or inferred. Period inventory sizes: 1985: 79, 2005: 89, 2025: 151.
+58 buildings have reported completion dates; 33 have directly verified date evidence. The remaining historical presence is unknown or inferred. Period inventory sizes: 1985: 86, 2005: 96, 2025: 151.
 
 Baseline: 2025-12-31 (surviving-way versions; deleted features not recovered). Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. The 2025 set selects historical versions of surviving current way IDs and a woodland multipolygon; it is not a complete survey of deleted/unmapped features.
 

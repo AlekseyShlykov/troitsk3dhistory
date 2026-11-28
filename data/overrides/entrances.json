@@ -1525,6 +1525,343 @@
         ],
         "note": "Reported entrance count; positions spaced along the courtyard facade, inferred rather than surveyed. Counts/locations in 1985 and 2005 still need dated facade evidence."
       }
+    },
+    "osm-way-40478057": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              641.555,
+              511.58
+            ],
+            "normal": [
+              0.645699,
+              0.763592
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773583
+          },
+          {
+            "position": [
+              701.565,
+              461.085
+            ],
+            "normal": [
+              0.643359,
+              0.765565
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773584
+          },
+          {
+            "position": [
+              653.443,
+              501.472
+            ],
+            "normal": [
+              0.647767,
+              0.761838
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773585
+          },
+          {
+            "position": [
+              665.376,
+              491.42
+            ],
+            "normal": [
+              0.644254,
+              0.764811
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773586
+          },
+          {
+            "position": [
+              678.091,
+              480.789
+            ],
+            "normal": [
+              0.641436,
+              0.767177
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773587
+          },
+          {
+            "position": [
+              689.418,
+              471.293
+            ],
+            "normal": [
+              0.642451,
+              0.766327
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northeast",
+            "sourceNodeId": 5214773588
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58827",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      }
+    },
+    "osm-way-44104672": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              643.871,
+              544.196
+            ],
+            "normal": [
+              -0.620652,
+              -0.784087
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "southwest",
+            "sourceNodeId": 5085721354
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58823",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      }
+    },
+    "osm-way-44104673": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              585.375,
+              545.365
+            ],
+            "normal": [
+              -0.620652,
+              -0.784087
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "southwest",
+            "sourceNodeId": 5085721353
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58833",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      }
+    },
+    "osm-way-44104674": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              700.657,
+              645.219
+            ],
+            "normal": [
+              -0.7587,
+              0.65144
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475001
+          },
+          {
+            "position": [
+              712.652,
+              659.189
+            ],
+            "normal": [
+              -0.757984,
+              0.652273
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475004
+          },
+          {
+            "position": [
+              687.411,
+              629.812
+            ],
+            "normal": [
+              -0.758283,
+              0.651926
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475006
+          },
+          {
+            "position": [
+              676.173,
+              616.732
+            ],
+            "normal": [
+              -0.758495,
+              0.651679
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "northwest",
+            "sourceNodeId": 5075475008
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58861",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      }
+    },
+    "osm-way-44104676": {
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              632.254,
+              598.743
+            ],
+            "normal": [
+              -0.620431,
+              -0.784261
+            ],
+            "label": "",
+            "noPlate": true,
+            "side": "southwest",
+            "sourceNodeId": 5085721355
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025",
+          "operator-passport-58830",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Mapped staircase nodes are part of the building contour and predate2025; counts match the independent operator passport. Unnumbered: labels remain blank. All-era location continuity is from the user. Canopy/stairs/door hardware not photographically verified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 2.05,
+          "depth": 0.05,
+          "doorWidth": 1.35,
+          "landingHeight": 0,
+          "landingDepth": 0.55,
+          "steps": 0,
+          "tread": 0.275
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-entrance-nodes-2025"
+        ],
+        "note": "Neutral shallow door frame at a sourced position; depth does not hide the character stopped by the building collider. No unverified vestibule, step count, accessibility ramp or service-door arrangement is claimed."
+      }
     }
   }
 }

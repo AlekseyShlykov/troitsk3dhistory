@@ -59,3 +59,11 @@ An unknown or post2025 mapping timestamp is never evidence of physical absence: 
 ## Yubileynaya and second plaza pass · 2026-11-28
 
 Official OSM API used for an additional south discovery extract (`plaza-borders-current.osm`) plus version reconstruction for119 surviving frontage/sports/barrier elements. Existing north discovery supplied one separately retained east-frontage way; both its way and node versions predate2025-12-31. Primary bath operator facade and developer Sportivnaya11-floor project record were inspected. Eighteen public Yandex viewpoints display2025; coordinates, directions, occlusion and conflicts are retained in `yubileynaya-review.json`. No restricted source photography/panorama tiles were packaged. Historic frontage dates, exact hidden fences, window counts, new clinic stage and accurate detailed terrain remain unresolved.
+
+## Operator chronology and retained entrance nodes · 2026-11-28
+
+Seven further operator passports were read with ordinary HTTPS, robots.txt and certificate verification. Only selected facts, original URL, access time and HTML hash are retained for distribution. The collector now uses the system CA store for robots.txt as well as pages; no TLS/robots bypass is used. Primary completion dates1966–1968 support older presence of seven NE blocks. Central10 has conflicting7/8 staircase counts in different sections, retained unresolved.
+
+Thirteen OSM staircase nodes were selected from retained official extracts: each has a pre2025 version and is a member of its source building way, and its coordinate matches the selected2025 footprint. Five buildings' counts independently match operator passports. No entrance numbers are present. Per-node URLs, versions and timestamps are retained separately; timestamps are not construction dates. The additional all-era entrance continuity claim is separately attributed to the user.
+
+New Yandex map/panorama viewing did not succeed in this pass: the connected browser failed to attach a tab and ordinary Chrome received a page containing `limited`. No new visual observation is claimed and no restricted imagery was packaged. Missing three Shkolnaya approaches, neutral fallback porches and the other24 residential buildings remain open. See reports/entrance_source_review.md.

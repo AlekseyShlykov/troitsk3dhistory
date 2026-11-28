@@ -141,6 +141,15 @@
 - [x] Reduce terrain conditioning sigma100→50m at1:1 scale, retaining raw FABDEM and dated local earthwork overrides.
 - [x] Cut overlapping route surfaces and the grass beneath them, share the resulting geometry with physics, and ground the player on the visible surface. Remove route-blocking tree/furniture candidates while retaining original evidence coordinates for review; improve depth precision for facade overlays.
 - [x] Add MIT with Aleksey Shlykov's authorship and an explicit Russian attribution requirement/example for reuse in games or other projects; add NOTICE, asset-license boundaries and a short Russian README.
-- [ ] Complete the remaining29 residential entrance-marker reviews and all-side/metric verification; facade/window counts, precise historic courtyard paths and surveyed ground levels remain incomplete.
+- [ ] Complete the remaining24 residential entrance-marker reviews and all-side/metric verification; facade/window counts, precise historic courtyard paths and surveyed ground levels remain incomplete.
 - [ ] Revisit the26 photographic tree candidates withheld by route/building/entrance clearance; confirm source location and survival instead of inventing a new position.
 - [ ] Provision a persistent public photo/comment API when public hosting is requested; GitHub Pages alone cannot store shared uploads.
+
+## Primary passports and OSM entrances — 2026-11-28
+
+- [x] Extract seven further primary operator passports for Yubileynaya4, Sportivnaya7/9, Central10 and Shkolnaya9/11/13. Preserve the Central10 staircase-count conflict7/8 and distinguish material structure from later facade cladding.
+- [x] Restore the seven pre1985 buildings in both old snapshots using separately attributed chronology; leave modern finishes/paths/fences dated independently. Era inventories86/96/151.
+- [x] Place13 staircase doors at retained pre2025 OSM source nodes in five buildings; counts independently match passports. Keep blank numbering and unverified neutral porch geometry. Authored coverage30/54 residential buildings.
+- [x] Verify all13 approaches remain reachable and grounded; preserve the modern-only Sportivnaya3/5 renovation blocks. Check walking, riding, rear camera, comments and photo dismissal.
+- [ ] Recheck numbered Yandex markers/panoramas for these five buildings once the public interface is readable; this session returned a limited page. Locate the three precise Shkolnaya entrance approaches and measure their porches rather than inferring extra tracks.
+- [ ] Resolve Central10's7/8 staircase count, the stated Yubileynaya4 pitched-roof metadata versus its simplified model, and exact historic geometry/finishes. Source facts and limits: reports/entrance_source_review.md.
