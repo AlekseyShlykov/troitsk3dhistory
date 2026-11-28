@@ -18,7 +18,7 @@ export class Player {
   riding=false;private bicycle!:Bicycle;
   speed=0; heading=0; verticalSpeed=0;grounded=true;
   private vx=0;private vz=0;
-  constructor(private scene:Scene,readonly collision:CollisionWorld,private heightAt:(x:number,z:number)=>number) {
+  constructor(private scene:Scene,readonly collision:CollisionWorld,private heightAt:(x:number,z:number,approachY?:number)=>number) {
     this.root=new TransformNode('civilian-player',scene);
   }
   async load() {
@@ -60,12 +60,12 @@ export class Player {
     this.vx=damp(this.vx,tx,rate,dt);this.vz=damp(this.vz,tz,rate,dt);
     const p=this.root.position;
     const next=this.collision.move([p.x,p.z],[this.vx*dt,this.vz*dt],movementConfig.radius);
-    const ground=this.heightAt(...next);
+    const ground=this.heightAt(...next,p.y);
     const oldX=p.x,oldZ=p.z;
     if(ground-p.y<movementConfig.stepHeight+.02) {p.x=next[0];p.z=next[1];}
     const actualSpeed=Math.hypot(p.x-oldX,p.z-oldZ)/Math.max(dt,.001);
     this.speed=actualSpeed;
-    const floor=this.heightAt(p.x,p.z);
+    const floor=this.heightAt(p.x,p.z,p.y);
     this.verticalSpeed-=movementConfig.gravity*dt;
     p.y+=this.verticalSpeed*dt;
     if(p.y<=floor||floor-p.y<=movementConfig.stepHeight&&this.grounded) {

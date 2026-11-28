@@ -89,7 +89,8 @@ describe('dense, dated forests with open path corridors',()=>{
    const trees=vegetation(data,snapshot(data,year),year,.6,fake,{},new CollisionWorld()).filter(t=>t.id.startsWith('tree-'));
    counts[year]=trees.length;
    expect(trees.length).toBeGreaterThan(500);
-   for(const t of trees)expect(roadDistance(t.position,roadsAt(data,year))).toBeGreaterThanOrEqual(2.4);
+   const selectedRoads=roadsAt(data,year);
+   for(const t of trees)expect(roadDistance(t.position,selectedRoads)).toBeGreaterThanOrEqual(2.4);
   }
   console.log('Forest trees at default vegetation:',counts);
  });

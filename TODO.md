@@ -95,3 +95,23 @@
 - [ ] Resolve2005 shelter shapes/locations and individual pedestrian routes; a new1500m² October sidewalk is documented in2004 but cannot yet be placed precisely.
 - [ ] Verify every concealed/altered opening and entrance individually, especially school6, low utility/shop hidden sides and generic context. Current module counts are partial/inferred, not a complete counted elevation survey.
 - [x] Final functional/browser checks (43 unit + 2 API, 44 acceptance + 21 feature + 26 focused browser checks), deterministic regeneration, generated reports and coherent Git checkpoint. Final standing-view FPS30.0–33.9 on Iris Plus655; full environment/limits in reports/performance.md.
+
+## October / Central / Sirenevy extension —2026-11-28
+
+- [x] Extend playable union through the two actual Yubileynaya intersections; preserve original region, clip new road crossings including segments with both endpoints outside scope.
+- [x] Keep separate official OSM discovery/version data, manual corrections and runtime output. Add40 structures,133 total; never use mapping edits as build dates.
+- [x] Extract23 operator passports with exact addresses; correct residential storey counts and year-level chronology. Preserve occupied/technical-level distinction and infer metre profiles explicitly.
+- [x] Review22 panorama viewpoints/groups and original1985 bookshop sheet; introduce civic low/high volumes, circle aperture/stairs/bridge, raised plaza terrace and era-specific paving. Correct Sir6 inner courtyard facade, Sir15 continuous wall, tower end planes and Central14A end loggia from additional views.
+- [x] Add supported historical main corridors and Sirenevy pedestrian axis; withhold uncertain1985 northern completion. Date2007 globe/MNS separately; retain ambiguity about the older large fountain.
+- [x] Review extended terrain at1:1 scale; add five inferred aprons, preserve original FABDEM crop and separate terrace steps from ground relief. Regenerate conservative northern Landsat forest region; extend deterministic sampling without diluting old density, keep paths clear.
+- [x] Optimize fixed-radius forest road exclusions and spatially cull180m forest batches. Preserve movement/camera and independent Canvas atlas.
+- [ ] Complete individually readable **all-side** survey of new buildings: low utility/clinic/kindergarten wings, hidden residential ends/door assemblies, exact window totals and facade colors remain unresolved. `reports/expansion_building_audit.csv` lists coverage for every new/revised object;43 floor counts remain procedural across the full context inventory.
+- [ ] Refine the plaza's curved west glazed hall, exact terrace/planter footprints, original roof lights, entrance doors, and the2005 large fountain from dated photographic evidence. Current scene is a sourced approximation, not an exact replica.
+- [ ] Find precise historic lateral/entrance paths and ground levels;2002 map/2005 newspaper support main corridors only. Full-resolution historical footprints/roof shapes and intra-year1985/2005 completion stages remain incomplete.
+- [ ] Obtain surveyed terrain/spot heights or a reliable engineering topo plan. Current~30m source, smoothing and inferred aprons do not verify street-scale/historic earthworks.
+- [ ] Resolve original USGS1984 aerial identity and visually verify the indexed1988 DetskiyMir caption (local sources disagree1986/1987); do not collapse the date range.
+
+- [ ] Resolve2025 construction footprint/stage of new adult clinic October5A: current OSM way was mapped after2025, while an obstructed2025 panorama shows a skeleton. Do not backdate its completed2026 shape or equate mapping date with physical absence.
+- [ ] Resolve intra-year occupancy for buildings reported complete1985/2005; year-level passports do not establish the exact summer date shown by the UI.
+
+- [x] Expansion checkpoint validation:49 unit +2API, production build,44 full browser +16 expansion +21 feature +18 archive/south checks, deterministic source-preserving regeneration and closed GeoJSON rings. Isolated standing-view36.1–47.9FPS at1440×900/medium/.6/shadows on IrisPlus655; expanded-area samples and generation times retained.

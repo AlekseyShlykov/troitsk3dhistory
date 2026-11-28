@@ -5,8 +5,16 @@ export interface Collider { id: string; polygon: Point[]; bottom: number; top: n
 export class CollisionWorld {
   colliders: Collider[]=[];
   bounds: [number,number,number,number]=[-500,-500,500,500];
+  areas?:Point[][];
   isFree(p: Point,radius=.32): boolean {
     if(p[0]<this.bounds[0]+radius||p[0]>this.bounds[2]-radius||p[1]<this.bounds[1]+radius||p[1]>this.bounds[3]-radius) return false;
+    if(this.areas){
+      const covered=(x:number,z:number)=>this.areas!.some(area=>inPolygon([x,z],area));
+      if(!covered(...p))return false;
+      // Sample the body perimeter against the union, so overlapping research
+      // regions have no invisible seams when walking between them.
+      for(let i=0;i<8;i++)if(!covered(p[0]+Math.cos(i*Math.PI/4)*radius,p[1]+Math.sin(i*Math.PI/4)*radius))return false;
+    }
     return !this.colliders.some(c=>{
       if(inPolygon(p,c.polygon)) return true;
       return c.polygon.some((a,i)=>{

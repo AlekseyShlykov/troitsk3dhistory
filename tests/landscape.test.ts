@@ -62,12 +62,12 @@ describe('positive period-specific landscape evidence',()=>{
     const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
     expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
     expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
-    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>['municipal-2004','troitsk-plan-2002'].includes(id))))).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper'].includes(id))))).toBe(true);
   });
   it('keeps the years different and preserves unknown historical footpath coverage',()=>{
     expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);
     expect(roadsAt(data,1985).some(r=>r.id==='historical-east-sidewalk')).toBe(true);
-    expect(roadsAt(data,2005).some(r=>r.kind==='footway')).toBe(false);
+    expect(roadsAt(data,2005).filter(r=>r.kind==='pedestrian').every(r=>r.name.includes('Сиреневый'))).toBe(true);
     const wood=(year:1985|2005|2025)=>landAt(data,year).filter(l=>l.kind==='wood');
     expect(wood(1985).some(l=>l.id.startsWith('woodland-1985'))).toBe(true);
     expect(wood(2005).some(l=>l.id.startsWith('woodland-2005'))).toBe(true);
@@ -95,7 +95,7 @@ describe('building proportions and observed entrance counts',()=>{
       const p=buildingProfile(b);expect(p.levels.length).toBe(b.floors.value+1);
       expect(p.levels.every((y,i)=>i===0||y>p.levels[i-1])).toBe(true);
       expect(p.totalHeight).toBeCloseTo(b.height.value,8);
-      expect(p.bodyHeight).toBeLessThan(p.totalHeight);
+      expect(p.bodyHeight).toBeLessThanOrEqual(p.totalHeight);expect(p.totalHeight-p.bodyHeight).toBeCloseTo(p.technicalHeight,8);
       expect(b.height.confidence).not.toBe('verified');
     }
   });

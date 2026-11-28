@@ -91,7 +91,7 @@ try {
   }
   check('Historical inventories differ in real geometry',counts[0]<counts[1]&&counts[1]<counts[2]);
   const landscape=[];for(const y of [1985,2005,2025]){await year(y);landscape.push((await state()).coverage);}
-  check('Road and forest layers change with their dated evidence',landscape.every(c=>c.forests>0)&&landscape[2].roads>landscape[0].roads&&landscape[1].footways===0);
+  check('Road and forest layers change with their dated evidence',landscape.every(c=>c.forests>0)&&landscape[2].roads>landscape[0].roads&&landscape[1].footways>=2&&landscape[2].footways>landscape[1].footways);
   check('Real absolute elevation is visible in the HUD',await page.locator('#elevation-readout').textContent().then(t=>t.includes('FABDEM')));
   for(const number of [10,12]) {
     const building=data.buildings.find(b=>b.address==='Солнечная улица, '+number);

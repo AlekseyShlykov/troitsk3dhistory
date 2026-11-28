@@ -2,8 +2,9 @@ import { inPolygon } from '../world/math';
 import { confidenceColors } from '../world/confidence';
 import type { Building, Elevation, Point, WorldData, Year } from '../world/types';
 import { roadsAt, landAt } from '../timeline/environment';
-import {courtsAt} from '../environment/courts';
+import {courtsAt} from '../timeline/environment';
 import {isPedestrian,isUnpaved} from '../environment/surfaces';
+import {spacesAt} from '../timeline/environment';
 
 // Canvas2D only; no map tiles, runtime API key, or backend required.
 export class MapView {
@@ -47,6 +48,9 @@ export class MapView {
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
       ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
     }
+    for(const s of spacesAt(this.data,this.year)){
+      ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=this.year===2025?'#b49a7b':'#aaa89b';ctx.fill();
+    }
     for(const court of courtsAt(this.data,this.year)){ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px sans-serif`;ctx.fillText('Хоккей',c[0],c[1]);}}
     for(const building of buildings) {
       ctx.beginPath();building.footprint.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();
@@ -60,6 +64,8 @@ export class MapView {
     }
     ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px sans-serif`;ctx.textAlign='center';ctx.fillText('N',w-20*ratio,22*ratio);
     if(full) {
+      ctx.font=`${10*ratio}px sans-serif`;ctx.fillStyle='#f2e3c3';ctx.textAlign='center';
+      for(const [title,p] of [['Октябрьский проспект',[115,580]],['Центральная улица',[650,220]],['Сиреневый · пешеходный',[300,420]],['Площадь у Книжника',[305,5]]] as [string,Point][]){const q=at(p);ctx.fillText(title,...q);}
       ctx.fillStyle='rgba(18,31,28,.88)';ctx.fillRect(10*ratio,8*ratio,178*ratio,70*ratio);
       [['#7f8d96','Автомобильный проезд'],['#e1cfaa','Пешеходная дорожка'],['#c4a46e','Грунтовая тропинка']].forEach(([color,label],i)=>{
         ctx.strokeStyle=color;ctx.lineWidth=3*ratio;ctx.setLineDash(i===2?[3*ratio,2*ratio]:[]);ctx.beginPath();ctx.moveTo(18*ratio,(23+i*20)*ratio);ctx.lineTo(40*ratio,(23+i*20)*ratio);ctx.stroke();ctx.setLineDash([]);

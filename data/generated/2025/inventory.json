@@ -1,14 +1,52 @@
 [
   {
+    "id": "osm-way-39621940",
+    "address": "Юбилейная улица, 5",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40478076",
+    "address": "Центральная улица, 18",
+    "stage": "complete",
+    "completed": {
+      "value": 1974,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58762"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-41902198",
     "address": "Сиреневый бульвар, 11",
     "stage": "complete",
     "completed": {
       "value": 1985,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58766"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -23,9 +61,15 @@
     "address": "Сиреневый бульвар, 7",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
+      "value": {
+        "earliest": 1986,
+        "latest": 1987
+      },
+      "confidence": "inferred",
+      "evidence": [
+        "detskiymir-architecture-1988"
+      ],
+      "note": "Conflicting1986/1987 accounts; both place completion after1985."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -45,10 +89,10 @@
       "evidence": []
     },
     "presence": {
-      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-      "confidence": "unknown",
+      "value": "Visible ensemble in the1985 architectural sheet; later additions are separately undated.",
+      "confidence": "inferred",
       "evidence": [
-        "osm"
+        "bookshop-architecture-1985"
       ]
     }
   },
@@ -62,10 +106,10 @@
       "evidence": []
     },
     "presence": {
-      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-      "confidence": "unknown",
+      "value": "Visible ensemble in the1985 architectural sheet; later additions are separately undated.",
+      "confidence": "inferred",
       "evidence": [
-        "osm"
+        "bookshop-architecture-1985"
       ]
     }
   },
@@ -313,15 +357,36 @@
     }
   },
   {
+    "id": "osm-way-44104615",
+    "address": "Центральная улица, 26",
+    "stage": "complete",
+    "completed": {
+      "value": 1970,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58760"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-44104616",
     "address": "Центральная улица, 30",
     "stage": "complete",
     "completed": {
       "value": 1975,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58763"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -485,10 +550,11 @@
     "stage": "complete",
     "completed": {
       "value": 1986,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58770"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -504,10 +570,11 @@
     "stage": "complete",
     "completed": {
       "value": 1987,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58767"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -523,10 +590,11 @@
     "stage": "complete",
     "completed": {
       "value": 1987,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58757"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -576,10 +644,11 @@
     "stage": "complete",
     "completed": {
       "value": 1977,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58749"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -595,10 +664,11 @@
     "stage": "complete",
     "completed": {
       "value": 1978,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58748"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -614,10 +684,11 @@
     "stage": "complete",
     "completed": {
       "value": 1985,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58747"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -628,15 +699,70 @@
     }
   },
   {
+    "id": "osm-way-44104643",
+    "address": "Сиреневый бульвар, 10",
+    "stage": "complete",
+    "completed": {
+      "value": 1988,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58769"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104644",
+    "address": "Сиреневый бульвар, 4",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104645",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-44104646",
     "address": "Сиреневый бульвар, 13",
     "stage": "complete",
     "completed": {
       "value": 1977,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58765"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -652,10 +778,11 @@
     "stage": "complete",
     "completed": {
       "value": 1977,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "operator-passport-58750"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -666,14 +793,91 @@
     }
   },
   {
+    "id": "osm-way-44104664",
+    "address": "Центральная улица, 22",
+    "stage": "complete",
+    "completed": {
+      "value": 1982,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58764"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104665",
+    "address": "Центральная улица, 20",
+    "stage": "complete",
+    "completed": {
+      "value": 1981,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58759"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104668",
+    "address": "Центральная улица, 12А",
+    "stage": "complete",
+    "completed": {
+      "value": 1974,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58761"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104675",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-47450705",
     "address": "Октябрьский проспект, 3А",
     "stage": "complete",
     "completed": {
       "value": 2005,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
+        "operator-october-47450705"
       ]
     },
     "presence": {
@@ -736,6 +940,28 @@
     }
   },
   {
+    "id": "osm-way-84301838",
+    "address": "Сиреневый бульвар, 2",
+    "stage": "complete",
+    "completed": {
+      "value": {
+        "earliest": 1983,
+        "latest": 1984
+      },
+      "confidence": "verified",
+      "evidence": [
+        "bookshop-architecture-1985"
+      ]
+    },
+    "presence": {
+      "value": "Visible ensemble in the1985 architectural sheet; later additions are separately undated.",
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985"
+      ]
+    }
+  },
+  {
     "id": "osm-way-116967650",
     "address": "Солнечная улица, 8",
     "stage": "complete",
@@ -794,6 +1020,26 @@
     }
   },
   {
+    "id": "osm-way-138246207",
+    "address": "Сиреневый бульвар, 6",
+    "stage": "complete",
+    "completed": {
+      "value": 1981,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58768"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-138966440",
     "address": "Физическая улица, 9",
     "stage": "complete",
@@ -811,6 +1057,40 @@
     }
   },
   {
+    "id": "osm-way-138966478",
+    "address": "Физическая улица, 3",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-144271762",
+    "address": "Сиреневый бульвар, 8",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-144327014",
     "address": "Троицктеплоэнерго",
     "stage": "complete",
@@ -824,6 +1104,74 @@
       "confidence": "unknown",
       "evidence": [
         "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-144329567",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-144329569",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-144329570",
+    "address": "Центральная улица, 24",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-144340418",
+    "address": "Центральная улица, 12Б",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
       ]
     }
   },
@@ -1320,6 +1668,23 @@
     }
   },
   {
+    "id": "osm-way-522080889",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-522931669",
     "address": "Сиреневый бульвар, 1с1",
     "stage": "complete",
@@ -1350,6 +1715,23 @@
       "confidence": "unknown",
       "evidence": [
         "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-692563185",
+    "address": "Центральная улица, с26П",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
       ]
     }
   },
@@ -1401,6 +1783,23 @@
       "confidence": "unknown",
       "evidence": [
         "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-702237241",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
       ]
     }
   },
@@ -1624,6 +2023,345 @@
         "october-panorama-2025"
       ],
       "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+    }
+  },
+  {
+    "id": "osm-way-27950159",
+    "address": "Юбилейная улица, 3",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104641",
+    "address": "Октябрьский проспект",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104666",
+    "address": "Центральная улица, 14",
+    "stage": "complete",
+    "completed": {
+      "value": 1971,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58755"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104667",
+    "address": "Юбилейная улица, 1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104670",
+    "address": "Центральная улица, 16",
+    "stage": "complete",
+    "completed": {
+      "value": 1972,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58754"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104671",
+    "address": "Центральная улица, 14А",
+    "stage": "complete",
+    "completed": {
+      "value": 1971,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58756"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104680",
+    "address": "Калужское шоссе, 14с2",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-46597334",
+    "address": "Октябрьский проспект, 5",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-138973020",
+    "address": "Октябрьский проспект, 12",
+    "stage": "complete",
+    "completed": {
+      "value": 2008,
+      "confidence": "verified",
+      "evidence": [
+        "glinki-building-history"
+      ]
+    },
+    "presence": {
+      "value": "Construction in2005; finished school opens2008. Actual2005 build phase is unknown.",
+      "confidence": "verified",
+      "evidence": [
+        "glinki-building-history"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-144481259",
+    "address": "Октябрьский проспект, 3Б",
+    "stage": "complete",
+    "completed": {
+      "value": 2004,
+      "confidence": "verified",
+      "evidence": [
+        "operator-october-144481259"
+      ]
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-503248597",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-503248598",
+    "address": "Калужское шоссе, 16",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-522080888",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-602891290",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-602891292",
+    "address": "Центральная улица, 15",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-691704722",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-1124147858",
+    "address": "Октябрьский проспект, 3В",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-relation-2611806",
+    "address": "Сиреневый бульвар, 17",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-relation-9604729",
+    "address": "Сиреневый бульвар, 15",
+    "stage": "complete",
+    "completed": {
+      "value": 1983,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58771"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
     }
   },
   {

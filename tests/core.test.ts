@@ -6,7 +6,7 @@ import { gaitSpeed, locomotionWeights } from '../src/player/animation';
 import world from '../public/data/world.json';
 import type { Building, WorldData } from '../src/world/types';
 const data=world as unknown as WorldData;
-const building=(patch:Partial<Building>={})=>({...data.buildings[0],completed:{value:1986,confidence:'inferred',evidence:[]},started:{value:null,confidence:'unknown',evidence:[]},demolished:{value:null,confidence:'unknown',evidence:[]},states:[],...patch}) as Building;
+const building=(patch:Partial<Building>={})=>({...data.buildings[0],observedPeriods:undefined,completed:{value:1986,confidence:'inferred',evidence:[]},started:{value:null,confidence:'unknown',evidence:[]},demolished:{value:null,confidence:'unknown',evidence:[]},states:[],...patch}) as Building;
 
 describe('geography and reproducibility',()=>{
   it('projects facade details outward on concave building wings in either winding',()=>{

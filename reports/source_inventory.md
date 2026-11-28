@@ -1,6 +1,6 @@
 # Source inventory
 
-Collected/reviewed 2026-11-27. Index-only observations remain inferred.
+Collected/reviewed 2026-11-28. Index-only observations remain inferred.
 
 | Source | Type | Access | License / usage |
 |---|---|---|---|
@@ -68,3 +68,35 @@ Collected/reviewed 2026-11-27. Index-only observations remain inferred.
 | [Новая Москва: история, события, люди](https://historytinao.ru/) | photo archive / reference catalogue | inspected | Reference viewing only; no source pixels redistributed |
 | [Троицкий округ · фотохронология](https://xn----ftbnafed0afniox8a.xn--p1ai/photo/) | photo archive / reference catalogue | inspected | Reference viewing only; no source pixels redistributed |
 | [Троицкий музей имени М.Н. Лялько](https://www.okctinao.ru/muzlyalko) | photo archive / reference catalogue | inspected | Reference viewing only; no source pixels redistributed |
+| [OSM version reconstruction · October / Central / Sirenevy](https://api.openstreetmap.org/api/0.6/map?bbox=37.284,55.469,37.307,55.485) | geography | Reviewed | ODbL-1.0 |
+| [Yandex public 2025 district panorama review](https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true) | panorama references | Reviewed | Reference facts only; no source imagery redistributed |
+| [Архитектура СССР 3/1985 · public-cultural centre, Troitsk](https://ktogorod.ru/knizhnik) | primary architectural publication reproduced by local archive | Reviewed | Reference facts only; no source imagery redistributed |
+| [Архитектура СССР 3–4/1988 · Детский мир, Троицк](https://www.maca.ru/attach/catalog/v_1929_38.pdf) | architectural publication | Reviewed | Reference facts only; no source imagery redistributed |
+| [Valery Lotov · first-person history of Sirenevy](https://ktogorod.ru/view-lotov) | architect interview | Reviewed | Reference facts only; no source imagery redistributed |
+| [Троицкий вариант №671 · 2 August2005, p1](https://trv.trovant.ru/arhiv/671/trv-671.pdf) | dated local newspaper interview | Reviewed | Reference facts only; no source imagery redistributed |
+| [Glinka school · own building history](https://www.tasg.ru/about-bebakery/istoriya/) | institution primary history | Reviewed | Reference facts only; no source imagery redistributed |
+| [Байтик · Наша история](https://bytic.ru/about/story/) | institution primary history | Reviewed | Reference facts only; no source imagery redistributed |
+| [Library2 · institution chronology](https://trv-gorod.ru/istoricheskaya-xronologiya-biblioteki-2-na-fone-stanovleniya-budushhego-troicka/) | local historical testimony | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 3](https://www.uk-tgs.ru/gis/houses/details/58767) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 5](https://www.uk-tgs.ru/gis/houses/details/58770) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 6](https://www.uk-tgs.ru/gis/houses/details/58768) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 10](https://www.uk-tgs.ru/gis/houses/details/58769) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 11](https://www.uk-tgs.ru/gis/houses/details/58766) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 13](https://www.uk-tgs.ru/gis/houses/details/58765) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, б-р Сиреневый, д. 15](https://www.uk-tgs.ru/gis/houses/details/58771) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 14](https://www.uk-tgs.ru/gis/houses/details/58755) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 16](https://www.uk-tgs.ru/gis/houses/details/58754) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 18](https://www.uk-tgs.ru/gis/houses/details/58762) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 20](https://www.uk-tgs.ru/gis/houses/details/58759) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 22](https://www.uk-tgs.ru/gis/houses/details/58764) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 26](https://www.uk-tgs.ru/gis/houses/details/58760) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 28](https://www.uk-tgs.ru/gis/houses/details/58757) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 30](https://www.uk-tgs.ru/gis/houses/details/58763) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 12А](https://www.uk-tgs.ru/gis/houses/details/58761) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, ул Центральная, д. 14А](https://www.uk-tgs.ru/gis/houses/details/58756) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, пр-кт Октябрьский, д. 2](https://www.uk-tgs.ru/gis/houses/details/58748) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, пр-кт Октябрьский, д. 4](https://www.uk-tgs.ru/gis/houses/details/58747) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, пр-кт Октябрьский, д. 8](https://www.uk-tgs.ru/gis/houses/details/58749) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [108840, г Москва, г Троицк, пр-кт Октябрьский, д. 10](https://www.uk-tgs.ru/gis/houses/details/58750) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [Октябрьский проспект, 3А · operator passport](https://ooo-tallion.ru/gis/houses/details/58849) | primary record | Reviewed | Reference facts only; no source imagery redistributed |
+| [Октябрьский проспект, 3Б · operator passport](https://ooo-tallion.ru/gis/houses/details/58848) | primary record | Reviewed | Reference facts only; no source imagery redistributed |

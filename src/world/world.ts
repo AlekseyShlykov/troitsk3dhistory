@@ -3,7 +3,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { CollisionWorld } from '../player/collision';
-import { entranceBrick, facadeMaterial, groundMaterial, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial } from '../environment/materials';
+import { entranceBrick, facadeMaterial, groundMaterial, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial } from '../environment/materials';
 import { Batches } from '../environment/batch';
 import { makeTerrain, surfaceMesh, streetFurniture, vegetation } from '../environment/generator';
 import {crossSection,isPedestrian,isUnpaved,stripQuads,stripHeight,type GroundStrip} from '../environment/surfaces';
@@ -17,6 +17,7 @@ import {courtsAt,courtSurface,courtRamp,courtApron,hockeyCourt} from '../environ
 import { buildingProfile } from '../buildings/profile';
 import { entranceSurface,serviceWall } from '../buildings/entrance';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
+import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
 
 export class World {
   readonly collision=new CollisionWorld();
@@ -27,7 +28,7 @@ export class World {
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private surfaces:GroundStrip[]=[];
   research=false;
-  constructor(readonly scene:Scene,readonly data:WorldData) {this.collision.bounds=data.meta.bounds;}
+  constructor(readonly scene:Scene,readonly data:WorldData) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
   generate(year:Year,settings:Settings) {
     const start=performance.now();
     this.disposeGeometry();this.year=year;this.collision.colliders=[];
@@ -52,6 +53,7 @@ export class World {
       metal:material(this.scene,'street-metal','#626b63'),light:material(this.scene,'lamp-diffuser','#d7d7b9'),
       wood:noiseMaterial(this.scene,'bench-timber','#877357',1),oxide:material(this.scene,'soviet-paint','#8d6151'),play:material(this.scene,'playground-paint','#638c86'),
       playYellow:material(this.scene,'playground-yellow','#dfc34e'),playRed:material(this.scene,'playground-red','#b54c3d'),
+      water:material(this.scene,'fountain-water','#7aadb2'),
       car0:material(this.scene,'car-cream','#bfb8a2'),car1:material(this.scene,'car-blue','#708283'),car2:material(this.scene,'car-charcoal','#777c76'),
       carGlass:material(this.scene,'car-windows','#516267'),rubber:material(this.scene,'rubber','#3b403a'),church:material(this.scene,'church-plaster','#dedcc8'),markings:material(this.scene,'road-marking','#d3d0b8')
     };
@@ -79,6 +81,10 @@ export class World {
     for(const stop of stopsAt(this.data,year)){
       const platform=stopPlatform(stop);this.surfaces.push(...platform);addRoad(surfaceMesh(this.scene,stop.id+'-platform',platform,mats.paving,true),mats.paving);
     }
+    for(const space of spacesAt(this.data,year)){
+      const q=spaceGround(space),mat=plazaMaterial(this.scene,space.style);this.surfaces.push(...q);addRoad(surfaceMesh(this.scene,space.id,q,mat),mat);
+    }
+    for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark));
     for(const [mat,meshes] of roadGroups) {
       const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,true);
       if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(merged);}
@@ -92,6 +98,7 @@ export class World {
       const key=b.facade.value+'-'+hash(b.id)%3+'-'+(b.lowRise?.value.wallColor??tint??'');
       if(!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,year,b.facade.value,hash(b.id)%3,tint));
       let height=buildingProfile(b).bodyHeight;
+      if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
       if(stage==='construction')height=Math.max(2,height*.35);
       if(b.kind==='church') {
@@ -100,13 +107,15 @@ export class World {
         const generated=footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
-        details(this.scene,b,generated.base,height,batches,mats,year,this.meshes);
+        if(stage!=='construction')details(this.scene,b,generated.base,height,batches,mats,year,this.meshes);
       }
-      this.collision.colliders.push({id:b.id,polygon:b.footprint,bottom:Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4,top:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+height+2});
+      const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
+      this.collision.colliders.push({id:b.id,polygon:b.footprint,bottom:Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4,top:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2});
       for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,year);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});}
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
+    for(const landmark of landmarksAt(this.data,year))renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);
     vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision);
     streetFurniture(this.data,year,batches,mats,this.collision);
     batches.finish();
@@ -136,9 +145,12 @@ export class World {
     }
     return nearest;
   }
-  heightAt(x:number,z:number){
+  heightAt(x:number,z:number,approachY?:number){
     let ground=terrainHeight(x,z)+.005;
     for(const s of this.surfaces) {
+      // The overhead bridge is walkable from its stair, with a separate
+      // passage below. Ordinary road/curb/entrance grounding is unchanged.
+      if(s.minimumApproachHeight!==undefined&&(approachY??-Infinity)<s.minimumApproachHeight)continue;
       const h=stripHeight(s,x,z);if(h!==null)ground=Math.max(ground,h+.005);
     }
     for(const b of this.buildings)for(const entry of b.entrances?.value??[]) {
@@ -147,7 +159,7 @@ export class World {
     return ground;
   }
   get coverage(){return {roads:roadsAt(this.data,this.year).length,footways:roadsAt(this.data,this.year).filter(r=>['footway','path','cycleway','pedestrian'].includes(r.kind)).length,forests:landAt(this.data,this.year).filter(l=>['forest','wood'].includes(l.kind)).length};}
-  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.name.includes('network')&&m.name!=='dem-relief'&&!m.name.includes('-wall-facade-')&&!m.name.startsWith('stop-glass-'));}
+  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.name.includes('network')&&m.name!=='dem-relief'&&!m.name.includes('-wall-facade-')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing'));}
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);

@@ -5,6 +5,7 @@ import json
 import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from scope import inside, clip_line
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
@@ -24,7 +25,7 @@ def attr(value, confidence='unknown', evidence=None, note=None):
 
 
 def merge(base, patch):
-    result = copy.deepcopy(base)
+    result = copy.deepcopy(base) if isinstance(base,dict) else {}
     for key, value in patch.items():
         result[key] = merge(result.get(key, {}), value) if isinstance(value, dict) else copy.deepcopy(value)
     return result
@@ -87,7 +88,7 @@ def building_relations(elements):
             else:raise ValueError('Disconnected building relation '+str(relation['id']))
             remaining.pop(i)
         if ring[0]!=ring[-1]:raise ValueError('Unclosed building relation '+str(relation['id']))
-        result.append(dict(type='relation',id=relation['id'],tags=relation['tags'],geometry=ring))
+        result.append({**relation,'geometry':ring})
     return result
 
 
@@ -97,6 +98,14 @@ def main():
     elements, stamp = read_osm()
     supplement=ROOT/'data/raw/osm/okt-school-relation.json'
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
+    expansion=CONFIG.get('expansion')
+    scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
+    extension=ROOT/'data/raw/osm/expansion-2025.json'
+    if expansion and extension.exists():
+        extra=json.loads(extension.read_text())['elements']
+        existing={(e['type'],e['id']) for e in elements}
+        elements += [e for e in extra if e['type']=='way' and (e['type'],e['id']) not in existing]
+        elements += [e for e in building_relations(extra) if (e['type'],e['id']) not in existing]
     ways = [e for e in elements if e['type'] in ['way','relation'] and len(e.get('geometry', [])) > 1]
     street = [e for e in ways if e.get('tags', {}).get('name') == CONFIG['streetName']]
     if not street:
@@ -107,18 +116,32 @@ def main():
     bounds = [min(p[0] for p in all_points)-buffer, min(p[1] for p in all_points)-buffer,
               max(p[0] for p in all_points)+buffer, max(p[1] for p in all_points)+buffer]
     bounds[3]=max(bounds[3],CONFIG.get('northPlayableLimit',bounds[3]))
+    original_bounds=bounds[:]
+    if scope:
+        bounds=[min(bounds[0],min(p[0] for p in scope)),min(bounds[1],min(p[1] for p in scope)),max(bounds[2],max(p[0] for p in scope)),max(bounds[3],max(p[1] for p in scope))]
+    corridors=[[local(p['lon'],p['lat']) for p in e['geometry']] for e in ways if expansion and e.get('tags',{}).get('name') in expansion['streetNames']]
+    baseline=json.loads((ROOT/'data/processed/evidence/expansion-baseline.json').read_text()) if scope else {'buildingIds':[],'roadIds':[]}
+    def corridor_distance(p):
+        return min((segment_distance(p,a,b) for line in corridors for a,b in zip(line,line[1:])),default=float('inf'))
     def distance(p):
         return min(segment_distance(p, line[i], line[i+1]) for line in lines for i in range(len(line)-1))
     buildings, roads, land = [], [], []
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
+    extension_overrides=ROOT/'data/overrides/expansion.json'
+    district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
+    overrides=merge(overrides,district.get('buildings',{}))
     for e in ways:
         t = e.get('tags', {})
         points = [local(p['lon'], p['lat']) for p in e['geometry']]
         c = [sum(p[i] for p in points)/len(points) for i in (0, 1)]
-        if distance(c) > CONFIG['backgroundBufferMetres'] and not ('natural' in t or 'landuse' in t):
-            continue
         id = 'osm-' + e['type'] + '-' + str(e['id'])
+        original=distance(c)<=CONFIG['backgroundBufferMetres']
+        expanded=bool(scope) and inside(c,scope) and corridor_distance(c)<=expansion['corridorMetres']
+        clipped=clip_line(points,scope) if scope and 'highway' in t and not id in baseline['roadIds'] else []
+        if not original and not expanded and not clipped and not ('natural' in t or 'landuse' in t):
+            continue
         if 'building' in t and len(points) > 3:
+            if scope and id not in baseline['buildingIds'] and not expanded:continue
             if points[0] == points[-1]:
                 points = points[:-1]
             try:
@@ -135,7 +158,10 @@ def main():
                 started=attr(None), demolished=attr(None), series=attr(None),
                 facade=attr('brick' if t.get('building:material') == 'brick' or completed and completed >= 2010 else 'panel', 'procedural'),
                 presence=attr('Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.', 'inferred' if completed else 'unknown', ['osm']),
-                states=[], tags=t, background=distance(c)>190)
+                states=[], tags=t, background=min(distance(c),corridor_distance(c))>190)
+            if scope and id not in baseline['buildingIds'] and completed is None:
+                building['observedPeriods']=[2025]
+                building['presence']=attr('Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.','unknown',['osm-versions-2025'])
             buildings.append(merge(building, overrides.get(id, {})))
         if 'highway' in t and t['highway'] not in ['steps', 'proposed', 'construction']:
             kind = t['highway']
@@ -145,7 +171,10 @@ def main():
             except ValueError:
                 width = widths.get(kind, 4)
             periods = [dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'],note='Mapped in the selected 2025 OSM version; mapping is not a ground survey.')] if e.get('evidence')=='osm-versions-2025' else []
-            roads.append(dict(id=id, name=t.get('name', ''), kind=kind, width=width, points=points, surface=t.get('surface'),sidewalk=t.get('sidewalk'),periods=periods))
+            if scope and id not in baseline['roadIds']:
+                if not clipped:continue
+                for i,run in enumerate(clipped):roads.append(dict(id=id if i==0 else id+'-scope-'+str(i),name=t.get('name',''),kind=kind,width=width,points=[[round(v,3) for v in p] for p in run],surface=t.get('surface'),sidewalk=t.get('sidewalk'),periods=copy.deepcopy(periods),geometryNote='Clipped to the requested coverage boundary at Yubileynaya; not a physical road end.'))
+            else:roads.append(dict(id=id, name=t.get('name', ''), kind=kind, width=width, points=points, surface=t.get('surface'),sidewalk=t.get('sidewalk'),periods=periods))
         if 'landuse' in t or 'natural' in t or 'leisure' in t:
             periods = [dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'])] if e.get('evidence')=='osm-versions-2025' else []
             land.append(dict(id=id, kind=t.get('landuse', t.get('natural', t.get('leisure'))), points=points,periods=periods))
@@ -157,6 +186,7 @@ def main():
                 raise ValueError('Invalid floor profile: '+building['id'])
             building['height']['value']=round(sum(profile['floorHeights'])+profile['plinth']+profile['roofSlab']+profile['technicalHeight'],4)
     historical = json.loads((ROOT/'data/overrides/landscape.json').read_text())
+    historical['roads']=merge(historical['roads'],district.get('roads',{}))
     for road in roads:
         if road['id'] in historical['roads']:
             patch=historical['roads'][road['id']]
@@ -197,6 +227,15 @@ def main():
         ]), buildings=buildings, roads=roads, land=land,
         environment=json.loads((ROOT / 'data/overrides/environment.json').read_text()),
         evidence=json.loads((ROOT / 'data/processed/evidence/sources.json').read_text()))
+    if scope:
+        a,b,c,d=original_bounds
+        data['meta']['playableAreas']=[[[a,b],[c,b],[c,d],[a,d]],scope]
+        data['meta']['coverageExpansion']=expansion
+        data['meta']['vegetationBounds']=original_bounds
+        data['environment']['spaces']=copy.deepcopy(district.get('spaces',[]))
+        data['environment']['landmarks']=copy.deepcopy(district.get('landmarks',[]))
+        for key in ['paths','objects','trees']:
+            data['environment'][key].extend(copy.deepcopy(district.get(key,[])))
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))

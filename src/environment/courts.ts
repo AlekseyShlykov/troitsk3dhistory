@@ -6,7 +6,7 @@ import type {Batches} from './batch';
 import type {CollisionWorld} from '../player/collision';
 import type {GroundStrip} from './surfaces';
 
-export function courtsAt(data:WorldData,year:Year){return (data.environment?.courts??[]).filter(c=>year>=c.from&&year<=c.to);}
+export {courtsAt} from '../timeline/environment';
 export function courtSurface(points:Point[]):GroundStrip {
   const y=Math.max(...points.map(p=>terrainHeight(...p)))+.025;
   return {points:[points[0],points[1],points[3],points[2]],heights:[y,y,y,y],bounds:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]};

@@ -12,6 +12,7 @@ import { color, material, wallMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
 import { buildingProfile } from './profile';
 import { renderEntrance } from './entrance';
+import {civicDetails} from './civic';
 
 export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
   const points=b.footprint,heights=points.map(p=>terrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
@@ -26,7 +27,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   for(let i=0;i<points.length;i++) {
     const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
     const windowLayout=b.facadeWindows?.value.find(f=>year>=f.from&&f.edge===i);
-    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout?{finish:'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,windowColumns:[]}:undefined);
+    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,windowColumns:[]}:undefined);
     if(finish){
       const surface=finishMaterial(finish.finish,finish.color),brick=finish.brickBase?finishMaterial('brick','#b36d48'):undefined;
       const groups=finishGroups;
@@ -73,6 +74,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
 }
 
 export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[]) {
+  if(b.civic){civicDetails(b,base,height,year,batches,mats);return;}
   if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes,year);return;}
   if(b.background||b.kind==='church'||b.floors.value<2)return;
   const random=seeded(hash(b.id)),points=b.footprint,c=center(points);

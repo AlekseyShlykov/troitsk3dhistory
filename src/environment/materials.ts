@@ -73,6 +73,17 @@ export function groundMaterial(scene:Scene,kind:'asphalt'|'paving'|'curb'|'cycle
   }
   t.update(false);return m;
 }
+/** Four-metre tile: one-metre concrete slabs before the 2007 renewal. */
+export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving'){
+  const m=noiseMaterial(scene,'plaza-'+style,style==='red-paving'?'#a58c76':'#b0ada1',1,1985),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(2005);
+  const size=style==='red-paving'?16:64;
+  c.lineWidth=style==='worn-slabs'?1.8:.7;c.strokeStyle=style==='red-paving'?'#775e4d':'#7c8070';
+  for(let row=0;row<256/size;row++)for(let col=0;col<256/size;col++){
+    const x=col*size,y=row*size;c.fillStyle=style==='red-paving'?(row%8===0||col%8===0?'#945748':`rgba(223,214,183,${.08+r()*.15})`):`rgba(235,231,212,${r()*.12})`;c.fillRect(x+1,y+1,size-2,size-2);c.strokeRect(x,y,size,size);
+    if(style==='worn-slabs'&&r()>.45){c.beginPath();c.moveTo(x+size*.2,y);c.lineTo(x+size*.4,y+size*.45);c.lineTo(x+size,y+size*.75);c.stroke();}
+  }
+  t.anisotropicFilteringLevel=8;t.update(false);return m;
+}
 export function loggiaCladding(scene:Scene) {
   const m=noiseMaterial(scene,'ribbed-gray-loggia','#9caaa9',1,44),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D;
   for(let x=0;x<256;x+=4){c.fillStyle='rgba(47,61,61,.19)';c.fillRect(x,0,1,256);c.fillStyle='rgba(230,235,228,.15)';c.fillRect(x+1,0,1,256);}

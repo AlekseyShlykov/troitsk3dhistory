@@ -34,7 +34,10 @@ export interface Building {
   facadeWindows?:Attribute<{from:number;edge:number;columns:{fraction:number;width:number;height:number;offsets:number[];skipGroundLow?:boolean}[]}[]>;
   wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal';color:string;windowColumns?:number[];brickBase?:number}[]>;
   lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
+  civic?:Attribute<{kind:'bookshop'|'centre'|'school-art'|'kindergarten'|'fire-station';from:number;glazedEdges:number[];lowerHeight?:number;upperRotunda?:{position:Point;radius:number;height:number};upperWing?:{points:Point[];height:number};drillTower?:{position:Point;height:number}}>;
 }
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving';lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns';position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
@@ -47,9 +50,10 @@ export interface BusStop {
 }
 export interface WorldData {
   meta: { name: string; streetName:string; origin: { lat: number; lon: number }; bounds: [number, number, number, number];
-    spawn: Point; heading: number; osmSnapshot: string; seed: number; limitations: string[] };
+    spawn: Point; heading: number; osmSnapshot: string; seed: number; limitations: string[];playableAreas?:Point[][];vegetationBounds?:[number,number,number,number] };
   buildings: Building[]; roads: Road[]; land: Land[]; evidence: Evidence[];
   environment?: {
+    spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
     trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground';position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];

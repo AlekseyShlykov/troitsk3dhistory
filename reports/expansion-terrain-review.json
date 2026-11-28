@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-28",
+  "confidence": "inferred",
+  "scale": {
+    "horizontal": 1,
+    "vertical": 1
+  },
+  "source": "Unchanged FABDEM V1-2 crop; ~30m bare-earth source, not surveyed street levels",
+  "processing": {
+    "gaussianSigmaMetres": 100,
+    "runtimeStep": 10,
+    "apronMetres": 8,
+    "blendMetres": 55,
+    "buildingPadIds": [
+      "osm-way-44104625",
+      "osm-way-44104617",
+      "osm-way-116967651",
+      "osm-way-116967650",
+      "osm-way-44104622",
+      "osm-way-44104623",
+      "osm-way-44104608",
+      "osm-way-138973020",
+      "osm-way-46597334",
+      "osm-way-44104641",
+      "osm-way-39621940",
+      "osm-way-44104668"
+    ],
+    "reviewNote": "Expansion pads suppress coarse DEM tilt beneath large foundations (unconditioned spans0.67–1.46m). Level targets/aprons inferred, not measured slopes or historical earthworks.",
+    "verticalScale": 1,
+    "horizontalScale": 1,
+    "confidence": "inferred",
+    "sourceCropSha256": "7baabe0e3e454a70b4629da269fc9f715ca99f2b04e0be94772b55994122cc9b",
+    "note": "100 m Gaussian low-pass plus inferred level aprons. Metres remain 1:1. Building-pad corrections are not ground survey data; the unchanged source crop is retained separately.",
+    "pads": [
+      {
+        "id": "osm-way-39621940",
+        "height": 193.562
+      },
+      {
+        "id": "osm-way-44104608",
+        "height": 195.905
+      },
+      {
+        "id": "osm-way-44104617",
+        "height": 193.486
+      },
+      {
+        "id": "osm-way-44104622",
+        "height": 197.337
+      },
+      {
+        "id": "osm-way-44104623",
+        "height": 197.035
+      },
+      {
+        "id": "osm-way-44104625",
+        "height": 192.35
+      },
+      {
+        "id": "osm-way-44104668",
+        "height": 194.476
+      },
+      {
+        "id": "osm-way-116967650",
+        "height": 197.222
+      },
+      {
+        "id": "osm-way-116967651",
+        "height": 195.812
+      },
+      {
+        "id": "osm-way-44104641",
+        "height": 195.099
+      },
+      {
+        "id": "osm-way-46597334",
+        "height": 192.974
+      },
+      {
+        "id": "osm-way-138973020",
+        "height": 191.697
+      }
+    ]
+  },
+  "pads": [
+    {
+      "id": "osm-way-39621940",
+      "address": "Юбилейная улица, 5",
+      "sourceFootprintSpanMetres": 2.11,
+      "modelFootprintSpanMetres": 0.001
+    },
+    {
+      "id": "osm-way-44104608",
+      "address": "Солнечная улица, 14",
+      "sourceFootprintSpanMetres": 2.211,
+      "modelFootprintSpanMetres": 0.005
+    },
+    {
+      "id": "osm-way-44104617",
+      "address": "Солнечная улица, 4",
+      "sourceFootprintSpanMetres": 2.039,
+      "modelFootprintSpanMetres": 1.05
+    },
+    {
+      "id": "osm-way-44104622",
+      "address": "Солнечная улица, 10",
+      "sourceFootprintSpanMetres": 0.556,
+      "modelFootprintSpanMetres": 0.012
+    },
+    {
+      "id": "osm-way-44104623",
+      "address": "Солнечная улица, 12",
+      "sourceFootprintSpanMetres": 2.139,
+      "modelFootprintSpanMetres": 0.004
+    },
+    {
+      "id": "osm-way-44104625",
+      "address": "Солнечная улица, 2",
+      "sourceFootprintSpanMetres": 0.598,
+      "modelFootprintSpanMetres": 0.648
+    },
+    {
+      "id": "osm-way-44104668",
+      "address": "Центральная улица, 12А",
+      "sourceFootprintSpanMetres": 1.029,
+      "modelFootprintSpanMetres": 0.005
+    },
+    {
+      "id": "osm-way-116967650",
+      "address": "Солнечная улица, 8",
+      "sourceFootprintSpanMetres": 1.329,
+      "modelFootprintSpanMetres": 0.705
+    },
+    {
+      "id": "osm-way-116967651",
+      "address": "Солнечная улица, 6",
+      "sourceFootprintSpanMetres": 5.51,
+      "modelFootprintSpanMetres": 1.241
+    },
+    {
+      "id": "osm-way-44104641",
+      "address": "Октябрьский проспект",
+      "sourceFootprintSpanMetres": 1.346,
+      "modelFootprintSpanMetres": 0.0
+    },
+    {
+      "id": "osm-way-46597334",
+      "address": "Октябрьский проспект, 5",
+      "sourceFootprintSpanMetres": 2.077,
+      "modelFootprintSpanMetres": 0.001
+    },
+    {
+      "id": "osm-way-138973020",
+      "address": "Октябрьский проспект, 12",
+      "sourceFootprintSpanMetres": 7.641,
+      "modelFootprintSpanMetres": 0.003
+    }
+  ],
+  "limitations": "Visible street approaches are gently graded; separate stairs, planters and raised forecourts are architectural objects. Existing100m smoothing retained; five inferred building aprons added to prevent coarse DEM spanning0.67–1.46m beneath large footprints. Original DEM unchanged. Same terrain all eras; historical earthworks unknown."
+}

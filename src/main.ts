@@ -59,7 +59,7 @@ async function start() {
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
   const world=new World(scene,data);world.generate(1985,settings);
-  const player=new Player(scene,world.collision,(x,z)=>world.heightAt(x,z));
+  const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
   $('#loading-message').textContent='Getting ready to take a walk…';
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
@@ -113,7 +113,7 @@ async function start() {
       world.generate(next,settings);year=next;
       if(!world.collision.isFree(position)) {
         const safe=world.collision.safePosition(position);player.teleport(safe);toast('This place changed. You have been moved to the nearest open space.');
-      } else player.root.position.y=world.heightAt(...position);
+      } else player.root.position.y=world.heightAt(...position,player.root.position.y);
       configure();switches++;lastSwitch=performance.now()-start;
       for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]')) {
         const active=Number(button.dataset.year)===year;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));

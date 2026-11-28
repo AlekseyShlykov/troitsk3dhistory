@@ -638,5 +638,325 @@
     "status": "inspected",
     "accessed": "2026-11-27",
     "notes": "Официальная страница учреждения проверена. Открытый полный цифровой каталог не найден; переписку с музеем не начинали."
+  },
+  {
+    "id": "expansion-osm-2025",
+    "title": "OSM version reconstruction · October / Central / Sirenevy",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=37.284,55.469,37.307,55.485",
+    "kind": "geography",
+    "license": "ODbL-1.0",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Separate raw extract and resolved versions at 2025-12-31. Research scope ends at Yubileynaya; deleted/unmapped ways remain missing. OSM edit dates never imply construction dates."
+  },
+  {
+    "id": "expansion-panorama-2025",
+    "title": "Yandex public 2025 district panorama review",
+    "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true",
+    "kind": "panorama references",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Exact points/directions, visible years and occlusion limits recorded in expansion-review.json. Architecture interpreted in code; no pano pixels/textures."
+  },
+  {
+    "id": "bookshop-architecture-1985",
+    "title": "Архитектура СССР 3/1985 · public-cultural centre, Troitsk",
+    "url": "https://ktogorod.ru/knizhnik",
+    "kind": "primary architectural publication reproduced by local archive",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Original scanned sheet viewed at static.tildacdn.com/tild3461-3136-4135-b332-316638613161/noroot.png. Project 1981, construction 1983–1984; plans/photo show the brick circle-wall stair, bridge/terrace and planted sunken court. Scale/location interpretation approximate. Scan not redistributed."
+  },
+  {
+    "id": "detskiymir-architecture-1988",
+    "title": "Архитектура СССР 3–4/1988 · Детский мир, Троицк",
+    "url": "https://www.maca.ru/attach/catalog/v_1929_38.pdf",
+    "kind": "architectural publication",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Catalogue caption reports construction1987; a local photo essay reports1986. Completion stored as1986–1987, absent in1985, present by2005; not an exact reconciled completion date."
+  },
+  {
+    "id": "sirenevy-architect-history",
+    "title": "Valery Lotov · first-person history of Sirenevy",
+    "url": "https://ktogorod.ru/view-lotov",
+    "kind": "architect interview",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Pedestrian corridor, staged1980s work,2007 renewal and meter-square old slabs. Distinguish built works from never-built colonnades/pergolas. Modern geometry is not automatically backdated."
+  },
+  {
+    "id": "sirenevy-2005-newspaper",
+    "title": "Троицкий вариант №671 · 2 August2005, p1",
+    "url": "https://trv.trovant.ru/arhiv/671/trv-671.pdf",
+    "kind": "dated local newspaper interview",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Explicitly describes1985 boulevard, broken paving in2005, Central/Yubileynaya main-road repairs and Sirenevy10/15 parking. Does not locate all paths or establish exact2005 plaza furniture."
+  },
+  {
+    "id": "glinki-building-history",
+    "title": "Glinka school · own building history",
+    "url": "https://www.tasg.ru/about-bebakery/istoriya/",
+    "kind": "institution primary history",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Construction began2004; completed/opened1October2008. Exact2005 phase/footprint unknown; only an inferred generic construction volume is shown."
+  },
+  {
+    "id": "bytic-building-history",
+    "title": "Байтик · Наша история",
+    "url": "https://bytic.ru/about/story/",
+    "kind": "institution primary history",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Sirenevy11 commissioned1985; organisation founded1986. These are different dates."
+  },
+  {
+    "id": "sirenevy-library-history",
+    "title": "Library2 · institution chronology",
+    "url": "https://trv-gorod.ru/istoricheskaya-xronologiya-biblioteki-2-na-fone-stanovleniya-budushhego-troicka/",
+    "kind": "local historical testimony",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "1979 move to the building now addressed Sirenevy1;1984 street naming. This does not date every later extension."
+  },
+  {
+    "id": "operator-passport-58767",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 3",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58767",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1987, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58770",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 5",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58770",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1986, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58768",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 6",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58768",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1981, 'reportedTotalLevels': 9, 'entrances': 8, 'material': 'unknown'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58769",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 10",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58769",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1988, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58766",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 11",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58766",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1985, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58765",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 13",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58765",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1977, 'reportedTotalLevels': 12, 'entrances': 3, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58771",
+    "title": "108840, г Москва, г Троицк, б-р Сиреневый, д. 15",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58771",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1983, 'reportedTotalLevels': 17, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58755",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 14",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58755",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1971, 'reportedTotalLevels': 9, 'entrances': 2, 'material': 'brick'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58754",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 16",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58754",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1972, 'reportedTotalLevels': 9, 'entrances': 2, 'material': 'brick'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58762",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 18",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58762",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1974, 'reportedTotalLevels': 12, 'entrances': 3, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58759",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 20",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58759",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1981, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58764",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 22",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58764",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1982, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58760",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 26",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58760",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1970, 'reportedTotalLevels': 9, 'entrances': 6, 'material': 'unknown'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58757",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 28",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58757",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1987, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58763",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 30",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58763",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1975, 'reportedTotalLevels': 13, 'entrances': 6, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58761",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 12А",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58761",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1974, 'reportedTotalLevels': 5, 'entrances': 2, 'material': 'brick'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58756",
+    "title": "108840, г Москва, г Троицк, ул Центральная, д. 14А",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58756",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1971, 'reportedTotalLevels': 9, 'entrances': 1, 'material': 'brick'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58748",
+    "title": "108840, г Москва, г Троицк, пр-кт Октябрьский, д. 2",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58748",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1978, 'reportedTotalLevels': 12, 'entrances': 3, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58747",
+    "title": "108840, г Москва, г Троицк, пр-кт Октябрьский, д. 4",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58747",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1985, 'reportedTotalLevels': 16, 'entrances': 1, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58749",
+    "title": "108840, г Москва, г Троицк, пр-кт Октябрьский, д. 8",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58749",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1977, 'reportedTotalLevels': 12, 'entrances': 3, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-passport-58750",
+    "title": "108840, г Москва, г Троицк, пр-кт Октябрьский, д. 10",
+    "url": "https://www.uk-tgs.ru/gis/houses/details/58750",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Self-reported operator passport: {'completion': 1977, 'reportedTotalLevels': 12, 'entrances': 3, 'material': 'panel'}. Technical/occupied-level conventions can differ. Management dates ignored."
+  },
+  {
+    "id": "operator-october-47450705",
+    "title": "Октябрьский проспект, 3А · operator passport",
+    "url": "https://ooo-tallion.ru/gis/houses/details/58849",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Completion 2005,17 levels,2 staircase sections. Metric height inferred."
+  },
+  {
+    "id": "operator-october-144481259",
+    "title": "Октябрьский проспект, 3Б · operator passport",
+    "url": "https://ooo-tallion.ru/gis/houses/details/58848",
+    "kind": "primary record",
+    "license": "Reference facts only; no source imagery redistributed",
+    "status": "Reviewed",
+    "accessed": "2026-11-28",
+    "notes": "Completion 2004,17 levels,2 staircase sections. Metric height inferred."
   }
 ]

@@ -17,7 +17,7 @@ with (folder/'height_audit.csv').open('w', newline='') as stream:
     sources={s['id']:s['url'] for s in data['evidence']}
     for building in buildings:
         ids=set(building['floors']['evidence']+building['height']['evidence'])
-        for key in ['appearance','entrances','lowRise','wallFinishes','facadeWindows']:
+        for key in ['appearance','entrances','lowRise','wallFinishes','facadeWindows','civic']:
             ids.update(building.get(key,{}).get('evidence',[]))
         if building['kind']=='garages' and 'context-panorama-2025' in ids:
             status='Garage group observed; inner volumes occluded; dimensions inferred'
@@ -29,6 +29,8 @@ with (folder/'height_audit.csv').open('w', newline='') as stream:
             status='October block views reviewed; hidden elevations simplified; dimensions inferred'
         elif 'panorama-2025' in ids or 'tower-endwalls-2025' in ids:
             status='Panorama appearance references reviewed; metric heights inferred'
+        elif 'expansion-panorama-2025' in ids:
+            status='Expansion reference interpretation; individual visibility/occlusions in expansion_building_audit.csv; heights inferred'
         elif building['floors']['confidence']=='procedural':
             status='Floor fallback: still needs a readable panorama or measured source'
         else:
@@ -113,18 +115,18 @@ for year in [1985, 2005, 2025]:
         (out/(name+'.geojson')).write_text(json.dumps(dict(type='FeatureCollection',origin=data['meta']['origin'],units='local metres, east/north',year=year,features=features),ensure_ascii=False))
 
 source_table = '\n'.join('| ['+s['title']+']('+s['url']+') | '+s['kind']+' | '+s['status']+' | '+s['license']+' |' for s in data['evidence'])
-write('source_inventory.md', '# Source inventory\n\nCollected/reviewed 2026-11-27. Index-only observations remain inferred.\n\n| Source | Type | Access | License / usage |\n|---|---|---|---|\n'+source_table)
+write('source_inventory.md', '# Source inventory\n\nCollected/reviewed 2026-11-28. Index-only observations remain inferred.\n\n| Source | Type | Access | License / usage |\n|---|---|---|---|\n'+source_table)
 dated = sum(b['completed']['value'] is not None for b in buildings)
 verified = sum(b['completed']['confidence'] == 'verified' for b in buildings)
 write('data_coverage.md', f'''# Data coverage
 
-{len(buildings)} building footprints, {len(data['roads'])} roads/paths and {len(data['land'])} land polygons. The full named street is in the extract, with a 180 m playable bounding buffer, a northern extension to include the school, and simplified context up to 340 m from its centerline. This is a first prototype, not a surveyed historical reconstruction.
+{len(buildings)} building footprints, {len(data['roads'])} roads/paths and {len(data['land'])} land polygons. The original Solnechnaya region is retained. New coverage follows October/Central and pedestrian Sirenevy through the diagonal Yubileynaya boundary, with240m context. Raw discovery extracts extend beyond the playable scope. This is a first prototype, not a surveyed historical reconstruction.
 
 {dated} buildings have reported completion dates; {verified} have directly verified date evidence. The remaining historical presence is unknown or inferred. Period inventory sizes: 1985: {counts[1985]}, 2005: {counts[2005]}, 2025: {counts[2025]}.
 
 Baseline: {data['meta']['osmSnapshot']}. Geographical OSM footprints are source-backed; their unchanged shape in earlier years has not been established. The 2025 set selects historical versions of surviving current way IDs and a woodland multipolygon; it is not a complete survey of deleted/unmapped features.
 
-Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 and the west entrance frontage of 14 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0. {manual_paths} added 2025 observed corridor/entrance lines supplement the 148 OSM roads, including eight October and twelve southern entrance approaches, the passage behind Solnechnaya14, the Central30 end passage and the rink approach. Five modern glass/flat-roof bus shelters use panorama-referenced dimensions and OSM platform positions. The 2005 layer contains nine lines: main streets/southern connection from the printed2002 town plan plus two frontage drives at October4 and8/10 inferred from2004/2007 municipal works reports. Date continuity, approximate geometry and earlier widths remain uncertain;2007 parking pockets are not backdated. Individual 2005 pedestrian alignments remain unresolved. Raised cross-sections and concrete curbs are inferred from panorama observations. Esri Wayback release 2025-12-18 contains local 2024-09-17 imagery, not a 2025 capture. Google Earth Timelapse 1985/2005 was inspected as a broad woodland/urban-pattern cross-check, without unsupported individual path/building-date inference.
+Licensed photographic references integrated: 9 (Artem Svetlov, CC BY 3.0; published by 2013-12-03, capture dates unknown). Public PastVu previews dated 1976/1977/2000 and 1980–1990 were inspected without redistributing pixels. Historical aerial references visually reviewed: 1 (publisher dates 1984-10-03, original USGS scene not yet identified). Open Landsat crops: 2, clear local observations dated 1985-06-01 and 2005-05-23. Elevation: runtime FABDEM bare-earth crop (~30 m), EGM2008; SRTM comparison crop retained. FABDEM CC BY-NC-SA 4.0, noncommercial derived data. Panorama references cover both sides of houses 6/8/10/12 and the west entrance frontage of 14 in 2025; no proprietary images, textures or photogrammetry incorporated. Exact facade photographic matches: 0. {manual_paths} added 2025 observed corridor/entrance lines supplement the {len(data['roads'])} OSM roads, including eight October and twelve southern entrance approaches, the passage behind Solnechnaya14, the Central30 end passage and the rink approach. Five modern glass/flat-roof bus shelters use panorama-referenced dimensions and OSM platform positions. The 2005 layer additionally includes the pedestrian Sirenevy corridor and northern named street corridors, inferred from the2002 town plan and2Aug2005 newspaper. Individual lateral/entrance paths and exact junction shapes remain unresolved. Modern paving, fountains and curb geometry are not copied backwards. See expansion_evidence.md. Raised cross-sections and concrete curbs are inferred from panorama observations. Esri Wayback release 2025-12-18 contains local 2024-09-17 imagery, not a 2025 capture. Google Earth Timelapse 1985/2005 was inspected as a broad woodland/urban-pattern cross-check, without unsupported individual path/building-date inference.
 ''')
 write('historical_changes.md', f'''# Historical changes
 
@@ -194,7 +196,7 @@ Confidence is stored per attribute: completion, construction start, demolition, 
 
 The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for other attributes, reported entrance counts and vertical profiles. Selected facades/loggia volumes are inferred from 2025 reference observations; materials remain procedural. Heights derived from floor profiles are explicitly estimates. Terrain uses bare-earth FABDEM (CC BY-NC-SA 4.0); woodland uses dated interpreted data. Furniture, forest tree positions, vehicles and road paint are procedural. The {photo_trees} individually placed photographic trees have inferred positions, species and heights and are limited to 2025.
 
-Unknown-age OSM objects are carried into earlier snapshots, with unknown historical presence. The manually added western structures and the school use observedPeriods=[2025] and are hidden in earlier years without asserting nonexistence. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
+Unknown-age objects in the original district retain prior unknown historical presence. Newly researched undated buildings use observedPeriods=[2025] and are hidden earlier without asserting nonexistence. Art school has separately evidenced2004 construction/2008 completion. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
 ''')
 character = json.loads((ROOT / 'assets/characters/player/runtime-report.json').read_text())
 write('character_assets.md', f'''# Character assets
@@ -236,7 +238,7 @@ else:
 final_performance = ROOT/'reports/streetscape-performance.json'
 if final_performance.exists():
     final = json.loads(final_performance.read_text())
-    table = '\n'.join(f"| {v['year']} | {v['wallFps']:.1f} | {v['triangles']} | {v['generationMs']:.1f} |" for v in final['samples'])
+    table = '\n'.join(f"| {v['year']} / {v.get('view','original-spawn')} | {v['wallFps']:.1f} | {v['triangles']} | {v['generationMs']:.1f} |" for v in final['samples'])
     performance_path = folder/'performance.md'
     performance_path.write_text(performance_path.read_text()+f"""
 ## Final isolated streetscape measurement
@@ -247,7 +249,7 @@ Date: {final['date']}. Same 1440×900, medium/shadows/.6 vegetation on {json.dum
 |---|---:|---:|---:|
 {table}
 
-The full acceptance run above is retained with its different contention conditions. Forest crown simplification reduces the dense scene from 2.8–3.3 million to approximately 1.4–1.6 million inventory triangles without reducing tree count. GPU memory is not measured. Reproduce with `node scripts/validation/performance.mjs`; raw result: reports/streetscape-performance.json.
+The full acceptance run above is retained with its different contention conditions. Forest crowns use low polygon batches culled in180m spatial cells. Expansion preserves original forest sampling and adds candidates for the new area; density is not diluted to fit the old budget. Scene inventory has grown; use the table above for current costs. GPU memory is not measured. Reproduce with `node scripts/validation/performance.mjs`; raw result: reports/streetscape-performance.json.
 """)
 features_path=folder/'features-results.json'
 performance_path=folder/'streetscape-performance.json'

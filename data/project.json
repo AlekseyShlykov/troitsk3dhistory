@@ -34,8 +34,75 @@
       "osm-way-116967650",
       "osm-way-44104622",
       "osm-way-44104623",
-      "osm-way-44104608"
-    ]
+      "osm-way-44104608",
+      "osm-way-138973020",
+      "osm-way-46597334",
+      "osm-way-44104641",
+      "osm-way-39621940",
+      "osm-way-44104668"
+    ],
+    "reviewNote": "Expansion pads suppress coarse DEM tilt beneath large foundations (unconditioned spans0.67–1.46m). Level targets/aprons inferred, not measured slopes or historical earthworks."
   },
-  "northPlayableLimit": 490
+  "northPlayableLimit": 490,
+  "expansion": {
+    "id": "yubileynaya",
+    "sourceBBox": [
+      37.288,
+      55.4642,
+      37.3056,
+      55.4761
+    ],
+    "polygonWgs84": [
+      [
+        37.288,
+        55.4642
+      ],
+      [
+        37.3056,
+        55.4642
+      ],
+      [
+        37.3056,
+        55.47135
+      ],
+      [
+        37.3039072,
+        55.4721223
+      ],
+      [
+        37.3005455,
+        55.4737885
+      ],
+      [
+        37.2990393,
+        55.474524
+      ],
+      [
+        37.2964743,
+        55.4757347
+      ],
+      [
+        37.288,
+        55.4757347
+      ]
+    ],
+    "streetNames": [
+      "Октябрьский проспект",
+      "Центральная улица",
+      "Сиреневый бульвар"
+    ],
+    "corridorMetres": 240,
+    "terminalStreet": "Юбилейная улица",
+    "endpointsWgs84": {
+      "Октябрьский проспект": [
+        37.2964743,
+        55.4757347
+      ],
+      "Центральная улица": [
+        37.3039072,
+        55.4721223
+      ]
+    },
+    "note": "New coverage stops at Yubileynaya. Original Solnechnaya region retained; scope boundary is not a physical wall or historical feature."
+  }
 }

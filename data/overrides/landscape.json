@@ -480,6 +480,71 @@
           "note": "Conservative woodland core interpreted from 1984 high-resolution reference and clear 1985 Landsat. Boundary approximate; individual trees procedural."
         }
       ]
+    },
+    {
+      "id": "historical-boulevard-north-woodland-core",
+      "kind": "wood",
+      "points": [
+        [
+          105,
+          360
+        ],
+        [
+          115,
+          470
+        ],
+        [
+          175,
+          610
+        ],
+        [
+          218,
+          690
+        ],
+        [
+          243,
+          751
+        ],
+        [
+          320,
+          712
+        ],
+        [
+          390,
+          630
+        ],
+        [
+          448,
+          547
+        ],
+        [
+          400,
+          490
+        ],
+        [
+          320,
+          410
+        ],
+        [
+          282,
+          280
+        ],
+        [
+          210,
+          285
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "landsat-1985"
+          ],
+          "note": "Additional conservative core reviewed at 37.298/55.472 and 37.297/55.475 in the 1984 viewer; clear Landsat pixels also required. New school site is woodland in the 1984 reference. 2005 construction/building exclusions apply separately."
+        }
+      ]
     }
   ]
 }

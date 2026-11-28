@@ -103,6 +103,20 @@
       "date": "2000 — по карточке",
       "use": "Окружение детсада, деревья, видимые части проездов",
       "cameraKnown": false
+    },
+    {
+      "title": "Книжник и площадь · план и фото1985",
+      "url": "https://ktogorod.ru/knizhnik",
+      "date": "Архитектура СССР3/1985; строительство1983–1984",
+      "use": "Лестница с круглым проёмом, переход, уровни и клумбы. Исходный скан просмотрен, но не включён в сайт.",
+      "cameraKnown": false
+    },
+    {
+      "title": "Сиреневый бульвар · состояние2005",
+      "url": "https://trv.trovant.ru/arhiv/671/trv-671.pdf",
+      "date": "2 августа2005, стр.1",
+      "use": "Пешеходный бульвар, изношенная плитка и ремонт дорог; точные кромки дорожек не указаны.",
+      "cameraKnown": false
     }
   ],
   "views": [
@@ -157,6 +171,71 @@
       "pitch": 0.12,
       "distance": 5,
       "source": "https://trv.trovant.ru/arhiv/692/trv-692.pdf"
+    },
+    {
+      "id": "plaza1985",
+      "title": "Площадь у Книжника ·1985",
+      "year": 1985,
+      "position": [
+        321,
+        -20
+      ],
+      "yaw": -0.1,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://ktogorod.ru/knizhnik"
+    },
+    {
+      "id": "plaza2005",
+      "title": "Площадь у Книжника ·2005",
+      "year": 2005,
+      "position": [
+        321,
+        -20
+      ],
+      "yaw": -0.1,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://trv.trovant.ru/arhiv/671/trv-671.pdf"
+    },
+    {
+      "id": "plaza2025",
+      "title": "Площадь у Книжника ·2025",
+      "year": 2025,
+      "position": [
+        321,
+        -20
+      ],
+      "yaw": -0.1,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true"
+    },
+    {
+      "id": "october-yubileynaya",
+      "title": "Октябрьский у Юбилейной",
+      "year": 2025,
+      "position": [
+        260,
+        760
+      ],
+      "yaw": 0.6,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295918%2C55.475256&panorama%5Bdirection%5D=125%2C10&panorama%5Bfull%5D=true"
+    },
+    {
+      "id": "central-yubileynaya",
+      "title": "Центральная у Юбилейной",
+      "year": 2025,
+      "position": [
+        716,
+        370
+      ],
+      "yaw": 0.7,
+      "pitch": -0.08,
+      "distance": 6,
+      "source": "https://www.openstreetmap.org/node/306830719"
     }
   ],
   "comparisonNote": "Точки модели — приблизительные наземные ракурсы. Высота/объектив панорамы и камера от третьего лица различаются; точная фотограмметрическая калибровка не заявлена. Для старых кадров точка камеры не установлена."

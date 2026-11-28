@@ -3,7 +3,7 @@ import {terrainHeight} from '../world/math';
 
 export const isPedestrian=(r:Road)=>['footway','path','cycleway','pedestrian','steps'].includes(r.kind);
 export const isUnpaved=(r:Road)=>['unpaved','ground','dirt','earth','grass','gravel','fine_gravel','sand'].includes(r.surface??'')||r.kind==='path'&&!r.surface;
-export interface GroundStrip {points:Point[];heights:number[];bounds:number[]}
+export interface GroundStrip {points:Point[];heights:number[];bounds:number[];minimumApproachHeight?:number}
 export function crossSection(r:Road) {
   return {lift:isUnpaved(r)?.022:isPedestrian(r)?.055:.035,kerbWidth:.18,kerbLift:.17,...r.crossSection};
 }

@@ -1,0 +1,5633 @@
+{
+  "description": "Manual interpretation for the extension to Yubileynaya; raw geometry and primary facts retained separately. Unseen details/metric heights inferred, not surveyed.",
+  "buildings": {
+    "osm-way-44104628": {
+      "completed": {
+        "value": 1987,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58767"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58767"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58767"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58767"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58767",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58767",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104627": {
+      "completed": {
+        "value": 1986,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58770"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58770"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58770"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58770"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58770",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58770",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-138246207": {
+      "completed": {
+        "value": 1981,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58768"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 9,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58768"
+        ]
+      },
+      "stairwells": {
+        "value": 8,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58768"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58768"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 0.4
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58768",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a8bba1",
+          "balconyEdges": [
+            5,
+            8
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            9
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "2025 courtyard panorama at37.296795,55.471482 dir95 shows green/white panel grid and regular windows on the inner L faces without projecting balconies. Opposite faces remain inferred; exact window modules unresolved."
+      },
+      "height": {
+        "value": 26.47,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58768",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104643": {
+      "completed": {
+        "value": 1988,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58769"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58769"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58769"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58769"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58769",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58769",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#9baab5",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.0
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Blue-gray panel end planes, narrow vertical openings and brick lower faces seen in the tower group. Metric pitch, hidden opposite end and exact opening positions inferred; no photographic pixels used."
+      }
+    },
+    "osm-way-41902198": {
+      "completed": {
+        "value": 1985,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58766"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58766"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58766"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58766"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58766",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58766",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104646": {
+      "completed": {
+        "value": 1977,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58765"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 12,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58765"
+        ]
+      },
+      "stairwells": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58765"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58765"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58765",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            0,
+            2
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 36.17,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58765",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-relation-9604729": {
+      "completed": {
+        "value": 1983,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58771"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58771"
+        ],
+        "note": "16 occupied floors plus a technical level; operator reports17 total."
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58771"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58771"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58771",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            2,
+            6
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "2025 east view shows full-width stacked loggias. One collinear source corner removed for continuous wall bands; raw OSM ring retained separately. Opposite-face continuity inferred from footprint/type, hidden openings unresolved."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58771",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      },
+      "footprint": [
+        [
+          225.168,
+          308.388
+        ],
+        [
+          225.786,
+          305.104
+        ],
+        [
+          237.826,
+          307.375
+        ],
+        [
+          231.592,
+          340.27
+        ],
+        [
+          226.31,
+          339.268
+        ],
+        [
+          225.786,
+          342.007
+        ],
+        [
+          214.125,
+          339.792
+        ],
+        [
+          220.252,
+          307.464
+        ]
+      ],
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#9baab5",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.0
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Blue-gray panel end planes, narrow vertical openings and brick lower faces seen in the tower group. Metric pitch, hidden opposite end and exact opening positions inferred; no photographic pixels used."
+      }
+    },
+    "osm-way-44104666": {
+      "completed": {
+        "value": 1971,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58755"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 9,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58755"
+        ]
+      },
+      "stairwells": {
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58755"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58755"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 0.4
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58755",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#bbad95",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#bbad95",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            0,
+            2,
+            4
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 26.47,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58755",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104670": {
+      "completed": {
+        "value": 1972,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58754"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 9,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58754"
+        ]
+      },
+      "stairwells": {
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58754"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58754"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 0.4
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58754",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#bbad95",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#bbad95",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            0,
+            2
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 26.47,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58754",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-40478076": {
+      "completed": {
+        "value": 1974,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58762"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 12,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58762"
+        ]
+      },
+      "stairwells": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58762"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58762"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58762",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            2
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            1,
+            3
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 36.17,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58762",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104665": {
+      "completed": {
+        "value": 1981,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58759"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58759"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58759"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58759"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58759",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58759",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104664": {
+      "completed": {
+        "value": 1982,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58764"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58764"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58764"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58764"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58764",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58764",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104615": {
+      "completed": {
+        "value": 1970,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58760"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 9,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58760"
+        ]
+      },
+      "stairwells": {
+        "value": 6,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58760"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58760"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 0.4
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58760",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            0,
+            2
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 26.47,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58760",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104629": {
+      "completed": {
+        "value": 1987,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58757"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 16,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58757"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58757"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58757"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58757",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.7,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            4
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": true,
+          "blankEdges": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 45.77,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58757",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104616": {
+      "completed": {
+        "value": 1975,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58763"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      }
+    },
+    "osm-way-44104668": {
+      "completed": {
+        "value": 1974,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58761"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 5,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58761"
+        ]
+      },
+      "stairwells": {
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58761"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58761"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 0.4
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58761",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#bbad95",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#bbad95",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            0,
+            2
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 15.27,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58761",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104671": {
+      "completed": {
+        "value": 1971,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58756"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 9,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58756"
+        ]
+      },
+      "stairwells": {
+        "value": 1,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58756"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58756"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 0.4
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58756",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#bbad95",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#bbad95",
+          "balconyEdges": [
+            1,
+            2,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [],
+          "roofRooms": true,
+          "balconyColumns": [
+            {
+              "edge": 2,
+              "fractions": [
+                0.38
+              ],
+              "width": 6.0
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "2025 south end view at37.300737,55.471627 shows broad recessed/glazed loggia stack, brick side pilaster and pale window frames. Other balconies and total window counts remain inferred."
+      },
+      "height": {
+        "value": 26.47,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58756",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-44104639": {
+      "completed": {
+        "value": 1978,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58748"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      }
+    },
+    "osm-way-44104640": {
+      "completed": {
+        "value": 1985,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58747"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      }
+    },
+    "osm-way-44104637": {
+      "completed": {
+        "value": 1977,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58749"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      }
+    },
+    "osm-way-44104647": {
+      "completed": {
+        "value": 1977,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58750"
+        ],
+        "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+      },
+      "floors": {
+        "value": 12,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58750"
+        ]
+      },
+      "stairwells": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "operator-passport-58750"
+        ]
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58750"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "clearHeight": 2.6399999999999997,
+          "plinth": 0.65,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58750",
+          "expansion-panorama-2025"
+        ],
+        "note": "Inferred metric floor pitch/roof; passport floor count alone does not establish surveyed height."
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.8,
+          "facadeColor": "#c9c7bc",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9c7bc",
+          "balconyEdges": [
+            0,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.2,
+          "balconyDepth": 0.7,
+          "bands": false,
+          "blankEdges": [
+            1,
+            2,
+            4
+          ],
+          "roofRooms": true
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "height": {
+        "value": 36.17,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58750",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-41902202": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.3,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.35,
+            3.35
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 1985,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 1985,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "finish": "brick",
+            "color": "#b18b68"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b18b68",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "observedPeriods": [
+        1985,
+        2005,
+        2025
+      ],
+      "presence": {
+        "value": "Visible ensemble in the1985 architectural sheet; later additions are separately undated.",
+        "confidence": "inferred",
+        "evidence": [
+          "bookshop-architecture-1985"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-41902204": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.3000000000000003,
+            3.3000000000000003
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 1985,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 1985,
+            "edges": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "finish": "brick",
+            "color": "#b18b68"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b18b68",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "observedPeriods": [
+        1985,
+        2005,
+        2025
+      ],
+      "presence": {
+        "value": "Visible ensemble in the1985 architectural sheet; later additions are separately undated.",
+        "confidence": "inferred",
+        "evidence": [
+          "bookshop-architecture-1985"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-84301838": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 8.5,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.95,
+            3.95
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "bookshop",
+          "from": 1985,
+          "glazedEdges": [
+            1
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 1985,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "finish": "brick",
+            "color": "#a66148"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "bookshop-architecture-1985"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a66148",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "observedPeriods": [
+        1985,
+        2005,
+        2025
+      ],
+      "presence": {
+        "value": "Visible ensemble in the1985 architectural sheet; later additions are separately undated.",
+        "confidence": "inferred",
+        "evidence": [
+          "bookshop-architecture-1985"
+        ]
+      },
+      "completed": {
+        "value": {
+          "earliest": 1983,
+          "latest": 1984
+        },
+        "confidence": "verified",
+        "evidence": [
+          "bookshop-architecture-1985"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "bookshop-architecture-1985",
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-41902200": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 8.4,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.9000000000000004,
+            3.9000000000000004
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 1985,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "finish": "brick",
+            "color": "#aa7150"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aa7150",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "completed": {
+        "value": {
+          "earliest": 1986,
+          "latest": 1987
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "detskiymir-architecture-1988"
+        ],
+        "note": "Conflicting1986/1987 accounts; both place completion after1985."
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-44104644": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.3,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.35,
+            3.35
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "kindergarten",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b5aaa0",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-44104645": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.5,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.9
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aba392",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-144271762": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.5,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.45,
+            3.45
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 1985,
+            "edges": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "finish": "brick",
+            "color": "#9b755a"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b66f47",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-144329567": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.5,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.9
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aaa79c",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-144329569": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 4.0,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.4
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b2a28a",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-144329570": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.0,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.2,
+            3.2
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b69c83",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-144340418": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.7,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.1
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a6937c",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-522080889": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.4,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aca89a",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-692563185": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.3,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.6999999999999997
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b5b2a6",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-702237241": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.5,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.9
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a99a8e",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-1124147858": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 4.2,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.6
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a1a5a0",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-691704722": {
+      "floors": {
+        "value": 2,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 7.2,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.3000000000000003,
+            3.3000000000000003
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c4bfaf",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-522931669": {
+      "floors": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 10.2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.1999999999999997,
+            3.1999999999999997,
+            3.1999999999999997
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b3926c",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-138973020": {
+      "floors": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 12.0,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.8000000000000003,
+            3.8000000000000003,
+            3.8000000000000003
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "school-art",
+          "from": 2025,
+          "glazedEdges": [],
+          "lowerHeight": 5.4,
+          "upperRotunda": {
+            "position": [
+              270,
+              686
+            ],
+            "radius": 18.9,
+            "height": 5.2
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Low entrance wings + higher circular teaching volume from OSM outline and2025 street view. Hidden elevations and exact roof/wing heights remain interpreted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d1c7aa",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "started": {
+        "value": 2004,
+        "confidence": "verified",
+        "evidence": [
+          "glinki-building-history"
+        ]
+      },
+      "completed": {
+        "value": 2008,
+        "confidence": "verified",
+        "evidence": [
+          "glinki-building-history"
+        ]
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "presence": {
+        "value": "Construction in2005; finished school opens2008. Actual2005 build phase is unknown.",
+        "confidence": "verified",
+        "evidence": [
+          "glinki-building-history"
+        ]
+      }
+    },
+    "osm-way-27950159": {
+      "floors": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 11.2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.533333333333333,
+            3.533333333333333,
+            3.533333333333333
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c4bda8",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-39621940": {
+      "floors": {
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 11.8,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.733333333333334,
+            3.733333333333334,
+            3.733333333333334
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c5bfae",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-602891292": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.5,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.45,
+            3.45
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c0b9a8",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-602891290": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.5,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.9
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b4a99a",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-44104675": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.4,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.8
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aaa79a",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-44104680": {
+      "floors": {
+        "value": 2,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 7.8,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.6,
+            3.6
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aea598",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-503248597": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 5.0,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            4.4
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#aea98e",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-503248598": {
+      "floors": {
+        "value": 2,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 8.3,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.8500000000000005,
+            3.8500000000000005
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b1a78e",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-44104641": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.3,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.6999999999999997
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b4b2a5",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-47463138": {
+      "floors": {
+        "value": 1,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "height": {
+        "value": 3.6,
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.0
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "procedural",
+        "evidence": [],
+        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b5ac9d",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-47450705": {
+      "completed": {
+        "value": 2005,
+        "confidence": "verified",
+        "evidence": [
+          "operator-october-47450705"
+        ]
+      },
+      "floors": {
+        "value": 17,
+        "confidence": "verified",
+        "evidence": [
+          "operator-october-47450705"
+        ]
+      },
+      "stairwells": {
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "operator-october-47450705"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-october-47450705"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9
+          ],
+          "plinth": 0.6,
+          "roofSlab": 0.25,
+          "technicalHeight": 1.5
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-october-47450705",
+          "expansion-panorama-2025"
+        ]
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.2,
+          "floorHeight": 2.9,
+          "facadeColor": "#b57353",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b57353",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.55,
+          "roofRooms": true,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 51.65,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-october-47450705",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-way-144481259": {
+      "completed": {
+        "value": 2004,
+        "confidence": "verified",
+        "evidence": [
+          "operator-october-144481259"
+        ]
+      },
+      "floors": {
+        "value": 17,
+        "confidence": "verified",
+        "evidence": [
+          "operator-october-144481259"
+        ]
+      },
+      "stairwells": {
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "operator-october-144481259"
+        ]
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "operator-october-144481259"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9,
+            2.9
+          ],
+          "plinth": 0.6,
+          "roofSlab": 0.25,
+          "technicalHeight": 1.5
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-october-144481259",
+          "expansion-panorama-2025"
+        ]
+      },
+      "architecture": {
+        "value": {
+          "bayWidth": 3.2,
+          "floorHeight": 2.9,
+          "facadeColor": "#b57353",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b57353",
+          "balconyEdges": [
+            1,
+            3
+          ],
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.55,
+          "roofRooms": true,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 51.65,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-october-144481259",
+          "expansion-panorama-2025"
+        ],
+        "note": "Derived from estimated floor-to-floor profile, plinth, roof and technical volume; passport floor count does not verify metre heights."
+      }
+    },
+    "osm-relation-2611806": {
+      "floors": {
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 7.6,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.5,
+            3.5
+          ],
+          "plinth": 0.35,
+          "roofSlab": 0.25,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    },
+    "osm-way-138966478": {
+      "floors": {
+        "value": 4,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Four-storey eastern accommodation wing; seven-bay garage is one storey. Hidden rear elevations not verified."
+      },
+      "height": {
+        "value": 17,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "17m estimated maximum at drill tower; accommodation wing12.4m/four floors; low garage4.4m/one floor. Separate volumes, no uniform floor-pitch attribution for the whole fire station."
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b95e3e",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "fire-station",
+          "from": 2025,
+          "glazedEdges": [],
+          "lowerHeight": 4.4,
+          "upperWing": {
+            "points": [
+              [
+                471.431,
+                -271.887
+              ],
+              [
+                490.772,
+                -277.03
+              ],
+              [
+                480.499,
+                -311.784
+              ],
+              [
+                461.158,
+                -306.641
+              ]
+            ],
+            "height": 12.4
+          },
+          "drillTower": {
+            "position": [
+              449,
+              -289
+            ],
+            "height": 17
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "2025 street view at37.299169,55.466548; major volume segmentation observed, footprints of sub-volumes and metres approximate."
+      }
+    },
+    "osm-way-46597334": {
+      "height": {
+        "value": 14.2,
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Four tagged floors;3.3m public-building pitch estimate. Panorama canopy/neighbor obstruction; exact wing heights unresolved."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.3,
+            3.3,
+            3.3,
+            3.3
+          ],
+          "plinth": 0.55,
+          "roofSlab": 0.25,
+          "technicalHeight": 0.2
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      },
+      "civic": {
+        "value": {
+          "kind": "centre",
+          "from": 2025,
+          "glazedEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ],
+        "note": "Public clinic; no invented residential balconies."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d3cfbd",
+          "balconyEdges": [],
+          "balconyEvery": 0,
+          "balconyWidth": 0,
+          "balconyDepth": 0,
+          "blankEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025"
+        ]
+      }
+    }
+  },
+  "roads": {
+    "osm-way-27945831": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-27950188": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985",
+            "sirenevy-architect-history"
+          ],
+          "width": 6,
+          "note": "Only southern pedestrian ensemble evidenced by1985 architectural publication and original plan. Northern1985 continuity/finish unresolved; not silently completed from2025 geometry.",
+          "points": [
+            [
+              270.32833337845153,
+              250.0
+            ],
+            [
+              271.024,
+              246.539
+            ],
+            [
+              276.306,
+              220.234
+            ],
+            [
+              280.446,
+              199.652
+            ],
+            [
+              287.475,
+              164.096
+            ],
+            [
+              293.685,
+              133.038
+            ],
+            [
+              298.449,
+              109.216
+            ],
+            [
+              299.168,
+              105.609
+            ],
+            [
+              307.718,
+              62.84
+            ],
+            [
+              323.418,
+              -15.718000000000004
+            ],
+            [
+              325.084,
+              -24.045
+            ]
+          ]
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-49055865": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-671916957": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-1163613384": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-1163613385": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-1163613388": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-1353193817": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-27945833": {
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-968854950": {
+      "periods": []
+    },
+    "osm-way-1353193818": {
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "sirenevy-architect-history"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    },
+    "osm-way-1453003169": {
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "width": 6.5,
+          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed."
+        }
+      ]
+    }
+  },
+  "spaces": [
+    {
+      "id": "bookshop-plaza-1985",
+      "name": "Площадь у Книжника",
+      "points": [
+        [
+          286,
+          -30
+        ],
+        [
+          326,
+          -22
+        ],
+        [
+          326,
+          8
+        ],
+        [
+          320,
+          44
+        ],
+        [
+          316,
+          74
+        ],
+        [
+          282,
+          67
+        ],
+        [
+          276,
+          36
+        ]
+      ],
+      "from": 1985,
+      "to": 1985,
+      "style": "slabs",
+      "lift": 0.08,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "sirenevy-2005-newspaper",
+        "expansion-panorama-2025"
+      ],
+      "note": "Court/terrace composition from1985 sheet and2025 views; approximate manual alignment.2005 detail continuity not fully photographed."
+    },
+    {
+      "id": "bookshop-plaza-2005",
+      "name": "Площадь у Книжника",
+      "points": [
+        [
+          286,
+          -30
+        ],
+        [
+          326,
+          -22
+        ],
+        [
+          326,
+          8
+        ],
+        [
+          320,
+          44
+        ],
+        [
+          316,
+          74
+        ],
+        [
+          282,
+          67
+        ],
+        [
+          276,
+          36
+        ]
+      ],
+      "from": 2005,
+      "to": 2005,
+      "style": "worn-slabs",
+      "lift": 0.08,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "sirenevy-2005-newspaper",
+        "expansion-panorama-2025"
+      ],
+      "note": "Court/terrace composition from1985 sheet and2025 views; approximate manual alignment.2005 detail continuity not fully photographed."
+    },
+    {
+      "id": "bookshop-plaza-2025",
+      "name": "Площадь у Книжника",
+      "points": [
+        [
+          286,
+          -30
+        ],
+        [
+          326,
+          -22
+        ],
+        [
+          326,
+          8
+        ],
+        [
+          320,
+          44
+        ],
+        [
+          316,
+          74
+        ],
+        [
+          282,
+          67
+        ],
+        [
+          276,
+          36
+        ]
+      ],
+      "from": 2025,
+      "to": 2025,
+      "style": "red-paving",
+      "lift": 0.08,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "sirenevy-2005-newspaper",
+        "expansion-panorama-2025"
+      ],
+      "note": "Court/terrace composition from1985 sheet and2025 views; approximate manual alignment.2005 detail continuity not fully photographed."
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "bookshop-circle-stair",
+      "kind": "circle-stair",
+      "position": [
+        310,
+        20
+      ],
+      "yaw": -0.2,
+      "from": 1985,
+      "to": 2025,
+      "width": 6.4,
+      "height": 8.1,
+      "radius": 1.95,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "expansion-panorama-2025"
+      ],
+      "note": "Brick wall with actual circular opening, outdoor stair and bridge. Approximate metrics/ground levels."
+    },
+    {
+      "id": "bookshop-planter-0",
+      "kind": "planter",
+      "points": [
+        [
+          289,
+          35
+        ],
+        [
+          305,
+          38
+        ],
+        [
+          302,
+          56
+        ],
+        [
+          286,
+          53
+        ]
+      ],
+      "position": [
+        289,
+        35
+      ],
+      "from": 1985,
+      "to": 2025,
+      "height": 0.48,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "expansion-panorama-2025"
+      ],
+      "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved."
+    },
+    {
+      "id": "bookshop-planter-1",
+      "kind": "planter",
+      "points": [
+        [
+          290,
+          -13
+        ],
+        [
+          299,
+          -11
+        ],
+        [
+          297,
+          1
+        ],
+        [
+          288,
+          -1
+        ]
+      ],
+      "position": [
+        290,
+        -13
+      ],
+      "from": 1985,
+      "to": 2005,
+      "height": 0.48,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "expansion-panorama-2025"
+      ],
+      "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved."
+    },
+    {
+      "id": "bookshop-planter-2",
+      "kind": "planter",
+      "points": [
+        [
+          300,
+          58
+        ],
+        [
+          313,
+          61
+        ],
+        [
+          311,
+          72
+        ],
+        [
+          298,
+          69
+        ]
+      ],
+      "position": [
+        300,
+        58
+      ],
+      "from": 1985,
+      "to": 2025,
+      "height": 0.48,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "expansion-panorama-2025"
+      ],
+      "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved."
+    },
+    {
+      "id": "bookshop-fountain-2025",
+      "kind": "square-fountain",
+      "position": [
+        310.1,
+        -5.7
+      ],
+      "yaw": -0.2,
+      "width": 7,
+      "depth": 10,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025",
+        "municipal-2007"
+      ],
+      "note": "Current low rectangular basin/jets. Pre2007 basin history is unresolved; no claim that water feature was absent in2005."
+    },
+    {
+      "id": "sirenevy-globe-2025",
+      "kind": "globe-fountain",
+      "position": [
+        206.4,
+        631.9
+      ],
+      "width": 8,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "municipal-2007",
+        "expansion-panorama-2025"
+      ],
+      "note": "Globe fountain after2007 reconstruction; dimensions inferred from mapped circular surround and photo references."
+    },
+    {
+      "id": "sirenevy-mns-2025",
+      "kind": "mns",
+      "position": [
+        292.0,
+        192.3
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "municipal-2007",
+        "expansion-panorama-2025"
+      ],
+      "note": "Mapped2007 monument; simplified authored frame/books/glasses, not a sculpture scan."
+    },
+    {
+      "id": "bookshop-west-terrace",
+      "kind": "terrace",
+      "position": [
+        286,
+        17
+      ],
+      "yaw": 3.34,
+      "width": 18,
+      "depth": 4,
+      "from": 1985,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "bookshop-architecture-1985",
+        "expansion-panorama-2025"
+      ],
+      "note": "Stepped forecourt composition visible in original ensemble and2025 views. Four14cm risers/metric placement and2005 continuity inferred; not DEM-derived."
+    }
+  ],
+  "paths": [
+    {
+      "id": "historic-sirenevy-north",
+      "name": "Сиреневый бульвар · северная часть",
+      "kind": "pedestrian",
+      "width": 6,
+      "points": [
+        [
+          185.881,
+          691.016
+        ],
+        [
+          201.763,
+          655.483
+        ],
+        [
+          204.597,
+          639.697
+        ],
+        [
+          207.058,
+          624.146
+        ]
+      ],
+      "surface": "concrete",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "sirenevy-architect-history",
+            "sirenevy-2005-newspaper"
+          ],
+          "note": "Continuous pedestrian corridor; no modern cycleway or globe fountain backdated. Northern1985 continuity unresolved; overlapping OSM section is modern-only."
+        }
+      ]
+    },
+    {
+      "id": "yubileynaya-north-continuity",
+      "name": "Юбилейная улица · до Октябрьского",
+      "kind": "residential",
+      "width": 6.5,
+      "points": [
+        [
+          437.886,
+          659.457
+        ],
+        [
+          276.028,
+          794.231
+        ]
+      ],
+      "surface": "asphalt",
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "expansion-osm-2025",
+            "expansion-panorama-2025"
+          ],
+          "note": "Current northern split way was created after2025; street continuity is visible at the2025 junction. Exact lane edges inferred."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002",
+            "sirenevy-2005-newspaper"
+          ],
+          "note": "Named street on2002 plan and2005 repair report. Geometry follows surviving corridor, widths estimated."
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "plaza-bench-0",
+      "kind": "bench",
+      "position": [
+        284,
+        30
+      ],
+      "yaw": -0.2,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Bench/planter grouping observed; exact position and dimensions interpreted."
+    },
+    {
+      "id": "plaza-bench-1",
+      "kind": "bench",
+      "position": [
+        283,
+        39
+      ],
+      "yaw": -0.2,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Bench/planter grouping observed; exact position and dimensions interpreted."
+    },
+    {
+      "id": "plaza-bench-2",
+      "kind": "bench",
+      "position": [
+        301,
+        32
+      ],
+      "yaw": 1.37,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Bench/planter grouping observed; exact position and dimensions interpreted."
+    },
+    {
+      "id": "plaza-bench-3",
+      "kind": "bench",
+      "position": [
+        307,
+        34
+      ],
+      "yaw": 1.37,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Bench/planter grouping observed; exact position and dimensions interpreted."
+    },
+    {
+      "id": "plaza-bench-4",
+      "kind": "bench",
+      "position": [
+        289,
+        60
+      ],
+      "yaw": 1.37,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Bench/planter grouping observed; exact position and dimensions interpreted."
+    },
+    {
+      "id": "plaza-bench-5",
+      "kind": "bench",
+      "position": [
+        305,
+        75
+      ],
+      "yaw": 1.37,
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Bench/planter grouping observed; exact position and dimensions interpreted."
+    },
+    {
+      "id": "boulevard-lamp-0",
+      "kind": "lamp",
+      "position": [
+        282,
+        20
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-1",
+      "kind": "lamp",
+      "position": [
+        304,
+        -18
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-2",
+      "kind": "lamp",
+      "position": [
+        320,
+        62
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-3",
+      "kind": "lamp",
+      "position": [
+        295,
+        84
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-4",
+      "kind": "lamp",
+      "position": [
+        268,
+        170
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-5",
+      "kind": "lamp",
+      "position": [
+        265,
+        250
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-6",
+      "kind": "lamp",
+      "position": [
+        249,
+        353
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-7",
+      "kind": "lamp",
+      "position": [
+        224,
+        479
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    },
+    {
+      "id": "boulevard-lamp-8",
+      "kind": "lamp",
+      "position": [
+        207,
+        587
+      ],
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Observed boulevard lighting; exact spacing inferred."
+    }
+  ],
+  "trees": [
+    {
+      "id": "extension-photo-tree-0",
+      "position": [
+        288.2,
+        43.0
+      ],
+      "height": 9.0,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-1",
+      "position": [
+        297,
+        49
+      ],
+      "height": 10.2,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-2",
+      "position": [
+        303.72,
+        66.28
+      ],
+      "height": 11.4,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-3",
+      "position": [
+        294,
+        91
+      ],
+      "height": 12.6,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-4",
+      "position": [
+        306,
+        112
+      ],
+      "height": 9.0,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Trunk offset to the nearby open verge after footprint collision review."
+    },
+    {
+      "id": "extension-photo-tree-5",
+      "position": [
+        311,
+        116
+      ],
+      "height": 10.2,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-6",
+      "position": [
+        280,
+        180
+      ],
+      "height": 11.4,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-7",
+      "position": [
+        300,
+        213
+      ],
+      "height": 12.6,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-8",
+      "position": [
+        264,
+        257
+      ],
+      "height": 9.0,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-9",
+      "position": [
+        284.72,
+        272.72
+      ],
+      "height": 10.2,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-10",
+      "position": [
+        252.89,
+        323.46
+      ],
+      "height": 11.4,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-11",
+      "position": [
+        240,
+        342
+      ],
+      "height": 12.6,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Trunk offset to the nearby open verge after footprint collision review."
+    },
+    {
+      "id": "extension-photo-tree-12",
+      "position": [
+        238.4,
+        402.0
+      ],
+      "height": 9.0,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-13",
+      "position": [
+        258.0,
+        415.8
+      ],
+      "height": 10.2,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-14",
+      "position": [
+        229.65,
+        448.53
+      ],
+      "height": 11.4,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-15",
+      "position": [
+        220,
+        505
+      ],
+      "height": 12.6,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-16",
+      "position": [
+        238,
+        523
+      ],
+      "height": 9.0,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-17",
+      "position": [
+        212.89,
+        559.46
+      ],
+      "height": 10.2,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-18",
+      "position": [
+        201,
+        583
+      ],
+      "height": 11.4,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-19",
+      "position": [
+        225,
+        608
+      ],
+      "height": 12.6,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-20",
+      "position": [
+        190,
+        644
+      ],
+      "height": 9.0,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-21",
+      "position": [
+        220.8,
+        680.0
+      ],
+      "height": 10.2,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Placement offset from estimated path edge to preserve trunk clearance; source position not surveyed."
+    },
+    {
+      "id": "extension-photo-tree-22",
+      "position": [
+        251,
+        744
+      ],
+      "height": 11.4,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-23",
+      "position": [
+        268,
+        756
+      ],
+      "height": 12.6,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-24",
+      "position": [
+        286,
+        761
+      ],
+      "height": 9.0,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-25",
+      "position": [
+        423,
+        164
+      ],
+      "height": 10.2,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-26",
+      "position": [
+        432,
+        184
+      ],
+      "height": 11.4,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-27",
+      "position": [
+        439,
+        213
+      ],
+      "height": 12.6,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-28",
+      "position": [
+        451,
+        246
+      ],
+      "height": 9.0,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-29",
+      "position": [
+        458,
+        280
+      ],
+      "height": 10.2,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-30",
+      "position": [
+        472,
+        302
+      ],
+      "height": 11.4,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-31",
+      "position": [
+        465,
+        337
+      ],
+      "height": 12.6,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-32",
+      "position": [
+        521,
+        316
+      ],
+      "height": 9.0,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-33",
+      "position": [
+        532,
+        351
+      ],
+      "height": 10.2,
+      "species": "birch",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    },
+    {
+      "id": "extension-photo-tree-34",
+      "position": [
+        524,
+        376
+      ],
+      "height": 11.4,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras. Trunk offset to the nearby open verge after footprint collision review."
+    },
+    {
+      "id": "extension-photo-tree-35",
+      "position": [
+        565,
+        402
+      ],
+      "height": 12.6,
+      "species": "broadleaf",
+      "from": 2025,
+      "to": 2025,
+      "confidence": "inferred",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "note": "Prominent observed canopy/group, approximate individual placement and species; not copied to historical eras."
+    }
+  ]
+}

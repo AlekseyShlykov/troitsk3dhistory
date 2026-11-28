@@ -37,7 +37,7 @@ try{
   await page.evaluate(({front,stop})=>{window.__SOLNECHNAYA__.teleport(front);window.__SOLNECHNAYA__.setCamera(stop.yaw+Math.PI,.1,7);},{front,stop});await page.waitForTimeout(300);await page.screenshot({path:'reports/screenshots/'+stop.id+'.png'});
  }
  await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2005));const old=await page.evaluate(()=>window.__SOLNECHNAYA__.state());
- check('2005 has nine dated road lines and no invented modern paths',old.coverage.roads===9&&old.coverage.footways===0);
+ check('2005 includes dated boulevard pedestrian corridors',old.coverage.roads>9&&old.coverage.footways>=2);
  check('No runtime or cloud shader errors',report.errors.length===0);report.success=true;
 }catch(e){report.success=false;report.failure=String(e);console.error(e);process.exitCode=1;}
 finally{await browser.close();await writeFile('reports/south-results.json',JSON.stringify(report,null,2)+'\n');}

@@ -6,7 +6,7 @@ const report={date:new Date().toISOString(),checks:[],errors:[]},check=(name,val
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});page.on('pageerror',e=>report.errors.push(e.message));await page.goto(base+'/research.html');await page.waitForSelector('#photo-archives');
  check('Eight reviewed archive sources are available',await page.locator('#photo-archives > .source-grid').first().locator('article').count()===8);
- check('Four saved model viewpoints link to their sources',await page.locator('#reference-views a[href*="?view="]').count()===4);
+ check('Saved model viewpoints link to their sources',await page.locator('#reference-views a[href*="?view="]').count()>=9);
  await page.screenshot({path:'reports/screenshots/photo-archive-catalogue.png',fullPage:true});
  await page.goto(base+'/?view=sol4-entrance');await page.waitForFunction(()=>{const s=window.__SOLNECHNAYA__?.state();return s?.frames>30&&s.year===2025&&Math.hypot(s.position[0]-98,s.position[1]+174)<4;});
  let s=await page.evaluate(()=>window.__SOLNECHNAYA__.state());check('Saved house viewpoint restores its era, heading and safe position',s.free&&s.grounded&&Math.abs(s.camera.yaw-245*Math.PI/180)<.01);await page.screenshot({path:'reports/screenshots/entry-service-door.png'});

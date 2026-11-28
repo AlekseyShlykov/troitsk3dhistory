@@ -8,3 +8,6 @@ export const roadsAt=(data:WorldData,year:Year):Road[]=>supportedIn([...data.roa
   .filter(r=>!data.environment?.removed_ids.includes(r.id))
   .map(r=>{const p=r.periods?.find(p=>p.year===year);return {...r,width:p?.width??r.width,points:p?.points??r.points,crossSection:p?.crossSection??r.crossSection};});
 export const landAt=(data:WorldData,year:Year):Land[]=>supportedIn(data.land,year);
+export const spacesAt=(data:WorldData,year:Year)=>(data.environment?.spaces??[]).filter(s=>year>=s.from&&year<=s.to);
+export const landmarksAt=(data:WorldData,year:Year)=>(data.environment?.landmarks??[]).filter(s=>year>=s.from&&year<=s.to);
+export const courtsAt=(data:WorldData,year:Year)=>(data.environment?.courts??[]).filter(s=>year>=s.from&&year<=s.to);

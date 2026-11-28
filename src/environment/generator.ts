@@ -12,6 +12,7 @@ import { landAt, roadsAt } from '../timeline/environment';
 import {courtsAt} from './courts';
 import type {GroundStrip} from './surfaces';
 import {stopsAt} from './stops';
+import {spacesAt} from '../timeline/environment';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial) {
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
@@ -60,12 +61,31 @@ export function roadDistance(p:Point,roads:Road[]) {
   }
   return result;
 }
+/** Fixed-radius spatial lookup for forest exclusions; avoids scanning every
+ * district road for each candidate while preserving the same clearance. */
+export function roadClearance(roads:Road[],clearance=2.4){
+  const cell=24,buckets=new Map<string,{a:Point;b:Point;half:number}[]>();
+  for(const r of roads)for(let i=1;i<r.points.length;i++){
+    const a=r.points[i-1],b=r.points[i],half=r.width/2,pad=half+clearance;
+    for(let x=Math.floor((Math.min(a[0],b[0])-pad)/cell);x<=Math.floor((Math.max(a[0],b[0])+pad)/cell);x++)for(let z=Math.floor((Math.min(a[1],b[1])-pad)/cell);z<=Math.floor((Math.max(a[1],b[1])+pad)/cell);z++){
+      const key=x+':'+z;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key)!.push({a,b,half});
+    }
+  }
+  return (p:Point)=>{
+    for(const {a,b,half} of buckets.get(Math.floor(p[0]/cell)+':'+Math.floor(p[1]/cell))??[]){const q=nearestOnSegment(p,a,b);if(Math.hypot(p[0]-q[0],p[1]-q[1])-half<clearance)return false;}
+    return true;
+  };
+}
 
 /** The mesh and grounding share these triangles. Raised paving has vertical
  * sides; networks and curbs are merged to keep draw calls bounded. */
 export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false) {
   const mesh=new Mesh(name,scene),positions:number[]=[],uvs:number[]=[],indices:number[]=[];
-  const face=(p:number[][],uv:number[][])=>{const i=positions.length/3;positions.push(...p.flat());uvs.push(...uv.flat());indices.push(i,i+2,i+1,i+1,i+2,i+3);};
+  const face=(p:number[][],uv:number[][])=>{
+    const i=positions.length/3,triangle=p[2].every((v,j)=>v===p[3][j]);
+    positions.push(...(triangle?p.slice(0,3):p).flat());uvs.push(...(triangle?uv.slice(0,3):uv).flat());indices.push(i,i+2,i+1);
+    if(!triangle)indices.push(i+1,i+2,i+3);
+  };
   let along=0;
   for(const [index,q] of quads.entries()) {
     const p=q.points.map((p,i)=>[p[0],q.heights[i],p[1]]);
@@ -84,18 +104,23 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
 }
 
 export function vegetation(data:WorldData,buildings:Building[],year:Year,density:number,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld) {
-  const random=seeded(data.meta.seed),bounds=data.meta.bounds;
+  const random=seeded(data.meta.seed),bounds=data.meta.vegetationBounds??data.meta.bounds,expanded=data.meta.bounds;
+  const originalDomain=[bounds[0]-100,bounds[1]-100,bounds[2]+100,bounds[3]+100];
+  const extendedCount=data.meta.vegetationBounds?Math.ceil(14400*(expanded[2]-expanded[0]+200)*(expanded[3]-expanded[1]+200)/((bounds[2]-bounds[0]+200)*(bounds[3]-bounds[1]+200))):0;
   const age=1; // A forest in 1985 was not necessarily younger than a forest in 2025.
   const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind));
+  const clearOfRoad=roadClearance(roads),spaces=spacesAt(data,year),stops=stopsAt(data,year),courts=courtsAt(data,year);
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   // Rejection sampling uses a fixed candidate sequence for all periods and settings.
-  for(let i=0;i<14400;i++) {
-    const x=bounds[0]-100+random()*(bounds[2]-bounds[0]+200),z=bounds[1]-100+random()*(bounds[3]-bounds[1]+200);
+  for(let i=0;i<14400+extendedCount;i++) {
+    const area=i<14400?bounds:expanded;
+    const x=area[0]-100+random()*(area[2]-area[0]+200),z=area[1]-100+random()*(area[3]-area[1]+200);
     const size=6+random()*6,rotation=random()*Math.PI*2,variant=Math.floor(random()*3),accept=random();
-    const court=courtsAt(data,year).some(c=>inPolygon([x,z],c.points));
-    const forest=!court&&forestPolygons.some(l=>inLand([x,z],l));
-    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||roadDistance([x,z],roads)<2.4||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stopsAt(data,year).some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
+    if(i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
+    const court=courts.some(c=>inPolygon([x,z],c.points));
+    const forest=!court&&!spaces.some(s=>inPolygon([x,z],s.points))&&forestPolygons.some(l=>inLand([x,z],l));
+    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||buildings.some(b=>inPolygon([x,z],b.footprint))||!clearOfRoad([x,z])||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
     const h=size*age,y=terrainHeight(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);
@@ -140,6 +165,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       }
       for(let d=carried;d<length;d+=28) {
         const p:Point=[a[0]+dx*d,a[1]+dz*d];
+        if(spacesAt(data,year).some(s=>inPolygon(p,s.points)||s.points.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<15)))continue;
         if(taken.some(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<22))continue;
         if(stopsAt(data,year).some(s=>Math.hypot(s.position[0]-p[0],s.position[1]-p[1])<12))continue;
         taken.push(p);
