@@ -1,0 +1,63 @@
+import {Vector3} from '@babylonjs/core/Maths/math.vector';
+import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import type {Batches} from '../environment/batch';
+import type {Building,Year} from '../world/types';
+import {hash, outwardNormal, seeded} from '../world/math';
+import {buildingProfile} from './profile';
+
+/** Present-day II-57 section interpretation. The address override determines
+ * how many sections belong to each actual footprint edge and where doors face. */
+export function panelDetails(b:Building,base:number,batches:Batches,m:Record<string,StandardMaterial>,year:Year){
+  const spec=b.panelDetail?.value;if(!spec||year<spec.from)return;
+  const profile=buildingProfile(b),points=b.footprint,random=seeded(hash(b.id)+year);
+  for(const face of spec.facades){
+    const a=points[face.edge],p=points[(face.edge+1)%points.length],length=Math.hypot(p[0]-a[0],p[1]-a[1]);
+    const dx=(p[0]-a[0])/length,dz=(p[1]-a[1])/length,[nx,nz]=outwardNormal(points,face.edge),yaw=Math.atan2(dx,dz)+Math.PI/2;
+    const at=(fraction:number,y:number,d:number)=>new Vector3(a[0]+dx*fraction*length+nx*d,base+y,a[1]+dz*fraction*length+nz*d);
+    const box=(key:string,mat:StandardMaterial,f:number,y:number,d:number,w:number,h:number,depth:number)=>batches.add(key,'box',mat,at(f,y,d),new Vector3(w,h,depth),yaw);
+    // Continuous floor and section joints are lifted just off the facade;
+    // they do not overlap the wall's material plane or the balcony slabs.
+    for(let floor=1;floor<=b.floors.value;floor++)box('panel-floor-joints',m.panelJoint,.5,profile.levels[floor]-.018,.028,length,.025,.025);
+    for(let section=0;section<face.sections;section++)for(const part of [.12,.44,.56,.88])for(let floor=0;floor<b.floors.value;floor++){
+      const y0=profile.levels[floor],y1=profile.levels[floor+1];
+      box('panel-vertical-joints',m.panelJoint,(section+part)/face.sections,(y0+y1)/2,.027,.018,y1-y0-.05,.024);
+    }
+    const layout=b.facadeWindows?.value.find(f=>f.edge===face.edge&&year>=f.from);
+    for(const col of layout?.columns??[])for(let floor=0;floor<b.floors.value;floor++)for(const offset of col.offsets){
+      if(col.skipGroundLow&&floor===0&&offset<1)continue;
+      const y0=profile.levels[floor]+offset,y1=Math.min(y0+col.height,profile.levels[floor+1]-.12),h=y1-y0;
+      // Existing window quad supplies the glazing. The separate frame/sill
+      // gives it visible depth at oblique views without a second pane.
+      box('panel-window-sills',m.panelFrame,col.fraction,y0-.055,.085,col.width+.17,.07,.17);
+    }
+    const bal=b.appearance?.value.balconyColumns?.find(f=>f.edge===face.edge);
+    if(!bal)continue;
+    const perSection=2;
+    for(const [i,f] of bal.fractions.entries()){
+      const left=i%perSection===0;
+      const depth=spec.balconyDepth;
+      const width=bal.width??spec.balconyWidth;
+      for(let floor=0;floor<b.floors.value;floor++){
+        const y=profile.levels[floor]+.14,glazed=random()<(floor===0?.65:.79),warm=random()<.13;
+        const cladding=warm?m.panelWarm:m.rail,glass=warm?m.panelGlassWarm:m.panelGlass;
+        batches.add('panel-balcony-slabs-'+(left?'left':'right'),left?'panel-wedge-left':'panel-wedge-right',m.trim,at(f,y,depth/2),new Vector3(width,spec.slab,depth),yaw);
+        // Tapered cheek and ribbed parapet remain distinct from the glazing.
+        const frontWidth=width*.81;
+        const frontShift=left?width*.08:-width*.08;
+        box('panel-balcony-parapets-'+(warm?'warm':'grey'),cladding,f+frontShift/length,y+.52,depth+.025,frontWidth,spec.parapet,.08);
+        for(const side of [-1,1]){
+          const sideDepth=side===(left?-1:1)?depth*.76:depth;
+          box('panel-balcony-cheeks',m.entryWall,f+side*(width/2-.055)/length,y+.50,sideDepth/2+.02,.085,.93,sideDepth);
+        }
+        if(!glazed)continue;
+        batches.add('panel-balcony-glazing-'+(warm?'warm':'grey'),'plane',glass,at(f+frontShift/length,y+1.84,depth+.075),new Vector3(frontWidth,1.68,1),yaw);
+      }
+    }
+  }
+  for(const edge of spec.gableEdges){
+    const a=points[edge],p=points[(edge+1)%points.length],length=Math.hypot(p[0]-a[0],p[1]-a[1]);
+    if(length<3)continue;
+    const [nx,nz]=outwardNormal(points,edge),yaw=Math.atan2((p[0]-a[0])/length,(p[1]-a[1])/length)+Math.PI/2;
+    for(const fraction of [1/3,2/3])batches.add('panel-gable-joints','box',m.panelJoint,new Vector3(a[0]+(p[0]-a[0])*fraction+nx*.028,base+profile.levels.at(-1)!/2,a[1]+(p[1]-a[1])*fraction+nz*.028),new Vector3(.025,profile.levels.at(-1)!,.025),yaw);
+  }
+}

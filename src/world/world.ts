@@ -3,7 +3,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { CollisionWorld } from '../player/collision';
-import { entranceBrick, facadeMaterial, groundMaterial, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial } from '../environment/materials';
+import { entranceBrick, facadeMaterial, groundMaterial, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial,panelBalconyGlazing } from '../environment/materials';
 import { Batches } from '../environment/batch';
 import { makeTerrain, surfaceMesh, streetFurniture, vegetation } from '../environment/generator';
 import {crossSection,isPedestrian,isUnpaved,stripQuads,stripHeight,type GroundStrip} from '../environment/surfaces';
@@ -53,6 +53,8 @@ export class World {
       stopRoof:material(this.scene,'shelter-flat-roof','#c9c9bd'),stopGlass:material(this.scene,'shelter-glass','#b3c2bd'),stopPaper:material(this.scene,'shelter-paper','#dfdfce'),
       plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
       rail:year===2025?loggiaCladding(this.scene):material(this.scene,'balcony-rail','#b1afa0'),balconyGlass:material(this.scene,'balcony-glass','#718080'),
+      panelJoint:material(this.scene,'panel-seam','#989d98'),panelFrame:material(this.scene,'panel-window-frame','#d9deda'),panelGlass:panelBalconyGlazing(this.scene),
+      panelWarm:material(this.scene,'panel-occasional-warm-cladding','#aea7a0'),panelGlassWarm:panelBalconyGlazing(this.scene,true),
       door:material(this.scene,'entrance-door',year===1985?'#49645b':'#4f625c'),
       rinkBlue:material(this.scene,'rink-blue','#3678b9'),entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
       entryBrick:entranceBrick(this.scene),
@@ -193,7 +195,7 @@ export class World {
     return ground;
   }
   get coverage(){return {roads:roadsAt(this.data,this.year).length,footways:roadsAt(this.data,this.year).filter(r=>['footway','path','cycleway','pedestrian'].includes(r.kind)).length,forests:landAt(this.data,this.year).filter(l=>['forest','wood'].includes(l.kind)).length};}
-  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.name.includes('network')&&m.name!=='dem-relief'&&!m.name.includes('-wall-facade-')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window'));}
+  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.name.includes('network')&&m.name!=='dem-relief'&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);

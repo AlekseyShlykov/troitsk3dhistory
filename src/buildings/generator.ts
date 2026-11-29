@@ -8,12 +8,13 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import earcut from 'earcut';
 import { center, hash, seeded, terrainHeight,outwardNormal,originalTerrainHeight } from '../world/math';
 import { Batches } from '../environment/batch';
-import { color, material, wallMaterial } from '../environment/materials';
+import { color, material, wallMaterial,panelWindowMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
 import { buildingProfile } from './profile';
 import { renderEntrance } from './entrance';
 import {civicDetails} from './civic';
 import {towerDetailAt,towerDetails} from './tower';
+import {panelDetails} from './panel';
 
 export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
   const points=b.footprint,heights=points.map(p=>originalTerrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
@@ -25,13 +26,15 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   const levels=[bottom-base,...profile.levels.map(y=>y*factor),height];
   const vLevels=[(bottom-base-profile.levels[0])/(profile.levels[1]-profile.levels[0])/4,0,...profile.levels.slice(1).map((_,i)=>(i+1)/4),b.floors.value/4+.001];
   const finishGroups=new Map<StandardMaterial,{p:number[];i:number[];uv:number[]}>(),finishMaterials=new Map<string,StandardMaterial>();
+  const panelActive=year>=(b.panelDetail?.value.from??Infinity);
+  const panelPane=panelActive?(scene.getMaterialByName('panel-window-pane') as StandardMaterial|null??panelWindowMaterial(scene)):mat;
   // Observed ground-floor openings replace the atlas row on those edges only.
   const tower=towerDetailAt(b,year),plainGround=new Set([...(tower?.groundFloors??[]).map(g=>g.edge),...(tower?.plinths??[]).map(p=>p.edge)]);
   const finishMaterial=(finish:string,tint:string)=>{const key=finish+tint;if(!finishMaterials.has(key))finishMaterials.set(key,wallMaterial(scene,finish,tint));return finishMaterials.get(key)!;};
   for(let i=0;i<points.length;i++) {
     const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
     const windowLayout=b.facadeWindows?.value.find(f=>year>=f.from&&f.edge===i);
-    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,brickLower:undefined,baseColor:undefined,windowColumns:[],windowWidth:undefined,windowHeight:undefined}:undefined);
+    const finish=b.wallFinishes?.value.find(f=>year>=f.from&&f.edges.includes(i))??(windowLayout||b.civic?{finish:panelActive?'panel-concrete':b.civic&&b.facade.value==='brick'?'brick':'paint',color:b.appearance?.value.facadeColor??'#deded5',brickBase:undefined,brickLower:undefined,baseColor:undefined,windowColumns:[],windowWidth:undefined,windowHeight:undefined}:undefined);
     if(finish){
       const surface=finishMaterial(finish.finish,finish.color),brick=finish.brickBase?finishMaterial('brick',finish.baseColor??'#b36d48'):undefined;
       const groups=finishGroups;
@@ -47,9 +50,10 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
       for(const column of columns)for(let floor=0;floor<b.floors.value;floor++)for(const offset of column.offsets){
         if(column.skipGroundLow&&floor===0&&offset<1)continue;
         const fraction=column.fraction,y0=profile.levels[floor]*factor+offset,y1=Math.min(y0+column.height,profile.levels[floor+1]*factor-.12),half=column.width/2/len;
-        if(!groups.has(mat))groups.set(mat,{p:[],i:[],uv:[]});const g=groups.get(mat)!,start=g.p.length/3;
+        if(!groups.has(panelPane))groups.set(panelPane,{p:[],i:[],uv:[]});const g=groups.get(panelPane)!,start=g.p.length/3;
         for(const [f,y] of [[fraction-half,y0],[fraction+half,y0],[fraction+half,y1],[fraction-half,y1]])g.p.push(a[0]+(p[0]-a[0])*f+nx*.018,base+y,a[1]+(p[1]-a[1])*f+nz*.018);
-        g.i.push(start,start+2,start+1,start,start+3,start+2);g.uv.push(26/512,29/512,105/512,29/512,105/512,104/512,26/512,104/512);
+        g.i.push(start,start+2,start+1,start,start+3,start+2);
+        g.uv.push(...(panelActive?[0,0,1,0,1,1,0,1]:[26/512,29/512,105/512,29/512,105/512,104/512,26/512,104/512]));
       }
       continue;
     }
@@ -65,7 +69,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
       indices.push(start,start+2,start+1,start,start+3,start+2);
     }
   }
-  for(const [material,g] of finishGroups){const mesh=new Mesh(b.id+'-wall-'+material.name,scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(g.p,g.i,normals);vd.positions=g.p;vd.indices=g.i;vd.normals=normals;vd.uvs=g.uv;vd.applyToMesh(mesh);mesh.material=material;material.backFaceCulling=false;mesh.metadata={buildingId:b.id};mesh.receiveShadows=true;mesh.freezeWorldMatrix();extra.push(mesh);}
+  for(const [material,g] of finishGroups){const mesh=new Mesh(b.id+'-wall-'+material.name,scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(g.p,g.i,normals);vd.positions=g.p;vd.indices=g.i;vd.normals=normals;vd.uvs=g.uv;vd.applyToMesh(mesh);mesh.material=material;material.backFaceCulling=false;mesh.metadata={buildingId:b.id};mesh.receiveShadows=!(panelActive&&material===panelPane);mesh.freezeWorldMatrix();extra.push(mesh);}
   const mesh=new Mesh(b.id,scene),vd=new VertexData(),normals:number[]=[];
   VertexData.ComputeNormals(positions,indices,normals);
   vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
@@ -101,7 +105,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
       continue;
     }
     if(length<13)continue;
-    if(tower?.loggias?.edges.includes(index))continue;
+    if(tower?.loggias?.edges.includes(index)||year>=(b.panelDetail?.value.from??Infinity)&&b.panelDetail!.value.facades.some(f=>f.edge===index))continue;
     if(appearance&&!appearance.balconyEdges.includes(index))continue;
     // Towers have full-width loggia bands. Their silhouette must differ from
     // the shorter blocks' separate projecting balconies.
@@ -134,6 +138,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
       }
     }
   }
+  panelDetails(b,base,batches,mats,year);
   // Context buildings retain a procedural fallback. Address overrides select
   // observed facade sides and distinct panel/tower entrance assemblies.
   const edge=eligible.sort((x,y)=>Math.hypot(y.a[0]-y.b[0],y.a[1]-y.b[1])-Math.hypot(x.a[0]-x.b[0],x.a[1]-x.b[1]))[0];

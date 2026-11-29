@@ -3,11 +3,14 @@ import copy
 import csv
 import json
 import math
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from scope import inside, clip_line
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'scripts/generators'))
+from panel_houses import apply_panel_houses
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
 
@@ -191,6 +194,7 @@ def main():
             periods = [dict(year=2025,confidence='inferred',evidence=['osm-versions-2025'])] if e.get('evidence')=='osm-versions-2025' else []
             land.append(dict(id=id, kind=t.get('landuse', t.get('natural', t.get('leisure'))), points=points,periods=periods))
     buildings.extend(copy.deepcopy(b) for id,b in overrides.items() if not id.startswith(('osm-way-','osm-relation-')))
+    apply_panel_houses(buildings)
     for building in buildings:
         if 'verticalProfile' in building:
             profile=building['verticalProfile']['value']

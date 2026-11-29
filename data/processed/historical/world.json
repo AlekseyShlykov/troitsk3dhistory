@@ -460,7 +460,33 @@
             1,
             3
           ],
-          "roofRooms": true
+          "roofRooms": true,
+          "balconyColumns": [
+            {
+              "edge": 2,
+              "fractions": [
+                0.0235439,
+                0.3097894,
+                0.3568773,
+                0.6431227,
+                0.6902106,
+                0.9764561
+              ],
+              "width": 3.15
+            },
+            {
+              "edge": 0,
+              "fractions": [
+                0.0766667,
+                0.2566667,
+                0.41,
+                0.59,
+                0.7433333,
+                0.9233333
+              ],
+              "width": 3.15
+            }
+          ]
         },
         "confidence": "inferred",
         "evidence": [
@@ -540,6 +566,288 @@
           "entry-service-panorama-2025"
         ],
         "note": "Shared12-storey architectural assembly per user; threshold/stairs/ramp remain address-specific. Hidden service-door handedness and metric dimensions inferred; modern hardware not backdated."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 2,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1600023,
+                0.4999989,
+                0.8300006
+              ]
+            },
+            {
+              "edge": 0,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            1,
+            3
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 2,
+            "columns": [
+              {
+                "fraction": 0.0766667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.1600023,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4533333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5466667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4999989,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.7433333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7866667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.8300006,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 0,
+            "columns": [
+              {
+                "fraction": 0.0233333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2033333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.3566667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4633333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5366667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.6433333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7966667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9766667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -2123,26 +2431,26 @@
             {
               "edge": 3,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0231565,
+                0.3101768,
+                0.3564899,
+                0.6435101,
+                0.6898232,
+                0.9768435
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 1,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
           ]
         },
@@ -2214,7 +2522,7 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2223,6 +2531,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2230,23 +2554,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666681,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -2264,16 +2572,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -2288,7 +2596,7 @@
                 ]
               },
               {
-                "fraction": 0.5,
+                "fraction": 0.4999928,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -2298,7 +2606,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2306,8 +2614,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -2315,6 +2623,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2322,15 +2638,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333319,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -2346,7 +2654,7 @@
             "edge": 1,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2355,15 +2663,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -2378,7 +2686,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2386,23 +2694,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2418,8 +2726,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -2427,14 +2735,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -2446,10 +2754,52 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "commons-svetlov-2013",
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 3,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666681,
+                0.4999928,
+                0.8333319
+              ]
+            },
+            {
+              "edge": 1,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            0,
+            2
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "commons-svetlov-2013",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -3597,50 +3947,50 @@
             {
               "edge": 0,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0233628,
+                0.3099706,
+                0.3566961,
+                0.6433039,
+                0.6900294,
+                0.9766372
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 6,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0233008,
+                0.3100325,
+                0.3566342,
+                0.6433658,
+                0.6899675,
+                0.9766992
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 2,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 4,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
           ],
           "plinthColor": "#9a9b91",
@@ -3707,7 +4057,7 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3716,6 +4066,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3723,23 +4089,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666664,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -3757,16 +4107,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -3781,7 +4131,7 @@
                 ]
               },
               {
-                "fraction": 0.5,
+                "fraction": 0.4999895,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -3791,7 +4141,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3799,8 +4149,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -3808,6 +4158,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3815,15 +4173,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333336,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -3839,7 +4189,7 @@
             "edge": 6,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3848,6 +4198,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3855,23 +4221,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666755,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -3889,16 +4239,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -3913,7 +4263,7 @@
                 ]
               },
               {
-                "fraction": 0.5,
+                "fraction": 0.5000056,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -3923,7 +4273,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3931,8 +4281,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -3940,6 +4290,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3947,15 +4305,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333245,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -3971,7 +4321,7 @@
             "edge": 2,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -3980,15 +4330,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4003,7 +4353,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4011,23 +4361,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4043,8 +4393,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4052,14 +4402,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4073,7 +4423,7 @@
             "edge": 4,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4082,15 +4432,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4105,7 +4455,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4113,23 +4463,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4145,8 +4495,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4154,14 +4504,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4173,10 +4523,67 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 0,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666664,
+                0.4999895,
+                0.8333336
+              ]
+            },
+            {
+              "edge": 6,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666755,
+                0.5000056,
+                0.8333245
+              ]
+            },
+            {
+              "edge": 2,
+              "side": "rear",
+              "sections": 3
+            },
+            {
+              "edge": 4,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "south-houses-panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -4385,26 +4792,26 @@
             {
               "edge": 1,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0235766,
+                0.3097567,
+                0.35691,
+                0.64309,
+                0.6902433,
+                0.9764234
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 3,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
           ],
           "plinthColor": "#8d8d7c",
@@ -4504,7 +4911,7 @@
             "edge": 1,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4513,6 +4920,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4520,23 +4943,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.166661,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -4554,16 +4961,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4578,7 +4985,7 @@
                 ]
               },
               {
-                "fraction": 0.5,
+                "fraction": 0.4999943,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -4588,7 +4995,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4596,8 +5003,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4605,6 +5012,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4612,15 +5027,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333277,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -4636,7 +5043,7 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4645,15 +5052,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4668,7 +5075,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4676,23 +5083,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4708,8 +5115,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4717,14 +5124,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -4736,10 +5143,50 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 1,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.166661,
+                0.4999943,
+                0.8333277
+              ]
+            },
+            {
+              "edge": 3,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            0,
+            2
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "south-houses-panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -5866,26 +6313,26 @@
             {
               "edge": 1,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0235775,
+                0.3097558,
+                0.3569109,
+                0.6430891,
+                0.6902442,
+                0.9764225
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 3,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
           ],
           "plinthColor": "#8d8d7c",
@@ -5985,7 +6432,7 @@
             "edge": 1,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -5994,6 +6441,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6001,23 +6464,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666705,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -6035,16 +6482,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -6069,7 +6516,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6077,8 +6524,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -6086,6 +6533,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6093,15 +6548,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333295,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -6117,7 +6564,7 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6126,15 +6573,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -6149,7 +6596,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6157,23 +6604,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6189,8 +6636,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -6198,14 +6645,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -6217,10 +6664,50 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "south-houses-panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 1,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666705,
+                0.5,
+                0.8333295
+              ]
+            },
+            {
+              "edge": 3,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            0,
+            2
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "south-houses-panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -7477,26 +7964,26 @@
             {
               "edge": 2,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0236098,
+                0.3097235,
+                0.3569431,
+                0.6430569,
+                0.6902765,
+                0.9763902
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 0,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
           ]
         },
@@ -7560,7 +8047,7 @@
             "edge": 2,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7569,6 +8056,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7576,23 +8079,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666736,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -7610,16 +8097,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -7644,7 +8131,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7652,8 +8139,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -7661,6 +8148,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7668,15 +8163,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333264,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -7692,7 +8179,7 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7701,15 +8188,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -7724,7 +8211,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7732,23 +8219,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7764,8 +8251,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -7773,14 +8260,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -7792,10 +8279,51 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "october-panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 2,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666736,
+                0.5,
+                0.8333264
+              ]
+            },
+            {
+              "edge": 0,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            1,
+            3,
+            4
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "october-panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -8038,26 +8566,26 @@
             {
               "edge": 2,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.023277,
+                0.3100563,
+                0.3566103,
+                0.6433897,
+                0.6899437,
+                0.976723
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 0,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
           ]
         },
@@ -8120,7 +8648,7 @@
             "edge": 2,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8129,6 +8657,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8136,23 +8680,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666667,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -8170,16 +8698,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -8204,7 +8732,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8212,8 +8740,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -8221,6 +8749,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8228,15 +8764,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333333,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -8252,7 +8780,7 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8261,15 +8789,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -8284,7 +8812,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8292,23 +8820,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8324,8 +8852,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -8333,14 +8861,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -8352,10 +8880,50 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "october-panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 2,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666667,
+                0.5,
+                0.8333333
+              ]
+            },
+            {
+              "edge": 0,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            1,
+            3
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "october-panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -9649,7 +10217,33 @@
             0,
             2
           ],
-          "roofRooms": true
+          "roofRooms": true,
+          "balconyColumns": [
+            {
+              "edge": 1,
+              "fractions": [
+                0.0237632,
+                0.3095702,
+                0.3570965,
+                0.6429035,
+                0.6904298,
+                0.9762368
+              ],
+              "width": 3.15
+            },
+            {
+              "edge": 3,
+              "fractions": [
+                0.0766667,
+                0.2566667,
+                0.41,
+                0.59,
+                0.7433333,
+                0.9233333
+              ],
+              "width": 3.15
+            }
+          ]
         },
         "confidence": "inferred",
         "evidence": [
@@ -9729,6 +10323,288 @@
           "entry-service-panorama-2025"
         ],
         "note": "Shared12-storey architectural assembly per user; threshold/stairs/ramp remain address-specific. Hidden service-door handedness and metric dimensions inferred; modern hardware not backdated."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 1,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1499979,
+                0.4900028,
+                0.8199914
+              ]
+            },
+            {
+              "edge": 3,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            0,
+            2
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 1,
+            "columns": [
+              {
+                "fraction": 0.0766667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.1499979,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4533333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5466667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4900028,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.7433333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7866667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.8199914,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 3,
+            "columns": [
+              {
+                "fraction": 0.0233333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2033333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.3566667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4633333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5366667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.6433333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7966667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9766667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -9887,7 +10763,33 @@
             2,
             4
           ],
-          "roofRooms": true
+          "roofRooms": true,
+          "balconyColumns": [
+            {
+              "edge": 3,
+              "fractions": [
+                0.0236175,
+                0.3097158,
+                0.3569509,
+                0.6430491,
+                0.6902842,
+                0.9763825
+              ],
+              "width": 3.15
+            },
+            {
+              "edge": 0,
+              "fractions": [
+                0.0766667,
+                0.2566667,
+                0.41,
+                0.59,
+                0.7433333,
+                0.9233333
+              ],
+              "width": 3.15
+            }
+          ]
         },
         "confidence": "inferred",
         "evidence": [
@@ -9967,6 +10869,289 @@
           "entry-service-panorama-2025"
         ],
         "note": "Shared12-storey architectural assembly per user; threshold/stairs/ramp remain address-specific. Hidden service-door handedness and metric dimensions inferred; modern hardware not backdated."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 3,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1700021,
+                0.4999896,
+                0.8299979
+              ]
+            },
+            {
+              "edge": 0,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            1,
+            2,
+            4
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "facadeWindows": {
+        "value": [
+          {
+            "from": 2025,
+            "edge": 3,
+            "columns": [
+              {
+                "fraction": 0.0766667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.1700021,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.41,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4533333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5466667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.59,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4999896,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              },
+              {
+                "fraction": 0.7433333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7866667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.8299979,
+                "width": 1.1,
+                "height": 0.62,
+                "offsets": [
+                  0.2,
+                  1.6
+                ],
+                "skipGroundLow": true
+              }
+            ]
+          },
+          {
+            "from": 2025,
+            "edge": 0,
+            "columns": [
+              {
+                "fraction": 0.0233333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.13,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2033333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.31,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.3566667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.4633333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.5366667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.6433333,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.69,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.7966667,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.87,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9766667,
+                "width": 1.45,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              }
+            ]
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -11744,27 +12929,31 @@
             {
               "edge": 1,
               "fractions": [
-                0.023333,
-                0.31,
-                0.356667,
-                0.643333,
-                0.69,
-                0.976667
+                0.0224912,
+                0.3108422,
+                0.3558245,
+                0.6441755,
+                0.6891578,
+                0.9775088
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 3,
               "fractions": [
-                0.076667,
-                0.256667,
+                0.0766667,
+                0.2566667,
                 0.41,
                 0.59,
-                0.743333,
-                0.923333
+                0.7433333,
+                0.9233333
               ],
-              "width": 2.8
+              "width": 3.15
             }
+          ],
+          "blankEdges": [
+            0,
+            2
           ]
         },
         "confidence": "inferred",
@@ -11834,7 +13023,7 @@
             "edge": 1,
             "columns": [
               {
-                "fraction": 0.076667,
+                "fraction": 0.0766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -11843,6 +13032,22 @@
               },
               {
                 "fraction": 0.12,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2133333,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.2566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -11850,23 +13055,7 @@
                 ]
               },
               {
-                "fraction": 0.213333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.256667,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.166667,
+                "fraction": 0.1666626,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -11884,16 +13073,16 @@
                 ]
               },
               {
-                "fraction": 0.453333,
-                "width": 1.45,
+                "fraction": 0.4533333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.546667,
-                "width": 1.45,
+                "fraction": 0.5466667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -11908,7 +13097,7 @@
                 ]
               },
               {
-                "fraction": 0.5,
+                "fraction": 0.5000016,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -11918,7 +13107,7 @@
                 "skipGroundLow": true
               },
               {
-                "fraction": 0.743333,
+                "fraction": 0.7433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -11926,8 +13115,8 @@
                 ]
               },
               {
-                "fraction": 0.786667,
-                "width": 1.45,
+                "fraction": 0.7866667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -11935,6 +13124,14 @@
               },
               {
                 "fraction": 0.88,
+                "width": 1.2,
+                "height": 1.5,
+                "offsets": [
+                  0.73
+                ]
+              },
+              {
+                "fraction": 0.9233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -11942,15 +13139,7 @@
                 ]
               },
               {
-                "fraction": 0.923333,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.833333,
+                "fraction": 0.8333374,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -11966,7 +13155,7 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.023333,
+                "fraction": 0.0233333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -11975,15 +13164,15 @@
               },
               {
                 "fraction": 0.13,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.203333,
-                "width": 1.45,
+                "fraction": 0.2033333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -11998,7 +13187,7 @@
                 ]
               },
               {
-                "fraction": 0.356667,
+                "fraction": 0.3566667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -12006,23 +13195,23 @@
                 ]
               },
               {
-                "fraction": 0.463333,
-                "width": 1.45,
+                "fraction": 0.4633333,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.536667,
-                "width": 1.45,
+                "fraction": 0.5366667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.643333,
+                "fraction": 0.6433333,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -12038,8 +13227,8 @@
                 ]
               },
               {
-                "fraction": 0.796667,
-                "width": 1.45,
+                "fraction": 0.7966667,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12047,14 +13236,14 @@
               },
               {
                 "fraction": 0.87,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.976667,
+                "fraction": 0.9766667,
                 "width": 1.45,
                 "height": 1.5,
                 "offsets": [
@@ -12066,10 +13255,52 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "panel-series-review-2026",
+          "panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 1,
+              "side": "entrance",
+              "sections": 3,
+              "stairFractions": [
+                0.1666626,
+                0.5000016,
+                0.8333374
+              ]
+            },
+            {
+              "edge": 3,
+              "side": "rear",
+              "sections": 3
+            }
+          ],
+          "gableEdges": [
+            0,
+            2
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "panel-series-review-2026",
+          "panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -12240,18 +13471,18 @@
             {
               "edge": 0,
               "fractions": [
-                0.014,
-                0.186,
-                0.214,
-                0.386,
-                0.414,
-                0.586,
-                0.614,
-                0.786,
-                0.814,
-                0.986
+                0.0141148,
+                0.1858852,
+                0.2141148,
+                0.3858852,
+                0.4141148,
+                0.5858852,
+                0.6141148,
+                0.7858852,
+                0.8141148,
+                0.9858852
               ],
-              "width": 2.8
+              "width": 3.15
             },
             {
               "edge": 2,
@@ -12267,8 +13498,12 @@
                 0.846,
                 0.954
               ],
-              "width": 2.8
+              "width": 3.15
             }
+          ],
+          "blankEdges": [
+            1,
+            3
           ]
         },
         "confidence": "inferred",
@@ -12347,7 +13582,7 @@
               },
               {
                 "fraction": 0.072,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12355,7 +13590,7 @@
               },
               {
                 "fraction": 0.128,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12370,7 +13605,7 @@
                 ]
               },
               {
-                "fraction": 0.1,
+                "fraction": 0.1000037,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -12389,7 +13624,7 @@
               },
               {
                 "fraction": 0.272,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12397,7 +13632,7 @@
               },
               {
                 "fraction": 0.328,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12412,7 +13647,7 @@
                 ]
               },
               {
-                "fraction": 0.3,
+                "fraction": 0.3000023,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -12431,7 +13666,7 @@
               },
               {
                 "fraction": 0.472,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12439,7 +13674,7 @@
               },
               {
                 "fraction": 0.528,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12454,7 +13689,7 @@
                 ]
               },
               {
-                "fraction": 0.5,
+                "fraction": 0.5000009,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -12473,7 +13708,7 @@
               },
               {
                 "fraction": 0.672,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12481,7 +13716,7 @@
               },
               {
                 "fraction": 0.728,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12496,7 +13731,7 @@
                 ]
               },
               {
-                "fraction": 0.7,
+                "fraction": 0.6999977,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -12515,7 +13750,7 @@
               },
               {
                 "fraction": 0.872,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12523,7 +13758,7 @@
               },
               {
                 "fraction": 0.928,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12538,7 +13773,7 @@
                 ]
               },
               {
-                "fraction": 0.9,
+                "fraction": 0.8999963,
                 "width": 1.1,
                 "height": 0.62,
                 "offsets": [
@@ -12563,7 +13798,7 @@
               },
               {
                 "fraction": 0.078,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12571,7 +13806,7 @@
               },
               {
                 "fraction": 0.122,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12595,7 +13830,7 @@
               },
               {
                 "fraction": 0.278,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12603,7 +13838,7 @@
               },
               {
                 "fraction": 0.322,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12627,7 +13862,7 @@
               },
               {
                 "fraction": 0.478,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12635,7 +13870,7 @@
               },
               {
                 "fraction": 0.522,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12659,7 +13894,7 @@
               },
               {
                 "fraction": 0.678,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12667,7 +13902,7 @@
               },
               {
                 "fraction": 0.722,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12691,7 +13926,7 @@
               },
               {
                 "fraction": 0.878,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12699,7 +13934,7 @@
               },
               {
                 "fraction": 0.922,
-                "width": 1.45,
+                "width": 1.2,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -12718,10 +13953,54 @@
         ],
         "confidence": "inferred",
         "evidence": [
+          "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "entry-service-panorama-2025"
+          "panel-series-review-2026",
+          "panorama-2025"
         ],
-        "note": "Address entrances/panorama-visible repeating section pattern matched to MNIITEP II-57 plan. Four ordinary apartment-window columns per section per long facade; front has a narrow staircase column with two half-flight windows per normal floor, lowest one omitted for door. Balcony glazing is modelled separately. Hidden portions/ground-floor alterations and metric locations are inferred, NOT a complete counted as-built survey. Applies2025 only."
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+      },
+      "panelDetail": {
+        "value": {
+          "from": 2025,
+          "series": "II-57/12",
+          "balconyWidth": 3.15,
+          "balconyDepth": 1.1,
+          "slab": 0.14,
+          "parapet": 0.94,
+          "reveal": 0.13,
+          "facades": [
+            {
+              "edge": 0,
+              "side": "entrance",
+              "sections": 5,
+              "stairFractions": [
+                0.1000037,
+                0.3000023,
+                0.5000009,
+                0.6999977,
+                0.8999963
+              ]
+            },
+            {
+              "edge": 2,
+              "side": "rear",
+              "sections": 5
+            }
+          ],
+          "gableEdges": [
+            1,
+            3
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "panel-series-review-2026",
+          "panorama-2025"
+        ],
+        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
       }
     },
     {
@@ -59125,6 +60404,16 @@
       "status": "inspected",
       "accessed": "2026-11-27",
       "notes": "Reviewed public tile layer13192 level18 x158226..158229 y82318..82320 after app renderer failed. Local capture2024-09-17 (Wayback metadata), release2025-12-18; .5m/5m accuracy. Confirms courtyard service drive, rink, end passage between2 and30, street/cycle/pedestrian corridor. Roof parallax and canopy limit ground-edge accuracy. Yandex contemporary satellite also cross-checked, capture date not supplied; not claimed2025 capture."
+    },
+    {
+      "id": "panel-series-review-2026",
+      "title": "Солнечная 6/8 · секция II-57, видимые фасады и балконы",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292781%2C55.467717&panorama%5Bdirection%5D=270%2C15&panorama%5Bfull%5D=true",
+      "kind": "architectural comparison / public panorama reference",
+      "license": "Reference viewing only; no panorama pixels redistributed",
+      "status": "reviewed with access limit",
+      "accessed": "2026-11-29",
+      "notes": "All-side survey incomplete: 2025 courtyard and street public panorama screenshots from the prior readable session plus 2011 MNIITEP II-57 sheet45 and CC BY3.0 Solnechnaya14 photos. Current endpoint returned limited. See panel-series-review.json; dimensions, hidden bays and glazing chronology inferred."
     },
     {
       "id": "mniitep-ii57-2011",

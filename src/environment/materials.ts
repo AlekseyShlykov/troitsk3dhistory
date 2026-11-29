@@ -89,6 +89,29 @@ export function loggiaCladding(scene:Scene) {
   for(let x=0;x<256;x+=4){c.fillStyle='rgba(47,61,61,.19)';c.fillRect(x,0,1,256);c.fillStyle='rgba(230,235,228,.15)';c.fillRect(x+1,0,1,256);}
   t.uScale=3;t.update(false);return m;
 }
+
+/** Original small painted-window textures for the II-57 module. No panorama
+ * pixels are copied; the physical sill and concrete panels remain geometry. */
+export function panelWindowMaterial(scene:Scene) {
+  const m=material(scene,'panel-window-pane','#ffffff'),t=new DynamicTexture('panel-window-authored',128,scene,true),c=t.getContext() as CanvasRenderingContext2D;
+  c.fillStyle='#d4d9d2';c.fillRect(0,0,128,128);
+  c.fillStyle='#8d9994';c.fillRect(6,5,116,119);
+  const glass=c.createLinearGradient(0,7,128,120);glass.addColorStop(0,'#92aaae');glass.addColorStop(.55,'#6f8589');glass.addColorStop(1,'#5a7477');
+  c.fillStyle=glass;c.fillRect(10,9,108,110);
+  c.fillStyle='rgba(209,222,215,.26)';c.fillRect(13,11,32,26);c.fillRect(72,14,17,38);
+  c.fillStyle='#e2e5dc';c.fillRect(61,6,5,115);c.fillRect(8,72,112,4);
+  c.fillStyle='#c6ccc5';c.fillRect(4,119,120,7);c.fillRect(2,0,3,128);c.fillRect(123,0,3,128);
+  t.update(false);m.diffuseTexture=t;m.specularColor.set(.08,.09,.09);m.backFaceCulling=false;return m;
+}
+
+export function panelBalconyGlazing(scene:Scene,warm=false) {
+  const name=warm?'warm':'blue',m=material(scene,'panel-balcony-glazing-'+name,'#ffffff'),t=new DynamicTexture('panel-glazing-'+name,256,scene,true),c=t.getContext() as CanvasRenderingContext2D;
+  const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,warm?'#98938b':'#9baeb0');g.addColorStop(1,warm?'#6e6962':'#647e84');c.fillStyle=g;c.fillRect(0,0,256,256);
+  c.fillStyle='rgba(217,225,215,.14)';for(const x of [18,100,185])c.fillRect(x,10,21,84);
+  c.fillStyle=warm?'#b6aea3':'#d0d7d1';for(const x of [0,85,170,252])c.fillRect(x,0,4,256);
+  c.fillRect(0,0,256,7);c.fillRect(0,249,256,7);
+  t.update(false);m.diffuseTexture=t;m.specularColor.set(.11,.12,.12);m.backFaceCulling=false;return m;
+}
 /** Original reference-informed surfaces, with metric UVs; no panorama pixels. */
 export function wallMaterial(scene:Scene,finish:string,base:string) {
   const m=noiseMaterial(scene,'wall-'+finish+'-'+base,base,1,66),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(92);
@@ -122,7 +145,7 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
     c.fillStyle='rgba(120,110,90,.35)';c.fillRect(0,3,256,1);c.fillRect(3,0,1,256);
   }else if(finish==='metal'){
     for(let x=0;x<256;x+=8){c.fillStyle='rgba(30,35,34,.18)';c.fillRect(x,0,1,256);c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+2,0,1,256);}
-  }else {
+  }else if(finish!=='panel-concrete'){
     c.strokeStyle='rgba(95,100,94,.2)';c.lineWidth=1.5;c.strokeRect(0,0,256,256);
   }
   t.update(false);return m;

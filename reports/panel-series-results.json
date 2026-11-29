@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-29T09:11:05.042Z",
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "platform": "darwin",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "All eleven 12-storey panel addresses share the authored section",
+    "The three main examples retain separate entrance counts",
+    "The taller towers remain a different model",
+    "Solnechnaya 6 entrance view is free and grounded",
+    "Solnechnaya 6 rear view is free and grounded",
+    "Solnechnaya 8 entrance view is free and grounded",
+    "Solnechnaya 8 rear view is free and grounded",
+    "Solnechnaya 14 entrance view is free and grounded",
+    "Movement near Solnechnaya 6 entrance stays grounded",
+    "Year 1985 loads after panel rebuild",
+    "Year 2005 loads after panel rebuild",
+    "Year 2025 loads after panel rebuild",
+    "No page errors"
+  ],
+  "views": [
+    {
+      "number": 6,
+      "side": "entrance",
+      "wallFps": 26.622520598252137,
+      "grounded": true,
+      "free": true,
+      "triangles": 4353172
+    },
+    {
+      "number": 6,
+      "side": "rear",
+      "wallFps": 25.202538956551543,
+      "grounded": true,
+      "free": true,
+      "triangles": 4353172
+    },
+    {
+      "number": 8,
+      "side": "entrance",
+      "wallFps": 26.729738858069293,
+      "grounded": true,
+      "free": true,
+      "triangles": 4353172
+    },
+    {
+      "number": 8,
+      "side": "rear",
+      "wallFps": 23.95941421921553,
+      "grounded": true,
+      "free": true,
+      "triangles": 4353172
+    },
+    {
+      "number": 14,
+      "side": "entrance",
+      "wallFps": 24.78045376605995,
+      "grounded": true,
+      "free": true,
+      "triangles": 4353172
+    }
+  ],
+  "errors": [],
+  "success": true
+}

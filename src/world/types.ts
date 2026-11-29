@@ -60,9 +60,19 @@ export interface Building {
   lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
   civic?:Attribute<CivicSpec>;
   towerDetail?:Attribute<TowerDetail>;
+  panelDetail?:Attribute<PanelDetail>;
   /** Dated full-height frame; slab/column metrics are separately inferred. */
   constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
   churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;
+}
+/** Shared section geometry; bindings/orientation belong to each address. Modern
+ * glazing/finishes are deliberately not evidence for earlier snapshots. */
+export interface PanelDetail {
+  from:number;series:'II-57/12';
+  facades:{edge:number;side:'entrance'|'rear';sections:number;stairFractions?:number[]}[];
+  gableEdges:number[];
+  balconyWidth:number;balconyDepth:number;
+  slab:number;parapet:number;reveal:number;
 }
 /** Address-specific observed tower details. Fractions run along footprint edge i
  * from point i to point i+1; heights are metres above the building base. */
