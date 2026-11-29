@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-29T15:05:27.965Z",
+  "url": "http://127.0.0.1:4173",
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "platform": "darwin",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "First generated scene is 2025 without an era switch",
+    "All contemporary buildings loaded at startup",
+    "Player starts free and grounded",
+    "Initial HUD and selected year agree with modern world",
+    "Photo form and captured game view start in 2025",
+    "Captured modern game screenshot exists",
+    "Escape closes the photo form",
+    "Comment form starts in 2025",
+    "Historic switch still loads the smaller1985 inventory",
+    "Minimap switches to the historic road network",
+    "Returning to2025 reproduces the initial modern minimap",
+    "Reload restores2025 after earlier era switching",
+    "Explicit saved1985 reference keeps its own period",
+    "No runtime errors"
+  ],
+  "errors": [],
+  "success": true,
+  "initialReadyMs": 12242.995465,
+  "initial": {
+    "ready": true,
+    "year": 2025,
+    "position": [
+      -19.302999999999997,
+      26.015
+    ],
+    "y": 0.07205920000000832,
+    "heading": -0.28,
+    "speed": 0,
+    "grounded": true,
+    "animation": {
+      "state": "idle",
+      "weights": {
+        "idle": 1,
+        "walk": 0,
+        "run": 0
+      },
+      "idleFrame": 79.28400000035762,
+      "walkFrame": 0,
+      "runFrame": 0
+    },
+    "riding": false,
+    "bike": {
+      "visible": false,
+      "speedKmh": 75.60000000000001,
+      "phase": 0,
+      "wheelAngle": 0,
+      "joints": {
+        "L": {
+          "UpperLeg": [
+            -0.10960233051224577,
+            0.769199326634407,
+            0.039452521641635485
+          ],
+          "LowerLeg": [
+            -0.12437469923389699,
+            0.47147513926029205,
+            0.07023897963250647
+          ],
+          "Foot": [
+            -0.11029913521747403,
+            0.018393009901046753,
+            -0.01395420628489319
+          ],
+          "Palm": [
+            -0.2202960451855347,
+            0.8177400976419449,
+            0.08993065269703493
+          ]
+        },
+        "R": {
+          "UpperLeg": [
+            0.1144436158359099,
+            0.7691992074251175,
+            0.039452503615791557
+          ],
+          "LowerLeg": [
+            0.1314788462721026,
+            0.47116078436374664,
+            0.07939687828951492
+          ],
+          "Foot": [
+            0.11374864419838104,
+            0.018393009901046753,
+            -0.013954751417315947
+          ],
+          "Palm": [
+            0.23509757498368344,
+            0.8326112180948257,
+            0.07140014289427654
+          ]
+        }
+      }
+    },
+    "coverage": {
+      "roads": 396,
+      "footways": 231,
+      "forests": 9
+    },
+    "elevation": 199.4580592,
+    "runToggled": false,
+    "camera": {
+      "yaw": -0.28,
+      "pitch": 0.18,
+      "desired": 4.8,
+      "actual": 4.8,
+      "obstruction": null
+    },
+    "buildings": 152,
+    "meshes": 1341,
+    "materials": 383,
+    "textures": 272,
+    "activeMeshes": 533,
+    "triangles": 4411469,
+    "drawCalls": 607,
+    "fps": 15.989766549255986,
+    "frames": 31,
+    "elapsed": 1.317699999988079,
+    "switches": 0,
+    "switchMs": 0,
+    "generationMs": 8994.600000023842,
+    "character": {
+      "skeletons": 1,
+      "bones": 31,
+      "skinnedMeshes": 6
+    },
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "free": true,
+    "mapExpanded": false,
+    "research": false
+  },
+  "diagnostics": {
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "memory": 390885817
+  },
+  "sample": {
+    "seconds": 3.0200888860000012,
+    "frames": 70,
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "triangles": 4411469,
+    "wallFps": 23.178125757984716
+  }
+}

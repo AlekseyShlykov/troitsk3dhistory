@@ -13,6 +13,7 @@ import { installTerrainCuts } from './elevation';
 import { terrainCutsAt } from '../timeline/environment';
 import { snapshot, stageAt } from '../timeline/snapshot';
 import type { Building, Confidence, Settings, WorldData, Year } from './types';
+import { DEFAULT_YEAR } from './types';
 import { confidenceColors } from './confidence';
 import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt,courtSurface,courtRamp,courtApron,hockeyCourt} from '../environment/courts';
@@ -30,7 +31,7 @@ import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark} from '../en
 
 export class World {
   readonly collision=new CollisionWorld();
-  meshes:Mesh[]=[];buildings:Building[]=[];year:Year=1985;switchMs=0;
+  meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
   private materials:StandardMaterial[]=[];
   private buildingMeshes=new Map<string,Mesh[]>();
   private originalMaterials=new Map<Mesh,StandardMaterial>();

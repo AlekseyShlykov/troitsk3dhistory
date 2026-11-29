@@ -36,6 +36,7 @@ import { createSky } from './environment/sky';
 import {loadReferences} from './research-references';
 import {loadSurfaceTextures} from './environment/materials';
 import type { Building, Elevation, Point, WorldData, Year } from './world/types';
+import { DEFAULT_YEAR } from './world/types';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
 let toastTimer:ReturnType<typeof setTimeout>;
@@ -64,7 +65,7 @@ async function start() {
   const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
-  const world=new World(scene,data);world.generate(1985,settings);
+  const world=new World(scene,data);world.generate(DEFAULT_YEAR,settings);
   const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
   $('#loading-message').textContent='Готовим прогулку…';
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
@@ -80,7 +81,7 @@ async function start() {
   contactMat.diffuseTexture=contactTexture;contactMat.useAlphaFromDiffuseTexture=true;contactMat.disableLighting=true;contactMat.emissiveColor=Color3.White();contact.material=contactMat;contact.isPickable=false;
   const intro=new Onboarding($('.timeline'),()=>canvas.focus());
   const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
-  let year:Year=1985,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false;
+  let year:Year=DEFAULT_YEAR,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false;
   let elapsed=0,frames=0,switches=0,lastSwitch=0;
   function configure() {
     const resolution=settings.quality==='low'?1.8:settings.quality==='high'?1:1.3;

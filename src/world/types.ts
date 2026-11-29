@@ -1,4 +1,5 @@
 export type Year = 1985 | 2005 | 2025;
+export const DEFAULT_YEAR: Year = 2025;
 export type Confidence = 'verified' | 'inferred' | 'procedural' | 'unknown';
 export type Point = [number, number];
 export interface Attribute<T> { value: T; confidence: Confidence; evidence: string[]; note?: string }

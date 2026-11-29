@@ -34,11 +34,12 @@ try {
   const screen=name=>page.screenshot({path:output+'/'+name+'.png'});
   const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data),spawnPoint=data.meta.spawn;
   let s=await state();
+  check('Default visit generates 2025 without an initial era switch',s.year===2025&&s.switches===0);
   check('Complete skinned human loaded',s.character.skeletons===1&&s.character.bones>=20&&s.character.skinnedMeshes>=1);
   check('Character begins grounded on open terrain',s.grounded&&s.free);
   await page.waitForTimeout(2500);
   results.diagnostics=await page.evaluate(()=>window.__SOLNECHNAYA__.diagnostics());
-  results.samples.push({name:'1985 initial',...await state()});
+  results.samples.push({name:'2025 initial',...await state()});
   await screen('character-idle');
   await page.keyboard.down('w');await page.waitForTimeout(1500);s=await state();
   check('Walking speed reaches 4.5 m/s',s.speed>4.35&&s.speed<4.65);

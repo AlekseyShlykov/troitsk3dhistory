@@ -1,9 +1,10 @@
 import {CommentsClient} from './client';
 import {AUTHOR_LIMIT,BODY_LIMIT,validateComment,type CommentPlace,type CommentDraft,type PlaceComment} from './place';
 import type {Year} from '../world/types';
+import {DEFAULT_YEAR} from '../world/types';
 
 export class CommentsPanel {
-  private place?:CommentPlace;private year:Year=1985;private generation=0;private controller?:AbortController;
+  private place?:CommentPlace;private year:Year=DEFAULT_YEAR;private generation=0;private controller?:AbortController;
   private polling?:ReturnType<typeof setInterval>;private busy=false;private nextBefore:number|null=null;
   private client=new CommentsClient();private drafts=new Map<string,CommentDraft&{requestId:string}>();
   private form:HTMLFormElement;private author:HTMLInputElement;private body:HTMLTextAreaElement;private era:HTMLSelectElement;

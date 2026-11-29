@@ -1,0 +1,52 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {writeFile,mkdir} from 'node:fs/promises';
+import {performance} from 'node:perf_hooks';
+import os from 'node:os';
+
+const base=process.env.QA_URL??'http://127.0.0.1:4173';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const report={date:new Date().toISOString(),url:base,environment:{chrome:browser.version(),platform:os.platform(),cpu:os.cpus()[0]?.model,memoryGiB:os.totalmem()/1024**3,viewport:{width:1440,height:900}},checks:[],errors:[],success:false};
+const check=(name,ok)=>{assert.ok(ok,name);report.checks.push(name);console.log('PASS '+name);};
+try{
+ const page=await browser.newPage({viewport:report.environment.viewport});
+ page.on('pageerror',e=>report.errors.push(e.message));
+ const started=performance.now();await page.goto(base);
+ await page.waitForSelector('#onboarding:not([hidden])',{timeout:90000});
+ await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>25);
+ report.initialReadyMs=performance.now()-started;
+ const state=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
+ const initial=await state();report.initial=initial;
+ check('First generated scene is 2025 without an era switch',initial.year===2025&&initial.switches===0);
+ const modernCount=await page.evaluate(()=>window.__SOLNECHNAYA__.data.buildings.length);
+ check('All contemporary buildings loaded at startup',initial.buildings===modernCount);
+ check('Player starts free and grounded',initial.free&&initial.grounded);
+ check('Initial HUD and selected year agree with modern world',await page.locator('#city-label').textContent()==='Троицк, Москва'&&await page.locator('[data-year="2025"]').getAttribute('aria-pressed')==='true'&&await page.locator('.year.active').count()===1);
+ const minimap=()=>page.locator('#minimap').evaluate(c=>c.toDataURL());
+ const modernMap=await minimap();
+ await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
+ await page.keyboard.press('f');
+ check('Photo form and captured game view start in 2025',await page.locator('#reference-year').inputValue()==='2025'&&(await page.locator('#capture-caption').textContent()).includes('Игра · 2025'));
+ check('Captured modern game screenshot exists',(await page.locator('#game-view-preview').getAttribute('src')).startsWith('data:image/jpeg;base64,'));
+ await page.keyboard.press('Escape');check('Escape closes the photo form',!await page.locator('#photo-dialog').evaluate(d=>d.open));
+ await page.keyboard.press('e');check('Comment form starts in 2025',await page.locator('#comment-year').inputValue()==='2025');
+ await page.locator('#inspector-close').click();
+ report.diagnostics=await page.evaluate(()=>window.__SOLNECHNAYA__.diagnostics());
+ await page.waitForTimeout(1800);const before=await state(),sampleStart=performance.now();
+ await page.waitForTimeout(3000);const after=await state();
+ report.sample={seconds:(performance.now()-sampleStart)/1000,frames:after.frames-before.frames,settings:after.settings,triangles:after.triangles};
+ report.sample.wallFps=report.sample.frames/report.sample.seconds;
+ await mkdir('reports/screenshots',{recursive:true});await page.screenshot({path:'reports/screenshots/startup-2025.png'});
+ await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(1985));
+ check('Historic switch still loads the smaller1985 inventory',(await state()).year===1985&&(await state()).buildings<initial.buildings);
+ check('Minimap switches to the historic road network',await minimap()!==modernMap);
+ await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
+ check('Returning to2025 reproduces the initial modern minimap',await minimap()===modernMap);
+ await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2005));
+ await page.reload();await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>25,null,{timeout:90000});
+ check('Reload restores2025 after earlier era switching',(await state()).year===2025&&(await state()).switches===0);
+ await page.goto(base+'?view=plaza1985');await page.waitForSelector('#onboarding:not([hidden])',{timeout:90000});
+ check('Explicit saved1985 reference keeps its own period',(await state()).year===1985);
+ check('No runtime errors',report.errors.length===0);report.success=true;
+}catch(e){report.failure=String(e);process.exitCode=1;console.error(e);}
+finally{await browser.close();await writeFile('reports/startup-results.json',JSON.stringify(report,null,2)+'\n');}

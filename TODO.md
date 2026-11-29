@@ -2,6 +2,8 @@
 
 ## Completed in the current checkpoint
 
+- [x] Start normal visits directly in2025; synchronize minimap, HUD and photo/comment periods while preserving explicit historical reference links. Document the existing GitHub Pages publication workflow and separate persistent API settings in docs/hosting.md.
+- [x] Validate2025 startup with105 unit +4 API tests, production build,14 focused startup checks and45 full browser/atlas checks; record native Chrome environment, loading/performance samples and visual review. No public hosting resources created.
 - [x] Preserve playable character, collisions, independent mouse orbit and safe temporal relocation.
 - [x] Set walking to 4.5 m/s and running to 7 m/s; keep Walk and Run as distinct gaits.
 - [x] Make A/D turn camera and player together, retaining rear view.

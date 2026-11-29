@@ -1,6 +1,7 @@
 import { inPolygon } from '../world/math';
 import { confidenceColors } from '../world/confidence';
 import type { Building, Elevation, Point, WorldData, Year } from '../world/types';
+import { DEFAULT_YEAR } from '../world/types';
 import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt} from '../timeline/environment';
 import {isPedestrian,isUnpaved} from '../environment/surfaces';
@@ -9,7 +10,7 @@ import {sportsAt,fencesAt,spacesAt} from '../timeline/environment';
 // Canvas2D only; no map tiles, runtime API key, or backend required.
 export class MapView {
   selected:string|null=null;research=false;expanded=false;
-  year:Year=1985;
+  year:Year=DEFAULT_YEAR;
   private relief?:HTMLCanvasElement;
   private scale=1;private cx=0;private cz=0;private w=0;private h=0;
   constructor(readonly canvas:HTMLCanvasElement,readonly data:WorldData,readonly dem?:Elevation) {
