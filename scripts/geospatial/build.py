@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/generators'))
 from panel_houses import apply_panel_houses
 from historical_access import apply_historical_access
+from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
 
@@ -173,7 +174,7 @@ def main():
                 completed=attr(completed, 'inferred' if completed else 'unknown', ['osm'] if completed else []),
                 started=attr(None), demolished=attr(None), series=attr(None),
                 facade=attr('brick' if t.get('building:material') == 'brick' or completed and completed >= 2010 else 'panel', 'procedural'),
-                presence=attr('Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.', 'inferred' if completed else 'unknown', ['osm']),
+                presence=attr('Historic presence inferred from completion date where known; unknown chronology requires a separate dated observation.', 'inferred' if completed else 'unknown', ['osm'] if completed else []),
                 states=[], tags=t, background=min(distance(c),corridor_distance(c))>190)
             if scope and id not in baseline['buildingIds'] and completed is None:
                 building['observedPeriods']=[2025]
@@ -238,7 +239,7 @@ def main():
             'Woodland boundaries are dated; forest tree positions are procedural. Manually placed photographic trees have inferred coordinates/species/heights and explicit period limits, not surveyed positions.',
             'Panoramas were viewed as references, no proprietary pixels/textures/photogrammetry are integrated. Entrances have reported counts and inferred positions; older facade finishes remain uncertain.',
             'Historical road alignments use modern OSM centre lines where visually matched to the 1984 image; widths are estimates unless tagged.',
-            'Unknown-age buildings use contemporary geometry with unknown historical presence.',
+            'Unknown-age contemporary buildings are withheld from historical snapshots unless a dated positive observation supports the selected year. Withholding does not prove absence; surviving historic outlines remain approximate.',
             'Construction stages in 1985 for houses 10 and 12 are unknown; they are omitted rather than invented.',
             '2025 geometry reconstructs historical versions of surviving current OSM way IDs; already deleted ways and unmapped features are not recovered.'
         ]), buildings=buildings, roads=roads, land=land,
@@ -274,6 +275,7 @@ def main():
                     path[key] = copy.deepcopy(patch[key])
         for key in ('paths', 'objects', 'trees'):
             data['environment'][key].extend(copy.deepcopy(authored.get(key, [])))
+    apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:

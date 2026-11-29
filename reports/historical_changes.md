@@ -8,7 +8,7 @@
 | Solnechnaya 7 / 9 | Omitted | Omitted | Present | OSM start_date 2016, inferred |
 | Stone Trinity church | Absent | Absent | Present | Primary parish history: construction 2011; consecration 2017 |
 
-Total generated building inventory: {1985: 84, 2005: 94, 2025: 152}. Machine-readable inventories and footprint maps live in data/generated/<year>/.
+Total generated building inventory: {1985: 33, 2005: 45, 2025: 152}. Machine-readable inventories and footprint maps live in data/generated/<year>/.
 
 Woodland changes use separate 1985/2005 reviewed Landsat masks and dated 2025 OSM geometry, including the large multipolygon. Trees are sampled only inside the selected woodland, excluding holes, roads and active buildings. Tree ages are not reduced simply because the date is earlier. Forest tree positions, species and heights remain procedural. The separate 147 photographic tree placements are 2025-only inferences; the dated 2025 observed objects supplement the procedural background furniture and vehicles.
 

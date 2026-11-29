@@ -224,3 +224,11 @@
 - [x] Keep chronology gates, separate period surfaces/lifts, source geometry evidence, withheld cases and a generated access audit. Preserve all396 modern routes and modern cross sections.
 - [x] Pass100 unit +4 API tests, production build, deterministic regeneration/scope,19 focused browser checks and visual review of both-era approaches; record measured performance and retain earlier report appendices.
 - [ ] Establish the remaining historic network from readable dated plans/photos: all doors outside the13 reviewed addresses, forest cross-paths, northern Sirenevy and the1985 Yubileynaya connections. The2002 schematic map cannot verify all narrow paths or their historic curb heights. **Do not mark every1985/2005 road reconstructed.**
+
+## Strict historical building inventories — 2026-11-29
+
+- [x] Audit all152 contemporary building records across1985/2005/2025; remove automatic historical presence for unknown-age baseline objects. Retain separately evidenced undated historical structures without fabricating construction years.
+- [x] Attribute RAN hospital commissioning1995 from a first-person construction account and corroborating directory; retain only in2005/2025. Preserve existing residential dates, School1/bookshop/baths observations and the explicit Glinka omission.
+- [x] Separate dated presencePeriods from completion dates, raw mapping and geometry. Generate456 per-era decisions and a152-row source-linked CSV; keep modern geometry/materials and72/87 historical routes unchanged. Snapshots33/45/152.
+- [x] Pass105 unit +4 API tests, build, deterministic generation/scope and27 Chrome/atlas checks; inspect hospital comparison screenshots and record the native Chrome environment/performance.
+- [ ] Recover address/outline-specific dated evidence for the withheld garages, minor shops/utilities, campus wings and historic additions; restore only individually identified objects. Institution founding years, business registration and schematic-map omissions are not sufficient. See reports/historical_buildings_review.md and building_chronology_audit.csv.

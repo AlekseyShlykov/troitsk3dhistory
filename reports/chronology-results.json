@@ -1,0 +1,813 @@
+{
+  "date": "2026-11-29T11:05:29.348Z",
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "platform": "darwin",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "diagnostics": {
+      "renderer": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "memory": 579478460
+    }
+  },
+  "checks": [
+    "1985 rendered building inventory agrees with the full audit",
+    "1985 has no colliders for excluded buildings",
+    "1985 retains dated bookshop, library and school",
+    "1985 removes unknown-age garages, shops and utility volumes",
+    "1985 keeps modern residential quarter and Glinka school absent",
+    "1985 hospital uses its attributed1995 chronology",
+    "1985 tower chronology is preserved",
+    "1985 solnechnaya stays free and grounded",
+    "1985 hospital stays free and grounded",
+    "2005 rendered building inventory agrees with the full audit",
+    "2005 has no colliders for excluded buildings",
+    "2005 retains dated bookshop, library and school",
+    "2005 removes unknown-age garages, shops and utility volumes",
+    "2005 keeps modern residential quarter and Glinka school absent",
+    "2005 hospital uses its attributed1995 chronology",
+    "2005 tower chronology is preserved",
+    "2005 solnechnaya stays free and grounded",
+    "2005 hospital stays free and grounded",
+    "2025 rendered building inventory agrees with the full audit",
+    "2025 has no colliders for excluded buildings",
+    "2025 keeps all contemporary unknown-age volumes",
+    "2025 solnechnaya stays free and grounded",
+    "2025 hospital stays free and grounded",
+    "Research atlas agrees for1985",
+    "Research atlas agrees for2005",
+    "Research atlas agrees for2025",
+    "No runtime errors"
+  ],
+  "views": [
+    {
+      "year": 1985,
+      "name": "solnechnaya",
+      "wallFps": 59.99493364993394,
+      "state": {
+        "ready": true,
+        "year": 1985,
+        "position": [
+          -19.303,
+          26.015
+        ],
+        "y": 0.07205920000000296,
+        "heading": -0.28,
+        "speed": 0,
+        "grounded": true,
+        "animation": {
+          "state": "idle",
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0
+          },
+          "idleFrame": 77.2580095374584,
+          "walkFrame": 0,
+          "runFrame": 0
+        },
+        "riding": false,
+        "bike": {
+          "visible": false,
+          "speedKmh": 75.60000000000001,
+          "phase": 0,
+          "wheelAngle": 0,
+          "joints": {
+            "L": {
+              "UpperLeg": [
+                -0.10960233051224577,
+                0.7689983397722244,
+                0.039452521641635485
+              ],
+              "LowerLeg": [
+                -0.12435414178031579,
+                0.4713287502527237,
+                0.07077289018752708
+              ],
+              "Foot": [
+                -0.11029913521747403,
+                0.018393009901046753,
+                -0.01395420628489319
+              ],
+              "Palm": [
+                -0.22023108564786753,
+                0.8174742609262466,
+                0.08945947549710809
+              ]
+            },
+            "R": {
+              "UpperLeg": [
+                0.1144436158359099,
+                0.7689982205629349,
+                0.039452503615791557
+              ],
+              "LowerLeg": [
+                0.13146608592717257,
+                0.4710274487733841,
+                0.07990464601147096
+              ],
+              "Foot": [
+                0.11374864419838104,
+                0.018393009901046753,
+                -0.013954751417315947
+              ],
+              "Palm": [
+                0.23506871841055954,
+                0.8324764519929886,
+                0.07214871125535183
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "roads": 72,
+          "footways": 49,
+          "forests": 5
+        },
+        "elevation": 199.4580592,
+        "runToggled": false,
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.08,
+          "desired": 6,
+          "actual": 6,
+          "obstruction": null
+        },
+        "buildings": 33,
+        "meshes": 453,
+        "materials": 130,
+        "textures": 81,
+        "activeMeshes": 176,
+        "triangles": 2088877,
+        "drawCalls": 538,
+        "fps": 60.00000000000006,
+        "frames": 316,
+        "elapsed": 5.495199999988079,
+        "switches": 0,
+        "switchMs": 0,
+        "generationMs": 1755.4000000059605,
+        "character": {
+          "skeletons": 1,
+          "bones": 31,
+          "skinnedMeshes": 6
+        },
+        "settings": {
+          "sensitivity": 1,
+          "distance": 4.8,
+          "quality": "medium",
+          "renderDistance": 500,
+          "shadows": true,
+          "vegetation": 0.6,
+          "volume": 0.35
+        },
+        "free": true,
+        "mapExpanded": false,
+        "research": false
+      }
+    },
+    {
+      "year": 1985,
+      "name": "hospital",
+      "wallFps": 59.65752448666789,
+      "state": {
+        "ready": true,
+        "year": 1985,
+        "position": [
+          -75,
+          450
+        ],
+        "y": -5.462999999999989,
+        "heading": -0.28,
+        "speed": 0,
+        "grounded": true,
+        "animation": {
+          "state": "idle",
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0
+          },
+          "idleFrame": 147.3160190731287,
+          "walkFrame": 0,
+          "runFrame": 0
+        },
+        "riding": false,
+        "bike": {
+          "visible": false,
+          "speedKmh": 75.60000000000001,
+          "phase": 0,
+          "wheelAngle": 0,
+          "joints": {
+            "L": {
+              "UpperLeg": [
+                -0.10959305684536957,
+                0.7704625129699707,
+                0.03945816902501065
+              ],
+              "LowerLeg": [
+                -0.12469808946389094,
+                0.472015380859375,
+                0.061965107335026914
+              ],
+              "Foot": [
+                -0.11030221313922084,
+                0.018393516540527344,
+                -0.013970807461873846
+              ],
+              "Palm": [
+                -0.22669960227722186,
+                0.8204517364501953,
+                0.09672605901710085
+              ]
+            },
+            "R": {
+              "UpperLeg": [
+                0.11445027758054493,
+                0.7704625129699707,
+                0.039462871347723194
+              ],
+              "LowerLeg": [
+                0.13166691469814396,
+                0.47164344787597656,
+                0.072998281469836
+              ],
+              "Foot": [
+                0.1137484535574913,
+                0.018393516540527344,
+                -0.013968213565476617
+              ],
+              "Palm": [
+                0.23275628177907492,
+                0.8331069946289062,
+                0.06018776155383421
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "roads": 72,
+          "footways": 49,
+          "forests": 5
+        },
+        "elevation": 193.978,
+        "runToggled": false,
+        "camera": {
+          "yaw": 0.7,
+          "pitch": 0.08,
+          "desired": 6,
+          "actual": 5.999999999999984,
+          "obstruction": null
+        },
+        "buildings": 33,
+        "meshes": 453,
+        "materials": 130,
+        "textures": 81,
+        "activeMeshes": 91,
+        "triangles": 2088877,
+        "drawCalls": 431,
+        "fps": 59.94005994006,
+        "frames": 618,
+        "elapsed": 10.561799999982115,
+        "switches": 0,
+        "switchMs": 0,
+        "generationMs": 1755.4000000059605,
+        "character": {
+          "skeletons": 1,
+          "bones": 31,
+          "skinnedMeshes": 6
+        },
+        "settings": {
+          "sensitivity": 1,
+          "distance": 4.8,
+          "quality": "medium",
+          "renderDistance": 500,
+          "shadows": true,
+          "vegetation": 0.6,
+          "volume": 0.35
+        },
+        "free": true,
+        "mapExpanded": false,
+        "research": false
+      }
+    },
+    {
+      "year": 2005,
+      "name": "solnechnaya",
+      "wallFps": 57.321821910717496,
+      "state": {
+        "ready": true,
+        "year": 2005,
+        "position": [
+          -19.303,
+          26.015
+        ],
+        "y": 0.052059200000002956,
+        "heading": -0.28,
+        "speed": 0,
+        "grounded": true,
+        "animation": {
+          "state": "idle",
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0
+          },
+          "idleFrame": 128.8820381462574,
+          "walkFrame": 0,
+          "runFrame": 0
+        },
+        "riding": false,
+        "bike": {
+          "visible": false,
+          "speedKmh": 75.60000000000001,
+          "phase": 0,
+          "wheelAngle": 0,
+          "joints": {
+            "L": {
+              "UpperLeg": [
+                -0.10960233051224577,
+                0.7708494998514652,
+                0.039452521641635485
+              ],
+              "LowerLeg": [
+                -0.12474967391500513,
+                0.4723191000521183,
+                0.060804658583890614
+              ],
+              "Foot": [
+                -0.11029913521747403,
+                0.01839301362633705,
+                -0.01395420628489319
+              ],
+              "Palm": [
+                -0.22542517754027358,
+                0.8207255937159061,
+                0.09682957669804182
+              ]
+            },
+            "R": {
+              "UpperLeg": [
+                0.1144436158359099,
+                0.7708493806421757,
+                0.039452503615791557
+              ],
+              "LowerLeg": [
+                0.13167624647286402,
+                0.4719316102564335,
+                0.07207038056856163
+              ],
+              "Foot": [
+                0.11374864419838104,
+                0.01839301362633705,
+                -0.013954751417315947
+              ],
+              "Palm": [
+                0.23298348151763548,
+                0.8335035778582096,
+                0.059810465374312116
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "roads": 87,
+          "footways": 55,
+          "forests": 5
+        },
+        "elevation": 199.4580592,
+        "runToggled": false,
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.08,
+          "desired": 6,
+          "actual": 6,
+          "obstruction": null
+        },
+        "buildings": 45,
+        "meshes": 517,
+        "materials": 147,
+        "textures": 98,
+        "activeMeshes": 218,
+        "triangles": 1960594,
+        "drawCalls": 239,
+        "fps": 57.63688760806928,
+        "frames": 921,
+        "elapsed": 15.978299999982116,
+        "switches": 1,
+        "switchMs": 2518.7999999821186,
+        "generationMs": 2343.9000000059605,
+        "character": {
+          "skeletons": 1,
+          "bones": 31,
+          "skinnedMeshes": 6
+        },
+        "settings": {
+          "sensitivity": 1,
+          "distance": 4.8,
+          "quality": "medium",
+          "renderDistance": 500,
+          "shadows": true,
+          "vegetation": 0.6,
+          "volume": 0.35
+        },
+        "free": true,
+        "mapExpanded": false,
+        "research": false
+      }
+    },
+    {
+      "year": 2005,
+      "name": "hospital",
+      "wallFps": 56.040041741236095,
+      "state": {
+        "ready": true,
+        "year": 2005,
+        "position": [
+          -75,
+          450
+        ],
+        "y": -5.462999999999989,
+        "heading": -0.28,
+        "speed": 0,
+        "grounded": true,
+        "animation": {
+          "state": "idle",
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0
+          },
+          "idleFrame": 201.29804768443114,
+          "walkFrame": 0,
+          "runFrame": 0
+        },
+        "riding": false,
+        "bike": {
+          "visible": false,
+          "speedKmh": 75.60000000000001,
+          "phase": 0,
+          "wheelAngle": 0,
+          "joints": {
+            "L": {
+              "UpperLeg": [
+                -0.10959305684536957,
+                0.7670412063598633,
+                0.03945816902501065
+              ],
+              "LowerLeg": [
+                -0.12414085925593099,
+                0.4699530601501465,
+                0.07596726073779791
+              ],
+              "Foot": [
+                -0.11030221313922084,
+                0.018393516540527344,
+                -0.013970807461873846
+              ],
+              "Palm": [
+                -0.21997273791203042,
+                0.81494140625,
+                0.08494790810232189
+              ]
+            },
+            "R": {
+              "UpperLeg": [
+                0.11445027758054493,
+                0.7670412063598633,
+                0.039462871347723194
+              ],
+              "LowerLeg": [
+                0.13134231980438926,
+                0.46977663040161133,
+                0.08487244012803785
+              ],
+              "Foot": [
+                0.1137484535574913,
+                0.018393516540527344,
+                -0.013968213565476617
+              ],
+              "Palm": [
+                0.2352140222037633,
+                0.8313932418823242,
+                0.08066110021013628
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "roads": 87,
+          "footways": 55,
+          "forests": 5
+        },
+        "elevation": 193.978,
+        "runToggled": false,
+        "camera": {
+          "yaw": 0.7,
+          "pitch": 0.08,
+          "desired": 6,
+          "actual": 5.999999999999984,
+          "obstruction": null
+        },
+        "buildings": 45,
+        "meshes": 517,
+        "materials": 147,
+        "textures": 98,
+        "activeMeshes": 113,
+        "triangles": 1960594,
+        "drawCalls": 511,
+        "fps": 60.01200239976469,
+        "frames": 1210,
+        "elapsed": 20.947199999928422,
+        "switches": 1,
+        "switchMs": 2518.7999999821186,
+        "generationMs": 2343.9000000059605,
+        "character": {
+          "skeletons": 1,
+          "bones": 31,
+          "skinnedMeshes": 6
+        },
+        "settings": {
+          "sensitivity": 1,
+          "distance": 4.8,
+          "quality": "medium",
+          "renderDistance": 500,
+          "shadows": true,
+          "vegetation": 0.6,
+          "volume": 0.35
+        },
+        "free": true,
+        "mapExpanded": false,
+        "research": false
+      }
+    },
+    {
+      "year": 2025,
+      "name": "solnechnaya",
+      "wallFps": 28.139466916103007,
+      "state": {
+        "ready": true,
+        "year": 2025,
+        "position": [
+          -19.303,
+          26.015
+        ],
+        "y": 0.07205920000000832,
+        "heading": -0.28,
+        "speed": 0,
+        "grounded": true,
+        "animation": {
+          "state": "idle",
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0
+          },
+          "idleFrame": 55.302085829973294,
+          "walkFrame": 0,
+          "runFrame": 0
+        },
+        "riding": false,
+        "bike": {
+          "visible": false,
+          "speedKmh": 75.60000000000001,
+          "phase": 0,
+          "wheelAngle": 0,
+          "joints": {
+            "L": {
+              "UpperLeg": [
+                -0.10960233051224577,
+                0.7666553407907486,
+                0.039452521641635485
+              ],
+              "LowerLeg": [
+                -0.12411756977417099,
+                0.46968670189380646,
+                0.07693067694600586
+              ],
+              "Foot": [
+                -0.11029913521747403,
+                0.018393009901046753,
+                -0.01395420628489319
+              ],
+              "Palm": [
+                -0.22024570653223918,
+                0.8144605904817581,
+                0.08394241274692149
+              ]
+            },
+            "R": {
+              "UpperLeg": [
+                0.1144436158359099,
+                0.766655221581459,
+                0.039452503615791557
+              ],
+              "LowerLeg": [
+                0.13130894149281858,
+                0.46953393518924713,
+                0.08579062758229838
+              ],
+              "Foot": [
+                0.11374864419838104,
+                0.018393009901046753,
+                -0.013954751417315947
+              ],
+              "Palm": [
+                0.23531554273625943,
+                0.830976739525795,
+                0.08032986682962928
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "roads": 396,
+          "footways": 231,
+          "forests": 9
+        },
+        "elevation": 199.4580592,
+        "runToggled": false,
+        "camera": {
+          "yaw": 0,
+          "pitch": 0.08,
+          "desired": 6,
+          "actual": 6,
+          "obstruction": null
+        },
+        "buildings": 152,
+        "meshes": 1341,
+        "materials": 382,
+        "textures": 272,
+        "activeMeshes": 522,
+        "triangles": 4411469,
+        "drawCalls": 596,
+        "fps": 28.96032435546639,
+        "frames": 1372,
+        "elapsed": 26.258999999999975,
+        "switches": 2,
+        "switchMs": 8565.40000000596,
+        "generationMs": 8379.600000023842,
+        "character": {
+          "skeletons": 1,
+          "bones": 31,
+          "skinnedMeshes": 6
+        },
+        "settings": {
+          "sensitivity": 1,
+          "distance": 4.8,
+          "quality": "medium",
+          "renderDistance": 500,
+          "shadows": true,
+          "vegetation": 0.6,
+          "volume": 0.35
+        },
+        "free": true,
+        "mapExpanded": false,
+        "research": false
+      }
+    },
+    {
+      "year": 2025,
+      "name": "hospital",
+      "wallFps": 26.137638050509445,
+      "state": {
+        "ready": true,
+        "year": 2025,
+        "position": [
+          -75,
+          450
+        ],
+        "y": -5.462999999999989,
+        "heading": -0.28,
+        "speed": 0,
+        "grounded": true,
+        "animation": {
+          "state": "idle",
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0
+          },
+          "idleFrame": 142.17809536814684,
+          "walkFrame": 0,
+          "runFrame": 0
+        },
+        "riding": false,
+        "bike": {
+          "visible": false,
+          "speedKmh": 75.60000000000001,
+          "phase": 0,
+          "wheelAngle": 0,
+          "joints": {
+            "L": {
+              "UpperLeg": [
+                -0.10959305684536957,
+                0.7705702781677246,
+                0.03945816902501065
+              ],
+              "LowerLeg": [
+                -0.12470910380852729,
+                0.47209978103637695,
+                0.06165073223996842
+              ],
+              "Foot": [
+                -0.11030221313922084,
+                0.018393516540527344,
+                -0.013970807461873846
+              ],
+              "Palm": [
+                -0.22740460170825827,
+                0.8206543922424316,
+                0.09689703043386544
+              ]
+            },
+            "R": {
+              "UpperLeg": [
+                0.11445027758054493,
+                0.7705702781677246,
+                0.039462871347723194
+              ],
+              "LowerLeg": [
+                0.13167276776403014,
+                0.4717235565185547,
+                0.07274256454115857
+              ],
+              "Foot": [
+                0.1137484535574913,
+                0.018393516540527344,
+                -0.013968213565476617
+              ],
+              "Palm": [
+                0.23293993444258376,
+                0.833216667175293,
+                0.059722146419744604
+              ]
+            }
+          }
+        },
+        "coverage": {
+          "roads": 396,
+          "footways": 231,
+          "forests": 9
+        },
+        "elevation": 193.978,
+        "runToggled": false,
+        "camera": {
+          "yaw": 0.7,
+          "pitch": 0.08,
+          "desired": 6,
+          "actual": 5.999999999999984,
+          "obstruction": null
+        },
+        "buildings": 152,
+        "meshes": 1341,
+        "materials": 382,
+        "textures": 272,
+        "activeMeshes": 280,
+        "triangles": 4411469,
+        "drawCalls": 275,
+        "fps": 34.54231433506082,
+        "frames": 1526,
+        "elapsed": 31.04559999999401,
+        "switches": 2,
+        "switchMs": 8565.40000000596,
+        "generationMs": 8379.600000023842,
+        "character": {
+          "skeletons": 1,
+          "bones": 31,
+          "skinnedMeshes": 6
+        },
+        "settings": {
+          "sensitivity": 1,
+          "distance": 4.8,
+          "quality": "medium",
+          "renderDistance": 500,
+          "shadows": true,
+          "vegetation": 0.6,
+          "volume": 0.35
+        },
+        "free": true,
+        "mapExpanded": false,
+        "research": false
+      }
+    }
+  ],
+  "errors": [],
+  "success": true
+}

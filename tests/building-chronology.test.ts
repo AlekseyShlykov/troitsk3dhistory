@@ -1,0 +1,55 @@
+import {describe,it,expect} from 'vitest';
+import raw from '../public/data/world.json';
+import audit from '../data/processed/historical/building-presence-audit.json';
+import oldInventory from '../data/generated/1985/inventory.json';
+import middleInventory from '../data/generated/2005/inventory.json';
+import {stageAt,snapshot} from '../src/timeline/snapshot';
+import type {Building,WorldData} from '../src/world/types';
+const data=raw as unknown as WorldData;
+const get=(id:number)=>data.buildings.find(b=>b.osmId===id)!;
+const unknown=():Building=>({...data.buildings[0],observedPeriods:undefined,presencePeriods:undefined,
+ completed:{value:null,confidence:'unknown',evidence:[]},started:{value:null,confidence:'unknown',evidence:[]},
+ demolished:{value:null,confidence:'unknown',evidence:[]},states:[]});
+describe('positive historical building presence',()=>{
+ it('agrees between the runtime, Python audit and exported inventories for all buildings',()=>{
+  expect(audit.rows).toHaveLength(data.buildings.length*3);
+  for(const row of audit.rows)expect(stageAt(data.buildings.find(b=>b.id===row.id)!,row.year),row.id+' '+row.year).toBe(row.stage);
+  for(const [year,inventory] of [[1985,oldInventory],[2005,middleInventory]] as const)
+   expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
+  expect(snapshot(data,1985)).toHaveLength(33);expect(snapshot(data,2005)).toHaveLength(45);
+  expect(snapshot(data,2025)).toHaveLength(152);
+ });
+ it('does not turn missing dates or a bare era allowlist into historical existence',()=>{
+  const b=unknown();
+  expect(stageAt(b,1985)).toBe('absent');expect(stageAt(b,2005)).toBe('absent');expect(stageAt(b,2025)).toBe('complete');
+  b.observedPeriods=[1985,2005,2025];expect(stageAt(b,1985)).toBe('absent');
+  b.completed={value:1970,confidence:'unknown',evidence:['osm']};expect(stageAt(b,1985)).toBe('absent');
+  b.completed={value:1970,confidence:'verified',evidence:[]};expect(stageAt(b,1985)).toBe('absent');
+ });
+ it('retains dated sightings without inventing a completion date or ignoring explicit exclusions',()=>{
+  const b=unknown();b.presencePeriods=[{year:2005,confidence:'inferred',evidence:['dated-photo']}];
+  expect(stageAt(b,1985)).toBe('absent');expect(stageAt(b,2005)).toBe('complete');expect(b.completed.value).toBeNull();
+  b.presencePeriods[0].confidence='unknown';expect(stageAt(b,2005)).toBe('absent');
+  b.states=[{from:1984,to:2005,stage:'complete',confidence:'inferred',evidence:['dated-plan']}];
+  expect(stageAt(b,1985)).toBe('complete');b.observedPeriods=[2025];expect(stageAt(b,1985)).toBe('absent');
+  b.observedPeriods=undefined;b.states[0].evidence=[];expect(stageAt(b,1985)).toBe('absent');
+ });
+ it('uses the upper date bound and includes the reported completion year',()=>{
+  const b=unknown();b.completed={value:{earliest:1984,latest:1986},confidence:'inferred',evidence:['passport']};
+  expect(stageAt(b,1985)).toBe('absent');expect(stageAt(b,1986)).toBe('complete');
+  for(const [id,year] of [[44104640,1985],[41902198,1985],[47450705,2005]] as const)expect(stageAt(get(id),year)).toBe('complete');
+ });
+ it('keeps supported civic buildings and removes unconfirmed contemporary volumes from old scenes',()=>{
+  expect(get(47450739).completed.value).toBe(1995);
+  expect(stageAt(get(47450739),1985)).toBe('absent');expect(stageAt(get(47450739),2005)).toBe('complete');
+  for(const id of [41902202,41902204,44104678])for(const year of [1985,2005])expect(stageAt(get(id),year)).toBe('complete');
+  expect(stageAt(get(144276426),1985)).toBe('absent');expect(stageAt(get(144276426),2005)).toBe('complete');
+  expect(stageAt(get(258625152),1985)).toBe('absent');expect(stageAt(get(258625152),2005)).toBe('complete');
+  for(const id of [44104601,44104626,503207700,1139282793,1139282794,161888574,161888576]){
+   for(const year of [1985,2005])expect(stageAt(get(id),year),id+' '+year).toBe('absent');
+   expect(stageAt(get(id),2025)).toBe('complete');expect(get(id).completed.value).toBeNull();
+  }
+  for(const id of [44104622,44104623,44104627,44104628,44104629,44104643])expect(stageAt(get(id),1985)).toBe('absent');
+  expect(stageAt(get(138973020),2005)).toBe('absent');
+ });
+});

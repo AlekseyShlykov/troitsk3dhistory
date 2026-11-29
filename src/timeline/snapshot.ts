@@ -13,13 +13,20 @@ export function stageAt(building: Building, year: number): 'absent' | 'construct
   const demolished=dateBounds(building.demolished.value);
   if(demolished && year>=demolished[1]) return 'absent';
   const state=building.states.find(s=>year>=s.from && (s.to===undefined||year<=s.to));
-  if(state?.stage==='demolished') return 'absent';
-  if(state?.stage==='construction') return 'construction';
-  if(state?.stage==='complete') return 'complete';
+  const supported=(a:{confidence:string;evidence:string[]}|undefined)=>!!a&&['verified','inferred'].includes(a.confidence)&&a.evidence.length>0;
+  if(year>=2025||supported(state)) {
+    if(state?.stage==='demolished') return 'absent';
+    if(state?.stage==='construction') return 'construction';
+    if(state?.stage==='complete') return 'complete';
+  }
   const completed=dateBounds(building.completed.value);
+  const observed=building.presencePeriods?.some(p=>p.year===year&&supported(p));
+  // Today's OSM outline, an organisation's founding date or an allowlist alone
+  // cannot establish that this particular building already existed.
+  if(year<2025&&!(completed&&supported(building.completed))&&!observed)return 'absent';
   if(completed && year<completed[1]) {
     const start=dateBounds(building.started.value);
-    return start&&year>=start[0] ? 'construction' : 'absent';
+    return start&&year>=start[0]&&(year>=2025||supported(building.started)) ? 'construction' : 'absent';
   }
   return 'complete';
 }

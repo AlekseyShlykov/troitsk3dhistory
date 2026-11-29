@@ -38,7 +38,7 @@ async function start(){
   function choose(b:Building){
     selected=b;map.selected=b.id;$('#selected-title').textContent=b.name??b.address;
     $('#selected-info').innerHTML=buildingHTML(b,data.evidence,year)+`<button id="export-override" class="subtle-button">Export editable override</button><p class="note">Merge this record into data/overrides/buildings.json, then run npm run data:build. Overrides survive future collection.</p>`;
-    $('#export-override').onclick=()=>download({buildings:{[b.id]:{completed:b.completed,started:b.started,demolished:b.demolished,floors:b.floors,height:b.height,series:b.series,facade:b.facade,entrances:b.entrances,stairwells:b.stairwells,entranceDesign:b.entranceDesign,appearance:b.appearance,verticalProfile:b.verticalProfile,lowRise:b.lowRise,facadeWindows:b.facadeWindows,wallFinishes:b.wallFinishes,observedPeriods:b.observedPeriods,states:b.states}}},b.id+'-override.json');
+    $('#export-override').onclick=()=>download({buildings:{[b.id]:{completed:b.completed,started:b.started,demolished:b.demolished,floors:b.floors,height:b.height,series:b.series,facade:b.facade,entrances:b.entrances,stairwells:b.stairwells,entranceDesign:b.entranceDesign,appearance:b.appearance,verticalProfile:b.verticalProfile,lowRise:b.lowRise,facadeWindows:b.facadeWindows,wallFinishes:b.wallFinishes,observedPeriods:b.observedPeriods,presencePeriods:b.presencePeriods,states:b.states}}},b.id+'-override.json');
     draw();
   }
   function draw(){map.year=year;map.draw(snapshot(data,year),null,0,true);}

@@ -25,7 +25,7 @@
       "Woodland boundaries are dated; forest tree positions are procedural. Manually placed photographic trees have inferred coordinates/species/heights and explicit period limits, not surveyed positions.",
       "Panoramas were viewed as references, no proprietary pixels/textures/photogrammetry are integrated. Entrances have reported counts and inferred positions; older facade finishes remain uncertain.",
       "Historical road alignments use modern OSM centre lines where visually matched to the 1984 image; widths are estimates unless tagged.",
-      "Unknown-age buildings use contemporary geometry with unknown historical presence.",
+      "Unknown-age contemporary buildings are withheld from historical snapshots unless a dated positive observation supports the selected year. Withholding does not prove absence; surviving historic outlines remain approximate.",
       "Construction stages in 1985 for houses 10 and 12 are unknown; they are omitted rather than invented.",
       "2025 geometry reconstructs historical versions of surviving current OSM way IDs; already deleted ways and unmapped features are not recovered."
     ],
@@ -381,10 +381,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58762"
         ]
       },
       "states": [],
@@ -936,10 +936,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58766"
         ]
       },
       "states": [],
@@ -1145,10 +1145,10 @@
         "note": "Public 2025 panorama at 37.295562,55.469639 facing 90° clearly shows two storeys of the orange-brick Sirenevy 7 retail volume, rather than the old five-storey fallback. Overall 7.3 m height estimated."
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-        "confidence": "unknown",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+        "confidence": "inferred",
         "evidence": [
-          "osm"
+          "detskiymir-architecture-1988"
         ]
       },
       "states": [],
@@ -1439,7 +1439,25 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        }
+      ]
     },
     {
       "id": "osm-way-41902204",
@@ -1626,7 +1644,25 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        }
+      ]
     },
     {
       "id": "osm-way-44104601",
@@ -1694,11 +1730,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -1785,11 +1819,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -1876,11 +1908,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -1967,11 +1997,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -2060,11 +2088,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -2151,11 +2177,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -2248,11 +2272,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -2345,10 +2367,13 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "municipal-2008",
+          "mos-repairs",
+          "osm",
+          "mos-primary-years-2024"
         ]
       },
       "states": [],
@@ -2875,11 +2900,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -2966,11 +2989,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -3057,11 +3078,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -3148,11 +3167,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -3243,11 +3260,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -3342,11 +3357,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -3438,10 +3451,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58760"
         ]
       },
       "states": [],
@@ -3689,10 +3702,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58763"
         ]
       },
       "states": [],
@@ -4658,7 +4671,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -5326,11 +5339,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -5398,11 +5409,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -5536,11 +5545,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -5639,9 +5646,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
+          "municipal-2013",
           "osm"
         ]
       },
@@ -5916,9 +5924,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
+          "municipal-2013",
           "osm"
         ]
       },
@@ -6174,7 +6183,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -6776,11 +6785,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -6890,10 +6897,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58770"
         ]
       },
       "states": [],
@@ -7095,10 +7102,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58767"
         ]
       },
       "states": [],
@@ -7300,10 +7307,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58757"
         ]
       },
       "states": [],
@@ -7547,11 +7554,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -7631,11 +7636,9 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -7791,10 +7794,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58749"
         ]
       },
       "states": [],
@@ -8393,10 +8396,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58748"
         ]
       },
       "states": [],
@@ -9008,10 +9011,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58747"
         ]
       },
       "states": [],
@@ -9622,10 +9625,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58769"
         ]
       },
       "states": [],
@@ -10136,10 +10139,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58765"
         ]
       },
       "states": [],
@@ -10679,10 +10682,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58750"
         ]
       },
       "states": [],
@@ -11395,10 +11398,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58764"
         ]
       },
       "states": [],
@@ -11600,10 +11603,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58759"
         ]
       },
       "states": [],
@@ -11789,10 +11792,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58761"
         ]
       },
       "states": [],
@@ -12107,10 +12110,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-october-47450705"
         ]
       },
       "states": [],
@@ -12321,11 +12324,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -12450,9 +12451,13 @@
         "evidence": []
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 1995,
+        "confidence": "inferred",
+        "evidence": [
+          "hospital-commissioning-testimony",
+          "hospital-commissioning-directory"
+        ],
+        "note": "First-person account by construction coordinator Tatiana Nikulina explicitly describes the1995 commissioning dispute and subsequent opening of the RAN hospital. Not the EGRUL registration date. Exact wing-by-wing completion and1985 construction stage unknown. Secondary directory independently reports commissioning1995; no original occupancy permit inspected."
       },
       "started": {
         "value": null,
@@ -12475,10 +12480,11 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-        "confidence": "unknown",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+        "confidence": "inferred",
         "evidence": [
-          "osm"
+          "hospital-commissioning-testimony",
+          "hospital-commissioning-directory"
         ]
       },
       "states": [],
@@ -12555,11 +12561,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -12848,10 +12852,13 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "municipal-2013",
+          "mos-repairs",
+          "osm",
+          "mos-primary-years-2024"
         ]
       },
       "states": [],
@@ -13368,10 +13375,11 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "osm",
+          "mos-primary-years-2017"
         ]
       },
       "states": [],
@@ -14059,11 +14067,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -14187,10 +14193,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58768"
         ]
       },
       "states": [],
@@ -14452,11 +14458,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -14887,11 +14891,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -15461,11 +15463,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -15558,11 +15558,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -15643,11 +15641,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -15732,11 +15728,9 @@
         "note": "Observed orange brick piers and pale fascia; hidden faces remain simplified."
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -15920,11 +15914,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -15999,11 +15991,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -16074,11 +16064,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -16150,11 +16138,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -16228,11 +16214,9 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -16350,7 +16334,17 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Curved glazed south hall at Sirenevy1A, NOT northern library41902204. Red mullions, pale sides/green bands and shallow roof arch observed. Metric bow/rise and hidden rear are inferred; modern vault limited to2025."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-hall-1996"
+          ],
+          "note": "The south civic hall is present in the dated15October1996 photograph. Current footprint correspondence is inferred; modern curved glazing remains2025-only. No evidence for1985 assigned."
+        }
+      ]
     },
     {
       "id": "osm-way-447227123",
@@ -16449,10 +16443,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -16615,11 +16609,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -16750,7 +16742,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -16892,7 +16884,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -17089,7 +17081,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -17268,7 +17260,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -17453,10 +17445,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -17649,7 +17641,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -17812,7 +17804,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -17987,7 +17979,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -18118,7 +18110,7 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
           "osm"
@@ -18268,10 +18260,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -18437,10 +18429,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -18606,10 +18598,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -18773,10 +18765,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -18932,10 +18924,10 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "aks-passports-2026"
         ]
       },
       "states": [],
@@ -19078,11 +19070,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -19229,10 +19219,11 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
-        "confidence": "unknown",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+        "confidence": "inferred",
         "evidence": [
-          "osm"
+          "church",
+          "church-review-2022"
         ]
       },
       "states": [],
@@ -19488,11 +19479,9 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -19667,11 +19656,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -19865,11 +19852,9 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -20016,11 +20001,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -20092,11 +20075,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -20891,11 +20872,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -20968,11 +20947,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -21246,11 +21223,9 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -21400,11 +21375,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -21491,11 +21464,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -21563,11 +21534,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -21639,11 +21608,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -21714,11 +21681,9 @@
         "evidence": []
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "unknown",
-        "evidence": [
-          "osm"
-        ]
+        "evidence": []
       },
       "states": [],
       "tags": {
@@ -22330,10 +22295,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58755"
         ]
       },
       "states": [],
@@ -22769,10 +22734,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58754"
         ]
       },
       "states": [],
@@ -22947,10 +22912,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58756"
         ]
       },
       "states": [],
@@ -23726,10 +23691,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-october-144481259"
         ]
       },
       "states": [],
@@ -24997,10 +24962,10 @@
         ]
       },
       "presence": {
-        "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
+        "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "operator-passport-58771"
         ]
       },
       "states": [],
@@ -31993,7 +31958,25 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-school1-1984"
+          ],
+          "note": "School1 photographed1September1984; continuity to2005 and current outline are inferred, without dating every later wing."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-school1-1984"
+          ],
+          "note": "School1 photographed1September1984; continuity to2005 and current outline are inferred, without dating every later wing."
+        }
+      ]
     },
     {
       "id": "osm-way-47943446",
@@ -32418,7 +32401,17 @@
           "yubileynaya-panorama-2025",
           "troitsk-baths-operator"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-baths-1999"
+          ],
+          "note": "Dated1999–2000 rear photograph establishes the baths before2005. Construction year and1985 presence unresolved."
+        }
+      ]
     },
     {
       "id": "osm-way-144324767",
@@ -65767,6 +65760,56 @@
       "status": "reviewed",
       "accessed": "2026-11-29",
       "notes": "Not a dated historical observation. Explicitly permitted approximation for 1985/2005 access to surviving, dated houses. Does not verify historical paving, kerbs or all local roads."
+    },
+    {
+      "id": "hospital-commissioning-testimony",
+      "title": "Tatiana Nikulina: first-person construction / RAN hospital commissioning account",
+      "url": "https://ktogorod.ru/view-nikulina",
+      "kind": "historical-building-observation",
+      "license": "Attributed reference facts only; no source imagery redistributed",
+      "status": "reviewed",
+      "accessed": "2026-11-29",
+      "notes": "Full interview read. Describes contested commissioning in1995 and subsequent opening. Main-building date inferred from testimony; not a business-registration date. No dates assigned to mortuary or other wings."
+    },
+    {
+      "id": "pastvu-school1-1984",
+      "title": "School1,1September1984: attributed archive card",
+      "url": "https://pastvu.com/p/1411216",
+      "kind": "historical-building-observation",
+      "license": "Attributed reference facts only; no source imagery redistributed",
+      "status": "reviewed",
+      "accessed": "2026-11-29",
+      "notes": "Existing card and displayed preview reviewed in the2026-11-28 archive pass. Positive school presence; exact construction date/current wing outlines unresolved."
+    },
+    {
+      "id": "pastvu-baths-1999",
+      "title": "Town baths: rear facade1999–2000",
+      "url": "https://pastvu.com/p/2232814",
+      "kind": "historical-building-observation",
+      "license": "Attributed reference facts only; no source imagery redistributed",
+      "status": "reviewed",
+      "accessed": "2026-11-29",
+      "notes": "Existing card and displayed preview reviewed in the2026-11-28 archive pass. Positive pre2005 presence; not evidence for1985."
+    },
+    {
+      "id": "pastvu-hall-1996",
+      "title": "South civic hall15October1996",
+      "url": "https://pastvu.com/p/1652972",
+      "kind": "historical-building-observation",
+      "license": "Attributed reference facts only; no source imagery redistributed",
+      "status": "reviewed",
+      "accessed": "2026-11-29",
+      "notes": "Existing card/preview reviewed in the2026-11-28 archive pass; publication TrV45(253),18October1996. Plain old volume; modern glazed roof not backdated."
+    },
+    {
+      "id": "hospital-commissioning-directory",
+      "title": "RAN hospital medical directory: building commissioned1995",
+      "url": "https://mosmedic.com/bolnica-ran-troick.html",
+      "kind": "historical-building-chronology",
+      "license": "Reference facts only; no source imagery redistributed",
+      "status": "reviewed",
+      "accessed": "2026-11-29",
+      "notes": "Secondary directory explicitly reports building commissioning1995; corroborates the first-person construction account. It is not a property permit or an EGRUL registration inference."
     }
   ]
 }

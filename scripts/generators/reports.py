@@ -84,34 +84,8 @@ def write(name, body):
     (folder / name).write_text(body.strip() + '\n')
 
 
-def date_bounds(value):
-    if value is None:
-        return None
-    if isinstance(value, (int, float)):
-        return value, value
-    approximate = value.get('approximate')
-    return (value.get('earliest', approximate-1 if approximate is not None else -float('inf')),
-            value.get('latest', approximate+1 if approximate is not None else float('inf')))
-
-
-def state_at(b, year):
-    return next((s for s in b['states'] if s['from'] <= year and (s.get('to') is None or year <= s['to'])), None)
-
-
-def stage_at(b, year):
-    if b.get('observedPeriods') is not None and year not in b['observedPeriods']:
-        return 'absent'
-    demolished = date_bounds(b['demolished']['value'])
-    if demolished and year >= demolished[1]:
-        return 'absent'
-    state = state_at(b, year)
-    if state and state.get('stage') in ['construction', 'complete', 'demolished']:
-        return 'absent' if state['stage'] == 'demolished' else state['stage']
-    end = date_bounds(b['completed']['value'])
-    if end and year < end[1]:
-        start = date_bounds(b['started']['value'])
-        return 'construction' if start and year >= start[0] else 'absent'
-    return 'complete'
+# Shared with the data audit; TypeScript parity is covered by tests.
+from chronology import date_bounds, state_at, stage_at
 
 
 counts = {}
@@ -221,7 +195,7 @@ Confidence is stored per attribute: completion, construction start, demolition, 
 
 The game's optional R overlay and the atlas map color **completion-date confidence**. Inspect a building for other attributes, reported entrance counts and vertical profiles. Selected facades/loggia volumes are inferred from 2025 reference observations; materials remain procedural. Heights derived from floor profiles are explicitly estimates. Terrain uses bare-earth FABDEM (CC BY-NC-SA 4.0); woodland uses dated interpreted data. Furniture, forest tree positions, vehicles and road paint are procedural. The {photo_trees} individually placed photographic trees have inferred positions, species and heights and are limited to 2025.
 
-Unknown-age objects in the original district retain prior unknown historical presence. Newly researched undated buildings use observedPeriods=[2025] and are hidden earlier without asserting nonexistence. Art school retains separately evidenced2004 construction/2008 completion, but explicit user presentation override omits its entire2005 construction placeholder. Modern frontage/fences/sport details are2025-only; earlier nonexistence is not asserted. Separate PastVu evidence supports historical school1/baths and a simple1985/2005 stadium field, without backdating modern finishes or equipment. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
+All historical snapshots now require an attributed completion date or a dated positive building observation. Unknown-age contemporary footprints are withheld from both old eras; this is not evidence of absence. The per-building/year audit is data/processed/historical/building-presence-audit.json. Art school retains separately evidenced2004 construction/2008 completion, but explicit user presentation override omits its entire2005 construction placeholder. Modern frontage/fences/sport details are2025-only; earlier nonexistence is not asserted. Separate PastVu evidence supports historical school1/baths and a simple1985/2005 stadium field, without backdating modern finishes or equipment. This prevents silently inventing disappearance dates but can introduce anachronisms. See missing_data.md before treating the map as historical evidence.
 ''')
 character = json.loads((ROOT / 'assets/characters/player/runtime-report.json').read_text())
 write('character_assets.md', f'''# Character assets
@@ -379,5 +353,21 @@ if historical_access.exists():
 {table}
 
 {len(h['checks'])} focused browser checks pass. Both eras load their selected road networks, walking across the October8 connector stays free/grounded, newer houses remain absent, and2025 retains396 routes. Zero page errors. Raw record: historical-access-results.json; evidence/uncertainty: historical_roads_review.md.
+''')
+chronology_result = folder/'chronology-results.json'
+if chronology_result.exists():
+    c = json.loads(chronology_result.read_text())
+    if c.get('success'):
+        table = '\n'.join(f"| {v['year']} / {v['name']} | {v['state']['buildings']} | {v['wallFps']:.1f} | {v['state']['triangles']} |" for v in c['views'])
+        with (folder/'performance.md').open('a') as stream:
+            stream.write(f'''\n\n## Building chronology checkpoint ({c['date']})
+
+{json.dumps(c['environment'])}. Native Chrome1440×900, medium/shadows/0.6 vegetation. Standing samples3s after1.8s settling; no concurrent game QA, not worst-case movement guarantees.
+
+| Era / view | Buildings | Wall FPS | Inventory triangles |
+|---|---:|---:|---:|
+{table}
+
+{len(c['checks'])} browser checks pass: scene inventories/collision exclusions, retained dated landmarks, unchanged contemporary presence and research-atlas parity. No runtime errors. Current historical inventories33/45;2025 remains152. Raw record: chronology-results.json; evidence/coverage limits: historical_buildings_review.md.
 ''')
 print('Generated reports and 3 temporal footprint inventories:', counts)

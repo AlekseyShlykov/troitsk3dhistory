@@ -1,0 +1,101 @@
+{
+  "reviewed": "2026-11-29",
+  "policy": "Historical buildings require attributed completion or a dated positive observation. Do not infer construction from OSM edits, business registration or institution foundation alone.",
+  "buildings": {
+    "osm-way-41902202": {
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        }
+      ]
+    },
+    "osm-way-41902204": {
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "bookshop-architecture-1985"
+          ],
+          "note": "Ensemble volumes identified in the published 1985 architectural sheet describing construction1983–1984; current outline and continuity to2005 remain inferred. No exact individual construction year assigned."
+        }
+      ]
+    },
+    "osm-way-44104678": {
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-school1-1984"
+          ],
+          "note": "School1 photographed1September1984; continuity to2005 and current outline are inferred, without dating every later wing."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-school1-1984"
+          ],
+          "note": "School1 photographed1September1984; continuity to2005 and current outline are inferred, without dating every later wing."
+        }
+      ]
+    },
+    "osm-way-144276426": {
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-baths-1999"
+          ],
+          "note": "Dated1999–2000 rear photograph establishes the baths before2005. Construction year and1985 presence unresolved."
+        }
+      ]
+    },
+    "osm-way-258625152": {
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-hall-1996"
+          ],
+          "note": "The south civic hall is present in the dated15October1996 photograph. Current footprint correspondence is inferred; modern curved glazing remains2025-only. No evidence for1985 assigned."
+        }
+      ]
+    },
+    "osm-way-47450739": {
+      "completed": {
+        "value": 1995,
+        "confidence": "inferred",
+        "evidence": [
+          "hospital-commissioning-testimony",
+          "hospital-commissioning-directory"
+        ],
+        "note": "First-person account by construction coordinator Tatiana Nikulina explicitly describes the1995 commissioning dispute and subsequent opening of the RAN hospital. Not the EGRUL registration date. Exact wing-by-wing completion and1985 construction stage unknown. Secondary directory independently reports commissioning1995; no original occupancy permit inspected."
+      }
+    }
+  }
+}

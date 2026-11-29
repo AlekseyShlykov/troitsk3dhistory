@@ -159,3 +159,19 @@ Modern inventory increases by 40,292 triangles (about 0.92%) for the additional 
 | 2005 central30 | 59.8 | 1978956 |
 
 19 focused browser checks pass. Both eras load their selected road networks, walking across the October8 connector stays free/grounded, newer houses remain absent, and2025 retains396 routes. Zero page errors. Raw record: historical-access-results.json; evidence/uncertainty: historical_roads_review.md.
+
+
+## Building chronology checkpoint (2026-11-29T11:05:29.348Z)
+
+{"chrome": "158.0.8127.37", "platform": "darwin", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "viewport": {"width": 1440, "height": 900}, "settings": {"sensitivity": 1, "distance": 4.8, "quality": "medium", "renderDistance": 500, "shadows": true, "vegetation": 0.6, "volume": 0.35}, "diagnostics": {"renderer": {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)", "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"}, "memory": 579478460}}. Native Chrome1440×900, medium/shadows/0.6 vegetation. Standing samples3s after1.8s settling; no concurrent game QA, not worst-case movement guarantees.
+
+| Era / view | Buildings | Wall FPS | Inventory triangles |
+|---|---:|---:|---:|
+| 1985 / solnechnaya | 33 | 60.0 | 2088877 |
+| 1985 / hospital | 33 | 59.7 | 2088877 |
+| 2005 / solnechnaya | 45 | 57.3 | 1960594 |
+| 2005 / hospital | 45 | 56.0 | 1960594 |
+| 2025 / solnechnaya | 152 | 28.1 | 4411469 |
+| 2025 / hospital | 152 | 26.1 | 4411469 |
+
+27 browser checks pass: scene inventories/collision exclusions, retained dated landmarks, unchanged contemporary presence and research-atlas parity. No runtime errors. Current historical inventories33/45;2025 remains152. Raw record: chronology-results.json; evidence/coverage limits: historical_buildings_review.md.

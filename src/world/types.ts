@@ -59,6 +59,8 @@ export interface Building {
   appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[];balconyColumns?:{edge:number;fractions:number[];width?:number;shapes?:('rectangular'|'slope-left'|'slope-right')[]}[];plinthColor?:string;plinthHeight?:number}>;
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
+  /** Dated positive observations, independent of an exact construction year. */
+  presencePeriods?:PeriodEvidence[];
   facadeWindows?:Attribute<{from:number;edge:number;columns:{fraction:number;width:number;height:number;offsets:number[];skipGroundLow?:boolean}[]}[]>;
   wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal'|'mosaic'|'cladding'|'stucco';color:string;windowColumns?:number[];windowWidth?:number;windowHeight?:number;brickBase?:number;brickLower?:number;baseColor?:string}[]>;
   lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
