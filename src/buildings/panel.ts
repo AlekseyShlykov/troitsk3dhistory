@@ -34,6 +34,31 @@ export function panelDetails(b:Building,base:number,batches:Batches,m:Record<str
     if(!bal)continue;
     const perSection=2;
     for(const [i,f] of bal.fractions.entries()){
+      const shape=bal.shapes?.[i];
+      if(shape){
+        const depth=spec.balconyDepth,width=bal.width??spec.balconyWidth;
+        const near=depth*(spec.angledDepthRatio??.4);
+        const leftDepth=shape==='slope-left'?near:depth,rightDepth=shape==='slope-right'?near:depth;
+        const slabYaw=Math.atan2(nx,nz),reversed=nz*dx-nx*dz<0;
+        const localShape=reversed?(shape==='slope-left'?'slope-right':shape==='slope-right'?'slope-left':shape):shape;
+        for(let floor=0;floor<b.floors.value;floor++){
+          const y=profile.levels[floor]+.14,glazed=random()<(floor===0?.65:.79),warm=random()<.13;
+          const cladding=warm?m.panelWarm:m.rail,glass=warm?m.panelGlassWarm:m.panelGlass;
+          batches.add('panel-rear-slabs-'+localShape,localShape==='rectangular'?'box':localShape==='slope-left'?'panel-slope-left':'panel-slope-right',m.trim,at(f,y,depth/2),new Vector3(width,spec.slab,depth),slabYaw);
+          // The entire outer face slopes in plan, including parapet and glazing.
+          // Adjacent rectangular/angled units therefore share a continuous edge.
+          const front=(key:string,kind:'box'|'plane',mat:StandardMaterial,h:number,height:number,thickness:number)=>{
+            const a=at(f-width/2/length,y+h,leftDepth+.035),p=at(f+width/2/length,y+h,rightDepth+.035);
+            const span=Vector3.Distance(a,p),angle=Math.atan2(-(p.z-a.z),p.x-a.x);
+            batches.add(key,kind,mat,a.add(p).scale(.5),new Vector3(span-.025,height,kind==='plane'?1:thickness),angle);
+          };
+          front('panel-rear-parapets-'+(warm?'warm':'grey'),'box',cladding,.52,spec.parapet,.08);
+          for(const [side,d] of [[-1,leftDepth],[1,rightDepth]])
+            batches.add('panel-rear-partitions','box',m.entryWall,at(f+side*(width/2-.04)/length,y+.5,d/2),new Vector3(.07,.93,d),slabYaw);
+          if(glazed)front('panel-rear-glazing-'+(warm?'warm':'grey'),'plane',glass,1.84,1.68,.035);
+        }
+        continue;
+      }
       const left=i%perSection===0;
       const depth=spec.balconyDepth;
       const width=bal.width??spec.balconyWidth;

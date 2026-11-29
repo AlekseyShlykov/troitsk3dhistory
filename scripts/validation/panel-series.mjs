@@ -15,8 +15,13 @@ try{
  check('All eleven 12-storey panel addresses share the authored section',panel.length===11&&panel.every(b=>b.floors.value===12));
  check('The three main examples retain separate entrance counts',[[6,5],[8,3],[14,3]].every(([n,count])=>panel.find(b=>b.address===`Солнечная улица, ${n}`).entrances.value.length===count));
  check('The taller towers remain a different model',data.buildings.filter(b=>b.floors.value===16).every(b=>!b.panelDetail));
+ check('Every rear elevation has rectangular/angled end pairs and four-unit inner groups',panel.every(b=>b.panelDetail.value.facades.filter(f=>f.side==='rear').every(face=>{
+  const balconies=b.appearance.value.balconyColumns.find(c=>c.edge===face.edge),windows=b.facadeWindows.value.find(f=>f.edge===face.edge).columns;
+  return balconies.fractions.length===face.sections*4&&windows.length===face.sections*3&&
+   Array.from({length:face.sections},(_,i)=>balconies.shapes.slice(i*4,i*4+4).join(',')==='rectangular,slope-right,slope-left,rectangular').every(Boolean);
+ })));
  await mkdir('reports/screenshots',{recursive:true});
- for(const [number,side] of [[6,'entrance'],[6,'rear'],[8,'entrance'],[8,'rear'],[14,'entrance']]){
+ for(const [number,side] of [[6,'entrance'],[6,'rear'],[8,'entrance'],[8,'rear'],[14,'entrance'],[14,'rear']]){
   const b=panel.find(b=>b.address===`Солнечная улица, ${number}`),face=b.panelDetail.value.facades.find(f=>f.side===side);
   const a=b.footprint[face.edge],p=b.footprint[(face.edge+1)%b.footprint.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]),c=b.footprint.reduce((s,q)=>[s[0]+q[0]/b.footprint.length,s[1]+q[1]/b.footprint.length],[0,0]);
   let n=[-(p[1]-a[1])/len,(p[0]-a[0])/len],mid=[(a[0]+p[0])/2,(a[1]+p[1])/2];if((mid[0]-c[0])*n[0]+(mid[1]-c[1])*n[1]<0)n=n.map(v=>-v);

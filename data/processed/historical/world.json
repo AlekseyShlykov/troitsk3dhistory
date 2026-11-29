@@ -477,14 +477,34 @@
             {
               "edge": 0,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0248227,
+                0.0720683,
+                0.2612651,
+                0.3085106,
+                0.358156,
+                0.4054016,
+                0.5945984,
+                0.641844,
+                0.6914894,
+                0.7387349,
+                0.9279317,
+                0.9751773
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ]
         },
@@ -596,14 +616,16 @@
           "gableEdges": [
             1,
             3
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "expansion-panorama-2025",
-          "mniitep-ii57-2011"
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "facadeWindows": {
         "value": [
@@ -744,96 +766,72 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1193496,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2139837,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4526829,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5473171,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7860163,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8806504,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -845,9 +843,10 @@
         "confidence": "inferred",
         "evidence": [
           "expansion-panorama-2025",
-          "mniitep-ii57-2011"
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -2443,14 +2442,34 @@
             {
               "edge": 1,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0243327,
+                0.0706458,
+                0.2626875,
+                0.3090006,
+                0.3576661,
+                0.4039791,
+                0.5960209,
+                0.6423339,
+                0.6909994,
+                0.7373125,
+                0.9293542,
+                0.9756673
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ]
         },
@@ -2654,96 +2673,72 @@
             "edge": 1,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1180904,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2152429,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4514238,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5485762,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7847571,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8819096,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -2757,9 +2752,10 @@
           "commons-svetlov-2013",
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -2791,6 +2787,7 @@
             0,
             2
           ],
+          "angledDepthRatio": 0.4,
           "gableService": {
             "edge": 2,
             "plinthHeight": 1.65,
@@ -2806,9 +2803,10 @@
           "commons-svetlov-2013",
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -3980,26 +3978,66 @@
             {
               "edge": 2,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0244316,
+                0.0709327,
+                0.2624006,
+                0.3089018,
+                0.3577649,
+                0.404266,
+                0.595734,
+                0.6422351,
+                0.6910982,
+                0.7375994,
+                0.9290673,
+                0.9755684
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             },
             {
               "edge": 4,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0246058,
+                0.0714387,
+                0.2618947,
+                0.3087275,
+                0.3579392,
+                0.404772,
+                0.595228,
+                0.6420608,
+                0.6912725,
+                0.7381053,
+                0.9285613,
+                0.9753942
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ],
           "plinthColor": "#9a9b91",
@@ -4330,96 +4368,72 @@
             "edge": 2,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1183444,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2149889,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4516777,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5483223,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7850111,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8816556,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4432,96 +4446,72 @@
             "edge": 4,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1187923,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2145411,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4521256,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5478744,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7854589,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8812077,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -4534,9 +4524,10 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "south-houses-panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -4584,15 +4575,17 @@
             3,
             5,
             7
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "south-houses-panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -4813,14 +4806,34 @@
             {
               "edge": 3,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0247742,
+                0.0719275,
+                0.2614059,
+                0.3085591,
+                0.3581075,
+                0.4052608,
+                0.5947392,
+                0.6418925,
+                0.6914409,
+                0.7385941,
+                0.9280725,
+                0.9752258
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ],
           "plinthColor": "#8d8d7c",
@@ -5052,96 +5065,72 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.119225,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2141084,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4525583,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5474417,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7858916,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.880775,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -5154,9 +5143,10 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "south-houses-panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -5187,15 +5177,17 @@
           "gableEdges": [
             0,
             2
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "south-houses-panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -6334,14 +6326,34 @@
             {
               "edge": 3,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0247766,
+                0.0719344,
+                0.261399,
+                0.3085568,
+                0.3581099,
+                0.4052677,
+                0.5947323,
+                0.6418901,
+                0.6914432,
+                0.738601,
+                0.9280656,
+                0.9752234
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ],
           "plinthColor": "#8d8d7c",
@@ -6573,96 +6585,72 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1192311,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2141023,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4525644,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5474356,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7858977,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8807689,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -6675,9 +6663,10 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "south-houses-panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -6708,15 +6697,17 @@
           "gableEdges": [
             0,
             2
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "south-houses-panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -7985,14 +7976,34 @@
             {
               "edge": 0,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.024809,
+                0.0720286,
+                0.2613047,
+                0.3085243,
+                0.3581424,
+                0.4053619,
+                0.5946381,
+                0.6418576,
+                0.6914757,
+                0.7386953,
+                0.9279714,
+                0.975191
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ]
         },
@@ -8188,96 +8199,72 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1193145,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2140189,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4526478,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5473522,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7859811,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8806855,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -8290,9 +8277,10 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "october-panorama-2025"
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -8324,15 +8312,17 @@
             1,
             3,
             4
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "october-panorama-2025"
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -8587,14 +8577,34 @@
             {
               "edge": 0,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0244561,
+                0.0710039,
+                0.2623294,
+                0.3088773,
+                0.3577894,
+                0.4043372,
+                0.5956628,
+                0.6422106,
+                0.6911227,
+                0.7376706,
+                0.9289961,
+                0.9755439
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ]
         },
@@ -8789,96 +8799,72 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1184074,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2149259,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4517408,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5482592,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7850741,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8815926,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -8891,9 +8877,10 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "october-panorama-2025"
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -8924,15 +8911,17 @@
           "gableEdges": [
             1,
             3
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
-          "october-panorama-2025"
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -10243,14 +10232,34 @@
             {
               "edge": 3,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0249511,
+                0.0724412,
+                0.2608921,
+                0.3083822,
+                0.3582845,
+                0.4057746,
+                0.5942254,
+                0.6417155,
+                0.6916178,
+                0.7391079,
+                0.9275588,
+                0.9750489
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ]
         },
@@ -10362,14 +10371,16 @@
           "gableEdges": [
             0,
             2
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "expansion-panorama-2025",
-          "mniitep-ii57-2011"
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "facadeWindows": {
         "value": [
@@ -10510,96 +10521,72 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1196798,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2136536,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4530131,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5469869,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7863464,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8803202,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -10611,9 +10598,10 @@
         "confidence": "inferred",
         "evidence": [
           "expansion-panorama-2025",
-          "mniitep-ii57-2011"
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -10789,14 +10777,34 @@
             {
               "edge": 0,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0248172,
+                0.0720522,
+                0.2612811,
+                0.3085162,
+                0.3581505,
+                0.4053856,
+                0.5946144,
+                0.6418495,
+                0.6914838,
+                0.7387189,
+                0.9279478,
+                0.9751828
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ]
         },
@@ -10909,14 +10917,16 @@
             1,
             2,
             4
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "expansion-panorama-2025",
-          "mniitep-ii57-2011"
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "facadeWindows": {
         "value": [
@@ -11057,96 +11067,72 @@
             "edge": 0,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1193354,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2139979,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4526687,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5473313,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7860021,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8806646,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -11158,9 +11144,10 @@
         "confidence": "inferred",
         "evidence": [
           "expansion-panorama-2025",
-          "mniitep-ii57-2011"
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -12950,14 +12937,34 @@
             {
               "edge": 3,
               "fractions": [
-                0.0766667,
-                0.2566667,
-                0.41,
-                0.59,
-                0.7433333,
-                0.9233333
+                0.0234797,
+                0.0681692,
+                0.2651641,
+                0.3098536,
+                0.3568131,
+                0.4015025,
+                0.5984975,
+                0.6431869,
+                0.6901464,
+                0.7348359,
+                0.9318308,
+                0.9765203
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ],
           "blankEdges": [
@@ -13164,96 +13171,72 @@
             "edge": 3,
             "columns": [
               {
-                "fraction": 0.0233333,
-                "width": 1.45,
+                "fraction": 0.1158982,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.13,
-                "width": 1.2,
+                "fraction": 0.1666667,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.2033333,
-                "width": 1.2,
+                "fraction": 0.2174351,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.31,
-                "width": 1.45,
+                "fraction": 0.4492315,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.3566667,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.4633333,
-                "width": 1.2,
+                "fraction": 0.5507685,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.5366667,
-                "width": 1.2,
+                "fraction": 0.7825649,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.6433333,
-                "width": 1.45,
+                "fraction": 0.8333333,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.69,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.7966667,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.87,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.9766667,
-                "width": 1.45,
+                "fraction": 0.8841018,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -13266,10 +13249,11 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "panel-series-review-2026",
           "panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -13300,16 +13284,18 @@
           "gableEdges": [
             0,
             2
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "panel-series-review-2026",
           "panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -13496,18 +13482,50 @@
             {
               "edge": 2,
               "fractions": [
-                0.046,
-                0.154,
-                0.246,
-                0.354,
-                0.446,
-                0.554,
-                0.646,
-                0.754,
-                0.846,
-                0.954
+                0.0148893,
+                0.0432285,
+                0.1567715,
+                0.1851107,
+                0.2148893,
+                0.2432285,
+                0.3567715,
+                0.3851107,
+                0.4148893,
+                0.4432285,
+                0.5567715,
+                0.5851107,
+                0.6148893,
+                0.6432285,
+                0.7567715,
+                0.7851107,
+                0.8148893,
+                0.8432285,
+                0.9567715,
+                0.9851107
               ],
-              "width": 3.15
+              "width": 3.15,
+              "shapes": [
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular",
+                "rectangular",
+                "slope-right",
+                "slope-left",
+                "rectangular"
+              ]
             }
           ],
           "blankEdges": [
@@ -13798,160 +13816,120 @@
             "edge": 2,
             "columns": [
               {
-                "fraction": 0.014,
-                "width": 1.45,
+                "fraction": 0.0715988,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.078,
-                "width": 1.2,
+                "fraction": 0.1,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.122,
-                "width": 1.2,
+                "fraction": 0.1284012,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.186,
-                "width": 1.45,
+                "fraction": 0.2715988,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.214,
-                "width": 1.45,
+                "fraction": 0.3,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.278,
-                "width": 1.2,
+                "fraction": 0.3284012,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.322,
-                "width": 1.2,
+                "fraction": 0.4715988,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.386,
-                "width": 1.45,
+                "fraction": 0.5,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.414,
-                "width": 1.45,
+                "fraction": 0.5284012,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.478,
-                "width": 1.2,
+                "fraction": 0.6715988,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.522,
-                "width": 1.2,
+                "fraction": 0.7,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.586,
-                "width": 1.45,
+                "fraction": 0.7284012,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.614,
-                "width": 1.45,
+                "fraction": 0.8715988,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.678,
-                "width": 1.2,
+                "fraction": 0.9,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
                 ]
               },
               {
-                "fraction": 0.722,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.786,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.814,
-                "width": 1.45,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.878,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.922,
-                "width": 1.2,
-                "height": 1.5,
-                "offsets": [
-                  0.73
-                ]
-              },
-              {
-                "fraction": 0.986,
-                "width": 1.45,
+                "fraction": 0.9284012,
+                "width": 1.35,
                 "height": 1.5,
                 "offsets": [
                   0.73
@@ -13964,10 +13942,11 @@
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "panel-series-review-2026",
           "panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
       "panelDetail": {
         "value": {
@@ -14000,16 +13979,18 @@
           "gableEdges": [
             1,
             3
-          ]
+          ],
+          "angledDepthRatio": 0.4
         },
         "confidence": "inferred",
         "evidence": [
           "entry-service-panorama-2025",
           "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
           "panel-series-review-2026",
           "panorama-2025"
         ],
-        "note": "II-57 section interpretation: 4 ordinary columns on each side, plus 23 entrance-side stair openings; 2 balcony columns per side per floor, including floor1. Exact metrics and obscured/altered bays inferred. Modern finishes/glazing apply2025 only."
+        "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       }
     },
     {
@@ -61766,6 +61747,16 @@
       "status": "owner upload and paired saved game view inspected locally; exact capture location and date unverified",
       "accessed": "2026-11-29",
       "notes": "Photo UUID d43e6aa0-dc9c-42c1-8418-3a5736d56992. The source URL was not provided. Local gallery requires the owner API/database and is not a public source. Only qualitative features are retained; geometry, height and surviving tree positions remain inferred."
+    },
+    {
+      "id": "owner-panel-rear-layout-2026",
+      "title": "Фото пользователя и явное описание заднего фасада II-57/12",
+      "url": "reports/panel_series_review.md",
+      "kind": "owner supplied photo and reconstruction instruction",
+      "license": "private reference only; source panorama pixels not redistributed",
+      "status": "photo visually inspected in conversation; layout explicitly supplied by owner",
+      "accessed": "2026-11-29",
+      "notes": "Rear elevation only: end pairs of one rectangular and one angled balcony, internal groups angled/rectangular/rectangular/angled, three window columns between groups. Applied to all 11 bound twelve-storey houses at owner request. Metric widths/depths, concealed bays and historic finishes remain inferred."
     }
   ]
 }

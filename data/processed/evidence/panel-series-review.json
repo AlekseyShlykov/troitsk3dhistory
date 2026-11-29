@@ -2,13 +2,49 @@
   "date": "2026-11-29",
   "model": "II-57/12 present-day section interpretation",
   "sources": [
-    {"url":"https://tipdoma.com/wp-content/uploads/MNIITEP.pdf","page":39,"kind":"2011 MNIITEP primary series catalogue, printed sheet45","use":"section topology, 12 storeys, 2.64m clear ceiling, paired projecting balcony shape; not an address-specific elevation","license":"Reference viewing only"},
-    {"url":"https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292781%2C55.467717&panorama%5Bdirection%5D=270%2C15&panorama%5Bfull%5D=true","kind":"2025 public panorama, Solnechnaya6 courtyard/east","use":"shallow white vestibule, grey metal doors, narrow stair windows, pale concrete, ribbed balcony cladding and mature trees; upper rows partly occluded","license":"Viewing reference only"},
-    {"url":"https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.291873%2C55.467796&panorama%5Bdirection%5D=85%2C15&panorama%5Bfull%5D=true","kind":"2025 public panorama, Solnechnaya6 street/west","use":"five-section building and repeating paired balcony towers; mature conifers obstruct many bays","license":"Viewing reference only"},
-    {"url":"https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292607%2C55.468674&panorama%5Bdirection%5D=270%2C15&panorama%5Bfull%5D=true","kind":"2025 public panorama, Solnechnaya8 courtyard/east","use":"three entries and repeating balcony/window groups, white recessed surrounds, planted frontage","license":"Viewing reference only"},
-    {"url":"https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.291594%2C55.468568&panorama%5Bdirection%5D=85%2C15&panorama%5Bfull%5D=true","kind":"2025 public panorama, Solnechnaya8 street/west","use":"balcony stacks partly screened by mature broadleaf/conifers; precise hidden bays unresolved","license":"Viewing reference only"},
-    {"url":"https://commons.wikimedia.org/wiki/File:Troitsk,_Moscow_Oblast,_Russia_-_panoramio_(133).jpg","kind":"licensed Solnechnaya14 photo published by 2013-12-03; capture date unknown","use":"blank end gable, panel seams, perpendicular projecting balcony sides and varied enclosure; corroborating series reference","license":"CC BY 3.0; Artem Svetlov"},
-    {"url":"https://commons.wikimedia.org/wiki/File:Troitsk,_Moscow_Oblast,_Russia_-_panoramio_(172).jpg","kind":"licensed Solnechnaya14 photo published by 2013-12-03; capture date unknown","use":"opposite longitudinal face, end gable and uneven balcony glazing","license":"CC BY 3.0; Artem Svetlov"}
+    {
+      "url": "https://tipdoma.com/wp-content/uploads/MNIITEP.pdf",
+      "page": 39,
+      "kind": "2011 MNIITEP primary series catalogue, printed sheet45",
+      "use": "section topology, 12 storeys, 2.64m clear ceiling, paired projecting balcony shape; not an address-specific elevation",
+      "license": "Reference viewing only"
+    },
+    {
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292781%2C55.467717&panorama%5Bdirection%5D=270%2C15&panorama%5Bfull%5D=true",
+      "kind": "2025 public panorama, Solnechnaya6 courtyard/east",
+      "use": "shallow white vestibule, grey metal doors, narrow stair windows, pale concrete, ribbed balcony cladding and mature trees; upper rows partly occluded",
+      "license": "Viewing reference only"
+    },
+    {
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.291873%2C55.467796&panorama%5Bdirection%5D=85%2C15&panorama%5Bfull%5D=true",
+      "kind": "2025 public panorama, Solnechnaya6 street/west",
+      "use": "five-section building and repeating paired balcony towers; mature conifers obstruct many bays",
+      "license": "Viewing reference only"
+    },
+    {
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292607%2C55.468674&panorama%5Bdirection%5D=270%2C15&panorama%5Bfull%5D=true",
+      "kind": "2025 public panorama, Solnechnaya8 courtyard/east",
+      "use": "three entries and repeating balcony/window groups, white recessed surrounds, planted frontage",
+      "license": "Viewing reference only"
+    },
+    {
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.291594%2C55.468568&panorama%5Bdirection%5D=85%2C15&panorama%5Bfull%5D=true",
+      "kind": "2025 public panorama, Solnechnaya8 street/west",
+      "use": "balcony stacks partly screened by mature broadleaf/conifers; precise hidden bays unresolved",
+      "license": "Viewing reference only"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Troitsk,_Moscow_Oblast,_Russia_-_panoramio_(133).jpg",
+      "kind": "licensed Solnechnaya14 photo published by 2013-12-03; capture date unknown",
+      "use": "blank end gable, panel seams, perpendicular projecting balcony sides and varied enclosure; corroborating series reference",
+      "license": "CC BY 3.0; Artem Svetlov"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Troitsk,_Moscow_Oblast,_Russia_-_panoramio_(172).jpg",
+      "kind": "licensed Solnechnaya14 photo published by 2013-12-03; capture date unknown",
+      "use": "opposite longitudinal face, end gable and uneven balcony glazing",
+      "license": "CC BY 3.0; Artem Svetlov"
+    }
   ],
   "inferences": [
     "Address-specific all-side elevation drawings and measured 2025 window/balcony positions were not found. Tree-obscured bays remain uncertain.",
@@ -16,5 +52,12 @@
     "Balcony slab width/depth, tapered side, parapet and reveal metrics are modelling estimates. Individual glazing and renovation dates are unknown; modelled finish applies only to 2025.",
     "The public Yandex panorama endpoint returned 'limited' in this continuation; earlier public-view observations and saved local comparison screens were used. No panorama imagery is packaged."
   ],
-  "modernBindings": 11
+  "modernBindings": 11,
+  "ownerRearCorrection": {
+    "date": "2026-11-29",
+    "evidence": "owner-panel-rear-layout-2026",
+    "observed": "Owner supplied a clear rear-facade panorama crop: 2 balconies at ends (one rectangular, one angled); 4 at internal section joins (angled/rectangular/rectangular/angled); 3 window columns between balcony groups.",
+    "application": "All 11 bound twelve-storey buildings, rear elevations only. Section counts/address entrance edges retained.",
+    "limitations": "Source panorama URL/address not provided with crop; owner explicitly requests series-wide transfer. Width, depth and depth taper ratio are estimates. No source pixels redistributed."
+  }
 }

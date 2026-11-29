@@ -130,3 +130,15 @@ The focused streetscape walk crossed the Solnechnaya 14 curb while staying free 
 Native Chrome 158 / macOS / Intel i5-8259U / Iris Plus 655 / 8 GiB at 1440×900, medium quality, shadows on and 0.6 vegetation. The focused nine-endpoint QA measured **29.3 wall FPS** over 3 s at the final Solnechnaya 14 approach, with 4,371,177 inventory triangles. Each endpoint was free and grounded. This standing sample follows sequential browser checks and is not a worst-case or isolated GPU comparison. Raw record: approach-transitions-results.json.
 
 The subsequent full 44-check browser run passed and sampled 22.8 FPS in 2025 after repeated temporal switches (2,012,256 / 1,942,884 / 4,371,177 inventory triangles for 1985 / 2005 / 2025). Its lower result than the focused sample can reflect run or thermal variation; the test is not a controlled performance comparison. Raw record: browser-results.json.
+
+## Rear balcony topology correction (2026-11-29)
+
+Native Chrome 158 / macOS / Intel i5-8259U / Iris Plus 655 / 8 GiB, 1440×900, medium quality, shadows on, 0.6 vegetation. Dedicated standing rear views settle 2.5 s and count frames for 4 s. Raw record: panel-rear-performance.json.
+
+| Rear elevation | Wall FPS | Inventory triangles |
+|---|---:|---:|
+| Solnechnaya 6 | 29.6 | 4,411,469 |
+| Solnechnaya 14 | 21.8 | 4,411,469 |
+| Centralnaya 18 | 24.7 | 4,411,469 |
+
+Modern inventory increases by 40,292 triangles (about 0.92%) for the additional rear balconies. The initial shorter panel QA samples varied from 6.8 to 22.3 FPS during runtime contention and remain in panel-series-results.json; they are not a controlled before/after GPU comparison. All 15 panel browser checks pass, including temporal reloads and entrance movement. Screenshot inspection confirms end pairs, four-unit interior groups, three windows and mirrored sloped fronts.

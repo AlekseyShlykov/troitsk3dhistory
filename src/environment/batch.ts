@@ -17,7 +17,9 @@ function archMesh(name:string,scene:Scene){
 function panelWedge(name:string,scene:Scene){
   const mesh=new Mesh(name,scene),left=name.includes('left');
   const front=left?[-.31,.5]:[-.5,.31];
-  const ring=[[-.5,-.5],[.5,-.5],[front[1],.5],[front[0],.5]];
+  const ring=name.startsWith('panel-slope-')
+    ?[[-.5,-.5],[.5,-.5],[.5,left?.5:-.1],[-.5,left?-.1:.5]]
+    :[[-.5,-.5],[.5,-.5],[front[1],.5],[front[0],.5]];
   const positions=[...ring.flatMap(([x,z])=>[x,-.5,z]),...ring.flatMap(([x,z])=>[x,.5,z])],indices:number[]=[];
   indices.push(0,2,1,0,3,2,4,5,6,4,6,7);
   for(let i=0;i<4;i++){const j=(i+1)%4;indices.push(i,j,j+4,i,j+4,i+4);}
@@ -29,13 +31,13 @@ function panelWedge(name:string,scene:Scene){
 export class Batches {
   private entries=new Map<string,{mesh:Mesh;matrices:number[]}>();
   constructor(private scene:Scene,readonly meshes:Mesh[]) {}
-  add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
+  add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
     // Distant forest regions can be culled separately as the playable district
     // grows. Instance transforms, deterministic positions and density persist.
     if(/^(canopy-|leaves-|tree-trunks-)/.test(key))key+='-cell-'+Math.floor(p.x/180)+'-'+Math.floor(p.z/180);
     let entry=this.entries.get(key);
     if(!entry) {
-      const mesh=kind.startsWith('panel-wedge-')?panelWedge(kind,this.scene):kind==='arch'?archMesh(key,this.scene):kind==='torus'?MeshBuilder.CreateTorus(key,{diameter:1,thickness:.1,tessellation:16},this.scene):kind==='plane'?MeshBuilder.CreatePlane(key,{size:1,sideOrientation:Mesh.DOUBLESIDE},this.scene):kind==='box'?MeshBuilder.CreateBox(key,{size:1},this.scene):kind==='cone'?MeshBuilder.CreateCylinder(key,{height:1,diameterTop:0,diameterBottom:1,tessellation:9},this.scene):kind==='cylinder'?MeshBuilder.CreateCylinder(key,{height:1,diameter:1,tessellation:7},this.scene):MeshBuilder.CreateSphere(key,{diameter:1,segments:key.startsWith('canopy-')?3:6},this.scene);
+      const mesh=/^panel-(wedge|slope)-/.test(kind)?panelWedge(kind,this.scene):kind==='arch'?archMesh(key,this.scene):kind==='torus'?MeshBuilder.CreateTorus(key,{diameter:1,thickness:.1,tessellation:16},this.scene):kind==='plane'?MeshBuilder.CreatePlane(key,{size:1,sideOrientation:Mesh.DOUBLESIDE},this.scene):kind==='box'?MeshBuilder.CreateBox(key,{size:1},this.scene):kind==='cone'?MeshBuilder.CreateCylinder(key,{height:1,diameterTop:0,diameterBottom:1,tessellation:9},this.scene):kind==='cylinder'?MeshBuilder.CreateCylinder(key,{height:1,diameter:1,tessellation:7},this.scene):MeshBuilder.CreateSphere(key,{diameter:1,segments:key.startsWith('canopy-')?3:6},this.scene);
       if(key.startsWith('canopy-')) {
         const positions=mesh.getVerticesData('position')!;
         for(let i=0;i<positions.length;i+=3){const x=positions[i],y=positions[i+1],z=positions[i+2],r=1+.10*Math.sin(x*43+y*31)*Math.cos(z*37-y*24);positions[i]*=r;positions[i+1]*=r;positions[i+2]*=r;}

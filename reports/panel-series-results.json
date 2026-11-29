@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T10:02:24.976Z",
+  "date": "2026-11-29T10:30:53.865Z",
   "environment": {
     "chrome": "158.0.8127.37",
     "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
@@ -14,11 +14,13 @@
     "All eleven 12-storey panel addresses share the authored section",
     "The three main examples retain separate entrance counts",
     "The taller towers remain a different model",
+    "Every rear elevation has rectangular/angled end pairs and four-unit inner groups",
     "Solnechnaya 6 entrance view is free and grounded",
     "Solnechnaya 6 rear view is free and grounded",
     "Solnechnaya 8 entrance view is free and grounded",
     "Solnechnaya 8 rear view is free and grounded",
     "Solnechnaya 14 entrance view is free and grounded",
+    "Solnechnaya 14 rear view is free and grounded",
     "Movement near Solnechnaya 6 entrance stays grounded",
     "Year 1985 loads after panel rebuild",
     "Year 2005 loads after panel rebuild",
@@ -29,42 +31,50 @@
     {
       "number": 6,
       "side": "entrance",
-      "wallFps": 34.45891035572512,
+      "wallFps": 22.34060744605041,
       "grounded": true,
       "free": true,
-      "triangles": 4360653
+      "triangles": 4411469
     },
     {
       "number": 6,
       "side": "rear",
-      "wallFps": 31.229695369133495,
+      "wallFps": 9.749625059444632,
       "grounded": true,
       "free": true,
-      "triangles": 4360653
+      "triangles": 4411469
     },
     {
       "number": 8,
       "side": "entrance",
-      "wallFps": 33.80878707358831,
+      "wallFps": 6.802040884346952,
       "grounded": true,
       "free": true,
-      "triangles": 4360653
+      "triangles": 4411469
     },
     {
       "number": 8,
       "side": "rear",
-      "wallFps": 29.082102173591593,
+      "wallFps": 10.596968251498046,
       "grounded": true,
       "free": true,
-      "triangles": 4360653
+      "triangles": 4411469
     },
     {
       "number": 14,
       "side": "entrance",
-      "wallFps": 29.62956170843188,
+      "wallFps": 20.3908203223935,
       "grounded": true,
       "free": true,
-      "triangles": 4360653
+      "triangles": 4411469
+    },
+    {
+      "number": 14,
+      "side": "rear",
+      "wallFps": 21.24830485450604,
+      "grounded": true,
+      "free": true,
+      "triangles": 4411469
     }
   ],
   "errors": [],

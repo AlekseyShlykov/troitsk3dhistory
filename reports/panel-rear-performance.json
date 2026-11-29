@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29T10:33:50.305Z",
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "platform": "darwin",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "settleMs": 2500,
+  "sampleMs": 4000,
+  "views": [
+    {
+      "address": "Солнечная улица, 6",
+      "wallFps": 29.551321082633194,
+      "triangles": 4411469,
+      "drawCalls": 1505,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "grounded": true
+    },
+    {
+      "address": "Солнечная улица, 14",
+      "wallFps": 21.836589191132596,
+      "triangles": 4411469,
+      "drawCalls": 345,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "grounded": true
+    },
+    {
+      "address": "Центральная улица, 18",
+      "wallFps": 24.707833622998745,
+      "triangles": 4411469,
+      "drawCalls": 1595,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "grounded": true
+    }
+  ]
+}

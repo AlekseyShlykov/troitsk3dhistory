@@ -199,6 +199,8 @@
 - [x] Review saved 2025 Solnechnaya 6/8 panoramas, licensed Solnechnaya 14 photos and the primary MNIITEP typical-section plan; retain exact source URLs and limitations.
 - [x] Build the shared present-day II-57/12 section with four ordinary window columns, entrance-side stair windows, two tapered balcony columns per side, procedural glazing, panel seams and address-specific entrances. Apply to all 11 twelve-storey houses without changing the 16-storey towers.
 - [x] Preserve separate evidence, authored bindings, generator and runtime; leave modern glazing out of 1985/2005. Pass deterministic regeneration, scope, 94 unit +4 API, 13 focused and 44 full browser checks; record nine-view performance.
+- [x] Correct every 2025 rear elevation from the owner's photo/instruction: two-unit end groups, four-unit internal groups (angled/rectangular/rectangular/angled), three window columns between groups. Use separate rectangular and diagonal balcony geometry with matching parapets/glazing; check both footprint windings.
+- [x] Pass 97 unit +4 API tests, build, deterministic regeneration/scope clipping and 15 focused panel browser checks; inspect rear screenshots at 6/8/14 and Central18 and record measured performance.
 - [ ] Obtain readable address-specific all-side elevations or an on-site window/balcony count for each house, especially hidden lower bays and ends. Reconcile the current typical-section inference against actual renovations, balcony enclosure dates and measured facade widths.
 - [ ] Profile and reduce the 2025 scene's 7.89 s generation and 24–27 FPS around panel houses on Iris Plus 655 while retaining the new geometry. Re-measure on at least one other GPU.
 

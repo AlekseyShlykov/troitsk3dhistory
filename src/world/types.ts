@@ -56,7 +56,7 @@ export interface Building {
   entrances?:Attribute<Entrance[]>;
   stairwells?:Attribute<number>;
   entranceDesign?:Attribute<EntranceDesign>;
-  appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[];balconyColumns?:{edge:number;fractions:number[];width?:number}[];plinthColor?:string;plinthHeight?:number}>;
+  appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[];balconyColumns?:{edge:number;fractions:number[];width?:number;shapes?:('rectangular'|'slope-left'|'slope-right')[]}[];plinthColor?:string;plinthHeight?:number}>;
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
   facadeWindows?:Attribute<{from:number;edge:number;columns:{fraction:number;width:number;height:number;offsets:number[];skipGroundLow?:boolean}[]}[]>;
@@ -77,6 +77,7 @@ export interface PanelDetail {
   gableEdges:number[];
   balconyWidth:number;balconyDepth:number;
   slab:number;parapet:number;reveal:number;
+  angledDepthRatio?:number;
   /** Address-specific photographed service treatment; no series-wide transfer. */
   gableService?:{edge:number;plinthHeight:number;pipeHeight:number;canopyFraction:number;canopyWidth:number;canopyDepth:number;canopyHeight:number};
 }
