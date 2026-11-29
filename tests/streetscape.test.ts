@@ -40,7 +40,7 @@ describe('observed roads, sidewalks and raised edges',()=>{
   expect(roadsAt(data,2025).filter(r=>r.id.startsWith('south-entry-')).length).toBe(12);
   const earlier=roadsAt(data,2005).find(r=>r.id==='osm-way-41817335')!;
   expect(earlier.width).toBeLessThan(roadsAt(data,2025).find(r=>r.id===earlier.id)!.width);
-  expect(earlier.points.length).toBeLessThan(data.roads.find(r=>r.id===earlier.id)!.points.length);
+  expect(earlier.periods!.find(p=>p.year===2005)!.evidence).toContain('owner-historical-access-2026');
  });
  it('retains the school multipolygon, low shops and evidence-limited end walls',()=>{
   const school=data.buildings.find(b=>b.id==='osm-relation-2611805')!;

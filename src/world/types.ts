@@ -13,7 +13,7 @@ export interface CrossSection {
   /** Short, inferred flush transition where a raised approach meets a drive. */
   endLift?:number;endKerbLift?:number;taperLength?:number;
 }
-export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];crossSection?:CrossSection}
+export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];surface?:string;crossSection?:CrossSection;accessFor?:string}
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
   /** Explicit observed canopy; replaces the default porch slab. `siding` is the ribbed grey cladding, `posts` adds front columns. */
   canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;postSides?:number[];postWidth?:number;sign?:{text:string;color:string;textColor:string}[]};

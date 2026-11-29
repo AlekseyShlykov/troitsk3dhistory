@@ -9,6 +9,13 @@ photo_trees=len(data.get('environment',{}).get('trees',[]))
 manual_paths=sum(any(p['year']==2025 for p in r.get('periods',[])) for r in data.get('environment',{}).get('paths',[]))
 folder = ROOT / 'reports'
 folder.mkdir(exist_ok=True)
+# Preserve the two manually reviewed photo/panel measurement appendices when
+# refreshing generated inventories. The new historical section is generated.
+performance_path = folder/'performance.md'
+previous_performance = performance_path.read_text() if performance_path.exists() else ''
+manual_marker = '## Owner-photo site and raised approach checkpoint'
+historical_marker = '## Historical road access checkpoint'
+manual_performance = previous_performance[previous_performance.index(manual_marker):].split(historical_marker)[0].rstrip() if manual_marker in previous_performance else ''
 
 # Inventory every building while keeping panorama coverage separate from metrics.
 with (folder/'height_audit.csv').open('w', newline='') as stream:
@@ -182,7 +189,7 @@ write('missing_data.md', '''# Missing data and next tasks
 2. Identify dated 1980s, 2000s and 2025 local photographs. Catalog per-image authorship, date ranges, camera locations, visible buildings, licenses and permitted uses.
 3. Inspect original municipal inventories rather than search snippets. Resolve years for houses 6/8/14 and architectural series for each major block.
 4. Establish construction start dates for towers completed 1986/1987, including whether they were construction sites in 1985.
-5. The 2002 anniversary town plan now supplies the main 2005 street network, with schematic geometry and a three-year date uncertainty. Obtain more detailed dated evidence for courtyard and pedestrian routes. Google Earth has a public 2005 mosaic, but its terms prohibit reconstructing 3D models or similar content from its output; it is linked only, never digitised. The municipal 2004 report confirms a lit forest pedestrian connection from Sirenevy Boulevard to Solnechnaya, with exact alignment still unknown. Landsat 30 m confirms woodland but cannot resolve footpaths. Unconfirmed lines are hidden. The 1985 paths use a 1984 reference with explicit one-year uncertainty.
+5. The 2002 anniversary town plan supplies the main 2005 street network, with schematic geometry and a three-year date uncertainty. The 2026-11-29 checkpoint restores missing 2005 courtyard continuity and reuses explicitly listed 2025 door/frontage paths at dated complete houses, as authorized by the owner; these are inferred, not verified historic alignments. See historical_roads_review.md and data/processed/historical/access-audit.json. A detailed 1985 street/door map remains unavailable. Google Earth is linked only, never digitised (its terms prohibit the requested 3D derivation). The municipal 2004 report confirms a lit forest pedestrian connection from Sirenevy to Solnechnaya, but its exact alignment is unknown and not invented. Landsat 30 m cannot resolve footpaths. Other unconfirmed paths are hidden, not claimed absent.
 6. Survey-grade ground elevations and period-specific earthworks remain unavailable. Bare-earth FABDEM is integrated, with ~30 m source resolution; SRTM comparison shows larger local building/canopy artifacts; it is not centimetre-accurate street surveying.
 7. Obtain address-specific vertical sections: current panel floor pitch 2.80 m and II-68-family tower pitch 2.70 m, plinth and rooftop dimensions are estimates. Clear ceilings II-57 (2.64 m) / II-68 (2.48 m) are kept separate. Record renovation dates, exact entrance positions, balcony layouts and church proportions. Current 2025 volumes use panorama reference and passport counts, not an exact photographic reconstruction.
 8. Improve the civilian's facial and clothing detail, transitional start/stop/turn animation clips, vehicle silhouettes and vegetation. Current authored Idle/Walk/Run are functional; acceleration and turning use blends and root rotation.
@@ -353,5 +360,24 @@ if church.exists():
 {table}
 
 Nine focused checks pass: source floor semantics, inferred height, free/grounded views, historical absence, stable resources and no runtime errors. The massing and bell/porch volumes remain schematic; see church_review.md. Raw record: church-results.json.
+''')
+if manual_performance:
+    with (folder/'performance.md').open('a') as stream:
+        stream.write('\n\n'+manual_performance+'\n')
+historical_access = folder/'historical-access-results.json'
+if historical_access.exists():
+    h = json.loads(historical_access.read_text())
+    if h.get('success'):
+        table = '\n'.join(f"| {v['year']} {v['name']} | {v['wallFps']:.1f} | {v['triangles']} |" for v in h['views'])
+        with (folder/'performance.md').open('a') as stream:
+            stream.write(f'''\n\n{historical_marker} ({h['date']})
+
+{json.dumps(h['environment'])}. Native Chrome, 1440×900, medium, shadows,0.6 vegetation. Standing samples last3s after2s settling, without concurrent game QA; not a worst-case movement guarantee.
+
+| Era / view | Wall FPS | Inventory triangles |
+|---|---:|---:|
+{table}
+
+{len(h['checks'])} focused browser checks pass. Both eras load their selected road networks, walking across the October8 connector stays free/grounded, newer houses remain absent, and2025 retains396 routes. Zero page errors. Raw record: historical-access-results.json; evidence/uncertainty: historical_roads_review.md.
 ''')
 print('Generated reports and 3 temporal footprint inventories:', counts)

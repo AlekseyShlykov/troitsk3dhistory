@@ -1,0 +1,62 @@
+import {describe,it,expect} from 'vitest';
+import raw from '../public/data/world.json';
+import audit from '../data/processed/historical/access-audit.json';
+import {roadsAt} from '../src/timeline/environment';
+import {stageAt} from '../src/timeline/snapshot';
+import {crossSection} from '../src/environment/surfaces';
+import type {Point,WorldData} from '../src/world/types';
+const data=raw as unknown as WorldData;
+const distance=(p:Point,a:Point,b:Point)=>{
+ const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz;
+ const t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/l)):0;
+ return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dz*t);
+};
+describe('historical courtyard access with explicit uncertainty',()=>{
+ it('reuses surviving entrance paths only at dated complete buildings',()=>{
+  for(const year of [1985,2005] as const){
+   const routes=roadsAt(data,year),rows=audit.approaches.filter(a=>a.year===year);
+   expect(rows.filter(a=>a.role==='entrance').length).toBeGreaterThanOrEqual(year===1985?40:44);
+   for(const row of rows){
+    const b=data.buildings.find(b=>b.id===row.buildingId)!,r=routes.find(r=>r.id===row.id)!;
+    expect(stageAt(b,year),b.address).toBe('complete');
+    expect(b.completed.value).not.toBeNull();
+    const p=r.periods!.find(p=>p.year===year)!;
+    expect(p.accessFor).toBe(b.id);expect(p.confidence).toBe('inferred');
+    expect(p.evidence).toContain('owner-historical-access-2026');
+    const modern=roadsAt(data,2025).find(r=>r.id===row.id)!;
+    expect(r.points.slice(0,modern.points.length)).toEqual(modern.points);
+   }
+  }
+  for(const id of ['44104622','44104623']){
+   expect(roadsAt(data,1985).some(r=>r.periods?.some(p=>p.year===1985&&p.accessFor==='osm-way-'+id))).toBe(false);
+   expect(roadsAt(data,2005).filter(r=>r.id.startsWith('observed-entry-'+id))).toHaveLength(2);
+  }
+  expect(roadsAt(data,1985).some(r=>r.id==='context-ambulance-approach')).toBe(false);
+  expect(roadsAt(data,2005).some(r=>r.id==='october4-playground-path')).toBe(false);
+ });
+ it('joins every reconstructed door path to a frontage or courtyard drive',()=>{
+  for(const year of [1985,2005] as const){
+   const routes=roadsAt(data,year);
+   for(const row of audit.approaches.filter(a=>a.year===year&&a.role==='entrance')){
+    const r=routes.find(r=>r.id===row.id)!,end=r.points.at(-1)!;
+    const gap=Math.min(...routes.filter(t=>t.id!==r.id).flatMap(t=>t.points.slice(1).map((b,i)=>distance(end,t.points[i],b)-(t.width+r.width)/2)));
+    expect(gap,row.id).toBeLessThan(.05);
+   }
+  }
+ });
+ it('restores the missing 2005 courtyard/sidewalk and resolves each era surface independently',()=>{
+  const modern=roadsAt(data,2025);
+  expect(modern).toHaveLength(396);
+  for(const year of [1985,2005] as const){
+   const routes=roadsAt(data,year);
+   for(const id of ['historical-east-sidewalk','historical-courtyard-2-8'])expect(routes.some(r=>r.id===id)).toBe(true);
+   for(const r of routes){expect(r.kind).not.toBe('cycleway');expect(crossSection(r).kerbSides??[]).toHaveLength(0);}
+   expect(new Set(routes.map(r=>r.id)).size).toBe(routes.length);
+  }
+  const r=data.environment!.paths.find(r=>r.id==='south-front-walk-44104616')!;
+  expect(crossSection(roadsAt(data,1985).find(p=>p.id===r.id)!).lift).toBe(.055);
+  expect(crossSection(modern.find(p=>p.id===r.id)!).lift).toBe(.14);
+  const fixture={...data,roads:[{id:'surface-probe',kind:'footway',name:'probe',width:2,points:[[0,0],[1,0]],surface:'paving_stones',periods:[{year:2005,confidence:'inferred',evidence:['test'],surface:'asphalt'}]}],environment:undefined} as WorldData;
+  expect(roadsAt(fixture,2005)[0].surface).toBe('asphalt');
+ });
+});

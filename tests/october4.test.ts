@@ -60,11 +60,13 @@ describe('October 4 tower from 2025 panoramas',()=>{
   expect(new Set(ends.flatMap(f=>f.edges))).toEqual(new Set([0,1,3,4,5,7]));
   expect(ends.every(f=>f.from===2025&&f.brickBase!>3)).toBe(true);
  });
- it('keeps approach paths modern-only and preserves the eight October entry ids',()=>{
+ it('keeps modern clinic alterations separate from the reconstructed residential entrance',()=>{
   const paths=data.environment!.paths;
   expect(paths.filter(p=>p.id.startsWith('october-entry-'))).toHaveLength(8);
   const mine=paths.filter(p=>p.id.startsWith('october4-approach-')||p.id.startsWith('october-entry-44104640'));
-  expect(mine.length).toBe(5);expect(mine.every(p=>p.periods!.length===1&&p.periods![0].year===2025)).toBe(true);
+  expect(mine.length).toBe(5);
+  expect(mine.filter(p=>p.id!=='october-entry-44104640-1').every(p=>p.periods!.length===1&&p.periods![0].year===2025)).toBe(true);
+  expect(mine.find(p=>p.id==='october-entry-44104640-1')!.periods!.filter(p=>p.year!==2025).every(p=>p.confidence==='inferred')).toBe(true);
  });
 
  it('cuts the walled north drive ~1.25 m below the street while keeping the house strip and house base',()=>{

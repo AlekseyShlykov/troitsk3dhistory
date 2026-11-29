@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-29T10:52:42.405Z",
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "platform": "darwin",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "diagnostics": {
+      "renderer": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "memory": 548567574
+    },
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    }
+  },
+  "checks": [
+    "The modern route inventory is unchanged",
+    "1985 renders all selected historic roads",
+    "1985 restores the parallel sidewalk and courtyard",
+    "1985 keeps newer houses absent",
+    "1985 has no tower entrances before the houses exist",
+    "1985 sol6 is free and grounded",
+    "1985 october8 is free and grounded",
+    "1985 central30 is free and grounded",
+    "1985 courtyard connector can be walked",
+    "2005 renders all selected historic roads",
+    "2005 restores the parallel sidewalk and courtyard",
+    "2005 keeps newer houses absent",
+    "2005 has both doors at each of the two towers",
+    "2005 sol6 is free and grounded",
+    "2005 october8 is free and grounded",
+    "2005 central30 is free and grounded",
+    "2005 courtyard connector can be walked",
+    "2025 reloads with all modern paths",
+    "No runtime errors"
+  ],
+  "views": [
+    {
+      "year": 1985,
+      "name": "sol6",
+      "position": [
+        27,
+        -87
+      ],
+      "wallFps": 43.387535128792344,
+      "triangles": 2032428,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "coverage": {
+        "roads": 72,
+        "footways": 49,
+        "forests": 5
+      },
+      "grounded": true,
+      "free": true
+    },
+    {
+      "year": 1985,
+      "name": "october8",
+      "position": [
+        58,
+        352
+      ],
+      "wallFps": 47.64607130790243,
+      "triangles": 2032428,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "coverage": {
+        "roads": 72,
+        "footways": 49,
+        "forests": 5
+      },
+      "grounded": true,
+      "free": true
+    },
+    {
+      "year": 1985,
+      "name": "central30",
+      "position": [
+        178,
+        -180
+      ],
+      "wallFps": 59.70393770564638,
+      "triangles": 2032428,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "coverage": {
+        "roads": 72,
+        "footways": 49,
+        "forests": 5
+      },
+      "grounded": true,
+      "free": true
+    },
+    {
+      "year": 2005,
+      "name": "sol6",
+      "position": [
+        27,
+        -87
+      ],
+      "wallFps": 42.09584177006508,
+      "triangles": 1978956,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "coverage": {
+        "roads": 87,
+        "footways": 55,
+        "forests": 5
+      },
+      "grounded": true,
+      "free": true
+    },
+    {
+      "year": 2005,
+      "name": "october8",
+      "position": [
+        58,
+        352
+      ],
+      "wallFps": 46.496595248785354,
+      "triangles": 1978956,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "coverage": {
+        "roads": 87,
+        "footways": 55,
+        "forests": 5
+      },
+      "grounded": true,
+      "free": true
+    },
+    {
+      "year": 2005,
+      "name": "central30",
+      "position": [
+        178,
+        -180
+      ],
+      "wallFps": 59.765739855277495,
+      "triangles": 1978956,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "coverage": {
+        "roads": 87,
+        "footways": 55,
+        "forests": 5
+      },
+      "grounded": true,
+      "free": true
+    }
+  ],
+  "errors": [],
+  "success": true
+}

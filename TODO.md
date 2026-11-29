@@ -215,3 +215,12 @@
 - [ ] Calibrate the uploaded panorama viewpoints against independently identifiable ground features before asserting exact placement of the gym, grove, south-gable canopy depth and individual curb gaps. Current photo-to-game camera alignment is approximate.
 - [ ] Obtain readable dated all-side views and/or field dimensions for each entrance/curb of Solnechnaya 6/8/10/12/14; current raised heights, widths and hidden wings are perspective estimates, not surveyed measurements.
 - [ ] Independently locate each dropped curb/gate in an accessible ground-level view or field survey; the nine tapered joins are functional corrections, with exact length and orientation inferred.
+
+## Historical road and entrance access checkpoint (2026-11-29)
+
+- [x] Find/review the dated2002 anniversary plan again, record its limited resolution and preserve URLs/rights. Recheck1984 aerial metadata; record current viewer403 without claiming a fresh raster review.
+- [x] Restore four missing2005 Solnechnaya courtyard/sidewalk continuities, extend the October8/10 courtyard and add the Shkolnaya/municipally documented Central–Sirenevy11 corridors with explicit alignment uncertainty.
+- [x] Reuse listed2025 entrance/frontage geometry at dated complete houses:40 door lines in1985 and44 in2005, plus15/17 frontage/access lines. Fill nine short approach-to-drive gaps and the1985 Central30 courtyard return as inferred connections.
+- [x] Keep chronology gates, separate period surfaces/lifts, source geometry evidence, withheld cases and a generated access audit. Preserve all396 modern routes and modern cross sections.
+- [x] Pass100 unit +4 API tests, production build, deterministic regeneration/scope,19 focused browser checks and visual review of both-era approaches; record measured performance and retain earlier report appendices.
+- [ ] Establish the remaining historic network from readable dated plans/photos: all doors outside the13 reviewed addresses, forest cross-paths, northern Sirenevy and the1985 Yubileynaya connections. The2002 schematic map cannot verify all narrow paths or their historic curb heights. **Do not mark every1985/2005 road reconstructed.**

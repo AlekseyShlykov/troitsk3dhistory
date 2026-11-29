@@ -113,6 +113,7 @@ Nine focused checks pass, including full-height collision and historical absence
 
 Nine focused checks pass: source floor semantics, inferred height, free/grounded views, historical absence, stable resources and no runtime errors. The massing and bell/porch volumes remain schematic; see church_review.md. Raw record: church-results.json.
 
+
 ## Owner-photo site and raised approach checkpoint (2026-11-29)
 
 Full 44-check browser run on native Chrome 158 / macOS / Intel i5-8259U / Iris Plus 655 / 8 GiB, 1440×900. Medium quality, shadows and 0.6 vegetation; the run includes year switching and is not an isolated GPU benchmark. The preview server was already running. Raw record: browser-results.json.
@@ -142,3 +143,19 @@ Native Chrome 158 / macOS / Intel i5-8259U / Iris Plus 655 / 8 GiB, 1440×900, m
 | Centralnaya 18 | 24.7 | 4,411,469 |
 
 Modern inventory increases by 40,292 triangles (about 0.92%) for the additional rear balconies. The initial shorter panel QA samples varied from 6.8 to 22.3 FPS during runtime contention and remain in panel-series-results.json; they are not a controlled before/after GPU comparison. All 15 panel browser checks pass, including temporal reloads and entrance movement. Screenshot inspection confirms end pairs, four-unit interior groups, three windows and mirrored sloped fronts.
+
+
+## Historical road access checkpoint (2026-11-29T10:52:42.405Z)
+
+{"chrome": "158.0.8127.37", "platform": "darwin", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "viewport": {"width": 1440, "height": 900}, "diagnostics": {"renderer": {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)", "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"}, "memory": 548567574}, "settings": {"sensitivity": 1, "distance": 4.8, "quality": "medium", "renderDistance": 500, "shadows": true, "vegetation": 0.6, "volume": 0.35}}. Native Chrome, 1440×900, medium, shadows,0.6 vegetation. Standing samples last3s after2s settling, without concurrent game QA; not a worst-case movement guarantee.
+
+| Era / view | Wall FPS | Inventory triangles |
+|---|---:|---:|
+| 1985 sol6 | 43.4 | 2032428 |
+| 1985 october8 | 47.6 | 2032428 |
+| 1985 central30 | 59.7 | 2032428 |
+| 2005 sol6 | 42.1 | 1978956 |
+| 2005 october8 | 46.5 | 1978956 |
+| 2005 central30 | 59.8 | 1978956 |
+
+19 focused browser checks pass. Both eras load their selected road networks, walking across the October8 connector stays free/grounded, newer houses remain absent, and2025 retains396 routes. Zero page errors. Raw record: historical-access-results.json; evidence/uncertainty: historical_roads_review.md.

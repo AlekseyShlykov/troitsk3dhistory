@@ -1,0 +1,593 @@
+{
+  "interpretation": "Only the main corridors are resolved on the 2002 schematic map. Historic door approaches/frontages reuse explicitly listed 2025 geometry at the owner request, conditional on a dated complete house. Surface, paving height, exact historic edges and intervening alterations are inferred. No detailed 1985 map was recovered.",
+  "corridors": [
+    {
+      "id": "osm-way-41792317",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "troitsk-plan-2002",
+            "owner-historical-access-2026"
+          ],
+          "note": "1984 observed corridor carried forward to 2005; continuity is inferred, not proof that every edge was unchanged. The 2002 plan resolves main streets only.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-way-41792321",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "troitsk-plan-2002",
+            "owner-historical-access-2026"
+          ],
+          "note": "1984 observed corridor carried forward to 2005; continuity is inferred, not proof that every edge was unchanged. The 2002 plan resolves main streets only.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "historical-east-sidewalk",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "troitsk-plan-2002",
+            "owner-historical-access-2026"
+          ],
+          "note": "1984 observed corridor carried forward to 2005; continuity is inferred, not proof that every edge was unchanged. The 2002 plan resolves main streets only.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "historical-courtyard-2-8",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "aerial-1984",
+            "troitsk-plan-2002",
+            "owner-historical-access-2026"
+          ],
+          "note": "1984 observed corridor carried forward to 2005; continuity is inferred, not proof that every edge was unchanged. The 2002 plan resolves main streets only. Entire courtyard access to surviving houses uses the owner-authorized 2025 layout; northern/eastern extensions are not resolved by the 1984 observation.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          },
+          "points": [
+            [
+              -38.6,
+              132.259
+            ],
+            [
+              6.481,
+              142.545
+            ],
+            [
+              21.341,
+              122.563
+            ],
+            [
+              28.926,
+              84.113
+            ],
+            [
+              23.512,
+              70.031
+            ],
+            [
+              24.755,
+              55.582
+            ],
+            [
+              31.665,
+              24.713
+            ],
+            [
+              29.993,
+              17.967
+            ],
+            [
+              30.819,
+              12.568
+            ],
+            [
+              33.873,
+              -7.369
+            ],
+            [
+              37.331,
+              -26.26
+            ],
+            [
+              32.334,
+              -46.342
+            ],
+            [
+              33.369,
+              -51.474
+            ],
+            [
+              45.875,
+              -113.501
+            ],
+            [
+              43.755,
+              -140.073
+            ],
+            [
+              66.459,
+              -159.532
+            ],
+            [
+              85.415,
+              -173.08
+            ],
+            [
+              107.621,
+              -187.707
+            ],
+            [
+              111.956,
+              -193.117
+            ],
+            [
+              111.956,
+              -209.37
+            ],
+            [
+              133.196,
+              -228.951
+            ],
+            [
+              178.573,
+              -179.035
+            ],
+            [
+              192.109,
+              -177.41
+            ],
+            [
+              227.907,
+              -135.209
+            ],
+            [
+              242.048,
+              -119.568
+            ],
+            [
+              250.661,
+              -110.707
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-way-28042573",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "troitsk-plan-2002"
+          ],
+          "note": "Shkolnaya corridor interpreted against the 2002 schematic plan and surviving school/housing block. Contemporary centre line is approximate; no surveyed historical edges.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          },
+          "width": 6
+        }
+      ]
+    },
+    {
+      "id": "osm-way-41817335",
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-historical-access-2026",
+            "operator-passport-58749"
+          ],
+          "note": "Access to the dated complete residential block; layout reused from 2025 at the owner request, not read off a 1985 map.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          },
+          "width": 3.8
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "municipal-2004",
+            "troitsk-plan-2002",
+            "owner-historical-access-2026"
+          ],
+          "note": "2004 courtyard repairs support district access. Full surviving drive layout is inferred from 2025, beyond the previously retained short segment.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          },
+          "points": [
+            [
+              2.24,
+              399.214
+            ],
+            [
+              11.579,
+              393.871
+            ],
+            [
+              26.919,
+              381.904
+            ],
+            [
+              106.851,
+              325.843
+            ],
+            [
+              113.256,
+              313.153
+            ],
+            [
+              154.834,
+              282.974
+            ],
+            [
+              211.929,
+              294.151
+            ],
+            [
+              223.572,
+              289.275
+            ],
+            [
+              260.884,
+              297.134
+            ]
+          ],
+          "width": 3.8
+        }
+      ]
+    },
+    {
+      "id": "osm-way-1139282785",
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-historical-access-2026",
+            "operator-passport-58747"
+          ],
+          "note": "Access to the dated complete residential block; layout reused from 2025 at the owner request, not read off a 1985 map.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          },
+          "width": 3.8
+        }
+      ]
+    },
+    {
+      "id": "osm-way-41792318",
+      "periods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "municipal-2004",
+            "owner-historical-access-2026"
+          ],
+          "note": "2004 municipal report mentions the drive from Central Street towards Sirenevy11. Exact route/width are inferred using the surviving courtyard access, not measured on the report.",
+          "surface": "asphalt",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          },
+          "width": 3.8
+        }
+      ]
+    }
+  ],
+  "access": [
+    {
+      "buildingId": "osm-way-116967651",
+      "role": "entrance",
+      "paths": [
+        "observed-entry-116967651-1",
+        "observed-entry-116967651-2",
+        "observed-entry-116967651-3",
+        "observed-entry-116967651-4",
+        "observed-entry-116967651-5"
+      ]
+    },
+    {
+      "buildingId": "osm-way-116967650",
+      "role": "entrance",
+      "paths": [
+        "observed-entry-116967650-1",
+        "observed-entry-116967650-2",
+        "observed-entry-116967650-3"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104608",
+      "role": "entrance",
+      "paths": [
+        "observed-entry-44104608-1",
+        "observed-entry-44104608-2",
+        "observed-entry-44104608-3"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104622",
+      "role": "entrance",
+      "paths": [
+        "observed-entry-44104622-1",
+        "observed-entry-44104622-2"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104623",
+      "role": "entrance",
+      "paths": [
+        "observed-entry-44104623-1",
+        "observed-entry-44104623-2"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104625",
+      "role": "entrance",
+      "paths": [
+        "south-entry-44104625-0",
+        "south-entry-44104625-1",
+        "south-entry-44104625-2"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104617",
+      "role": "entrance",
+      "paths": [
+        "south-entry-44104617-0",
+        "south-entry-44104617-1",
+        "south-entry-44104617-2"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104616",
+      "role": "entrance",
+      "paths": [
+        "south-entry-44104616-0",
+        "south-entry-44104616-1",
+        "south-entry-44104616-2",
+        "south-entry-44104616-3",
+        "south-entry-44104616-4",
+        "south-entry-44104616-5"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104639",
+      "role": "entrance",
+      "paths": [
+        "october-entry-44104639-0",
+        "october-entry-44104639-1",
+        "october-entry-44104639-2"
+      ],
+      "connectTo": {
+        "october-entry-44104639-0": "osm-way-1431986891",
+        "october-entry-44104639-1": "osm-way-1431986891",
+        "october-entry-44104639-2": "osm-way-1431989161"
+      }
+    },
+    {
+      "buildingId": "osm-way-44104637",
+      "role": "entrance",
+      "paths": [
+        "october-entry-44104637-0",
+        "october-entry-44104637-1",
+        "october-entry-44104637-2"
+      ],
+      "connectTo": {
+        "october-entry-44104637-0": "osm-way-41817335",
+        "october-entry-44104637-1": "osm-way-41817335",
+        "october-entry-44104637-2": "osm-way-41817335"
+      }
+    },
+    {
+      "buildingId": "osm-way-44104640",
+      "role": "entrance",
+      "paths": [
+        "october-entry-44104640-1"
+      ]
+    },
+    {
+      "buildingId": "osm-way-116967651",
+      "role": "frontage",
+      "paths": [
+        "observed-6-front-walk"
+      ]
+    },
+    {
+      "buildingId": "osm-way-116967650",
+      "role": "frontage",
+      "paths": [
+        "observed-8-front-walk"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104608",
+      "role": "frontage",
+      "paths": [
+        "observed-14-front-walk",
+        "osm-way-1431986892"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104623",
+      "role": "frontage",
+      "paths": [
+        "observed-12-west-walk",
+        "osm-way-41817334"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104639",
+      "role": "frontage",
+      "paths": [
+        "osm-way-1431986891",
+        "osm-way-41817347",
+        "osm-way-1431989161"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104640",
+      "role": "frontage",
+      "paths": [
+        "osm-way-1432261545",
+        "osm-way-1139282784"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104625",
+      "role": "frontage",
+      "paths": [
+        "south-front-walk-44104625"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104617",
+      "role": "frontage",
+      "paths": [
+        "south-front-walk-44104617"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104616",
+      "role": "frontage",
+      "paths": [
+        "south-front-walk-44104616",
+        "south-central30-end-walk"
+      ]
+    },
+    {
+      "buildingId": "osm-way-40478057",
+      "role": "frontage",
+      "paths": [
+        "osm-way-144310863"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104674",
+      "role": "frontage",
+      "paths": [
+        "osm-way-144308378"
+      ]
+    },
+    {
+      "buildingId": "osm-way-40478057",
+      "role": "entrance",
+      "paths": [
+        "osm-way-538810791",
+        "osm-way-538810792",
+        "osm-way-538810793",
+        "osm-way-538810794",
+        "osm-way-538810795",
+        "osm-way-538810796"
+      ]
+    },
+    {
+      "buildingId": "osm-way-44104674",
+      "role": "entrance",
+      "paths": [
+        "osm-way-520811693",
+        "osm-way-520811694",
+        "osm-way-520811695",
+        "osm-way-520811696"
+      ],
+      "connectTo": {
+        "osm-way-520811694": "osm-way-144308378",
+        "osm-way-520811695": "osm-way-144308378",
+        "osm-way-520811696": "osm-way-144308378"
+      }
+    }
+  ],
+  "additionalPaths": [
+    {
+      "id": "historical-central30-courtyard-return",
+      "name": "Дворовый подход к Центральной, 30",
+      "kind": "service",
+      "width": 3.8,
+      "surface": "asphalt",
+      "points": [
+        [
+          178.573,
+          -179.035
+        ],
+        [
+          192.109,
+          -177.41
+        ],
+        [
+          227.907,
+          -135.209
+        ],
+        [
+          242.048,
+          -119.568
+        ],
+        [
+          250.661,
+          -110.707
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-historical-access-2026",
+            "operator-passport-58763"
+          ],
+          "accessFor": "osm-way-44104616",
+          "note": "Short return of the surviving courtyard access to the house completed in 1975, joined to the 1984 interpreted courtyard corridor. Layout reused from 2025 at owner request; exact 1985 alignment unverified.",
+          "crossSection": {
+            "lift": 0.035,
+            "kerbSides": []
+          }
+        }
+      ]
+    }
+  ]
+}

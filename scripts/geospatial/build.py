@@ -11,6 +11,7 @@ from scope import inside, clip_line
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/generators'))
 from panel_houses import apply_panel_houses
+from historical_access import apply_historical_access
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
 
@@ -273,6 +274,7 @@ def main():
                     path[key] = copy.deepcopy(patch[key])
         for key in ('paths', 'objects', 'trees'):
             data['environment'][key].extend(copy.deepcopy(authored.get(key, [])))
+    apply_historical_access(data, ROOT)
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))

@@ -9,7 +9,7 @@ try{
  const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data),ids=['osm-way-44104639','osm-way-44104640','osm-way-44104637','osm-relation-2611805'];
  for(const id of ids){await page.evaluate(id=>window.__SOLNECHNAYA__.inspect(id),id);check('Address can be inspected: '+id,(await page.locator('#building-title').innerText())===(data.buildings.find(b=>b.id===id).name??data.buildings.find(b=>b.id===id).address));}
  check('School inspector links to its OSM relation',await page.locator('#building-info a[href="https://www.openstreetmap.org/relation/2611805"]').count()===1);await page.locator('#inspector-close').click();
- check('Eight additional approaches are modern-only',data.environment.paths.filter(p=>p.id.startsWith('october-entry-')).length===8&&data.environment.paths.filter(p=>p.id.startsWith('october-entry-')).every(p=>p.periods.length===1&&p.periods[0].year===2025));
+ check('Eight modern approaches retain their 2025 geometry',data.environment.paths.filter(p=>p.id.startsWith('october-entry-')).length===8&&data.environment.paths.filter(p=>p.id.startsWith('october-entry-')).every(p=>p.periods.some(q=>q.year===2025)));
  const entrance=data.buildings.find(b=>b.id==='osm-way-44104639').entrances.value[1],p=entrance.position,n=entrance.normal;
  await page.evaluate(({p,n})=>{window.__SOLNECHNAYA__.teleport([p[0]+n[0]*7,p[1]+n[1]*7]);window.__SOLNECHNAYA__.setCamera(Math.atan2(-n[0],-n[1]),.3,5);},{p,n});
  const samples=[];report.views=[];await page.keyboard.down('w');for(let i=0;i<13;i++){await page.waitForTimeout(110);samples.push(await page.evaluate(()=>window.__SOLNECHNAYA__.state()));}await page.keyboard.up('w');

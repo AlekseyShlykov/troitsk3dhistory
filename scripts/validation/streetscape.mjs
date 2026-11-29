@@ -12,7 +12,7 @@ try {
  await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
  const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data);
  const approaches=data.environment.paths.filter(p=>p.id.startsWith('observed-entry-'));
- check('All 15 physical entrance approaches belong only to 2025',approaches.length===15&&approaches.every(p=>p.periods.length===1&&p.periods[0].year===2025));
+ check('All 15 modern entrance approaches retain a 2025 period',approaches.length===15&&approaches.every(p=>p.periods.some(q=>q.year===2025)));
  check('House 14 has three west-facing entrance assemblies',data.buildings.find(b=>b.id==='osm-way-44104608').entrances.value.every(e=>e.normal[0]<-.9));
  await page.evaluate(()=>{window.__SOLNECHNAYA__.teleport([-45.2,170]);window.__SOLNECHNAYA__.setCamera(Math.PI/2,.34,6);});
  await page.keyboard.down('w');const samples=[];
