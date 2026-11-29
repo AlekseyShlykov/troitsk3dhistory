@@ -134,7 +134,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())

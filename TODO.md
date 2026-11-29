@@ -25,7 +25,7 @@
 - [ ] Verify remaining hidden utility elevations and historic finishes; 2025 visible door/vent/window/roof details now modelled. Dimensions and TP-501/CTP-50 assignments remain inferred.
 - [ ] Acquire address-specific sections/measurements for the five houses; current total heights, slab pitch, plinth, canopy/stair metrics and hidden bays are estimates.
 - [ ] Establish precise 1985/2005 finishes and entrance configurations, and 2025 survival/position of trees inferred from pre-2013 photos.
-- [ ] Resolve completion-date conflicts for 6/8/14 using original municipal records, not snippets.
+- [x] Read full official municipal rows for6/8/14: reported1976/1976/1977. Upgrade primary confidence; preserve secondary conflicts and unknown occupancy months.
 - [ ] Establish construction stages of towers 10/12 in 1985; current snapshots omit them without claiming empty sites.
 - [ ] Identify original USGS 1984 aerial scene and quantify georeferencing error. Keep publisher date and one-year road uncertainty explicit.
 - [ ] Obtain permitted detailed 2005 aerial/plan evidence to locate courtyard and forest pedestrian routes. Google mosaic is linked only; Landsat does not resolve individual footpaths.
@@ -109,7 +109,8 @@
 - [ ] Refine the plaza's south glazed hall (Sirenevy1A; the north library is a separate ordinary brick volume), exact terrace/planter footprints, original roof lights, entrance doors, and the2005 large fountain from dated photographic evidence. Current scene is a sourced approximation, not an exact replica.
 - [ ] Find precise historic lateral/entrance paths and ground levels;2002 map/2005 newspaper support main corridors only. Full-resolution historical footprints/roof shapes and intra-year1985/2005 completion stages remain incomplete.
 - [ ] Obtain surveyed terrain/spot heights or a reliable engineering topo plan. Current~30m source, smoothing and inferred aprons do not verify street-scale/historic earthworks.
-- [ ] Resolve original USGS1984 aerial identity and visually verify the indexed1988 DetskiyMir caption (local sources disagree1986/1987); do not collapse the date range.
+- [x] Visually verify the original1988 DetskiyMir caption (construction1987); retain the conflicting local1986 chronology.
+- [ ] Resolve original USGS1984 aerial identity and georeferencing error.
 
 - [ ] Resolve2025 construction footprint/stage of new adult clinic October5A: current OSM way was mapped after2025, while an obstructed2025 panorama shows a skeleton. Do not backdate its completed2026 shape or equate mapping date with physical absence.
 - [ ] Resolve intra-year occupancy for buildings reported complete1985/2005; year-level passports do not establish the exact summer date shown by the UI.
@@ -141,7 +142,8 @@
 - [x] Reduce terrain conditioning sigma100→50m at1:1 scale, retaining raw FABDEM and dated local earthwork overrides.
 - [x] Cut overlapping route surfaces and the grass beneath them, share the resulting geometry with physics, and ground the player on the visible surface. Remove route-blocking tree/furniture candidates while retaining original evidence coordinates for review; improve depth precision for facade overlays.
 - [x] Add MIT with Aleksey Shlykov's authorship and an explicit Russian attribution requirement/example for reuse in games or other projects; add NOTICE, asset-license boundaries and a short Russian README.
-- [ ] Complete the remaining24 residential entrance-marker reviews and all-side/metric verification; facade/window counts, precise historic courtyard paths and surveyed ground levels remain incomplete.
+- [x] Review the remaining24 residential address groups on the public Yandex map; add76 inspected points for22 houses, bringing authored coverage to52/54. Preserve grouped/unnumbered markers and alignment uncertainty.
+- [ ] Resolve Sportivnaya3/5 renovation footprints and individual exterior doors; current public map review does not yield reliable numbered coordinates. Finish all-side/metric entrance verification, facade/window counts, historic courtyard paths and surveyed ground levels.
 - [ ] Revisit the26 photographic tree candidates withheld by route/building/entrance clearance; confirm source location and survival instead of inventing a new position.
 - [ ] Provision a persistent public photo/comment API when public hosting is requested; GitHub Pages alone cannot store shared uploads.
 
@@ -166,4 +168,11 @@
 - [ ] Match the ISAN old/new laboratory wings and warehouses unambiguously to photographs/plans before replacing their remaining floor fallbacks. Current2013/2018 front references do not safely identify every volume.
 - [ ] Measure the substation's garage roof split, doors/window totals, canopy and exact ramp/stair geometry; survey its complete perimeter and finishes. Current metric dimensions are inferred.
 - [ ] Verify the parish school's hidden north/west entrances, ramps and roof dormer; locate the former wooden school. Do not use the parish's2011 start as the new building's completion date.
-- [ ] Continue the remaining37 context floor counts and24 residential entrance reviews. This checkpoint resolves three service-height fallbacks, not the whole reconstruction.
+- [ ] Continue the remaining37 context floor counts. The later entrance-card pass reviewed all24 address groups, with Sportivnaya3/5 still lacking reliable door coordinates; complete all-side/metric verification remains open.
+
+## Entrance cards and primary-date continuation — 2026-11-29
+
+- [x] Preserve raw displayed card coordinates, independent OSM alignment distances, manual corner decisions and a reproducible generator.
+- [x] Read seven full Akademservice passports; separate basement levels from6 above-ground floors and retain unresolved5-level wing geometry.
+- [ ] Match the5-level wings of Fizicheskaya10/12/14 to source plans/panoramas; do not use total7 levels as7 above ground.
+- [x] Pass85 unit +4 API tests, build,44 full +21 feature browser checks,74 new entrance approaches, deterministic generation/scope checks and nine-view measured performance. Keep two out-of-scope points separate.

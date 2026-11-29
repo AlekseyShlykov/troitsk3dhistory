@@ -1,6 +1,6 @@
 # Reconstruction confidence
 
-Construction date confidence counts: {'verified': 34, 'inferred': 26, 'procedural': 0, 'unknown': 91}.
+Construction date confidence counts: {'verified': 44, 'inferred': 16, 'procedural': 0, 'unknown': 91}.
 
 Confidence is stored per attribute: completion, construction start, demolition, floors, height, series, facade and historical presence each have their own evidence IDs and notes. A known completion date does not verify a historical facade.
 

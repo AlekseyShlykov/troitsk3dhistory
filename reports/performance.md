@@ -86,3 +86,7 @@ Same production build; variant 'nosite' removes only the terrain cut and the new
 | site | 31.0 | 29.9 | 28.8 |
 
 Scene triangles 3,850,646 → 3,927,066. Thermal throttling dominates; no FPS loss above noise. Cost: +76,420 scene triangles (+2.0%, mostly the 0.5 m ground patch over the cut and playground pieces).
+
+### Entrance-card continuation — 2026-11-29
+
+Native Chrome158.0.8127.37, macOS Intel i5-8259U/8GiB/IrisPlus655,1440×900,medium,shadows,.6vegetation. Four-second standing samples after1.8s settling, research browser blank; no concurrent game QA.1985/2005 spawn54.36/36.64 wallFPS.2025 spawn30.64, plaza31.19, woodland33.47, stadium34.15, baths27.61, ambulance25.11, parish school28.56. Generation1496/2789.5/11082.1ms; initial readiness3065.7ms. Scene inventory2,012,256/1,942,884/4,267,290 triangles (+6012 modern vs previous). The observed FPS/generation variance is larger than this small geometry delta; no controlled performance regression or worst-case riding guarantee inferred. Raw record: streetscape-performance.json.74 new door approaches pass; two source points outside the playable union are listed separately.

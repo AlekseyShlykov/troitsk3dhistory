@@ -2008,13 +2008,14 @@
       },
       "completed": {
         "value": 1977,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
           "municipal-2008",
           "mos-repairs",
-          "osm"
+          "osm",
+          "mos-primary-years-2024"
         ],
-        "note": "Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred."
+        "note": "Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred. Official municipal commissioning-year column read directly; this verifies the reported year, not precise occupancy or historic finishes."
       },
       "started": {
         "value": null,
@@ -10687,6 +10688,56 @@
           "expansion-panorama-2025"
         ],
         "note": "Visible street-side silhouette interpretation. Obscured elevations/window counts remain unverified."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              489.391,
+              397.057
+            ],
+            "normal": [
+              -0.764902,
+              0.644147
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              461.495,
+              363.931
+            ],
+            "normal": [
+              -0.764902,
+              0.644147
+            ],
+            "label": "2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -10959,6 +11010,56 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              54.849,
+              575.99
+            ],
+            "normal": [
+              0.565146,
+              0.824991
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              36.314,
+              588.686
+            ],
+            "normal": [
+              0.565146,
+              0.824991
+            ],
+            "label": "2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -11536,13 +11637,14 @@
       },
       "completed": {
         "value": 1976,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
           "municipal-2013",
           "mos-repairs",
-          "osm"
+          "osm",
+          "mos-primary-years-2024"
         ],
-        "note": "Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection."
+        "note": "Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection. Official municipal commissioning-year column read directly; this verifies the reported year, not precise occupancy or historic finishes."
       },
       "started": {
         "value": null,
@@ -12012,10 +12114,12 @@
       },
       "completed": {
         "value": 1976,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "osm",
+          "mos-primary-years-2017"
+        ],
+        "note": " Official municipal commissioning-year column read directly; this verifies the reported year, not precise occupancy or historic finishes."
       },
       "started": {
         "value": null,
@@ -12901,6 +13005,122 @@
           "expansion-panorama-2025"
         ],
         "note": "2025 courtyard panorama at37.296795,55.471482 dir95 shows green/white panel grid and regular windows on the inner L faces without projecting balconies. Opposite faces remain inferred; exact window modules unresolved."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              412.231,
+              373.475
+            ],
+            "normal": [
+              -0.70714,
+              0.707073
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              397.78,
+              359.022
+            ],
+            "normal": [
+              -0.70714,
+              0.707073
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              383.557,
+              344.798
+            ],
+            "normal": [
+              -0.70714,
+              0.707073
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              368.859,
+              330.099
+            ],
+            "normal": [
+              -0.70714,
+              0.707073
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              345.452,
+              314.118
+            ],
+            "normal": [
+              -0.293915,
+              0.955831
+            ],
+            "label": "5"
+          },
+          {
+            "position": [
+              326.735,
+              308.363
+            ],
+            "normal": [
+              -0.293915,
+              0.955831
+            ],
+            "label": "6"
+          },
+          {
+            "position": [
+              308.075,
+              302.625
+            ],
+            "normal": [
+              -0.293915,
+              0.955831
+            ],
+            "label": "7"
+          },
+          {
+            "position": [
+              287.645,
+              296.343
+            ],
+            "normal": [
+              -0.293915,
+              0.955831
+            ],
+            "label": "8"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -14933,10 +15153,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -14974,7 +15195,90 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": false
+      "background": false,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -161.324,
+              -176.029
+            ],
+            "normal": [
+              0.559573,
+              0.828781
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -184.294,
+              -158.153
+            ],
+            "normal": [
+              0.997709,
+              0.067657
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -174.337,
+              -137.605
+            ],
+            "normal": [
+              0.834364,
+              -0.551213
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              -158.607,
+              -113.795
+            ],
+            "normal": [
+              0.834364,
+              -0.551213
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              -142.756,
+              -97.172
+            ],
+            "normal": [
+              0.033237,
+              -0.999447
+            ],
+            "label": "5"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503207700",
@@ -15194,7 +15498,47 @@
         "name": "ЖК \"Берёзовый мир\"",
         "start_date": "2011"
       },
-      "background": false
+      "background": false,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -69.824,
+              385.275
+            ],
+            "normal": [
+              0.633938,
+              0.773384
+            ],
+            "label": "",
+            "noPlate": true
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503210194",
@@ -15312,6 +15656,89 @@
         "confidence": "procedural",
         "evidence": [],
         "note": "Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -143.965,
+              105.208
+            ],
+            "normal": [
+              -0.216839,
+              0.976207
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -125.271,
+              101.377
+            ],
+            "normal": [
+              0.441657,
+              0.897184
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -112.095,
+              74.647
+            ],
+            "normal": [
+              0.970019,
+              0.24303
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              -106.935,
+              54.049
+            ],
+            "normal": [
+              0.970019,
+              0.24303
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              -101.437,
+              32.104
+            ],
+            "normal": [
+              0.970019,
+              0.24303
+            ],
+            "label": "5"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -15426,6 +15853,67 @@
         "confidence": "procedural",
         "evidence": [],
         "note": "Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -105.542,
+              -11.059
+            ],
+            "normal": [
+              -0.979018,
+              -0.203772
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -101.858,
+              -28.76
+            ],
+            "normal": [
+              -0.979018,
+              -0.203772
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -101.897,
+              -47.178
+            ],
+            "normal": [
+              -0.738231,
+              0.674548
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -15544,6 +16032,67 @@
         "confidence": "procedural",
         "evidence": [],
         "note": "Unsurveyed working dimensions: floor-to-floor heights include slabs; taller ground floor of the towers is inferred. Need address-specific section drawings. Do not treat these values as verified measurements."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -87.234,
+              -94.592
+            ],
+            "normal": [
+              -0.97821,
+              -0.207619
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -82.825,
+              -115.366
+            ],
+            "normal": [
+              -0.97821,
+              -0.207619
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -82.589,
+              -129.945
+            ],
+            "normal": [
+              -0.970052,
+              0.242897
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -15608,10 +16157,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -15649,7 +16199,90 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": false
+      "background": false,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -67.515,
+              -181.64
+            ],
+            "normal": [
+              -0.985088,
+              -0.172053
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -64.65,
+              -198.042
+            ],
+            "normal": [
+              -0.985088,
+              -0.172053
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -65.703,
+              -213.059
+            ],
+            "normal": [
+              -0.874329,
+              0.485334
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              -86.185,
+              -221.835
+            ],
+            "normal": [
+              -0.248641,
+              0.968596
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              -117.931,
+              -206.99
+            ],
+            "normal": [
+              0.584317,
+              0.811525
+            ],
+            "label": "5"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503211625",
@@ -15762,7 +16395,57 @@
         "building:levels": "7",
         "start_date": "2016"
       },
-      "background": true
+      "background": true,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -248.348,
+              -107.802
+            ],
+            "normal": [
+              0.974402,
+              0.224814
+            ],
+            "label": "1,2"
+          },
+          {
+            "position": [
+              -256.506,
+              -72.445
+            ],
+            "normal": [
+              0.974402,
+              0.224814
+            ],
+            "label": "3,4"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503211626",
@@ -15875,7 +16558,101 @@
         "building:levels": "6",
         "start_date": "2016"
       },
-      "background": false
+      "background": false,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -167.136,
+              -4.713
+            ],
+            "normal": [
+              -0.553215,
+              -0.833038
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -160.932,
+              -13.787
+            ],
+            "normal": [
+              -0.954467,
+              -0.298315
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -167.86,
+              -28.895
+            ],
+            "normal": [
+              -0.833075,
+              0.55316
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              -176.457,
+              -41.841
+            ],
+            "normal": [
+              -0.833075,
+              0.55316
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              -188.435,
+              -54.032
+            ],
+            "normal": [
+              -0.057127,
+              0.998367
+            ],
+            "label": "5"
+          },
+          {
+            "position": [
+              -202.505,
+              -48.994
+            ],
+            "normal": [
+              0.569151,
+              0.822233
+            ],
+            "label": "6"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503211627",
@@ -15956,7 +16733,57 @@
         "building:levels": "6",
         "start_date": "2016"
       },
-      "background": true
+      "background": true,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -219.098,
+              -7.418
+            ],
+            "normal": [
+              0.815443,
+              -0.578837
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -211.612,
+              3.128
+            ],
+            "normal": [
+              0.815443,
+              -0.578837
+            ],
+            "label": "2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503211628",
@@ -16037,7 +16864,57 @@
         "building:levels": "6",
         "start_date": "2016"
       },
-      "background": false
+      "background": false,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -185.59,
+              39.783
+            ],
+            "normal": [
+              0.815207,
+              -0.57917
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -177.995,
+              50.474
+            ],
+            "normal": [
+              0.815207,
+              -0.57917
+            ],
+            "label": "2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503217686",
@@ -16081,10 +16958,12 @@
       "kind": "apartments",
       "floors": {
         "value": 6,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
+          "aks-passports-2026",
           "osm"
-        ]
+        ],
+        "note": "Primary passport explicitly separates6 above-ground+1 underground. Axes1–2/3–4 have5 above-ground+1 underground; their exact wing polygons remain unresolved. Six is the maximum occupied height, not a claim that every wing has6 floors. Basement is not an extra visible floor."
       },
       "height": {
         "value": 18.200000000000003,
@@ -16093,10 +16972,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -16134,7 +17014,76 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": true
+      "background": true,
+      "stairwells": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "aks-passports-2026"
+        ],
+        "note": "Reported staircase sections; not necessarily equal to the total number of exterior service doors."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -234.762,
+              -377.124
+            ],
+            "normal": [
+              -0.219161,
+              0.975689
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -251.931,
+              -379.042
+            ],
+            "normal": [
+              0.486427,
+              0.873721
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -260.235,
+              -361.368
+            ],
+            "normal": [
+              0.970182,
+              0.242379
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503217689",
@@ -16178,10 +17127,12 @@
       "kind": "apartments",
       "floors": {
         "value": 6,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
+          "aks-passports-2026",
           "osm"
-        ]
+        ],
+        "note": "Primary passport explicitly separates6 above-ground+1 underground. Axes1–2/3–4 have5 above-ground+1 underground; their exact wing polygons remain unresolved. Six is the maximum occupied height, not a claim that every wing has6 floors. Basement is not an extra visible floor."
       },
       "height": {
         "value": 18.200000000000003,
@@ -16190,10 +17141,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -16231,7 +17183,76 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": true
+      "background": true,
+      "stairwells": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "aks-passports-2026"
+        ],
+        "note": "Reported staircase sections; not necessarily equal to the total number of exterior service doors."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -193.356,
+              -345.46
+            ],
+            "normal": [
+              -0.974856,
+              -0.222837
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -191.616,
+              -362.636
+            ],
+            "normal": [
+              -0.872632,
+              0.488378
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -204.169,
+              -371.397
+            ],
+            "normal": [
+              -0.29209,
+              0.956391
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503217692",
@@ -16275,10 +17296,12 @@
       "kind": "apartments",
       "floors": {
         "value": 6,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
+          "aks-passports-2026",
           "osm"
-        ]
+        ],
+        "note": "Primary passport explicitly separates6 above-ground+1 underground. Axes1–2/3–4 have5 above-ground+1 underground; their exact wing polygons remain unresolved. Six is the maximum occupied height, not a claim that every wing has6 floors. Basement is not an extra visible floor."
       },
       "height": {
         "value": 18.200000000000003,
@@ -16287,10 +17310,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -16328,7 +17352,76 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": true
+      "background": true,
+      "stairwells": {
+        "value": 3,
+        "confidence": "verified",
+        "evidence": [
+          "aks-passports-2026"
+        ],
+        "note": "Reported staircase sections; not necessarily equal to the total number of exterior service doors."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -274.048,
+              -285.07
+            ],
+            "normal": [
+              -0.447446,
+              -0.894311
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -269.573,
+              -287.309
+            ],
+            "normal": [
+              -0.447446,
+              -0.894311
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -251.99,
+              -297.465
+            ],
+            "normal": [
+              0.96846,
+              0.249167
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503217694",
@@ -16384,10 +17477,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -16425,7 +17519,68 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": true
+      "background": true,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -254.318,
+              -219.16
+            ],
+            "normal": [
+              0.809645,
+              -0.58692
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -245.107,
+              -210.932
+            ],
+            "normal": [
+              0.252194,
+              -0.967677
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -233.972,
+              -216.137
+            ],
+            "normal": [
+              -0.587639,
+              -0.809123
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503217696",
@@ -16481,10 +17636,11 @@
       },
       "completed": {
         "value": 2014,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "aks-passports-2026"
+        ],
+        "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       },
       "started": {
         "value": null,
@@ -16522,7 +17678,68 @@
         "building:levels": "6",
         "start_date": "2014"
       },
-      "background": true
+      "background": true,
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              -194.926,
+              -243.986
+            ],
+            "normal": [
+              -0.583182,
+              -0.812341
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              -189.569,
+              -251.02
+            ],
+            "normal": [
+              -0.996573,
+              -0.082724
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              -192.087,
+              -257.84
+            ],
+            "normal": [
+              -0.827746,
+              0.561103
+            ],
+            "label": "3"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
+      }
     },
     {
       "id": "osm-way-503217698",
@@ -21305,6 +22522,56 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              103.761,
+              647.748
+            ],
+            "normal": [
+              0.547441,
+              0.836844
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              84.962,
+              660.046
+            ],
+            "normal": [
+              0.547441,
+              0.836844
+            ],
+            "label": "2"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -22560,6 +23827,45 @@
           "expansion-panorama-2025"
         ],
         "note": "Blue-gray panel end planes, narrow vertical openings and brick lower faces seen in the tower group. Metric pitch, hidden opposite end and exact opening positions inferred; no photographic pixels used."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              216.721,
+              326.092
+            ],
+            "normal": [
+              -0.98251,
+              -0.186211
+            ],
+            "label": "1"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -25465,6 +26771,78 @@
           "operator-passport-58852"
         ],
         "note": "Passport staircase sections; does not locate or number individual exterior doors."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              742.068,
+              628.749
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              730.314,
+              615.073
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              717.637,
+              600.322
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              705.585,
+              586.299
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "4"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -26384,6 +27762,122 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Regular bay layout estimated where trees/hidden elevations prevent counting. Not an exact opening audit."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              835.71,
+              540.288
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              826.205,
+              529.079
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              816.134,
+              517.204
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              805.388,
+              504.533
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "4"
+          },
+          {
+            "position": [
+              796.37,
+              493.9
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "5"
+          },
+          {
+            "position": [
+              787.81,
+              483.805
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "6"
+          },
+          {
+            "position": [
+              778.469,
+              472.79
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "7"
+          },
+          {
+            "position": [
+              767.75,
+              460.151
+            ],
+            "normal": [
+              -0.762672,
+              0.646786
+            ],
+            "label": "8"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified."
+      },
+      "entranceDesign": {
+        "value": {
+          "kind": "generic",
+          "observedFrom": 2025,
+          "width": 1.55,
+          "depth": 0.05,
+          "doorWidth": 1.05,
+          "landingHeight": 0,
+          "landingDepth": 0.65,
+          "steps": 0,
+          "tread": 0.28
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026"
+        ],
+        "note": "Neutral shallow door frame until porch photographs are matched. No invented stairs or accessibility ramp."
       }
     },
     {
@@ -58114,6 +59608,56 @@
       "accessed": "2026-11-28",
       "status": "Full syndicated report and exterior photo viewed; parish primary search-index corroboration",
       "notes": "Viktor Vasenin Ministry photograph shows the school south of the church, matching the current rectangle: one high occupied storey above a partly exposed basement, pale walls, brown plinth, three arched windows on the short east face and a shallow hip roof. Full Foma report2September2019 records October2018 start and opening by1September2019; the primary parish article independently matches these dates in the public search index, but now redirects to the homepage: https://www.troitsk-hram.ru/news/otkrytie-i-osvyaschenie-novogo-zdaniya-voskresnoy-/ . The earlier2011 wooden school is a different phase, not this structure. Metric heights, obscured faces/doors and roof dormer remain unmeasured."
+    },
+    {
+      "id": "yandex-entrance-cards-2026",
+      "title": "Selected numbered Yandex entrance cards, individually reviewed",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/",
+      "kind": "map reference",
+      "license": "Public UI reference only; no imagery redistributed",
+      "status": "viewed",
+      "accessed": "2026-11-29",
+      "notes": "Individual card URLs, displayed coordinates and grouped labels retained in data/raw/entrance-markers-2026-11-29.json. Positions aligned to independent OSM wall geometry; metrics/porches remain inferred. Temporal continuity separately attributed to user."
+    },
+    {
+      "id": "mos-primary-years-2017",
+      "title": "Moscow capital-repair programme2018–2020, official commissioning-year column",
+      "url": "https://www.mos.ru/upload/documents/files/9407/47_KP_2018-2020_1.pdf",
+      "kind": "primary municipal record",
+      "license": "Reference facts only; no document imagery redistributed",
+      "status": "viewed",
+      "accessed": "2026-11-29",
+      "notes": "Full official document text read through public web viewer; printed182, row17783 reports Solnechnaya6 commissioned1976. Automated collector refused robots.txt and stopped."
+    },
+    {
+      "id": "mos-primary-years-2024",
+      "title": "Moscow capital-repair programme2021–2023, official address/year rows",
+      "url": "https://www.mos.ru/upload/documents/files/74/36_KP_2021-2023RazdelIot08042024.pdf",
+      "kind": "primary municipal record",
+      "license": "Reference facts only; no document imagery redistributed",
+      "status": "viewed",
+      "accessed": "2026-11-29",
+      "notes": "Full official table text, printed103: Solnechnaya8 row17784 reports1976; Solnechnaya14 row17780 reports1977. Alternative secondary years retained in building notes. Automated collector refused robots.txt and stopped."
+    },
+    {
+      "id": "detskiy-mir-journal-1988",
+      "title": "Архитектура СССР, март–апрель1988, печатнаястр.9: Детский мир в Троицке",
+      "url": "https://www.maca.ru/attach/catalog/v_1929_38.pdf",
+      "kind": "dated architectural journal",
+      "license": "Reference only; source imagery not redistributed",
+      "status": "viewed",
+      "accessed": "2026-11-29",
+      "notes": "PDF page11 visually inspected. Caption reports design1983, construction1987. Photo has brick two-level volumes and roof clerestories between towers. Local1986 chronology remains a conflict; exact photo capture date unknown."
+    },
+    {
+      "id": "aks-passports-2026",
+      "title": "Академсервис · семь первичных паспортов домов Физической улицы и Троицкого бульвара",
+      "url": "https://uk-aks.ru/",
+      "kind": "primary operator passports",
+      "license": "reference only; selected facts, no source images redistributed",
+      "status": "seven full public pages inspected; exact URLs and hashes in raw fact records",
+      "accessed": "2026-11-29",
+      "notes": "2014 construction year. Fizicheskaya10/12/14 explicitly distinguish6 above-ground+1 basement and5-level wings. Troitsky4/5/6/7 total-floor wording does not resolve above-ground counts; preserve uncertainty. See data/raw/aks-passports-2026-11-29.json."
     }
   ]
 }

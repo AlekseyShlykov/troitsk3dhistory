@@ -221,13 +221,14 @@
     "stage": "complete",
     "completed": {
       "value": 1977,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
         "municipal-2008",
         "mos-repairs",
-        "osm"
+        "osm",
+        "mos-primary-years-2024"
       ],
-      "note": "Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred."
+      "note": "Conflict: Jkhdom and user lead report 1978. Municipal indexed 1977 preferred; confidence remains inferred. Official municipal commissioning-year column read directly; this verifies the reported year, not precise occupancy or historic finishes."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -899,13 +900,14 @@
     "stage": "complete",
     "completed": {
       "value": 1976,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
         "municipal-2013",
         "mos-repairs",
-        "osm"
+        "osm",
+        "mos-primary-years-2024"
       ],
-      "note": "Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection."
+      "note": "Conflict: Tvoyadres reports 1977. Municipal indexed record preferred pending direct inspection. Official municipal commissioning-year column read directly; this verifies the reported year, not precise occupancy or historic finishes."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
@@ -921,10 +923,12 @@
     "stage": "complete",
     "completed": {
       "value": 1976,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "osm",
+        "mos-primary-years-2017"
+      ],
+      "note": " Official municipal commissioning-year column read directly; this verifies the reported year, not precise occupancy or historic finishes."
     },
     "presence": {
       "value": "Historic presence inferred from completion date where known; otherwise contemporary footprint carried backward with unknown confidence.",
