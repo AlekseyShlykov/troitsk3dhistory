@@ -60,6 +60,8 @@ export interface Building {
   lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
   civic?:Attribute<CivicSpec>;
   towerDetail?:Attribute<TowerDetail>;
+  /** Dated full-height frame; slab/column metrics are separately inferred. */
+  constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
 }
 /** Address-specific observed tower details. Fractions run along footprint edge i
  * from point i to point i+1; heights are metres above the building base. */

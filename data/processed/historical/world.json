@@ -31849,6 +31849,183 @@
         ],
         "note": "Green sheet-metal enclosure with two curved ventilation cowls, visible in licensed photograph 130 west of house 12. Location (~5–10 m uncertainty) and dimensions inferred from the camera view; User explicitly states this is not the second requested low building. Retained as an additional photographic detail; survival into 2025 is inferred from the pre-2013 photo, not confirmed by that clarification."
       }
+    },
+    {
+      "id": "reference-clinic-october5a-construction",
+      "osmId": 1561412578,
+      "address": "Октябрьский проспект, 5А · строительство",
+      "name": "Строительство взрослой поликлиники",
+      "footprint": [
+        [
+          -24.787,
+          783.155
+        ],
+        [
+          -10.342,
+          803.794
+        ],
+        [
+          14.173,
+          786.65
+        ],
+        [
+          33.52,
+          814.291
+        ],
+        [
+          48.078,
+          804.105
+        ],
+        [
+          47.087,
+          802.691
+        ],
+        [
+          48.709,
+          801.556
+        ],
+        [
+          47.529,
+          799.875
+        ],
+        [
+          51.088,
+          797.382
+        ],
+        [
+          2.234,
+          727.573
+        ],
+        [
+          -1.23,
+          730.0
+        ],
+        [
+          -2.36,
+          728.386
+        ],
+        [
+          -3.969,
+          729.51
+        ],
+        [
+          -4.966,
+          728.096
+        ],
+        [
+          -19.555,
+          738.304
+        ],
+        [
+          -0.202,
+          765.956
+        ]
+      ],
+      "kind": "hospital",
+      "floors": {
+        "value": 4,
+        "confidence": "verified",
+        "evidence": [
+          "clinic-builder-2026"
+        ],
+        "note": "Four above-ground floors. Basement is separate and not an extra above-ground row."
+      },
+      "height": {
+        "value": 17.5,
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ],
+        "note": "Provisional4.2m slab pitch+.4m plinth+.3m roof; not surveyed."
+      },
+      "completed": {
+        "value": 2026,
+        "confidence": "verified",
+        "evidence": [
+          "clinic-builder-2026",
+          "clinic-operator-2026"
+        ],
+        "note": "Permit7August2026; operation24August2026. Never backdate as completed in2025."
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "demolished": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "series": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "presence": {
+        "value": "Four-level construction frame reported by26May2025; current OSM outline only an inferred plan guide, not a2025 mapping claim.",
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ]
+      },
+      "states": [
+        {
+          "from": 2025,
+          "to": 2025,
+          "stage": "construction",
+          "confidence": "inferred",
+          "evidence": [
+            "clinic-stage-2025"
+          ]
+        }
+      ],
+      "tags": {
+        "building": "hospital",
+        "addr:street": "Октябрьский проспект",
+        "addr:housenumber": "5А"
+      },
+      "background": false,
+      "observedPeriods": [
+        2025
+      ],
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            4.2,
+            4.2,
+            4.2,
+            4.2
+          ],
+          "plinth": 0.4,
+          "roofSlab": 0.3,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ],
+        "note": "Metric pitch is inferred, not a reported height."
+      },
+      "constructionFrame": {
+        "value": {
+          "from": 2025,
+          "to": 2025,
+          "slabThickness": 0.3,
+          "columnWidth": 0.45,
+          "baySpacing": 6
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ],
+        "note": "Full-height frame rather than a generic35%-height box. Slabs/columns are a procedural interpretation. Exact infill/facade progress and structural grid unresolved; do not portray finished2026 cladding."
+      }
     }
   ],
   "roads": [
@@ -43876,12 +44053,23 @@
           "year": 2025,
           "confidence": "inferred",
           "evidence": [
-            "osm-versions-2025"
+            "osm-versions-2025",
+            "clinic-stage-2025"
           ],
-          "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey."
+          "note": "Keep only the eastern outside run. The earlier mapped continuation intersects the inferred2025 clinic frame; withheld until construction-site access is resolved. Original full OSM geometry is preserved separately.",
+          "points": [
+            [
+              55.416,
+              780.984
+            ],
+            [
+              91.019,
+              769.897
+            ]
+          ]
         }
       ],
-      "geometryNote": "Clipped to the requested coverage boundary at Yubileynaya; not a physical road end."
+      "geometryNote": "2025 clinic construction conflict: retain outside source vertices only, do not draw the obsolete continuation under the frame."
     },
     {
       "id": "osm-way-1123917265",
@@ -59658,6 +59846,36 @@
       "status": "seven full public pages inspected; exact URLs and hashes in raw fact records",
       "accessed": "2026-11-29",
       "notes": "2014 construction year. Fizicheskaya10/12/14 explicitly distinguish6 above-ground+1 basement and5-level wings. Troitsky4/5/6/7 total-floor wording does not resolve above-ground counts; preserve uncertainty. See data/raw/aks-passports-2026-11-29.json."
+    },
+    {
+      "id": "clinic-stage-2025",
+      "title": "Префектура ТиНАО · стройка поликлиники,26мая2025 (публичная перепечатка)",
+      "url": "https://news.rambler.ru/community/54726822-novaya-poliklinika-v-troitske-otkroetsya-v-2025-godu/amp/",
+      "kind": "dated construction report",
+      "status": "indexed attributed reprint inspected; stage inferred, exact geometry unresolved",
+      "notes": "Monolith of4-level building reported complete; September district report corroborates.2025 opening was a plan, not actual completion.",
+      "license": "reference only; no source imagery redistributed",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "clinic-builder-2026",
+      "title": "СУ-555 · разрешение на ввод поликлиники,7августа2026",
+      "url": "https://gcsu-555.ru/ru/novosti/gk-su-555-postroila-polikliniku-v-troitske/",
+      "kind": "primary builder report",
+      "status": "full public text inspected via web viewer",
+      "notes": "4 above-ground floors,13327.3m². Construction frame in2025 must remain distinct from the completed2026 facade. Current OSM outline is only an inferred plan guide.",
+      "license": "reference only; no source imagery redistributed",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "clinic-operator-2026",
+      "title": "Поликлиника Троицкая · приём по новому адресу с24августа2026",
+      "url": "https://pt.mos.ru/news/vzroslaya-poliklinika-nachinaet-priem-patsientov/",
+      "kind": "primary operator report",
+      "status": "downloaded full public page, selected facts retained",
+      "notes": "Actual patient reception starts24August2026 atOctober5A, separately from commissioning permit.",
+      "license": "reference only; no source imagery redistributed",
+      "accessed": "2026-11-29"
     }
   ]
 }

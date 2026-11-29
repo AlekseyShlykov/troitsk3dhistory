@@ -19,7 +19,9 @@ with (folder/'height_audit.csv').open('w', newline='') as stream:
         ids=set(building['floors']['evidence']+building['height']['evidence'])
         for key in ['appearance','entrances','lowRise','wallFinishes','facadeWindows','civic']:
             ids.update(building.get(key,{}).get('evidence',[]))
-        if 'parish-school-2019' in ids:
+        if 'clinic-stage-2025' in ids:
+            status='Dated2025 four-level construction frame; later OSM plan alignment, slab/column metrics and exact infill progress inferred; completed2026 facade withheld'
+        elif 'parish-school-2019' in ids:
             status='2019 dated exterior photo: main storey over exposed basement, arch windows and hip roof; hidden openings/metrics inferred'
         elif 'ambulance-photo-2024' in ids:
             status='Reported3-storey main wing and1-storey garage;2024 photo/east marker inspected; roof split and metrics inferred, hidden elevations unresolved'
@@ -317,5 +319,21 @@ Scene triangles {o['trianglesOld']:,} → {o['trianglesNew']:,}. {o['conclusion'
 {rows}
 
 Scene triangles {u['trianglesNoSite']:,} → {u['trianglesSite']:,}. {u['conclusion']}
+''')
+construction=folder/'construction-results.json'
+if construction.exists():
+    c=json.loads(construction.read_text())
+    if c.get('success') and all('wallFps' in v for v in c.get('views',[])):
+        table='\n'.join(f"| {v['name']} | {v['wallFps']:.1f} | {v['state']['triangles']} |" for v in c['views'])
+        with (folder/'performance.md').open('a') as stream:
+            stream.write(f'''\n\n## Clinic construction views ({c['date']})
+
+{json.dumps(c['environment'])}. Medium quality, shadows on, vegetation.6. Each view settles1.8s and counts frames for4s, sequentially without another local game QA. Standing views, not worst-case guarantees.
+
+| View | Wall FPS | Inventory triangles |
+|---|---:|---:|
+{table}
+
+Nine focused checks pass, including full-height collision and historical absence; source outline/metrics/infill remain inferred. Raw record: construction-results.json; evidence limits: clinic_construction_review.md.
 ''')
 print('Generated reports and 3 temporal footprint inventories:', counts)

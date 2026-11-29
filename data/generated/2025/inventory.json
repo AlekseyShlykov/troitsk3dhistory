@@ -2772,5 +2772,26 @@
       ],
       "note": "User clarified on 2026-11-27 that this is NOT the second requested low building. Retained solely as a visible photographic courtyard detail."
     }
+  },
+  {
+    "id": "reference-clinic-october5a-construction",
+    "address": "Октябрьский проспект, 5А · строительство",
+    "stage": "construction",
+    "completed": {
+      "value": 2026,
+      "confidence": "verified",
+      "evidence": [
+        "clinic-builder-2026",
+        "clinic-operator-2026"
+      ],
+      "note": "Permit7August2026; operation24August2026. Never backdate as completed in2025."
+    },
+    "presence": {
+      "value": "Four-level construction frame reported by26May2025; current OSM outline only an inferred plan guide, not a2025 mapping claim.",
+      "confidence": "inferred",
+      "evidence": [
+        "clinic-stage-2025"
+      ]
+    }
   }
 ]

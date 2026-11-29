@@ -112,7 +112,8 @@
 - [x] Visually verify the original1988 DetskiyMir caption (construction1987); retain the conflicting local1986 chronology.
 - [ ] Resolve original USGS1984 aerial identity and georeferencing error.
 
-- [ ] Resolve2025 construction footprint/stage of new adult clinic October5A: current OSM way was mapped after2025, while an obstructed2025 panorama shows a skeleton. Do not backdate its completed2026 shape or equate mapping date with physical absence.
+- [x] Add a full four-level2025 construction frame for October5A from dated reports, separate from verified2026 commissioning/operation. Keep later OSM plan use explicitly inferred and remove the conflicting footway continuation under the frame.
+- [ ] Match October5A exact summer2025 outline, masonry/infill, fence/crane, basement openings and metric heights to readable dated photographs/plans. Current support grid/foundation/height and later-plan alignment remain inferred.
 - [ ] Resolve intra-year occupancy for buildings reported complete1985/2005; year-level passports do not establish the exact summer date shown by the UI.
 
 - [x] Expansion checkpoint validation:49 unit +2API, production build,44 full browser +16 expansion +21 feature +18 archive/south checks, deterministic source-preserving regeneration and closed GeoJSON rings. Isolated standing-view36.1–47.9FPS at1440×900/medium/.6/shadows on IrisPlus655; expanded-area samples and generation times retained.
@@ -123,7 +124,7 @@
 - [x] Correct stepped-end window columns, add mosaic/brick finishes, five-bay loggias, street shopfront/plinth, courtyard ground floor and rooftop room.
 - [x] Model courtyard подъезд 1 (vestibule + clad canopy) and the street clinic entrance (broad stair, column canopy, long ramp), plus SW ramp door, NE round porch, shop porch, lab annex and drive parapet walls, with walkable surfaces and colliders.
 - [x] Add 2025-only approaches without changing the eight `october-entry-*` ids; unit tests, walk test, October browser checks and A/B performance record.
-- [ ] Decide with the user whether the loggia structure and stepped-end layout (likely original panel structure) should also render in 1985/2005, labelled inferred.
+- [ ] Obtain dated/original structural evidence for October4 loggias and stepped-end layout before applying them to1985/2005. Current modern geometry remains2025-only; no source establishes its original configuration yet.
 - [ ] Confirm exact end-wall window offsets (panoramas disagree, 0.62–0.75), vestibule/canopy sizes, step counts and the NE porch face on site or from a licensed photo.
 - [x] Resolve `#run-toggle` visibility in the new help panel and update browser interaction; all44 acceptance checks pass. The earlier failed report is superseded.
 - [x] Model the walled north drive as a dated terrain cut with proper street-end piers, continuous walls and estimated heights; re-centre the 2025 drive line.
@@ -176,3 +177,10 @@
 - [x] Read seven full Akademservice passports; separate basement levels from6 above-ground floors and retain unresolved5-level wing geometry.
 - [ ] Match the5-level wings of Fizicheskaya10/12/14 to source plans/panoramas; do not use total7 levels as7 above ground.
 - [x] Pass85 unit +4 API tests, build,44 full +21 feature browser checks,74 new entrance approaches, deterministic generation/scope checks and nine-view measured performance. Keep two out-of-scope points separate.
+
+## Dated clinic construction — 2026-11-29
+
+- [x] Preserve dated2025 stage reports, primary2026 permit/opening facts and later OSM outline separately.
+- [x] Render a full-height four-level frame with concave slabs, inferred supports/foundation and matching camera collision; retain an explicit metric/infill evidence gap.
+- [x] Withhold only the conflicting2025 footway continuation; preserve its outside segment and raw geometry.
+- [x] Pass89 unit +4 API tests, build,44 full +21 feature +9 construction browser checks, deterministic generation/scope tests and isolated performance measurements.

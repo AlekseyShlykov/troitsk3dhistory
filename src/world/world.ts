@@ -18,6 +18,7 @@ import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt,courtSurface,courtRamp,courtApron,hockeyCourt} from '../environment/courts';
 import { buildingProfile,collisionFootprint } from '../buildings/profile';
 import {civicVolumeColliders} from '../buildings/civic-profile';
+import {constructionFrame,frameAt} from '../buildings/construction';
 import { entranceColliders,entranceSurface,serviceWall } from '../buildings/entrance';
 import { towerColliders } from '../buildings/tower';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
@@ -122,11 +123,12 @@ export class World {
       let height=buildingProfile(b).bodyHeight,buildingBase=0;
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
-      if(stage==='construction')height=Math.max(2,height*.35);
+      const fullFrame=stage==='construction'&&frameAt(b,year);
+      if(stage==='construction'&&!fullFrame)height=Math.max(2,height*.35);
       if(b.kind==='church') {
         church(this.scene,b,mats.church,mats.roof,this.meshes);height=b.height.value;
       } else {
-        const generated=footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
+        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
@@ -135,7 +137,7 @@ export class World {
       const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
       const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;
       const volumes=stage!=='construction'?civicVolumeColliders(b,buildingBase,bottom,height,year):undefined;
-      this.collision.colliders.push(...(volumes??[{id:b.id,polygon:collisionFootprint(b,year),bottom,top:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}]));
+      this.collision.colliders.push(...(volumes??[{id:b.id,polygon:collisionFootprint(b,year),bottom,top:fullFrame?buildingBase+height:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}]));
       for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,year);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});
         if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,year).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
       if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,year));

@@ -711,6 +711,183 @@
         ],
         "note": "Primary operator passport reports construction2014; exact month of occupancy is unknown."
       }
+    },
+    "reference-clinic-october5a-construction": {
+      "id": "reference-clinic-october5a-construction",
+      "osmId": 1561412578,
+      "address": "Октябрьский проспект, 5А · строительство",
+      "name": "Строительство взрослой поликлиники",
+      "footprint": [
+        [
+          -24.787,
+          783.155
+        ],
+        [
+          -10.342,
+          803.794
+        ],
+        [
+          14.173,
+          786.65
+        ],
+        [
+          33.52,
+          814.291
+        ],
+        [
+          48.078,
+          804.105
+        ],
+        [
+          47.087,
+          802.691
+        ],
+        [
+          48.709,
+          801.556
+        ],
+        [
+          47.529,
+          799.875
+        ],
+        [
+          51.088,
+          797.382
+        ],
+        [
+          2.234,
+          727.573
+        ],
+        [
+          -1.23,
+          730.0
+        ],
+        [
+          -2.36,
+          728.386
+        ],
+        [
+          -3.969,
+          729.51
+        ],
+        [
+          -4.966,
+          728.096
+        ],
+        [
+          -19.555,
+          738.304
+        ],
+        [
+          -0.202,
+          765.956
+        ]
+      ],
+      "kind": "hospital",
+      "floors": {
+        "value": 4,
+        "confidence": "verified",
+        "evidence": [
+          "clinic-builder-2026"
+        ],
+        "note": "Four above-ground floors. Basement is separate and not an extra above-ground row."
+      },
+      "height": {
+        "value": 17.5,
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ],
+        "note": "Provisional4.2m slab pitch+.4m plinth+.3m roof; not surveyed."
+      },
+      "completed": {
+        "value": 2026,
+        "confidence": "verified",
+        "evidence": [
+          "clinic-builder-2026",
+          "clinic-operator-2026"
+        ],
+        "note": "Permit7August2026; operation24August2026. Never backdate as completed in2025."
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "demolished": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "series": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "facade": {
+        "value": "brick",
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "presence": {
+        "value": "Four-level construction frame reported by26May2025; current OSM outline only an inferred plan guide, not a2025 mapping claim.",
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ]
+      },
+      "states": [
+        {
+          "from": 2025,
+          "to": 2025,
+          "stage": "construction",
+          "confidence": "inferred",
+          "evidence": [
+            "clinic-stage-2025"
+          ]
+        }
+      ],
+      "tags": {
+        "building": "hospital",
+        "addr:street": "Октябрьский проспект",
+        "addr:housenumber": "5А"
+      },
+      "background": false,
+      "observedPeriods": [
+        2025
+      ],
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            4.2,
+            4.2,
+            4.2,
+            4.2
+          ],
+          "plinth": 0.4,
+          "roofSlab": 0.3,
+          "technicalHeight": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ],
+        "note": "Metric pitch is inferred, not a reported height."
+      },
+      "constructionFrame": {
+        "value": {
+          "from": 2025,
+          "to": 2025,
+          "slabThickness": 0.3,
+          "columnWidth": 0.45,
+          "baySpacing": 6
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "clinic-stage-2025"
+        ],
+        "note": "Full-height frame rather than a generic35%-height box. Slabs/columns are a procedural interpretation. Exact infill/facade progress and structural grid unresolved; do not portray finished2026 cladding."
+      }
     }
   },
   "paths": [
@@ -742,5 +919,31 @@
         }
       ]
     }
-  ]
+  ],
+  "roads": {
+    "osm-way-1023933109": {
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "osm-versions-2025",
+            "clinic-stage-2025"
+          ],
+          "points": [
+            [
+              55.416,
+              780.984
+            ],
+            [
+              91.019,
+              769.897
+            ]
+          ],
+          "note": "Keep only the eastern outside run. The earlier mapped continuation intersects the inferred2025 clinic frame; withheld until construction-site access is resolved. Original full OSM geometry is preserved separately."
+        }
+      ],
+      "geometryNote": "2025 clinic construction conflict: retain outside source vertices only, do not draw the obsolete continuation under the frame."
+    }
+  }
 }
