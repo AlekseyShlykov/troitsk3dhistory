@@ -2,6 +2,7 @@
 
 ## Completed in the current checkpoint
 
+- [x] Publish GitHub Pages with publish=true after diagnosing the skipped manual run; verify the public2025 game at https://buildtounderstand.dev/troitsk3dhistory/ in Chrome. Build/test/deploy passed in run46284581283; public photo/comment API remains separate and unconfigured.
 - [x] Start normal visits directly in2025; synchronize minimap, HUD and photo/comment periods while preserving explicit historical reference links. Document the existing GitHub Pages publication workflow and separate persistent API settings in docs/hosting.md.
 - [x] Validate2025 startup with105 unit +4 API tests, production build,14 focused startup checks and45 full browser/atlas checks; record native Chrome environment, loading/performance samples and visual review. No public hosting resources created.
 - [x] Preserve playable character, collisions, independent mouse orbit and safe temporal relocation.
@@ -35,7 +36,7 @@
 - [ ] Replace coarse DEM conditioning with survey-grade ground levels if available; establish historic earthworks independently.
 - [ ] Improve foliage/canopy silhouettes, vehicles, fences, intersections and civilian realism from evidence; authored start/stop/turn clips remain open.
 - [ ] Obtain local recognizability review; exact reconstruction has not been established.
-- [ ] Enable Pages only if requested. The supplied repository is https://github.com/AlekseyShlykov/troitsk3dhistory; keep localhost:5173 running. Shared photos/comments also need a persistent API.
+- [x] Enable Pages when requested: published2026-11-29 at https://buildtounderstand.dev/troitsk3dhistory/; keep localhost:5173 running. Shared photos/comments still need a persistent API.
 
 ## Streetscape checkpoint additions
 
