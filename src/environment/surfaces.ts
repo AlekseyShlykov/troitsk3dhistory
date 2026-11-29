@@ -9,9 +9,14 @@ export function crossSection(r:Road) {
 }
 /** Shared mesh/grounding quads. Mitres are calculated before densifying, so
  * neighbouring sections meet without rounded gaps. Widths and lifts are metres. */
-export function stripQuads(points:Point[],width:number,lift:number,offset=0):GroundStrip[] {
+export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number}):GroundStrip[] {
   const clean=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1])>1e-5);
   if(clean.length<2)return [];
+  const progress=[0];for(let i=1;i<clean.length;i++)progress.push(progress.at(-1)!+Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1]));
+  const total=progress.at(-1)!;
+  const heightAt=(distance:number)=>terminal&&terminal.length>0
+    ?terminal.endLift+(lift-terminal.endLift)*Math.min(1,Math.max(0,(total-distance)/terminal.length))
+    :lift;
   const edges=clean.map((p,i)=>{
     const normal=(a:Point,b:Point):Point=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return [-(b[1]-a[1])/d,(b[0]-a[0])/d];};
     const before=normal(clean[Math.max(0,i-1)],clean[i===0?1:i]),after=normal(clean[i===clean.length-1?i-1:i],clean[Math.min(clean.length-1,i+1)]);
@@ -26,7 +31,8 @@ export function stripQuads(points:Point[],width:number,lift:number,offset=0):Gro
     const at=(t:number,s:number):Point=>[edges[i-1][s][0]*(1-t)+edges[i][s][0]*t,edges[i-1][s][1]*(1-t)+edges[i][s][1]*t];
     for(let j=0;j<count;j++) {
       const q=[at(j/count,0),at(j/count,1),at((j+1)/count,0),at((j+1)/count,1)];
-      result.push({points:q,heights:q.map(p=>terrainHeight(...p)+lift),bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]});
+      const h0=heightAt(progress[i-1]+(progress[i]-progress[i-1])*j/count),h1=heightAt(progress[i-1]+(progress[i]-progress[i-1])*(j+1)/count);
+      result.push({points:q,heights:q.map((p,index)=>terrainHeight(...p)+(index<2?h0:h1)),bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]});
     }
   }
   return result;

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-29T10:19:44.491Z",
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "platform": "darwin",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "Nine 2025 entrance approaches have short dropped-kerb transitions",
+    "observed-entry-116967650-1 end is reachable and grounded",
+    "observed-entry-116967650-2 end is reachable and grounded",
+    "observed-entry-116967650-3 end is reachable and grounded",
+    "observed-entry-44104622-1 end is reachable and grounded",
+    "observed-entry-44104622-2 end is reachable and grounded",
+    "observed-entry-44104623-2 end is reachable and grounded",
+    "observed-entry-44104608-1 end is reachable and grounded",
+    "observed-entry-44104608-2 end is reachable and grounded",
+    "observed-entry-44104608-3 end is reachable and grounded",
+    "1985 does not inherit the modern dropped-kerb geometry",
+    "2005 does not inherit the modern dropped-kerb geometry",
+    "No browser runtime errors"
+  ],
+  "ends": [
+    {
+      "id": "observed-entry-116967650-1",
+      "position": [
+        31.665,
+        24.713
+      ],
+      "y": -0.10439913385642458
+    },
+    {
+      "id": "observed-entry-116967650-2",
+      "position": [
+        32.5,
+        3
+      ],
+      "y": -0.01809999999999686
+    },
+    {
+      "id": "observed-entry-116967650-3",
+      "position": [
+        37,
+        -26
+      ],
+      "y": -0.20136414488246035
+    },
+    {
+      "id": "observed-entry-44104622-1",
+      "position": [
+        24.755,
+        55.582
+      ],
+      "y": -0.2354052001082669
+    },
+    {
+      "id": "observed-entry-44104622-2",
+      "position": [
+        65,
+        66
+      ],
+      "y": -0.28294000000001684
+    },
+    {
+      "id": "observed-entry-44104623-2",
+      "position": [
+        23,
+        114
+      ],
+      "y": -0.7785000000000002
+    },
+    {
+      "id": "observed-entry-44104608-1",
+      "position": [
+        -50,
+        193
+      ],
+      "y": -3.5260361695859563
+    },
+    {
+      "id": "observed-entry-44104608-2",
+      "position": [
+        -46,
+        170
+      ],
+      "y": -3.536776796591446
+    },
+    {
+      "id": "observed-entry-44104608-3",
+      "position": [
+        -41,
+        149
+      ],
+      "y": -3.4801999999999884
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "wallFps": 29.335304213111844,
+  "triangles": 4371177
+}

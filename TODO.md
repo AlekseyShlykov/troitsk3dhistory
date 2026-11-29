@@ -207,6 +207,9 @@
 - [x] Review all six F-uploaded 2025 photo/game-view pairs and retain private pixels outside Git. Add metadata-only source records and a per-photo review.
 - [x] Give Solnechnaya 14's photographed south gable a separate tiled base, service pipe and canopy; add the rear green frame, gym and denser grove as explicitly inferred 2025 details.
 - [x] Raise the 15 existing approach paths at Solnechnaya 6/8/10/12/14, show their concrete curb edges and prevent curbs from blocking crossing paths. Preserve 1985/2005 geometry.
+- [x] Replace the abrupt terminal step at nine road-facing approaches (8/10/12 east/14) with a short surface-and-kerb taper; verify each end in Chrome while keeping 6 and 12 west level with their existing raised walkways.
+- [x] Re-run 95 unit +4 API tests, production build, deterministic regeneration/scope clipping, 44 full browser checks, 6 streetscape checks and 13 focused dropped-kerb checks; retain the measured local Chrome results.
 - [x] Pass 94 unit +4 API tests, build, deterministic regeneration/scope checks, 44 full browser checks and 6 focused streetscape checks. Record local Chrome performance.
 - [ ] Calibrate the uploaded panorama viewpoints against independently identifiable ground features before asserting exact placement of the gym, grove, south-gable canopy depth and individual curb gaps. Current photo-to-game camera alignment is approximate.
 - [ ] Obtain readable dated all-side views and/or field dimensions for each entrance/curb of Solnechnaya 6/8/10/12/14; current raised heights, widths and hidden wings are perspective estimates, not surveyed measurements.
+- [ ] Independently locate each dropped curb/gate in an accessible ground-level view or field survey; the nine tapered joins are functional corrections, with exact length and orientation inferred.

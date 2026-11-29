@@ -1,22 +1,22 @@
 # Measured performance
 
-Date: 2026-11-29T09:13:57.434Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.37"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
+Date: 2026-11-29T10:20:43.696Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.37"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
 
 Renderer: {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)", "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"}.
 
-Initial readiness (navigation through 30 rendered frames, local server): 3335.2 ms. This includes shader warmup; it is not an internet download benchmark.
+Initial readiness (navigation through 30 rendered frames, local server): 4552.9 ms. This includes shader warmup; it is not an internet download benchmark.
 
 | View | Engine FPS sample | 4 s wall FPS | Draw calls incl. shadow pass | Active meshes | Scene triangles incl. instances |
 |---|---:|---:|---:|---:|---:|
-| 1985 initial | 45.0 | — | 686 | 236 | 2012256 |
-| 1985 | 46.8 | 45.7 | 233 | 236 | 2012256 |
-| 2005 | 43.7 | 43.7 | 761 | 261 | 1942884 |
-| 2025 | 26.3 | 26.0 | 1584 | 511 | 4353172 |
+| 1985 initial | 47.6 | — | 686 | 236 | 2012256 |
+| 1985 | 25.1 | 30.9 | 686 | 236 | 2012256 |
+| 2005 | 41.6 | 43.1 | 761 | 261 | 1942884 |
+| 2025 | 22.8 | 20.8 | 1627 | 526 | 4371177 |
 | low quality | 60.0 | — | 233 | 236 | 2012256 |
 
-Generation 1765.5–12607.8 ms; switch including 170 ms transition 1953.8–12789.8 ms.
+Generation 2033.6–14083.1 ms; switch including 170 ms transition 2235.9–14268.5 ms.
 
-12-switch resource stability check is passed. JS heap sample if supported: 77660331 bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: 59.9.
+12-switch resource stability check is passed. JS heap sample if supported: 92349826 bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: 60.0.
 
 Full measurements, resource counts and assertions: reports/browser-results.json. Reproduce with `npm run build && npm run qa`. Screenshots are saved in reports/screenshots/ and intentionally excluded from Git.
 
@@ -124,3 +124,9 @@ Full 44-check browser run on native Chrome 158 / macOS / Intel i5-8259U / Iris P
 | 2025 | 29.2 | 4,371,177 |
 
 The focused streetscape walk crossed the Solnechnaya 14 curb while staying free and grounded. Three restored owner viewpoints were free and grounded; instantaneous FPS of those views is not treated as a stable benchmark. 94 unit and four API tests, build, deterministic data regeneration and scope clipping pass.
+
+## Dropped entrance crossings (2026-11-29)
+
+Native Chrome 158 / macOS / Intel i5-8259U / Iris Plus 655 / 8 GiB at 1440×900, medium quality, shadows on and 0.6 vegetation. The focused nine-endpoint QA measured **29.3 wall FPS** over 3 s at the final Solnechnaya 14 approach, with 4,371,177 inventory triangles. Each endpoint was free and grounded. This standing sample follows sequential browser checks and is not a worst-case or isolated GPU comparison. Raw record: approach-transitions-results.json.
+
+The subsequent full 44-check browser run passed and sampled 22.8 FPS in 2025 after repeated temporal switches (2,012,256 / 1,942,884 / 4,371,177 inventory triangles for 1985 / 2005 / 2025). Its lower result than the focused sample can reflect run or thermal variation; the test is not a controlled performance comparison. Raw record: browser-results.json.

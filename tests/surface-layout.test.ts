@@ -36,4 +36,14 @@ describe('one physical surface at road intersections',()=>{
   const a:Point[]=[[0,0],[2,0],[2,2],[0,2]],b:Point[]=[[2,0],[4,0],[4,2],[2,2]];
   const out=subtractSurface(a,b);const area=(p:Point[])=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;expect(out.reduce((s,p)=>s+area(p),0)).toBeCloseTo(4);
  });
+ it('lowers a raised approach and its kerbs flush with a drive without a terminal step',()=>{
+  const points:Point[]=[[0,0],[8,0]],terminal={endLift:.035,length:2};
+  const path=stripQuads(points,2,.14,0,terminal),kerb=stripQuads(points,.14,.16,1.07,terminal);
+  const at=(quads:GroundStrip[],x:number,z:number)=>quads.map(q=>stripHeight(q,x,z)).find(h=>h!==null)!;
+  expect(at(path,5,0)).toBeCloseTo(.14,6);
+  expect(at(path,6,0)).toBeCloseTo(.14,6);
+  expect(at(path,7,0)).toBeCloseTo(.0875,6);
+  expect(at(path,8,0)).toBeCloseTo(.035,6);
+  expect(at(kerb,8,1.07)).toBeCloseTo(.035,6);
+ });
 });

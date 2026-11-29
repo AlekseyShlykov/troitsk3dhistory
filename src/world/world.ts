@@ -85,11 +85,13 @@ export class World {
     for(const r of roadsAt(this.data,year)) {
       if(this.data.environment?.removed_ids.includes(r.id))continue;
       if(r.points.length<2)continue;
-      const section=crossSection(r),quads=stripQuads(r.points,r.width,section.lift);
+      const section=crossSection(r),terminal=section.endLift===undefined?undefined:{endLift:section.endLift,length:section.taperLength??2};
+      const quads=stripQuads(r.points,r.width,section.lift,0,terminal);
       const mat=isUnpaved(r)?mats.path:r.surface==='paving_stones'?mats.paving:r.kind==='cycleway'?mats.cycleway:isPedestrian(r)?mats.sidewalk:mats.asphalt;
       layer(r.id,quads,mat,section.lift>.08?50:isPedestrian(r)?30:isUnpaved(r)?10:20,section.lift>.08);
       for(const side of section.kerbSides??[]) {
-        const curb=stripQuads(r.points,section.kerbWidth,section.kerbLift,(side==='left'?1:-1)*(r.width/2+section.kerbWidth/2));
+        const curb=stripQuads(r.points,section.kerbWidth,section.kerbLift,(side==='left'?1:-1)*(r.width/2+section.kerbWidth/2),
+          section.endLift===undefined?undefined:{endLift:section.endKerbLift??section.endLift,length:section.taperLength??2});
         // A continuous road kerb stops where a raised approach crosses it.
         // Otherwise a narrow concrete ridge blocks the photographed crossing.
         layer(r.id+'-curb-'+side,curb,mats.curb,45,true);
