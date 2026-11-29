@@ -41,7 +41,9 @@ def apply_panel_houses(buildings):
         if b['id'] in ('osm-way-116967651','osm-way-116967650'):evidence.add('panel-series-review-2026')
         attr=lambda v:dict(value=v,confidence='inferred',evidence=sorted(evidence),note=note)
         gables=[i for i in range(len(b['footprint'])) if i not in binding['front']+binding['rear']]
-        b['panelDetail']=attr(dict(spec['dimensions'],facades=faces,gableEdges=gables))
+        detail=dict(spec['dimensions'],facades=faces,gableEdges=gables)
+        if 'gableService' in binding:detail['gableService']=binding['gableService']
+        b['panelDetail']=attr(detail)
         b['facadeWindows']=attr(windows)
         b['appearance']['value']['blankEdges']=gables
         b['appearance']['value']['balconyColumns']=balconies

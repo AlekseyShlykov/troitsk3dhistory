@@ -251,7 +251,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       for(const a of [-1,1]){batches.add('observed-play-swing-posts','cylinder',mats.play,at(5+a*1.8,1.35,0),new Vector3(.1,2.7,.1));batches.add('observed-play-chains','cylinder',mats.metal,at(5+a*.45,1.6,0),new Vector3(.025,2,.025));}
       batches.add('observed-play-swing-beam','box',mats.playYellow,at(5,2.7,0),new Vector3(3.8,.12,.15),yaw);
       batches.add('observed-play-swing-seat','box',mats.rubber,at(5,.6,0),new Vector3(1,.08,.35),yaw);
-    } else if(object.kind.startsWith('play-')||object.kind==='sign-board') {
+    } else if(object.kind.startsWith('play-')||object.kind==='sign-board'||object.kind==='forest-swing'||object.kind==='outdoor-gym') {
       playEquipment(object,x,y,z,yaw,batches,mats);
     } else if(object.kind==='fence') {
       const length=object.length??4,green=object.color==='green';
@@ -307,6 +307,22 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
     box('surface',m.playRubber,0,.025,0,W,.05,D);
     box('surface-edge',m.trim,0,.06,-D/2,W+.1,.12,.12);box('surface-edge',m.trim,0,.06,D/2,W+.1,.12,.12);
     box('surface-edge',m.trim,-W/2,.06,0,.12,.12,D);box('surface-edge',m.trim,W/2,.06,0,.12,.12,D);
+  } else if(o.kind==='forest-swing'){
+    // The uploaded rear-courtyard view shows a simple green frame, not a tower.
+    for(const a of [-1.5,1.5])for(const dw of [-.5,.5])b.add('photo-swing-legs','box',m.playGreen,at(a,1.28,dw),new Vector3(.075,2.58,.075),yaw,dw>0?-.18:.18);
+    box('photo-swing-beam',m.playGreen,0,2.53,0,3.35,.09,.09);
+    for(const a of [-.75,.75]) {
+      for(const dw of [-.24,.24])box('photo-swing-chain',m.metal,a+dw,1.46,0,.025,1.6,.025);
+      box('photo-swing-seat',m.wood,a,.64,0,.54,.07,.3);
+    }
+  } else if(o.kind==='outdoor-gym'){
+    // Photo-derived blue uprights/red bars and a single basketball board.
+    for(const a of [-2.1,0,2.1])post(m.playBlue,a,0,2.75,.09);
+    for(const h of [1.7,2.25])box('photo-gym-bar',m.playRed,-1.05,h,0,2.1,.07,.07);
+    box('photo-gym-high-bar',m.playRed,1.05,2.72,0,2.1,.07,.07);
+    post(m.playBlue,3.1,0,3.3,.12);
+    box('photo-gym-board',m.light,3.1,3.15,.18,1.2,.8,.06);
+    b.add('photo-gym-hoop','torus',m.playRed,at(3.1,2.72,.55),new Vector3(.48,.48,.48),yaw,Math.PI/2);
   } else if(o.kind==='play-complex'){
     // Multi-tower complex: blue panel walls, red climbing wall, teal mushroom roofs, slides.
     const towers:[number,number,number][]=[[-W*.32,-D*.2,1.2],[0,D*.15,1.5],[W*.3,-D*.15,1.2],[W*.05,-D*.35,.9]];

@@ -201,3 +201,12 @@
 - [x] Preserve separate evidence, authored bindings, generator and runtime; leave modern glazing out of 1985/2005. Pass deterministic regeneration, scope, 94 unit +4 API, 13 focused and 44 full browser checks; record nine-view performance.
 - [ ] Obtain readable address-specific all-side elevations or an on-site window/balcony count for each house, especially hidden lower bays and ends. Reconcile the current typical-section inference against actual renovations, balcony enclosure dates and measured facade widths.
 - [ ] Profile and reduce the 2025 scene's 7.89 s generation and 24–27 FPS around panel houses on Iris Plus 655 while retaining the new geometry. Re-measure on at least one other GPU.
+
+## Uploaded photo pairs and entrance approaches — 2026-11-29
+
+- [x] Review all six F-uploaded 2025 photo/game-view pairs and retain private pixels outside Git. Add metadata-only source records and a per-photo review.
+- [x] Give Solnechnaya 14's photographed south gable a separate tiled base, service pipe and canopy; add the rear green frame, gym and denser grove as explicitly inferred 2025 details.
+- [x] Raise the 15 existing approach paths at Solnechnaya 6/8/10/12/14, show their concrete curb edges and prevent curbs from blocking crossing paths. Preserve 1985/2005 geometry.
+- [x] Pass 94 unit +4 API tests, build, deterministic regeneration/scope checks, 44 full browser checks and 6 focused streetscape checks. Record local Chrome performance.
+- [ ] Calibrate the uploaded panorama viewpoints against independently identifiable ground features before asserting exact placement of the gym, grove, south-gable canopy depth and individual curb gaps. Current photo-to-game camera alignment is approximate.
+- [ ] Obtain readable dated all-side views and/or field dimensions for each entrance/curb of Solnechnaya 6/8/10/12/14; current raised heights, widths and hidden wings are perspective estimates, not surveyed measurements.

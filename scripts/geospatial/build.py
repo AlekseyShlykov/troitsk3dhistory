@@ -254,6 +254,25 @@ def main():
         data['environment']['sports']=copy.deepcopy(district.get('sports',[]))
         for key in ['paths','objects','trees']:
             data['environment'][key].extend(copy.deepcopy(district.get(key,[])))
+    # Owner-uploaded reference photos are private; only hand-authored, dated
+    # observations enter the generated world. Keep the original paths intact.
+    photo_site = ROOT / 'data/overrides/local-photo-site.json'
+    if photo_site.exists():
+        authored = json.loads(photo_site.read_text())
+        by_id = {path['id']: path for path in data['environment']['paths']}
+        for patch in authored.get('pathPatches', []):
+            if patch['id'] not in by_id:
+                raise ValueError(f"Unknown local-photo path: {patch['id']}")
+            path = by_id[patch['id']]
+            periods = [period for period in path.get('periods', []) if period['year'] == 2025]
+            if len(periods) != 1:
+                raise ValueError(f"Expected one 2025 period: {patch['id']}")
+            periods[0].update(copy.deepcopy(patch['period']))
+            for key in ('width', 'points'):
+                if key in patch:
+                    path[key] = copy.deepcopy(patch[key])
+        for key in ('paths', 'objects', 'trees'):
+            data['environment'][key].extend(copy.deepcopy(authored.get(key, [])))
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))

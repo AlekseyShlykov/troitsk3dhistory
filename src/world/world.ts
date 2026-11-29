@@ -54,6 +54,7 @@ export class World {
       plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
       rail:year===2025?loggiaCladding(this.scene):material(this.scene,'balcony-rail','#b1afa0'),balconyGlass:material(this.scene,'balcony-glass','#718080'),
       panelJoint:material(this.scene,'panel-seam','#989d98'),panelFrame:material(this.scene,'panel-window-frame','#d9deda'),panelGlass:panelBalconyGlazing(this.scene),
+      panelTile:wallMaterial(this.scene,'cladding','#a99370'),gasPipe:material(this.scene,'14-gas-pipe','#d7a820'),
       panelWarm:material(this.scene,'panel-occasional-warm-cladding','#aea7a0'),panelGlassWarm:panelBalconyGlazing(this.scene,true),
       door:material(this.scene,'entrance-door',year===1985?'#49645b':'#4f625c'),
       rinkBlue:material(this.scene,'rink-blue','#3678b9'),entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
@@ -89,7 +90,9 @@ export class World {
       layer(r.id,quads,mat,section.lift>.08?50:isPedestrian(r)?30:isUnpaved(r)?10:20,section.lift>.08);
       for(const side of section.kerbSides??[]) {
         const curb=stripQuads(r.points,section.kerbWidth,section.kerbLift,(side==='left'?1:-1)*(r.width/2+section.kerbWidth/2));
-        layer(r.id+'-curb-'+side,curb,mats.curb,60,true);
+        // A continuous road kerb stops where a raised approach crosses it.
+        // Otherwise a narrow concrete ridge blocks the photographed crossing.
+        layer(r.id+'-curb-'+side,curb,mats.curb,45,true);
       }
       // Sidewalks are separate, dated OSM ways or manual observations. Never
       // invent a parallel footway on both sides of every vehicular road.

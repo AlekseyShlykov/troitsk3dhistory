@@ -59,5 +59,19 @@ export function panelDetails(b:Building,base:number,batches:Batches,m:Record<str
     if(length<3)continue;
     const [nx,nz]=outwardNormal(points,edge),yaw=Math.atan2((p[0]-a[0])/length,(p[1]-a[1])/length)+Math.PI/2;
     for(const fraction of [1/3,2/3])batches.add('panel-gable-joints','box',m.panelJoint,new Vector3(a[0]+(p[0]-a[0])*fraction+nx*.028,base+profile.levels.at(-1)!/2,a[1]+(p[1]-a[1])*fraction+nz*.028),new Vector3(.025,profile.levels.at(-1)!,.025),yaw);
+    const service=spec.gableService;
+    if(!service||service.edge!==edge)continue;
+    const at=(fraction:number,y:number,d:number)=>new Vector3(a[0]+(p[0]-a[0])*fraction+nx*d,base+y,a[1]+(p[1]-a[1])*fraction+nz*d);
+    const box=(key:string,mat:StandardMaterial,f:number,y:number,d:number,w:number,h:number,depth:number,pitch=0)=>batches.add(key,'box',mat,at(f,y,d),new Vector3(w,h,depth),yaw,pitch);
+    // Solnechnaya 14 south end: the uploaded 2025 view shows a tiled base,
+    // yellow gas main and a light sloping cover over the service recess.
+    box('panel14-tiled-plinth',m.panelTile,.5,service.plinthHeight/2,.052,length-.08,service.plinthHeight,.10);
+    box('panel14-gas-main',m.gasPipe,.5,service.pipeHeight,.11,length+.24,.07,.07);
+    for(let i=1;i<6;i++)box('panel14-pipe-brackets',m.metal,i/6,service.pipeHeight-.055,.075,.055,.12,.14);
+    box('panel14-gas-branch',m.gasPipe,.82,service.pipeHeight+.38,.11,.065,.75,.065);
+    const c=service.canopyFraction,w=service.canopyWidth,d=service.canopyDepth,h=service.canopyHeight;
+    box('panel14-service-roof',m.metal,c,h+.08,d/2,w,.09,d,.09);
+    for(const side of [-1,1])box('panel14-service-posts',m.entryGray,c+side*(w/2-.15)/length,h/2,d-.13,.065,h,.065);
+    box('panel14-service-knee-wall',m.entryWall,c,.42,d-.04,w-.16,.84,.17);
   }
 }

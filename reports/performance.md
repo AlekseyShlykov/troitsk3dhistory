@@ -112,3 +112,15 @@ Nine focused checks pass, including full-height collision and historical absence
 | west | 20.9 | 4254506 |
 
 Nine focused checks pass: source floor semantics, inferred height, free/grounded views, historical absence, stable resources and no runtime errors. The massing and bell/porch volumes remain schematic; see church_review.md. Raw record: church-results.json.
+
+## Owner-photo site and raised approach checkpoint (2026-11-29)
+
+Full 44-check browser run on native Chrome 158 / macOS / Intel i5-8259U / Iris Plus 655 / 8 GiB, 1440×900. Medium quality, shadows and 0.6 vegetation; the run includes year switching and is not an isolated GPU benchmark. The preview server was already running. Raw record: browser-results.json.
+
+| Sample | Reported FPS | Inventory triangles |
+|---|---:|---:|
+| 1985 initial | 55.5 | 2,012,256 |
+| 2005 | 51.7 | 1,942,884 |
+| 2025 | 29.2 | 4,371,177 |
+
+The focused streetscape walk crossed the Solnechnaya 14 curb while staying free and grounded. Three restored owner viewpoints were free and grounded; instantaneous FPS of those views is not treated as a stable benchmark. 94 unit and four API tests, build, deterministic data regeneration and scope clipping pass.

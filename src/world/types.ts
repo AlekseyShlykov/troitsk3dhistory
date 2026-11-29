@@ -73,6 +73,8 @@ export interface PanelDetail {
   gableEdges:number[];
   balconyWidth:number;balconyDepth:number;
   slab:number;parapet:number;reveal:number;
+  /** Address-specific photographed service treatment; no series-wide transfer. */
+  gableService?:{edge:number;plinthHeight:number;pipeHeight:number;canopyFraction:number;canopyWidth:number;canopyDepth:number;canopyHeight:number};
 }
 /** Address-specific observed tower details. Fractions run along footprint edge i
  * from point i to point i+1; heights are metres above the building base. */
@@ -109,7 +111,7 @@ export interface WorldData {
     spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
     trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
-    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
+    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board'|'forest-swing'|'outdoor-gym';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     courts?: {id:string;name:string;points:Point[];from:Year;to:Year;style?:'wood-low'|'modern';boardHeight?:number;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
     terrainCuts?:TerrainCut[];
