@@ -126,7 +126,7 @@ export class World {
       const fullFrame=stage==='construction'&&frameAt(b,year);
       if(stage==='construction'&&!fullFrame)height=Math.max(2,height*.35);
       if(b.kind==='church') {
-        church(this.scene,b,mats.church,mats.roof,this.meshes);height=b.height.value;
+        church(this.scene,b,mats.church,mats.roof,this.meshes,year);height=b.height.value;
       } else {
         const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
         buildingBase=generated.base;

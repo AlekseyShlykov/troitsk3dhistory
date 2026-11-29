@@ -1,0 +1,26 @@
+{
+  "reviewed": "2026-11-29",
+  "purpose": "Record source limits so later work does not mistake an inaccessible reference for inspected evidence. No authentication or TLS bypass used.",
+  "attempts": [
+    {
+      "url": "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.29271%2C55.46572&panorama%5Bdirection%5D=255%2C10&panorama%5Bfull%5D=true",
+      "result": "Public browser response limited; no panorama image seen. No new panorama observation claimed."
+    },
+    {
+      "url": "https://polianto.clients.site/",
+      "result": "Collector got a captcha page, not business content. Stopped; no floor count/shape extracted. Public web viewer supplied owner address text only."
+    },
+    {
+      "url": "https://polianto.ru/",
+      "result": "Public web viewer timed out; no exterior observed."
+    },
+    {
+      "url": "https://avatars.mds.yandex.net/get-maps-adv-crm/4034578/2a000001834bb6f85b06d38549c314560342/landing_logo",
+      "result": "Public owner-page image link returned410Gone."
+    },
+    {
+      "url": "https://avatars.mds.yandex.net/get-maps-adv-crm/3736055/2a000001834bb6f85bf69f491b005f1538ac/landing_background",
+      "result": "Public owner-page image link returned410Gone."
+    }
+  ]
+}

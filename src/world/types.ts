@@ -62,6 +62,7 @@ export interface Building {
   towerDetail?:Attribute<TowerDetail>;
   /** Dated full-height frame; slab/column metrics are separately inferred. */
   constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
+  churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;
 }
 /** Address-specific observed tower details. Fractions run along footprint edge i
  * from point i to point i+1; heights are metres above the building base. */

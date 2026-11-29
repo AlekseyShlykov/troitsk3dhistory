@@ -263,13 +263,19 @@ function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:B
   }
 }
 
-export function church(scene:Scene,b:Building,mat:StandardMaterial,roof:StandardMaterial,meshes:Mesh[]) {
-  const c=center(b.footprint),base=terrainHeight(...c),gold=material(scene,'church-aged-gold','#a38a51');
-  const main=footprintMesh(scene,b,mat,roof,10);meshes.push(...main.meshes);
+export function church(scene:Scene,b:Building,mat:StandardMaterial,roof:StandardMaterial,meshes:Mesh[],year:Year=2025) {
+  const c=center(b.footprint),base=terrainHeight(...c),appearance=b.churchAppearance?.value,style=appearance&&year>=appearance.from?appearance:undefined;
+  const gold=material(scene,'church-cross-metal',style?.crossColor??'#a38a51'),domeMat=style?material(scene,'church-dark-dome',style.domeColor):gold;
+  const roofing=style?material(scene,'church-dark-roof',style.roofColor):roof;
+  domeMat.specularColor.set(.3,.3,.32);domeMat.specularPower=48;
+  // The published total is to the cross tip. Keep the provisional silhouette's
+  // proportions, but make its rendered top agree with the data height.
+  const scale=b.height.value/28.6;
+  const main=footprintMesh(scene,b,mat,roofing,10*scale);meshes.push(...main.meshes);
   const drum=MeshBuilder.CreateCylinder('church-drum',{height:8,diameter:8,tessellation:24},scene);drum.position.set(c[0],base+14,c[1]);drum.material=mat;
   const dome=MeshBuilder.CreateLathe('church-dome',{shape:[new Vector3(0,0,0),new Vector3(2.8,0,0),new Vector3(4,2.1,0),new Vector3(3.4,4.2,0),new Vector3(1.5,6,0),new Vector3(.15,8,0)],tessellation:24,sideOrientation:Mesh.DOUBLESIDE},scene);
-  dome.position.set(c[0],base+18,c[1]);dome.material=gold;
+  dome.position.set(c[0],base+18,c[1]);dome.material=domeMat;
   const stem=MeshBuilder.CreateBox('cross-stem',{width:.14,height:2.6,depth:.14},scene);stem.position.set(c[0],base+27.3,c[1]);stem.material=gold;
   const cross=MeshBuilder.CreateBox('cross-arm',{width:1.25,height:.14,depth:.14},scene);cross.position.set(c[0],base+27.7,c[1]);cross.material=gold;
-  for(const m of [drum,dome,stem,cross]){m.isPickable=false;m.receiveShadows=true;meshes.push(m);}
+  for(const m of [drum,dome,stem,cross]){m.position.y=main.base+(m.position.y-base)*scale;m.scaling.y=scale;m.isPickable=false;m.receiveShadows=true;meshes.push(m);}
 }

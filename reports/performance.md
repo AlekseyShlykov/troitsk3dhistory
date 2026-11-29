@@ -99,3 +99,16 @@ Scene triangles 3,850,646 → 3,927,066. Thermal throttling dominates; no FPS lo
 | east | 30.4 | 4254626 |
 
 Nine focused checks pass, including full-height collision and historical absence; source outline/metrics/infill remain inferred. Raw record: construction-results.json; evidence limits: clinic_construction_review.md.
+
+
+## Church finish/height views (2026-11-29T05:12:05.062Z)
+
+{"chrome": "158.0.8127.37", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "platform": "darwin", "memoryGiB": 8, "viewport": {"width": 1440, "height": 900}}. Medium, shadows,.6vegetation. Four-second standing measurements after1.8s settling; no concurrent local game QA. Runtime/thermal variance is not a worst-case guarantee.
+
+| View | Wall FPS | Inventory triangles |
+|---|---:|---:|
+| east | 26.8 | 4254506 |
+| south | 22.1 | 4254506 |
+| west | 20.9 | 4254506 |
+
+Nine focused checks pass: source floor semantics, inferred height, free/grounded views, historical absence, stable resources and no runtime errors. The massing and bell/porch volumes remain schematic; see church_review.md. Raw record: church-results.json.

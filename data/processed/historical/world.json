@@ -17912,23 +17912,29 @@
       ],
       "kind": "church",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "church-review-2022"
+        ],
+        "note": "Published interview reports upper/lower churches. Not five ordinary floors; bell tiers, gallery and dome are different volumes. Exact level heights remain unknown."
       },
       "height": {
         "value": 30,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Approximate silhouette, not surveyed."
+        "confidence": "inferred",
+        "evidence": [
+          "church-project"
+        ],
+        "note": "Primary pre-project specification gives30m to the cross, not a measured as-built value. Model scaled to this total; gallery/bell/roof proportions remain schematic."
       },
       "completed": {
         "value": 2017,
         "confidence": "verified",
         "evidence": [
-          "church"
+          "church",
+          "church-review-2022"
         ],
-        "note": "Consecrated 23 July 2017; completion year represented by consecration."
+        "note": "Completion year represented by consecration. Retained parish chronology says23July2017;2022 interview article saysJune2017. Year agrees; month conflict remains unresolved."
       },
       "started": {
         "value": 2011,
@@ -17964,7 +17970,20 @@
       "tags": {
         "building": "church"
       },
-      "background": false
+      "background": false,
+      "churchAppearance": {
+        "value": {
+          "from": 2025,
+          "domeColor": "#343640",
+          "roofColor": "#565461",
+          "crossColor": "#aaa17f"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "church-review-2022"
+        ],
+        "note": "Dark metal dome/roofs in2022 published photograph; exact capture date and2025 survival not independently established. Original procedural materials, no photo pixels."
+      }
     },
     {
       "id": "osm-way-522080889",
@@ -59876,6 +59895,26 @@
       "notes": "Actual patient reception starts24August2026 atOctober5A, separately from commissioning permit.",
       "license": "reference only; no source imagery redistributed",
       "accessed": "2026-11-29"
+    },
+    {
+      "id": "church-project",
+      "title": "ФХУ РПЦ · предпроектные габариты храма на Солнечной1",
+      "url": "https://www.fedmp.ru/church/hram-zhivonachalnoj-troitsy-v-troitske/",
+      "kind": "primary project specification",
+      "license": "reference only; no source pixels redistributed",
+      "status": "full public document inspected; selected facts only",
+      "accessed": "2026-11-29",
+      "notes": "Primary pre-project dimensions, including30m to cross and porch extents. As-built dimensions not measured. Scheduled2016 completion is not actual opening."
+    },
+    {
+      "id": "church-review-2022",
+      "title": "Константин Пушилов · храм в Троицке, Охраняется государством02/2022",
+      "url": "https://auipik.ru/upload/iblock/00e/zjhu9l1yos7pfsvidgq4s8lgr9zuxm2z/OG-_2-2022-web.pdf",
+      "kind": "published interview and exterior photograph",
+      "license": "reference only; no source pixels redistributed",
+      "status": "full public document inspected; selected facts only",
+      "accessed": "2026-11-29",
+      "notes": "Published interview with rector, PDF52–54/printed100–105 visually inspected. Upper/lower churches, dark metal dome/roofs, stepped porch and asymmetric bell tower. ArticleJune2017 month conflicts with retained parishJuly2017; year unchanged. Exact photo capture and2025 finish survival unresolved."
     }
   ]
 }

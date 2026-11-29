@@ -105,7 +105,7 @@
 - [x] Add supported historical main corridors and Sirenevy pedestrian axis; withhold uncertain1985 northern completion. Date2007 globe/MNS separately; retain ambiguity about the older large fountain.
 - [x] Review extended terrain at1:1 scale; add five inferred aprons, preserve original FABDEM crop and separate terrace steps from ground relief. Regenerate conservative northern Landsat forest region; extend deterministic sampling without diluting old density, keep paths clear.
 - [x] Optimize fixed-radius forest road exclusions and spatially cull180m forest batches. Preserve movement/camera and independent Canvas atlas.
-- [ ] Complete individually readable **all-side** survey of new buildings: low utility/clinic/kindergarten wings, hidden residential ends/door assemblies, exact window totals and facade colors remain unresolved. `reports/expansion_building_audit.csv` lists coverage for every new/revised object;43 floor counts remain procedural across the full context inventory.
+- [ ] Complete individually readable **all-side** survey of new buildings: low utility/clinic/kindergarten wings, hidden residential ends/door assemblies, exact window totals and facade colors remain unresolved. `reports/expansion_building_audit.csv` lists coverage for every new/revised object;36 floor counts remain procedural across the full context inventory.
 - [ ] Refine the plaza's south glazed hall (Sirenevy1A; the north library is a separate ordinary brick volume), exact terrace/planter footprints, original roof lights, entrance doors, and the2005 large fountain from dated photographic evidence. Current scene is a sourced approximation, not an exact replica.
 - [ ] Find precise historic lateral/entrance paths and ground levels;2002 map/2005 newspaper support main corridors only. Full-resolution historical footprints/roof shapes and intra-year1985/2005 completion stages remain incomplete.
 - [ ] Obtain surveyed terrain/spot heights or a reliable engineering topo plan. Current~30m source, smoothing and inferred aprons do not verify street-scale/historic earthworks.
@@ -169,7 +169,7 @@
 - [ ] Match the ISAN old/new laboratory wings and warehouses unambiguously to photographs/plans before replacing their remaining floor fallbacks. Current2013/2018 front references do not safely identify every volume.
 - [ ] Measure the substation's garage roof split, doors/window totals, canopy and exact ramp/stair geometry; survey its complete perimeter and finishes. Current metric dimensions are inferred.
 - [ ] Verify the parish school's hidden north/west entrances, ramps and roof dormer; locate the former wooden school. Do not use the parish's2011 start as the new building's completion date.
-- [ ] Continue the remaining37 context floor counts. The later entrance-card pass reviewed all24 address groups, with Sportivnaya3/5 still lacking reliable door coordinates; complete all-side/metric verification remains open.
+- [ ] Continue the remaining36 context floor counts. The later entrance-card pass reviewed all24 address groups, with Sportivnaya3/5 still lacking reliable door coordinates; complete all-side/metric verification remains open.
 
 ## Entrance cards and primary-date continuation — 2026-11-29
 
@@ -184,3 +184,12 @@
 - [x] Render a full-height four-level frame with concave slabs, inferred supports/foundation and matching camera collision; retain an explicit metric/infill evidence gap.
 - [x] Withhold only the conflicting2025 footway continuation; preserve its outside segment and raw geometry.
 - [x] Pass89 unit +4 API tests, build,44 full +21 feature +9 construction browser checks, deterministic generation/scope tests and isolated performance measurements.
+
+## Church source correction — 2026-11-29
+
+- [x] Replace the five-floor church fallback with the two reported liturgical levels; retain pre-project30m height as inferred and make the rendered cross reach that total.
+- [x] Use the published dark metal dome/roof finish and common foundation datum; retain capture/survival uncertainty and the2017 month conflict.
+- [ ] Reconstruct the church's main/low-gallery/bell/porch volumes and all elevations from matched plans/panoramas. Present corrections do not establish an exact silhouette.
+- [ ] Revisit the Troitsky2 exterior when a readable source is available; owner-page direct access returned a captcha and indexed image links410Gone. Do not infer its floor count from address text.
+
+- [x] Pass91 unit +4 API tests, build,9 focused church browser checks with three measured views, deterministic regeneration/scope tests; record source access limits without inventing missing elevations.

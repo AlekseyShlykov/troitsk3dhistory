@@ -1,0 +1,60 @@
+{
+  "reviewed": "2026-11-29",
+  "building": "osm-way-503221002",
+  "sources": [
+    {
+      "id": "church-project",
+      "url": "https://www.fedmp.ru/church/hram-zhivonachalnoj-troitsy-v-troitske/",
+      "sha256": "549b727a2dfb79ca8919973faeb1e317f4c440d28620ed5568affc19a9d70ab4"
+    },
+    {
+      "id": "church-review-2022",
+      "url": "https://auipik.ru/upload/iblock/00e/zjhu9l1yos7pfsvidgq4s8lgr9zuxm2z/OG-_2-2022-web.pdf",
+      "sha256": "70f8627ad3b824b3d9857b3f06da4923d5ea3390699512f296f3435f2c5b4bf8"
+    }
+  ],
+  "projectFacts": {
+    "source": "church-project",
+    "mainDimensionsMetres": [
+      26.7,
+      23.7
+    ],
+    "withPorchesMetres": [
+      40.2,
+      40.57
+    ],
+    "heightToCrossMetres": 30,
+    "status": "Pre-project specification; not a measured as-built survey. Its scheduledOctober2016 handover is not the actual2017 opening."
+  },
+  "publishedInterview": {
+    "source": "church-review-2022",
+    "publication": "Охраняется государством,02/2022",
+    "author": "Константин Пушилов",
+    "pdfPages": [
+      52,
+      53,
+      54
+    ],
+    "printedPages": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "reportedLevels": 2,
+    "levelMeaning": "Upper and lower churches, not two ordinary apartment-height floors. Bell tiers are separate.",
+    "observations": [
+      "Large dark metal onion dome, muted metal cross and dark sheet roofs in the front exterior photograph.",
+      "White walls, red-brown plinth, stepped main porch and asymmetric bell tower with three open arched bays visible.",
+      "Exact capture date unprinted; publication2022 does not prove every finish survived into2025."
+    ],
+    "conflict": "Opening/consecration month in this article isJune2017, whereas retained parish chronology gives23July2017. Keep completion year2017; exact month remains conflicting."
+  },
+  "accessLimits": [
+    "No source images or PDF pages redistributed; selected facts and links only.",
+    "Fresh Yandex panorama request returned limited; no new panorama observation claimed.",
+    "Current low/main/porch/bell volume geometry remains schematic. This change corrects floor semantics, dark finishes and consistent total model height; it is not a full silhouette reconstruction."
+  ]
+}

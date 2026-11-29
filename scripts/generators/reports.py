@@ -19,7 +19,9 @@ with (folder/'height_audit.csv').open('w', newline='') as stream:
         ids=set(building['floors']['evidence']+building['height']['evidence'])
         for key in ['appearance','entrances','lowRise','wallFinishes','facadeWindows','civic']:
             ids.update(building.get(key,{}).get('evidence',[]))
-        if 'clinic-stage-2025' in ids:
+        if 'church-review-2022' in ids:
+            status='Published upper/lower church levels and2022 exterior inspected;30m pre-project height, finish survival and multi-volume silhouette inferred; all-side survey incomplete'
+        elif 'clinic-stage-2025' in ids:
             status='Dated2025 four-level construction frame; later OSM plan alignment, slab/column metrics and exact infill progress inferred; completed2026 facade withheld'
         elif 'parish-school-2019' in ids:
             status='2019 dated exterior photo: main storey over exposed basement, arch windows and hip roof; hidden openings/metrics inferred'
@@ -335,5 +337,21 @@ if construction.exists():
 {table}
 
 Nine focused checks pass, including full-height collision and historical absence; source outline/metrics/infill remain inferred. Raw record: construction-results.json; evidence limits: clinic_construction_review.md.
+''')
+church=folder/'church-results.json'
+if church.exists():
+    c=json.loads(church.read_text())
+    if c.get('success'):
+        table='\n'.join(f"| {v['name']} | {v['wallFps']:.1f} | {v['state']['triangles']} |" for v in c['views'])
+        with (folder/'performance.md').open('a') as stream:
+            stream.write(f'''\n\n## Church finish/height views ({c['date']})
+
+{json.dumps(c['environment'])}. Medium, shadows,.6vegetation. Four-second standing measurements after1.8s settling; no concurrent local game QA. Runtime/thermal variance is not a worst-case guarantee.
+
+| View | Wall FPS | Inventory triangles |
+|---|---:|---:|
+{table}
+
+Nine focused checks pass: source floor semantics, inferred height, free/grounded views, historical absence, stable resources and no runtime errors. The massing and bell/porch volumes remain schematic; see church_review.md. Raw record: church-results.json.
 ''')
 print('Generated reports and 3 temporal footprint inventories:', counts)

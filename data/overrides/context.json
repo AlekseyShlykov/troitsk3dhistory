@@ -888,6 +888,46 @@
         ],
         "note": "Full-height frame rather than a generic35%-height box. Slabs/columns are a procedural interpretation. Exact infill/facade progress and structural grid unresolved; do not portray finished2026 cladding."
       }
+    },
+    "osm-way-503221002": {
+      "floors": {
+        "value": 2,
+        "confidence": "verified",
+        "evidence": [
+          "church-review-2022"
+        ],
+        "note": "Published interview reports upper/lower churches. Not five ordinary floors; bell tiers, gallery and dome are different volumes. Exact level heights remain unknown."
+      },
+      "height": {
+        "value": 30,
+        "confidence": "inferred",
+        "evidence": [
+          "church-project"
+        ],
+        "note": "Primary pre-project specification gives30m to the cross, not a measured as-built value. Model scaled to this total; gallery/bell/roof proportions remain schematic."
+      },
+      "churchAppearance": {
+        "value": {
+          "from": 2025,
+          "domeColor": "#343640",
+          "roofColor": "#565461",
+          "crossColor": "#aaa17f"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "church-review-2022"
+        ],
+        "note": "Dark metal dome/roofs in2022 published photograph; exact capture date and2025 survival not independently established. Original procedural materials, no photo pixels."
+      },
+      "completed": {
+        "value": 2017,
+        "confidence": "verified",
+        "evidence": [
+          "church",
+          "church-review-2022"
+        ],
+        "note": "Completion year represented by consecration. Retained parish chronology says23July2017;2022 interview article saysJune2017. Year agrees; month conflict remains unresolved."
+      }
     }
   },
   "paths": [
