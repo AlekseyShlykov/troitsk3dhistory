@@ -198,3 +198,18 @@ Native Chrome158.0.8127.89, macOS,1440x900, medium/shadows/0.6 vegetation; i5-82
 Native Chrome 158.0.8127.89 on macOS, 1440×900, medium/shadows/0.6 vegetation; Intel i5-8259U, 8 GiB, Iris Plus 655 via ANGLE Metal. Address samples: **24.0–28.9 wall FPS**, ready 10918 ms, generation 7988 ms. Final arch-frame continuity adjustment removes 48 inventory triangles, leaving **4,527,343**. Separate final Sirenevy5 view: **20.7 wall FPS**. These local samples use different cameras and variable OS/GPU contention; they are not a controlled comparison with prior checkpoints or a guarantee for other hardware. Inventory triangles are not the per-frame visible count.
 
 127 unit and4 API tests, production build,48 focused checks/28 game facade views,45 full regression checks and4 final visual checks pass. Raw samples: [address views](seven-towers-browser.json), [final view](seven-towers-final-visual.json). Real panorama coverage is partial; game QA viewpoints do not prove all real elevations were observed.
+
+
+## Denser forests / shared2025 building models — 2026-12-02
+
+Native Chrome158.0.8127.89, macOS/x64,1440×900, medium/shadows/vegetation0.6 on Intel i5-8259U /8GiB / Iris Plus655 via ANGLE Metal. Production Vite preview on127.0.0.1:4173. Readiness11477ms; no simultaneous test/build process. IDE/user browser and OS/GPU contention may vary. Each forest view settles1.8s, then counts frames over3s wall time. These are local samples, not controlled comparisons with older camera paths or guarantees for other hardware.
+
+| Era | Forest view wall FPS | Expanded woodland wall FPS | Generation ms | Inventory triangles |
+| --- | ---: | ---: | ---: | ---: |
+|1985|31.7|30.2|2569|3639603|
+|2005|30.5|28.2|2958|3450196|
+|2025|21.9|24.4|9387|6488647|
+
+All11 imported12-floor houses and both imported5-floor houses are now active in all three surviving-era inventories; authored tower details are also shared. Forest/photographic tree totals5175/4465/7946; historical building inventories33/45/152 remain unchanged. Mesh/material/texture/tree counts remain stable over repeated2005/2025 generation. Inventory triangles include instances, not just visible per-frame triangles.
+
+131 unit +4 API tests, production build,45 full movement/camera/atlas checks and30 focused forest/model checks pass. Inspected forest views and1985/2025 facade pairs at Solnechnaya6 and Sportivnaya9. Raw samples and settings: [focused browser report](forest-models-browser.json); scope and unchanged-world hash: [policy record](forest-models-scope.json). Screenshots remain local/ignored. An initial harness attempt read collapsed source details; the final run opens the details before checking credits. No product runtime errors were reported.

@@ -1,5 +1,11 @@
 # Work queue
 
+## Denser dated forests / shared2025 building models — 2026-12-02
+
+- [x] Add75% deterministic forest candidates within separate1985/2005/2025 woodland masks; preserve holes, dated routes, court/plaza/stop exclusions and original sampling sequence. Exclude building solids and4m around entrance markers; withhold conflicting photographic positions without moving them.
+- [x] Use2025 building shells, imported models, facade materials, roof/balcony/porch details in every era where the house is present. Keep historical construction/presence dates and inventories33/45/152; keep roads/forests/terrain cuts/fences/street furniture period-specific. Separate the visual convention from unchanged evidence dates, retain asset credits in historical inspectors.
+- [x] Pass131 unit +4 API tests, final production build,45 full movement/camera/atlas and30 focused forest/model browser checks. Inspect denser forest views and matched1985/2025 facade pairs; record native Chrome FPS/environment and stable repeated-generation resources. Verify forest corridors/holes, deterministic density settings and absence of Glinka in2005; record actual native scene counts5175/4465/7946 at vegetation.6.
+
 ## Low-rise model applicability — 2026-12-02
 
 - [x] Audit all33 nominal3/4/5-floor records; distinguish2 already bound panel houses,3 brick residential houses,14 other low buildings and14 procedural floor fallbacks. Re-read available operator records; preserve source/access/series limits in reports/low-panel-eligibility.csv/json and tower_low_panel_integration.md.

@@ -4,10 +4,11 @@ import {Scene} from '@babylonjs/core/scene';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {crossSection,stripQuads,stripHeight,isPedestrian,isUnpaved} from '../src/environment/surfaces';
 import {surfaceMesh,vegetation,roadDistance} from '../src/environment/generator';
+import {inLand,inPolygon} from '../src/world/math';
 import {CollisionWorld} from '../src/player/collision';
 import {installElevation} from '../src/world/elevation';
 import {terrainHeight} from '../src/world/math';
-import {roadsAt} from '../src/timeline/environment';
+import {roadsAt,landAt} from '../src/timeline/environment';
 import {snapshot} from '../src/timeline/snapshot';
 import type {Batches} from '../src/environment/batch';
 import type {WorldData,Road,Year} from '../src/world/types';
@@ -88,10 +89,22 @@ describe('dense, dated forests with open path corridors',()=>{
   for(const year of [1985,2005,2025] as Year[]) {
    const trees=vegetation(data,snapshot(data,year),year,.6,fake,{},new CollisionWorld());
    counts[year]=trees.length;
-   expect(trees.length).toBeGreaterThan(500);
+   const previous={1985:2896,2005:2484,2025:4608};
+   expect(trees.length).toBeGreaterThan(previous[year]*1.6);
    const selectedRoads=roadsAt(data,year);
    for(const t of trees)expect(roadDistance(t.position,selectedRoads)).toBeGreaterThanOrEqual(t.id.startsWith('tree-')?2.4:.65);
+   const woods=landAt(data,year).filter(l=>['forest','wood'].includes(l.kind)),houses=snapshot(data,year);
+   for(const t of trees.filter(t=>t.id.startsWith('tree-'))){
+    expect(woods.some(l=>inLand(t.position,l))).toBe(true);
+    expect(houses.some(b=>inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(t.position[0]-e.position[0],t.position[1]-e.position[1])<4))).toBe(false);
+   }
   }
   console.log('Forest trees at default vegetation:',counts);
  },15000);
+ it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{
+  const fake={add:()=>{}} as unknown as Batches;
+  const population=(density:number)=>vegetation(data,snapshot(data,2005),2005,density,fake,{},new CollisionWorld());
+  const dense=new Map(population(.6).map(t=>[t.id,t]));
+  for(const t of population(.3))expect(t).toEqual(dense.get(t.id));
+ });
 });

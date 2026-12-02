@@ -61,3 +61,24 @@ TrV №692/27Dec2005 page1 mentions preparation of the Solnechnaya court. User t
 ## Historical access continuation — 2026-11-29
 
 See [historical_roads_review.md](historical_roads_review.md) for the repeated2002 plan review, current1984 viewer access limits, address-based2004 report evidence and explicitly owner-authorized reuse of contemporary door approaches. The earlier historical-only route counts are superseded by72/87 lines for1985/2005 (49/55 pedestrian), including40/44 door approaches. These additions are inferred layouts at dated houses; the full modern road/cycle/landscape network is not backdated. Exact old road and curb geometry remains incomplete. Runtime2025 routes are unchanged. The19-check Chrome run and measured environment are in historical-access-results.json and performance.md.
+
+
+## Denser forests and shared building presentation — 2026-12-02
+
+At the owner's request, forest sampling appends **75% more candidates** using a separate fixed random stream. The original seed stream/IDs remain intact; new candidates are filtered against the same period-specific woodland polygons and their holes: **5 / 5 / 9 masks** for1985/2005/2025, retaining aerial-1984 / Landsat1985 / Landsat2005 / OSM2025 evidence. No new woodland extent is asserted and no new satellite tracing was performed. Exact tree positions and stocking density remain procedural, not historic tree observations.
+
+Procedural trunks keep2.4m outside dated road/path edges. Building solid volumes (including porches/annexes) exclude trunks with a1m margin; entrance markers keep a4m clearance. Court/track, public-space and stop exclusions remain. Photographic source coordinates are retained; points conflicting with a route, building or entrance are withheld, never relocated. Different vegetation settings preserve coordinates of retained trees.
+
+| Selected year | Rendered forest trees | Photographic trees | Total at vegetation0.6 |
+| --- | ---: | ---: | ---: |
+|1985|5175|0|5175|
+|2005|4465|0|4465|
+|2025|7827|119|7946|
+
+The full native scene includes building-solid exclusions; unit selection without generated colliders has a slightly higher2025 total (7961). Compared with the previous default totals2896/2484/4608, the rendered populations rise approximately79%/80%/72%. Forest tree geometry remains the same in every era; no assumption that an older forest must have smaller/younger trees was introduced.
+
+Building appearance now deliberately reuses the2025 models in all eras where each building exists. Source observation dates and historical chronology are preserved; this is a visual convention requested by the owner, not evidence that modern cladding, glazing or accessibility ramps existed in1985/2005. Imported shells, tower/civic details, facade/roof materials and entrance geometry share one presentation year. Corresponding colliders and stair grounding use that same year. Dated world layers and construction stages remain separate; inventories remain33/45/152. Inspectors explain this convention and show asset authors/license links in historical modes too.
+
+Validation/scope: [unchanged-data and policy record](forest-models-scope.json), [full regression](browser-results.json), [forest/model browser checks](forest-models-browser.json). Source geography and runtime world JSON remain byte-identical; model assets themselves are unchanged. Existing earlier notes about modern-only model activation are superseded by this checkpoint, without revising their dated research observations.
+
+Final validation:131 unit +4 API tests, production build,45 full and30 focused browser checks passed. Native Chrome158/IrisPlus655 at1440×900/medium/shadows/.6 measured28.2–31.7 wall FPS in old-era forest views and21.9–24.4 in2025, with stable resources over repeated era changes; [environment and measurements](performance.md). Final screenshots of forests and matching facade pairs were visually inspected. These are game checks, not new all-side photographic surveys.

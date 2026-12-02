@@ -1,0 +1,753 @@
+{
+  "date": "2026-12-02T20:16:00.434Z",
+  "environment": {
+    "chrome": "158.0.8127.89",
+    "platform": "darwin",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "1985 preserves dated building inventory and grounded spawn",
+    "1985 uses2025 building presentation",
+    "1985 has eleven imported twelve-floor addresses and two low panels",
+    "1985 actually executes the Sirenevy15 authored tower",
+    "1985 forest population increases substantially",
+    "1985 generated trunks stay inside that period forest masks and outside holes",
+    "1985 forest view is free and grounded",
+    "1985 expanded-woodland view is free and grounded",
+    "1985 inspector keeps attribution and explains reused appearance",
+    "2005 preserves dated building inventory and grounded spawn",
+    "2005 uses2025 building presentation",
+    "2005 has eleven imported twelve-floor addresses and two low panels",
+    "2005 actually executes the Sirenevy15 authored tower",
+    "Glinka school remains absent in2005",
+    "2005 forest population increases substantially",
+    "2005 generated trunks stay inside that period forest masks and outside holes",
+    "2005 forest view is free and grounded",
+    "2005 expanded-woodland view is free and grounded",
+    "2005 inspector keeps attribution and explains reused appearance",
+    "2025 preserves dated building inventory and grounded spawn",
+    "2025 uses2025 building presentation",
+    "2025 has eleven imported twelve-floor addresses and two low panels",
+    "2025 actually executes the Sirenevy15 authored tower",
+    "2025 forest population increases substantially",
+    "2025 generated trunks stay inside that period forest masks and outside holes",
+    "2025 forest view is free and grounded",
+    "2025 expanded-woodland view is free and grounded",
+    "2025 inspector keeps attribution and explains reused appearance",
+    "Repeated era generation keeps resources and tree counts stable",
+    "No runtime or shader errors"
+  ],
+  "samples": [
+    {
+      "year": 1985,
+      "label": "forest",
+      "position": [
+        -66,
+        75
+      ],
+      "wallFps": 31.668288124603247,
+      "triangles": 3639603,
+      "drawCalls": 237,
+      "activeMeshes": 227,
+      "generationMs": 2569.4000000059605
+    },
+    {
+      "year": 1985,
+      "label": "expanded-woodland",
+      "position": [
+        430,
+        560
+      ],
+      "wallFps": 30.24856263392578,
+      "triangles": 3639603,
+      "drawCalls": 136,
+      "activeMeshes": 143,
+      "generationMs": 2569.4000000059605
+    },
+    {
+      "year": 2005,
+      "label": "forest",
+      "position": [
+        -66,
+        75
+      ],
+      "wallFps": 30.489573820962594,
+      "triangles": 3450196,
+      "drawCalls": 274,
+      "activeMeshes": 266,
+      "generationMs": 2957.5
+    },
+    {
+      "year": 2005,
+      "label": "expanded-woodland",
+      "position": [
+        430,
+        560
+      ],
+      "wallFps": 28.2434079886585,
+      "triangles": 3450196,
+      "drawCalls": 741,
+      "activeMeshes": 181,
+      "generationMs": 2957.5
+    },
+    {
+      "year": 2025,
+      "label": "forest",
+      "position": [
+        -66,
+        75
+      ],
+      "wallFps": 21.91091680017284,
+      "triangles": 6488647,
+      "drawCalls": 482,
+      "activeMeshes": 430,
+      "generationMs": 9386.59999999404
+    },
+    {
+      "year": 2025,
+      "label": "expanded-woodland",
+      "position": [
+        430,
+        560
+      ],
+      "wallFps": 24.404324481783355,
+      "triangles": 6488647,
+      "drawCalls": 302,
+      "activeMeshes": 313,
+      "generationMs": 9386.59999999404
+    }
+  ],
+  "eras": [
+    {
+      "year": 1985,
+      "buildings": 33,
+      "trees": {
+        "forest": 5175,
+        "observed": 0
+      },
+      "coverage": {
+        "roads": 72,
+        "footways": 49,
+        "forests": 5
+      },
+      "importedModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 614,
+      "materials": 161,
+      "textures": 110,
+      "generationMs": 2569.4000000059605
+    },
+    {
+      "year": 2005,
+      "buildings": 45,
+      "trees": {
+        "forest": 4465,
+        "observed": 0
+      },
+      "coverage": {
+        "roads": 87,
+        "footways": 55,
+        "forests": 5
+      },
+      "importedModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104622",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104623",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104627",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104628",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104629",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104643",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 717,
+      "materials": 185,
+      "textures": 132,
+      "generationMs": 2957.5
+    },
+    {
+      "year": 2025,
+      "buildings": 152,
+      "trees": {
+        "forest": 7827,
+        "observed": 119
+      },
+      "coverage": {
+        "roads": 396,
+        "footways": 231,
+        "forests": 9
+      },
+      "importedModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104622",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104623",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104627",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104628",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104629",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104643",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 1382,
+      "materials": 358,
+      "textures": 248,
+      "generationMs": 9386.59999999404
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "readyMs": 11477.482817,
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "resourceCycles": [
+    {
+      "year": 2005,
+      "meshes": 717,
+      "materials": 185,
+      "textures": 132,
+      "trees": {
+        "forest": 4465,
+        "observed": 0
+      }
+    },
+    {
+      "year": 2025,
+      "meshes": 1382,
+      "materials": 358,
+      "textures": 248,
+      "trees": {
+        "forest": 7827,
+        "observed": 119
+      }
+    },
+    {
+      "year": 2005,
+      "meshes": 717,
+      "materials": 185,
+      "textures": 132,
+      "trees": {
+        "forest": 4465,
+        "observed": 0
+      }
+    },
+    {
+      "year": 2025,
+      "meshes": 1382,
+      "materials": 358,
+      "textures": 248,
+      "trees": {
+        "forest": 7827,
+        "observed": 119
+      }
+    }
+  ]
+}

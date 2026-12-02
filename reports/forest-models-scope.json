@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-02",
+  "ownerRequest": "Denser forests inside each historical woodland mask; reuse2025 building models in every era where the building is present.",
+  "runtimeWorldSha256": "4ad6e3a1752e95fdbbb52deaf11e4d21dbe58fa1cc9e61f009118783053bbc06",
+  "runtimeWorldDataChanged": false,
+  "masks": {
+    "1985": {
+      "count": 5,
+      "evidence": [
+        "aerial-1984",
+        "landsat-1985"
+      ]
+    },
+    "2005": {
+      "count": 5,
+      "evidence": [
+        "aerial-1984",
+        "landsat-2005"
+      ]
+    },
+    "2025": {
+      "count": 9,
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  "sampling": {
+    "extraCandidateFraction": 0.75,
+    "preservesOriginalRandomStream": true,
+    "extraStreamSeed": "meta.seed xor0x5f3759df",
+    "proceduralRoadEdgeClearanceMetres": 2.4,
+    "observedTrunkRoadEdgeClearanceMetres": 0.65,
+    "entranceMarkerClearanceMetres": 4,
+    "buildingSolidClearanceMetres": 1,
+    "unchangedSourceTreePositions": true,
+    "note": "Exact procedural tree positions/density are an interpretation; conservative woodland masks and their holes retain original evidence. Conflicting photographic positions are withheld, never moved."
+  },
+  "buildingPresentation": {
+    "modelYear": 2025,
+    "historicalInventories": [
+      33,
+      45,
+      152
+    ],
+    "appliesTo": "Shells/imported assets, facade textures, balconies, roof details and entrances with matching grounding/colliders.",
+    "unchanged": "Geographic footprints, completion/demolition/observation dates, selected-year construction stages, roads, forest masks, terrain cuts, fences, public spaces and period street furniture.",
+    "sourceObservationDates": "Retained in raw attributes; runtime uses a separate presentation clock, not a rewritten historical attribution."
+  },
+  "fullRegression": {
+    "success": true,
+    "checks": 45
+  },
+  "eraSamples": [
+    {
+      "year": 1985,
+      "buildings": 33,
+      "trees": {
+        "forest": 5175,
+        "observed": 0
+      },
+      "models": 13,
+      "triangles": 3639603
+    },
+    {
+      "year": 2005,
+      "buildings": 45,
+      "trees": {
+        "forest": 4465,
+        "observed": 0
+      },
+      "models": 13,
+      "triangles": 3450196
+    },
+    {
+      "year": 2025,
+      "buildings": 152,
+      "trees": {
+        "forest": 7827,
+        "observed": 119
+      },
+      "models": 13,
+      "triangles": 6488647
+    }
+  ],
+  "focusedRegression": {
+    "success": true,
+    "checks": 30,
+    "environment": {
+      "chrome": "158.0.8127.89",
+      "platform": "darwin",
+      "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+      "memoryGiB": 8,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "samples": [
+      {
+        "year": 1985,
+        "label": "forest",
+        "position": [
+          -66,
+          75
+        ],
+        "wallFps": 31.668288124603247,
+        "triangles": 3639603,
+        "drawCalls": 237,
+        "activeMeshes": 227,
+        "generationMs": 2569.4000000059605
+      },
+      {
+        "year": 1985,
+        "label": "expanded-woodland",
+        "position": [
+          430,
+          560
+        ],
+        "wallFps": 30.24856263392578,
+        "triangles": 3639603,
+        "drawCalls": 136,
+        "activeMeshes": 143,
+        "generationMs": 2569.4000000059605
+      },
+      {
+        "year": 2005,
+        "label": "forest",
+        "position": [
+          -66,
+          75
+        ],
+        "wallFps": 30.489573820962594,
+        "triangles": 3450196,
+        "drawCalls": 274,
+        "activeMeshes": 266,
+        "generationMs": 2957.5
+      },
+      {
+        "year": 2005,
+        "label": "expanded-woodland",
+        "position": [
+          430,
+          560
+        ],
+        "wallFps": 28.2434079886585,
+        "triangles": 3450196,
+        "drawCalls": 741,
+        "activeMeshes": 181,
+        "generationMs": 2957.5
+      },
+      {
+        "year": 2025,
+        "label": "forest",
+        "position": [
+          -66,
+          75
+        ],
+        "wallFps": 21.91091680017284,
+        "triangles": 6488647,
+        "drawCalls": 482,
+        "activeMeshes": 430,
+        "generationMs": 9386.59999999404
+      },
+      {
+        "year": 2025,
+        "label": "expanded-woodland",
+        "position": [
+          430,
+          560
+        ],
+        "wallFps": 24.404324481783355,
+        "triangles": 6488647,
+        "drawCalls": 302,
+        "activeMeshes": 313,
+        "generationMs": 9386.59999999404
+      }
+    ]
+  }
+}

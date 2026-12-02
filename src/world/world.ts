@@ -11,7 +11,8 @@ import { church, details, footprintMesh } from '../buildings/generator';
 import { center, hash, terrainHeight } from './math';
 import { installTerrainCuts } from './elevation';
 import { terrainCutsAt } from '../timeline/environment';
-import { snapshot, stageAt } from '../timeline/snapshot';
+import { stageAt } from '../timeline/snapshot';
+import {BUILDING_MODEL_YEAR,buildingModelsAt} from '../buildings/presentation';
 import type { Building, Confidence, Settings, WorldData, Year } from './types';
 import { DEFAULT_YEAR } from './types';
 import { confidenceColors } from './confidence';
@@ -34,6 +35,7 @@ import {importedLowPanel,lowPanelFor,type LowPanelAsset} from '../buildings/impo
 export class World {
   readonly collision=new CollisionWorld();
   meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
+  treeCounts={forest:0,observed:0};
   importedBuildings:{id:string;sections:number;floors:number;asset:string}[]=[];
   authoredTowers:{id:string;basis:string;floors:number;loggiaEdges:number[];bays:number}[]=[];
   private materials:StandardMaterial[]=[];
@@ -57,11 +59,11 @@ export class World {
       curb:groundMaterial(this.scene,'curb'),trim:material(this.scene,'concrete-trim','#ceccbe'),
       stopRoof:material(this.scene,'shelter-flat-roof','#c9c9bd'),stopGlass:material(this.scene,'shelter-glass','#b3c2bd'),stopPaper:material(this.scene,'shelter-paper','#dfdfce'),
       plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
-      rail:year===2025?loggiaCladding(this.scene):material(this.scene,'balcony-rail','#b1afa0'),balconyGlass:material(this.scene,'balcony-glass','#718080'),
+      rail:loggiaCladding(this.scene),balconyGlass:material(this.scene,'balcony-glass','#718080'),
       panelJoint:material(this.scene,'panel-seam','#989d98'),panelFrame:material(this.scene,'panel-window-frame','#d9deda'),panelGlass:panelBalconyGlazing(this.scene),
       panelTile:wallMaterial(this.scene,'cladding','#a99370'),gasPipe:material(this.scene,'14-gas-pipe','#d7a820'),
       panelWarm:material(this.scene,'panel-occasional-warm-cladding','#aea7a0'),panelGlassWarm:panelBalconyGlazing(this.scene,true),
-      door:material(this.scene,'entrance-door',year===1985?'#49645b':'#4f625c'),
+      door:material(this.scene,'entrance-door','#4f625c'),
       rinkBlue:material(this.scene,'rink-blue','#3678b9'),entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
       entryBrick:entranceBrick(this.scene),
       utilityWhite:noiseMaterial(this.scene,'utility-white-brick','#d0d1c8',1),bin:material(this.scene,'green-wheelie-bin','#3d6b43'),
@@ -125,49 +127,51 @@ export class World {
       if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(merged);}
     }
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
-    this.buildings=snapshot(this.data,year);
+    this.buildings=buildingModelsAt(this.data,year);
+    const modelYear=BUILDING_MODEL_YEAR;
     for(const b of this.buildings) {
       const c=center(b.footprint),stage=stageAt(b,year);
-      const appearance=b.appearance&&year>=b.appearance.value.from?b.appearance.value:undefined;
+      const appearance=b.appearance&&modelYear>=b.appearance.value.from?b.appearance.value:undefined;
       const tint=appearance?.facadeColor??b.architecture?.value.facadeColor;
       const key=b.facade.value+'-'+hash(b.id)%3+'-'+(b.lowRise?.value.wallColor??tint??'');
-      const adapted=stage==='construction'?undefined:panelAssetFor(b,year,this.panelAssets);
-      const lowAdapted=stage==='construction'?undefined:lowPanelFor(b,year,this.lowPanelAsset);
-      if(!adapted&&!lowAdapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,year,b.facade.value,hash(b.id)%3,tint));
+      const adapted=stage==='construction'?undefined:panelAssetFor(b,modelYear,this.panelAssets);
+      const lowAdapted=stage==='construction'?undefined:lowPanelFor(b,modelYear,this.lowPanelAsset);
+      if(!adapted&&!lowAdapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,modelYear,b.facade.value,hash(b.id)%3,tint));
       let height=buildingProfile(b).bodyHeight,buildingBase=0;
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
       const fullFrame=stage==='construction'&&frameAt(b,year);
       if(stage==='construction'&&!fullFrame)height=Math.max(2,height*.35);
       if(b.kind==='church') {
-        church(this.scene,b,mats.church,mats.roof,this.meshes,year);height=b.height.value;
+        church(this.scene,b,mats.church,mats.roof,this.meshes,modelYear);height=b.height.value;
       } else {
         if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections*panelBlocks(b).length,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
         if(lowAdapted)this.importedBuildings.push({id:b.id,sections:b.lowPanelAsset!.value.sections,floors:5,asset:'input-render-low-panel-adapted'});
-        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):lowAdapted?importedLowPanel(this.scene,b,lowAdapted):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
+        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):lowAdapted?importedLowPanel(this.scene,b,lowAdapted):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,modelYear);
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
         if(stage!=='construction'){
-          details(this.scene,b,generated.base,height,batches,mats,year,this.meshes,!!adapted||!!lowAdapted);
-          const tower=towerDetailAt(b,year);
+          details(this.scene,b,generated.base,height,batches,mats,modelYear,this.meshes,!!adapted||!!lowAdapted);
+          const tower=towerDetailAt(b,modelYear);
           if(!adapted&&!lowAdapted&&tower?.basis&&tower.loggias)this.authoredTowers.push({id:b.id,basis:tower.basis,floors:b.floors.value,loggiaEdges:[...tower.loggias.edges],bays:tower.loggias.bays});
         }
       }
       const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
       const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;
-      const volumes=stage!=='construction'?civicVolumeColliders(b,buildingBase,bottom,height,year):undefined;
-      this.collision.colliders.push(...(volumes??[{id:b.id,polygon:collisionFootprint(b,year),bottom,top:fullFrame?buildingBase+height:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}]));
-      for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,year);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});
-        if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,year).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
-      if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,year));
+      const volumes=stage!=='construction'?civicVolumeColliders(b,buildingBase,bottom,height,modelYear):undefined;
+      this.collision.colliders.push(...(volumes??[{id:b.id,polygon:collisionFootprint(b,modelYear),bottom,top:fullFrame?buildingBase+height:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}]));
+      for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,modelYear);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});
+        if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,modelYear).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
+      if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,modelYear));
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
     for(const landmark of landmarksAt(this.data,year))renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
-    vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision);
+    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision);
+    this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
     streetFurniture(this.data,year,batches,mats,this.collision);
     batches.finish();
     this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
@@ -208,7 +212,7 @@ export class World {
     // no longer lift the character above the road at a DEM diagonal crossing.
     let ground=(Number.isFinite(surface)?surface:terrainHeight(x,z))+.005;
     for(const b of this.buildings)for(const entry of b.entrances?.value??[]) {
-      const height=entranceSurface(b,entry,x,z,this.year);if(height!==null)ground=Math.max(ground,height+.005);
+      const height=entranceSurface(b,entry,x,z,BUILDING_MODEL_YEAR);if(height!==null)ground=Math.max(ground,height+.005);
     }
     return ground;
   }
