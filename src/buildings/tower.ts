@@ -32,7 +32,7 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   const spec=towerDetailAt(b,year);if(!spec)return;
   const points=b.footprint,profile=buildingProfile(b),levels=profile.levels,random=seeded(hash(b.id+'-tower-detail'));
   const add=(key:string,mat:StandardMaterial,p:Vector3,size:Vector3,yaw:number)=>batch.add(key+'-'+mat.name,'box',mat,p,size,yaw);
-  const wood=material(scene,'loggia-wood-frames','#7a5638'),fin=m.entryWall,recess=material(scene,'loggia-open-recess','#4a4f4f');
+  const wood=scene.getMaterialByName('loggia-wood-frames') as StandardMaterial|null??material(scene,'loggia-wood-frames','#7a5638'),fin=m.entryWall,recess=scene.getMaterialByName('loggia-open-recess') as StandardMaterial|null??material(scene,'loggia-open-recess','#4a4f4f');
 
   // Full-width loggia bands divided into observed bays by white partition fins.
   for(const edge of spec.loggias?.edges??[]){
@@ -62,7 +62,10 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   const plinthMats=new Map<string,StandardMaterial>();
   for(const p of spec.plinths??[]){
     const f=edgeFrame(points,p.edge,base),s0=(p.start??0)*f.length,s1=(p.end??1)*f.length,low=terrainHeight(...f.a)-base-.35;
-    if(!plinthMats.has(p.color))plinthMats.set(p.color,wallMaterial(scene,'brick',p.color));
+    if(!plinthMats.has(p.color)){
+      const name='tower-brick-plinth-'+p.color,existing=scene.getMaterialByName(name) as StandardMaterial|null;
+      const mat=existing??wallMaterial(scene,'brick',p.color);mat.name=name;plinthMats.set(p.color,mat);
+    }
     add('tower-tile-plinths',plinthMats.get(p.color)!,f.at((s0+s1)/2,(low+p.height)/2,.07),new Vector3(s1-s0,p.height-low,.14),f.yaw);
     add('tower-plinth-copings',m.trim,f.at((s0+s1)/2,p.height+.03,.1),new Vector3(s1-s0,.06,.2),f.yaw);
   }

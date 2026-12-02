@@ -1,0 +1,1791 @@
+{
+  "note": "Modern-only authored geometry; source-series uncertainty unchanged.",
+  "buildings": {
+    "osm-way-41902198": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 10
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.49316,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            },
+            {
+              "edge": 4,
+              "start": 0.62682,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              249.721,
+              188.621
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.372399
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104622": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.71057,
+              "kind": "windows",
+              "sill": 1.9000000000000001,
+              "height": 1.45,
+              "count": 7
+            },
+            {
+              "edge": 0,
+              "start": 0.84942,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.9000000000000001,
+              "height": 1.45,
+              "count": 1
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.42937,
+              "kind": "windows",
+              "sill": 1.9000000000000001,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 4,
+              "start": 0.57063,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.9000000000000001,
+              "height": 1.45,
+              "count": 4
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 1.35,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 1.35,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              48.561,
+              60.596
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.2,
+            "yaw": 1.352756
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2,
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "tower-endwalls-2025"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104623": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.71055,
+              "kind": "windows",
+              "sill": 1.75,
+              "height": 1.45,
+              "count": 7
+            },
+            {
+              "edge": 0,
+              "start": 0.84946,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.75,
+              "height": 1.45,
+              "count": 1
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.42098,
+              "kind": "windows",
+              "sill": 1.75,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 4,
+              "start": 0.57902,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.75,
+              "height": 1.45,
+              "count": 4
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 1.2,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 1.2,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              5.565,
+              108.002
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.2,
+            "yaw": 1.352678
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2,
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [],
+            "brickBase": 3.4
+          },
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#a7b1bb",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.4
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "tower-endwalls-2025"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104627": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 10
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.48316,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            },
+            {
+              "edge": 4,
+              "start": 0.61683,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              242.056,
+              105.824
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.372299
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104628": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 10
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.53316,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            },
+            {
+              "edge": 4,
+              "start": 0.66683,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              192.742,
+              25.985
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.372329
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104629": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 10
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.48316,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            },
+            {
+              "edge": 4,
+              "start": 0.61683,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              209.515,
+              -79.534
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.372124
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104640": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "loggias": {
+            "edges": [
+              2,
+              6
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "plinths": [
+            {
+              "edge": 2,
+              "height": 1.55,
+              "color": "#d8c8a4"
+            },
+            {
+              "edge": 6,
+              "height": 1.5,
+              "color": "#a9a99f"
+            }
+          ],
+          "groundFloors": [
+            {
+              "edge": 2,
+              "start": 0.03,
+              "end": 0.25,
+              "kind": "windows",
+              "sill": 2.0,
+              "height": 1.6,
+              "count": 3
+            },
+            {
+              "edge": 2,
+              "start": 0.44,
+              "end": 0.985,
+              "kind": "lattice",
+              "sill": 1.62,
+              "height": 2.3
+            },
+            {
+              "edge": 6,
+              "start": 0.04,
+              "end": 0.48,
+              "kind": "windows",
+              "sill": 2.05,
+              "height": 1.5,
+              "count": 5,
+              "grilles": true
+            },
+            {
+              "edge": 6,
+              "start": 0.75,
+              "end": 0.8,
+              "kind": "service-door",
+              "sill": 0.0,
+              "height": 2.2
+            },
+            {
+              "edge": 6,
+              "start": 0.83,
+              "end": 0.97,
+              "kind": "windows",
+              "sill": 2.05,
+              "height": 1.5,
+              "count": 2,
+              "grilles": true
+            }
+          ],
+          "annexes": [
+            {
+              "edge": 1,
+              "start": 0.0,
+              "end": 1.0,
+              "depth": 2.4,
+              "height": 2.3,
+              "roofRise": 0.9,
+              "overhang": 0.3,
+              "wallColor": "#2d5fae",
+              "roofColor": "#5b3b2f",
+              "muralBase": true
+            }
+          ],
+          "siteWalls": [
+            {
+              "points": [
+                [
+                  5.451,
+                  347.384
+                ],
+                [
+                  23.393,
+                  334.651
+                ],
+                [
+                  24.227,
+                  333.753
+                ],
+                [
+                  24.637,
+                  332.603
+                ],
+                [
+                  24.588,
+                  331.412
+                ],
+                [
+                  24.179,
+                  330.231
+                ]
+              ],
+              "height": 0.9,
+              "thickness": 0.38,
+              "piers": true,
+              "ledge": {
+                "side": 1,
+                "height": 0.35,
+                "depth": 0.35
+              }
+            },
+            {
+              "points": [
+                [
+                  8.085,
+                  351.094
+                ],
+                [
+                  16.321,
+                  345.249
+                ]
+              ],
+              "height": 0.9,
+              "thickness": 0.38,
+              "piers": true,
+              "ledge": {
+                "side": -1,
+                "height": 0.35,
+                "depth": 0.35
+              }
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              14.093,
+              322.919
+            ],
+            "width": 4.5,
+            "depth": 6.0,
+            "height": 2.6,
+            "yaw": 0.6172
+          },
+          "basis": "october4"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "october4-panoramas-2025"
+        ],
+        "note": "Public 2025 Yandex panoramas, 9 viewpoints on all four sides (see october4-review.json). Positions derived from panorama bearings against the OSM footprint; panorama GPS error of several metres remains. Metric sizes estimated, not surveyed. Five loggia bays per floor with white partition fins and grey ribbed parapets; individual glazing choices per bay are procedural, not counted flat by flat. Street ground floor: beige tile plinth and diamond-lattice clinic glazing; courtyard ground floor windows with grilles and a grey service door. Blue lean-to laboratory annex with painted plinth in the south-west notch. Walled drive cut north of the house: ~0.9 m brick parapets from the service-road piers, house-side retaining wall curving to the north-east notch, short 4A-side wall; both with a low inner ledge. Rendered only for 2025; earlier finishes, signs, ramps and annex are not backdated."
+      }
+    },
+    "osm-way-44104643": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.4343,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 0,
+              "start": 0.56573,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 9
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              280.778,
+              390.932
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.383681
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              3,
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#9baab5",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.0
+          },
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "expansion-panorama-2025"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "entrances": {
+        "value": [
+          {
+            "label": "1",
+            "position": [
+              290.627,
+              385.784
+            ],
+            "normal": [
+              0.982545,
+              0.186025
+            ],
+            "side": "east",
+            "design": {
+              "modernOnly": true,
+              "kind": "tower-brick",
+              "observedFrom": 2025,
+              "width": 3,
+              "depth": 1.25,
+              "doorWidth": 1.7,
+              "landingHeight": 0.72,
+              "landingDepth": 1.8,
+              "steps": 4,
+              "tread": 0.3,
+              "rampSide": 0,
+              "canopy": {
+                "width": 4.4,
+                "depth": 2.7,
+                "thickness": 0.36,
+                "cladding": "siding"
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entry-map-2026",
+          "user-entrance-continuity-2026"
+        ],
+        "note": "Numbered markers/facade sides visually read on Yandex public map. Fractions hand-aligned to independent OSM footprint, not surveyed metric coordinates. Locations shared across all present eras by explicit user instruction; finish/ramps are separately dated. Brick porch and broad metal canopy follow existing sirenevy10-east-entry observation. Sizes/steps inferred; coordinates unchanged."
+      }
+    },
+    "osm-way-44104664": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.43427,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 0,
+              "start": 0.5657,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 9
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              491.998,
+              244.742
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 2.289253
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-way-44104665": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.4343,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 0,
+              "start": 0.5657,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 9
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              491.531,
+              190.894
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 2.289036
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    },
+    "osm-relation-9604729": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              2,
+              6
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2
+          },
+          "groundFloors": [
+            {
+              "edge": 2,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 10
+            },
+            {
+              "edge": 6,
+              "start": 0.04,
+              "end": 0.37895,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3
+            },
+            {
+              "edge": 6,
+              "start": 0.46861,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 2,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 6,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              224.858,
+              328.972
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.383505
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1,
+              5
+            ],
+            "finish": "aggregate",
+            "color": "#9baab5",
+            "windowColumns": [
+              0.5
+            ],
+            "brickBase": 3.0
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              4
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              0
+            ],
+            "finish": "aggregate",
+            "color": "#b7c1c1",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 2.7,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "expansion-panorama-2025"
+        ],
+        "note": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer."
+      }
+    }
+  },
+  "evidence": [
+    {
+      "id": "tower-october4-basis-2026",
+      "title": "Общая модель башен на основе Октябрьского4 · адресная адаптация",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292432%2C55.471305&panorama%5Bdirection%5D=330%2C22",
+      "kind": "model interpretation",
+      "license": "Original authored geometry; reference viewing only, no source pixels",
+      "status": "inferred transfer; existing observations reused; fresh Yandex access limited",
+      "notes": "Shared authored October4 tower basis at owner request: five white-finned loggia bays, ribbed parapets, mixed glazing and roof overrun, fitted to the original offset footprint/profile. Existing address porches and recorded end-wall treatments retained. Newly transferred bays, glazing choices, unseen openings, ground-window counts and roof-room offset are inferred, not a fresh all-side panorama survey. Yandex returned limited on2026-12-02. Modern2025 only; no shop/annex/retaining-wall transfer.",
+      "accessed": "2026-12-02"
+    }
+  ]
+}

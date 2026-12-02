@@ -30,7 +30,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   const panelPane=panelActive?(scene.getMaterialByName('panel-window-pane') as StandardMaterial|null??panelWindowMaterial(scene)):mat;
   // Observed ground-floor openings replace the atlas row on those edges only.
   const tower=towerDetailAt(b,year),plainGround=new Set([...(tower?.groundFloors??[]).map(g=>g.edge),...(tower?.plinths??[]).map(p=>p.edge)]);
-  const finishMaterial=(finish:string,tint:string)=>{const key=finish+tint;if(!finishMaterials.has(key))finishMaterials.set(key,wallMaterial(scene,finish,tint));return finishMaterials.get(key)!;};
+  const finishMaterial=(finish:string,tint:string)=>{const key=finish+tint;if(!finishMaterials.has(key))finishMaterials.set(key,scene.getMaterialByName('wall-'+finish+'-'+tint) as StandardMaterial|null??wallMaterial(scene,finish,tint));return finishMaterials.get(key)!;};
   for(let i=0;i<points.length;i++) {
     const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
     const windowLayout=b.facadeWindows?.value.find(f=>year>=f.from&&f.edge===i);

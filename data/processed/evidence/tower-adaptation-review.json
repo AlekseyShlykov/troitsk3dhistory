@@ -1,0 +1,211 @@
+{
+  "reviewed": "2026-12-02",
+  "access": "Fresh Yandex requests returned limited, not usable panoramas. Earlier expansion-review/october4-review/october-panorama-review observations retained. Hidden surfaces inferred.",
+  "buildings": [
+    {
+      "id": "osm-way-41902198",
+      "address": "Сиреневый бульвар, 11",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104622",
+      "address": "Солнечная улица, 10",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104623",
+      "address": "Солнечная улица, 12",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104640",
+      "address": "Октябрьский проспект, 4",
+      "status": "Existing all-side October4 interpretation retained"
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [
+        3,
+        7
+      ],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "loggiaEdges": [
+        0,
+        4
+      ],
+      "existingFinishEdges": [],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    },
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "loggiaEdges": [
+        2,
+        6
+      ],
+      "existingFinishEdges": [
+        1,
+        5
+      ],
+      "status": "Inferred October4 transfer; existing address evidence retained"
+    }
+  ],
+  "freshAccessAttempts": [
+    {
+      "id": "osm-way-41902198",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296758%2C55.470311&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296758%2C55.470311&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104622",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.293570%2C55.469169&panorama%5Bdirection%5D=257.5%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.293570%2C55.469169&panorama%5Bdirection%5D=257.5%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104623",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292888%2C55.469595&panorama%5Bdirection%5D=257.5%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292888%2C55.469595&panorama%5Bdirection%5D=257.5%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104627",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296637%2C55.469567&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296637%2C55.469567&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104628",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295855%2C55.468850&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295855%2C55.468850&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104629",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296121%2C55.467902&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296121%2C55.467902&panorama%5Bdirection%5D=258.6%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104640",
+      "requestedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.291713%2C55.471692&panorama%5Bdirection%5D=125.4%2C25&panorama%5Bfull%5D=true",
+      "resolvedUrl": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.291713%2C55.471692&panorama%5Bdirection%5D=125.4%2C25&panorama%5Bfull%5D=true",
+      "result": "limited"
+    },
+    {
+      "id": "osm-way-44104643",
+      "requestedUrl": null,
+      "resolvedUrl": null,
+      "result": "page.waitForTimeout: Target page, context or browser has been closed"
+    },
+    {
+      "id": "osm-way-44104664",
+      "requestedUrl": null,
+      "resolvedUrl": null,
+      "result": "page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "id": "osm-way-44104665",
+      "requestedUrl": null,
+      "resolvedUrl": null,
+      "result": "page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "id": "osm-relation-9604729",
+      "requestedUrl": null,
+      "resolvedUrl": null,
+      "result": "page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "id": "osm-way-44104661",
+      "requestedUrl": null,
+      "resolvedUrl": null,
+      "result": "page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "id": "osm-way-44104674",
+      "requestedUrl": null,
+      "resolvedUrl": null,
+      "result": "page.goto: Target page, context or browser has been closed"
+    }
+  ]
+}

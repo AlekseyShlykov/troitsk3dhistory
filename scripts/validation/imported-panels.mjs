@@ -15,8 +15,9 @@ try{
  const houses=data.buildings.filter(b=>b.modelAsset),ids=process.env.QA_BUILDING_IDS?.split(',');
  const selected=ids?houses.filter(b=>ids.includes(b.id)):houses;report.scope={totalReviewed:houses.length,selected:selected.map(b=>b.id),viewsOnly:!!process.env.QA_VIEWS_ONLY,viewNormal:'polygon winding, valid for concave offset outlines'};
  let s=await state();report.settings=s.settings;report.renderer=await page.evaluate(()=>window.__SOLNECHNAYA__.diagnostics().renderer);
- check('2025 starts with all eleven reviewed12-floor shells',s.year===2025&&houses.length===11&&s.buildingModels.length===houses.length&&s.buildingModels.every(m=>m.floors===12));
- check('Section totals retain five at Solnechnaya6, six at Central30 and three elsewhere',s.buildingModels.every(m=>m.sections===(m.id==='osm-way-116967651'?5:m.id==='osm-way-44104616'?6:3)));
+ const panels=s.buildingModels.filter(m=>m.asset==='motoonoff-ii57-adapted');
+ check('2025 starts with all eleven reviewed12-floor shells',s.year===2025&&houses.length===11&&panels.length===houses.length&&panels.every(m=>m.floors===12));
+ check('Section totals retain five at Solnechnaya6, six at Central30 and three elsewhere',panels.every(m=>m.sections===(m.id==='osm-way-116967651'?5:m.id==='osm-way-44104616'?6:3)));
  check('16-floor towers10/12 are not replaced',data.buildings.filter(b=>[10,12].some(n=>b.address==='Солнечная улица, '+n)).every(b=>b.floors.value===16&&!s.buildingModels.some(m=>m.id===b.id)));
  await mkdir('reports/screenshots',{recursive:true});
  for(const b of selected){
@@ -45,12 +46,12 @@ try{
  const counts=[];
  for(const [year,count] of [[1985,33],[2005,45],[2025,152],[1985,33],[2025,152]]){
   await page.evaluate(y=>window.__SOLNECHNAYA__.setYear(y),year);s=await state();counts.push({year,meshes:s.meshes,materials:s.materials,textures:s.textures});
-  check(year+' preserves inventory, safe placement and period model gate',s.buildings===count&&s.free&&s.grounded&&s.buildingModels.length===(year===2025?houses.length:0));
+  check(year+' preserves inventory, safe placement and period model gate',s.buildings===count&&s.free&&s.grounded&&s.buildingModels.filter(m=>m.asset==='motoonoff-ii57-adapted').length===(year===2025?houses.length:0));
  }
  check('Repeated2025 rebuilds retain stable resources',JSON.stringify(counts[2])===JSON.stringify(counts[4]));
  await page.route('**/assets/buildings/ii57/*.json',route=>route.fulfill({status:404,body:'Expected QA asset failure'}));
  await page.reload();await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>25,null,{timeout:90000});s=await state();
- check('Missing optional model files fall back to a playable procedural2025 world',s.year===2025&&s.buildingModels.length===0&&s.buildings===152&&s.free&&s.grounded);
+ check('Missing optional model files fall back to a playable procedural2025 world',s.year===2025&&!s.buildingModels.some(m=>m.asset==='motoonoff-ii57-adapted')&&s.buildings===152&&s.free&&s.grounded);
  }
  check('No runtime exceptions',report.errors.length===0);report.success=true;
 }catch(e){report.failure=String(e);console.error(e);process.exitCode=1;}

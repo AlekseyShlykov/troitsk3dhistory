@@ -29,6 +29,7 @@ import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,type SurfaceLayer} from '../environment/surface-layout';
 import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
 import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
+import {importedLowPanel,lowPanelFor,type LowPanelAsset} from '../buildings/imported-low-panel';
 
 export class World {
   readonly collision=new CollisionWorld();
@@ -40,7 +41,7 @@ export class World {
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private surfaces:GroundStrip[]=[];
   research=false;
-  constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={}) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
+  constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
   generate(year:Year,settings:Settings) {
     const start=performance.now();
     this.disposeGeometry();this.year=year;this.collision.colliders=[];
@@ -130,7 +131,8 @@ export class World {
       const tint=appearance?.facadeColor??b.architecture?.value.facadeColor;
       const key=b.facade.value+'-'+hash(b.id)%3+'-'+(b.lowRise?.value.wallColor??tint??'');
       const adapted=stage==='construction'?undefined:panelAssetFor(b,year,this.panelAssets);
-      if(!adapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,year,b.facade.value,hash(b.id)%3,tint));
+      const lowAdapted=stage==='construction'?undefined:lowPanelFor(b,year,this.lowPanelAsset);
+      if(!adapted&&!lowAdapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,year,b.facade.value,hash(b.id)%3,tint));
       let height=buildingProfile(b).bodyHeight,buildingBase=0;
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
@@ -140,11 +142,12 @@ export class World {
         church(this.scene,b,mats.church,mats.roof,this.meshes,year);height=b.height.value;
       } else {
         if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections*panelBlocks(b).length,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
-        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
+        if(lowAdapted)this.importedBuildings.push({id:b.id,sections:b.lowPanelAsset!.value.sections,floors:5,asset:'input-render-low-panel-adapted'});
+        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):lowAdapted?importedLowPanel(this.scene,b,lowAdapted):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
-        if(stage!=='construction')details(this.scene,b,generated.base,height,batches,mats,year,this.meshes,!!adapted);
+        if(stage!=='construction')details(this.scene,b,generated.base,height,batches,mats,year,this.meshes,!!adapted||!!lowAdapted);
       }
       const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
       const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;

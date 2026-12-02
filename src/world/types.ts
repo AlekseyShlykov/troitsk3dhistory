@@ -16,6 +16,8 @@ export interface CrossSection {
 }
 export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];surface?:string;crossSection?:CrossSection;accessFor?:string}
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
+  /** Do not transfer a newly observed replacement assembly to earlier eras. */
+  modernOnly?:boolean;
   /** Explicit observed canopy; replaces the default porch slab. `siding` is the ribbed grey cladding, `posts` adds front columns. */
   canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;postSides?:number[];postWidth?:number;sign?:{text:string;color:string;textColor:string}[]};
   /** Closed brick vestibule in front of the door; its front face carries the door at `offset` along the facade. */
@@ -69,6 +71,8 @@ export interface Building {
   towerDetail?:Attribute<TowerDetail>;
   panelDetail?:Attribute<PanelDetail>;
   modelAsset?:Attribute<{id:'motoonoff-ii57';from:2025;sections:3|5;blocks?:PanelModelBlock[];joins?:number[][]}>;
+  /** Explicitly fitted five-floor residential analogue; not a civic-building asset. */
+  lowPanelAsset?:Attribute<{id:'input-render-low-panel';from:2025;sections:number;corners:[number,number,number,number];stairFractions:number[];tint:string}>;
   /** Dated full-height frame; slab/column metrics are separately inferred. */
   constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
   churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;
@@ -95,6 +99,7 @@ export interface PanelDetail {
  * from point i to point i+1; heights are metres above the building base. */
 export interface TowerDetail {
   from:number;
+  basis?:'october4';
   loggias?:{edges:number[];bays:number;openShare?:number;woodShare?:number};
   groundFloors?:{edge:number;start:number;end:number;kind:'lattice'|'windows'|'service-door';sill:number;height:number;count?:number;grilles?:boolean}[];
   plinths?:{edge:number;start?:number;end?:number;height:number;color:string}[];

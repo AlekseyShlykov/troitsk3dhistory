@@ -11,7 +11,9 @@ import { terrainHeight } from '../world/math';
 import type { Building, Entrance, EntranceDesign, Year,Point } from '../world/types';
 
 export const entranceDesign=(b:Building,entry?:Entrance,year?:Year):EntranceDesign=>{
-  const design=entry?.design??b.entranceDesign?.value??{kind:'generic',observedFrom:2025,width:2.05,depth:.35,doorWidth:1.35,landingHeight:b.entrances?.value.length ? .36 : 0,landingDepth:.55,steps:2,tread:.275};
+  const fallback:EntranceDesign=b.entranceDesign?.value??{kind:'generic',observedFrom:2025,width:2.05,depth:.35,doorWidth:1.35,landingHeight:b.entrances?.value.length ? .36 : 0,landingDepth:.55,steps:2,tread:.275};
+  const observed=entry?.design;
+  const design=observed?.modernOnly&&year!==undefined&&year<observed.observedFrom?fallback:observed??fallback;
   // Newly observed accessibility ramps, signs and cladding are never backdated.
   return year!==undefined&&year<design.observedFrom?{...design,serviceDoor:undefined,straightRamp:undefined,sideRamp:undefined,
     canopy:design.canopy?{...design.canopy,sign:undefined,cladding:'concrete'}:undefined,returnRamp:undefined,...(design.straightRamp?{landingHeight:.18,steps:1}: {})}:design;

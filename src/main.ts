@@ -38,6 +38,7 @@ import {loadSurfaceTextures} from './environment/materials';
 import type { Building, Elevation, Point, WorldData, Year } from './world/types';
 import { DEFAULT_YEAR } from './world/types';
 import {loadImportedPanels} from './buildings/imported-panel';
+import {loadLowPanel} from './buildings/imported-low-panel';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
 let toastTimer:ReturnType<typeof setTimeout>;
@@ -53,7 +54,7 @@ async function start() {
   const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
   if(!demResponse.ok)throw new Error('Elevation data unavailable');
   const dem:Elevation=await demResponse.json();installElevation(dem);
-  const [panelAssets]=await Promise.all([loadImportedPanels(),loadSurfaceTextures(),document.fonts.load('16px "PT Sans"')]);
+  const [panelAssets,lowPanelAsset]=await Promise.all([loadImportedPanels(),loadLowPanel(),loadSurfaceTextures(),document.fonts.load('16px "PT Sans"')]);
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'low-power'},false);
   engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
@@ -66,7 +67,7 @@ async function start() {
   const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
-  const world=new World(scene,data,panelAssets);world.generate(DEFAULT_YEAR,settings);
+  const world=new World(scene,data,panelAssets,lowPanelAsset);world.generate(DEFAULT_YEAR,settings);
   const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
   $('#loading-message').textContent='Готовим прогулку…';
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;

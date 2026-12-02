@@ -1,0 +1,73 @@
+{
+  "note": "Explicit residential panel bindings, modern2025 only. No applicable3/4-floor residential footprints identified in this scope.",
+  "buildings": {
+    "osm-way-44104661": {
+      "lowPanelAsset": {
+        "value": {
+          "id": "input-render-low-panel",
+          "from": 2025,
+          "sections": 4,
+          "corners": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "stairFractions": [
+            0.0612054,
+            0.3198215,
+            0.5918574,
+            0.8440761
+          ],
+          "tint": "#e7d4a9"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "input-render-low-panel-asset",
+          "operator-passport-58852"
+        ],
+        "note": "CC BY4.0 model by input_render.png. Five source rows retained, two blocks repeated into four staircase sections, original geographic footprint/profile and mapped entrances retained. Warm tint follows existing buff frontage interpretation; exact local series/textures and individual window/balcony counts unverified. Modern2025 only; schools/retail/brick blocks not replaced."
+      }
+    },
+    "osm-way-44104674": {
+      "lowPanelAsset": {
+        "value": {
+          "id": "input-render-low-panel",
+          "from": 2025,
+          "sections": 4,
+          "corners": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "stairFractions": [
+            0.1215083,
+            0.3627164,
+            0.646916,
+            0.9044667
+          ],
+          "tint": "#e7d4a9"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "input-render-low-panel-asset",
+          "operator-passport-58861"
+        ],
+        "note": "CC BY4.0 model by input_render.png. Five source rows retained, two blocks repeated into four staircase sections, original geographic footprint/profile and mapped entrances retained. Warm tint follows existing buff frontage interpretation; exact local series/textures and individual window/balcony counts unverified. Modern2025 only; schools/retail/brick blocks not replaced."
+      }
+    }
+  },
+  "evidence": [
+    {
+      "id": "input-render-low-panel-asset",
+      "title": "Soviet Panel Building · input_render.png · CC BY4.0",
+      "url": "https://sketchfab.com/3d-models/soviet-panel-building-54501c691e25441ca2894f3c15227a1b",
+      "kind": "3D model",
+      "license": "CC BY4.0",
+      "status": "Official API and supplied GLB embedded attribution match; visually inspected front/back",
+      "notes": "Five-storey, two-entry panel analogue. Transformed coordinates, clipped porches, repeated sections, address fitting and tint. Not an exact local replica or period photograph.",
+      "accessed": "2026-12-02"
+    }
+  ]
+}

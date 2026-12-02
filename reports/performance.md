@@ -186,3 +186,8 @@ Full45-check regression passed before the final foundation/shadow refinements; f
 ## All eleven twelve-storey model coverage —2026-12-02
 
 Native Chrome158.0.8127.89,1440×900, medium/shadows/vegetation.6 onIntel(R) Core(TM) i5-8259U CPU @ 2.30GHz/8GiB/IrisPlus655 (ANGLE Metal). All-house standing samples after1.8s settling,3s wall count: **11.4–32.8 FPS**, readiness12089ms, generation8899ms, inventory4323747 triangles. Corrected Central30 follow-up: **26.2–34.8 FPS** over four views. IDE/user browser remained open; GPU/OS contention varies. These are local samples, not performance guarantees. Raw reports and runtime hashes: [validation](citywide-ii57-validation.json). Screenshots remain local/ignored under reports/screenshots/.
+
+
+## Tower / low-panel checkpoint2026-12-02
+
+Native Chrome158.0.8127.89, macOS,1440x900, medium/shadows/0.6 vegetation; i5-8259U,8GiB,IrisPlus655 via ANGLE Metal.26 street-level views of11 towers and2 low houses:17.2-37.9 wall FPS, initial ready9967ms, generation7554ms,4,511,791 inventory triangles. View cost/occlusion differs; not a controlled comparison with older camera positions. Modern resource cycles stable at1354 meshes/350 materials/240 textures.76 focused and45 full browser checks pass. Raw samples: tower-low-panel-results.json and browser-results.json.
