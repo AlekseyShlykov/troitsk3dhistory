@@ -1,0 +1,478 @@
+{
+  "reviewed": "2026-12-02",
+  "scope": "All11 runtime buildings with16 occupied/modelled floors; Sirenevy15 has17 total in the operator record.",
+  "runtimeChanged": false,
+  "thirdPartyBinariesImported": 0,
+  "seriesResolution": "Provisional: secondary records disagree; inspected primary operator cards do not specify a series. Similar footprint/balcony topology supports a shared visual family but is not a technical-passport attribution.",
+  "houses": [
+    {
+      "id": "osm-way-41902198",
+      "address": "Сиреневый бульвар, 11",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-41902198",
+        "address": "Сиреневый бульвар, 11",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58766",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/8218518",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104622",
+      "address": "Солнечная улица, 10",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": "К7/16",
+        "confidence": "inferred",
+        "evidence": [
+          "zdanija-solnechnaya-series-2022",
+          "citycard-series-12"
+        ],
+        "note": "Preferred community-reported К7/16 attribution conflicts with Citycard II-68 at house 12 and the earlier II-68-family inference at house 10. No primary technical passport reviewed; exact series remains unresolved. К7/16 is distinct from II-68 and the five-storey K-7."
+      },
+      "operator": {
+        "id": "osm-way-44104622",
+        "address": "Солнечная улица, 10",
+        "runtimeFloors": 16,
+        "primaryUrl": null,
+        "series": null,
+        "status": "No primary series record located in this checkpoint"
+      },
+      "reportedSeries": [
+        {
+          "value": "К7/16",
+          "url": "https://www.zdanija.ru/forum/forum34__page__prune_day__100__sort_by__Z-A__sort_key__last_post__topicfilter__all__st__33330.html",
+          "kind": "community address attribution",
+          "access": "indexed text; direct forum access intermittently403"
+        }
+      ],
+      "conclusion": "Reported К7/16, still secondary/inferred",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104623",
+      "address": "Солнечная улица, 12",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": "К7/16",
+        "confidence": "inferred",
+        "evidence": [
+          "zdanija-solnechnaya-series-2022",
+          "citycard-series-12"
+        ],
+        "note": "Preferred community-reported К7/16 attribution conflicts with Citycard II-68 at house 12 and the earlier II-68-family inference at house 10. No primary technical passport reviewed; exact series remains unresolved. К7/16 is distinct from II-68 and the five-storey K-7."
+      },
+      "operator": {
+        "id": "osm-way-44104623",
+        "address": "Солнечная улица, 12",
+        "runtimeFloors": 16,
+        "primaryUrl": null,
+        "series": null,
+        "status": "No primary series record located in this checkpoint"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://citycard.ru/geo/troick/ul-solnechnaya-d-12/8218734",
+          "kind": "secondary directory",
+          "access": "indexed/public page text"
+        },
+        {
+          "value": "К7/16",
+          "url": "https://www.zdanija.ru/forum/forum34__page__prune_day__100__sort_by__Z-A__sort_key__last_post__topicfilter__all__st__33330.html",
+          "kind": "community address attribution",
+          "access": "indexed text; direct forum access intermittently403"
+        }
+      ],
+      "conclusion": "Conflicting К7/16 vs II-68 records; keep unresolved",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104627",
+        "address": "Сиреневый бульвар, 5",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58770",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/8218513",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104628",
+        "address": "Сиреневый бульвар, 3",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58767",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/8218461",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104629",
+        "address": "Центральная улица, 28",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58757",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/8218575",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104640",
+      "address": "Октябрьский проспект, 4",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104640",
+        "address": "Октябрьский проспект, 4",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58747",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/8218741",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        },
+        {
+          "value": "К7/16",
+          "url": "https://www.zdanija.ru/forum/forum34__page__prune_day__100__sort_by__Z-A__sort_key__last_post__topicfilter__all__st__33270.html",
+          "kind": "community address attribution",
+          "access": "indexed text; direct forum access intermittently403"
+        }
+      ],
+      "conclusion": "Conflicting К7/16 vs II-68 records; keep unresolved",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104643",
+        "address": "Сиреневый бульвар, 10",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58769",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/7687134",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104664",
+        "address": "Центральная улица, 22",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58764",
+        "series": "нет данных",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/6737699",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-way-44104665",
+        "address": "Центральная улица, 20",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58759",
+        "series": "нет данных",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/6715126",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        }
+      ],
+      "conclusion": "Directory reports II-68; primary series remains unspecified",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    },
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "modelledFloors": 16,
+      "existingRuntimeSeries": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "operator": {
+        "id": "osm-relation-9604729",
+        "address": "Сиреневый бульвар, 15",
+        "runtimeFloors": 16,
+        "primaryUrl": "https://www.uk-tgs.ru/gis/houses/details/58771",
+        "series": "н/д",
+        "status": "Primary operator record inspected; n/d is no series attribution"
+      },
+      "reportedSeries": [
+        {
+          "value": "II-68, блочно-панельный",
+          "url": "https://domdata.ru/dom/8218525",
+          "kind": "secondary housing directory",
+          "access": "primary page text read via native curl",
+          "reportedFloors": 16
+        },
+        {
+          "value": "К7/16",
+          "url": "https://www.zdanija.ru/forum/topic-12437-troitsk_sirenevyy_bulvar_15.html",
+          "kind": "community address attribution",
+          "access": "indexed text; direct forum access intermittently403"
+        }
+      ],
+      "conclusion": "Conflicting К7/16 vs II-68 records; keep unresolved",
+      "visualFamily": "Offset8-corner single-staircase tower with balconies on opposing long faces; similar family inferred, not proof of series",
+      "shapeVertices": 8,
+      "application": "Selected open16-floor model is an adaptation candidate; not an exact series/address replica."
+    }
+  ],
+  "models": [
+    {
+      "id": "44039b48f78a428eb6973dca12cab970",
+      "title": "16 floor appartment building",
+      "author": "Randonavt",
+      "authorUrl": "https://sketchfab.com/Randonavt",
+      "url": "https://sketchfab.com/3d-models/16-floor-appartment-building-44039b48f78a428eb6973dca12cab970",
+      "apiUrl": "https://api.sketchfab.com/v3/models/44039b48f78a428eb6973dca12cab970",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "downloadable": true,
+      "reportedFaces": 2506,
+      "status": "Preferred open visual analogue among reviewed candidates; not an identified К7/16 or II-68 model. Broad continuous balcony bands, rectangular tower and distinct ground-floor volume in preview. Exact reverse/gable geometry and storey count need file inspection.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "HTTP401 unauthenticated; login required, no bypass attempted"
+    },
+    {
+      "id": "31aedfea3a434d0185b01119c259ec67",
+      "title": "Panel building KT-serie",
+      "author": "Randonavt",
+      "authorUrl": "https://sketchfab.com/Randonavt",
+      "url": "https://sketchfab.com/3d-models/panel-building-kt-serie-31aedfea3a434d0185b01119c259ec67",
+      "apiUrl": "https://api.sketchfab.com/v3/models/31aedfea3a434d0185b01119c259ec67",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "downloadable": true,
+      "reportedFaces": 8525,
+      "status": "Open backup: author explicitly identifies16-floor KT-series, Kyiv. Less similar facade/balcony distribution; cannot call it К7/16.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "HTTP401 unauthenticated; login required, no bypass attempted"
+    },
+    {
+      "id": "4dc0bd374ce840b4a63c62847aed332d",
+      "title": "Soviet Panel House (Свечка)",
+      "author": "onedev46",
+      "authorUrl": "https://sketchfab.com/onedev46",
+      "url": "https://sketchfab.com/3d-models/soviet-panel-house-4dc0bd374ce840b4a63c62847aed332d",
+      "apiUrl": "https://api.sketchfab.com/v3/models/4dc0bd374ce840b4a63c62847aed332d",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "downloadable": true,
+      "reportedFaces": 11520,
+      "status": "Not selected: Pripyat tower, different facade/staircase/balcony layout. Quixel Mixer mentioned; texture provenance not reviewed.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "Not requested"
+    },
+    {
+      "id": "3e6229c74ea0402ca7165978ade5b19e",
+      "title": "Soviet houses, Хрущевки серии 515, II-68, II-18",
+      "author": "Tim Samedov",
+      "authorUrl": "https://sketchfab.com/citizensnip",
+      "url": "https://sketchfab.com/3d-models/soviet-houses-515-ii-68-ii-18-3e6229c74ea0402ca7165978ade5b19e",
+      "apiUrl": "https://api.sketchfab.com/v3/models/3e6229c74ea0402ca7165978ade5b19e",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/5b54cf13b1a4422ca439696eb152070d",
+        "label": "Editorial",
+        "fullName": "Editorial",
+        "requirements": "Use only in connection with events that are newsworthy or of public interest",
+        "url": "https://sketchfab.com/licenses",
+        "slug": "ed"
+      },
+      "downloadable": false,
+      "reportedFaces": 66474,
+      "status": "Rejected: official API now reports Editorial and downloadable=false. Not an open alternative. Description lists II68-03/04; not verified as the needed single-section modification.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "Not requested"
+    }
+  ],
+  "additionalSources": [
+    {
+      "url": "https://3dwarehouse.sketchup.com/model/a840456c0880532f1cffb99be0e03a87/",
+      "title": "Жилой дом серии II-68-01",
+      "author": "toniks2",
+      "status": "Geometrically relevant exact-II-68-01 lead; indexed description16floors/oneentrance. License and public-GitHub redistribution not established, not imported."
+    },
+    {
+      "url": "https://www.cgtrader.com/3d-models/exterior/cityscape/russian-buildings-pack-14e059c8-b827-4ae3-b992-98415bbdbbf1",
+      "title": "Russian buildings pack",
+      "status": "Paid royalty-free listing includes II-68-01/83; not purchased, no open-repository redistribution permission established."
+    }
+  ],
+  "searchScope": "Official Sketchfab exact and broad first-page searches, ten candidate metadata/preview reviews, primary operator cards for nine towers, nine Domdata address records, Citycard and indexed community attributions. Not globally exhaustive; unknown series and hidden elevations remain unresolved."
+}

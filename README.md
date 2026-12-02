@@ -33,3 +33,5 @@ npm run dev
 При использовании кода в своих играх и других проектах сохраняйте имя автора и текст лицензии. Пример указания авторства приведён в [LICENSE](LICENSE).
 
 Модель [II-57](https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6) — **Alexander Motoonoff (@motoonoff)**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Адаптирована для всех 11 двенадцатиэтажек на карте в 2025 году: Солнечная 2, 4, 6, 8, 14; Октябрьский проспект 2, 8, 10; Центральная 18, 30; Сиреневый бульвар 13. Сохранены подъезды, этажность и смещённые корпуса Центральной 30. Точное совпадение с каждым домом ещё уточняется. [Атрибуция и изменения](assets/buildings/ii57/ATTRIBUTION.txt) · [Обзор моделей](reports/open_house_models_review.md).
+
+Для 16-этажек найден кандидат [16 floor appartment building](https://sketchfab.com/3d-models/16-floor-appartment-building-44039b48f78a428eb6973dca12cab970) — **Randonavt, CC BY 4.0**. Это близкий аналог, ещё не подключённый к игре. [Серии по адресам, альтернативы и ограничения](reports/tower_series_models.md).

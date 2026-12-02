@@ -1,5 +1,7 @@
 # Solnechnaya10/12 external-model search
 
+Follow-up: the user now accepts a close analogue. A CC BY4.0 Randonavt16-floor model was selected for source-file inspection; the [eleven-tower series/model review](tower_series_models.md) records the new source, nine additional address-directory claims and primary-operator series omissions. No binary or replacement is claimed.
+
 Reviewed2026-12-02. **The requested replacement is not complete.** This checkpoint changes research records only. Current geometry, heights, entrances, historical visibility and movement are unchanged.
 
 The address-level community claims prefer К7/16 for both16-storey towers, with the contrary Citycard II-68 claim retained. They are inferences, not verified technical passports. See [address review](solnechnaya_series_review.md).

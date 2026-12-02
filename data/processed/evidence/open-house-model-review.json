@@ -47,7 +47,19 @@
       "author": "Tim Samedov (@citizensnip)",
       "url": "https://sketchfab.com/3d-models/soviet-houses-515-ii-68-ii-18-3e6229c74ea0402ca7165978ade5b19e",
       "status": "not imported",
-      "review": "Page says Buy Royalty Free; open license not verified. II-68 does not match preferred К7/16 tower attribution."
+      "review": "Page says Buy Royalty Free; open license not verified. II-68 does not match preferred К7/16 tower attribution.",
+      "officialApiFollowUp20261202": {
+        "license": {
+          "uri": "https://api.sketchfab.com/v3/licenses/5b54cf13b1a4422ca439696eb152070d",
+          "label": "Editorial",
+          "fullName": "Editorial",
+          "requirements": "Use only in connection with events that are newsworthy or of public interest",
+          "url": "https://sketchfab.com/licenses",
+          "slug": "ed"
+        },
+        "downloadable": false,
+        "review": "Rejected: official API now reports Editorial and downloadable=false. Not an open alternative. Description lists II68-03/04; not verified as the needed single-section modification."
+      }
     },
     {
       "id": "b6fe534ba0e5d4aec51e3c7624eda29a",
@@ -88,12 +100,79 @@
       "license": "API: CC BY4.0; description: personal use only/no redistribution",
       "status": "rejected: contradictory rights and unsupported geometry",
       "review": "Description calls this an AI-generated untextured STL and prohibits redistribution. Not an evidenced K7/16 replica; no binary acquired."
+    },
+    {
+      "id": "44039b48f78a428eb6973dca12cab970",
+      "title": "16 floor appartment building",
+      "author": "Randonavt",
+      "authorUrl": "https://sketchfab.com/Randonavt",
+      "url": "https://sketchfab.com/3d-models/16-floor-appartment-building-44039b48f78a428eb6973dca12cab970",
+      "apiUrl": "https://api.sketchfab.com/v3/models/44039b48f78a428eb6973dca12cab970",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "downloadable": true,
+      "reportedFaces": 2506,
+      "status": "Preferred open visual analogue among reviewed candidates; not an identified К7/16 or II-68 model. Broad continuous balcony bands, rectangular tower and distinct ground-floor volume in preview. Exact reverse/gable geometry and storey count need file inspection.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "HTTP401 unauthenticated; login required, no bypass attempted"
+    },
+    {
+      "id": "31aedfea3a434d0185b01119c259ec67",
+      "title": "Panel building KT-serie",
+      "author": "Randonavt",
+      "authorUrl": "https://sketchfab.com/Randonavt",
+      "url": "https://sketchfab.com/3d-models/panel-building-kt-serie-31aedfea3a434d0185b01119c259ec67",
+      "apiUrl": "https://api.sketchfab.com/v3/models/31aedfea3a434d0185b01119c259ec67",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "downloadable": true,
+      "reportedFaces": 8525,
+      "status": "Open backup: author explicitly identifies16-floor KT-series, Kyiv. Less similar facade/balcony distribution; cannot call it К7/16.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "HTTP401 unauthenticated; login required, no bypass attempted"
+    },
+    {
+      "id": "4dc0bd374ce840b4a63c62847aed332d",
+      "title": "Soviet Panel House (Свечка)",
+      "author": "onedev46",
+      "authorUrl": "https://sketchfab.com/onedev46",
+      "url": "https://sketchfab.com/3d-models/soviet-panel-house-4dc0bd374ce840b4a63c62847aed332d",
+      "apiUrl": "https://api.sketchfab.com/v3/models/4dc0bd374ce840b4a63c62847aed332d",
+      "license": {
+        "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "label": "CC Attribution",
+        "fullName": "Creative Commons Attribution",
+        "requirements": "Author must be credited. Commercial use is allowed.",
+        "url": "http://creativecommons.org/licenses/by/4.0/",
+        "slug": "by"
+      },
+      "downloadable": true,
+      "reportedFaces": 11520,
+      "status": "Not selected: Pripyat tower, different facade/staircase/balcony layout. Quixel Mixer mentioned; texture provenance not reviewed.",
+      "binaryAcquired": false,
+      "visualReview": "Preview image inspected; no complete interactive all-side/source-mesh audit claimed.",
+      "officialDownloadStatus": "Not requested"
     }
   ],
   "searchLimits": "Exact public downloadable Sketchfab K7/16 and К7/16 searches returned zero results. Broader first-page searches and web results yielded a series-matched Steam asset without established external redistribution permission, a geometrically different CC BY block, and a model with contradictory rights. Search is not globally exhaustive. No10/12 replacement claimed.",
   "pending": [
     "Match each address elevation and balcony enclosure to readable2025 references/measurements.",
-    "Find a suitable openly licensed К7/16 building asset."
+    "Find a suitable openly licensed К7/16 building asset.",
+    "Acquire Randonavt44039b48f78a428eb6973dca12cab970 via official download (user login), audit all sides/floors and adapt as an explicitly approximate tower base if suitable. No binary imported."
   ],
   "k716SearchAudit": {
     "reviewed": "2026-12-02",
@@ -204,5 +283,6 @@
     "excludedFalsePositive": "Sketchfab365afef34a7e42d5827fa8bb0a3f2138 K7 bymanilov.ap depicts the Kalinin aircraft, not a residential building.",
     "runtimeChanges": false,
     "replacementComplete": false
-  }
+  },
+  "towerFollowUp": "User now accepts the closest series/visual analogue. Preferred reviewed open candidate: Randonavt16-floor building, CC BY4.0. Exact К7/16 remains unavailable; address conflicts and source-by-source11-house table in tower-series-model-review.json."
 }
