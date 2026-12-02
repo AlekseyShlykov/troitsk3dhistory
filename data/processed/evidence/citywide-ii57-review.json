@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-02",
+  "scope": "All11 runtime buildings with12 floors; six additional bindings, twelve placed shell blocks total. Finishes remain2025 only.",
+  "historicalModelGate": "No1985/2005 geometry or presence changed.",
+  "houses": [
+    {
+      "id": "osm-way-40478076",
+      "address": "Центральная улица, 18",
+      "wasAlreadyImported": false,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
+      "sourceUrls": [
+        "https://base.garant.ru/70664346/f7ee959fd36b5699076b35abf4f52c5c/"
+      ],
+      "sourceReview": "Indexed secondary address text; not a new panorama survey. Central18 individual-project municipal row does not independently confirm II-57; fitting follows its existing panel interpretation."
+    },
+    {
+      "id": "osm-way-44104608",
+      "address": "Солнечная улица, 14",
+      "wasAlreadyImported": true,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. User-supplied GLB;13sourcewindowrows adapted to12,3/5sections, address-specific metric fit/materials/entrances. Generic series asset is not an as-built address survey."
+      },
+      "sourceUrls": [],
+      "sourceReview": "Existing Solnechnaya review"
+    },
+    {
+      "id": "osm-way-44104616",
+      "address": "Центральная улица, 30",
+      "wasAlreadyImported": false,
+      "floors": 12,
+      "entrances": 6,
+      "blocks": 2,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3,
+          "blocks": [
+            {
+              "entranceEdge": 0,
+              "corners": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "trimStart": true
+            },
+            {
+              "entranceEdge": 6,
+              "corners": [
+                6,
+                7,
+                4,
+                5
+              ],
+              "trimEnd": true
+            }
+          ],
+          "joins": [
+            [
+              0,
+              3,
+              4,
+              7
+            ]
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
+          "south-houses-panorama-2025"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
+      "sourceUrls": [
+        "https://flatinfo.ru/h_info1.asp?hid=164956"
+      ],
+      "sourceReview": "Indexed secondary address text; not a new panorama survey. Central18 individual-project municipal row does not independently confirm II-57; fitting follows its existing panel interpretation."
+    },
+    {
+      "id": "osm-way-44104617",
+      "address": "Солнечная улица, 4",
+      "wasAlreadyImported": true,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. User-supplied GLB;13sourcewindowrows adapted to12,3/5sections, address-specific metric fit/materials/entrances. Generic series asset is not an as-built address survey."
+      },
+      "sourceUrls": [],
+      "sourceReview": "Existing Solnechnaya review"
+    },
+    {
+      "id": "osm-way-44104625",
+      "address": "Солнечная улица, 2",
+      "wasAlreadyImported": true,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. User-supplied GLB;13sourcewindowrows adapted to12,3/5sections, address-specific metric fit/materials/entrances. Generic series asset is not an as-built address survey."
+      },
+      "sourceUrls": [],
+      "sourceReview": "Existing Solnechnaya review"
+    },
+    {
+      "id": "osm-way-44104637",
+      "address": "Октябрьский проспект, 8",
+      "wasAlreadyImported": false,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3,
+          "blocks": [
+            {
+              "entranceEdge": 2,
+              "corners": [
+                2,
+                3,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
+      "sourceUrls": [
+        "https://flatinfo.ru/h_info1.asp?hid=99280",
+        "https://www.zdanija.ru/forum/forum34__page__prune_day__100__sort_by__Z-A__sort_key__last_post__topicfilter__all__st__33270.html"
+      ],
+      "sourceReview": "Indexed secondary address text; not a new panorama survey. Central18 individual-project municipal row does not independently confirm II-57; fitting follows its existing panel interpretation."
+    },
+    {
+      "id": "osm-way-44104639",
+      "address": "Октябрьский проспект, 2",
+      "wasAlreadyImported": false,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
+      "sourceUrls": [
+        "https://domdata.ru/dom/6716974",
+        "https://www.zdanija.ru/forum/topic-12388-troitsk_oktyabrskiy_prsp_2.html"
+      ],
+      "sourceReview": "Indexed secondary address text; not a new panorama survey. Central18 individual-project municipal row does not independently confirm II-57; fitting follows its existing panel interpretation."
+    },
+    {
+      "id": "osm-way-44104646",
+      "address": "Сиреневый бульвар, 13",
+      "wasAlreadyImported": false,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
+      "sourceUrls": [
+        "https://realty.yandex.ru/offer/7940633241579131286/"
+      ],
+      "sourceReview": "Indexed secondary address text; not a new panorama survey. Central18 individual-project municipal row does not independently confirm II-57; fitting follows its existing panel interpretation."
+    },
+    {
+      "id": "osm-way-44104647",
+      "address": "Октябрьский проспект, 10",
+      "wasAlreadyImported": false,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3,
+          "blocks": [
+            {
+              "entranceEdge": 3,
+              "corners": [
+                3,
+                4,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
+      "sourceUrls": [
+        "https://www.zdanija.ru/forum/forum34__page__prune_day__100__sort_by__Z-A__sort_key__last_post__topicfilter__all__st__33240.html"
+      ],
+      "sourceReview": "Indexed secondary address text; not a new panorama survey. Central18 individual-project municipal row does not independently confirm II-57; fitting follows its existing panel interpretation."
+    },
+    {
+      "id": "osm-way-116967650",
+      "address": "Солнечная улица, 8",
+      "wasAlreadyImported": true,
+      "floors": 12,
+      "entrances": 3,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. User-supplied GLB;13sourcewindowrows adapted to12,3/5sections, address-specific metric fit/materials/entrances. Generic series asset is not an as-built address survey."
+      },
+      "sourceUrls": [],
+      "sourceReview": "Existing Solnechnaya review"
+    },
+    {
+      "id": "osm-way-116967651",
+      "address": "Солнечная улица, 6",
+      "wasAlreadyImported": true,
+      "floors": 12,
+      "entrances": 5,
+      "blocks": 1,
+      "binding": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 5
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. User-supplied GLB;13sourcewindowrows adapted to12,3/5sections, address-specific metric fit/materials/entrances. Generic series asset is not an as-built address survey."
+      },
+      "sourceUrls": [],
+      "sourceReview": "Existing Solnechnaya review"
+    }
+  ]
+}

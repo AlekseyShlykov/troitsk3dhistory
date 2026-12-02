@@ -587,6 +587,22 @@
         ],
         "note": "Shared12-storey architectural assembly per user; threshold/stairs/ramp remain address-specific. Hidden service-door handedness and metric dimensions inferred; modern hardware not backdated."
       },
+      "modelAsset": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
       "panelDetail": {
         "value": {
           "from": 2025,
@@ -4558,6 +4574,53 @@
         ],
         "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
+      "modelAsset": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3,
+          "blocks": [
+            {
+              "entranceEdge": 0,
+              "corners": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "trimStart": true
+            },
+            {
+              "entranceEdge": 6,
+              "corners": [
+                6,
+                7,
+                4,
+                5
+              ],
+              "trimEnd": true
+            }
+          ],
+          "joins": [
+            [
+              0,
+              3,
+              4,
+              7
+            ]
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026",
+          "south-houses-panorama-2025"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
       "panelDetail": {
         "value": {
           "from": 2025,
@@ -8332,6 +8395,34 @@
         ],
         "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
       },
+      "modelAsset": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3,
+          "blocks": [
+            {
+              "entranceEdge": 2,
+              "corners": [
+                2,
+                3,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
       "panelDetail": {
         "value": {
           "from": 2025,
@@ -8931,6 +9022,23 @@
           "owner-panel-rear-layout-2026"
         ],
         "note": "II-57 interpretation: entrance side unchanged; rear has end pairs (rectangle/angled), internal groups (angled/rectangle/rectangle/angled), three window columns between groups, per owner photo/instruction. Dimensions and hidden bays inferred; modern glazing applies2025 only."
+      },
+      "modelAsset": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "entry-service-panorama-2025",
+          "mniitep-ii57-2011",
+          "october-panorama-2025",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
       },
       "panelDetail": {
         "value": {
@@ -10392,6 +10500,22 @@
         ],
         "note": "Shared12-storey architectural assembly per user; threshold/stairs/ramp remain address-specific. Hidden service-door handedness and metric dimensions inferred; modern hardware not backdated."
       },
+      "modelAsset": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
+      },
       "panelDetail": {
         "value": {
           "from": 2025,
@@ -10936,6 +11060,33 @@
           "entry-service-panorama-2025"
         ],
         "note": "Shared12-storey architectural assembly per user; threshold/stairs/ramp remain address-specific. Hidden service-door handedness and metric dimensions inferred; modern hardware not backdated."
+      },
+      "modelAsset": {
+        "value": {
+          "id": "motoonoff-ii57",
+          "from": 2025,
+          "sections": 3,
+          "blocks": [
+            {
+              "entranceEdge": 3,
+              "corners": [
+                3,
+                4,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "motoonoff-ii57-asset",
+          "citywide-ii57-model-review-2026",
+          "expansion-panorama-2025",
+          "mniitep-ii57-2011",
+          "owner-panel-rear-layout-2026"
+        ],
+        "note": "Alexander Motoonoff II-57, CC BY4.0. Adapted12-floor shell applied to existing modern panel-section interpretation; street/entry orientation and geographic footprint retained. Central30 uses two offset3-section blocks with a narrow footprint connector; October8/10 retain redundant geographic vertices. Generic asset and address-series fit are inferred, not verified metric replicas."
       },
       "panelDetail": {
         "value": {
@@ -65927,6 +66078,16 @@
       "status": "User-supplied GLB imported; adapted derivatives used2025 only at Solnechnaya2/4/6/8/14. Architectural address fit inferred.",
       "accessed": "2026-12-02",
       "notes": "Embedded author/license/source match official API metadata. Original SHA256 de377534b238122dffc11f8b0d5383107633e03dd6062881eb7f4d6baa6bec5f.13sourcewindowrows become12;3/5sections, source porches replaced by existing address entrances. Original and derivatives credited separately from MIT code."
+    },
+    {
+      "id": "citywide-ii57-model-review-2026",
+      "title": "Twelve-storey model coverage review: October2/8/10, Central18/30, Sirenevy13",
+      "url": "https://www.zdanija.ru/forum/topic-12388-troitsk_oktyabrskiy_prsp_2.html",
+      "kind": "model-to-address inference and secondary series records",
+      "license": "Reference only; no source imagery redistributed",
+      "status": "indexed address text reviewed; existing panorama/entrance interpretations reused",
+      "accessed": "2026-12-02",
+      "notes": "Secondary address sources identify II-57 or II-57-А/12 at October2/8/10, Central30 and Sirenevy13. Central18 remains an inference from its existing section/entrance interpretation; municipal inventory calls it individual. No technical passport or new all-side panorama survey is claimed. Full URLs/limits in data/processed/evidence/citywide-ii57-review.json."
     }
   ]
 }

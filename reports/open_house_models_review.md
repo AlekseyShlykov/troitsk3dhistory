@@ -1,6 +1,6 @@
 # Open building model review
 
-Reviewed 2026-12-02. **One third-party building source imported and adapted.** The owner supplied the attributed II-57 GLB; adapted geometry now appears at Solnechnaya2/4/6/8/14 in2025. Exact architectural fidelity and a suitable К7/16 asset remain pending.
+Reviewed 2026-12-02. **One third-party building source imported and adapted.** The owner supplied the attributed II-57 GLB; adapted geometry now appears at all11 reviewed twelve-storey panel buildings in2025: Solnechnaya2/4/6/8/14, October2/8/10, Central18/30 and Sirenevy13. See [coverage and confidence limits](citywide_ii57_integration.md). Exact architectural fidelity and a suitable К7/16 asset remain pending.
 
 | Candidate | Authorship and rights | Decision |
 | --- | --- | --- |

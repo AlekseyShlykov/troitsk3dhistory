@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-02T14:47:01.661970+00:00",
+  "baseCommit": "9825ba0",
+  "scope": "All11 reviewed twelve-storey houses,12 shell blocks,38 exterior entrances; modern2025 only. Six new address bindings.",
+  "checks": {
+    "vitest": 115,
+    "api": 4,
+    "deterministicPreparedModel": 6,
+    "fullBrowserRegression": 45,
+    "allHouseBrowser": 86,
+    "correctedOffsetHouseBrowser": 15,
+    "deterministicWorldRegeneration": true,
+    "nonModelScopePreserved": true,
+    "localhost5173Bindings": 11
+  },
+  "reports": [
+    "browser-results.json",
+    "imported-panels-results.json",
+    "citywide-ii57-offset-results.json",
+    "citywide-ii57-data-scope.json"
+  ],
+  "environment": {
+    "chrome": "158.0.8127.89",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "platform": "darwin",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "performance": {
+    "allHouseRun": {
+      "views": 24,
+      "minWallFps": 11.406628063627211,
+      "maxWallFps": 32.82051045940826,
+      "readyMs": 12089.294609,
+      "generationMs": 8899.099999999627,
+      "inventoryTriangles": 4323747
+    },
+    "correctedOffsetViews": [
+      {
+        "address": "Центральная улица, 30",
+        "side": "entrance-0",
+        "requestedPosition": [
+          190.16820601201172,
+          -148.38324000165315
+        ],
+        "actualPosition": [
+          190.16820601201172,
+          -148.38324000165315
+        ],
+        "wallFps": 34.77135599950227,
+        "generationMs": 7897.199999999255,
+        "triangles": 4323747,
+        "drawCalls": 1277,
+        "free": true,
+        "grounded": true
+      },
+      {
+        "address": "Центральная улица, 30",
+        "side": "entrance-6",
+        "requestedPosition": [
+          137.35626173267136,
+          -192.11840159929505
+        ],
+        "actualPosition": [
+          137.35626173267136,
+          -192.11840159929505
+        ],
+        "wallFps": 33.22862579905374,
+        "generationMs": 7897.199999999255,
+        "triangles": 4323747,
+        "drawCalls": 1300,
+        "free": true,
+        "grounded": true
+      },
+      {
+        "address": "Центральная улица, 30",
+        "side": "rear-2",
+        "requestedPosition": [
+          256.2789445305623,
+          -204.5464454842952
+        ],
+        "actualPosition": [
+          256.2789445305623,
+          -204.5464454842952
+        ],
+        "wallFps": 31.27397980752959,
+        "generationMs": 7897.199999999255,
+        "triangles": 4323747,
+        "drawCalls": 1690,
+        "free": true,
+        "grounded": true
+      },
+      {
+        "address": "Центральная улица, 30",
+        "side": "rear-4",
+        "requestedPosition": [
+          204.41799994574225,
+          -249.09147079609656
+        ],
+        "actualPosition": [
+          204.41799994574225,
+          -249.09147079609656
+        ],
+        "wallFps": 26.23475597540816,
+        "generationMs": 7897.199999999255,
+        "triangles": 4323747,
+        "drawCalls": 671,
+        "free": true,
+        "grounded": true
+      }
+    ],
+    "sampleMethod": "Standing views,1.8s settle then3s wall-clock frame count. IDE/user browser open; no concurrent build/unit tests or second QA browser. Not a worst-case or cross-device guarantee."
+  },
+  "limitations": [
+    "Source is a generic II-57 model, not an address-specific survey.",
+    "Central18 series metadata remains unknown; model fit is inferred from existing section/entrance interpretation.",
+    "No new complete panorama survey or historical-finish verification claimed.",
+    "All-house Central30 view-normal ambiguity resolved by separate winding-based offset-house review; original measurements retained."
+  ],
+  "runtimeHashes": {
+    "src/buildings/imported-panel.ts": "0078873f7285ef7a517529dd79fedd3be82d0986f358f74e494f44d47e8e385a",
+    "src/world/world.ts": "d6c2f809fa206c217b67b4b4e7ba1e04ce378c32133c9320db02eb846c5d4c59",
+    "src/world/types.ts": "9a6febd2f7049aea346250de30a1877e091add61150423395f0231369c184b2c",
+    "public/data/world.json": "4bdd8c1ad49c56a40d0d8254ca9782109b16b6d516a795959a215ba7c6b7aa0a"
+  },
+  "success": true
+}

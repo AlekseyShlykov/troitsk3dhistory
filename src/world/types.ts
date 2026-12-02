@@ -68,10 +68,16 @@ export interface Building {
   civic?:Attribute<CivicSpec>;
   towerDetail?:Attribute<TowerDetail>;
   panelDetail?:Attribute<PanelDetail>;
-  modelAsset?:Attribute<{id:'motoonoff-ii57';from:2025;sections:3|5}>;
+  modelAsset?:Attribute<{id:'motoonoff-ii57';from:2025;sections:3|5;blocks?:PanelModelBlock[];joins?:number[][]}>;
   /** Dated full-height frame; slab/column metrics are separately inferred. */
   constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
   churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;
+}
+/** Indexes refer to the unchanged geographic footprint. Front pair follows
+ * entranceEdge; rear pair runs in the opposite direction around the shell. */
+export interface PanelModelBlock {
+  entranceEdge:number;corners:[number,number,number,number];
+  trimStart?:boolean;trimEnd?:boolean;
 }
 /** Shared section geometry; bindings/orientation belong to each address. Modern
  * glazing/finishes are deliberately not evidence for earlier snapshots. */

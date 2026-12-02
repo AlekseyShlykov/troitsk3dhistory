@@ -181,3 +181,8 @@ Modern inventory increases by 40,292 triangles (about 0.92%) for the additional 
 Final native Chrome158.0.8127.89,macOS,1440×900; Intel i5-8259U/8GiB/IrisPlus655,ANGLE Metal; medium,shadows enabled,vegetation.6. Ten standing views (both elevations of2/4/6/8/14),1.8s settling +3s sample: **25.9–33.8 wall FPS**. Initial ready10646ms,world generation8285ms;4,372,925inventory triangles. One QA browser; user IDE/browser remained open. No uniform performance improvement or worst-case riding guarantee is claimed; original procedural facade textures are skipped when the supplied shell is active.
 
 Full45-check regression passed before the final foundation/shadow refinements; final45-check focused run covers both facades,17 entrances,epochs,stable resources,author credits and network fallback. Earlier contended attempts timed out; final test environment/individual views/errors are retained in reports/imported-panels-results.json and browser-results.json.
+
+
+## All eleven twelve-storey model coverage —2026-12-02
+
+Native Chrome158.0.8127.89,1440×900, medium/shadows/vegetation.6 onIntel(R) Core(TM) i5-8259U CPU @ 2.30GHz/8GiB/IrisPlus655 (ANGLE Metal). All-house standing samples after1.8s settling,3s wall count: **11.4–32.8 FPS**, readiness12089ms, generation8899ms, inventory4323747 triangles. Corrected Central30 follow-up: **26.2–34.8 FPS** over four views. IDE/user browser remained open; GPU/OS contention varies. These are local samples, not performance guarantees. Raw reports and runtime hashes: [validation](citywide-ii57-validation.json). Screenshots remain local/ignored under reports/screenshots/.

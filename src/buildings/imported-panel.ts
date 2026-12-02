@@ -2,8 +2,10 @@ import {Scene} from '@babylonjs/core/scene';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
-import type {Building,Year} from '../world/types';
+import type {Building,Year,PanelModelBlock} from '../world/types';
+import earcut from 'earcut';
 import {buildingDatum,buildingProfile} from './profile';
+import {outwardNormal} from '../world/math';
 import {wallMaterial,panelWindowMaterial} from '../environment/materials';
 
 /** Prepared derivatives retain their source attribution; original GLB is kept
@@ -37,15 +39,29 @@ export async function loadImportedPanels():Promise<PanelAssets>{
 
 export function panelAssetFor(b:Building,year:Year,assets:PanelAssets){
   const binding=b.modelAsset?.value;
-  if(!binding||year<binding.from||binding.id!=='motoonoff-ii57'||b.floors.value!==12||b.footprint.length!==4)return;
+  if(!binding||year<binding.from||year<(b.panelDetail?.value.from??Infinity)||binding.id!=='motoonoff-ii57'||b.floors.value!==12)return;
+  const faces=b.panelDetail!.value.facades.filter(f=>f.side==='entrance'),blocks=panelBlocks(b);
+  const index=(i:number)=>Number.isInteger(i)&&i>=0&&i<b.footprint.length;
+  if(!blocks.length||blocks.length!==faces.length||new Set(blocks.map(p=>p.entranceEdge)).size!==faces.length)return;
+  if(blocks.some(block=>{
+    const face=faces.find(f=>f.edge===block.entranceEdge),fractions=face?.stairFractions;
+    return block.corners.length!==4||!block.corners.every(index)||new Set(block.corners).size!==4||block.corners[0]!==block.entranceEdge||block.corners[1]!==(block.entranceEdge+1)%b.footprint.length||face?.sections!==binding.sections||fractions?.length!==binding.sections||fractions.some((f,i)=>!Number.isFinite(f)||f<=0||f>=1||i>0&&f<=fractions[i-1]);
+  })||binding.joins?.some(ring=>ring.length<3||!ring.every(index)))return;
+  return assets[binding.sections];
+}
+
+/** Explicit block mapping handles offset slabs and redundant OSM vertices
+ * without editing footprints, collisions or entrance coordinates. */
+export function panelBlocks(b:Building):PanelModelBlock[]{
+  const binding=b.modelAsset?.value;if(binding?.blocks)return binding.blocks;
   const face=b.panelDetail?.value.facades.find(f=>f.side==='entrance');
-  return face?.sections===binding.sections?assets[binding.sections]:undefined;
+  return b.footprint.length===4&&face?[{entranceEdge:face.edge,corners:[face.edge,(face.edge+1)%4,(face.edge+2)%4,(face.edge+3)%4]}]:[];
 }
 
 /** Match source stair bays to existing address-specific door coordinates while
  * preserving both gables. This is an inferred fit, not measured dimensions. */
-function horizontalKnots(b:Building,asset:PanelAsset){
-  const face=b.panelDetail!.value.facades.find(f=>f.side==='entrance')!;
+function horizontalKnots(b:Building,asset:PanelAsset,block:PanelModelBlock){
+  const face=b.panelDetail!.value.facades.find(f=>f.side==='entrance'&&f.edge===block.entranceEdge)!;
   return [[0,0],...asset.doors.map((door,i)=>[door.normalizedX,face.stairFractions![i]]),[1,1]];
 }
 function interpolate(value:number,knots:number[][]){
@@ -55,12 +71,13 @@ function interpolate(value:number,knots:number[][]){
   return a[1]+(value-a[0])/(b[0]-a[0])*(b[1]-a[1]);
 }
 
-export function panelPlacement(b:Building,asset:PanelAsset){
-  const edge=b.panelDetail!.value.facades.find(f=>f.side==='entrance')!.edge,points=b.footprint;
-  const a=points[edge],p=points[(edge+1)%4],q=points[(edge+3)%4],r=points[(edge+2)%4];
-  const profile=buildingProfile(b),{base}=buildingDatum(b),knots=horizontalKnots(b,asset);
+export function panelPlacement(b:Building,asset:PanelAsset,block=panelBlocks(b)[0]){
+  const [a,p,r,q]=block.corners.map(i=>b.footprint[i]);
+  const profile=buildingProfile(b),{base}=buildingDatum(b),knots=horizontalKnots(b,asset,block);
   const vertical=[[0,0],[asset.plinth,profile.levels[0]],[asset.plinth+asset.floorPitch*12,profile.levels[12]],[asset.bodyHeight,profile.bodyHeight],[asset.totalHeight,profile.totalHeight]];
   return (x:number,y:number,z:number)=>{
+    if(block.trimStart)x=Math.max(asset.core.xMin,x);
+    if(block.trimEnd)x=Math.min(asset.core.xMax,x);
     const u=interpolate((x-asset.core.xMin)/(asset.core.xMax-asset.core.xMin),knots);
     const far=asset.frontZ===asset.core.zMax?asset.core.zMin:asset.core.zMax,t=(z-asset.frontZ)/(far-asset.frontZ);
     return [((1-u)*a[0]+u*p[0])*(1-t)+((1-u)*q[0]+u*r[0])*t,
@@ -68,8 +85,8 @@ export function panelPlacement(b:Building,asset:PanelAsset){
   };
 }
 
-export function panelGeometry(b:Building,asset:PanelAsset,part:PanelAsset['parts'][number]){
-  const place=panelPlacement(b,asset),positions:number[]=[],normals:number[]=[],uvs:number[]=[];
+export function panelGeometry(b:Building,asset:PanelAsset,part:PanelAsset['parts'][number],block=panelBlocks(b)[0]){
+  const place=panelPlacement(b,asset,block),positions:number[]=[],normals:number[]=[],uvs:number[]=[];
   for(let i=0;i<part.positions.length;i+=3){
     const [x,y,z]=part.positions.slice(i,i+3);positions.push(...place(x,y,z));
     if(!part.uvs){const n=part.normals.slice(i,i+3);uvs.push((Math.abs(n[0])>.6?z:x)/2.8,y/2.8);}
@@ -77,7 +94,8 @@ export function panelGeometry(b:Building,asset:PanelAsset,part:PanelAsset['parts
   // The prepared glTF geometry has right-handed winding. Babylon computes
   // normals with left-handed winding; account for the footprint orientation
   // as well, otherwise a whole elevation lights from inside the building.
-  const o=place(0,0,0),x=place(1,0,0),z=place(0,0,1);
+  const mx=(asset.core.xMin+asset.core.xMax)/2,mz=(asset.core.zMin+asset.core.zMax)/2;
+  const o=place(mx,0,mz),x=place(mx+1,0,mz),z=place(mx,0,mz+1);
   const determinant=(x[0]-o[0])*(z[2]-o[2])-(x[2]-o[2])*(z[0]-o[0]);
   const indices=determinant>0?part.indices.map((_,i,a)=>a[i-i%3+2-i%3]):part.indices;
   VertexData.ComputeNormals(positions,indices,normals);
@@ -113,20 +131,49 @@ export function panelShadowParts(asset:PanelAsset){
   });
 }
 
+export function panelJoinGeometry(b:Building,ring:number[]){
+  const points=ring.map(j=>b.footprint[j]),{base,bottom}=buildingDatum(b),top=base+buildingProfile(b).bodyHeight;
+  const positions:number[]=[],indices:number[]=[],normals:number[]=[],uvs:number[]=[];
+  for(let j=0;j<points.length;j++){
+    const a=points[j],p=points[(j+1)%points.length],n=positions.length/3;
+    positions.push(a[0],bottom,a[1],p[0],bottom,p[1],p[0],top,p[1],a[0],top,a[1]);
+    indices.push(n,n+2,n+1,n,n+3,n+2);uvs.push(0,0,1,0,1,12,0,12);
+  }
+  const n=positions.length/3;positions.push(...points.flatMap(p=>[p[0],top,p[1]]));uvs.push(...points.flatMap(p=>[p[0]/2.8,p[1]/2.8]));
+  indices.push(...earcut(points.flat()).map(j=>n+j));VertexData.ComputeNormals(positions,indices,normals);
+  // Both source contour windings are legal. Each unshared wall normal faces
+  // out and the narrow roof faces up, including the offset connector.
+  for(let j=0;j<=points.length;j++){
+    const vertex=j*4,start=j*6,end=j===points.length?indices.length:start+6;
+    const [nx,nz]=j<points.length?outwardNormal(points,j):[0,0];
+    const dot=j<points.length?normals[vertex*3]*nx+normals[vertex*3+2]*nz:normals[n*3+1];
+    if(dot<0)for(let k=start;k<end;k+=3)[indices[k+1],indices[k+2]]=[indices[k+2],indices[k+1]];
+  }
+  VertexData.ComputeNormals(positions,indices,normals);
+  return {positions,indices,normals,uvs};
+}
+
 export function importedPanel(scene:Scene,b:Building,asset:PanelAsset,roof:StandardMaterial){
   const meshes:Mesh[]=[],walls:Mesh[]=[];
   const concrete=scene.getMaterialByName('imported-ii57-concrete') as StandardMaterial|null??wallMaterial(scene,'panel-concrete','#e0e3db');
   concrete.name='imported-ii57-concrete';concrete.backFaceCulling=false;
   const glass=scene.getMaterialByName('imported-ii57-window') as StandardMaterial|null??panelWindowMaterial(scene);
   glass.name='imported-ii57-window';
-  for(const [partIndex,part] of [...panelShadowParts(asset),panelFoundation(b,asset)].entries()){
-    const geometry=panelGeometry(b,asset,part);
-    const mesh=new Mesh(`${b.id}-imported-ii57-${partIndex}`,scene),data=new VertexData();
+  for(const [blockIndex,block] of panelBlocks(b).entries())for(const [partIndex,part] of [...panelShadowParts(asset),panelFoundation(b,asset)].entries()){
+    const geometry=panelGeometry(b,asset,part,block);
+    const mesh=new Mesh(`${b.id}-imported-ii57-${blockIndex}-${partIndex}`,scene),data=new VertexData();
     Object.assign(data,geometry);data.applyToMesh(mesh);
     mesh.material=part.material===2?roof:part.material===1?glass:concrete;
     mesh.material.backFaceCulling=false;mesh.receiveShadows=part.material!==1&&part.receiveShadows!==false;
-    mesh.metadata={buildingId:b.id,asset:'motoonoff-ii57-adapted',sections:asset.sections,floors:asset.floors};
+    mesh.metadata={buildingId:b.id,asset:'motoonoff-ii57-adapted',block:blockIndex,sections:asset.sections,floors:asset.floors};
     mesh.freezeWorldMatrix();meshes.push(mesh);if(part.material!==2)walls.push(mesh);
+  }
+  // Narrow, original-footprint connector between offset blocks. Source roof
+  // overhangs at these joins are trimmed so roofs cannot flicker over it.
+  for(const [i,ring] of (b.modelAsset?.value.joins??[]).entries()){
+    const mesh=new Mesh(`${b.id}-imported-ii57-join-${i}`,scene),data=new VertexData();
+    Object.assign(data,panelJoinGeometry(b,ring));data.applyToMesh(mesh);mesh.material=concrete;mesh.receiveShadows=true;
+    mesh.freezeWorldMatrix();meshes.push(mesh);walls.push(mesh);
   }
   return {meshes,walls,...buildingDatum(b),height:buildingProfile(b).bodyHeight};
 }

@@ -1,5 +1,7 @@
 # II-57 import — 2026-12-02
 
+This initial five-house checkpoint is extended by the [citywide twelve-storey integration](citywide_ii57_integration.md). Its figures below describe the earlier scope.
+
 One source model by **Alexander Motoonoff (@motoonoff)** is now used, adapted for **Solnechnaya2/4/6/8/14 in2025**. Houses10/12 retain their distinct16-storey tower geometry. The1985/2005 shells and historical inventories are unchanged. This generic model improves geometric detail but does not establish exact address-specific fidelity.
 
 ## Provenance and reproducibility

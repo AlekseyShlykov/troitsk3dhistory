@@ -28,7 +28,7 @@ import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,type SurfaceLayer} from '../environment/surface-layout';
 import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
-import {importedPanel,panelAssetFor,type PanelAssets} from '../buildings/imported-panel';
+import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
 
 export class World {
   readonly collision=new CollisionWorld();
@@ -139,7 +139,7 @@ export class World {
       if(b.kind==='church') {
         church(this.scene,b,mats.church,mats.roof,this.meshes,year);height=b.height.value;
       } else {
-        if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
+        if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections*panelBlocks(b).length,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
         const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
