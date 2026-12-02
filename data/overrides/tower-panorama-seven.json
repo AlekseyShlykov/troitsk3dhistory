@@ -1,0 +1,1020 @@
+{
+  "note": "Address-specific2025 reference refinements on top of the shared October4 basis. Central28 deliberately not altered without readable imagery. No geography, floor counts, chronology or entrance positions changed.",
+  "buildings": {
+    "osm-relation-9604729": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              2,
+              6
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2,
+            "openWindows": true
+          },
+          "groundFloors": [
+            {
+              "edge": 2,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 0.12,
+              "height": 2.85,
+              "width": 4.2,
+              "count": 6,
+              "transom": 0.43
+            },
+            {
+              "edge": 6,
+              "start": 0.04,
+              "end": 0.2991715299615274,
+              "kind": "windows",
+              "sill": 0.12,
+              "height": 2.85,
+              "width": 4.2,
+              "count": 2,
+              "transom": 0.43
+            },
+            {
+              "edge": 6,
+              "start": 0.5483852084268416,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 0.12,
+              "height": 2.85,
+              "width": 4.2,
+              "count": 3,
+              "transom": 0.43
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 2,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 6,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              224.858,
+              328.972
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.383505
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              216.721,
+              326.092
+            ],
+            "normal": [
+              -0.98251,
+              -0.186211
+            ],
+            "label": "1",
+            "design": {
+              "modernOnly": true,
+              "kind": "tower-brick",
+              "observedFrom": 2025,
+              "width": 2.8,
+              "depth": 1.8,
+              "doorWidth": 1.9,
+              "landingHeight": 1.05,
+              "landingDepth": 3.0,
+              "steps": 6,
+              "tread": 0.3,
+              "rampSide": -1,
+              "vestibule": {
+                "width": 6.4,
+                "depth": 1.8,
+                "height": 2.85,
+                "offset": -1.0,
+                "clerestory": true
+              },
+              "canopy": {
+                "width": 7.6,
+                "depth": 3.5,
+                "thickness": 0.38,
+                "height": 3.95,
+                "cladding": "siding"
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entrance-cards-2026",
+          "user-entrance-continuity-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Public entrance cards read manually, including grouped and unnumbered markers; individual numbering/completeness limits in entrance-card-review.json. Positions aligned to separate OSM outline. Same coordinates in every present era by user testimony. Porch dimensions/finishes unverified. Modern-only entry silhouette from2025 views: separate source notes/occlusion in seven-towers-panorama-review.json. Sizes/steps/ramp runs inferred; original positions and historic fallback retained."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.4,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 1.2,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58771",
+          "expansion-panorama-2025",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Regular upper floors retain2.70m pitch and the reported16-floor count. Raised entry, clerestory and deep hood require a taller ground tier: authored estimate1.20m plinth/3.40m ground pitch, not a measured section or verified total height. Original structural levels assumed continuous across eras; modern porch finishes remain dated. Avoid intersecting the first balcony slab."
+      },
+      "height": {
+        "value": 47.02,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58771",
+          "expansion-panorama-2025",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Total derived from the inferred address profile including raised/taller ground tier. This is a geometric interpretation of entry proportions, not surveyed height or a technical-passport metre value."
+      }
+    },
+    "osm-way-44104643": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2,
+            "openWindows": true
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.37755124195655,
+              "kind": "windows",
+              "sill": 0.12,
+              "height": 2.85,
+              "width": 4.2,
+              "count": 2,
+              "transom": 0.43
+            },
+            {
+              "edge": 0,
+              "start": 0.6224781058082062,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 0.12,
+              "height": 2.85,
+              "width": 4.2,
+              "count": 2,
+              "transom": 0.43
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 0.12,
+              "height": 2.85,
+              "width": 4.2,
+              "count": 6,
+              "transom": 0.43
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              280.778,
+              390.932
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.383681
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      },
+      "entrances": {
+        "value": [
+          {
+            "label": "1",
+            "position": [
+              290.627,
+              385.784
+            ],
+            "normal": [
+              0.982545,
+              0.186025
+            ],
+            "side": "east",
+            "design": {
+              "modernOnly": true,
+              "kind": "tower-brick",
+              "observedFrom": 2025,
+              "width": 2.8,
+              "depth": 1.8,
+              "doorWidth": 1.9,
+              "landingHeight": 1.05,
+              "landingDepth": 3.0,
+              "steps": 6,
+              "tread": 0.3,
+              "rampSide": -1,
+              "vestibule": {
+                "width": 6.4,
+                "depth": 1.8,
+                "height": 2.85,
+                "offset": -1.0,
+                "clerestory": true
+              },
+              "canopy": {
+                "width": 7.6,
+                "depth": 3.5,
+                "thickness": 0.38,
+                "height": 3.95,
+                "cladding": "siding"
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entry-map-2026",
+          "user-entrance-continuity-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Numbered markers/facade sides visually read on Yandex public map. Fractions hand-aligned to independent OSM footprint, not surveyed metric coordinates. Locations shared across all present eras by explicit user instruction; finish/ramps are separately dated. Brick porch and broad metal canopy follow existing sirenevy10-east-entry observation. Sizes/steps inferred; coordinates unchanged. Modern-only entry silhouette from2025 views: separate source notes/occlusion in seven-towers-panorama-review.json. Sizes/steps/ramp runs inferred; original positions and historic fallback retained."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.4,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 1.2,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58769",
+          "expansion-panorama-2025",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Regular upper floors retain2.70m pitch and the reported16-floor count. Raised entry, clerestory and deep hood require a taller ground tier: authored estimate1.20m plinth/3.40m ground pitch, not a measured section or verified total height. Original structural levels assumed continuous across eras; modern porch finishes remain dated. Avoid intersecting the first balcony slab."
+      },
+      "height": {
+        "value": 47.02,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58769",
+          "expansion-panorama-2025",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Total derived from the inferred address profile including raised/taller ground tier. This is a geometric interpretation of entry proportions, not surveyed height or a technical-passport metre value."
+      }
+    },
+    "osm-way-44104627": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2,
+            "openWindows": true
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.03,
+              "end": 0.43,
+              "kind": "arched-windows",
+              "sill": 0.55,
+              "height": 2.3,
+              "count": 2,
+              "width": 3.6
+            },
+            {
+              "edge": 0,
+              "start": 0.61,
+              "end": 0.97,
+              "kind": "arched-windows",
+              "sill": 0.55,
+              "height": 2.3,
+              "count": 2,
+              "width": 3.6
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.48316,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            },
+            {
+              "edge": 4,
+              "start": 0.61683,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 4
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 3.05,
+              "color": "#a97958"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              242.056,
+              105.824
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.372299
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      }
+    },
+    "osm-way-44104628": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2,
+            "openWindows": true
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 10
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.53316,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 5
+            },
+            {
+              "edge": 4,
+              "start": 0.66683,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#9a715e"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#9a715e"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              192.742,
+              25.985
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 1.372329
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      },
+      "entrances": {
+        "value": [
+          {
+            "label": "1",
+            "position": [
+              185.782,
+              17.328
+            ],
+            "normal": [
+              -0.980355,
+              -0.197243
+            ],
+            "side": "west",
+            "design": {
+              "modernOnly": true,
+              "kind": "tower-brick",
+              "observedFrom": 2025,
+              "width": 2.8,
+              "depth": 1.8,
+              "doorWidth": 1.9,
+              "landingHeight": 0.9,
+              "landingDepth": 3.0,
+              "steps": 6,
+              "tread": 0.3,
+              "rampSide": -1,
+              "vestibule": {
+                "width": 6.4,
+                "depth": 1.8,
+                "height": 2.85,
+                "offset": -1.0,
+                "clerestory": true
+              },
+              "canopy": {
+                "width": 7.6,
+                "depth": 3.5,
+                "thickness": 0.38,
+                "height": 3.8,
+                "cladding": "siding"
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entry-map-2026",
+          "user-entrance-continuity-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Numbered entry markers and facade side read on public Yandex map. Fractions hand-aligned to separate OSM footprint; no metric survey. Locations shared across all present eras by explicit user instruction; finishes are separately dated. Modern-only entry silhouette from2025 views: separate source notes/occlusion in seven-towers-panorama-review.json. Sizes/steps/ramp runs inferred; original positions and historic fallback retained."
+      },
+      "verticalProfile": {
+        "value": {
+          "floorHeights": [
+            3.4,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7,
+            2.7
+          ],
+          "clearHeight": 2.54,
+          "plinth": 1.2,
+          "roofSlab": 0.22,
+          "technicalHeight": 1.7
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58767",
+          "expansion-panorama-2025",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Regular upper floors retain2.70m pitch and the reported16-floor count. Raised entry, clerestory and deep hood require a taller ground tier: authored estimate1.20m plinth/3.40m ground pitch, not a measured section or verified total height. Original structural levels assumed continuous across eras; modern porch finishes remain dated. Avoid intersecting the first balcony slab."
+      },
+      "height": {
+        "value": 47.02,
+        "confidence": "inferred",
+        "evidence": [
+          "operator-passport-58767",
+          "expansion-panorama-2025",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Total derived from the inferred address profile including raised/taller ground tier. This is a geometric interpretation of entry proportions, not surveyed height or a technical-passport metre value."
+      }
+    },
+    "osm-way-44104665": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2,
+            "openWindows": true,
+            "claddingColor": "#c7cdca",
+            "accentColors": [
+              "#38aeb4",
+              "#60a853"
+            ]
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.4343,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3,
+              "width": 3.2
+            },
+            {
+              "edge": 0,
+              "start": 0.5657,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3,
+              "width": 3.2
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 7,
+              "width": 3.2
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#626a6b"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#626a6b"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              491.531,
+              190.894
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 2.289036
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Visible renovated light facade and green/turquoise band inserts in2025; concealed gable openings retain the prior inferred layout. Exact paint values and insert positions estimated."
+      }
+    },
+    "osm-way-44104664": {
+      "towerDetail": {
+        "value": {
+          "from": 2025,
+          "basis": "october4",
+          "loggias": {
+            "edges": [
+              0,
+              4
+            ],
+            "bays": 5,
+            "openShare": 0.15,
+            "woodShare": 0.2,
+            "openWindows": true,
+            "claddingColor": "#a7b2b5",
+            "accentColors": [
+              "#38aeb4",
+              "#60a853"
+            ]
+          },
+          "groundFloors": [
+            {
+              "edge": 0,
+              "start": 0.04,
+              "end": 0.43427,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3,
+              "width": 3.2
+            },
+            {
+              "edge": 0,
+              "start": 0.5657,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 3,
+              "width": 3.2
+            },
+            {
+              "edge": 4,
+              "start": 0.04,
+              "end": 0.96,
+              "kind": "windows",
+              "sill": 1.2000000000000002,
+              "height": 1.45,
+              "count": 7,
+              "width": 3.2
+            }
+          ],
+          "plinths": [
+            {
+              "edge": 0,
+              "height": 0.65,
+              "color": "#626a6b"
+            },
+            {
+              "edge": 4,
+              "height": 0.65,
+              "color": "#626a6b"
+            }
+          ],
+          "roofRoom": {
+            "position": [
+              491.998,
+              244.742
+            ],
+            "width": 4.5,
+            "depth": 6,
+            "height": 1.7,
+            "yaw": 2.289253
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              3
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              5
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              6
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          },
+          {
+            "from": 2025,
+            "edges": [
+              7
+            ],
+            "finish": "cladding",
+            "color": "#d0d5d3",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 1.35,
+            "windowHeight": 1.5,
+            "brickBase": 0,
+            "baseColor": "#9d654d"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "tower-october4-basis-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Visible renovated light facade and green/turquoise band inserts in2025; concealed gable openings retain the prior inferred layout. Exact paint values and insert positions estimated."
+      },
+      "entrances": {
+        "value": [
+          {
+            "label": "1",
+            "position": [
+              494.028,
+              233.815
+            ],
+            "normal": [
+              0.752823,
+              -0.658223
+            ],
+            "side": "southeast"
+          },
+          {
+            "label": "",
+            "noPlate": true,
+            "position": [
+              487.45,
+              252.501
+            ],
+            "normal": [
+              -0.752712,
+              0.65835
+            ],
+            "side": "northwest-observed",
+            "design": {
+              "modernOnly": true,
+              "kind": "generic",
+              "observedFrom": 2025,
+              "width": 3.4,
+              "depth": 0.12,
+              "doorWidth": 1.65,
+              "landingHeight": 0.7,
+              "landingDepth": 1.4,
+              "steps": 5,
+              "tread": 0.3,
+              "wallColor": "#a7b2b5",
+              "canopy": {
+                "width": 3.9,
+                "depth": 1.4,
+                "thickness": 0.18,
+                "cladding": "concrete",
+                "height": 3.0
+              }
+            }
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "yandex-entry-map-2026",
+          "user-entrance-continuity-2026",
+          "seven-towers-panoramas-2025"
+        ],
+        "note": "Numbered entry markers and facade side read on public Yandex map. Fractions hand-aligned to separate OSM footprint; no metric survey. Locations shared across all present eras by explicit user instruction; finishes are separately dated. Additional northwest exterior door is visible at Central22; projected position uncertain by several metres; panorama GPS error is not surveyed. Original southeast marker retained as conflicting earlier map evidence, not photo-verified. No second staircase is claimed. Modern-only entry silhouette from2025 views: separate source notes/occlusion in seven-towers-panorama-review.json. Sizes/steps/ramp runs inferred; original positions and historic fallback retained."
+      }
+    }
+  }
+}

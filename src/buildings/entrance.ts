@@ -5,7 +5,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import earcut from 'earcut';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from '../environment/batch';
-import { signMaterial } from '../environment/materials';
+import { signMaterial,wallMaterial } from '../environment/materials';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { terrainHeight } from '../world/math';
 import type { Building, Entrance, EntranceDesign, Year,Point } from '../world/types';
@@ -62,7 +62,10 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     const delta=b.subtract(a),length=Math.hypot(delta.x,delta.z);
     batch.add(key+'-'+mat.name,'box',mat,a.add(b).scale(.5),new Vector3(w,h,delta.length()),Math.atan2(delta.x,delta.z),-Math.atan2(delta.y,length));
   };
-  const modern=year>=style.observedFrom,doorMat=modern?m.entryGray:m.door,wall=style.kind==='tower-brick'||style.brickwork?m.entryBrick:m.entryWall,landing=style.landingHeight;
+  const modern=year>=style.observedFrom,doorMat=modern?m.entryGray:m.door;
+  const customName='entry-painted-wall-'+style.wallColor,existing=scene.getMaterialByName(customName) as StandardMaterial|null;
+  const wall=style.wallColor?(existing??wallMaterial(scene,'paint',style.wallColor)):style.kind==='tower-brick'||style.brickwork?m.entryBrick:m.entryWall,landing=style.landingHeight;
+  if(style.wallColor)wall.name=customName;
   const tower=style.kind.startsWith('tower'),brick=style.kind==='tower-brick',vest=style.vestibule,depth=vest?vest.depth:style.depth;
   // Real panel entrances are shallow enclosed vestibules with two unequal
   // metal leaves, a narrow glazed strip and a low concrete threshold.

@@ -4,7 +4,7 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { Scene } from '@babylonjs/core/scene';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from '../environment/batch';
-import { latticeGlazing, material, muralMaterial, wallMaterial } from '../environment/materials';
+import { latticeGlazing, loggiaCladding,material, muralMaterial, wallMaterial } from '../environment/materials';
 import { hash, originalTerrainHeight, outwardNormal, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, TowerDetail, Year } from '../world/types';
 import { buildingProfile } from './profile';
@@ -33,6 +33,9 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   const points=b.footprint,profile=buildingProfile(b),levels=profile.levels,random=seeded(hash(b.id+'-tower-detail'));
   const add=(key:string,mat:StandardMaterial,p:Vector3,size:Vector3,yaw:number)=>batch.add(key+'-'+mat.name,'box',mat,p,size,yaw);
   const wood=scene.getMaterialByName('loggia-wood-frames') as StandardMaterial|null??material(scene,'loggia-wood-frames','#7a5638'),fin=m.entryWall,recess=scene.getMaterialByName('loggia-open-recess') as StandardMaterial|null??material(scene,'loggia-open-recess','#4a4f4f');
+  const cached=(name:string,finish:string,tint:string)=>{const old=scene.getMaterialByName(name) as StandardMaterial|null;if(old)return old;const mat=wallMaterial(scene,finish,tint);mat.name=name;return mat;};
+  const lg=spec.loggias,cladding=lg?.claddingColor?(scene.getMaterialByName('ribbed-gray-loggia-'+lg.claddingColor) as StandardMaterial|null??loggiaCladding(scene,lg.claddingColor)):m.rail;
+  const accents=(lg?.accentColors??[]).map(tint=>cached('tower-accent-'+tint,'cladding',tint));
 
   // Full-width loggia bands divided into observed bays by white partition fins.
   for(const edge of spec.loggias?.edges??[]){
@@ -40,12 +43,26 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
     for(let floor=1;floor<b.floors.value;floor++){
       const y=levels[floor],h=levels[floor+1]-levels[floor];
       add('tower-loggia-slabs',m.trim,f.at(f.length/2,y+.06,front/2+.02),new Vector3(f.length+.05,.14,front+.04),f.yaw);
-      add('tower-loggia-parapets',m.rail,f.at(f.length/2,y+.6,front),new Vector3(f.length-.1,.92,.06),f.yaw);
+      add('tower-loggia-parapets',cladding,f.at(f.length/2,y+.6,front),new Vector3(f.length-.1,.92,.06),f.yaw);
+      // Renovated Central20/22 bands have small green/turquoise panels;
+      // locations below are a deterministic interpretation, not a flat-by-flat count.
+      for(let j=0;j<accents.length;j++)add('tower-loggia-colour-inserts',accents[j],f.at(f.length*(.16+((floor*3+j*5)%11)/16),y+.6,front+.036),new Vector3(j?.23:.7,.9,.012),f.yaw);
       add('tower-loggia-parapet-caps',m.trim,f.at(f.length/2,y+1.08,front),new Vector3(f.length-.1,.05,.1),f.yaw);
       for(let k=0;k<=bays;k++)add('tower-loggia-fins',fin,f.at(Math.min(f.length-.16,Math.max(.16,k*bay)),y+h/2+.07,front/2),new Vector3(.32,h-.14,front),f.yaw);
       for(let k=0;k<bays;k++){
         const r=random(),mid=(k+.5)*bay,w=bay-.38,gy=y+1.11,gh=h-1.26;
-        if(r<(spec.loggias!.openShare??.15)){add('tower-loggia-recesses',recess,f.at(mid,gy+gh/2,.03),new Vector3(w,gh,.04),f.yaw);continue;}
+        if(r<(spec.loggias!.openShare??.15)){
+          const observed=spec.loggias!.openWindows;
+          add('tower-loggia-recesses',observed?fin:recess,f.at(mid,gy+gh/2,.03),new Vector3(w,gh,.04),f.yaw);
+          if(observed){
+            for(const [s,pw] of [[mid-w*.24,.8],[mid+w*.14,Math.min(1.7,w*.34)]] as const){
+              add('tower-loggia-inner-window-frames',fin,f.at(s,gy+gh*.51,.075),new Vector3(pw+.12,gh*.85,.045),f.yaw);
+              add('tower-loggia-inner-window-glass',m.balconyGlass,f.at(s,gy+gh*.51,.105),new Vector3(pw,gh*.77,.02),f.yaw);
+              add('tower-loggia-inner-window-mullions',fin,f.at(s,gy+gh*.51,.12),new Vector3(.045,gh*.77,.025),f.yaw);
+            }
+          }
+          continue;
+        }
         const frames=r<(spec.loggias!.openShare??.15)+(spec.loggias!.woodShare??.2)?wood:fin;
         add('tower-loggia-glass',m.balconyGlass,f.at(mid,gy+gh/2,front-.02),new Vector3(w,gh,.035),f.yaw);
         for(const yy of [gy+.03,gy+gh-.03])add('tower-loggia-rails',frames,f.at(mid,yy,front),new Vector3(w,.06,.07),f.yaw);
@@ -55,7 +72,7 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
       }
     }
     // Ribbed cladding also closes the band ends against the end walls.
-    for(const s of [.0,f.length])add('tower-loggia-end-strips',m.rail,f.at(s,(levels[1]+levels.at(-1)!)/2,front/2),new Vector3(.08,levels.at(-1)!-levels[1],front),f.yaw);
+    for(const s of [.0,f.length])add('tower-loggia-end-strips',cladding,f.at(s,(levels[1]+levels.at(-1)!)/2,front/2),new Vector3(.08,levels.at(-1)!-levels[1],front),f.yaw);
   }
 
   // Ground floor plinths and openings replace the repeated atlas windows.
@@ -71,19 +88,37 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   }
   let lattice:StandardMaterial|undefined;
   for(const [n,g] of (spec.groundFloors??[]).entries()){
-    const f=edgeFrame(points,g.edge,base),s0=g.start*f.length,s1=g.end*f.length,y0=g.sill,y1=g.sill+g.height;
+    const rawFrame=edgeFrame(points,g.edge,base);
+    // Brick overlays project .14m from the core. Openings on a high plinth
+    // must sit beyond that surface, otherwise the new commercial arches vanish.
+    const offset=(spec.plinths??[]).some(p=>p.edge===g.edge&&g.sill<p.height)?.15:0;
+    const f={...rawFrame,at:(s:number,y:number,d:number)=>rawFrame.at(s,y,d+offset)},s0=g.start*f.length,s1=g.end*f.length,y0=g.sill,y1=g.sill+g.height;
     if(g.kind==='lattice'){
       lattice??=latticeGlazing(scene);
       meshes.push(quad(scene,'tower-lattice-shopfront-'+b.id+'-'+n,f,s0,s1,y0,y1,.05,lattice,2.4));
       for(const y of [y0,y1])add('tower-shopfront-frames',m.entryWall,f.at((s0+s1)/2,y,.07),new Vector3(s1-s0,.09,.08),f.yaw);
       add('tower-shopfront-sills',m.trim,f.at((s0+s1)/2,y0-.05,.12),new Vector3(s1-s0+.1,.06,.2),f.yaw);
-    } else if(g.kind==='windows'){
+    } else if(g.kind==='windows'||g.kind==='arched-windows'){
       const count=g.count??Math.max(1,Math.round((s1-s0)/2.4)),step=(s1-s0)/count;
       for(let k=0;k<count;k++){
-        const mid=s0+(k+.5)*step,w=Math.min(1.5,step-.4),cy=(y0+y1)/2;
+        const mid=s0+(k+.5)*step,w=Math.min(g.width??(g.kind==='arched-windows'?3.6:1.5),step-.4),cy=(y0+y1)/2;
+        if(g.kind==='arched-windows'){
+          const rise=.4,rect=g.height-rise;
+          add('tower-arched-window-lower-frames',m.entryWall,f.at(mid,y0+rect/2,.04),new Vector3(w+.12,rect+.12,.06),f.yaw);
+          add('tower-arched-window-lower-glass',m.balconyGlass,f.at(mid,y0+rect/2,.08),new Vector3(w,rect,.03),f.yaw);
+          batch.add('tower-arched-window-heads','arch',m.balconyGlass,f.at(mid,y0+rect,.085),new Vector3(w,rise,1),f.yaw);
+          for(let j=1;j<=12;j++){
+            const a=(j-1)*Math.PI/12,c=j*Math.PI/12,p=f.at(mid+Math.cos(a)*w/2,y0+rect+Math.sin(a)*rise,.11),q=f.at(mid+Math.cos(c)*w/2,y0+rect+Math.sin(c)*rise,.11),delta=q.subtract(p);
+            batch.add('tower-arched-window-head-frames','box',m.entryWall,p.add(q).scale(.5),new Vector3(.075,.075,delta.length()+.008),Math.atan2(delta.x,delta.z),-Math.atan2(delta.y,Math.hypot(delta.x,delta.z)));
+          }
+          for(const s of [-w/4,0,w/4])add('tower-arched-window-mullions',m.entryWall,f.at(mid+s,y0+rect/2,.12),new Vector3(.055,rect,.045),f.yaw);
+          continue;
+        }
         add('tower-ground-window-frames',m.entryWall,f.at(mid,cy,.04),new Vector3(w+.12,g.height+.12,.06),f.yaw);
         add('tower-ground-window-glass',m.balconyGlass,f.at(mid,cy,.075),new Vector3(w-.08,g.height-.08,.03),f.yaw);
-        add('tower-ground-window-mullions',m.entryWall,f.at(mid,cy,.09),new Vector3(.05,g.height-.08,.03),f.yaw);
+        const lights=Math.max(2,Math.round(w/.9));
+        for(let j=1;j<lights;j++)add('tower-ground-window-mullions',m.entryWall,f.at(mid-w/2+j*w/lights,cy,.09),new Vector3(.05,g.height-.08,.03),f.yaw);
+        if(g.transom!==undefined)add('tower-ground-window-transoms',m.entryWall,f.at(mid,y0+g.height*g.transom,.1),new Vector3(w,.07,.035),f.yaw);
         if(g.grilles)for(let j=1;j<6;j++)add('tower-ground-window-grilles',m.metal,f.at(mid-w/2+j*w/6,cy,.13),new Vector3(.02,g.height,.02),f.yaw);
       }
     } else {

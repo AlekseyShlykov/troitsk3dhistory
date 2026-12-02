@@ -1,5 +1,15 @@
 # Work queue
 
+## Seven sixteen-storey towers —2026-12-02
+
+- [x] Confirm October4 authored basis at Sirenevy15/10/5/3 and Central28/20/22; add runtime diagnostics distinct from imported slab GLBs.
+- [x] Check the published website separately: all seven deployed records still lack towerDetail. Distinguish the old public build from the updated localhost version; preserve a read-only deployment-data report. No publication made in this review.
+- [x] Inspect readable2025 Yandex references, retain URLs/snapped-camera positions and occlusion limits. Add Central20/22 coloured refurbishment, Sirenevy5 commercial arches, visible interior loggia windows and separately observed brick/grey entrances. Keep original floor counts/geography/chronology; mark ground-tier metre estimates as inferred.
+- [x] Validate with127 unit +4 API tests, production build, deterministic data regeneration,48 focused/45 full/4 final visual browser checks; inspect final arch frames and record measured native Chrome performance.
+- [ ] Complete four-side reference coverage: Central28 requests remain limited; Sirenevy3 has only a readable close entrance; trees/coverage conceal remaining ends/entries at other addresses. Do not equate attempted directions with inspected elevations.
+- [ ] Resolve Central22 northwest photographed entrance versus old southeast map marker. NW door is added without a number; SE remains unverified, one passport staircase retained. Check exact door fraction/approach and avoid treating the inferred projection as a survey.
+- [ ] Measure structural profiles/first-floor heights independently. Three raised/taller ground-tier estimates prevent model intersections, but do not establish true metre heights. Locate the secondary round-opening wing at Sirenevy15 and the complete Sirenevy5 retail stairs/terrace before modelling them precisely.
+
 ## Open models for Solnechnaya even side —2026-12-02
 
 - [x] Review address-level series sources for2/4/6/8/10/12/14, record inferred classifications and source conflicts in durable overrides; preserve all non-series geometry and temporal data.

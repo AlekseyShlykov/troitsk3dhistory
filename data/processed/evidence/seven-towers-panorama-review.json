@@ -1,0 +1,559 @@
+{
+  "reviewed": "2026-12-02",
+  "rights": "Public Yandex reference viewing only. No source pixels/imagery redistributed. Local QA screenshots excluded from Git.",
+  "scope": "Seven requested towers; attempted both long facades, both ends and entry. Snapped panorama locations can differ from requested points; map/actual-camera checks and occlusion recorded. No blanket all-side completeness claim.",
+  "buildings": [
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "West: brick vestibule with clerestory, grey double door, deep ribbed hood, stairs/metal rails; loggias have open bays with visible interior windows. Tangential north view does not resolve the entire end wall. Round opening seen in a further brick wing: exact placement unverified.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296318%2C55.471562&panorama%5Bdirection%5D=259.27%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296318%2C55.471562&panorama%5Bdirection%5D=259.27%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295044%2C55.471454&panorama%5Bdirection%5D=79.27%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=79.270000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295321%2C55.471539&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295521%2C55.471856&panorama%5Bdirection%5D=169.24%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=169.240000%2C25.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295274%2C55.471698&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295838%2C55.471157&panorama%5Bdirection%5D=349.32%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=349.320000%2C25.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296169%2C55.471252&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295363%2C55.471511&panorama%5Bdirection%5D=79.27%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295363%2C55.471511&panorama%5Bdirection%5D=79.27%2C7&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "view": "long-a",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.295819%2C55.471509&panorama%5Bdirection%5D=289.22%2C22&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296234%2C55.471427&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.296234,
+            55.471427
+          ],
+          "direction": 289.22467989062795,
+          "status": "unavailable"
+        },
+        {
+          "view": "long-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-a",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.295586%2C55.471662&panorama%5Bdirection%5D=101.410000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295274%2C55.471698&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.295274,
+            55.471698
+          ],
+          "direction": 101.41243226627273,
+          "status": "2025 visible"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "Ribbed pale parapets, mixed white/timber glazing, exposed aggregate end, tall two-tier ground glazing and warm brick base. Enlarged canopy/vestibule interpretation follows visible entrance; dimensions estimated.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297204%2C55.472119&panorama%5Bdirection%5D=259.28%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=259.280000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296922%2C55.471999&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295930%2C55.472010&panorama%5Bdirection%5D=79.27%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295930%2C55.472010&panorama%5Bdirection%5D=79.27%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296407%2C55.472413&panorama%5Bdirection%5D=169.25%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=169.250000%2C25.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296814%2C55.472415&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296724%2C55.471713&panorama%5Bdirection%5D=349.31%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296724%2C55.471713&panorama%5Bdirection%5D=349.31%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296877%2C55.472084&panorama%5Bdirection%5D=259.28%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=259.280000%2C7.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296922%2C55.471999&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "view": "long-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "long-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.296706%2C55.472066&panorama%5Bdirection%5D=298.48%2C5&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296922%2C55.471999&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.296922,
+            55.471999
+          ],
+          "direction": 298.48239783498383,
+          "status": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "Boulevard face: ribbed continuous loggia bands and brick commercial lower facade with four shallow arched window groups. Courtyard entrance and end walls obscured by trees; exact retail stair/terrace dimensions not resolved.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296590%2C55.469562&panorama%5Bdirection%5D=258.63%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=258.630000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296778%2C55.469524&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295318%2C55.469445&panorama%5Bdirection%5D=78.62%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295318%2C55.469445&panorama%5Bdirection%5D=78.62%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295787%2C55.469851&panorama%5Bdirection%5D=168.64%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295787%2C55.469851&panorama%5Bdirection%5D=168.64%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296119%2C55.469153&panorama%5Bdirection%5D=348.63%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=348.630000%2C25.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295710%2C55.469172&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295650%2C55.469468&panorama%5Bdirection%5D=78.62%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295650%2C55.469468&panorama%5Bdirection%5D=78.62%2C7&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "view": "long-a",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.296093%2C55.469505&panorama%5Bdirection%5D=267.26%2C22&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296778%2C55.469524&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.296778,
+            55.469524
+          ],
+          "direction": 267.2571122052023,
+          "status": "unavailable"
+        },
+        {
+          "view": "long-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.295820%2C55.469487&panorama%5Bdirection%5D=48.39%2C5&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295645%2C55.469399&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.295645,
+            55.469399
+          ],
+          "direction": 48.387695729565166,
+          "status": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "Close west entry: grey asymmetric metal door/transom, broad brick enclosure, deep ribbed soffit, stair and metal accessible ramp. Only one clear close viewpoint; other sides not confirmed.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295809%2C55.468845&panorama%5Bdirection%5D=258.63%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295809%2C55.468845&panorama%5Bdirection%5D=258.63%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.294537%2C55.468728&panorama%5Bdirection%5D=78.62%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.294537%2C55.468728&panorama%5Bdirection%5D=78.62%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295006%2C55.469134&panorama%5Bdirection%5D=168.65%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295006%2C55.469134&panorama%5Bdirection%5D=168.65%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295337%2C55.468436&panorama%5Bdirection%5D=348.62%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295337%2C55.468436&panorama%5Bdirection%5D=348.62%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.294873%2C55.468736&panorama%5Bdirection%5D=78.62%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=78.620000%2C7.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.294882%2C55.468815&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "view": "long-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "long-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-a",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.295075%2C55.468940&panorama%5Bdirection%5D=177.56%2C22&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295066%2C55.469055&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.295066,
+            55.469055
+          ],
+          "direction": 177.5594520557279,
+          "status": "unavailable"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "All coordinate requests and normal address search returned limited. No readable panorama or address exterior photograph obtained; existing shared interpretation retained, no fabricated address refinements.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296074%2C55.467897&panorama%5Bdirection%5D=258.62%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296074%2C55.467897&panorama%5Bdirection%5D=258.62%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.294802%2C55.467780&panorama%5Bdirection%5D=78.62%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=78.620000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bid%5D=1296215718_676238400_23_1705399167&panorama%5Bpoint%5D=37.295093%2C55.467805&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295272%2C55.468186&panorama%5Bdirection%5D=168.64%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=168.640000%2C25.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295315%2C55.468085&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295603%2C55.467488&panorama%5Bdirection%5D=348.63%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295603%2C55.467488&panorama%5Bdirection%5D=348.63%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295134%2C55.467803&panorama%5Bdirection%5D=78.62%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=78.620000%2C7.000000&panorama%5Bfull%5D=true&panorama%5Bid%5D=1296215718_676238400_23_1705399167&panorama%5Bpoint%5D=37.295093%2C55.467805&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "view": "long-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "long-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "Visible upper strips have light refurbished ribbed cladding and green/turquoise inserts. Trees obscure most ground floor, entry and gables. Original entry geometry retained.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300303%2C55.470027&panorama%5Bdirection%5D=311.15%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=311.150000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300130%2C55.470062&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299366%2C55.470529&panorama%5Bdirection%5D=131.16%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299366%2C55.470529&panorama%5Bdirection%5D=131.16%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300220%2C55.470564&panorama%5Bdirection%5D=221.15%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=221.150000%2C25.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300267%2C55.470563&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299444%2C55.469991&panorama%5Bdirection%5D=41.18%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299444%2C55.469991&panorama%5Bdirection%5D=41.18%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300053%2C55.470152&panorama%5Bdirection%5D=311.15%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=311.150000%2C7.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300009%2C55.470112&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "view": "long-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "long-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-a",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        }
+      ]
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "runtimeBasis": "october4",
+      "modernFrom": 2025,
+      "observations": "Both long faces seen: refurbished ribbed grey bands with green/turquoise inserts, partly open loggias with actual rear doors/windows; northwest grey shallow entry recess with stair and dark tile base. Older southeast map marker conflicts with the observed NW door. It is retained as uncertain map evidence; no second staircase claimed.",
+      "allSidesVerified": false,
+      "views": [
+        {
+          "requestedView": "long-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300311%2C55.470511&panorama%5Bdirection%5D=311.16%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300311%2C55.470511&panorama%5Bdirection%5D=311.16%2C22&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "long-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299373%2C55.471012&panorama%5Bdirection%5D=131.17%2C22&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=131.170000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299596%2C55.470974&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "requestedView": "end-a",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300227%2C55.471048&panorama%5Bdirection%5D=221.15%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300227%2C55.471048&panorama%5Bdirection%5D=221.15%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "end-b",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299452%2C55.470475&panorama%5Bdirection%5D=41.14%2C25&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.299452%2C55.470475&panorama%5Bdirection%5D=41.14%2C25&panorama%5Bfull%5D=true",
+          "status": "limited/unusable; not evidence"
+        },
+        {
+          "requestedView": "entry",
+          "requestedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.300060%2C55.470635&panorama%5Bdirection%5D=311.16%2C7&panorama%5Bfull%5D=true",
+          "resolvedUrl": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=311.160000%2C7.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299911%2C55.470685&panorama%5Bspan%5D=87.795772%2C60.000000&z=14",
+          "status": "displayed2025; visible/occluded details manually reviewed"
+        },
+        {
+          "view": "long-a",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.299929%2C55.470700&panorama%5Bdirection%5D=305.640000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300267%2C55.470563&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.300267,
+            55.470563
+          ],
+          "direction": 305.6419680008554,
+          "status": "2025 visible"
+        },
+        {
+          "view": "long-b",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.299755%2C55.470823&panorama%5Bdirection%5D=149.13%2C22&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299596%2C55.470974&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.299596,
+            55.470974
+          ],
+          "direction": 149.12774920065874,
+          "status": "unavailable"
+        },
+        {
+          "view": "end-a",
+          "url": "https://yandex.com/maps/20674/troitsk/?l=stv%2Csta&ll=37.299998%2C55.470899&panorama%5Bdirection%5D=209.150000%2C22.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300140%2C55.471044&panorama%5Bspan%5D=87.795772%2C60.000000&z=19",
+          "actualCamera": [
+            37.30014,
+            55.471044
+          ],
+          "direction": 209.14957266539304,
+          "status": "2025 visible"
+        },
+        {
+          "view": "end-b",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        },
+        {
+          "view": "entry",
+          "url": null,
+          "actualCamera": null,
+          "direction": null,
+          "status": "limited"
+        }
+      ]
+    }
+  ]
+}

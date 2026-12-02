@@ -1,0 +1,753 @@
+{
+  "date": "2026-12-02T19:33:21.073Z",
+  "environment": {
+    "chrome": "158.0.8127.89",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "All eleven modern towers actually execute the October4 generator",
+    "Сиреневый бульвар, 15 uses the new authored tower, with no slab GLB substitution",
+    "Сиреневый бульвар, 15 long-a remains playable",
+    "Сиреневый бульвар, 15 long-b remains playable",
+    "Сиреневый бульвар, 15 end-a remains playable",
+    "Сиреневый бульвар, 15 end-b remains playable",
+    "Сиреневый бульвар, 15 undefined approach is free",
+    "Сиреневый бульвар, 10 uses the new authored tower, with no slab GLB substitution",
+    "Сиреневый бульвар, 10 long-a remains playable",
+    "Сиреневый бульвар, 10 long-b remains playable",
+    "Сиреневый бульвар, 10 end-a remains playable",
+    "Сиреневый бульвар, 10 end-b remains playable",
+    "Сиреневый бульвар, 10 east approach is free",
+    "Сиреневый бульвар, 5 uses the new authored tower, with no slab GLB substitution",
+    "Сиреневый бульвар, 5 long-a remains playable",
+    "Сиреневый бульвар, 5 long-b remains playable",
+    "Сиреневый бульвар, 5 end-a remains playable",
+    "Сиреневый бульвар, 5 end-b remains playable",
+    "Сиреневый бульвар, 5 west approach is free",
+    "Сиреневый бульвар, 3 uses the new authored tower, with no slab GLB substitution",
+    "Сиреневый бульвар, 3 long-a remains playable",
+    "Сиреневый бульвар, 3 long-b remains playable",
+    "Сиреневый бульвар, 3 end-a remains playable",
+    "Сиреневый бульвар, 3 end-b remains playable",
+    "Сиреневый бульвар, 3 west approach is free",
+    "Центральная улица, 28 uses the new authored tower, with no slab GLB substitution",
+    "Центральная улица, 28 long-a remains playable",
+    "Центральная улица, 28 long-b remains playable",
+    "Центральная улица, 28 end-a remains playable",
+    "Центральная улица, 28 end-b remains playable",
+    "Центральная улица, 28 west approach is free",
+    "Центральная улица, 20 uses the new authored tower, with no slab GLB substitution",
+    "Центральная улица, 20 long-a remains playable",
+    "Центральная улица, 20 long-b remains playable",
+    "Центральная улица, 20 end-a remains playable",
+    "Центральная улица, 20 end-b remains playable",
+    "Центральная улица, 20 southeast approach is free",
+    "Центральная улица, 22 uses the new authored tower, with no slab GLB substitution",
+    "Центральная улица, 22 long-a remains playable",
+    "Центральная улица, 22 long-b remains playable",
+    "Центральная улица, 22 end-a remains playable",
+    "Центральная улица, 22 end-b remains playable",
+    "Центральная улица, 22 southeast approach is free",
+    "Центральная улица, 22 northwest-observed approach is free",
+    "1985 inventory and dated tower-model gate",
+    "2005 inventory and dated tower-model gate",
+    "2025 inventory and dated tower-model gate",
+    "No browser/shader runtime exceptions"
+  ],
+  "views": [
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "side": "long-a",
+      "requestedPosition": [
+        262.2193430586759,
+        329.03604244194514
+      ],
+      "actualPosition": [
+        262.2193430586759,
+        329.03604244194514
+      ],
+      "camera": {
+        "yaw": -1.7580873151767193,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.0171495637336316,
+        "obstruction": 3.0171495637336316
+      },
+      "wallFps": 25.127364959321685,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 669
+    },
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "side": "long-b",
+      "requestedPosition": [
+        189.6782275209821,
+        318.4140851435615
+      ],
+      "actualPosition": [
+        189.6782275209821,
+        318.4140851435615
+      ],
+      "camera": {
+        "yaw": 1.3834918011420103,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 25.316603125768662,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1491
+    },
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "side": "end-a",
+      "requestedPosition": [
+        214.73034523169034,
+        368.40763984345745
+      ],
+      "actualPosition": [
+        214.73034523169034,
+        368.40763984345745
+      ],
+      "camera": {
+        "yaw": 2.9538795406571086,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 25.781131905682933,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 575
+    },
+    {
+      "id": "osm-relation-9604729",
+      "address": "Сиреневый бульвар, 15",
+      "side": "end-b",
+      "requestedPosition": [
+        236.99587950573448,
+        278.72468306955403
+      ],
+      "actualPosition": [
+        236.99587950573448,
+        278.72468306955403
+      ],
+      "camera": {
+        "yaw": -0.1864309114731269,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 27.84148651964838,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 357
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "side": "long-a",
+      "requestedPosition": [
+        318.13826063648855,
+        390.9921983202326
+      ],
+      "actualPosition": [
+        318.13826063648855,
+        390.9921983202326
+      ],
+      "camera": {
+        "yaw": -1.7579112344602477,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 24.007926441421233,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1761
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "side": "long-b",
+      "requestedPosition": [
+        245.59991273932843,
+        380.37360796753813
+      ],
+      "actualPosition": [
+        245.59991273932843,
+        380.37360796753813
+      ],
+      "camera": {
+        "yaw": 1.3834562806173196,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.8499999999999983,
+        "obstruction": 3.8499999999999983
+      },
+      "wallFps": 28.286628886777596,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 397
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "side": "end-a",
+      "requestedPosition": [
+        270.6522776802464,
+        430.3677219832811
+      ],
+      "actualPosition": [
+        270.6522776802464,
+        430.3677219832811
+      ],
+      "camera": {
+        "yaw": 2.953895261382424,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 25.781201491367945,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 557
+    },
+    {
+      "id": "osm-way-44104643",
+      "address": "Сиреневый бульвар, 10",
+      "side": "end-b",
+      "requestedPosition": [
+        295.92554482128224,
+        341.2539831199964
+      ],
+      "actualPosition": [
+        305.42554482128224,
+        341.2539831199964
+      ],
+      "camera": {
+        "yaw": -0.29543849319219606,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 28.31969098080072,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 325
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "side": "long-a",
+      "requestedPosition": [
+        279.41169399665523,
+        106.30998979406773
+      ],
+      "actualPosition": [
+        279.41169399665523,
+        106.30998979406773
+      ],
+      "camera": {
+        "yaw": -1.7692933239271262,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 25.11579475239821,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 594
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "side": "long-b",
+      "requestedPosition": [
+        206.99760624642522,
+        94.87051775148086
+      ],
+      "actualPosition": [
+        206.99760624642522,
+        94.87051775148086
+      ],
+      "camera": {
+        "yaw": 1.3722449598242137,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.3999999999999986,
+        "obstruction": 3.3999999999999986
+      },
+      "wallFps": 26.916876320137316,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 415
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "side": "end-a",
+      "requestedPosition": [
+        231.50898373941408,
+        145.14989705121516
+      ],
+      "actualPosition": [
+        231.50898373941408,
+        145.14989705121516
+      ],
+      "camera": {
+        "yaw": 2.9434043344424206,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 25.427565756982517,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1591
+    },
+    {
+      "id": "osm-way-44104627",
+      "address": "Сиреневый бульвар, 5",
+      "side": "end-b",
+      "requestedPosition": [
+        251.77551107934585,
+        55.11830888121542
+      ],
+      "actualPosition": [
+        251.77551107934585,
+        55.11830888121542
+      ],
+      "camera": {
+        "yaw": -0.08951539045440192,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 26.256381370620602,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1664
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "side": "long-a",
+      "requestedPosition": [
+        230.09735569408252,
+        26.471185851264423
+      ],
+      "actualPosition": [
+        230.09735569408252,
+        26.471185851264423
+      ],
+      "camera": {
+        "yaw": -1.769264036686551,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 26.848521771730937,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1630
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "side": "long-b",
+      "requestedPosition": [
+        157.68257315312528,
+        15.032182231756405
+      ],
+      "actualPosition": [
+        157.68257315312528,
+        15.032182231756405
+      ],
+      "camera": {
+        "yaw": 1.3722509518392598,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.2499999999999987,
+        "obstruction": 3.2499999999999987
+      },
+      "wallFps": 25.62547308483562,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1532
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "side": "end-a",
+      "requestedPosition": [
+        182.19493889010403,
+        65.31198845274533
+      ],
+      "actualPosition": [
+        182.19493889010403,
+        65.31198845274533
+      ],
+      "camera": {
+        "yaw": 2.9434209143505914,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 26.904626565584483,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 449
+    },
+    {
+      "id": "osm-way-44104628",
+      "address": "Сиреневый бульвар, 3",
+      "side": "end-b",
+      "requestedPosition": [
+        202.4639000071815,
+        -24.719910300594325
+      ],
+      "actualPosition": [
+        202.4639000071815,
+        -24.719910300594325
+      ],
+      "camera": {
+        "yaw": -0.08961843553115037,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 26.325462435787976,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 618
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "side": "long-a",
+      "requestedPosition": [
+        246.87172335770055,
+        -79.04318684753855
+      ],
+      "actualPosition": [
+        246.87172335770055,
+        -79.04318684753855
+      ],
+      "camera": {
+        "yaw": -1.7694690401228075,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 26.40140624661434,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 509
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "side": "long-b",
+      "requestedPosition": [
+        174.45560624642525,
+        -90.48748224851911
+      ],
+      "actualPosition": [
+        174.45560624642525,
+        -90.48748224851911
+      ],
+      "camera": {
+        "yaw": 1.3722449598242135,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.6999999999999984,
+        "obstruction": 3.6999999999999984
+      },
+      "wallFps": 26.102292588959536,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1481
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "side": "end-a",
+      "requestedPosition": [
+        198.9669837394141,
+        -40.20810294878484
+      ],
+      "actualPosition": [
+        198.9669837394141,
+        -40.20810294878484
+      ],
+      "camera": {
+        "yaw": 2.9434043344424214,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.3999999999999986,
+        "obstruction": 3.3999999999999986
+      },
+      "wallFps": 26.316050781680463,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1474
+    },
+    {
+      "id": "osm-way-44104629",
+      "address": "Центральная улица, 28",
+      "side": "end-b",
+      "requestedPosition": [
+        222.2383074196159,
+        -129.636532345482
+      ],
+      "actualPosition": [
+        222.2383074196159,
+        -129.636532345482
+      ],
+      "camera": {
+        "yaw": -0.19843570925633391,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.6999999999999984,
+        "obstruction": 3.6999999999999984
+      },
+      "wallFps": 26.394067888899936,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 746
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "side": "long-a",
+      "requestedPosition": [
+        514.644021307345,
+        161.53930564255353
+      ],
+      "actualPosition": [
+        514.644021307345,
+        161.53930564255353
+      ],
+      "camera": {
+        "yaw": -0.8525562744028713,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.8499999999999983,
+        "obstruction": 3.8499999999999983
+      },
+      "wallFps": 25.616721317730065,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1692
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "side": "long-b",
+      "requestedPosition": [
+        461.5101337109343,
+        212.05773183696652
+      ],
+      "actualPosition": [
+        461.5101337109343,
+        212.05773183696652
+      ],
+      "camera": {
+        "yaw": 2.289180460565953,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 27.820293810599864,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 215
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "side": "end-a",
+      "requestedPosition": [
+        516.3187737748594,
+        223.1944518995255
+      ],
+      "actualPosition": [
+        516.3187737748594,
+        223.1944518995255
+      ],
+      "camera": {
+        "yaw": -2.4233488343020055,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 24.44410034638526,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1691
+    },
+    {
+      "id": "osm-way-44104665",
+      "address": "Центральная улица, 20",
+      "side": "end-b",
+      "requestedPosition": [
+        459.49479709166434,
+        150.31872994679094
+      ],
+      "actualPosition": [
+        459.49479709166434,
+        150.31872994679094
+      ],
+      "camera": {
+        "yaw": 0.7187148718302822,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 27.480476840370354,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 357
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "side": "long-a",
+      "requestedPosition": [
+        515.1070367820299,
+        215.38524746939606
+      ],
+      "actualPosition": [
+        515.1070367820299,
+        215.38524746939606
+      ],
+      "camera": {
+        "yaw": -0.852340052835604,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.6999999999999984,
+        "obstruction": 3.6999999999999984
+      },
+      "wallFps": 27.796672363592346,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1658
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "side": "long-b",
+      "requestedPosition": [
+        461.9815576767546,
+        265.91379112356526
+      ],
+      "actualPosition": [
+        461.9815576767546,
+        265.91379112356526
+      ],
+      "camera": {
+        "yaw": 2.2894204856886935,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 26.65999415997868,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1315
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "side": "end-a",
+      "requestedPosition": [
+        516.7844369342682,
+        277.041120177403
+      ],
+      "actualPosition": [
+        516.7844369342682,
+        277.041120177403
+      ],
+      "camera": {
+        "yaw": -2.4234122411512304,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 25.153004218792276,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 602
+    },
+    {
+      "id": "osm-way-44104664",
+      "address": "Центральная улица, 22",
+      "side": "end-b",
+      "requestedPosition": [
+        459.97474874353884,
+        204.15840690560123
+      ],
+      "actualPosition": [
+        459.97474874353884,
+        204.15840690560123
+      ],
+      "camera": {
+        "yaw": 0.7181004651173534,
+        "pitch": -0.32,
+        "desired": 8,
+        "actual": 3.5499999999999985,
+        "obstruction": 3.5499999999999985
+      },
+      "wallFps": 28.94603499909828,
+      "generationMs": 7987.800000000745,
+      "triangles": 4527391,
+      "drawCalls": 1432
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "readyMs": 10917.569957,
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+}

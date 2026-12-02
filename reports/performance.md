@@ -191,3 +191,10 @@ Native Chrome158.0.8127.89,1440×900, medium/shadows/vegetation.6 onIntel(R) Cor
 ## Tower / low-panel checkpoint2026-12-02
 
 Native Chrome158.0.8127.89, macOS,1440x900, medium/shadows/0.6 vegetation; i5-8259U,8GiB,IrisPlus655 via ANGLE Metal.26 street-level views of11 towers and2 low houses:17.2-37.9 wall FPS, initial ready9967ms, generation7554ms,4,511,791 inventory triangles. View cost/occlusion differs; not a controlled comparison with older camera positions. Modern resource cycles stable at1354 meshes/350 materials/240 textures.76 focused and45 full browser checks pass. Raw samples: tower-low-panel-results.json and browser-results.json.
+
+
+## Seven requested towers — 2026-12-02
+
+Native Chrome 158.0.8127.89 on macOS, 1440×900, medium/shadows/0.6 vegetation; Intel i5-8259U, 8 GiB, Iris Plus 655 via ANGLE Metal. Address samples: **24.0–28.9 wall FPS**, ready 10918 ms, generation 7988 ms. Final arch-frame continuity adjustment removes 48 inventory triangles, leaving **4,527,343**. Separate final Sirenevy5 view: **20.7 wall FPS**. These local samples use different cameras and variable OS/GPU contention; they are not a controlled comparison with prior checkpoints or a guarantee for other hardware. Inventory triangles are not the per-frame visible count.
+
+127 unit and4 API tests, production build,48 focused checks/28 game facade views,45 full regression checks and4 final visual checks pass. Raw samples: [address views](seven-towers-browser.json), [final view](seven-towers-final-visual.json). Real panorama coverage is partial; game QA viewpoints do not prove all real elevations were observed.

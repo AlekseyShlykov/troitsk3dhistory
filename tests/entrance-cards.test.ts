@@ -12,14 +12,16 @@ describe('reviewed public entrance cards',()=>{
   expect(new Set(cards.buildings.map(b=>b.building)).size).toBe(cards.buildings.length);
   for(const group of review.buildings){
    const b=data.buildings.find(b=>b.id===group.building)!,source=cards.buildings.find(g=>g.building===b.id)!;
-   expect(b.entrances!.value).toHaveLength(source.markers.length);
+   // Later photographs may add an exterior door omitted from the old card.
+   expect(b.entrances!.value.length).toBeGreaterThanOrEqual(source.markers.length);
    for(const [i,m] of group.markers.entries()){
     const e=b.entrances!.value[i],point=source.markers[i].point as Point,p=geoToLocal(point[0],point[1],data.meta.origin);
     expect(Math.hypot(p[0]-e.position[0],p[1]-e.position[1])).toBeCloseTo(m.alignmentMetres,2);
     expect(m.sourceUrl).toBe(source.markers[i].url);expect(m.alignmentMetres).toBeLessThan(12);
     expect(inPolygon([e.position[0]+e.normal[0]*.3,e.position[1]+e.normal[1]*.3],b.footprint)).toBe(false);
     expect(inPolygon([e.position[0]-e.normal[0]*.3,e.position[1]-e.normal[1]*.3],b.footprint)).toBe(true);
-    expect(entranceDesign(b,e,2025).steps).toBe(0);
+    if(e.design?.modernOnly)expect(entranceDesign(b,e,2005).steps).toBe(0);
+    else expect(entranceDesign(b,e,2025).steps).toBe(0);
     if(!e.label)expect(e.noPlate).toBe(true);
     for(const other of b.entrances!.value.slice(i+1))expect(Math.hypot(e.position[0]-other.position[0],e.position[1]-other.position[1])).toBeGreaterThan(1.55);
    }

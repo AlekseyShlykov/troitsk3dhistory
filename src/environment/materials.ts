@@ -84,8 +84,8 @@ export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving
   }
   t.anisotropicFilteringLevel=8;t.update(false);return m;
 }
-export function loggiaCladding(scene:Scene) {
-  const m=noiseMaterial(scene,'ribbed-gray-loggia','#9caaa9',1,44),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D;
+export function loggiaCladding(scene:Scene,base='#9caaa9') {
+  const m=noiseMaterial(scene,'ribbed-gray-loggia'+(base==='#9caaa9'?'':'-'+base),base,1,44),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D;
   for(let x=0;x<256;x+=4){c.fillStyle='rgba(47,61,61,.19)';c.fillRect(x,0,1,256);c.fillStyle='rgba(230,235,228,.15)';c.fillRect(x+1,0,1,256);}
   t.uScale=3;t.update(false);return m;
 }

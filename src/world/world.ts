@@ -21,7 +21,7 @@ import { buildingProfile,collisionFootprint } from '../buildings/profile';
 import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt} from '../buildings/construction';
 import { entranceColliders,entranceSurface,serviceWall } from '../buildings/entrance';
-import { towerColliders } from '../buildings/tower';
+import { towerColliders,towerDetailAt } from '../buildings/tower';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
@@ -35,6 +35,7 @@ export class World {
   readonly collision=new CollisionWorld();
   meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
   importedBuildings:{id:string;sections:number;floors:number;asset:string}[]=[];
+  authoredTowers:{id:string;basis:string;floors:number;loggiaEdges:number[];bays:number}[]=[];
   private materials:StandardMaterial[]=[];
   private buildingMeshes=new Map<string,Mesh[]>();
   private originalMaterials=new Map<Mesh,StandardMaterial>();
@@ -147,7 +148,11 @@ export class World {
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
-        if(stage!=='construction')details(this.scene,b,generated.base,height,batches,mats,year,this.meshes,!!adapted||!!lowAdapted);
+        if(stage!=='construction'){
+          details(this.scene,b,generated.base,height,batches,mats,year,this.meshes,!!adapted||!!lowAdapted);
+          const tower=towerDetailAt(b,year);
+          if(!adapted&&!lowAdapted&&tower?.basis&&tower.loggias)this.authoredTowers.push({id:b.id,basis:tower.basis,floors:b.floors.value,loggiaEdges:[...tower.loggias.edges],bays:tower.loggias.bays});
+        }
       }
       const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
       const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;
@@ -212,7 +217,7 @@ export class World {
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);
-    this.meshes=[];this.materials=[];this.importedBuildings=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
+    this.meshes=[];this.materials=[];this.importedBuildings=[];this.authoredTowers=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
   }
   dispose(){this.disposeGeometry();}
 }
