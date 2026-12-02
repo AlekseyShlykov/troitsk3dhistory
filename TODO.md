@@ -1,5 +1,12 @@
 # Work queue
 
+## Low-rise model applicability — 2026-12-02
+
+- [x] Audit all33 nominal3/4/5-floor records; distinguish2 already bound panel houses,3 brick residential houses,14 other low buildings and14 procedural floor fallbacks. Re-read available operator records; preserve source/access/series limits in reports/low-panel-eligibility.csv/json and tower_low_panel_integration.md.
+- [x] Confirm supplied soviet_panel_building.glb is five-floor/two-entry; there are no separate supplied3/4-floor derivatives. Keep current2025 Sportivnaya7/9 bindings and unchanged runtime data.
+- [ ] Rebuild Central10,Central12A,Yubileynaya4 as their own brick variants after address-specific window/balcony/roof comparison; do not transfer the panel shell merely because floor counts match.
+- [ ] Establish real heights/uses at the14 procedural-five-floor records before assigning assets. No positive3/4-floor residential panel match established in the current152-building scope; any future derivative needs genuine row removal/reconstruction and address evidence.
+
 ## Seven sixteen-storey towers —2026-12-02
 
 - [x] Confirm October4 authored basis at Sirenevy15/10/5/3 and Central28/20/22; add runtime diagnostics distinct from imported slab GLBs.

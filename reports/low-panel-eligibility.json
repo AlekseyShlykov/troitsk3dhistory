@@ -1,0 +1,752 @@
+{
+  "date": "2026-12-02",
+  "scope": "All33 current runtime records with nominal3/4/5 floors, including14 procedural five-floor fallbacks. Not a citywide building survey.",
+  "worldSha256": "4ad6e3a1752e95fdbbb52deaf11e4d21dbe58fa1cc9e61f009118783053bbc06",
+  "asset": {
+    "file": "soviet_panel_building.glb",
+    "sourceSha256": "67f79fdf3c3a482ef635aa260fd9ea278c05f5abcee8f7aa017fdfed72c41877",
+    "author": "input_render.png",
+    "license": "CC BY4.0",
+    "sourceUrl": "https://sketchfab.com/3d-models/soviet-panel-building-54501c691e25441ca2894f3c15227a1b",
+    "floors": 5,
+    "sourceSections": 2,
+    "normalizedPreparedDimensions": [
+      50,
+      15,
+      12
+    ],
+    "dimensionNote": "Prepared model units; not surveyed dimensions of any local house.",
+    "currentLoaderAcceptsFloors": [
+      5
+    ],
+    "threeFourFloorAdaptation": "Requires removal/rebuilding of floor rows, roofs, windows, staircase bays and UVs. Vertical squash leaves five rows and is not acceptable.",
+    "otherSuppliedAsset": "ii-57.glb is the separate twelve-storey slab analogue, not a3/4-floor asset."
+  },
+  "summary": {
+    "count": 33,
+    "nominalFloors": {
+      "3": 9,
+      "5": 20,
+      "4": 4
+    },
+    "decisions": {
+      "not-residential-type": 14,
+      "different-brick-type": 3,
+      "procedural-height-not-a-candidate": 14,
+      "existing-adapted-analogue": 2
+    }
+  },
+  "freshPrimaryChecks": [
+    {
+      "url": "https://ooo-tallion.ru/gis/houses/details/58852",
+      "address": "Спортивная улица, 7",
+      "facts": {
+        "floors": 5,
+        "entrances": 4,
+        "reportedProjectMaterial": "Панельный"
+      },
+      "status": "Read via web tool; exact series absent."
+    },
+    {
+      "url": "https://ooo-tallion.ru/gis/houses/details/58861",
+      "address": "Спортивная улица, 9",
+      "facts": {
+        "floors": 5,
+        "entrances": 4,
+        "reportedProjectMaterial": "1-515-4/м-37, Панельный"
+      },
+      "status": "Read via web tool. Asset itself does not establish this series."
+    },
+    {
+      "url": "https://ooo-tallion.ru/gis/houses/details/58827",
+      "address": "Юбилейная улица, 4",
+      "facts": {
+        "floors": 5,
+        "entrances": 6,
+        "reportedProjectMaterial": "447с-(33-38), Кирпичный"
+      },
+      "status": "Read via web tool."
+    }
+  ],
+  "existingPrimaryLimits": [
+    {
+      "url": "https://ooo-tallion.ru/gis/houses/details/58856",
+      "address": "Центральная улица, 10",
+      "status": "Fresh full open failed; search-index extract agrees with previously read operator record:5 floors,447с-(33-38), brick. Conflicting7/8 entry fields retained elsewhere."
+    },
+    {
+      "url": "https://www.uk-tgs.ru/gis/houses/details/58761",
+      "address": "Центральная улица, 12А",
+      "status": "Fresh primary open failed. Existing reviewed operator record supports5 floors/2 entrances/brick. Fresh secondary domdata/Cian corroborate brick; series unknown, not promoted to a new verified series.",
+      "secondaryUrls": [
+        "https://domdata.ru/dom/8218537",
+        "https://www.cian.ru/dom/moskva-troick-ulica-centralnaya-dom-12a-1769455/"
+      ]
+    }
+  ],
+  "outsideCurrentScope": [
+    {
+      "address": "Спортивная улица, 8",
+      "url": "https://ooo-tallion.ru/gis/houses/details/58854",
+      "facts": {
+        "floors": 4,
+        "entrances": 3,
+        "reportedProjectMaterial": "Кирпичный",
+        "reportedRoof": "Скатная"
+      },
+      "limit": "Operator also has a reinforced-concrete outer-wall field and brick cladding; no exact series inferred. Not currently a runtime footprint; not an extra direct panel-shell assignment."
+    }
+  ],
+  "historicalLimits": "Existing low-panel bindings start2025. Completion dates alone do not prove period surface finishes or glazing. Old Sportivnaya1/3/5 must be treated as separate demolished buildings rather than shrinking current2025 redevelopment towers.",
+  "redevelopmentSource": "https://gk-mrs.ru/objects/project.php?id=sportivnaya",
+  "visualScope": "Reinspected existing game captures of Sportivnaya7/9, not a new all-side panorama comparison. No source pixels redistributed.",
+  "runtimeChanged": false,
+  "rows": [
+    {
+      "id": "osm-way-39621940",
+      "address": "Юбилейная улица, 5",
+      "name": "Поликлиника",
+      "kind": "yes",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-44104668",
+      "address": "Центральная улица, 12А",
+      "name": null,
+      "kind": "apartments",
+      "floors": 5,
+      "floorConfidence": "verified",
+      "reportedSeries": null,
+      "osmDesignRef": "1-447С-44",
+      "facade": "brick",
+      "existingAsset": null,
+      "decision": "different-brick-type",
+      "reason": "Five-floor brick residential building. Whole imported panel shell is unsuitable as-is. Reusable components require separately reconstructed walls, windows, balconies and staircase bays.",
+      "evidence": [
+        "operator-passport-58761"
+      ],
+      "sourceUrls": [
+        "https://www.uk-tgs.ru/gis/houses/details/58761"
+      ]
+    },
+    {
+      "id": "osm-way-47450739",
+      "address": "Октябрьский проспект, 3",
+      "name": "Больница РАН",
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "osm"
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/copyright"
+      ]
+    },
+    {
+      "id": "osm-way-138966478",
+      "address": "Физическая улица, 3",
+      "name": "Пожарная часть № 47",
+      "kind": "yes",
+      "floors": 4,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "brick",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-144327014",
+      "address": "Троицктеплоэнерго",
+      "name": "Троицктеплоэнерго",
+      "kind": "industrial",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-161888573",
+      "address": "Физическая улица, 5",
+      "name": null,
+      "kind": "warehouse",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-161888576",
+      "address": "Физическая улица, 5",
+      "name": "Институт Спектроскопии",
+      "kind": "office",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-161888578",
+      "address": "Физическая улица, 5",
+      "name": null,
+      "kind": "warehouse",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-161888581",
+      "address": "Физическая улица, 5",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-503217698",
+      "address": "Троицкий бульвар, 2",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-522931669",
+      "address": "Сиреневый бульвар, 1с1",
+      "name": null,
+      "kind": "yes",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "brick",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "yubileynaya-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-688136384",
+      "address": "Unidentified building",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-694519272",
+      "address": "Unidentified building",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-696951549",
+      "address": "Unidentified building",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-1066977044",
+      "address": "улица Академика Черенкова, 4",
+      "name": "Подстанция скорой помощи №55",
+      "kind": "yes",
+      "floors": 3,
+      "floorConfidence": "verified",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "ambulance-2018-report",
+        "ambulance-history-2018",
+        "ambulance-photo-2024"
+      ],
+      "sourceUrls": [
+        "https://www.m24.ru/news/29062018/37117",
+        "https://www.mos03.ru/history/",
+        "https://yandex.com.tr/maps/org/ambulance_and_emergency_medical_care_station_named_after_a_s_puchkov_branch_55/228190706973/gallery/?photos%5Bbusiness%5D=228190706973&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A14033308_2a000001910da6f74ac8fc5f829a22f510e8"
+      ]
+    },
+    {
+      "id": "osm-way-1067987564",
+      "address": "Сиреневый бульвар, 1Б",
+      "name": null,
+      "kind": "retail",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "osm"
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/copyright"
+      ]
+    },
+    {
+      "id": "osm-way-1124147859",
+      "address": "Unidentified building",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-1251989321",
+      "address": "Unidentified building",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-1253353043",
+      "address": "улица Академика Черенкова, 6с2",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-1265837301",
+      "address": "Октябрьский проспект, 1",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-way-1283272815",
+      "address": "улица Академика Черенкова, 8",
+      "name": null,
+      "kind": "yes",
+      "floors": 5,
+      "floorConfidence": "procedural",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "procedural-height-not-a-candidate",
+      "reason": "Five floors is a generator fallback, not an observed storey count. Establish real use/height first; no basis to assign a residential panel shell.",
+      "evidence": [],
+      "sourceUrls": []
+    },
+    {
+      "id": "osm-relation-2611805",
+      "address": "Октябрьский проспект, 6",
+      "name": "Гимназия города Троицка",
+      "kind": "school",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "october-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.292244%2C55.471201&panorama%5Bdirection%5D=20%2C15&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-27950159",
+      "address": "Юбилейная улица, 3",
+      "name": "Администрация города Троицка",
+      "kind": "yes",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-46597334",
+      "address": "Октябрьский проспект, 5",
+      "name": "Детская поликлиника",
+      "kind": "yes",
+      "floors": 4,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "osm"
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/copyright"
+      ]
+    },
+    {
+      "id": "osm-way-138973020",
+      "address": "Октябрьский проспект, 12",
+      "name": "Школа искусств им. Глинки",
+      "kind": "yes",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "expansion-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=15%2C10&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-40478057",
+      "address": "Юбилейная улица, 4",
+      "name": null,
+      "kind": "apartments",
+      "floors": 5,
+      "floorConfidence": "verified",
+      "reportedSeries": "447с-(33-38), Кирпичный",
+      "osmDesignRef": "1-447С-38",
+      "facade": "brick",
+      "existingAsset": null,
+      "decision": "different-brick-type",
+      "reason": "Five-floor brick residential building. Whole imported panel shell is unsuitable as-is. Reusable components require separately reconstructed walls, windows, balconies and staircase bays.",
+      "evidence": [
+        "operator-passport-58827",
+        "yubileynaya-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://ooo-tallion.ru/gis/houses/details/58827",
+        "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-44104634",
+      "address": "Школьная улица, 10А",
+      "name": "Лицей города Троицка",
+      "kind": "school",
+      "floors": 4,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "yubileynaya-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-44104661",
+      "address": "Спортивная улица, 7",
+      "name": null,
+      "kind": "apartments",
+      "floors": 5,
+      "floorConfidence": "verified",
+      "reportedSeries": "Панельный",
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": {
+        "id": "input-render-low-panel",
+        "from": 2025,
+        "sections": 4,
+        "corners": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "stairFractions": [
+          0.0612054,
+          0.3198215,
+          0.5918574,
+          0.8440761
+        ],
+        "tint": "#e7d4a9"
+      },
+      "decision": "existing-adapted-analogue",
+      "reason": "Panel residential type and five floors supported by operator. Already adapted in2025; exact local series/window/balcony layout not established by the generic asset.",
+      "evidence": [
+        "operator-passport-58852"
+      ],
+      "sourceUrls": [
+        "https://ooo-tallion.ru/gis/houses/details/58852"
+      ]
+    },
+    {
+      "id": "osm-way-44104663",
+      "address": "Центральная улица, 10",
+      "name": null,
+      "kind": "apartments",
+      "floors": 5,
+      "floorConfidence": "verified",
+      "reportedSeries": "447с-(33-38), Кирпичный",
+      "osmDesignRef": "1-447С-39",
+      "facade": "brick",
+      "existingAsset": null,
+      "decision": "different-brick-type",
+      "reason": "Five-floor brick residential building. Whole imported panel shell is unsuitable as-is. Reusable components require separately reconstructed walls, windows, balconies and staircase bays.",
+      "evidence": [
+        "operator-passport-58856",
+        "yubileynaya-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://ooo-tallion.ru/gis/houses/details/58856",
+        "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-44104669",
+      "address": "Центральная улица, 12",
+      "name": null,
+      "kind": "supermarket",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "yubileynaya-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "osm-way-44104674",
+      "address": "Спортивная улица, 9",
+      "name": null,
+      "kind": "apartments",
+      "floors": 5,
+      "floorConfidence": "verified",
+      "reportedSeries": "1-515-4/м-37, Панельный",
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": {
+        "id": "input-render-low-panel",
+        "from": 2025,
+        "sections": 4,
+        "corners": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "stairFractions": [
+          0.1215083,
+          0.3627164,
+          0.646916,
+          0.9044667
+        ],
+        "tint": "#e7d4a9"
+      },
+      "decision": "existing-adapted-analogue",
+      "reason": "Panel residential type and five floors supported by operator. Already adapted in2025; exact local series/window/balcony layout not established by the generic asset.",
+      "evidence": [
+        "operator-passport-58861"
+      ],
+      "sourceUrls": [
+        "https://ooo-tallion.ru/gis/houses/details/58861"
+      ]
+    },
+    {
+      "id": "osm-way-44104678",
+      "address": "Школьная улица, 10 · бывшая школа №1",
+      "name": "Бывшая школа №1",
+      "kind": "school",
+      "floors": 3,
+      "floorConfidence": "inferred",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "panel",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "yubileynaya-panorama-2025"
+      ],
+      "sourceUrls": [
+        "https://yandex.ru/maps/20674/troitsk/?panorama%5Bpoint%5D=37.297296%2C55.468528&panorama%5Bdirection%5D=260%2C6&panorama%5Bfull%5D=true"
+      ]
+    },
+    {
+      "id": "reference-clinic-october5a-construction",
+      "address": "Октябрьский проспект, 5А · строительство",
+      "name": "Строительство взрослой поликлиники",
+      "kind": "hospital",
+      "floors": 4,
+      "floorConfidence": "verified",
+      "reportedSeries": null,
+      "osmDesignRef": null,
+      "facade": "brick",
+      "existingAsset": null,
+      "decision": "not-residential-type",
+      "reason": "Current evidence identifies civic/commercial/service/school use, not a matching residential panel facade. Similar floor count alone does not establish a fit.",
+      "evidence": [
+        "clinic-builder-2026"
+      ],
+      "sourceUrls": [
+        "https://gcsu-555.ru/ru/novosti/gk-su-555-postroila-polikliniku-v-troitske/"
+      ]
+    }
+  ]
+}
