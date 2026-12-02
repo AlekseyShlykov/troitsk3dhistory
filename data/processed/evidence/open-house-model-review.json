@@ -56,11 +56,153 @@
       "url": "https://embed-3dwarehouse-classic.sketchup.com/model/b6fe534ba0e5d4aec51e3c7624eda29a/",
       "status": "not imported",
       "review": "Description identifies II57A; license and redistribution terms not reviewed."
+    },
+    {
+      "id": "steam-2626310476",
+      "title": "K7/16 Building Series",
+      "author": "arthaix",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2626310476",
+      "authorUrl": "https://steamcommunity.com/id/arthaix/",
+      "published": "2021-10-12",
+      "listedSize": "5.927 MB",
+      "license": null,
+      "status": "not imported: external-game redistribution permission not established",
+      "review": "Primary workshop description explicitly identifies a16-storey K7/16 house. Readable via native curl2026-12-02. Description and public author profile provide no explicit open license or permission for redistribution outside Cities: Skylines. No binary acquired; exact geometric fidelity not assessed from a model file.",
+      "nextStep": "Obtain author permission covering modification, web-game use and public GitHub distribution plus a mesh/textures export; then inspect and adapt separately for10/12. Public profile lists contact@arthaix.com; no message sent."
+    },
+    {
+      "id": "05229ac1d1f94e6c8cacaad91110c602",
+      "title": "LOW POLY - SOVIET APARTMENT BUILDING 8K",
+      "author": "Colin.Greenall",
+      "url": "https://sketchfab.com/3d-models/05229ac1d1f94e6c8cacaad91110c602",
+      "license": "CC BY4.0",
+      "isDownloadable": true,
+      "status": "rejected: different building geometry",
+      "review": "Preview is a plain slab block without the two opposing balcony facades of the requested tower. Stretching it would not reproduce these addresses. Description also references textures.com; texture redistribution not reviewed. No binary acquired."
+    },
+    {
+      "id": "f8aab947ecee49f98f813399d2ad06fd",
+      "title": "Soviet Skyscraper – 3D Model",
+      "author": "dimmeyster",
+      "url": "https://sketchfab.com/3d-models/f8aab947ecee49f98f813399d2ad06fd",
+      "license": "API: CC BY4.0; description: personal use only/no redistribution",
+      "status": "rejected: contradictory rights and unsupported geometry",
+      "review": "Description calls this an AI-generated untextured STL and prohibits redistribution. Not an evidenced K7/16 replica; no binary acquired."
     }
   ],
-  "searchLimits": "Exact public Sketchfab searches K7/16 and К7/16 with downloadable=true returned zero results; II57 and II57A returned zero, and II-57 returned the sole relevant Motoonoff candidate. This is not a claim that no suitable models exist globally. Flatinfo browser access confirmed SmartCaptcha; no bypass.",
+  "searchLimits": "Exact public downloadable Sketchfab K7/16 and К7/16 searches returned zero results. Broader first-page searches and web results yielded a series-matched Steam asset without established external redistribution permission, a geometrically different CC BY block, and a model with contradictory rights. Search is not globally exhaustive. No10/12 replacement claimed.",
   "pending": [
     "Match each address elevation and balcony enclosure to readable2025 references/measurements.",
     "Find a suitable openly licensed К7/16 building asset."
-  ]
+  ],
+  "k716SearchAudit": {
+    "reviewed": "2026-12-02",
+    "searches": [
+      {
+        "query": "K7",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=K7&count=24&downloadable=true",
+        "returnedResults": 24,
+        "hasNextPage": true,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "K7/16",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=K7%2F16&count=24&downloadable=true",
+        "returnedResults": 0,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "К7/16",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=%D0%9A7%2F16&count=24&downloadable=true",
+        "returnedResults": 0,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "K8/16",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=K8%2F16&count=24&downloadable=true",
+        "returnedResults": 1,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "II-68",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=II-68&count=24&downloadable=true",
+        "returnedResults": 7,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "soviet 16",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=soviet+16&count=24&downloadable=true",
+        "returnedResults": 24,
+        "hasNextPage": true,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "soviet tower",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=soviet+tower&count=24&downloadable=true",
+        "returnedResults": 24,
+        "hasNextPage": true,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "II68",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=II68&count=24&downloadable=true",
+        "returnedResults": 0,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "ii68 house",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=ii68+house&count=24&downloadable=true",
+        "returnedResults": 0,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "soviet highrise",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=soviet+highrise&count=24&downloadable=true",
+        "returnedResults": 1,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "russian tower apartment",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=russian+tower+apartment&count=24&downloadable=true",
+        "returnedResults": 1,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "К7 16",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=%D0%9A7+16&count=24&downloadable=true",
+        "returnedResults": 0,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "К8 16",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=%D0%9A8+16&count=24&downloadable=true",
+        "returnedResults": 0,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      },
+      {
+        "query": "Troitsk",
+        "url": "https://api.sketchfab.com/v3/search?type=models&q=Troitsk&count=24&downloadable=true",
+        "returnedResults": 9,
+        "hasNextPage": false,
+        "scope": "First page only; no global-exhaustiveness claim"
+      }
+    ],
+    "retainedRawSearchIndices": [
+      1,
+      2
+    ],
+    "excludedFalsePositive": "Sketchfab365afef34a7e42d5827fa8bb0a3f2138 K7 bymanilov.ap depicts the Kalinin aircraft, not a residential building.",
+    "runtimeChanges": false,
+    "replacementComplete": false
+  }
 }

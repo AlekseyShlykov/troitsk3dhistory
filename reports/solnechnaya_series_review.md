@@ -16,7 +16,7 @@ Reviewed 2026-12-02. These are provisional address-level series attributions, no
 
 The forum evidence was readable in indexed text; direct access returned a 139-byte HTTP 403 response. A community forum is secondary evidence and does not establish an as-built series. No primary technical passport was reviewed. Flatinfo direct access presented SmartCaptcha; no successful series-map review is claimed and no bypass was attempted. House 10's [Flatinfo rental link](https://flatinfo.ru/arenda.asp?house=99357) supplies a house identifier, not independently verified series evidence here.
 
-К7/16 is distinct from II-68 and unrelated to the five-storey K-7. The [author explanation](https://pandastreet.ru/articles/about-around/9-panelnye-mnogoetazhki-serii-k7-16.html) and [series forum topic](https://www.zdanija.ru/forum/topic-12447.html) remain follow-up leads; this review does not claim their contents were inspected. Seek an address-specific technical passport or architectural archive to resolve the tower conflict and house 2 modification.
+К7/16 is distinct from II-68 and unrelated to the five-storey K-7. The [author explanation](https://pandastreet.ru/articles/about-around/9-panelnye-mnogoetazhki-serii-k7-16.html) and [series forum topic](https://www.zdanija.ru/forum/topic-12447.html) were subsequently read during the tower-model search; neither resolves the address-specific technical-passport conflict. See [tower model review](k716_model_review.md). Seek an address-specific technical passport or architectural archive to resolve the tower conflict and house 2 modification.
 
 Source records preserve URLs and access limits in `data/processed/evidence/sources.json`. No source imagery or third-party models are included by this series-metadata checkpoint.
 
