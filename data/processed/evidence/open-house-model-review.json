@@ -1,0 +1,62 @@
+{
+  "reviewed": "2026-12-02",
+  "status": "partial: series metadata applied; initial model search and rights review complete; actual third-party building assets pending",
+  "thirdPartyBuildingBinariesImported": 0,
+  "rawMetadataManifest": "data/raw/models/manifest.json",
+  "models": [
+    {
+      "id": "f05c7cf6e11247eeb4809880a93426e6",
+      "title": "II-57",
+      "author": "Alexander Motoonoff (@motoonoff)",
+      "url": "https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6",
+      "apiUrl": "https://api.sketchfab.com/v3/models/f05c7cf6e11247eeb4809880a93426e6",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "isDownloadable": true,
+      "triangles": 6639,
+      "status": "candidate only; not imported or used",
+      "downloadAccess": "Official /download endpoint returned HTTP 401 unauthenticated; no bypass attempted.",
+      "visualReview": "Root reviewed preview: three-section slab with 3 doors and repeated windows. Generic II-57 title does not verify exact А/12 variant, rear facade/balcony pattern or metric alignment.",
+      "pending": "Official downloaded archive, license/archive inspection and address-specific geometry comparison."
+    },
+    {
+      "id": "steam-2565605145",
+      "title": "II-57-A/12",
+      "author": "arthaix",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2565605145",
+      "status": "not imported",
+      "review": "Description viewed via curl explicitly identifies panel II-57-A/12, glazed/open balconies and Troitsk. No explicit permission/license for external-game redistribution established."
+    },
+    {
+      "id": "b3b139c81d1a494bae67a72c6353f247",
+      "title": "Kharkiv concrete panel housing Series II-57",
+      "author": "yngarch",
+      "url": "https://sketchfab.com/3d-models/kharkiv-concrete-panel-housing-series-ii-57-b3b139c81d1a494bae67a72c6353f247",
+      "isDownloadable": false,
+      "license": null,
+      "status": "not imported",
+      "review": "Official search metadata supplies no open license. Competition brief is a nine-floor Kharkiv model; not suitable evidence for Troitsk twelve-floor buildings."
+    },
+    {
+      "id": "3e6229c74ea0402ca7165978ade5b19e",
+      "title": "Soviet houses 515/II68/II18",
+      "author": "Tim Samedov (@citizensnip)",
+      "url": "https://sketchfab.com/3d-models/soviet-houses-515-ii-68-ii-18-3e6229c74ea0402ca7165978ade5b19e",
+      "status": "not imported",
+      "review": "Page says Buy Royalty Free; open license not verified. II-68 does not match preferred К7/16 tower attribution."
+    },
+    {
+      "id": "b6fe534ba0e5d4aec51e3c7624eda29a",
+      "title": "Kirovogradskaya 28k1",
+      "author": "SoXiE",
+      "url": "https://embed-3dwarehouse-classic.sketchup.com/model/b6fe534ba0e5d4aec51e3c7624eda29a/",
+      "status": "not imported",
+      "review": "Description identifies II57A; license and redistribution terms not reviewed."
+    }
+  ],
+  "searchLimits": "Exact public Sketchfab searches K7/16 and К7/16 with downloadable=true returned zero results; II57 and II57A returned zero, and II-57 returned the sole relevant Motoonoff candidate. This is not a claim that no suitable models exist globally. Flatinfo browser access confirmed SmartCaptcha; no bypass.",
+  "pending": [
+    "Acquire official CC BY archive and inspect geometry/contained rights before integration.",
+    "Find a suitable openly licensed К7/16 building asset."
+  ]
+}

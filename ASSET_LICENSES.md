@@ -94,3 +94,7 @@ PT Sans Regular, Bold, Italic and Bold Italic by ParaType, ©2009–2010 ParaTyp
 ## PastVu historical comparison
 
 Public map metadata and links only; photographs remain at PastVu with their respective authors/archives. No PastVu image pixels are distributed. Discovery index is not a set of verified observations; see reports/pastvu_review.md and data/processed/evidence/pastvu-review.json for individually viewed cards and date uncertainty.
+
+## Building-model candidates (not bundled)
+
+[II-57](https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6) by **Alexander Motoonoff (@motoonoff)** is a research candidate. Official Sketchfab API metadata reports [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The model archive was not downloaded: the official download endpoint returned HTTP 401 unauthenticated. **The model file is not bundled or used; zero third-party building binaries were imported.** This candidate notice does not describe an asset in use. Only public model metadata is retained, with a SHA256 manifest under `data/raw/models/`; no preview pixels are included. Exact modification, facade pattern and metric fit remain unverified. Other candidates and their rights/access limits are documented in [the review](reports/open_house_models_review.md) and `data/processed/evidence/open-house-model-review.json`.

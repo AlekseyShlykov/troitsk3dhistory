@@ -31,3 +31,5 @@ npm run dev
 Авторский код — **[MIT](LICENSE)**, ©2026 Алексей Шлыков. Внешние данные и материалы сохраняют собственные лицензии: OSM — ODbL, FABDEM — CC BY-NC-SA4.0, PT Sans — OFL1.1. Подробности и атрибуция — [ASSET_LICENSES.md](ASSET_LICENSES.md); MIT не заменяет эти условия.
 
 При использовании кода в своих играх и других проектах сохраняйте имя автора и текст лицензии. Пример указания авторства приведён в [LICENSE](LICENSE).
+
+Кандидат для будущего использования: [II-57](https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6) — Alexander Motoonoff (@motoonoff), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) по официальным метаданным. Файл модели **не включён и не используется**; сторонние модели зданий не импортированы. [Обзор кандидатов и ограничений](reports/open_house_models_review.md).

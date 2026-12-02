@@ -1,5 +1,13 @@
 # Work queue
 
+## Open models for Solnechnaya even side —2026-12-02
+
+- [x] Review address-level series sources for2/4/6/8/10/12/14, record inferred classifications and source conflicts in durable overrides; preserve all non-series geometry and temporal data.
+- [x] Review five external model candidates and record authors/license/access limits; credit Alexander Motoonoff's CC BY4.0 candidate in README/ASSET_LICENSES without claiming an imported asset.
+- [x] Pass105 unit +4 API tests, production build and16 focused browser/atlas checks; verify deterministic generation, series-only changes and unchanged33/45/152 inventories, with a recorded native Chrome performance sample.
+- [ ] Obtain the official II-57 archive from Sketchfab (anonymous download returns401), verify contained rights, exact А/12 variant, floor/window/balcony counts, dimensions and entrance alignment before integration. No third-party building binary has been imported.
+- [ ] Find an openly licensed, obtainable К7/16 model for10/12; do not substitute a generic II-68 or five-storey K-7. Resolve conflicting address-series records using technical passports when available.
+
 ## Completed in the current checkpoint
 
 - [x] Publish GitHub Pages with publish=true after diagnosing the skipped manual run; verify the public2025 game at https://buildtounderstand.dev/troitsk3dhistory/ in Chrome. Build/test/deploy passed in run46284581283; public photo/comment API remains separate and unconfigured.
