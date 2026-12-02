@@ -28,17 +28,19 @@ import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,type SurfaceLayer} from '../environment/surface-layout';
 import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
+import {importedPanel,panelAssetFor,type PanelAssets} from '../buildings/imported-panel';
 
 export class World {
   readonly collision=new CollisionWorld();
   meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
+  importedBuildings:{id:string;sections:number;floors:number;asset:string}[]=[];
   private materials:StandardMaterial[]=[];
   private buildingMeshes=new Map<string,Mesh[]>();
   private originalMaterials=new Map<Mesh,StandardMaterial>();
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private surfaces:GroundStrip[]=[];
   research=false;
-  constructor(readonly scene:Scene,readonly data:WorldData) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
+  constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={}) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
   generate(year:Year,settings:Settings) {
     const start=performance.now();
     this.disposeGeometry();this.year=year;this.collision.colliders=[];
@@ -127,7 +129,8 @@ export class World {
       const appearance=b.appearance&&year>=b.appearance.value.from?b.appearance.value:undefined;
       const tint=appearance?.facadeColor??b.architecture?.value.facadeColor;
       const key=b.facade.value+'-'+hash(b.id)%3+'-'+(b.lowRise?.value.wallColor??tint??'');
-      if(!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,year,b.facade.value,hash(b.id)%3,tint));
+      const adapted=stage==='construction'?undefined:panelAssetFor(b,year,this.panelAssets);
+      if(!adapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,year,b.facade.value,hash(b.id)%3,tint));
       let height=buildingProfile(b).bodyHeight,buildingBase=0;
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
@@ -136,11 +139,12 @@ export class World {
       if(b.kind==='church') {
         church(this.scene,b,mats.church,mats.roof,this.meshes,year);height=b.height.value;
       } else {
-        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
+        if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
+        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,year);
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
-        if(stage!=='construction')details(this.scene,b,generated.base,height,batches,mats,year,this.meshes);
+        if(stage!=='construction')details(this.scene,b,generated.base,height,batches,mats,year,this.meshes,!!adapted);
       }
       const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
       const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;
@@ -205,7 +209,7 @@ export class World {
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);
-    this.meshes=[];this.materials=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
+    this.meshes=[];this.materials=[];this.importedBuildings=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
   }
   dispose(){this.disposeGeometry();}
 }

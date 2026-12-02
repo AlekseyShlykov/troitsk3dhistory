@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-02T14:18:47.472122+00:00",
+  "unitTests": 112,
+  "apiTests": 4,
+  "structuralModelChecks": 6,
+  "build": "passed",
+  "dataRegeneration": "deterministic; raw inputs and manual overrides unchanged",
+  "dataScopeReport": "reports/ii57-data-scope.json",
+  "fullBrowser": {
+    "checks": 45,
+    "success": true,
+    "report": "reports/browser-results.json",
+    "scope": "Initial integration before final visual skirt/shadow refinements; movement/camera/collision/era/resource/atlas regression."
+  },
+  "finalFocusedBrowser": {
+    "checks": 45,
+    "success": true,
+    "report": "reports/imported-panels-results.json",
+    "scope": "Final build: five houses,both elevations,17entrances,period gates,stable resources,credits,404fallback."
+  },
+  "testEnvironment": {
+    "node": "22.18.0",
+    "vitestWorkers": 2
+  },
+  "historicalFidelityComplete": false
+}

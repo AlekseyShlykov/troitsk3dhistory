@@ -1,0 +1,130 @@
+{
+  "sourceSha256": "de377534b238122dffc11f8b0d5383107633e03dd6062881eb7f4d6baa6bec5f",
+  "outputs": [
+    {
+      "file": "public/assets/buildings/ii57/ii57-3sections-12floors.json",
+      "bytes": 1287564,
+      "sha256": "0f2da3ad1713d0ff19196606189e265e08b494a45607d3d13f09b03e06ca8ebb",
+      "stats": [
+        {
+          "material": 0,
+          "sourceTriangles": 12018,
+          "preparedTriangles": 11396,
+          "vertices": 17033,
+          "porchTrianglesClipped": 171,
+          "zeroAreaTrianglesDiscarded": 229
+        },
+        {
+          "material": 1,
+          "sourceTriangles": 1158,
+          "preparedTriangles": 1068,
+          "vertices": 2136,
+          "porchTrianglesClipped": 0,
+          "zeroAreaTrianglesDiscarded": 0
+        },
+        {
+          "material": 2,
+          "sourceTriangles": 294,
+          "preparedTriangles": 294,
+          "vertices": 416,
+          "porchTrianglesClipped": 0,
+          "zeroAreaTrianglesDiscarded": 0
+        }
+      ],
+      "core": {
+        "xMin": -38.5913135,
+        "xMax": 38.5913135,
+        "zMin": -6.7857422,
+        "zMax": 6.1028113
+      },
+      "doors": [
+        {
+          "x": -25.9604371,
+          "normalizedX": 0.16364921520222495
+        },
+        {
+          "x": 0.2372729,
+          "normalizedX": 0.5030741743437497
+        },
+        {
+          "x": 25.4924329,
+          "normalizedX": 0.8302871884244716
+        }
+      ]
+    },
+    {
+      "file": "public/assets/buildings/ii57/ii57-5sections-12floors.json",
+      "bytes": 2233575,
+      "sha256": "b15a7650401e51e33ecd0bb66ea0353198d701e7833a1455e2a830ff4df08f3d",
+      "stats": [
+        {
+          "material": 0,
+          "sourceTriangles": 12018,
+          "preparedTriangles": 19894,
+          "vertices": 29281,
+          "porchTrianglesClipped": 171,
+          "zeroAreaTrianglesDiscarded": 385
+        },
+        {
+          "material": 1,
+          "sourceTriangles": 1158,
+          "preparedTriangles": 1780,
+          "vertices": 3560,
+          "porchTrianglesClipped": 0,
+          "zeroAreaTrianglesDiscarded": 0
+        },
+        {
+          "material": 2,
+          "sourceTriangles": 294,
+          "preparedTriangles": 538,
+          "vertices": 720,
+          "porchTrianglesClipped": 0,
+          "zeroAreaTrianglesDiscarded": 0
+        }
+      ],
+      "core": {
+        "xMin": -64.3177246,
+        "xMax": 64.3177246,
+        "zMin": -6.7857422,
+        "zMax": 6.1028113
+      },
+      "doors": [
+        {
+          "x": -51.6868483,
+          "normalizedX": 0.0981912560249676
+        },
+        {
+          "x": -25.4891383,
+          "normalizedX": 0.3018498132819932
+        },
+        {
+          "x": -0.2339721,
+          "normalizedX": 0.4981811229195879
+        },
+        {
+          "x": 25.963684,
+          "normalizedX": 0.7018392608107791
+        },
+        {
+          "x": 51.218844,
+          "normalizedX": 0.8981705221651242
+        }
+      ]
+    }
+  ],
+  "algorithm": [
+    "Ignore all source nodes, use untransformed POSITION/NORMAL accessor geometry.",
+    "Clip every triangle against Z<=1492.857142857 and Z>=1771.428571429; translate upper geometry down278.571428571sourceunits, retaining roof. Interpolate and renormalize normals.",
+    "Remove entrance projections only in the three measured entrance X boxes, below300sourceunits and beyond front core Y610.2811; clip triangles on that plane. Preserve all other lower facade/balcony geometry.",
+    "For five sections clip central module X[-2571.372802734,1.268310547]; append its reflection about right seam and its translation by2modulelengths. Shift original right section by2modulelengths. Reflection alternates asymmetric seam profiles; reverse triangle winding.",
+    "Remap source(X,Y,Z) to output(X,Z,Y)*.01, recenter longitudinally; reverse winding for axis swap. Weld exact rounded position+normal pairs,7decimalplaces; discard numerically zero-area triangles."
+  ],
+  "limitations": [
+    "Source dimensions and core envelope are inferred, not a metric survey or an address-specific match.",
+    "No textures added. Glass UVs normalize each connected pane using its longest horizontal chord and vertical extent; original wall cutouts/frames retained. Material slots preserved.",
+    "Core transverse envelope approximates primary walls; original sections include small angular/asymmetric facade offsets.",
+    "No capping surfaces added at clipping planes: matching storey/module interfaces join surface geometry. Source model itself is not asserted watertight.",
+    "Source13windowrows become12; floor count is a measured derivative correction, not proof of original asset variant.",
+    "Source archive is preserved byte-for-byte; root ii-57.glb remains untouched."
+  ]
+}

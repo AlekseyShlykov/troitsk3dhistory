@@ -68,6 +68,7 @@ export interface Building {
   civic?:Attribute<CivicSpec>;
   towerDetail?:Attribute<TowerDetail>;
   panelDetail?:Attribute<PanelDetail>;
+  modelAsset?:Attribute<{id:'motoonoff-ii57';from:2025;sections:3|5}>;
   /** Dated full-height frame; slab/column metrics are separately inferred. */
   constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
   churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;

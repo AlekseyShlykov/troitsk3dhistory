@@ -25,7 +25,7 @@ try {
   page.on('console',m=>{if(m.type()==='error')results.errors.push(m.text().slice(0,500));});
   const started=performance.now();
   await page.goto(base,{waitUntil:'load'});
-  await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30,null,{timeout:45000});await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
+  await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30,null,{timeout:Number(process.env.QA_READY_TIMEOUT??45000)});await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());
   results.initialReadyMs=performance.now()-started;
   const state=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
   const teleport=p=>page.evaluate(p=>window.__SOLNECHNAYA__.teleport(p),p);
@@ -55,7 +55,12 @@ try {
   check('Forward movement with D stays at walking speed',s.speed>4.35&&s.speed<4.65);
   check('D turns player and camera together, preserving rear view',Math.abs(s.heading-s.camera.yaw)<.001&&s.camera.yaw>data.meta.heading+.9);
   await page.keyboard.up('w');await page.keyboard.up('d');await page.waitForTimeout(400);
-  const stationary=await state();await page.keyboard.down('a');await page.waitForTimeout(700);await page.keyboard.up('a');s=await state();
+  await page.waitForFunction(()=>window.__SOLNECHNAYA__.state().speed<.01,null,{timeout:5000});
+  const stationary=await state();await page.keyboard.down('a');
+  // Simulation time is capped per frame. Wait for the turn itself on loaded
+  // integrated GPUs instead of assuming 700 wall milliseconds equal 700ms.
+  await page.waitForFunction(yaw=>window.__SOLNECHNAYA__.state().camera.yaw<yaw-1,stationary.camera.yaw,{timeout:5000});
+  await page.keyboard.up('a');s=await state();
   check('A turns on the spot with the camera behind the character',Math.hypot(s.position[0]-stationary.position[0],s.position[1]-stationary.position[1])<.03&&s.camera.yaw<stationary.camera.yaw-.9&&Math.abs(s.heading-s.camera.yaw)<.001);
   await page.locator('#help-toggle').click();await page.locator('#run-toggle').click();await page.locator('#help-dialog [data-close]').click();await page.keyboard.down('w');await page.waitForTimeout(800);s=await state();
   check('Run toggle in controls works without holding Shift',s.runToggled&&s.speed>6.8);await page.keyboard.up('w');await page.locator('#help-toggle').click();await page.locator('#run-toggle').click();await page.locator('#help-dialog [data-close]').click();await page.waitForTimeout(400);

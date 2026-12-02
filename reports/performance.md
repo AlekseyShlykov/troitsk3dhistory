@@ -175,3 +175,9 @@ Modern inventory increases by 40,292 triangles (about 0.92%) for the additional 
 | 2025 / hospital | 152 | 26.1 | 4411469 |
 
 27 browser checks pass: scene inventories/collision exclusions, retained dated landmarks, unchanged contemporary presence and research-atlas parity. No runtime errors. Current historical inventories33/45;2025 remains152. Raw record: chronology-results.json; evidence/coverage limits: historical_buildings_review.md.
+
+## II-57 imported-shell checkpoint —2026-12-02
+
+Final native Chrome158.0.8127.89,macOS,1440×900; Intel i5-8259U/8GiB/IrisPlus655,ANGLE Metal; medium,shadows enabled,vegetation.6. Ten standing views (both elevations of2/4/6/8/14),1.8s settling +3s sample: **25.9–33.8 wall FPS**. Initial ready10646ms,world generation8285ms;4,372,925inventory triangles. One QA browser; user IDE/browser remained open. No uniform performance improvement or worst-case riding guarantee is claimed; original procedural facade textures are skipped when the supplied shell is active.
+
+Full45-check regression passed before the final foundation/shadow refinements; final45-check focused run covers both facades,17 entrances,epochs,stable resources,author credits and network fallback. Earlier contended attempts timed out; final test environment/individual views/errors are retained in reports/imported-panels-results.json and browser-results.json.

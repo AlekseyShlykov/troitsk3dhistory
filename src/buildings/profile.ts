@@ -1,5 +1,12 @@
 import type { Building,Point,Year } from '../world/types';
-import {outwardNormal} from '../world/math';
+import {outwardNormal,originalTerrainHeight,terrainHeight} from '../world/math';
+
+/** Shared finished-floor datum for procedural and adapted building shells. */
+export function buildingDatum(b:Building){
+  const heights=b.footprint.map(p=>originalTerrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
+  return {base:(heights[Math.floor((n-1)/2)]+heights[Math.floor(n/2)])/2-.05,
+    bottom:Math.min(heights[0],...b.footprint.map(p=>terrainHeight(...p)))-.4};
+}
 
 /** Floor-to-floor heights include slabs; they are not clear ceiling heights. */
 export function buildingProfile(b:Building) {

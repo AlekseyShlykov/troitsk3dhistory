@@ -1,0 +1,26 @@
+II-57 — Alexander Motoonoff (@motoonoff)
+Source: https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6
+Author: https://sketchfab.com/motoonoff
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Original GLB supplied by the project owner, 2026-12-02.
+SHA256: de377534b238122dffc11f8b0d5383107633e03dd6062881eb7f4d6baa6bec5f
+Unmodified source: assets/buildings/ii57/source.glb in the repository.
+
+Adaptation by Aleksey Shlykov / Troitsk: A Journey Through Time project:
+removed one repeated storey (13 source window rows -> 12); removed source
+entrance projections; made 3- and 5-section derivatives by clipping and
+alternating mirrored modules; removed source node offset/rotation;
+remapped axes, recentered and inferred metric scale; added glass UVs;
+adapted to mapped footprints, existing floor profiles and staircase bays;
+replaced source porches with address-specific entrances; extended the foundation
+below the shell datum to close gaps at sloping terrain; replaced plain
+materials with original authored concrete/window/roof surfaces.
+
+Derivatives: ii57-3sections-12floors.json, ii57-5sections-12floors.json.
+Adapted geometry retains CC BY 4.0. Original code is separately MIT.
+Used only in the 2025 interpretation of Solnechnaya 2,4,6,8,14.
+Exact address-specific dimensions, balcony enclosures, hidden surfaces and
+historic finishes are not established by this generic series model.
+No author endorsement of this project is implied.

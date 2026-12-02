@@ -1,0 +1,701 @@
+{
+  "sourceFile": "ii-57.glb",
+  "bytes": 675176,
+  "sha256": "de377534b238122dffc11f8b0d5383107633e03dd6062881eb7f4d6baa6bec5f",
+  "glbVersion": 2,
+  "declaredLength": 675176,
+  "chunks": [
+    {
+      "type": "0x4e4f534a",
+      "bytes": 3796,
+      "sha256": "2cc667d65973084c45ed8270ac1e61ee43211cbbe2bd82f85ebc78792c08b87c"
+    },
+    {
+      "type": "0x4e4942",
+      "bytes": 671352,
+      "sha256": "8d0f875f401b747fd36bd95eb1e238ba2f2671fbb0c5da848a109231aee263b0"
+    }
+  ],
+  "asset": {
+    "extras": {
+      "author": "Alexander Motoonoff (https://sketchfab.com/motoonoff)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6",
+      "title": "II-57"
+    },
+    "generator": "Sketchfab-12.66.0",
+    "version": "2.0"
+  },
+  "extras": null,
+  "extensionsUsed": [],
+  "extensionsRequired": [],
+  "externalResources": [],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Sketchfab_model"
+    },
+    {
+      "children": [
+        2
+      ],
+      "matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "9b7118cf526e401e883ca788da88ad0a.fbx"
+    },
+    {
+      "children": [
+        3
+      ],
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4
+      ],
+      "matrix": [
+        0.25356329139611955,
+        1.6653345369377348e-16,
+        -0.9673187981510372,
+        0.0,
+        -0.9673187981510372,
+        0.0,
+        -0.2535632913961197,
+        0.0,
+        5.551115123125783e-17,
+        1.0000000000000002,
+        0.0,
+        0.0,
+        10829.42578125,
+        0.0,
+        -7792.66162109375,
+        1.0
+      ],
+      "name": "Line003"
+    },
+    {
+      "children": [
+        5,
+        6,
+        7
+      ],
+      "matrix": [
+        0.9999852180449096,
+        -0.005437250378149158,
+        0.0,
+        0.0,
+        0.005437250378149158,
+        0.9999852180449096,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.25634765625,
+        2.282616376876831,
+        0.0,
+        1.0
+      ],
+      "name": "Object_4"
+    },
+    {
+      "mesh": 0,
+      "name": "Line003_Material #11504_0"
+    },
+    {
+      "mesh": 1,
+      "name": "Line003_Material #11503_0"
+    },
+    {
+      "mesh": 2,
+      "name": "Line003_02 - Default_0"
+    }
+  ],
+  "worldTransforms": [
+    {
+      "node": 0,
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "node": 1,
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        -2.220446049250313e-16,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "node": 2,
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0,
+        -2.220446049250313e-16,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "node": 3,
+      "worldMatrix": [
+        0.25356329139611955,
+        3.8132137406577663e-16,
+        -0.9673187981510372,
+        0.0,
+        -0.9673187981510372,
+        5.630236086154199e-17,
+        -0.2535632913961197,
+        0.0,
+        5.551115123125783e-17,
+        1.0000000000000002,
+        2.2204460492503136e-16,
+        0.0,
+        10829.42578125,
+        1.7303184709702157e-12,
+        -7792.66162109375,
+        1.0
+      ]
+    },
+    {
+      "node": 4,
+      "worldMatrix": [
+        0.25881909773597106,
+        3.810096073574651e-16,
+        -0.9659258121859765,
+        0.0,
+        -0.9659258121859765,
+        5.837486838790775e-17,
+        -0.2588190977359712,
+        0.0,
+        5.551115123125783e-17,
+        1.0000000000000002,
+        2.2204460492503136e-16,
+        0.0,
+        10826.899199872823,
+        1.7299679154465896e-12,
+        -7792.025120110362,
+        1.0
+      ]
+    },
+    {
+      "node": 5,
+      "worldMatrix": [
+        0.25881909773597106,
+        3.810096073574651e-16,
+        -0.9659258121859765,
+        0.0,
+        -0.9659258121859765,
+        5.837486838790775e-17,
+        -0.2588190977359712,
+        0.0,
+        5.551115123125783e-17,
+        1.0000000000000002,
+        2.2204460492503136e-16,
+        0.0,
+        10826.899199872823,
+        1.7299679154465896e-12,
+        -7792.025120110362,
+        1.0
+      ]
+    },
+    {
+      "node": 6,
+      "worldMatrix": [
+        0.25881909773597106,
+        3.810096073574651e-16,
+        -0.9659258121859765,
+        0.0,
+        -0.9659258121859765,
+        5.837486838790775e-17,
+        -0.2588190977359712,
+        0.0,
+        5.551115123125783e-17,
+        1.0000000000000002,
+        2.2204460492503136e-16,
+        0.0,
+        10826.899199872823,
+        1.7299679154465896e-12,
+        -7792.025120110362,
+        1.0
+      ]
+    },
+    {
+      "node": 7,
+      "worldMatrix": [
+        0.25881909773597106,
+        3.810096073574651e-16,
+        -0.9659258121859765,
+        0.0,
+        -0.9659258121859765,
+        5.837486838790775e-17,
+        -0.2588190977359712,
+        0.0,
+        5.551115123125783e-17,
+        1.0000000000000002,
+        2.2204460492503136e-16,
+        0.0,
+        10826.899199872823,
+        1.7299679154465896e-12,
+        -7792.025120110362,
+        1.0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "index": 0,
+      "name": "Line003_Material #11504_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 0
+          },
+          "indices": 2,
+          "material": 0,
+          "mode": 4,
+          "elementCount": 36054,
+          "triangles": 12018
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Line003_Material #11503_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 4,
+            "POSITION": 3
+          },
+          "indices": 5,
+          "material": 1,
+          "mode": 4,
+          "elementCount": 3474,
+          "triangles": 1158
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Line003_02 - Default_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 6
+          },
+          "indices": 8,
+          "material": 2,
+          "mode": 4,
+          "elementCount": 882,
+          "triangles": 294
+        }
+      ]
+    }
+  ],
+  "accessors": [
+    {
+      "index": 0,
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 18502,
+      "max": [
+        2573.9140625,
+        784.0578002929688,
+        4250.0
+      ],
+      "min": [
+        -5144.3486328125,
+        -788.6104125976562,
+        0.0
+      ],
+      "type": "VEC3",
+      "measuredMin": [
+        -5144.3486328125,
+        -788.6104125976562,
+        0.0
+      ],
+      "measuredMax": [
+        2573.9140625,
+        784.0578002929688,
+        4250.0
+      ]
+    },
+    {
+      "index": 1,
+      "bufferView": 1,
+      "byteOffset": 222024,
+      "componentType": 5126,
+      "count": 18502,
+      "max": [
+        1.0,
+        0.9999954700469971,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -0.9999964237213135,
+        -1.0
+      ],
+      "type": "VEC3",
+      "measuredMin": [
+        -1.0,
+        -0.9999964237213135,
+        -1.0
+      ],
+      "measuredMax": [
+        1.0,
+        0.9999954700469971,
+        1.0
+      ]
+    },
+    {
+      "index": 2,
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 36054,
+      "type": "SCALAR",
+      "measuredMin": [
+        0
+      ],
+      "measuredMax": [
+        18501
+      ]
+    },
+    {
+      "index": 3,
+      "bufferView": 1,
+      "byteOffset": 444048,
+      "componentType": 5126,
+      "count": 2316,
+      "max": [
+        2556.660888671875,
+        683.0697021484375,
+        3702.87158203125
+      ],
+      "min": [
+        -5128.4541015625,
+        -778.5088500976562,
+        159.17288208007812
+      ],
+      "type": "VEC3",
+      "measuredMin": [
+        -5128.4541015625,
+        -778.5088500976562,
+        159.17288208007812
+      ],
+      "measuredMax": [
+        2556.660888671875,
+        683.0697021484375,
+        3702.87158203125
+      ]
+    },
+    {
+      "index": 4,
+      "bufferView": 1,
+      "byteOffset": 471840,
+      "componentType": 5126,
+      "count": 2316,
+      "max": [
+        0.24282735586166382,
+        0.9999886155128479,
+        2.49772398319692e-08
+      ],
+      "min": [
+        -0.24282723665237427,
+        -0.9999839663505554,
+        -1.3558428824111957e-09
+      ],
+      "type": "VEC3",
+      "measuredMin": [
+        -0.24282723665237427,
+        -0.9999839663505554,
+        -1.3558428824111957e-09
+      ],
+      "measuredMax": [
+        0.24282735586166382,
+        0.9999886155128479,
+        2.49772398319692e-08
+      ]
+    },
+    {
+      "index": 5,
+      "bufferView": 0,
+      "byteOffset": 144216,
+      "componentType": 5125,
+      "count": 3474,
+      "type": "SCALAR",
+      "measuredMin": [
+        0
+      ],
+      "measuredMax": [
+        2315
+      ]
+    },
+    {
+      "index": 6,
+      "bufferView": 1,
+      "byteOffset": 499632,
+      "componentType": 5126,
+      "count": 420,
+      "max": [
+        2573.9140625,
+        696.1701049804688,
+        4250.0
+      ],
+      "min": [
+        -5144.3486328125,
+        -788.6103515625,
+        3721.428466796875
+      ],
+      "type": "VEC3",
+      "measuredMin": [
+        -5144.3486328125,
+        -788.6103515625,
+        3721.428466796875
+      ],
+      "measuredMax": [
+        2573.9140625,
+        696.1701049804688,
+        4250.0
+      ]
+    },
+    {
+      "index": 7,
+      "bufferView": 1,
+      "byteOffset": 504672,
+      "componentType": 5126,
+      "count": 420,
+      "max": [
+        1.0,
+        0.9999845027923584,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -0.9999883770942688,
+        0.0
+      ],
+      "type": "VEC3",
+      "measuredMin": [
+        -1.0,
+        -0.9999883770942688,
+        0.0
+      ],
+      "measuredMax": [
+        1.0,
+        0.9999845027923584,
+        1.0
+      ]
+    },
+    {
+      "index": 8,
+      "bufferView": 0,
+      "byteOffset": 158112,
+      "componentType": 5125,
+      "count": 882,
+      "type": "SCALAR",
+      "measuredMin": [
+        0
+      ],
+      "measuredMax": [
+        419
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "Material_11504",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.588,
+          0.588,
+          0.588,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Material_11503",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8103699510436352,
+          0.8103699510436352,
+          0.8103699510436352,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "02_-_Default",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0509804,
+          0.0509804,
+          0.0509804,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6
+      }
+    }
+  ],
+  "textures": [],
+  "images": [],
+  "triangles": 13470,
+  "positionAccessorVertices": 21238,
+  "transformedBounds": {
+    "min": [
+      8837.138098261927,
+      -2.7600304466646116e-13,
+      -10458.232857275356
+    ],
+    "max": [
+      12240.738356101352,
+      4250.000000000004,
+      -2619.13823791296
+    ],
+    "dimensions": [
+      3403.6002578394255,
+      4250.000000000004,
+      7839.094619362396
+    ]
+  },
+  "warnings": [
+    "Measured indexed TRIANGLES count is 13,470, differing from official Sketchfab faceCount 6,639; cause unverified.",
+    "Position accessor vertices total 21,238, differing from official vertexCount 6,826; split normals/material boundaries or export conversion may contribute, but cause is unverified.",
+    "Transformed dimensions are in large source units, not verified metric dimensions. Imported world translation is far from origin. Recenter/rescale and orientation require explicit integration transforms.",
+    "Model has no textures or TEXCOORD attributes; all three materials are double-sided. Facade detail is geometry/material based.",
+    "Title II-57 and author description do not verify II-57-\u0410/12 variant, floor count, section count, address-specific match, historic appearance or real metric dimensions.",
+    "Exact-coordinate triangle duplicate audit is included; duplicates may affect face-count comparison but do not by themselves establish export intent."
+  ],
+  "officialMetadataComparison": {
+    "metadataFile": "data/raw/models/sketchfab-ii57-f05c7cf6e11247eeb4809880a93426e6.json",
+    "sourceUrl": "https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6",
+    "author": "Alexander Motoonoff",
+    "username": "motoonoff",
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+      "label": "CC Attribution",
+      "fullName": "Creative Commons Attribution",
+      "requirements": "Author must be credited. Commercial use is allowed.",
+      "url": "http://creativecommons.org/licenses/by/4.0/",
+      "slug": "by"
+    },
+    "reportedFaceCount": 6639,
+    "reportedVertexCount": 6826,
+    "reportedTextureCount": 0,
+    "reportedMaterialCount": 3,
+    "measuredTriangleCount": 13470,
+    "faceCountRatio": 2.028920018075011
+  },
+  "evidenceBoundary": "GLB structure, bytes, bounds and triangle counts are measured. Embedded attribution matches preserved official metadata. Architectural suitability and source-to-address matching require separate visual/evidence review; this audit does not establish them.",
+  "triangleCoordinateDuplicateAudit": [
+    {
+      "mesh": "Line003_Material #11504_0",
+      "triangles": 12018,
+      "uniqueTrianglesByUnorientedExactCoordinates": 12018,
+      "duplicateTriangleOccurrences": 0,
+      "degenerateByRepeatedCoordinates": 0
+    },
+    {
+      "mesh": "Line003_Material #11503_0",
+      "triangles": 1158,
+      "uniqueTrianglesByUnorientedExactCoordinates": 1158,
+      "duplicateTriangleOccurrences": 0,
+      "degenerateByRepeatedCoordinates": 0
+    },
+    {
+      "mesh": "Line003_02 - Default_0",
+      "triangles": 294,
+      "uniqueTrianglesByUnorientedExactCoordinates": 294,
+      "duplicateTriangleOccurrences": 0,
+      "degenerateByRepeatedCoordinates": 0
+    }
+  ]
+}

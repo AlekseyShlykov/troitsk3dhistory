@@ -19,3 +19,5 @@ The forum evidence was readable in indexed text; direct access returned a 139-by
 К7/16 is distinct from II-68 and unrelated to the five-storey K-7. The [author explanation](https://pandastreet.ru/articles/about-around/9-panelnye-mnogoetazhki-serii-k7-16.html) and [series forum topic](https://www.zdanija.ru/forum/topic-12447.html) remain follow-up leads; this review does not claim their contents were inspected. Seek an address-specific technical passport or architectural archive to resolve the tower conflict and house 2 modification.
 
 Source records preserve URLs and access limits in `data/processed/evidence/sources.json`. No source imagery or third-party models are included by this series-metadata checkpoint.
+
+Later2026-12-02 model checkpoint: the owner supplied the attributed II-57 GLB; adapted geometry is used for five2025 houses. Series conclusions/conflicts above are unchanged. See [integration review](ii57_integration.md).

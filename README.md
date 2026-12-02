@@ -32,4 +32,4 @@ npm run dev
 
 При использовании кода в своих играх и других проектах сохраняйте имя автора и текст лицензии. Пример указания авторства приведён в [LICENSE](LICENSE).
 
-Кандидат для будущего использования: [II-57](https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6) — Alexander Motoonoff (@motoonoff), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) по официальным метаданным. Файл модели **не включён и не используется**; сторонние модели зданий не импортированы. [Обзор кандидатов и ограничений](reports/open_house_models_review.md).
+Модель [II-57](https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6) — **Alexander Motoonoff (@motoonoff)**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Адаптирована для Солнечной 2, 4, 6, 8 и 14 в 2025 году: 12 этажей, три/пять секций, масштаб, материалы и отдельные входы. Точное совпадение с каждым домом ещё уточняется. [Атрибуция и изменения](assets/buildings/ii57/ATTRIBUTION.txt) · [Обзор моделей](reports/open_house_models_review.md).

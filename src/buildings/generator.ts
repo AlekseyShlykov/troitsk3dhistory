@@ -10,17 +10,17 @@ import { center, hash, seeded, terrainHeight,outwardNormal,originalTerrainHeight
 import { Batches } from '../environment/batch';
 import { color, material, wallMaterial,panelWindowMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
-import { buildingProfile } from './profile';
+import { buildingProfile,buildingDatum } from './profile';
 import { renderEntrance } from './entrance';
 import {civicDetails} from './civic';
 import {towerDetailAt,towerDetails} from './tower';
 import {panelDetails} from './panel';
 
 export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
-  const points=b.footprint,heights=points.map(p=>originalTerrainHeight(...p)).sort((a,b)=>a-b),n=heights.length;
+  const points=b.footprint;
   // A coarse DEM's highest corner is not a surveyed finished-floor level. Local
   // cuts beside a building lower only its exposed foundation, never its floors.
-  const base=(heights[Math.floor((n-1)/2)]+heights[Math.floor(n/2)])/2-.05,bottom=Math.min(heights[0],...points.map(p=>terrainHeight(...p)))-.4;
+  const {base,bottom}=buildingDatum(b);
   const positions:number[]=[],indices:number[]=[],uvs:number[]=[],extra:Mesh[]=[];
   const profile=buildingProfile(b),factor=height/profile.bodyHeight;
   const levels=[bottom-base,...profile.levels.map(y=>y*factor),height];
@@ -82,7 +82,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   return {meshes:[mesh,roof,...extra],walls:[mesh,...extra],base,height};
 }
 
-export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[]) {
+export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[],adaptedShell=false) {
   if(b.civic){civicDetails(scene,b,base,height,year,batches,mats,meshes);for(const entry of b.entrances?.value??[])if(year>=b.civic.value.from)renderEntrance(scene,b,entry,year,batches,mats);return;}
   if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes,year);return;}
   if(b.background||b.kind==='church'||b.floors.value<2)return;
@@ -92,7 +92,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
   const profile=buildingProfile(b);
   const eligible=points.map((a,i)=>({a,b:points[(i+1)%points.length],index:i})).filter(({a,b})=>Math.hypot(a[0]-b[0],a[1]-b[1])>10);
   const tower=towerDetailAt(b,year);
-  for(const {a,b:p,index} of eligible) {
+  for(const {a,b:p,index} of adaptedShell?[]:eligible) {
     const length=Math.hypot(p[0]-a[0],p[1]-a[1]),dx=(p[0]-a[0])/length,dz=(p[1]-a[1])/length;
     const [nx,nz]=outwardNormal(points,index);
     const yaw=Math.atan2(dx,dz)+Math.PI/2;
@@ -138,7 +138,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
       }
     }
   }
-  panelDetails(b,base,batches,mats,year);
+  panelDetails(b,base,batches,mats,year,adaptedShell);
   // Context buildings retain a procedural fallback. Address overrides select
   // observed facade sides and distinct panel/tower entrance assemblies.
   const edge=eligible.sort((x,y)=>Math.hypot(y.a[0]-y.b[0],y.a[1]-y.b[1])-Math.hypot(x.a[0]-x.b[0],x.a[1]-x.b[1]))[0];
@@ -158,8 +158,8 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
     sign.isPickable=false;meshes.push(sign);
   }
   }
-  towerDetails(scene,b,base,height,batches,mats,year,meshes);
-  if(!tower?.roofRoom&&(appearance?.roofRooms||profile.technicalHeight>0)) {
+  if(!adaptedShell)towerDetails(scene,b,base,height,batches,mats,year,meshes);
+  if(!adaptedShell&&!tower?.roofRoom&&(appearance?.roofRooms||profile.technicalHeight>0)) {
     // Lift overruns follow the reported entrance sections; dimensions inferred.
     for(const entry of b.stairwells?.value===1?entrances.slice(0,1):entrances) {
       const [nx,nz]=entry.normal,x=entry.position[0]-nx*4,z=entry.position[1]-nz*4,yaw=Math.atan2(nx,nz);

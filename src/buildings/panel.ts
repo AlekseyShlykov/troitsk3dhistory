@@ -7,10 +7,10 @@ import {buildingProfile} from './profile';
 
 /** Present-day II-57 section interpretation. The address override determines
  * how many sections belong to each actual footprint edge and where doors face. */
-export function panelDetails(b:Building,base:number,batches:Batches,m:Record<string,StandardMaterial>,year:Year){
+export function panelDetails(b:Building,base:number,batches:Batches,m:Record<string,StandardMaterial>,year:Year,serviceOnly=false){
   const spec=b.panelDetail?.value;if(!spec||year<spec.from)return;
   const profile=buildingProfile(b),points=b.footprint,random=seeded(hash(b.id)+year);
-  for(const face of spec.facades){
+  for(const face of serviceOnly?[]:spec.facades){
     const a=points[face.edge],p=points[(face.edge+1)%points.length],length=Math.hypot(p[0]-a[0],p[1]-a[1]);
     const dx=(p[0]-a[0])/length,dz=(p[1]-a[1])/length,[nx,nz]=outwardNormal(points,face.edge),yaw=Math.atan2(dx,dz)+Math.PI/2;
     const at=(fraction:number,y:number,d:number)=>new Vector3(a[0]+dx*fraction*length+nx*d,base+y,a[1]+dz*fraction*length+nz*d);
@@ -83,7 +83,7 @@ export function panelDetails(b:Building,base:number,batches:Batches,m:Record<str
     const a=points[edge],p=points[(edge+1)%points.length],length=Math.hypot(p[0]-a[0],p[1]-a[1]);
     if(length<3)continue;
     const [nx,nz]=outwardNormal(points,edge),yaw=Math.atan2((p[0]-a[0])/length,(p[1]-a[1])/length)+Math.PI/2;
-    for(const fraction of [1/3,2/3])batches.add('panel-gable-joints','box',m.panelJoint,new Vector3(a[0]+(p[0]-a[0])*fraction+nx*.028,base+profile.levels.at(-1)!/2,a[1]+(p[1]-a[1])*fraction+nz*.028),new Vector3(.025,profile.levels.at(-1)!,.025),yaw);
+    if(!serviceOnly)for(const fraction of [1/3,2/3])batches.add('panel-gable-joints','box',m.panelJoint,new Vector3(a[0]+(p[0]-a[0])*fraction+nx*.028,base+profile.levels.at(-1)!/2,a[1]+(p[1]-a[1])*fraction+nz*.028),new Vector3(.025,profile.levels.at(-1)!,.025),yaw);
     const service=spec.gableService;
     if(!service||service.edge!==edge)continue;
     const at=(fraction:number,y:number,d:number)=>new Vector3(a[0]+(p[0]-a[0])*fraction+nx*d,base+y,a[1]+(p[1]-a[1])*fraction+nz*d);

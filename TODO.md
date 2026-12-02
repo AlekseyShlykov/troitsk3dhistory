@@ -5,7 +5,10 @@
 - [x] Review address-level series sources for2/4/6/8/10/12/14, record inferred classifications and source conflicts in durable overrides; preserve all non-series geometry and temporal data.
 - [x] Review five external model candidates and record authors/license/access limits; credit Alexander Motoonoff's CC BY4.0 candidate in README/ASSET_LICENSES without claiming an imported asset.
 - [x] Pass105 unit +4 API tests, production build and16 focused browser/atlas checks; verify deterministic generation, series-only changes and unchanged33/45/152 inventories, with a recorded native Chrome performance sample.
-- [ ] Obtain the official II-57 archive from Sketchfab (anonymous download returns401), verify contained rights, exact А/12 variant, floor/window/balcony counts, dimensions and entrance alignment before integration. No third-party building binary has been imported.
+- [x] Inspect the owner-supplied II-57 GLB; preserve the source, embedded/official CC BY4.0 author/source/license and hashes. Correct13sourcewindowrows to12; prepare deterministic3/5-section derivatives and glass UVs.
+- [x] Use the adapted shell for2025 Solnechnaya2/4/6/8/14 with existing footprints/floor profiles, address-specific entrances/approaches and a procedural network-failure fallback. Credit Alexander Motoonoff, source/license and modifications in the shipped interface and repository.
+- [x] Pass112 unit +4 API tests,6 structural/deterministic model checks,build,data/scope validation,45 full regression and45 final focused browser checks. Inspect both facades/all17 entrances,close foundation gaps,remove source self-shadow patterns and record native Chrome performance.
+- [ ] Independently match all elevations, window/balcony details and modern enclosures to each address; measure dimensions and historical finishes before calling the generic asset an exact А/12 replica. The current model-to-address fit remains inferred.
 - [ ] Find an openly licensed, obtainable К7/16 model for10/12; do not substitute a generic II-68 or five-storey K-7. Resolve conflicting address-series records using technical passports when available.
 
 ## Completed in the current checkpoint
