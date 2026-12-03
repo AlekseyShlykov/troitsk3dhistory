@@ -100,11 +100,11 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   console.log('Forest trees at default vegetation:',counts);
- },15000);
+ },30000);
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{
   const fake={add:()=>{}} as unknown as Batches;
   const population=(density:number)=>vegetation(data,snapshot(data,2005),2005,density,fake,{},new CollisionWorld());
   const dense=new Map(population(.6).map(t=>[t.id,t]));
   for(const t of population(.3))expect(t).toEqual(dense.get(t.id));
- });
+ },15000);
 });

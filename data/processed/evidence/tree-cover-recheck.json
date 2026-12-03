@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-02",
+  "status": "Partial canopy reconstruction, not complete survey",
+  "method": "Manually reviewed spatial envelopes plus clear high-NDVI/dark-red pixels, clipped to envelope boundaries. Not NDVI-only forest classification or a park-establishment date.",
+  "thresholds": {
+    "ndviMin": 0.65,
+    "redMax": 0.08
+  },
+  "limitations": [
+    "Historic30m pixels do not resolve paths, individual trees or narrow clearings.",
+    "Modern park outlines are review envelopes only, not dated historic park boundaries.",
+    "Unmodelled canopy outside reviewed envelopes remains unknown; apparent inter-year differences can reflect phenology/mixed pixels.",
+    "2025 Sentinel10m cannot distinguish all crowns/lawns; geometry remains inferred and route/court/building exclusions apply at runtime."
+  ],
+  "years": [
+    {
+      "year": 1985,
+      "scene": "LT05_L2SP_178021_19850601_02_T1",
+      "date": "1985-06-01T07:59:10.390038Z",
+      "cropSha256": "41b686a03f36fff76c66c5b95cfaf0653dcb808051367148f83f81b829260b60",
+      "sourceResolutionMetres": 30,
+      "cropBoundsWgs84": [
+        37.279,
+        55.463,
+        37.305,
+        55.478
+      ],
+      "locallyClearFraction": 1.0,
+      "addedPolygons": 10,
+      "addedCoreAreaM2": 868095.2,
+      "regions": [
+        {
+          "id": "osm-way-40075997",
+          "kind": "park",
+          "envelopeAreaM2": 8673.2,
+          "positiveCanopyAreaM2": 4875.8,
+          "newCoreAreaM2": 0.1,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-40076678",
+          "kind": "wood",
+          "envelopeAreaM2": 131612.1,
+          "positiveCanopyAreaM2": 123075.0,
+          "newCoreAreaM2": 123074.9,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-41817327",
+          "kind": "park",
+          "envelopeAreaM2": 15978.9,
+          "positiveCanopyAreaM2": 10135.2,
+          "newCoreAreaM2": 10135.2,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-138973017",
+          "kind": "park",
+          "envelopeAreaM2": 34350.9,
+          "positiveCanopyAreaM2": 27740.2,
+          "newCoreAreaM2": 5063.5,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-358465613",
+          "kind": "park",
+          "envelopeAreaM2": 2135.3,
+          "positiveCanopyAreaM2": 0.0,
+          "newCoreAreaM2": 0.0,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-696267602",
+          "kind": "park",
+          "envelopeAreaM2": 45509.6,
+          "positiveCanopyAreaM2": 27365.8,
+          "newCoreAreaM2": 16735.4,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304527",
+          "kind": "wood",
+          "envelopeAreaM2": 2745.8,
+          "positiveCanopyAreaM2": 1930.0,
+          "newCoreAreaM2": 0.0,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304528",
+          "kind": "wood",
+          "envelopeAreaM2": 4856.6,
+          "positiveCanopyAreaM2": 2877.9,
+          "newCoreAreaM2": 0.1,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304529",
+          "kind": "wood",
+          "envelopeAreaM2": 5237.6,
+          "positiveCanopyAreaM2": 3639.4,
+          "newCoreAreaM2": 0.2,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304559",
+          "kind": "wood",
+          "envelopeAreaM2": 1444.6,
+          "positiveCanopyAreaM2": 447.1,
+          "newCoreAreaM2": 0.0,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304567",
+          "kind": "wood",
+          "envelopeAreaM2": 9870.0,
+          "positiveCanopyAreaM2": 3761.0,
+          "newCoreAreaM2": 3761.1,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304568",
+          "kind": "wood",
+          "envelopeAreaM2": 116342.0,
+          "positiveCanopyAreaM2": 66338.7,
+          "newCoreAreaM2": 66338.8,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1069371699",
+          "kind": "wood",
+          "envelopeAreaM2": 17862.0,
+          "positiveCanopyAreaM2": 1478.8,
+          "newCoreAreaM2": 1478.8,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-relation-1639716-2",
+          "kind": "wood",
+          "envelopeAreaM2": 935386.2,
+          "positiveCanopyAreaM2": 856181.0,
+          "newCoreAreaM2": 614557.5,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "reviewed-northwest-canopy",
+          "kind": "wood",
+          "envelopeAreaM2": 192500.0,
+          "positiveCanopyAreaM2": 171730.5,
+          "newCoreAreaM2": 165739.5,
+          "note": "Dark continuous canopy inspected in both dated RGB crops north of the old core, including part of the future northern school area. Metric boundary approximate."
+        }
+      ]
+    },
+    {
+      "year": 2005,
+      "scene": "LT05_L2SP_178021_20050523_02_T1",
+      "date": "2005-05-23T08:16:24.602025Z",
+      "cropSha256": "f9d6ca2c33e8e7d59feb888a614f9f5d41ff27310f4ad2cdeec985d69357de13",
+      "sourceResolutionMetres": 30,
+      "cropBoundsWgs84": [
+        37.279,
+        55.463,
+        37.305,
+        55.478
+      ],
+      "locallyClearFraction": 1.0,
+      "addedPolygons": 15,
+      "addedCoreAreaM2": 894224.7,
+      "regions": [
+        {
+          "id": "osm-way-40075997",
+          "kind": "park",
+          "envelopeAreaM2": 8673.2,
+          "positiveCanopyAreaM2": 5641.6,
+          "newCoreAreaM2": 493.9,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-40076678",
+          "kind": "wood",
+          "envelopeAreaM2": 131612.1,
+          "positiveCanopyAreaM2": 119574.7,
+          "newCoreAreaM2": 119574.7,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-41817327",
+          "kind": "park",
+          "envelopeAreaM2": 15978.9,
+          "positiveCanopyAreaM2": 12275.5,
+          "newCoreAreaM2": 12275.5,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-138973017",
+          "kind": "park",
+          "envelopeAreaM2": 34350.9,
+          "positiveCanopyAreaM2": 30213.4,
+          "newCoreAreaM2": 5797.9,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-358465613",
+          "kind": "park",
+          "envelopeAreaM2": 2135.3,
+          "positiveCanopyAreaM2": 1753.7,
+          "newCoreAreaM2": 491.2,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-696267602",
+          "kind": "park",
+          "envelopeAreaM2": 45509.6,
+          "positiveCanopyAreaM2": 39837.6,
+          "newCoreAreaM2": 27420.6,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304527",
+          "kind": "wood",
+          "envelopeAreaM2": 2745.8,
+          "positiveCanopyAreaM2": 1930.0,
+          "newCoreAreaM2": 0.0,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304528",
+          "kind": "wood",
+          "envelopeAreaM2": 4856.6,
+          "positiveCanopyAreaM2": 3471.6,
+          "newCoreAreaM2": 0.1,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304529",
+          "kind": "wood",
+          "envelopeAreaM2": 5237.6,
+          "positiveCanopyAreaM2": 3639.4,
+          "newCoreAreaM2": 0.2,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304559",
+          "kind": "wood",
+          "envelopeAreaM2": 1444.6,
+          "positiveCanopyAreaM2": 447.1,
+          "newCoreAreaM2": 0.0,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304567",
+          "kind": "wood",
+          "envelopeAreaM2": 9870.0,
+          "positiveCanopyAreaM2": 3307.8,
+          "newCoreAreaM2": 3307.8,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1123304568",
+          "kind": "wood",
+          "envelopeAreaM2": 116342.0,
+          "positiveCanopyAreaM2": 74121.6,
+          "newCoreAreaM2": 74121.7,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-1069371699",
+          "kind": "wood",
+          "envelopeAreaM2": 17862.0,
+          "positiveCanopyAreaM2": 1478.8,
+          "newCoreAreaM2": 1478.8,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-relation-1639716-2",
+          "kind": "wood",
+          "envelopeAreaM2": 935386.2,
+          "positiveCanopyAreaM2": 858284.7,
+          "newCoreAreaM2": 624097.1,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "reviewed-northwest-canopy",
+          "kind": "wood",
+          "envelopeAreaM2": 192500.0,
+          "positiveCanopyAreaM2": 172425.5,
+          "newCoreAreaM2": 166434.5,
+          "note": "Dark continuous canopy inspected in both dated RGB crops north of the old core, including part of the future northern school area. Metric boundary approximate."
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "scene": "S2B_MSIL2A_20250602T084559_R107_T37UCB_20250602T110726",
+      "date": "2025-06-02T08:45:59.024000Z",
+      "cropSha256": "083cfbd6a0b9ee331d998128d57c7e2de4ef4f9bfdfee84eec5f2c19456341e9",
+      "sourceResolutionMetres": 10,
+      "cropBoundsWgs84": [
+        37.286,
+        55.463,
+        37.309,
+        55.478
+      ],
+      "locallyClearFraction": 0.9904855902092381,
+      "addedPolygons": 5,
+      "addedCoreAreaM2": 98956.9,
+      "regions": [
+        {
+          "id": "osm-way-40075997",
+          "kind": "park",
+          "envelopeAreaM2": 8673.2,
+          "positiveCanopyAreaM2": 8130.8,
+          "newCoreAreaM2": 8130.8,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-41817327",
+          "kind": "park",
+          "envelopeAreaM2": 15978.9,
+          "positiveCanopyAreaM2": 14690.2,
+          "newCoreAreaM2": 14690.2,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-138973017",
+          "kind": "park",
+          "envelopeAreaM2": 34350.9,
+          "positiveCanopyAreaM2": 32183.0,
+          "newCoreAreaM2": 32183.0,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-358465613",
+          "kind": "park",
+          "envelopeAreaM2": 2135.3,
+          "positiveCanopyAreaM2": 1658.8,
+          "newCoreAreaM2": 1658.8,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        },
+        {
+          "id": "osm-way-696267602",
+          "kind": "park",
+          "envelopeAreaM2": 45509.6,
+          "positiveCanopyAreaM2": 42294.1,
+          "newCoreAreaM2": 42294.1,
+          "note": "Spatial review envelope only. Historic canopy requires independent clear Landsat vegetation support; modern park designation is not backdated."
+        }
+      ]
+    }
+  ]
+}

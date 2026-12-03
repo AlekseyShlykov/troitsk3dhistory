@@ -213,3 +213,18 @@ Native Chrome158.0.8127.89, macOS/x64,1440×900, medium/shadows/vegetation0.6 on
 All11 imported12-floor houses and both imported5-floor houses are now active in all three surviving-era inventories; authored tower details are also shared. Forest/photographic tree totals5175/4465/7946; historical building inventories33/45/152 remain unchanged. Mesh/material/texture/tree counts remain stable over repeated2005/2025 generation. Inventory triangles include instances, not just visible per-frame triangles.
 
 131 unit +4 API tests, production build,45 full movement/camera/atlas checks and30 focused forest/model checks pass. Inspected forest views and1985/2025 facade pairs at Solnechnaya6 and Sportivnaya9. Raw samples and settings: [focused browser report](forest-models-browser.json); scope and unchanged-world hash: [policy record](forest-models-scope.json). Screenshots remain local/ignored. An initial harness attempt read collapsed source details; the final run opens the details before checking credits. No product runtime errors were reported.
+
+
+## Dated woodland / park coverage recheck - 2026-12-03
+
+Native Chrome158.0.8127.89, macOS/x64,1440x900, medium/shadows/vegetation0.6; Intel i5-8259U,8GiB,IrisPlus655 via ANGLE Metal. Production preview127.0.0.1:4173, one QA browser, no concurrent test/build process. IDE/user browser remained open; OS/GPU contention varies. Nine landscape views per era settle1.8s and sample frames for3s wall time. These are local samples, not controlled comparisons or hardware guarantees.
+
+| Era | Forest trees | Photographic trees | Wall FPS range (9 views) | Generation ms | Inventory triangles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|1985|12159|0|28.0-36.4|4307|7746195|
+|2005|11770|0|23.2-32.5|6660|7745536|
+|2025|9237|119|21.0-25.3|13181|7317727|
+
+Readiness13807ms. Tree totals12159/11770/9356; dated building inventories remain33/45/152. Total modern park procedural trunks by P1-P5:148/226/469/21/546. All generated trunks stay inside dated woodland masks/holes, roads and entrances remain clear, and repeated2005/2025 generations preserve resource/tree counts. Inventory triangles include instances, not just visible triangles.
+
+134 unit +4 API tests and final production build pass;45 full movement/camera/atlas checks passed before the final millimetre topology repair, and52 focused native checks passed against the final data. Focused captures include27 landscape and9 reused-building views. Inspected1985 east woodland/P5,2005 P3 and2025 P5/P4; P4 camera is shortened by a nearby obstacle and is not an unobstructed view of the entire square. The counts/polygon-source checks do not prove exact individual tree positions. Zero runtime/shader errors; source and geography limitations remain in landscape_evidence.md. Raw settings/samples/park counts: [focused run](tree-cover-browser.json); original baseline run preserved in forest-models-browser.json. Screenshots stay local/ignored.

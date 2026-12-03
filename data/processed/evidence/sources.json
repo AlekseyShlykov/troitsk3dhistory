@@ -1528,5 +1528,25 @@
     "status": "Partial actual2025 views inspected; limited pages and foliage prevent complete all-side survey",
     "notes": "Separate per-house observations, actual snapped camera positions and remaining gaps in seven-towers-panorama-review.json. Metric sizes, accent arrangement and concealed details inferred. Central28 not visually resolved.",
     "accessed": "2026-12-02"
+  },
+  {
+    "id": "sentinel-2025-review",
+    "title": "Copernicus Sentinel-2 L2A · 2 June2025 · T37UCB",
+    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250602T084559_R107_T37UCB_20250602T110726",
+    "kind": "dated satellite observation",
+    "license": "Contains modified Copernicus Sentinel data (2025); free/open Sentinel data, attribution retained",
+    "status": "Small10m RGB/NIR crop and20m SCL read; local clear fraction99.05%; RGB and park polygons inspected",
+    "accessed": "2026-12-02",
+    "notes": "N0511 BOA offsets -1000 and quantification10000 verified in product metadata. Modern OSM park boundaries constrain interpreted canopy; paths and individual crowns below10m unresolved. No backdating park designation."
+  },
+  {
+    "id": "tree-cover-recheck-2026",
+    "title": "Period-by-period woodland/park canopy recheck · 2 December2026",
+    "url": "https://github.com/AlekseyShlykov/troitsk3dhistory/blob/main/data/processed/evidence/tree-cover-recheck.json",
+    "kind": "interpretation record",
+    "license": "Original interpretation; underlying OSM ODbL / Landsat public domain / Copernicus Sentinel data2025",
+    "status": "All dated forest polygons and five modern parks reviewed against georeferenced1985/2005/2025 RGB crops",
+    "accessed": "2026-12-02",
+    "notes": "Conservative envelopes previously missed eastern/northern canopy and park cover. Added cover remains inferred;30m/10m pixels cannot prove exact forest edges or individual tree positions."
   }
 ]

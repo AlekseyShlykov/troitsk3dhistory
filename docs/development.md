@@ -145,3 +145,8 @@ or derived from `COMMENTS_API_URL`. User SQLite uploads are never in Git.
 Current terrain smoothing is sigma50m, superseding100m; vertical and horizontal
 scales remain1. The original FABDEM crop is unchanged. See reports/pastvu_review.md,
 entrance_audit.csv and surface_review.md for the newest evidence and gaps.
+
+
+Dated canopy recheck (2026-12-02): the optional geospatial environment can run `python scripts/geospatial/tree_cover_review.py`, then `npm run data:build`. It reads only the preserved open Landsat/Sentinel crops and durable `data/overrides/tree-cover-review.json`; no network access is required. `python scripts/validation/tree-cover-geometry.py` independently checks ring validity, source pixels and retained clearings; `python scripts/geospatial/plot_tree_cover_review.py` reproduces the scientific comparison figure (run from repository root). Modern park/wood envelopes locate historic RGB review, not historical land-use boundaries. Source dates, calibration and per-region areas: `data/processed/evidence/tree-cover-recheck.json`.
+
+To repeat the focused browser pass over all park locations and north/east woodland, use `QA_URL=http://127.0.0.1:4173 QA_PARKS=1 QA_REPORT=reports/tree-cover-browser.json QA_SCREENSHOTS=reports/screenshots/tree-cover node scripts/validation/forest-models.mjs` after the production build. Camera captures are game checks, not new photographic surveys.

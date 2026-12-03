@@ -218,6 +218,9 @@ def main():
     woodland = ROOT/'data/processed/geography/woodland.json'
     if woodland.exists():
         land.extend(json.loads(woodland.read_text())['polygons'])
+    reviewed_canopy=ROOT/'data/processed/geography/tree-cover-review.json'
+    if reviewed_canopy.exists():
+        land.extend(json.loads(reviewed_canopy.read_text())['polygons'])
     large_wood=ROOT/'data/raw/osm/woodland-2025.json'
     if large_wood.exists():
         rings=json.loads(large_wood.read_text())['rings']

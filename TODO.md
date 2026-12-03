@@ -1,5 +1,14 @@
 # Work queue
 
+## Woodland and park extent recheck — 2026-12-03
+
+- [x] Reinspect dated Landsat1985-06-01 /2005-05-23 RGB and open Sentinel2025-06-02 with verified BOA calibration; retain source metadata, attribution and independently dated canopy evidence.
+- [x] Audit all five modern parks separately and restore missed northern/eastern historical cores; use modern outlines only as review envelopes. Keep unsupported1985 P4 canopy unresolved and eastern strip beyond old crop unknown. Preserve existing masks, clearings, chronology and all roads/buildings.
+- [x] Add30 inferred clipped canopy polygons (10/15/5); independently validate topology, source pixels and clearings; regenerate world/woodland GeoJSON and comparison figure. Document resolution limits and scope (land/evidence only).
+- [x] Pass134 unit +4 API tests and final production build.
+- [x] Pass52 final focused native Chrome checks over five parks, north/east woodland and repeated era generation; retain45 full regression checks. Record actual trees12159/11770/9356, measured FPS/environment and visual/occlusion limits in tree-cover-browser.json/performance.md.
+- [x] Commit this checkpoint and push all current coherent commits to origin/main as requested.
+
 ## Denser dated forests / shared2025 building models — 2026-12-02
 
 - [x] Add75% deterministic forest candidates within separate1985/2005/2025 woodland masks; preserve holes, dated routes, court/plaza/stop exclusions and original sampling sequence. Exclude building solids and4m around entrance markers; withhold conflicting photographic positions without moving them.
