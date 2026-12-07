@@ -54,7 +54,9 @@ describe('observed roads, sidewalks and raised edges',()=>{
   }
   const back=roadsAt(data,2025).find(r=>r.id==='observed-14-back-walk')!;
   expect(back.points[0]).toEqual([-12.475,208.535]);expect(back.points.at(-1)).toEqual([6.481,142.545]);
-  expect(roadsAt(data,2005).some(r=>r.id===back.id)).toBe(false);
+  // Owner statement 2026-12-07: the 2025 rear walk is shown in 2005 (inferred), never in 1985.
+  expect(roadsAt(data,2005).find(r=>r.id===back.id)?.periods?.find(p=>p.year===2005)?.evidence).toContain('owner-2005-paths-2026');
+  expect(roadsAt(data,1985).some(r=>r.id===back.id)).toBe(false);
  });
  it('keeps the road below its kerb and the raised sidewalk',()=>{
   const road:Road={id:'probe',name:'',kind:'service',width:4,points:[[0,0],[0,10]],crossSection:{kerbSides:['left'],kerbLift:.17}};

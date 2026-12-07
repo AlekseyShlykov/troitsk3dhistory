@@ -1,5 +1,11 @@
 # Work queue
 
+## 2005 path network from owner statement — 2026-12-07
+
+- [x] Show the 2025 path network in 2005 on the owner's statement; keep explicit, reasoned exclusions and leave 1985 unchanged (data/overrides/era-2005-paths.json).
+- [x] Pass148 unit +4 API tests, production build, 45 full browser and 34 era-surface checks.
+- [ ] Ask the owner about the 51 excluded routes (especially the October4 playground walk and modern Solnechnaya sidewalks) and about any routes that were in fact built after 2005.
+
 ## Сиреневый15 house/yard model — 2026-12-07
 
 - [x] Read the owner's ten2025 frames and Pastvu1985/2000 east views; record sources, occlusions and inferences (reports/sirenevy15_site_model.md, data/processed/evidence/sirenevy15-site-review.json).

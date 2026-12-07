@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07T11:57:17.793Z",
+  "date": "2026-12-07T12:46:09.146Z",
   "environment": {
     "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
     "memoryGiB": 8,
@@ -50,7 +50,7 @@
       "year": 2005,
       "buildings": 45,
       "trees": {
-        "forest": 11770,
+        "forest": 11125,
         "observed": 4
       },
       "cache": {
@@ -68,11 +68,11 @@
           "imported-ii57-window"
         ]
       },
-      "generationMs": 17886.100000023842,
-      "triangles": 7748471,
-      "meshes": 985,
-      "materials": 187,
-      "textures": 134
+      "generationMs": 10515.800000011921,
+      "triangles": 7719184,
+      "meshes": 1012,
+      "materials": 215,
+      "textures": 162
     },
     {
       "year": 2025,
@@ -96,11 +96,11 @@
           "imported-ii57-window"
         ]
       },
-      "generationMs": 65553.59999996424,
-      "triangles": 7338948,
-      "meshes": 1481,
-      "materials": 358,
-      "textures": 248
+      "generationMs": 15700.600000023842,
+      "triangles": 7426877,
+      "meshes": 1508,
+      "materials": 386,
+      "textures": 276
     },
     {
       "year": 1985,
@@ -124,11 +124,11 @@
           "imported-ii57-window"
         ]
       },
-      "generationMs": 20518.100000023842,
-      "triangles": 7748940,
-      "meshes": 883,
-      "materials": 161,
-      "textures": 110
+      "generationMs": 8807.600000023842,
+      "triangles": 7842749,
+      "meshes": 904,
+      "materials": 189,
+      "textures": 138
     }
   ],
   "samples": [
@@ -139,9 +139,9 @@
         2,
         -100
       ],
-      "wallFps": 15.137392481597233,
-      "generationMs": 17886.100000023842,
-      "triangles": 7748471
+      "wallFps": 22.3800762945292,
+      "generationMs": 10515.800000011921,
+      "triangles": 7719184
     },
     {
       "year": 2005,
@@ -150,9 +150,9 @@
         -53,
         175
       ],
-      "wallFps": 10.388905310122913,
-      "generationMs": 17886.100000023842,
-      "triangles": 7748471
+      "wallFps": 20.144216348191414,
+      "generationMs": 10515.800000011921,
+      "triangles": 7719184
     },
     {
       "year": 2005,
@@ -161,9 +161,9 @@
         281,
         48
       ],
-      "wallFps": 19.54481787005108,
-      "generationMs": 17886.100000023842,
-      "triangles": 7748471
+      "wallFps": 23.208860793675942,
+      "generationMs": 10515.800000011921,
+      "triangles": 7719184
     },
     {
       "year": 2025,
@@ -172,9 +172,9 @@
         2,
         -100
       ],
-      "wallFps": 6.254119117249205,
-      "generationMs": 65553.59999996424,
-      "triangles": 7338948
+      "wallFps": 18.662273776960816,
+      "generationMs": 15700.600000023842,
+      "triangles": 7426877
     },
     {
       "year": 2025,
@@ -183,9 +183,9 @@
         -53,
         175
       ],
-      "wallFps": 10.967558361160323,
-      "generationMs": 65553.59999996424,
-      "triangles": 7338948
+      "wallFps": 15.154711867268455,
+      "generationMs": 15700.600000023842,
+      "triangles": 7426877
     },
     {
       "year": 2025,
@@ -194,9 +194,9 @@
         281,
         48
       ],
-      "wallFps": 3.6006600132226505,
-      "generationMs": 65553.59999996424,
-      "triangles": 7338948
+      "wallFps": 16.061405319739976,
+      "generationMs": 15700.600000023842,
+      "triangles": 7426877
     },
     {
       "year": 1985,
@@ -205,9 +205,9 @@
         2,
         -100
       ],
-      "wallFps": 4.320424593485716,
-      "generationMs": 20518.100000023842,
-      "triangles": 7748940
+      "wallFps": 26.488044038420714,
+      "generationMs": 8807.600000023842,
+      "triangles": 7842749
     },
     {
       "year": 1985,
@@ -216,9 +216,9 @@
         -53,
         175
       ],
-      "wallFps": 7.505491093970991,
-      "generationMs": 20518.100000023842,
-      "triangles": 7748940
+      "wallFps": 24.734512008177315,
+      "generationMs": 8807.600000023842,
+      "triangles": 7842749
     },
     {
       "year": 1985,
@@ -227,14 +227,14 @@
         281,
         48
       ],
-      "wallFps": 4.3987727287096146,
-      "generationMs": 20518.100000023842,
-      "triangles": 7748940
+      "wallFps": 27.460041370266026,
+      "generationMs": 8807.600000023842,
+      "triangles": 7842749
     }
   ],
   "errors": [],
   "success": true,
-  "readyMs": 37503.568669,
+  "readyMs": 17500.972461,
   "settings": {
     "sensitivity": 1,
     "distance": 4.8,
@@ -259,9 +259,9 @@
         "misses": 73,
         "limitBytes": 50331648
       },
-      "meshes": 985,
-      "materials": 187,
-      "textures": 134
+      "meshes": 1012,
+      "materials": 215,
+      "textures": 162
     },
     {
       "year": 2025,
@@ -272,9 +272,9 @@
         "misses": 73,
         "limitBytes": 50331648
       },
-      "meshes": 1481,
-      "materials": 358,
-      "textures": 248
+      "meshes": 1508,
+      "materials": 386,
+      "textures": 276
     },
     {
       "year": 2005,
@@ -285,9 +285,9 @@
         "misses": 73,
         "limitBytes": 50331648
       },
-      "meshes": 985,
-      "materials": 187,
-      "textures": 134
+      "meshes": 1012,
+      "materials": 215,
+      "textures": 162
     },
     {
       "year": 2025,
@@ -298,9 +298,9 @@
         "misses": 73,
         "limitBytes": 50331648
       },
-      "meshes": 1481,
-      "materials": 358,
-      "textures": 248
+      "meshes": 1508,
+      "materials": 386,
+      "textures": 276
     }
   ]
 }

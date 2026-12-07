@@ -1,0 +1,29 @@
+import {describe,it,expect} from 'vitest';
+import raw from '../public/data/world.json';
+import spec from '../data/overrides/era-2005-paths.json';
+import type {WorldData} from '../src/world/types';
+import {roadsAt} from '../src/timeline/environment';
+
+const data=raw as unknown as WorldData;
+describe('owner-stated 2005 path network',()=>{
+ it('shows almost all of the 2025 network in 2005 without touching 1985',()=>{
+  const ids=(year:1985|2005|2025)=>new Set(roadsAt(data,year).map(r=>r.id));
+  const y2005=ids(2005),y2025=ids(2025);
+  expect([...y2025].filter(id=>y2005.has(id)).length/y2025.size).toBeGreaterThan(.85);
+  for(const id of spec.include)expect(y2005.has(id),id).toBe(true);
+  expect(ids(1985).size).toBe(72);
+ });
+ it('keeps explicit exclusions and never backdates cycleways',()=>{
+  const y2005=new Set(roadsAt(data,2005).map(r=>r.id));
+  for(const e of spec.exclude)expect(y2005.has(e.id),e.id).toBe(false);
+  expect(roadsAt(data,2005).some(r=>r.kind==='cycleway')).toBe(false);
+ });
+ it('reuses the 2025 geometry and records the owner statement',()=>{
+  for(const r of roadsAt(data,2005).filter(r=>spec.include.includes(r.id))){
+   const p=r.periods!.find(p=>p.year===2005)!,modern=r.periods!.find(p=>p.year===2025)!;
+   expect(p.evidence).toContain('owner-2005-paths-2026');expect(p.confidence).toBe('inferred');
+   expect(r.points).toEqual(modern.points??data.roads.concat(data.environment!.paths??[]).find(x=>x.id===r.id)!.points);
+   expect(['paving_stones','sett','paved']).not.toContain(r.surface);
+  }
+ });
+});
