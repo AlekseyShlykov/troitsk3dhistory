@@ -129,7 +129,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const originalDomain=[bounds[0]-100,bounds[1]-100,bounds[2]+100,bounds[3]+100];
   const extendedCount=data.meta.vegetationBounds?Math.ceil(14400*(expanded[2]-expanded[0]+200)*(expanded[3]-expanded[1]+200)/((bounds[2]-bounds[0]+200)*(bounds[3]-bounds[1]+200))):0;
   const age=1; // A forest in 1985 was not necessarily younger than a forest in 2025.
-  const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind));
+  const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind)),lawns=land.filter(l=>l.kind==='grass');
   const clearOfRoad=roadClearance(roads),spaces=spacesAt(data,year),stops=stopsAt(data,year),courts=[...courtsAt(data,year),...sportsAt(data,year)];
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
@@ -154,7 +154,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     const size=6+rng()*6,rotation=rng()*Math.PI*2,variant=Math.floor(rng()*3),accept=rng();
     if(!extra&&i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
     const court=courts.some(c=>inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);}));
-    const forest=!court&&!spaces.some(s=>inPolygon([x,z],s.points))&&forestPolygons.some(l=>inLand([x,z],l));
+    const forest=!court&&!spaces.some(s=>inPolygon([x,z],s.points))&&!lawns.some(l=>inLand([x,z],l))&&forestPolygons.some(l=>inLand([x,z],l));
     if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||!clearBuilding([x,z])||!clearOfRoad([x,z])||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
     const h=size*age,y=terrainHeight(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);

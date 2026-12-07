@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-02T20:38:35.132Z",
-  "url": "http://127.0.0.1:4173",
+  "date": "2026-12-07T11:42:46.447Z",
+  "url": "http://127.0.0.1:4183",
   "viewport": {
     "width": 1440,
     "height": 900
@@ -74,7 +74,7 @@
           "walk": 0,
           "run": 0
         },
-        "idleFrame": 42.326009536832544,
+        "idleFrame": 194.48600953459737,
         "walkFrame": 0,
         "runFrame": 0
       },
@@ -88,13 +88,13 @@
           "L": {
             "UpperLeg": [
               -0.10960233051224577,
-              0.7650976926088333,
+              0.7679796367883682,
               0.039452521641635485
             ],
             "LowerLeg": [
-              -0.12397148834082827,
-              0.46862436830997467,
-              0.08071704016310832
+              -0.12424616992001347,
+              0.47061188519001007,
+              0.07356399975867589
             ],
             "Foot": [
               -0.11029913521747403,
@@ -102,21 +102,21 @@
               -0.01395420628489319
             ],
             "Palm": [
-              -0.2207406056072614,
-              0.8125531226396561,
-              0.08055801875957513
+              -0.22003194355494315,
+              0.8161584883928299,
+              0.08716353798354248
             ]
           },
           "R": {
             "UpperLeg": [
               0.1144436158359099,
-              0.7650975733995438,
+              0.7679795175790787,
               0.039452503615791557
             ],
             "LowerLeg": [
-              0.13121242847142867,
-              0.4685613662004471,
-              0.0894304241846271
+              0.13139619503010636,
+              0.47037746012210846,
+              0.08256034467939344
             ],
             "Foot": [
               0.11374864419838104,
@@ -124,16 +124,16 @@
               -0.013954751417315947
             ],
             "Palm": [
-              0.23497619974762074,
-              0.8299425393342972,
-              0.08460908177613646
+              0.23529952323019643,
+              0.8319988399744034,
+              0.07753414699396899
             ]
           }
         }
       },
       "coverage": {
-        "roads": 396,
-        "footways": 231,
+        "roads": 400,
+        "footways": 235,
         "forests": 14
       },
       "elevation": 199.4580592,
@@ -146,1614 +146,16 @@
         "obstruction": null
       },
       "buildingModelYear": 2025,
+      "buildingGeometryCache": {
+        "entries": 68,
+        "estimatedArrayBytes": 36041776,
+        "hits": 0,
+        "misses": 68,
+        "limitBytes": 50331648
+      },
       "trees": {
         "forest": 9237,
-        "observed": 119
-      },
-      "buildingIds": [
-        "osm-way-39621940",
-        "osm-way-40478076",
-        "osm-way-41902198",
-        "osm-way-41902200",
-        "osm-way-41902202",
-        "osm-way-41902204",
-        "osm-way-44104601",
-        "osm-way-44104602",
-        "osm-way-44104603",
-        "osm-way-44104604",
-        "osm-way-44104605",
-        "osm-way-44104606",
-        "osm-way-44104607",
-        "osm-way-44104608",
-        "osm-way-44104609",
-        "osm-way-44104610",
-        "osm-way-44104611",
-        "osm-way-44104612",
-        "osm-way-44104613",
-        "osm-way-44104614",
-        "osm-way-44104615",
-        "osm-way-44104616",
-        "osm-way-44104617",
-        "osm-way-44104618",
-        "osm-way-44104619",
-        "osm-way-44104620",
-        "osm-way-44104622",
-        "osm-way-44104623",
-        "osm-way-44104625",
-        "osm-way-44104626",
-        "osm-way-44104627",
-        "osm-way-44104628",
-        "osm-way-44104629",
-        "osm-way-44104630",
-        "osm-way-44104631",
-        "osm-way-44104637",
-        "osm-way-44104639",
-        "osm-way-44104640",
-        "osm-way-44104643",
-        "osm-way-44104644",
-        "osm-way-44104645",
-        "osm-way-44104646",
-        "osm-way-44104647",
-        "osm-way-44104662",
-        "osm-way-44104664",
-        "osm-way-44104665",
-        "osm-way-44104668",
-        "osm-way-44104675",
-        "osm-way-47450705",
-        "osm-way-47450708",
-        "osm-way-47450739",
-        "osm-way-47463138",
-        "osm-way-84301838",
-        "osm-way-116967650",
-        "osm-way-116967651",
-        "osm-way-137804988",
-        "osm-way-138246207",
-        "osm-way-138966440",
-        "osm-way-138966478",
-        "osm-way-144271762",
-        "osm-way-144327014",
-        "osm-way-144329567",
-        "osm-way-144329569",
-        "osm-way-144329570",
-        "osm-way-144340418",
-        "osm-way-144480152",
-        "osm-way-158469832",
-        "osm-way-161888573",
-        "osm-way-161888574",
-        "osm-way-161888576",
-        "osm-way-161888578",
-        "osm-way-161888581",
-        "osm-way-161888582",
-        "osm-way-258625152",
-        "osm-way-447227123",
-        "osm-way-503207700",
-        "osm-way-503207701",
-        "osm-way-503210194",
-        "osm-way-503210197",
-        "osm-way-503210199",
-        "osm-way-503210959",
-        "osm-way-503211625",
-        "osm-way-503211626",
-        "osm-way-503211627",
-        "osm-way-503211628",
-        "osm-way-503217686",
-        "osm-way-503217689",
-        "osm-way-503217692",
-        "osm-way-503217694",
-        "osm-way-503217696",
-        "osm-way-503217698",
-        "osm-way-503221002",
-        "osm-way-522080889",
-        "osm-way-522931669",
-        "osm-way-688136384",
-        "osm-way-692563185",
-        "osm-way-694519271",
-        "osm-way-694519272",
-        "osm-way-696951549",
-        "osm-way-702237241",
-        "osm-way-899470613",
-        "osm-way-1066977044",
-        "osm-way-1067987564",
-        "osm-way-1124147859",
-        "osm-way-1139282793",
-        "osm-way-1139282794",
-        "osm-way-1139282799",
-        "osm-way-1223026889",
-        "osm-way-1251989321",
-        "osm-way-1253353043",
-        "osm-way-1265837301",
-        "osm-way-1283272815",
-        "osm-relation-2611805",
-        "osm-way-27950159",
-        "osm-way-44104641",
-        "osm-way-44104666",
-        "osm-way-44104667",
-        "osm-way-44104670",
-        "osm-way-44104671",
-        "osm-way-44104680",
-        "osm-way-46597334",
-        "osm-way-138973020",
-        "osm-way-144481259",
-        "osm-way-503248597",
-        "osm-way-503248598",
-        "osm-way-522080888",
-        "osm-way-602891290",
-        "osm-way-602891292",
-        "osm-way-691704722",
-        "osm-way-1124147858",
-        "osm-relation-2611806",
-        "osm-relation-9604729",
-        "osm-way-40478057",
-        "osm-way-44104634",
-        "osm-way-44104656",
-        "osm-way-44104660",
-        "osm-way-44104661",
-        "osm-way-44104663",
-        "osm-way-44104669",
-        "osm-way-44104672",
-        "osm-way-44104673",
-        "osm-way-44104674",
-        "osm-way-44104676",
-        "osm-way-44104678",
-        "osm-way-47943446",
-        "osm-way-144276426",
-        "osm-way-144324767",
-        "osm-way-521743963",
-        "osm-way-44104681",
-        "reference-pavilion-12a",
-        "reference-ventilation-12",
-        "reference-clinic-october5a-construction"
-      ],
-      "buildings": 152,
-      "buildingModels": [
-        {
-          "id": "osm-way-40478076",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104608",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104616",
-          "sections": 6,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104617",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104625",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104637",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104639",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104646",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104647",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967650",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967651",
-          "sections": 5,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104661",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        },
-        {
-          "id": "osm-way-44104674",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        }
-      ],
-      "towerModels": [
-        {
-          "id": "osm-way-41902198",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104622",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104623",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104627",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104628",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104629",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104640",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104643",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104664",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104665",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-relation-9604729",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        }
-      ],
-      "meshes": 1481,
-      "materials": 359,
-      "textures": 248,
-      "activeMeshes": 563,
-      "triangles": 7317727,
-      "drawCalls": 644,
-      "fps": 21.43622722400858,
-      "frames": 101,
-      "elapsed": 4.286800000011918,
-      "switches": 0,
-      "switchMs": 0,
-      "generationMs": 10947.79999999702,
-      "character": {
-        "skeletons": 1,
-        "bones": 31,
-        "skinnedMeshes": 6
-      },
-      "settings": {
-        "sensitivity": 1,
-        "distance": 4.8,
-        "quality": "medium",
-        "renderDistance": 500,
-        "shadows": true,
-        "vegetation": 0.6,
-        "volume": 0.35
-      },
-      "free": true,
-      "mapExpanded": false,
-      "research": false
-    },
-    {
-      "name": "1985",
-      "ready": true,
-      "year": 1985,
-      "position": [
-        -19.302999999999997,
-        26.015
-      ],
-      "y": 0.07205920000000295,
-      "heading": 2.279575635420577,
-      "speed": 0,
-      "grounded": true,
-      "animation": {
-        "state": "idle",
-        "weights": {
-          "idle": 1,
-          "walk": 5.512576735094621e-57,
-          "run": 1.8668491773717335e-80
-        },
-        "idleFrame": 172.56806675747043,
-        "walkFrame": 8.735871423549497,
-        "runFrame": 7.33813227570911
-      },
-      "riding": false,
-      "bike": {
-        "visible": false,
-        "speedKmh": 75.60000000000001,
-        "phase": 0,
-        "wheelAngle": 0,
-        "joints": {
-          "L": {
-            "UpperLeg": [
-              -0.10960143383476861,
-              0.769930973649025,
-              0.03945232306477919
-            ],
-            "LowerLeg": [
-              -0.12451796625316547,
-              0.4718485027551651,
-              0.06647263094157552
-            ],
-            "Foot": [
-              -0.11029955170658923,
-              0.018393009901046753,
-              -0.01395556498971473
-            ],
-            "Palm": [
-              -0.22131154629482808,
-              0.8189748078584671,
-              0.09321001432567755
-            ]
-          },
-          "R": {
-            "UpperLeg": [
-              0.11444366722821542,
-              0.7699308544397354,
-              0.039453097701880324
-            ],
-            "LowerLeg": [
-              0.13157385126430654,
-              0.4714381843805313,
-              0.07580305804060572
-            ],
-            "Foot": [
-              0.11374823884113994,
-              0.018393009901046753,
-              -0.01395499682200807
-            ],
-            "Palm": [
-              0.23413290388907626,
-              0.8330328613519669,
-              0.06725470802416567
-            ]
-          }
-        }
-      },
-      "coverage": {
-        "roads": 72,
-        "footways": 49,
-        "forests": 15
-      },
-      "elevation": 199.4580592,
-      "runToggled": false,
-      "camera": {
-        "yaw": -0.28,
-        "pitch": 0.18,
-        "desired": 4.8,
-        "actual": 4.8,
-        "obstruction": null
-      },
-      "buildingModelYear": 2025,
-      "trees": {
-        "forest": 12159,
-        "observed": 0
-      },
-      "buildingIds": [
-        "osm-way-40478076",
-        "osm-way-41902198",
-        "osm-way-41902202",
-        "osm-way-41902204",
-        "osm-way-44104608",
-        "osm-way-44104615",
-        "osm-way-44104616",
-        "osm-way-44104617",
-        "osm-way-44104625",
-        "osm-way-44104637",
-        "osm-way-44104639",
-        "osm-way-44104640",
-        "osm-way-44104646",
-        "osm-way-44104647",
-        "osm-way-44104664",
-        "osm-way-44104665",
-        "osm-way-44104668",
-        "osm-way-84301838",
-        "osm-way-116967650",
-        "osm-way-116967651",
-        "osm-way-138246207",
-        "osm-way-44104666",
-        "osm-way-44104670",
-        "osm-way-44104671",
-        "osm-relation-9604729",
-        "osm-way-40478057",
-        "osm-way-44104661",
-        "osm-way-44104663",
-        "osm-way-44104672",
-        "osm-way-44104673",
-        "osm-way-44104674",
-        "osm-way-44104676",
-        "osm-way-44104678"
-      ],
-      "buildings": 33,
-      "buildingModels": [
-        {
-          "id": "osm-way-40478076",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104608",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104616",
-          "sections": 6,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104617",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104625",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104637",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104639",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104646",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104647",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967650",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967651",
-          "sections": 5,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104661",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        },
-        {
-          "id": "osm-way-44104674",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        }
-      ],
-      "towerModels": [
-        {
-          "id": "osm-way-41902198",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104640",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104664",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104665",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-relation-9604729",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        }
-      ],
-      "meshes": 883,
-      "materials": 161,
-      "textures": 110,
-      "activeMeshes": 284,
-      "triangles": 7746195,
-      "drawCalls": 966,
-      "fps": 26.730820636264546,
-      "frames": 617,
-      "elapsed": 24.534500000007537,
-      "switches": 1,
-      "switchMs": 4382,
-      "generationMs": 4193.70000000298,
-      "character": {
-        "skeletons": 1,
-        "bones": 31,
-        "skinnedMeshes": 6
-      },
-      "settings": {
-        "sensitivity": 1,
-        "distance": 4.2,
-        "quality": "medium",
-        "renderDistance": 500,
-        "shadows": true,
-        "vegetation": 0.6,
-        "volume": 0.35
-      },
-      "free": true,
-      "mapExpanded": false,
-      "research": false,
-      "wallFps": 26.61776635712083
-    },
-    {
-      "name": "2005",
-      "ready": true,
-      "year": 2005,
-      "position": [
-        -19.302999999999997,
-        26.015
-      ],
-      "y": 0.05205920000000294,
-      "heading": 2.279575635420577,
-      "speed": 0,
-      "grounded": true,
-      "animation": {
-        "state": "idle",
-        "weights": {
-          "idle": 1,
-          "walk": 1.2364210711110682e-98,
-          "run": 4.1871737490637526e-122
-        },
-        "idleFrame": 109.52609536752107,
-        "walkFrame": 7.388316191888862,
-        "runFrame": 6.2061858379338455
-      },
-      "riding": false,
-      "bike": {
-        "visible": false,
-        "speedKmh": 75.60000000000001,
-        "phase": 0,
-        "wheelAngle": 0,
-        "joints": {
-          "L": {
-            "UpperLeg": [
-              -0.10960143383476861,
-              0.771256361156702,
-              0.03945232306477919
-            ],
-            "LowerLeg": [
-              -0.12464305095784312,
-              0.4729062058031559,
-              0.06325747400262571
-            ],
-            "Foot": [
-              -0.11029955170658923,
-              0.01839301362633705,
-              -0.01395556498971473
-            ],
-            "Palm": [
-              -0.2222287743892366,
-              0.8206541873514652,
-              0.09537571125326849
-            ]
-          },
-          "R": {
-            "UpperLeg": [
-              0.11444366722821542,
-              0.7712562419474125,
-              0.039453097701880324
-            ],
-            "LowerLeg": [
-              0.1316529205612369,
-              0.47242138162255287,
-              0.07283329322604004
-            ],
-            "Foot": [
-              0.11374823884113994,
-              0.01839301362633705,
-              -0.01395499682200807
-            ],
-            "Palm": [
-              0.23353452714809464,
-              0.834014568477869,
-              0.062349881430918686
-            ]
-          }
-        }
-      },
-      "coverage": {
-        "roads": 87,
-        "footways": 55,
-        "forests": 20
-      },
-      "elevation": 199.4580592,
-      "runToggled": false,
-      "camera": {
-        "yaw": -0.28,
-        "pitch": 0.18,
-        "desired": 4.8,
-        "actual": 4.8,
-        "obstruction": null
-      },
-      "buildingModelYear": 2025,
-      "trees": {
-        "forest": 11770,
-        "observed": 0
-      },
-      "buildingIds": [
-        "osm-way-40478076",
-        "osm-way-41902198",
-        "osm-way-41902200",
-        "osm-way-41902202",
-        "osm-way-41902204",
-        "osm-way-44104608",
-        "osm-way-44104615",
-        "osm-way-44104616",
-        "osm-way-44104617",
-        "osm-way-44104622",
-        "osm-way-44104623",
-        "osm-way-44104625",
-        "osm-way-44104627",
-        "osm-way-44104628",
-        "osm-way-44104629",
-        "osm-way-44104637",
-        "osm-way-44104639",
-        "osm-way-44104640",
-        "osm-way-44104643",
-        "osm-way-44104646",
-        "osm-way-44104647",
-        "osm-way-44104664",
-        "osm-way-44104665",
-        "osm-way-44104668",
-        "osm-way-47450705",
-        "osm-way-47450739",
-        "osm-way-84301838",
-        "osm-way-116967650",
-        "osm-way-116967651",
-        "osm-way-138246207",
-        "osm-way-258625152",
-        "osm-way-44104666",
-        "osm-way-44104670",
-        "osm-way-44104671",
-        "osm-way-144481259",
-        "osm-relation-9604729",
-        "osm-way-40478057",
-        "osm-way-44104661",
-        "osm-way-44104663",
-        "osm-way-44104672",
-        "osm-way-44104673",
-        "osm-way-44104674",
-        "osm-way-44104676",
-        "osm-way-44104678",
-        "osm-way-144276426"
-      ],
-      "buildings": 45,
-      "buildingModels": [
-        {
-          "id": "osm-way-40478076",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104608",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104616",
-          "sections": 6,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104617",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104625",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104637",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104639",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104646",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104647",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967650",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967651",
-          "sections": 5,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104661",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        },
-        {
-          "id": "osm-way-44104674",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        }
-      ],
-      "towerModels": [
-        {
-          "id": "osm-way-41902198",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104622",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104623",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104627",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104628",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104629",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104640",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104643",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104664",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104665",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-relation-9604729",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        }
-      ],
-      "meshes": 983,
-      "materials": 185,
-      "textures": 132,
-      "activeMeshes": 327,
-      "triangles": 7745536,
-      "drawCalls": 343,
-      "fps": 24.74634991329664,
-      "frames": 779,
-      "elapsed": 30.528300000019513,
-      "switches": 2,
-      "switchMs": 5008.20000000298,
-      "generationMs": 4815.60000000149,
-      "character": {
-        "skeletons": 1,
-        "bones": 31,
-        "skinnedMeshes": 6
-      },
-      "settings": {
-        "sensitivity": 1,
-        "distance": 4.2,
-        "quality": "medium",
-        "renderDistance": 500,
-        "shadows": true,
-        "vegetation": 0.6,
-        "volume": 0.35
-      },
-      "free": true,
-      "mapExpanded": false,
-      "research": false,
-      "wallFps": 24.633681382335556
-    },
-    {
-      "name": "2025",
-      "ready": true,
-      "year": 2025,
-      "position": [
-        -19.302999999999997,
-        26.015
-      ],
-      "y": 0.07205920000000832,
-      "heading": 2.279575635420577,
-      "speed": 0,
-      "grounded": true,
-      "animation": {
-        "state": "idle",
-        "weights": {
-          "idle": 1,
-          "walk": 7.229788524911563e-139,
-          "run": 2.4483876431828195e-162
-        },
-        "idleFrame": 195.95213351458324,
-        "walkFrame": 15.445003344462293,
-        "runFrame": 12.973803304259647
-      },
-      "riding": false,
-      "bike": {
-        "visible": false,
-        "speedKmh": 75.60000000000001,
-        "phase": 0,
-        "wheelAngle": 0,
-        "joints": {
-          "L": {
-            "UpperLeg": [
-              -0.10960143383476861,
-              0.7677774578332901,
-              0.03945232306477919
-            ],
-            "LowerLeg": [
-              -0.12422680632141692,
-              0.4704672247171402,
-              0.07407120816321822
-            ],
-            "Foot": [
-              -0.11029955170658923,
-              0.018393009901046753,
-              -0.01395556498971473
-            ],
-            "Palm": [
-              -0.22000885335057774,
-              0.815895214676857,
-              0.08669159991643482
-            ]
-          },
-          "R": {
-            "UpperLeg": [
-              0.11444366722821542,
-              0.7677773386240005,
-              0.039453097701880324
-            ],
-            "LowerLeg": [
-              0.13138220465839368,
-              0.4702459126710892,
-              0.08305048429429007
-            ],
-            "Foot": [
-              0.11374823884113994,
-              0.018393009901046753,
-              -0.01395499682200807
-            ],
-            "Palm": [
-              0.23529699945834182,
-              0.8318681865930557,
-              0.07822475180432775
-            ]
-          }
-        }
-      },
-      "coverage": {
-        "roads": 396,
-        "footways": 231,
-        "forests": 14
-      },
-      "elevation": 199.4580592,
-      "runToggled": false,
-      "camera": {
-        "yaw": -0.28,
-        "pitch": 0.18,
-        "desired": 4.8,
-        "actual": 4.8,
-        "obstruction": null
-      },
-      "buildingModelYear": 2025,
-      "trees": {
-        "forest": 9237,
-        "observed": 119
-      },
-      "buildingIds": [
-        "osm-way-39621940",
-        "osm-way-40478076",
-        "osm-way-41902198",
-        "osm-way-41902200",
-        "osm-way-41902202",
-        "osm-way-41902204",
-        "osm-way-44104601",
-        "osm-way-44104602",
-        "osm-way-44104603",
-        "osm-way-44104604",
-        "osm-way-44104605",
-        "osm-way-44104606",
-        "osm-way-44104607",
-        "osm-way-44104608",
-        "osm-way-44104609",
-        "osm-way-44104610",
-        "osm-way-44104611",
-        "osm-way-44104612",
-        "osm-way-44104613",
-        "osm-way-44104614",
-        "osm-way-44104615",
-        "osm-way-44104616",
-        "osm-way-44104617",
-        "osm-way-44104618",
-        "osm-way-44104619",
-        "osm-way-44104620",
-        "osm-way-44104622",
-        "osm-way-44104623",
-        "osm-way-44104625",
-        "osm-way-44104626",
-        "osm-way-44104627",
-        "osm-way-44104628",
-        "osm-way-44104629",
-        "osm-way-44104630",
-        "osm-way-44104631",
-        "osm-way-44104637",
-        "osm-way-44104639",
-        "osm-way-44104640",
-        "osm-way-44104643",
-        "osm-way-44104644",
-        "osm-way-44104645",
-        "osm-way-44104646",
-        "osm-way-44104647",
-        "osm-way-44104662",
-        "osm-way-44104664",
-        "osm-way-44104665",
-        "osm-way-44104668",
-        "osm-way-44104675",
-        "osm-way-47450705",
-        "osm-way-47450708",
-        "osm-way-47450739",
-        "osm-way-47463138",
-        "osm-way-84301838",
-        "osm-way-116967650",
-        "osm-way-116967651",
-        "osm-way-137804988",
-        "osm-way-138246207",
-        "osm-way-138966440",
-        "osm-way-138966478",
-        "osm-way-144271762",
-        "osm-way-144327014",
-        "osm-way-144329567",
-        "osm-way-144329569",
-        "osm-way-144329570",
-        "osm-way-144340418",
-        "osm-way-144480152",
-        "osm-way-158469832",
-        "osm-way-161888573",
-        "osm-way-161888574",
-        "osm-way-161888576",
-        "osm-way-161888578",
-        "osm-way-161888581",
-        "osm-way-161888582",
-        "osm-way-258625152",
-        "osm-way-447227123",
-        "osm-way-503207700",
-        "osm-way-503207701",
-        "osm-way-503210194",
-        "osm-way-503210197",
-        "osm-way-503210199",
-        "osm-way-503210959",
-        "osm-way-503211625",
-        "osm-way-503211626",
-        "osm-way-503211627",
-        "osm-way-503211628",
-        "osm-way-503217686",
-        "osm-way-503217689",
-        "osm-way-503217692",
-        "osm-way-503217694",
-        "osm-way-503217696",
-        "osm-way-503217698",
-        "osm-way-503221002",
-        "osm-way-522080889",
-        "osm-way-522931669",
-        "osm-way-688136384",
-        "osm-way-692563185",
-        "osm-way-694519271",
-        "osm-way-694519272",
-        "osm-way-696951549",
-        "osm-way-702237241",
-        "osm-way-899470613",
-        "osm-way-1066977044",
-        "osm-way-1067987564",
-        "osm-way-1124147859",
-        "osm-way-1139282793",
-        "osm-way-1139282794",
-        "osm-way-1139282799",
-        "osm-way-1223026889",
-        "osm-way-1251989321",
-        "osm-way-1253353043",
-        "osm-way-1265837301",
-        "osm-way-1283272815",
-        "osm-relation-2611805",
-        "osm-way-27950159",
-        "osm-way-44104641",
-        "osm-way-44104666",
-        "osm-way-44104667",
-        "osm-way-44104670",
-        "osm-way-44104671",
-        "osm-way-44104680",
-        "osm-way-46597334",
-        "osm-way-138973020",
-        "osm-way-144481259",
-        "osm-way-503248597",
-        "osm-way-503248598",
-        "osm-way-522080888",
-        "osm-way-602891290",
-        "osm-way-602891292",
-        "osm-way-691704722",
-        "osm-way-1124147858",
-        "osm-relation-2611806",
-        "osm-relation-9604729",
-        "osm-way-40478057",
-        "osm-way-44104634",
-        "osm-way-44104656",
-        "osm-way-44104660",
-        "osm-way-44104661",
-        "osm-way-44104663",
-        "osm-way-44104669",
-        "osm-way-44104672",
-        "osm-way-44104673",
-        "osm-way-44104674",
-        "osm-way-44104676",
-        "osm-way-44104678",
-        "osm-way-47943446",
-        "osm-way-144276426",
-        "osm-way-144324767",
-        "osm-way-521743963",
-        "osm-way-44104681",
-        "reference-pavilion-12a",
-        "reference-ventilation-12",
-        "reference-clinic-october5a-construction"
-      ],
-      "buildings": 152,
-      "buildingModels": [
-        {
-          "id": "osm-way-40478076",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104608",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104616",
-          "sections": 6,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104617",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104625",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104637",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104639",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104646",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104647",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967650",
-          "sections": 3,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-116967651",
-          "sections": 5,
-          "floors": 12,
-          "asset": "motoonoff-ii57-adapted"
-        },
-        {
-          "id": "osm-way-44104661",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        },
-        {
-          "id": "osm-way-44104674",
-          "sections": 4,
-          "floors": 5,
-          "asset": "input-render-low-panel-adapted"
-        }
-      ],
-      "towerModels": [
-        {
-          "id": "osm-way-41902198",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104622",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104623",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104627",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104628",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104629",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104640",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104643",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104664",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-way-44104665",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            0,
-            4
-          ],
-          "bays": 5
-        },
-        {
-          "id": "osm-relation-9604729",
-          "basis": "october4",
-          "floors": 16,
-          "loggiaEdges": [
-            2,
-            6
-          ],
-          "bays": 5
-        }
-      ],
-      "meshes": 1481,
-      "materials": 358,
-      "textures": 248,
-      "activeMeshes": 563,
-      "triangles": 7317727,
-      "drawCalls": 1805,
-      "fps": 21.03049421661424,
-      "frames": 917,
-      "elapsed": 36.318300000026824,
-      "switches": 3,
-      "switchMs": 11518.10000000149,
-      "generationMs": 11329.60000000149,
-      "character": {
-        "skeletons": 1,
-        "bones": 31,
-        "skinnedMeshes": 6
-      },
-      "settings": {
-        "sensitivity": 1,
-        "distance": 4.2,
-        "quality": "medium",
-        "renderDistance": 500,
-        "shadows": true,
-        "vegetation": 0.6,
-        "volume": 0.35
-      },
-      "free": true,
-      "mapExpanded": false,
-      "research": false,
-      "wallFps": 20.623493557068365
-    },
-    {
-      "name": "low quality",
-      "ready": true,
-      "year": 2025,
-      "position": [
-        -19.302999999999997,
-        26.015
-      ],
-      "y": 0.07205920000000832,
-      "heading": -0.28,
-      "speed": 0,
-      "grounded": true,
-      "animation": {
-        "state": "idle",
-        "weights": {
-          "idle": 1,
-          "walk": 0,
-          "run": 0
-        },
-        "idleFrame": 69.16400953710081,
-        "walkFrame": 0,
-        "runFrame": 0
-      },
-      "riding": false,
-      "bike": {
-        "visible": false,
-        "speedKmh": 75.60000000000001,
-        "phase": 0,
-        "wheelAngle": 0,
-        "joints": {
-          "L": {
-            "UpperLeg": [
-              -0.10960233051224577,
-              0.7681953459978104,
-              0.039452521641635485
-            ],
-            "LowerLeg": [
-              -0.12426810416667422,
-              0.47076351940631866,
-              0.07299079231677297
-            ],
-            "Foot": [
-              -0.11029913521747403,
-              0.018393009901046753,
-              -0.01395420628489319
-            ],
-            "Palm": [
-              -0.2200871950061014,
-              0.8164149075746536,
-              0.08748902953806237
-            ]
-          },
-          "R": {
-            "UpperLeg": [
-              0.1144436158359099,
-              0.7681952267885208,
-              0.039452503615791557
-            ],
-            "LowerLeg": [
-              0.13140915990169333,
-              0.4705161601305008,
-              0.08201877927365331
-            ],
-            "Foot": [
-              0.11374864419838104,
-              0.018393009901046753,
-              -0.013954751417315947
-            ],
-            "Palm": [
-              0.23510369811202736,
-              0.8319645076990128,
-              0.07515530470840304
-            ]
-          }
-        }
-      },
-      "coverage": {
-        "roads": 396,
-        "footways": 231,
-        "forests": 14
-      },
-      "elevation": 199.4580592,
-      "runToggled": false,
-      "camera": {
-        "yaw": -0.28,
-        "pitch": 0.18,
-        "desired": 5.5,
-        "actual": 5.499999999999999,
-        "obstruction": null
-      },
-      "buildingModelYear": 2025,
-      "trees": {
-        "forest": 9237,
-        "observed": 119
+        "observed": 115
       },
       "buildingIds": [
         "osm-way-39621940",
@@ -2106,14 +508,1647 @@
       "materials": 359,
       "textures": 248,
       "activeMeshes": 562,
-      "triangles": 7317727,
-      "drawCalls": 643,
-      "fps": 36.34161114476074,
-      "frames": 182,
-      "elapsed": 5.28709999999404,
+      "triangles": 7355135,
+      "drawCalls": 1817,
+      "fps": 21.01281781904494,
+      "frames": 88,
+      "elapsed": 4.013999999880788,
       "switches": 0,
       "switchMs": 0,
-      "generationMs": 11359.39999999851,
+      "generationMs": 26289.30000001192,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false
+    },
+    {
+      "name": "1985",
+      "ready": true,
+      "year": 1985,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": 0.07205920000000295,
+      "heading": 2.279575635420577,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 1.7885522087823609e-47,
+          "run": 2.91632954040075e-67
+        },
+        "idleFrame": 169.4081049013139,
+        "walkFrame": 19.424980265982413,
+        "runFrame": 16.31698404586877
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10960143383476861,
+              0.7699974924325943,
+              0.03945232306477919
+            ],
+            "LowerLeg": [
+              -0.12455754916811657,
+              0.4718366414308548,
+              0.06556938238861676
+            ],
+            "Foot": [
+              -0.11029955170658923,
+              0.018393009901046753,
+              -0.01395556498971473
+            ],
+            "Palm": [
+              -0.2215793501487724,
+              0.8191458135843277,
+              0.09386226916751639
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11444366722821542,
+              0.7699973732233047,
+              0.039453097701880324
+            ],
+            "LowerLeg": [
+              0.13160149201144122,
+              0.4714076668024063,
+              0.0749825721804882
+            ],
+            "Foot": [
+              0.11374823884113994,
+              0.018393009901046753,
+              -0.01395499682200807
+            ],
+            "Palm": [
+              0.23390511355944454,
+              0.8330062180757523,
+              0.06599662973246723
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 72,
+        "footways": 49,
+        "forests": 15
+      },
+      "elevation": 199.4580592,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildingModelYear": 2025,
+      "buildingGeometryCache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 63,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "trees": {
+        "forest": 12159,
+        "observed": 0
+      },
+      "buildingIds": [
+        "osm-way-40478076",
+        "osm-way-41902198",
+        "osm-way-41902202",
+        "osm-way-41902204",
+        "osm-way-44104608",
+        "osm-way-44104615",
+        "osm-way-44104616",
+        "osm-way-44104617",
+        "osm-way-44104625",
+        "osm-way-44104637",
+        "osm-way-44104639",
+        "osm-way-44104640",
+        "osm-way-44104646",
+        "osm-way-44104647",
+        "osm-way-44104664",
+        "osm-way-44104665",
+        "osm-way-44104668",
+        "osm-way-84301838",
+        "osm-way-116967650",
+        "osm-way-116967651",
+        "osm-way-138246207",
+        "osm-way-44104666",
+        "osm-way-44104670",
+        "osm-way-44104671",
+        "osm-relation-9604729",
+        "osm-way-40478057",
+        "osm-way-44104661",
+        "osm-way-44104663",
+        "osm-way-44104672",
+        "osm-way-44104673",
+        "osm-way-44104674",
+        "osm-way-44104676",
+        "osm-way-44104678"
+      ],
+      "buildings": 33,
+      "buildingModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 883,
+      "materials": 161,
+      "textures": 110,
+      "activeMeshes": 285,
+      "triangles": 7748940,
+      "drawCalls": 299,
+      "fps": 26.032627560413673,
+      "frames": 508,
+      "elapsed": 22.532000000178925,
+      "switches": 1,
+      "switchMs": 11383.100000023842,
+      "generationMs": 11172.399999976158,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.2,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false,
+      "wallFps": 19.560072091195863
+    },
+    {
+      "name": "2005",
+      "ready": true,
+      "year": 2005,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": 0.01705920000001015,
+      "heading": 2.279575635420577,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 4.821959478351713e-89,
+          "run": 7.862461492754593e-109
+        },
+        "idleFrame": 195.53213351368913,
+        "walkFrame": 34.12730503473995,
+        "runFrame": 28.666937322738427
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10960143383476861,
+              0.7678353860974312,
+              0.03945232306477919
+            ],
+            "LowerLeg": [
+              -0.12423257669922805,
+              0.47050855308771133,
+              0.07392556304819209
+            ],
+            "Foot": [
+              -0.11029955170658923,
+              0.01839301362633705,
+              -0.01395556498971473
+            ],
+            "Palm": [
+              -0.22001466678932502,
+              0.8159706071019173,
+              0.0868273129700583
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11444366722821542,
+              0.7678352668881416,
+              0.039453097701880324
+            ],
+            "LowerLeg": [
+              0.13138615718128221,
+              0.47028321772813797,
+              0.082908150763501
+            ],
+            "Foot": [
+              0.11374823884113994,
+              0.01839301735162735,
+              -0.01395499682200807
+            ],
+            "Palm": [
+              0.23530344307050655,
+              0.8319056108593941,
+              0.07802676766277727
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 87,
+        "footways": 55,
+        "forests": 20
+      },
+      "elevation": 199.4580592,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildingModelYear": 2025,
+      "buildingGeometryCache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 131,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "trees": {
+        "forest": 11770,
+        "observed": 4
+      },
+      "buildingIds": [
+        "osm-way-40478076",
+        "osm-way-41902198",
+        "osm-way-41902200",
+        "osm-way-41902202",
+        "osm-way-41902204",
+        "osm-way-44104608",
+        "osm-way-44104615",
+        "osm-way-44104616",
+        "osm-way-44104617",
+        "osm-way-44104622",
+        "osm-way-44104623",
+        "osm-way-44104625",
+        "osm-way-44104627",
+        "osm-way-44104628",
+        "osm-way-44104629",
+        "osm-way-44104637",
+        "osm-way-44104639",
+        "osm-way-44104640",
+        "osm-way-44104643",
+        "osm-way-44104646",
+        "osm-way-44104647",
+        "osm-way-44104664",
+        "osm-way-44104665",
+        "osm-way-44104668",
+        "osm-way-47450705",
+        "osm-way-47450739",
+        "osm-way-84301838",
+        "osm-way-116967650",
+        "osm-way-116967651",
+        "osm-way-138246207",
+        "osm-way-258625152",
+        "osm-way-44104666",
+        "osm-way-44104670",
+        "osm-way-44104671",
+        "osm-way-144481259",
+        "osm-relation-9604729",
+        "osm-way-40478057",
+        "osm-way-44104661",
+        "osm-way-44104663",
+        "osm-way-44104672",
+        "osm-way-44104673",
+        "osm-way-44104674",
+        "osm-way-44104676",
+        "osm-way-44104678",
+        "osm-way-144276426"
+      ],
+      "buildings": 45,
+      "buildingModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104622",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104623",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104627",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104628",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104629",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104643",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134,
+      "activeMeshes": 326,
+      "triangles": 7748471,
+      "drawCalls": 343,
+      "fps": 26.06655660841223,
+      "frames": 672,
+      "elapsed": 28.51430000019087,
+      "switches": 2,
+      "switchMs": 6243.599999964237,
+      "generationMs": 6038.399999976158,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.2,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false,
+      "wallFps": 26.311988874117496
+    },
+    {
+      "name": "2025",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": 0.07205920000000832,
+      "heading": 2.279575635420577,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 1.226787546085608e-128,
+          "run": 2.0003423679093497e-148
+        },
+        "idleFrame": 221.96618119597406,
+        "walkFrame": 13.885434571225687,
+        "runFrame": 11.66376548476692
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10960143383476861,
+              0.7639392167329788,
+              0.03945232306477919
+            ],
+            "LowerLeg": [
+              -0.12386805361109055,
+              0.46784617006778717,
+              0.08339601088721338
+            ],
+            "Foot": [
+              -0.11029955170658923,
+              0.018393009901046753,
+              -0.01395556498971473
+            ],
+            "Palm": [
+              -0.22097763425529138,
+              0.8111478239297867,
+              0.07830097847624984
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.11444366722821542,
+              0.7639390975236893,
+              0.039453097701880324
+            ],
+            "LowerLeg": [
+              0.13114374718600175,
+              0.46784599125385284,
+              0.09201398137167871
+            ],
+            "Foot": [
+              0.11374823884113994,
+              0.018393009901046753,
+              -0.01395499682200807
+            ],
+            "Palm": [
+              0.2348211429591629,
+              0.8291986137628555,
+              0.08788416027027779
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 400,
+        "footways": 235,
+        "forests": 14
+      },
+      "elevation": 199.4580592,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 4.8,
+        "actual": 4.8,
+        "obstruction": null
+      },
+      "buildingModelYear": 2025,
+      "buildingGeometryCache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 199,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "trees": {
+        "forest": 9237,
+        "observed": 115
+      },
+      "buildingIds": [
+        "osm-way-39621940",
+        "osm-way-40478076",
+        "osm-way-41902198",
+        "osm-way-41902200",
+        "osm-way-41902202",
+        "osm-way-41902204",
+        "osm-way-44104601",
+        "osm-way-44104602",
+        "osm-way-44104603",
+        "osm-way-44104604",
+        "osm-way-44104605",
+        "osm-way-44104606",
+        "osm-way-44104607",
+        "osm-way-44104608",
+        "osm-way-44104609",
+        "osm-way-44104610",
+        "osm-way-44104611",
+        "osm-way-44104612",
+        "osm-way-44104613",
+        "osm-way-44104614",
+        "osm-way-44104615",
+        "osm-way-44104616",
+        "osm-way-44104617",
+        "osm-way-44104618",
+        "osm-way-44104619",
+        "osm-way-44104620",
+        "osm-way-44104622",
+        "osm-way-44104623",
+        "osm-way-44104625",
+        "osm-way-44104626",
+        "osm-way-44104627",
+        "osm-way-44104628",
+        "osm-way-44104629",
+        "osm-way-44104630",
+        "osm-way-44104631",
+        "osm-way-44104637",
+        "osm-way-44104639",
+        "osm-way-44104640",
+        "osm-way-44104643",
+        "osm-way-44104644",
+        "osm-way-44104645",
+        "osm-way-44104646",
+        "osm-way-44104647",
+        "osm-way-44104662",
+        "osm-way-44104664",
+        "osm-way-44104665",
+        "osm-way-44104668",
+        "osm-way-44104675",
+        "osm-way-47450705",
+        "osm-way-47450708",
+        "osm-way-47450739",
+        "osm-way-47463138",
+        "osm-way-84301838",
+        "osm-way-116967650",
+        "osm-way-116967651",
+        "osm-way-137804988",
+        "osm-way-138246207",
+        "osm-way-138966440",
+        "osm-way-138966478",
+        "osm-way-144271762",
+        "osm-way-144327014",
+        "osm-way-144329567",
+        "osm-way-144329569",
+        "osm-way-144329570",
+        "osm-way-144340418",
+        "osm-way-144480152",
+        "osm-way-158469832",
+        "osm-way-161888573",
+        "osm-way-161888574",
+        "osm-way-161888576",
+        "osm-way-161888578",
+        "osm-way-161888581",
+        "osm-way-161888582",
+        "osm-way-258625152",
+        "osm-way-447227123",
+        "osm-way-503207700",
+        "osm-way-503207701",
+        "osm-way-503210194",
+        "osm-way-503210197",
+        "osm-way-503210199",
+        "osm-way-503210959",
+        "osm-way-503211625",
+        "osm-way-503211626",
+        "osm-way-503211627",
+        "osm-way-503211628",
+        "osm-way-503217686",
+        "osm-way-503217689",
+        "osm-way-503217692",
+        "osm-way-503217694",
+        "osm-way-503217696",
+        "osm-way-503217698",
+        "osm-way-503221002",
+        "osm-way-522080889",
+        "osm-way-522931669",
+        "osm-way-688136384",
+        "osm-way-692563185",
+        "osm-way-694519271",
+        "osm-way-694519272",
+        "osm-way-696951549",
+        "osm-way-702237241",
+        "osm-way-899470613",
+        "osm-way-1066977044",
+        "osm-way-1067987564",
+        "osm-way-1124147859",
+        "osm-way-1139282793",
+        "osm-way-1139282794",
+        "osm-way-1139282799",
+        "osm-way-1223026889",
+        "osm-way-1251989321",
+        "osm-way-1253353043",
+        "osm-way-1265837301",
+        "osm-way-1283272815",
+        "osm-relation-2611805",
+        "osm-way-27950159",
+        "osm-way-44104641",
+        "osm-way-44104666",
+        "osm-way-44104667",
+        "osm-way-44104670",
+        "osm-way-44104671",
+        "osm-way-44104680",
+        "osm-way-46597334",
+        "osm-way-138973020",
+        "osm-way-144481259",
+        "osm-way-503248597",
+        "osm-way-503248598",
+        "osm-way-522080888",
+        "osm-way-602891290",
+        "osm-way-602891292",
+        "osm-way-691704722",
+        "osm-way-1124147858",
+        "osm-relation-2611806",
+        "osm-relation-9604729",
+        "osm-way-40478057",
+        "osm-way-44104634",
+        "osm-way-44104656",
+        "osm-way-44104660",
+        "osm-way-44104661",
+        "osm-way-44104663",
+        "osm-way-44104669",
+        "osm-way-44104672",
+        "osm-way-44104673",
+        "osm-way-44104674",
+        "osm-way-44104676",
+        "osm-way-44104678",
+        "osm-way-47943446",
+        "osm-way-144276426",
+        "osm-way-144324767",
+        "osm-way-521743963",
+        "osm-way-44104681",
+        "reference-pavilion-12a",
+        "reference-ventilation-12",
+        "reference-clinic-october5a-construction"
+      ],
+      "buildings": 152,
+      "buildingModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104622",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104623",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104627",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104628",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104629",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104643",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 1481,
+      "materials": 358,
+      "textures": 248,
+      "activeMeshes": 562,
+      "triangles": 7355135,
+      "drawCalls": 656,
+      "fps": 22.41817366631862,
+      "frames": 808,
+      "elapsed": 34.212400000274265,
+      "switches": 3,
+      "switchMs": 14508.100000023842,
+      "generationMs": 14300.699999988079,
+      "character": {
+        "skeletons": 1,
+        "bones": 31,
+        "skinnedMeshes": 6
+      },
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.2,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "free": true,
+      "mapExpanded": false,
+      "research": false,
+      "wallFps": 22.262214157180537
+    },
+    {
+      "name": "low quality",
+      "ready": true,
+      "year": 2025,
+      "position": [
+        -19.302999999999997,
+        26.015
+      ],
+      "y": 0.07205920000000832,
+      "heading": -0.28,
+      "speed": 0,
+      "grounded": true,
+      "animation": {
+        "state": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0
+        },
+        "idleFrame": 70.44800953388216,
+        "walkFrame": 0,
+        "runFrame": 0
+      },
+      "riding": false,
+      "bike": {
+        "visible": false,
+        "speedKmh": 75.60000000000001,
+        "phase": 0,
+        "wheelAngle": 0,
+        "joints": {
+          "L": {
+            "UpperLeg": [
+              -0.10960233051224577,
+              0.7683227807283401,
+              0.039452521641635485
+            ],
+            "LowerLeg": [
+              -0.12428338258524718,
+              0.47085143625736237,
+              0.07263398130601217
+            ],
+            "Foot": [
+              -0.11029913521747403,
+              0.018393009901046753,
+              -0.01395420628489319
+            ],
+            "Palm": [
+              -0.22009634440615855,
+              0.8165824562311172,
+              0.08780920280548798
+            ]
+          },
+          "R": {
+            "UpperLeg": [
+              0.1144436158359099,
+              0.7683226615190506,
+              0.039452503615791557
+            ],
+            "LowerLeg": [
+              0.1314185374390604,
+              0.47059543430805206,
+              0.08167869400949712
+            ],
+            "Foot": [
+              0.11374864419838104,
+              0.018393009901046753,
+              -0.013954751417315947
+            ],
+            "Palm": [
+              0.23509081911981866,
+              0.8320431262254715,
+              0.07466880216560412
+            ]
+          }
+        }
+      },
+      "coverage": {
+        "roads": 400,
+        "footways": 235,
+        "forests": 14
+      },
+      "elevation": 199.4580592,
+      "runToggled": false,
+      "camera": {
+        "yaw": -0.28,
+        "pitch": 0.18,
+        "desired": 5.5,
+        "actual": 5.499999999999999,
+        "obstruction": null
+      },
+      "buildingModelYear": 2025,
+      "buildingGeometryCache": {
+        "entries": 68,
+        "estimatedArrayBytes": 36041776,
+        "hits": 0,
+        "misses": 68,
+        "limitBytes": 50331648
+      },
+      "trees": {
+        "forest": 9237,
+        "observed": 115
+      },
+      "buildingIds": [
+        "osm-way-39621940",
+        "osm-way-40478076",
+        "osm-way-41902198",
+        "osm-way-41902200",
+        "osm-way-41902202",
+        "osm-way-41902204",
+        "osm-way-44104601",
+        "osm-way-44104602",
+        "osm-way-44104603",
+        "osm-way-44104604",
+        "osm-way-44104605",
+        "osm-way-44104606",
+        "osm-way-44104607",
+        "osm-way-44104608",
+        "osm-way-44104609",
+        "osm-way-44104610",
+        "osm-way-44104611",
+        "osm-way-44104612",
+        "osm-way-44104613",
+        "osm-way-44104614",
+        "osm-way-44104615",
+        "osm-way-44104616",
+        "osm-way-44104617",
+        "osm-way-44104618",
+        "osm-way-44104619",
+        "osm-way-44104620",
+        "osm-way-44104622",
+        "osm-way-44104623",
+        "osm-way-44104625",
+        "osm-way-44104626",
+        "osm-way-44104627",
+        "osm-way-44104628",
+        "osm-way-44104629",
+        "osm-way-44104630",
+        "osm-way-44104631",
+        "osm-way-44104637",
+        "osm-way-44104639",
+        "osm-way-44104640",
+        "osm-way-44104643",
+        "osm-way-44104644",
+        "osm-way-44104645",
+        "osm-way-44104646",
+        "osm-way-44104647",
+        "osm-way-44104662",
+        "osm-way-44104664",
+        "osm-way-44104665",
+        "osm-way-44104668",
+        "osm-way-44104675",
+        "osm-way-47450705",
+        "osm-way-47450708",
+        "osm-way-47450739",
+        "osm-way-47463138",
+        "osm-way-84301838",
+        "osm-way-116967650",
+        "osm-way-116967651",
+        "osm-way-137804988",
+        "osm-way-138246207",
+        "osm-way-138966440",
+        "osm-way-138966478",
+        "osm-way-144271762",
+        "osm-way-144327014",
+        "osm-way-144329567",
+        "osm-way-144329569",
+        "osm-way-144329570",
+        "osm-way-144340418",
+        "osm-way-144480152",
+        "osm-way-158469832",
+        "osm-way-161888573",
+        "osm-way-161888574",
+        "osm-way-161888576",
+        "osm-way-161888578",
+        "osm-way-161888581",
+        "osm-way-161888582",
+        "osm-way-258625152",
+        "osm-way-447227123",
+        "osm-way-503207700",
+        "osm-way-503207701",
+        "osm-way-503210194",
+        "osm-way-503210197",
+        "osm-way-503210199",
+        "osm-way-503210959",
+        "osm-way-503211625",
+        "osm-way-503211626",
+        "osm-way-503211627",
+        "osm-way-503211628",
+        "osm-way-503217686",
+        "osm-way-503217689",
+        "osm-way-503217692",
+        "osm-way-503217694",
+        "osm-way-503217696",
+        "osm-way-503217698",
+        "osm-way-503221002",
+        "osm-way-522080889",
+        "osm-way-522931669",
+        "osm-way-688136384",
+        "osm-way-692563185",
+        "osm-way-694519271",
+        "osm-way-694519272",
+        "osm-way-696951549",
+        "osm-way-702237241",
+        "osm-way-899470613",
+        "osm-way-1066977044",
+        "osm-way-1067987564",
+        "osm-way-1124147859",
+        "osm-way-1139282793",
+        "osm-way-1139282794",
+        "osm-way-1139282799",
+        "osm-way-1223026889",
+        "osm-way-1251989321",
+        "osm-way-1253353043",
+        "osm-way-1265837301",
+        "osm-way-1283272815",
+        "osm-relation-2611805",
+        "osm-way-27950159",
+        "osm-way-44104641",
+        "osm-way-44104666",
+        "osm-way-44104667",
+        "osm-way-44104670",
+        "osm-way-44104671",
+        "osm-way-44104680",
+        "osm-way-46597334",
+        "osm-way-138973020",
+        "osm-way-144481259",
+        "osm-way-503248597",
+        "osm-way-503248598",
+        "osm-way-522080888",
+        "osm-way-602891290",
+        "osm-way-602891292",
+        "osm-way-691704722",
+        "osm-way-1124147858",
+        "osm-relation-2611806",
+        "osm-relation-9604729",
+        "osm-way-40478057",
+        "osm-way-44104634",
+        "osm-way-44104656",
+        "osm-way-44104660",
+        "osm-way-44104661",
+        "osm-way-44104663",
+        "osm-way-44104669",
+        "osm-way-44104672",
+        "osm-way-44104673",
+        "osm-way-44104674",
+        "osm-way-44104676",
+        "osm-way-44104678",
+        "osm-way-47943446",
+        "osm-way-144276426",
+        "osm-way-144324767",
+        "osm-way-521743963",
+        "osm-way-44104681",
+        "reference-pavilion-12a",
+        "reference-ventilation-12",
+        "reference-clinic-october5a-construction"
+      ],
+      "buildings": 152,
+      "buildingModels": [
+        {
+          "id": "osm-way-40478076",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104608",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104616",
+          "sections": 6,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104617",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104625",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104637",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104639",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104646",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104647",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967650",
+          "sections": 3,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-116967651",
+          "sections": 5,
+          "floors": 12,
+          "asset": "motoonoff-ii57-adapted"
+        },
+        {
+          "id": "osm-way-44104661",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        },
+        {
+          "id": "osm-way-44104674",
+          "sections": 4,
+          "floors": 5,
+          "asset": "input-render-low-panel-adapted"
+        }
+      ],
+      "towerModels": [
+        {
+          "id": "osm-way-41902198",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104622",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104623",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104627",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104628",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104629",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104640",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104643",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104664",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-way-44104665",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            0,
+            4
+          ],
+          "bays": 5
+        },
+        {
+          "id": "osm-relation-9604729",
+          "basis": "october4",
+          "floors": 16,
+          "loggiaEdges": [
+            2,
+            6
+          ],
+          "bays": 5
+        }
+      ],
+      "meshes": 1481,
+      "materials": 359,
+      "textures": 248,
+      "activeMeshes": 561,
+      "triangles": 7355135,
+      "drawCalls": 655,
+      "fps": 33.59086328428977,
+      "frames": 181,
+      "elapsed": 5.233400000035762,
+      "switches": 0,
+      "switchMs": 0,
+      "generationMs": 15856.100000023842,
       "character": {
         "skeletons": 1,
         "bones": 31,
@@ -2136,96 +2171,96 @@
   "switches": [
     {
       "year": 1985,
-      "totalMs": 4536.70000000298,
-      "generationMs": 4351.89999999851,
+      "totalMs": 6000.300000011921,
+      "generationMs": 5808.699999988079,
       "meshes": 883,
       "materials": 161,
       "textures": 110
     },
     {
       "year": 2005,
-      "totalMs": 4959.70000000298,
-      "generationMs": 4769.39999999851,
-      "meshes": 983,
-      "materials": 185,
-      "textures": 132
+      "totalMs": 6693.600000023842,
+      "generationMs": 6507.400000035763,
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
     },
     {
       "year": 2025,
-      "totalMs": 11164.89999999851,
-      "generationMs": 10976.5,
+      "totalMs": 14160.800000011921,
+      "generationMs": 13958.300000011921,
       "meshes": 1481,
       "materials": 358,
       "textures": 248
     },
     {
       "year": 1985,
-      "totalMs": 4583.5,
-      "generationMs": 4395.10000000149,
+      "totalMs": 5595.5,
+      "generationMs": 5407.399999976158,
       "meshes": 883,
       "materials": 161,
       "textures": 110
     },
     {
       "year": 2005,
-      "totalMs": 4925.19999999553,
-      "generationMs": 4740.39999999851,
-      "meshes": 983,
-      "materials": 185,
-      "textures": 132
+      "totalMs": 6800.899999976158,
+      "generationMs": 6402.300000011921,
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
     },
     {
       "year": 2025,
-      "totalMs": 10867.5,
-      "generationMs": 10678.70000000298,
+      "totalMs": 19896,
+      "generationMs": 19619.399999976158,
       "meshes": 1481,
       "materials": 358,
       "textures": 248
     },
     {
       "year": 1985,
-      "totalMs": 4445.5,
-      "generationMs": 4261.10000000149,
+      "totalMs": 5853.199999988079,
+      "generationMs": 5662.399999976158,
       "meshes": 883,
       "materials": 161,
       "textures": 110
     },
     {
       "year": 2005,
-      "totalMs": 5254.20000000298,
-      "generationMs": 5067.80000000447,
-      "meshes": 983,
-      "materials": 185,
-      "textures": 132
+      "totalMs": 5984.300000011921,
+      "generationMs": 5793.400000035763,
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
     },
     {
       "year": 2025,
-      "totalMs": 10981.39999999851,
-      "generationMs": 10794.29999999702,
+      "totalMs": 14865.399999976158,
+      "generationMs": 14675.899999976158,
       "meshes": 1481,
       "materials": 358,
       "textures": 248
     },
     {
       "year": 1985,
-      "totalMs": 4310.89999999851,
-      "generationMs": 4121.39999999851,
+      "totalMs": 6355.800000011921,
+      "generationMs": 6065.699999988079,
       "meshes": 883,
       "materials": 161,
       "textures": 110
     },
     {
       "year": 2005,
-      "totalMs": 5587.60000000149,
-      "generationMs": 5383.29999999702,
-      "meshes": 983,
-      "materials": 185,
-      "textures": 132
+      "totalMs": 6562.199999988079,
+      "generationMs": 6363.100000023842,
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
     },
     {
       "year": 2025,
-      "totalMs": 11368.29999999702,
-      "generationMs": 11181.10000000149,
+      "totalMs": 20145.5,
+      "generationMs": 19935.5,
       "meshes": 1481,
       "materials": 358,
       "textures": 248
@@ -2236,17 +2271,17 @@
     "arch": "x64",
     "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
     "memoryGiB": 8,
-    "chrome": "158.0.8127.89"
+    "chrome": "158.0.8127.108"
   },
-  "initialReadyMs": 13918.248623,
+  "initialReadyMs": 34060.445906,
   "diagnostics": {
     "renderer": {
       "vendor": "Google Inc. (Intel)",
       "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     },
-    "memory": 512406469
+    "memory": 433917907
   },
-  "lowQualityWallFps": 36.62643126896567,
+  "lowQualityWallFps": 35.73666270838053,
   "success": true
 }

@@ -55,6 +55,8 @@ export interface Building {
   completed: Attribute<HistoricalDate>; started: Attribute<HistoricalDate>;
   demolished: Attribute<HistoricalDate>; series: Attribute<string | null>;
   facade: Attribute<string>; presence: Attribute<string>; states: HistoricalState[];
+  /** Material observations never change model geometry or construction dates. */
+  finishPeriods?:{year:Year;observedYear:number;wallColor?:string;facade?:string;confidence:Confidence;evidence:string[];note:string}[];
   tags: Record<string, string>; background?: boolean;
   architecture?: Attribute<{bayWidth?:number;floorHeight?:number;balconyEvery?:number;balconyDepth?:number;facadeColor?:string}>;
   entrances?:Attribute<Entrance[]>;
@@ -131,7 +133,7 @@ export interface WorldData {
     fences?:Fence[];sports?:SportsArea[];
     spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
-    trees: {id:string;position:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
+    trees: {id:string;position:Point;sourcePosition?:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board'|'forest-swing'|'outdoor-gym';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     courts?: {id:string;name:string;points:Point[];from:Year;to:Year;style?:'wood-low'|'modern';boardHeight?:number;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];

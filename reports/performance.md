@@ -228,3 +228,20 @@ Native Chrome158.0.8127.89, macOS/x64,1440x900, medium/shadows/vegetation0.6; In
 Readiness13807ms. Tree totals12159/11770/9356; dated building inventories remain33/45/152. Total modern park procedural trunks by P1-P5:148/226/469/21/546. All generated trunks stay inside dated woodland masks/holes, roads and entrances remain clear, and repeated2005/2025 generations preserve resource/tree counts. Inventory triangles include instances, not just visible triangles.
 
 134 unit +4 API tests and final production build pass;45 full movement/camera/atlas checks passed before the final millimetre topology repair, and52 focused native checks passed against the final data. Focused captures include27 landscape and9 reused-building views. Inspected1985 east woodland/P5,2005 P3 and2025 P5/P4; P4 camera is shortened by a nearby obstacle and is not an unobstructed view of the entire square. The counts/polygon-source checks do not prove exact individual tree positions. Zero runtime/shader errors; source and geography limitations remain in landscape_evidence.md. Raw settings/samples/park counts: [focused run](tree-cover-browser.json); original baseline run preserved in forest-models-browser.json. Screenshots stay local/ignored.
+
+
+## Era finishes / ground layout — 2026-12-07
+
+Isolated branch `codex/era-surfaces-20261207`, production preview127.0.0.1:4183. Native Chrome158.0.8127.108/macOS,1440×900, medium/shadows/vegetation0.6; Intel i5-8259U,8GiB,IrisPlus655 via ANGLE Metal. One QA browser; no simultaneous test/build process from this task. The owner was working in parallel; other active Chrome renderers and substantial OS contention were observed. These are loaded-machine measurements, not controlled before/after comparisons. Source panorama pixels were not retained as assets.
+
+Each of three views per era settles1.8s and samples frames over3s wall time. Readiness37504ms.
+
+| Era | Buildings | Forest / observed trees | Wall FPS range | Generation ms | Inventory triangles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|1985|33|12159 / 0|4.3–7.5|20518|7748940|
+|2005|45|11770 / 4|10.4–19.5|17886|7748471|
+|2025|152|9237 / 123|3.6–11.0|65554|7338948|
+
+The FPS results are poor under this load; no frame-rate improvement is established. Geometry reuse is independently verified: actual Sol6 shell hash2318935817 is identical across all eras, with the2005 concrete tint separate from modern fallback. The cache holds73 entries /38692736 estimated array bytes (36.9MiB), below48MiB. During repeated2005/2025 switches, cache hits267→471 while misses remain73; mesh/material/texture counts remain stable. This caches CPU arrays, not whole scenes or GPU textures; array-object overhead is outside the estimate. Inventory triangles include instances, not only visible geometry.
+
+Final data:138 unit tests pass with `npx vitest run --maxWorkers=1 --no-file-parallelism`,4 HTTP/SQLite tests pass and production build passes (29.03s). An earlier parallel `npm test` run exceeded the existing30s forest-test limit;137 other tests passed, and the unchanged test passed in the serial run. Full45 movement/camera/atlas checks passed before the final data-only cycleway/tree correction; all34 focused geometry/material/cache/lawn/inventory/grounding checks pass on the final build. Zero runtime/shader errors. Nine final game captures produced; Sol6 modern/2005, northern sidewalk and plaza views inspected. Raw samples: [focused report](era-surfaces-browser.json), [full regression](browser-results.json). Screenshots remain local/ignored. Exact hidden ground edges remain unverified.

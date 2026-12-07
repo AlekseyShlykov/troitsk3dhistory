@@ -139,7 +139,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())
@@ -280,6 +280,20 @@ def main():
             data['environment'][key].extend(copy.deepcopy(authored.get(key, [])))
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
+    reviewed_surfaces=ROOT/'data/overrides/era-surface-review.json'
+    if reviewed_surfaces.exists():
+        reviewed=json.loads(reviewed_surfaces.read_text())
+        data['environment']['paths'].extend(copy.deepcopy(reviewed['paths']))
+        data['environment']['trees'].extend(copy.deepcopy(reviewed.get('trees',[])))
+        data['land'].extend(copy.deepcopy(reviewed['lawns']))
+        for correction in reviewed.get('periodCorrections',[]):
+            path=next(r for r in data['environment']['paths'] if r['id']==correction['id'])
+            period=next(p for p in path['periods'] if p['year']==correction['year'])
+            period.update(copy.deepcopy(correction['period']))
+        for correction in reviewed.get('treeCorrections',[]):
+            tree=next(t for t in data['environment']['trees'] if t['id']==correction['id'])
+            tree['sourcePosition']=tree['position']
+            tree.update(copy.deepcopy({k:v for k,v in correction.items() if k!='id'}))
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))

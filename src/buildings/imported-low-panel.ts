@@ -52,13 +52,14 @@ export function lowPanelGeometry(b:Building,asset:LowPanelAsset,part:LowPanelAss
  }
  const normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);return {positions,indices,normals,uvs};
 }
-export function importedLowPanel(scene:Scene,b:Building,asset:LowPanelAsset){
+export function importedLowPanel(scene:Scene,b:Building,asset:LowPanelAsset,tint=b.lowPanelAsset!.value.tint,cache?:import('./geometry-cache').BuildingGeometryCache){
  const meshes:Mesh[]=[],walls:Mesh[]=[],binding=b.lowPanelAsset!.value;
+ const signature=JSON.stringify(['low-panel',asset.id,b.id,b.footprint,buildingProfile(b),buildingDatum(b),binding.sections,binding.corners,binding.stairFractions]);
  for(let block=0;block<binding.sections/2;block++)for(const [i,part] of asset.parts.entries()){
-  const name=`low-panel-${part.material}-${binding.tint}`,existing=scene.getMaterialByName(name) as StandardMaterial|null;
+  const name=`low-panel-${part.material}-${tint}`,existing=scene.getMaterialByName(name) as StandardMaterial|null;
   const mat=existing??new StandardMaterial(name,scene);
-  if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/buildings/low-panel/material-${part.material}.jpg`,scene);mat.diffuseColor=Color3.FromHexString(binding.tint);mat.specularColor.set(.08,.08,.08);mat.backFaceCulling=false;}
-  const mesh=new Mesh(`${b.id}-imported-low-panel-${block}-${i}`,scene),vd=new VertexData();Object.assign(vd,lowPanelGeometry(b,asset,part,block));vd.applyToMesh(mesh);
+  if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/buildings/low-panel/material-${part.material}.jpg`,scene);mat.diffuseColor=Color3.FromHexString(tint);mat.specularColor.set(.08,.08,.08);mat.backFaceCulling=false;}
+  const mesh=new Mesh(`${b.id}-imported-low-panel-${block}-${i}`,scene),vd=new VertexData();Object.assign(vd,cache?cache.get(signature+':'+block+':'+i,()=>lowPanelGeometry(b,asset,part,block)):lowPanelGeometry(b,asset,part,block));vd.applyToMesh(mesh);
   mesh.material=mat;mesh.receiveShadows=part.material!==0;mesh.metadata={buildingId:b.id,asset:'input-render-low-panel-adapted',floors:5,block};mesh.freezeWorldMatrix();meshes.push(mesh);walls.push(mesh);
  }
  // The source ends at its datum; extend a plain foundation to sloping ground.

@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-07T11:57:17.793Z",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "chrome": "158.0.8127.108"
+  },
+  "checks": [
+    "2005 preserves dated inventory",
+    "2005 withholds every unsupported or later building",
+    "Four explicitly inferred2010 conifer anchors appear only in the2005 proxy",
+    "2005 random forest trunks leave dated lawns open",
+    "2005 retains all shared imported models",
+    "2005 uses identical Sol6 shell vertices across material changes",
+    "2005 actual material follows dated finish or modern fallback",
+    "2005 south-walk remains playable and grounded",
+    "2005 north-walk remains playable and grounded",
+    "2005 plaza remains playable and grounded",
+    "Inspector distinguishes2010 source from2005 reconstruction",
+    "2025 preserves dated inventory",
+    "2025 withholds every unsupported or later building",
+    "All eight corrected street conifers are rendered on the lawn",
+    "2025 random forest trunks leave dated lawns open",
+    "2025 retains all shared imported models",
+    "2025 uses identical Sol6 shell vertices across material changes",
+    "2025 actual material follows dated finish or modern fallback",
+    "2025 south-walk remains playable and grounded",
+    "2025 north-walk remains playable and grounded",
+    "2025 plaza remains playable and grounded",
+    "1985 preserves dated inventory",
+    "1985 withholds every unsupported or later building",
+    "1985 random forest trunks leave dated lawns open",
+    "1985 retains all shared imported models",
+    "1985 uses identical Sol6 shell vertices across material changes",
+    "1985 actual material follows dated finish or modern fallback",
+    "1985 south-walk remains playable and grounded",
+    "1985 north-walk remains playable and grounded",
+    "1985 plaza remains playable and grounded",
+    "Cache reuses prior era vertex data",
+    "Cache stays within its memory budget",
+    "Repeated eras keep scene resources stable",
+    "No runtime or shader errors"
+  ],
+  "eras": [
+    {
+      "year": 2005,
+      "buildings": 45,
+      "trees": {
+        "forest": 11770,
+        "observed": 4
+      },
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 63,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "shell": {
+        "shapeHash": 2318935817,
+        "meshes": 4,
+        "materials": [
+          "imported-ii57-concrete-#c8c3ad",
+          "imported-ii57-window"
+        ]
+      },
+      "generationMs": 17886.100000023842,
+      "triangles": 7748471,
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
+    },
+    {
+      "year": 2025,
+      "buildings": 152,
+      "trees": {
+        "forest": 9237,
+        "observed": 123
+      },
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 131,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "shell": {
+        "shapeHash": 2318935817,
+        "meshes": 4,
+        "materials": [
+          "imported-ii57-concrete-#e0e3db",
+          "imported-ii57-window"
+        ]
+      },
+      "generationMs": 65553.59999996424,
+      "triangles": 7338948,
+      "meshes": 1481,
+      "materials": 358,
+      "textures": 248
+    },
+    {
+      "year": 1985,
+      "buildings": 33,
+      "trees": {
+        "forest": 12159,
+        "observed": 0
+      },
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 199,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "shell": {
+        "shapeHash": 2318935817,
+        "meshes": 4,
+        "materials": [
+          "imported-ii57-concrete-#e0e3db",
+          "imported-ii57-window"
+        ]
+      },
+      "generationMs": 20518.100000023842,
+      "triangles": 7748940,
+      "meshes": 883,
+      "materials": 161,
+      "textures": 110
+    }
+  ],
+  "samples": [
+    {
+      "year": 2005,
+      "name": "south-walk",
+      "position": [
+        2,
+        -100
+      ],
+      "wallFps": 15.137392481597233,
+      "generationMs": 17886.100000023842,
+      "triangles": 7748471
+    },
+    {
+      "year": 2005,
+      "name": "north-walk",
+      "position": [
+        -53,
+        175
+      ],
+      "wallFps": 10.388905310122913,
+      "generationMs": 17886.100000023842,
+      "triangles": 7748471
+    },
+    {
+      "year": 2005,
+      "name": "plaza",
+      "position": [
+        281,
+        48
+      ],
+      "wallFps": 19.54481787005108,
+      "generationMs": 17886.100000023842,
+      "triangles": 7748471
+    },
+    {
+      "year": 2025,
+      "name": "south-walk",
+      "position": [
+        2,
+        -100
+      ],
+      "wallFps": 6.254119117249205,
+      "generationMs": 65553.59999996424,
+      "triangles": 7338948
+    },
+    {
+      "year": 2025,
+      "name": "north-walk",
+      "position": [
+        -53,
+        175
+      ],
+      "wallFps": 10.967558361160323,
+      "generationMs": 65553.59999996424,
+      "triangles": 7338948
+    },
+    {
+      "year": 2025,
+      "name": "plaza",
+      "position": [
+        281,
+        48
+      ],
+      "wallFps": 3.6006600132226505,
+      "generationMs": 65553.59999996424,
+      "triangles": 7338948
+    },
+    {
+      "year": 1985,
+      "name": "south-walk",
+      "position": [
+        2,
+        -100
+      ],
+      "wallFps": 4.320424593485716,
+      "generationMs": 20518.100000023842,
+      "triangles": 7748940
+    },
+    {
+      "year": 1985,
+      "name": "north-walk",
+      "position": [
+        -53,
+        175
+      ],
+      "wallFps": 7.505491093970991,
+      "generationMs": 20518.100000023842,
+      "triangles": 7748940
+    },
+    {
+      "year": 1985,
+      "name": "plaza",
+      "position": [
+        281,
+        48
+      ],
+      "wallFps": 4.3987727287096146,
+      "generationMs": 20518.100000023842,
+      "triangles": 7748940
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "readyMs": 37503.568669,
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "resourceCycles": [
+    {
+      "year": 2005,
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 267,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
+    },
+    {
+      "year": 2025,
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 335,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "meshes": 1481,
+      "materials": 358,
+      "textures": 248
+    },
+    {
+      "year": 2005,
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 403,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "meshes": 985,
+      "materials": 187,
+      "textures": 134
+    },
+    {
+      "year": 2025,
+      "cache": {
+        "entries": 73,
+        "estimatedArrayBytes": 38692736,
+        "hits": 471,
+        "misses": 73,
+        "limitBytes": 50331648
+      },
+      "meshes": 1481,
+      "materials": 358,
+      "textures": 248
+    }
+  ]
+}

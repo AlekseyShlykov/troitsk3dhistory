@@ -12,7 +12,8 @@ import { center, hash, terrainHeight } from './math';
 import { installTerrainCuts } from './elevation';
 import { terrainCutsAt } from '../timeline/environment';
 import { stageAt } from '../timeline/snapshot';
-import {BUILDING_MODEL_YEAR,buildingModelsAt} from '../buildings/presentation';
+import {BUILDING_MODEL_YEAR,buildingModelsAt,buildingFinishAt} from '../buildings/presentation';
+import {BuildingGeometryCache} from '../buildings/geometry-cache';
 import type { Building, Confidence, Settings, WorldData, Year } from './types';
 import { DEFAULT_YEAR } from './types';
 import { confidenceColors } from './confidence';
@@ -28,12 +29,13 @@ import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,type SurfaceLayer} from '../environment/surface-layout';
-import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
+import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark,planterGround} from '../environment/public-spaces';
 import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
 import {importedLowPanel,lowPanelFor,type LowPanelAsset} from '../buildings/imported-low-panel';
 
 export class World {
   readonly collision=new CollisionWorld();
+  readonly buildingGeometry=new BuildingGeometryCache();
   meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
   treeCounts={forest:0,observed:0};
   importedBuildings:{id:string;sections:number;floors:number;asset:string}[]=[];
@@ -94,7 +96,7 @@ export class World {
       if(r.points.length<2)continue;
       const section=crossSection(r),terminal=section.endLift===undefined?undefined:{endLift:section.endLift,length:section.taperLength??2};
       const quads=stripQuads(r.points,r.width,section.lift,0,terminal);
-      const mat=isUnpaved(r)?mats.path:r.surface==='paving_stones'?mats.paving:r.kind==='cycleway'?mats.cycleway:isPedestrian(r)?mats.sidewalk:mats.asphalt;
+      const mat=isUnpaved(r)?mats.path:r.surface==='paving_stones'?mats.paving:r.surface==='asphalt'?mats.asphalt:r.kind==='cycleway'?mats.cycleway:isPedestrian(r)?mats.sidewalk:mats.asphalt;
       layer(r.id,quads,mat,section.lift>.08?50:isPedestrian(r)?30:isUnpaved(r)?10:20,section.lift>.08);
       for(const side of section.kerbSides??[]) {
         const curb=stripQuads(r.points,section.kerbWidth,section.kerbLift,(side==='left'?1:-1)*(r.width/2+section.kerbWidth/2),
@@ -118,6 +120,8 @@ export class World {
     for(const space of spacesAt(this.data,year)){
       const mat=plazaMaterial(this.scene,space.style);layer(space.id,spaceGround(space),mat,40,true);
     }
+    // Raised beds contain earth/grass; paving must not continue through them.
+    for(const landmark of landmarksAt(this.data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),mats.grass,60,true);
     const resolved=resolveSurfaces(layers);
     this.meshes.push(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved.mask));
     for(const item of resolved.layers){this.surfaces.push(...item.quads);if(item.quads.length)addRoad(surfaceMesh(this.scene,item.id,item.quads,item.material,item.solid),item.material);}
@@ -132,11 +136,11 @@ export class World {
     for(const b of this.buildings) {
       const c=center(b.footprint),stage=stageAt(b,year);
       const appearance=b.appearance&&modelYear>=b.appearance.value.from?b.appearance.value:undefined;
-      const tint=appearance?.facadeColor??b.architecture?.value.facadeColor;
-      const key=b.facade.value+'-'+hash(b.id)%3+'-'+(b.lowRise?.value.wallColor??tint??'');
+      const finish=buildingFinishAt(b,year),tint=finish.wallColor??appearance?.facadeColor??b.architecture?.value.facadeColor;
+      const key=finish.materialYear+'-'+finish.facade+'-'+hash(b.id)%3+'-'+(finish.wallColor??b.lowRise?.value.wallColor??tint??'');
       const adapted=stage==='construction'?undefined:panelAssetFor(b,modelYear,this.panelAssets);
       const lowAdapted=stage==='construction'?undefined:lowPanelFor(b,modelYear,this.lowPanelAsset);
-      if(!adapted&&!lowAdapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',b.lowRise.value.wallColor):facadeMaterial(this.scene,modelYear,b.facade.value,hash(b.id)%3,tint));
+      if(!adapted&&!lowAdapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',finish.wallColor??b.lowRise.value.wallColor):facadeMaterial(this.scene,finish.materialYear,finish.facade,hash(b.id)%3,tint));
       let height=buildingProfile(b).bodyHeight,buildingBase=0;
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
@@ -147,7 +151,7 @@ export class World {
       } else {
         if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections*panelBlocks(b).length,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
         if(lowAdapted)this.importedBuildings.push({id:b.id,sections:b.lowPanelAsset!.value.sections,floors:5,asset:'input-render-low-panel-adapted'});
-        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof):lowAdapted?importedLowPanel(this.scene,b,lowAdapted):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,modelYear);
+        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof,finish.wallColor,this.buildingGeometry):lowAdapted?importedLowPanel(this.scene,b,lowAdapted,finish.wallColor,this.buildingGeometry):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,modelYear);
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
@@ -217,11 +221,17 @@ export class World {
     return ground;
   }
   get coverage(){return {roads:roadsAt(this.data,this.year).length,footways:roadsAt(this.data,this.year).filter(r=>['footway','path','cycleway','pedestrian'].includes(r.kind)).length,forests:landAt(this.data,this.year).filter(l=>['forest','wood'].includes(l.kind)).length};}
+  buildingDiagnostics(id:string){
+    let shapeHash=2166136261;
+    const meshes=this.buildingMeshes.get(id)??[];
+    for(const mesh of meshes)for(const value of [...mesh.getVerticesData('position')??[],...mesh.getIndices()??[]])shapeHash=Math.imul(shapeHash^Math.round(value*10000),16777619)>>>0;
+    return {shapeHash,meshes:meshes.length,materials:[...new Set(meshes.map(m=>m.material?.name))]};
+  }
   shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.name.includes('network')&&m.name!=='dem-relief'&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);
     this.meshes=[];this.materials=[];this.importedBuildings=[];this.authoredTowers=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
   }
-  dispose(){this.disposeGeometry();}
+  dispose(){this.disposeGeometry();this.buildingGeometry.clear();}
 }

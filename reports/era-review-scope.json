@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "baselineCommit": "33c043719fbbf8c3f77c0b992610fb7d1075c4c5",
+  "validatedBranch": "codex/era-surfaces-20261207",
+  "allBuildingGeographyProfilesChronologyUnchanged": true,
+  "originalBaseRoadGeometryUnchanged": true,
+  "originalRoadPeriodOverridesUnchangedExcept": [
+    "historical-east-sidewalk /2005"
+  ],
+  "originalWoodlandMasksUnchanged": true,
+  "newPaths": [
+    "era-review-2025-footway-0",
+    "era-review-2025-footway-1"
+  ],
+  "refinedHistoricalPeriod": "historical-east-sidewalk /2005",
+  "newLawns": [
+    "era-review-2025-lawn-0"
+  ],
+  "correctedTreeIds": [
+    "observed-6-street-spruce-0",
+    "observed-6-street-spruce-1",
+    "observed-6-street-spruce-2",
+    "observed-6-street-spruce-3",
+    "observed-6-street-spruce-4",
+    "observed-6-street-spruce-5",
+    "observed-6-street-spruce-6",
+    "observed-6-street-spruce-7"
+  ],
+  "sourceTreeCoordinatesPreserved": true,
+  "historicalTreeAnchors": [
+    "era-2010-proxy-sol6-0",
+    "era-2010-proxy-sol6-1",
+    "era-2010-proxy-sol6-2",
+    "era-2010-proxy-sol6-3"
+  ],
+  "datedFinishes": [
+    "osm-way-44104616",
+    "osm-way-116967651"
+  ],
+  "isolationNote": "Validated in separate worktree from33c0437 to preserve simultaneous unrelated Sirenevy15 site-model work in the original workspace. No other branch changes included.",
+  "existingCyclewayReused": "osm-way-144315521"
+}

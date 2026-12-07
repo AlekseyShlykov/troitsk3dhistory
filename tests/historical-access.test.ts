@@ -46,7 +46,8 @@ describe('historical courtyard access with explicit uncertainty',()=>{
  });
  it('restores the missing 2005 courtyard/sidewalk and resolves each era surface independently',()=>{
   const modern=roadsAt(data,2025);
-  expect(modern).toHaveLength(396);
+  expect(modern.filter(r=>!r.id.startsWith('era-review-'))).toHaveLength(396);
+  expect(modern.filter(r=>r.id.startsWith('era-review-'))).toHaveLength(2);
   for(const year of [1985,2005] as const){
    const routes=roadsAt(data,year);
    for(const id of ['historical-east-sidewalk','historical-courtyard-2-8'])expect(routes.some(r=>r.id===id)).toBe(true);

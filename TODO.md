@@ -1,5 +1,16 @@
 # Work queue
 
+## 2005 presence / modern ground / shared geometry — 2026-12-07
+
+- [x] Inspect9 usable2025 and3 displayed2010 public panorama views; preserve snapped coordinates, source years and access/occlusion limits. Independently re-audit all152 building-presence decisions; retain45 supported2005 objects, exclude later/unsupported objects without inventing construction dates.
+- [x] Refine the existing2005 street-side foot corridor without a duplicate, with explicit five-year proxy uncertainty; retain the1985 line. Correct eight modern conifer anchors and add four separately inferred2005 conifers. Add the missing modern foot corridor beside the existing OSM cycleway and lawn separator; preserve vehicle access. Keep modern cycle/curb details out of old layers.
+- [x] Fill existing raised bookshop planters with green ground and clip underlying paving; exclude random forest trunks from supported grass polygons while retaining separately observed trees. Preserve dated woodland masks and Central30 grove.
+- [x] Separate shared2025 geometry from period finishes; add inferred2005 Sol6/Central30 tint observations from2010, fallback for unknowns and inspector attribution. Cache prepared imported-model vertex arrays across eras, keyed by shape/datum rather than material, with a48MiB estimated-array budget.
+- [x] Pass138 unit +4 API tests, final production build and deterministic world/terrain/audit regeneration. Record unchanged-building/road scope and152-row chronology audit.
+- [x] Pass34 final focused material/vertex/cache/surface Chrome checks;45 full movement/camera checks passed before the final data-only refinement. Inspect final sidewalk/tree/plaza views, record raw loaded-machine performance and stable resources. Save the coherent checkpoint on isolated branch codex/era-surfaces-20261207, excluding parallel owner work.
+- [ ] Obtain a quiet-machine before/after performance comparison; current concurrent-load samples3.6–19.5FPS do not establish an FPS improvement. Vertex reuse and bounded cache retention are independently verified.
+- [ ] Continue exact citywide matching where public views do not resolve edges: hidden forest margins, remaining sidewalks, every lowered crossing, planted-bed outlines and independently dated historic finishes. Current pass covers the12 listed references, not every edge of152 buildings.
+
 ## Woodland and park extent recheck — 2026-12-03
 
 - [x] Reinspect dated Landsat1985-06-01 /2005-05-23 RGB and open Sentinel2025-06-02 with verified BOA calibration; retain source metadata, attribution and independently dated canopy evidence.
