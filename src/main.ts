@@ -267,7 +267,7 @@ async function start() {
     }catch(error){toast(error instanceof Error?error.message:'Не удалось открыть сохранённый ракурс.');}
   }
   await loading.stage(98,'Подготавливаем изображение…');
-  await firstViewReady(scene,(ready,total)=>loading.update(total&&ready===total?99:98,'Подготавливаем изображение…'));
+  await firstViewReady(scene,(ready,total,paused)=>loading.update(total&&ready===total?99:98,paused?'Ожидаем возвращения в игру…':'Подготавливаем изображение…'));
   await loading.complete();
   setTimeout(()=>{$('#loading')?.remove();starting=false;intro.start();},600);canvas.focus();
 }

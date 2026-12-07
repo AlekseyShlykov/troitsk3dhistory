@@ -1,5 +1,14 @@
 # Work queue
 
+## Loading failure after window blur — 2026-12-07
+
+- [x] Reproduce the owner's98% error in native Chrome: blur the window before first-view preparation; actual frames stop while the previous watchdog continues. Record reports/loading-focus-before.json; no runtime/GPU error.
+- [x] Exclude hidden/unfocused time from the first-view deadline, resume automatically on focus, show the paused state and remove the unsupported hardware-acceleration diagnosis.
+- [x] Cover initially unfocused startup, mid-load blur/focus, hidden-tab pause, continued foreground timeout and listener cleanup in regression tests.
+- [x] Pass166 unit +4 API tests, production build and7 native focus-recovery checks with a real47s hold; inspect the paused screen and verify scene content and walking after returning.
+- [x] Pass the same7 focus-recovery checks on localhost5173 with a short secondary pause; retain reports/loading-focus-dev.json.
+- [x] Pass11 normal localhost loading/era-switch/error-layout checks after the fix; inspect paused/resumed screens and record measured environment/performance. Total25 current focused browser checks.
+
 ## Loading delay and surface preparation — 2026-12-07
 
 - [x] Replace citywide shader readiness with two confirmed ready rendered frames for the visible view; retain readable failure handling and block movement until the loading overlay closes.
