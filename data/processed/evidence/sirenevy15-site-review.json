@@ -1,0 +1,26 @@
+{
+  "id": "osm-relation-9604729",
+  "address": "Сиреневый бульвар, 15",
+  "reviewed": "2026-12-07",
+  "runtime": "siteModel (data/overrides/sirenevy15-site.json, src/buildings/site-model.ts)",
+  "convention": "Owner request 2026-12-07: identical house/yard geometry in 1985/2005/2025, era-specific finishes only. Presentation convention, not evidence of historical presence of porches, ramp, drive or paving.",
+  "sources": [
+    {"id": "sirenevy15-panoramas-2025", "frames": 10, "displayedYear": 2025, "reopenedPoints": ["37.295378,55.471256", "37.296169,55.471252"],
+     "observations": [
+       "West residential porch: brick wing wall with a round opening north of the door, brick pier, deep canopy with dark ribbed soffit and grey siding fascia, grey double door with clerestory strip, ~8–9 steps with pram channels, metal ramp descending south along the facade, small brick projection with a window, waste bins.",
+       "North-west: paved forecourt at court level in front of a blank brick wall; stair between brick walls rising north to the strip by the north end.",
+       "South end: drive rising east between two brick retaining walls with concrete copings; red-brown brick ground storey; blue bank signage on south and east faces; bank door hidden by shrubs.",
+       "Boulevard side: granite steps with red granite cheek walls and a projecting brick vestibule; a second stair with railings partly visible further south; grey pavers with red border.",
+       "Ground storey: two glazing tiers (grilled lower, blinds upper), siding bands, dark patterned frieze below the first loggias."
+     ],
+     "occlusion": "East and north facades largely hidden by trees; some points snap to the same capture positions."},
+    {"id": "pastvu-1315688", "date": "1985-1986", "use": "East post-office stair/canopy layout and early finishes (light ribbed soffit, concrete steps, light handrails, white siding). Not redistributed."},
+    {"id": "pastvu-1570524", "date": "2000", "use": "Same east stair around 2000; signage not reproduced. Not redistributed."}
+  ],
+  "inferred": [
+    "All metric sizes, step counts, hole size/position, canopy depth, porch positions on the east facade, bank porch, NW stair top and walled-drive alignment.",
+    "West court lowered 0.65–0.85 m and plinth reduced to 0.60 m from step counts; FABDEM cannot resolve it.",
+    "1985 and 2005 palettes except the east post-office stair (Pastvu-supported)."
+  ],
+  "verifiedClaims": []
+}

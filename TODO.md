@@ -1,5 +1,13 @@
 # Work queue
 
+## Сиреневый15 house/yard model — 2026-12-07
+
+- [x] Read the owner's ten2025 frames and Pastvu1985/2000 east views; record sources, occlusions and inferences (reports/sirenevy15_site_model.md, data/processed/evidence/sirenevy15-site-review.json).
+- [x] Build a data-driven site model with identical geometry in every era and per-era palettes; west porch/round wall/ramp, NW forecourt stair, walled south drive, east granite and post-office porches, bank porch, ground-storey bands, yard paving/asphalt, inferred west-court cut.
+- [x] Pass145 unit +4 API tests, production build and28 browser checks (scripts/validation/sirenevy15.mjs); record performance.
+- [ ] Verify east-facade porch positions, the bank entrance and the NW stair top on site or from leafless-season imagery; measure the real ground-storey/plinth levels and the court/boulevard height difference.
+- [ ] Replace inferred1985/2005 palettes with dated observations where found (only the east post-office stair is supported by Pastvu).
+
 ## Woodland and park extent recheck — 2026-12-03
 
 - [x] Reinspect dated Landsat1985-06-01 /2005-05-23 RGB and open Sentinel2025-06-02 with verified BOA calibration; retain source metadata, attribution and independently dated canopy evidence.

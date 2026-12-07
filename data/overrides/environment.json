@@ -4443,6 +4443,127 @@
         "october4-panoramas-2025"
       ],
       "note": "Walled drive between Октябрьский 4 and 4А descends from the street-side service road into the courtyard: ~0.9 m parapets at the top grow to ~2.1 m retaining walls at the bottom (2025 panoramas from both ends), so the drop is estimated at ~1.25 m. The ~30 m FABDEM (50 m smoothing) cannot resolve it; this local cut is an inferred earthwork, not a survey. House-side upper strip with the shop porch keeps original ground."
+    },
+    {
+      "id": "sirenevy15-west-court-cut",
+      "from": 1985,
+      "to": 2025,
+      "corridors": [
+        {
+          "points": [
+            [
+              205.995,
+              350.465
+            ],
+            [
+              208.044,
+              339.657
+            ],
+            [
+              210.837,
+              324.92
+            ],
+            [
+              214.356,
+              306.35
+            ],
+            [
+              216.051,
+              297.409
+            ]
+          ],
+          "depths": [
+            0,
+            0.85,
+            0.75,
+            0.65,
+            0.65
+          ],
+          "halfWidth": 7.0,
+          "blend": 6
+        },
+        {
+          "points": [
+            [
+              212.5,
+              294.6
+            ],
+            [
+              224.0,
+              290.0
+            ],
+            [
+              240.0,
+              293.4
+            ],
+            [
+              251.0,
+              295.7
+            ],
+            [
+              257.0,
+              297.0
+            ]
+          ],
+          "depths": [
+            0.65,
+            0.62,
+            0.35,
+            0.08,
+            0.0
+          ],
+          "halfWidth": 3.4,
+          "blend": 1.5,
+          "hard": [
+            {
+              "side": 1,
+              "start": 10.0,
+              "end": 35.0,
+              "fade": 2
+            },
+            {
+              "side": -1,
+              "start": 8.0,
+              "end": 33.0,
+              "fade": 2
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        [
+          [
+            214.088,
+            339.989
+          ],
+          [
+            211.14,
+            339.43
+          ],
+          [
+            209.502,
+            348.076
+          ],
+          [
+            232.0,
+            350.6
+          ],
+          [
+            240.5,
+            343.6
+          ],
+          [
+            232.5,
+            340.0
+          ]
+        ]
+      ],
+      "confidence": "inferred",
+      "evidence": [
+        "sirenevy15-panoramas-2025",
+        "sirenevy15-site-geometry-2026"
+      ],
+      "note": "Сиреневый 15: 2025 panoramas show 8–9 steps to the west door, 4 granite steps on the boulevard side, ~6 steps rising north out of the north-west forecourt and a drive climbing east between brick retaining walls south of the house. The ~30 m FABDEM shows none of this, so the west court/drive is lowered ~0.65–0.85 m as an inferred local earthwork; the boulevard and the strip north of the house keep the original ground. Not a survey; shared by all eras at the owner's request (same house/yard model, era-specific finishes only)."
     }
   ]
 }

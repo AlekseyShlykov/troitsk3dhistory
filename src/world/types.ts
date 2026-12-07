@@ -77,6 +77,9 @@ export interface Building {
   /** Dated full-height frame; slab/column metrics are separately inferred. */
   constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
   churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;
+  /** Address-specific authored house/yard model. Geometry is identical in every
+   * present era; only per-era palettes (finishes/colours) change. */
+  siteModel?:Attribute<import('../buildings/site-model').SiteModel>;
 }
 /** Indexes refer to the unchanged geographic footprint. Front pair follows
  * entranceEdge; rear pair runs in the opposite direction around the shell. */
@@ -109,7 +112,7 @@ export interface TowerDetail {
   siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
-export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving';lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'asphalt';lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns';position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }

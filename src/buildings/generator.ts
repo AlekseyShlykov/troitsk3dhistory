@@ -29,7 +29,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   const panelActive=year>=(b.panelDetail?.value.from??Infinity);
   const panelPane=panelActive?(scene.getMaterialByName('panel-window-pane') as StandardMaterial|null??panelWindowMaterial(scene)):mat;
   // Observed ground-floor openings replace the atlas row on those edges only.
-  const tower=towerDetailAt(b,year),plainGround=new Set([...(tower?.groundFloors??[]).map(g=>g.edge),...(tower?.plinths??[]).map(p=>p.edge)]);
+  const tower=towerDetailAt(b,year),plainGround=new Set([...(tower?.groundFloors??[]).map(g=>g.edge),...(tower?.plinths??[]).map(p=>p.edge),...(b.siteModel?points.map((_,i)=>i):[])]);
   const finishMaterial=(finish:string,tint:string)=>{const key=finish+tint;if(!finishMaterials.has(key))finishMaterials.set(key,scene.getMaterialByName('wall-'+finish+'-'+tint) as StandardMaterial|null??wallMaterial(scene,finish,tint));return finishMaterials.get(key)!;};
   for(let i=0;i<points.length;i++) {
     const a=points[i],p=points[(i+1)%points.length],len=Math.hypot(p[0]-a[0],p[1]-a[1]);
@@ -97,7 +97,8 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
     const [nx,nz]=outwardNormal(points,index);
     const yaw=Math.atan2(dx,dz)+Math.PI/2;
     // Slender parapets and plinths follow the actual footprint edge.
-    for(const [y,h,depth,mat] of [[height,.24,.28,mats.trim],[(appearance?.plinthHeight??.8)/2,appearance?.plinthHeight??.8,.08,plinth]] as const) {
+    // An authored site model supplies its own ground storey; keep only the parapet.
+    for(const [y,h,depth,mat] of ([[height,.24,.28,mats.trim],[(appearance?.plinthHeight??.8)/2,appearance?.plinthHeight??.8,.08,plinth]] as const).slice(0,b.siteModel?1:2)) {
       batches.add('building-'+mat.name,'box',mat,new Vector3((a[0]+p[0])/2+nx*.06,base+y,(a[1]+p[1])/2+nz*.06),new Vector3(length,h,depth),yaw);
     }
     if(appearance?.blankEdges?.includes(index)) {

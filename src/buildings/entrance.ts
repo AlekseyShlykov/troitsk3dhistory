@@ -49,12 +49,15 @@ export function entryRise(design:EntranceDesign,s:number,d:number):number|null {
 }
 
 export function entranceSurface(b:Building,entry:Entrance,x:number,z:number,year?:Year):number|null {
+  if(b.siteModel)return null;
   const dx=x-entry.position[0],dz=z-entry.position[1],[nx,nz]=entry.normal;
   const rise=entryRise(entranceDesign(b,entry,year),dx*nz-dz*nx,dx*nx+dz*nz);
   return rise===null?null:terrainHeight(...entry.position)+rise;
 }
 
 export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,batch:Batches,m:Record<string,StandardMaterial>) {
+  // Authored site models render their own porches; entrance records stay as data.
+  if(b.siteModel)return terrainHeight(...entry.position);
   const style=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,ground=terrainHeight(x,z),yaw=Math.atan2(nx,nz);
   const at=(s:number,y:number,d:number)=>new Vector3(x+nz*s+nx*d,ground+y,z-nx*s+nz*d);
   const box=(key:string,mat:StandardMaterial,s:number,y:number,d:number,w:number,h:number,depth:number)=>batch.add(key+'-'+mat.name,'box',mat,at(s,y,d),new Vector3(w,h,depth),yaw);
@@ -234,6 +237,7 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
 }
 
 export function serviceWall(b:Building,entry:Entrance,year:Year){
+  if(b.siteModel)return null;
   const design=entranceDesign(b,entry,year),s=design.serviceDoor;if(!s)return null;
   const offset=s.side*(s.offset+s.width/2+.19),[nx,nz]=entry.normal;
   const polygon:Point[]=[[-.09,0],[.09,0],[.09,s.wingDepth],[-.09,s.wingDepth]].map(([a,d])=>[entry.position[0]+nz*(offset+a)+nx*d,entry.position[1]-nx*(offset+a)+nz*d]);
@@ -242,6 +246,7 @@ export function serviceWall(b:Building,entry:Entrance,year:Year){
 
 /** Solid observed entrance volumes (closed vestibules, canopy columns). */
 export function entranceColliders(b:Building,entry:Entrance,year:Year){
+  if(b.siteModel)return [];
   const design=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,bottom=terrainHeight(x,z),out:{polygon:Point[];bottom:number;top:number}[]=[];
   const rect=(s0:number,s1:number,d0:number,d1:number):Point[]=>[[s0,d0],[s1,d0],[s1,d1],[s0,d1]].map(([s,d])=>[x+nz*s+nx*d,z-nx*s+nz*d]);
   const v=design.vestibule;

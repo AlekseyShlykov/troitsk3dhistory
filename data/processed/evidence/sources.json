@@ -1548,5 +1548,45 @@
     "status": "All dated forest polygons and five modern parks reviewed against georeferenced1985/2005/2025 RGB crops",
     "accessed": "2026-12-02",
     "notes": "Conservative envelopes previously missed eastern/northern canopy and park cover. Added cover remains inferred;30m/10m pixels cannot prove exact forest edges or individual tree positions."
+  },
+  {
+    "id": "sirenevy15-panoramas-2025",
+    "title": "Сиреневый бульвар 15: ten 2025 Yandex panorama frames supplied by the owner",
+    "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.295378%2C55.471256&panorama%5Bdirection%5D=20%2C5&panorama%5Bfull%5D=true",
+    "kind": "panorama reference",
+    "date": "2025",
+    "status": "Owner screenshots 2026-12-07 (west porch, north-west forecourt stair, south walled drive, bank end, boulevard porch); two snapped points re-opened by Claude. East facade largely behind trees.",
+    "license": "Yandex reference viewing only; screenshots stay local, no pixels redistributed or used as textures",
+    "notes": "Interpretation, occlusions and metric limits: reports/sirenevy15_site_model.md."
+  },
+  {
+    "id": "sirenevy15-site-geometry-2026",
+    "title": "Сиреневый 15 house/yard layout interpretation",
+    "url": "",
+    "kind": "authored interpretation",
+    "date": "2026-12-07",
+    "status": "Perspective estimates from the 2025 frames, OSM outline/drives and a reference-only aerial view; not a survey",
+    "license": "Project-authored",
+    "notes": "Step counts, porch/canopy sizes, hole position, walled-drive alignment and the lowered west court are inferred."
+  },
+  {
+    "id": "pastvu-1315688",
+    "title": "Отделение связи Троицка МО (east post-office stair, ~Jan 1986)",
+    "url": "https://pastvu.com/p/1315688",
+    "kind": "archival photograph",
+    "date": "1985-1986",
+    "status": "Viewed as reference; author Роман Прохоров, uploaded by konstantin_er",
+    "license": "No open license stated; not redistributed",
+    "notes": "Wide concrete stair with central/side handrails, ribbed light soffit on round columns, glazed doors, white siding band and patterned frieze."
+  },
+  {
+    "id": "pastvu-1570524",
+    "title": "Почта. Телефон. Телеграф. Интернет (Сиреневый бульвар, 15), 2000",
+    "url": "https://pastvu.com/p/1570524",
+    "kind": "archival photograph",
+    "date": "2000",
+    "status": "Supplied by the owner and checked on Pastvu; author М.Е. Дмитриев, uploaded by konstantin_er",
+    "license": "No open license stated; not redistributed",
+    "notes": "Same east stair and canopy around 2000; signage text not reproduced."
   }
 ]

@@ -71,7 +71,9 @@ describe('October 4 tower from 2025 panoramas',()=>{
 
  it('cuts the walled north drive ~1.25 m below the street while keeping the house strip and house base',()=>{
   const U=[0.578,0.816],V=[0.816,-0.578],P=(u:number,v:number):[number,number]=>[u*U[0]+v*V[0],u*U[1]+v*V[1]];
-  expect(terrainCutsAt(data,1985)).toEqual([]);expect(terrainCutsAt(data,2025)).toHaveLength(1);
+  // October4's walled drive is 2025-only; other addresses may carry their own cuts.
+  const own=(year:1985|2025)=>terrainCutsAt(data,year).filter(c=>c.id.startsWith('october4'));
+  expect(own(1985)).toEqual([]);expect(own(2025)).toHaveLength(1);
   installTerrainCuts(terrainCutsAt(data,2025));
   try{
    expect(cutDepth(...P(288.7,-197.5))).toBeLessThan(.02);

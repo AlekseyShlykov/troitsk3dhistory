@@ -16,53 +16,8 @@
             "woodShare": 0.2,
             "openWindows": true
           },
-          "groundFloors": [
-            {
-              "edge": 2,
-              "start": 0.04,
-              "end": 0.96,
-              "kind": "windows",
-              "sill": 0.12,
-              "height": 2.85,
-              "width": 4.2,
-              "count": 6,
-              "transom": 0.43
-            },
-            {
-              "edge": 6,
-              "start": 0.04,
-              "end": 0.2991715299615274,
-              "kind": "windows",
-              "sill": 0.12,
-              "height": 2.85,
-              "width": 4.2,
-              "count": 2,
-              "transom": 0.43
-            },
-            {
-              "edge": 6,
-              "start": 0.5483852084268416,
-              "end": 0.96,
-              "kind": "windows",
-              "sill": 0.12,
-              "height": 2.85,
-              "width": 4.2,
-              "count": 3,
-              "transom": 0.43
-            }
-          ],
-          "plinths": [
-            {
-              "edge": 2,
-              "height": 0.65,
-              "color": "#9a715e"
-            },
-            {
-              "edge": 6,
-              "height": 0.65,
-              "color": "#9a715e"
-            }
-          ],
+          "groundFloors": [],
+          "plinths": [],
           "roofRoom": {
             "position": [
               224.858,
@@ -79,7 +34,7 @@
           "tower-october4-basis-2026",
           "seven-towers-panoramas-2025"
         ],
-        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+        "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only. 2026-12-07: ground-storey openings, plinths and porches of this address are superseded by the authored siteModel (sirenevy15-site.json); empty lists here deliberately clear the older generic rows."
       },
       "entrances": {
         "value": [
@@ -151,7 +106,7 @@
             2.7
           ],
           "clearHeight": 2.54,
-          "plinth": 1.2,
+          "plinth": 0.6,
           "roofSlab": 0.22,
           "technicalHeight": 1.7
         },
@@ -161,17 +116,17 @@
           "expansion-panorama-2025",
           "seven-towers-panoramas-2025"
         ],
-        "note": "Regular upper floors retain2.70m pitch and the reported16-floor count. Raised entry, clerestory and deep hood require a taller ground tier: authored estimate1.20m plinth/3.40m ground pitch, not a measured section or verified total height. Original structural levels assumed continuous across eras; modern porch finishes remain dated. Avoid intersecting the first balcony slab."
+        "note": "Regular upper floors retain2.70m pitch and the reported16-floor count. 2026-12-07 revision from the owner's 2025 panorama set: the ground storey sits ~0.6 m above the boulevard (4 granite steps) and ~1.3 m above the lowered west court (9 steps), so the inferred plinth is 0.60 m with a 3.40 m ground pitch. Not a measured section or verified total height. Original structural levels assumed continuous across eras."
       },
       "height": {
-        "value": 47.02,
+        "value": 46.42,
         "confidence": "inferred",
         "evidence": [
           "operator-passport-58771",
           "expansion-panorama-2025",
           "seven-towers-panoramas-2025"
         ],
-        "note": "Total derived from the inferred address profile including raised/taller ground tier. This is a geometric interpretation of entry proportions, not surveyed height or a technical-passport metre value."
+        "note": "Total derived from the inferred address profile (0.60 m plinth, 3.40 m ground pitch, 2.70 m upper floors, roof slab). Geometric interpretation, not a surveyed or passport metre value."
       }
     },
     "osm-way-44104643": {

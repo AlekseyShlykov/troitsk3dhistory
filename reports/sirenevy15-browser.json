@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-07T11:50:53.482Z",
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "url": "http://127.0.0.1:4173",
+  "checks": [
+    "2025: house present with its authored site colliders",
+    "2025: porches, ramp and forecourt are reachable",
+    "2025: west landing ~1.3 m above the lowered west court",
+    "2025: boulevard porches ~0.55 m above the boulevard",
+    "2025: north-west stair rises from the forecourt to the north strip",
+    "2025: side ramp lies between landing and court",
+    "1985: house present with its authored site colliders",
+    "1985: porches, ramp and forecourt are reachable",
+    "1985: west landing ~1.3 m above the lowered west court",
+    "1985: boulevard porches ~0.55 m above the boulevard",
+    "1985: north-west stair rises from the forecourt to the north strip",
+    "1985: side ramp lies between landing and court",
+    "2005: house present with its authored site colliders",
+    "2005: porches, ramp and forecourt are reachable",
+    "2005: west landing ~1.3 m above the lowered west court",
+    "2005: boulevard porches ~0.55 m above the boulevard",
+    "2005: north-west stair rises from the forecourt to the north strip",
+    "2005: side ramp lies between landing and court",
+    "westLanding height identical in 1985/2005/2025",
+    "westCourt height identical in 1985/2005/2025",
+    "eastGranite height identical in 1985/2005/2025",
+    "eastPost height identical in 1985/2005/2025",
+    "boulevard height identical in 1985/2005/2025",
+    "bankLanding height identical in 1985/2005/2025",
+    "nwStairTop height identical in 1985/2005/2025",
+    "nwForecourt height identical in 1985/2005/2025",
+    "rampMid height identical in 1985/2005/2025",
+    "No browser/shader runtime exceptions"
+  ],
+  "samples": [
+    {
+      "year": 2025,
+      "view": "west-porch",
+      "wallFps": 23.1,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 1632,
+      "meshes": 1508
+    },
+    {
+      "year": 2025,
+      "view": "west-from-ssw",
+      "wallFps": 23.7,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 414,
+      "meshes": 1508
+    },
+    {
+      "year": 2025,
+      "view": "nw-forecourt-stair",
+      "wallFps": 23.7,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 439,
+      "meshes": 1508
+    },
+    {
+      "year": 2025,
+      "view": "east-post-office",
+      "wallFps": 18.8,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 725,
+      "meshes": 1508
+    },
+    {
+      "year": 2025,
+      "view": "east-granite",
+      "wallFps": 16.9,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 1893,
+      "meshes": 1508
+    },
+    {
+      "year": 2025,
+      "view": "south-drive",
+      "wallFps": 16.7,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 470,
+      "meshes": 1508
+    },
+    {
+      "year": 2025,
+      "view": "bank",
+      "wallFps": 13.1,
+      "generationMs": 11834,
+      "triangles": 7443064,
+      "drawCalls": 1604,
+      "meshes": 1508
+    },
+    {
+      "year": 1985,
+      "view": "west-porch",
+      "wallFps": 32.3,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 236,
+      "meshes": 904
+    },
+    {
+      "year": 1985,
+      "view": "west-from-ssw",
+      "wallFps": 31.4,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 192,
+      "meshes": 904
+    },
+    {
+      "year": 1985,
+      "view": "nw-forecourt-stair",
+      "wallFps": 21.6,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 208,
+      "meshes": 904
+    },
+    {
+      "year": 1985,
+      "view": "east-post-office",
+      "wallFps": 1.4,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 1036,
+      "meshes": 904
+    },
+    {
+      "year": 1985,
+      "view": "east-granite",
+      "wallFps": 4.8,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 357,
+      "meshes": 904
+    },
+    {
+      "year": 1985,
+      "view": "south-drive",
+      "wallFps": 6.3,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 919,
+      "meshes": 904
+    },
+    {
+      "year": 1985,
+      "view": "bank",
+      "wallFps": 6.7,
+      "generationMs": 9164,
+      "triangles": 7842749,
+      "drawCalls": 887,
+      "meshes": 904
+    },
+    {
+      "year": 2005,
+      "view": "west-porch",
+      "wallFps": 25.8,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 279,
+      "meshes": 1012
+    },
+    {
+      "year": 2005,
+      "view": "west-from-ssw",
+      "wallFps": 23.7,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 256,
+      "meshes": 1012
+    },
+    {
+      "year": 2005,
+      "view": "nw-forecourt-stair",
+      "wallFps": 23.2,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 1029,
+      "meshes": 1012
+    },
+    {
+      "year": 2005,
+      "view": "east-post-office",
+      "wallFps": 17.5,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 1189,
+      "meshes": 1012
+    },
+    {
+      "year": 2005,
+      "view": "east-granite",
+      "wallFps": 18.7,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 405,
+      "meshes": 1012
+    },
+    {
+      "year": 2005,
+      "view": "south-drive",
+      "wallFps": 22.9,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 277,
+      "meshes": 1012
+    },
+    {
+      "year": 2005,
+      "view": "bank",
+      "wallFps": 21.5,
+      "generationMs": 15404,
+      "triangles": 7837983,
+      "drawCalls": 1043,
+      "meshes": 1012
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "readyMs": 14713,
+  "heights": {
+    "1985": {
+      "westLanding": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          215.55294575054702,
+          325.81341026664364
+        ]
+      },
+      "westCourt": {
+        "y": -6.031,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          210.3456441741615,
+          324.8264906688178
+        ]
+      },
+      "eastGranite": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          236.07420708781177,
+          330.0452717582478
+        ]
+      },
+      "eastPost": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          236.48103794765578,
+          319.84260109554975
+        ]
+      },
+      "boulevard": {
+        "y": -5.188,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          242.46053672643296,
+          331.25555839655647
+        ]
+      },
+      "bankLanding": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          234.32406512194734,
+          305.6968271024392
+        ]
+      },
+      "nwStairTop": {
+        "y": -5.264,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          212.4277819090624,
+          340.69169481036295
+        ]
+      },
+      "nwForecourt": {
+        "y": -6.088,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          213.29782940926162,
+          335.56402308262955
+        ]
+      },
+      "rampMid": {
+        "y": -5.356,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          216.41429508552957,
+          318.8520470866964
+        ]
+      }
+    },
+    "2005": {
+      "westLanding": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          215.55294575054702,
+          325.81341026664364
+        ]
+      },
+      "westCourt": {
+        "y": -6.031,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          210.3456441741615,
+          324.8264906688178
+        ]
+      },
+      "eastGranite": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          236.07420708781177,
+          330.0452717582478
+        ]
+      },
+      "eastPost": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          236.48103794765578,
+          319.84260109554975
+        ]
+      },
+      "boulevard": {
+        "y": -5.188,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          242.46053672643296,
+          331.25555839655647
+        ]
+      },
+      "bankLanding": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          234.32406512194734,
+          305.6968271024392
+        ]
+      },
+      "nwStairTop": {
+        "y": -5.264,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          212.4277819090624,
+          340.69169481036295
+        ]
+      },
+      "nwForecourt": {
+        "y": -6.088,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          213.29782940926162,
+          335.56402308262955
+        ]
+      },
+      "rampMid": {
+        "y": -5.356,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          216.41429508552957,
+          318.8520470866964
+        ]
+      }
+    },
+    "2025": {
+      "westLanding": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          215.55294575054702,
+          325.81341026664364
+        ]
+      },
+      "westCourt": {
+        "y": -6.031,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          210.3456441741615,
+          324.8264906688178
+        ]
+      },
+      "eastGranite": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          236.07420708781177,
+          330.0452717582478
+        ]
+      },
+      "eastPost": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          236.48103794765578,
+          319.84260109554975
+        ]
+      },
+      "boulevard": {
+        "y": -5.188,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          242.46053672643296,
+          331.25555839655647
+        ]
+      },
+      "bankLanding": {
+        "y": -4.726,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          234.32406512194734,
+          305.6968271024392
+        ]
+      },
+      "nwStairTop": {
+        "y": -5.264,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          212.4277819090624,
+          340.69169481036295
+        ]
+      },
+      "nwForecourt": {
+        "y": -6.088,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          213.29782940926162,
+          335.56402308262955
+        ]
+      },
+      "rampMid": {
+        "y": -5.356,
+        "free": true,
+        "grounded": true,
+        "actual": [
+          216.41429508552957,
+          318.8520470866964
+        ]
+      }
+    }
+  }
+}

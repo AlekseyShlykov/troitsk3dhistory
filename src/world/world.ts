@@ -23,6 +23,7 @@ import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt} from '../buildings/construction';
 import { entranceColliders,entranceSurface,serviceWall } from '../buildings/entrance';
 import { towerColliders,towerDetailAt } from '../buildings/tower';
+import { renderSiteModel } from '../buildings/site-model';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
@@ -116,7 +117,7 @@ export class World {
     }
     for(const stop of stopsAt(this.data,year))layer(stop.id+'-platform',stopPlatform(stop),mats.sidewalk,55,true);
     for(const space of spacesAt(this.data,year)){
-      const mat=plazaMaterial(this.scene,space.style);layer(space.id,spaceGround(space),mat,40,true);
+      const mat=space.style==='asphalt'?mats.asphalt:plazaMaterial(this.scene,space.style);layer(space.id,spaceGround(space),mat,40,true);
     }
     const resolved=resolveSurfaces(layers);
     this.meshes.push(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved.mask));
@@ -164,6 +165,9 @@ export class World {
       for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,modelYear);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});
         if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,modelYear).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
       if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,modelYear));
+      // Authored house/yard: shared geometry, finishes from the displayed year.
+      const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes):undefined;
+      if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
