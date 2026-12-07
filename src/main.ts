@@ -3,6 +3,7 @@ import './ui/style.css';
 import './photos/style.css';
 import {PhotoPanel} from './photos/panel';
 import {Onboarding} from './ui/onboarding';
+import {LoadingScreen} from './ui/loading';
 import {cityAt,streetAt} from './ui/location';
 import {photosRequest,type Capture} from './photos/client';
 // Register Babylon's material, shader, and rendering side effects before scene creation.
@@ -44,19 +45,26 @@ import {loadVehicles} from './environment/vehicles';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
 let toastTimer:ReturnType<typeof setTimeout>;
+const loading=new LoadingScreen();
 function toast(message:string){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000);}
 
 async function start() {
   const canvas=$<HTMLCanvasElement>('#game');
-  if(!Engine.isSupported())throw new Error('WebGL is unavailable. Enable hardware acceleration in your browser and reload.');
+  await loading.stage(2,'Загружаем карту города…');
+  if(!Engine.isSupported())throw new Error('Браузер не поддерживает WebGL. Включите аппаратное ускорение и обновите страницу.');
   const response=await fetch(`${import.meta.env.BASE_URL}data/world.json`);
-  if(!response.ok)throw new Error('Could not load the local street dataset. Run npm run data:build.');
+  if(!response.ok)throw new Error('Не удалось загрузить карту города. Обновите страницу.');
   const datasetText=await response.text(),data:WorldData=JSON.parse(datasetText),settings=loadSettings();
   const datasetHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(datasetText))),b=>b.toString(16).padStart(2,'0')).join('');
+  await loading.stage(8,'Загружаем рельеф…');
   const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
-  if(!demResponse.ok)throw new Error('Elevation data unavailable');
+  if(!demResponse.ok)throw new Error('Не удалось загрузить рельеф города. Обновите страницу.');
   const dem:Elevation=await demResponse.json();installElevation(dem);
-  const [panelAssets,lowPanelAsset,vehicleAssets]=await Promise.all([loadImportedPanels(),loadLowPanel(),loadVehicles(),loadSurfaceTextures(),document.fonts.load('16px "PT Sans"')]);
+  await loading.stage(12,'Загружаем модели и текстуры…');
+  let loadedAssets=0;
+  const asset=async<T>(task:Promise<T>)=>{const result=await task;loading.update(12+13*++loadedAssets/5,'Загружаем модели и текстуры…');return result;};
+  const [panelAssets,lowPanelAsset,vehicleAssets]=await Promise.all([asset(loadImportedPanels()),asset(loadLowPanel()),asset(loadVehicles()),asset(loadSurfaceTextures()),asset(document.fonts.load('16px "PT Sans"'))]);
+  await loading.stage(26,'Готовим город…');
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'low-power'},false);
   engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
@@ -69,9 +77,10 @@ async function start() {
   const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
-  const world=new World(scene,data,panelAssets,lowPanelAsset,vehicleAssets);world.generate(DEFAULT_YEAR,settings);
+  const world=new World(scene,data,panelAssets,lowPanelAsset,vehicleAssets);
+  await world.generateAsync(DEFAULT_YEAR,settings,(progress,message)=>loading.stage(27+progress*63,message));
   const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
-  $('#loading-message').textContent='Готовим прогулку…';
+  await loading.stage(92,'Готовим персонажа…');
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
   const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience();
@@ -240,6 +249,7 @@ async function start() {
     setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
     inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,buildingPresentation:(id:string)=>world.buildingDiagnostics(id),vehicles:()=>world.fleetPlacements,groundAt:(x:number,z:number)=>world.groundAt(x,z),
     diagnostics:()=>({renderer:engine.getGlInfo(),memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
+  await loading.stage(96,'Открываем прогулку…');
   const viewId=new URLSearchParams(location.search).get('view');
   if(viewId){
     const view=(await loadReferences()).views.find(v=>v.id===viewId);
@@ -255,10 +265,10 @@ async function start() {
       toast(c.datasetHash===datasetHash?'Сохранённый ракурс открыт.':'Ракурс открыт на обновлённой карте; прежний вид сохранён в галерее.');
     }catch(error){toast(error instanceof Error?error.message:'Не удалось открыть сохранённый ракурс.');}
   }
-  scene.executeWhenReady(()=>{$('#loading').classList.add('finished');setTimeout(()=>{$('#loading')?.remove();intro.start();},500);});canvas.focus();
+  await loading.stage(98,'Почти готово…');
+  scene.executeWhenReady(()=>{void loading.complete().then(()=>setTimeout(()=>{$('#loading')?.remove();intro.start();},600));});canvas.focus();
 }
 type MeshBuilderMesh={thinInstanceCount?:number};
 void start().catch(error=>{
-  console.error(error);$('#loading-message').textContent=error instanceof Error?error.message:String(error);
-  const line=document.querySelector('.loading-line');line?.remove();
+  console.error(error);loading.fail(error);
 });

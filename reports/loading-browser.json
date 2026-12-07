@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-07T18:10:10.975Z",
+  "url": "http://127.0.0.1:4186",
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "Native progress bar advances monotonically from startup to100%",
+    "Browser paints intermediate progress during road, terrain, building and tree preparation",
+    "100% appears only after the application is initialized",
+    "Async startup preserves2025 geometry and resource counts",
+    "Spawn stays free and grounded",
+    "Walking works after loading",
+    "Synchronous era switching still preserves the dated scene",
+    "Returning to2025 preserves the initial resource counts",
+    "Failed loading keeps the explanation and never claims100%",
+    "Progress fits a narrow screen",
+    "No unhandled browser exceptions"
+  ],
+  "errors": [],
+  "success": true,
+  "readyMs": 46168,
+  "trace": [
+    {
+      "value": 0,
+      "message": "Подготавливаем город…",
+      "at": 134.80000001192093,
+      "ready": false
+    },
+    {
+      "value": 2,
+      "message": "Загружаем карту города…",
+      "at": 663.6999999880791,
+      "ready": false
+    },
+    {
+      "value": 8,
+      "message": "Загружаем рельеф…",
+      "at": 831.6999999880791,
+      "ready": false
+    },
+    {
+      "value": 12,
+      "message": "Загружаем модели и текстуры…",
+      "at": 908.1999999880791,
+      "ready": false
+    },
+    {
+      "value": 15,
+      "message": "Загружаем модели и текстуры…",
+      "at": 940.8999999761581,
+      "ready": false
+    },
+    {
+      "value": 17,
+      "message": "Загружаем модели и текстуры…",
+      "at": 991.8000000119209,
+      "ready": false
+    },
+    {
+      "value": 20,
+      "message": "Загружаем модели и текстуры…",
+      "at": 1090.0999999642372,
+      "ready": false
+    },
+    {
+      "value": 22,
+      "message": "Загружаем модели и текстуры…",
+      "at": 1107.5999999642372,
+      "ready": false
+    },
+    {
+      "value": 26,
+      "message": "Готовим город…",
+      "at": 1145.800000011921,
+      "ready": false
+    },
+    {
+      "value": 27,
+      "message": "Подготавливаем город…",
+      "at": 1286.8999999761581,
+      "ready": false
+    },
+    {
+      "value": 32,
+      "message": "Прокладываем дороги и тротуары…",
+      "at": 1531.300000011921,
+      "ready": false
+    },
+    {
+      "value": 37,
+      "message": "Соединяем дороги и тротуары…",
+      "at": 4303.199999988079,
+      "ready": false
+    },
+    {
+      "value": 48,
+      "message": "Создаём рельеф…",
+      "at": 13440.699999988079,
+      "ready": false
+    },
+    {
+      "value": 62,
+      "message": "Оформляем дороги и газоны…",
+      "at": 28509.69999998808,
+      "ready": false
+    },
+    {
+      "value": 69,
+      "message": "Строим дома…",
+      "at": 32965.5,
+      "ready": false
+    },
+    {
+      "value": 71,
+      "message": "Строим дома… 24 из 152",
+      "at": 33449.30000001192,
+      "ready": false
+    },
+    {
+      "value": 72,
+      "message": "Строим дома… 48 из 152",
+      "at": 34610.69999998808,
+      "ready": false
+    },
+    {
+      "value": 74,
+      "message": "Строим дома… 72 из 152",
+      "at": 34875.89999997616,
+      "ready": false
+    },
+    {
+      "value": 75,
+      "message": "Строим дома… 96 из 152",
+      "at": 34995.39999997616,
+      "ready": false
+    },
+    {
+      "value": 77,
+      "message": "Строим дома… 120 из 152",
+      "at": 35364.30000001192,
+      "ready": false
+    },
+    {
+      "value": 78,
+      "message": "Строим дома… 144 из 152",
+      "at": 36221.80000001192,
+      "ready": false
+    },
+    {
+      "value": 80,
+      "message": "Добавляем деревья и сады…",
+      "at": 36616.39999997616,
+      "ready": false
+    },
+    {
+      "value": 86,
+      "message": "Расставляем фонари и автомобили…",
+      "at": 41570.80000001192,
+      "ready": false
+    },
+    {
+      "value": 90,
+      "message": "Город готов",
+      "at": 41928.89999997616,
+      "ready": false
+    },
+    {
+      "value": 92,
+      "message": "Готовим персонажа…",
+      "at": 41955.89999997616,
+      "ready": false
+    },
+    {
+      "value": 96,
+      "message": "Открываем прогулку…",
+      "at": 42484.39999997616,
+      "ready": true
+    },
+    {
+      "value": 98,
+      "message": "Почти готово…",
+      "at": 42780.19999998808,
+      "ready": true
+    },
+    {
+      "value": 100,
+      "message": "Всё готово. Начинаем прогулку!",
+      "at": 43757.59999996424,
+      "ready": true
+    }
+  ],
+  "performance": {
+    "generationMs": 40647,
+    "triangles": 8609392,
+    "drawCalls": 505,
+    "wallFps": 16.9,
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  }
+}

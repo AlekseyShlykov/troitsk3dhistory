@@ -57,7 +57,15 @@ export class World {
   groundTimings:Record<string,number>={};
   constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset,private vehicleAssets?:VehicleAssets) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
   generate(year:Year,settings:Settings) {
+    // Era switches and existing consumers retain the synchronous API.
+    for(const _ of this.generation(year,settings)){/* consume phase boundaries */}
+  }
+  async generateAsync(year:Year,settings:Settings,onProgress:(value:number,message:string)=>Promise<void>){
+    for(const phase of this.generation(year,settings))await onProgress(phase.value,phase.message);
+  }
+  private *generation(year:Year,settings:Settings){
     const start=performance.now();
+    yield {value:0,message:'Подготавливаем город…'};
     this.disposeGeometry();this.year=year;this.collision.colliders=[];
     // Babylon can lazily create this during geometry merging. It belongs to
     // the scene (and later character import), not to one disposable era.
@@ -102,6 +110,7 @@ export class World {
     const roadGroups=new Map<StandardMaterial,Mesh[]>();
     const addRoad=(m:Mesh,mat:StandardMaterial)=>{if(!roadGroups.has(mat))roadGroups.set(mat,[]);roadGroups.get(mat)!.push(m);};
     this.surfaces=[];this.groundIndex=undefined;
+    yield {value:.08,message:'Прокладываем дороги и тротуары…'};
     const groundStart=performance.now();
     for(const p of parkingAt(this.data,year))layer(p.id,parkingGround(p),mats.asphalt,20);
     for(const item of streetGround(roadsAt(this.data,year),parkingAt(this.data,year).flatMap(parkingGround)).layers)layer(item.id,item.quads,mats[item.material],item.priority,item.solid);
@@ -119,11 +128,17 @@ export class World {
     }
     // Raised beds contain earth/grass; paving must not continue through them.
     for(const landmark of landmarksAt(this.data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),mats.grass,60,true);
-    this.groundTimings={prepareMs:performance.now()-groundStart};const resolveStart=performance.now();
+    this.groundTimings={prepareMs:performance.now()-groundStart};
+    yield {value:.16,message:'Соединяем дороги и тротуары…'};
+    const resolveStart=performance.now();
     const resolved=resolveSurfaces(layers);
-    this.groundTimings.resolveMs=performance.now()-resolveStart;const terrainStart=performance.now();
+    this.groundTimings.resolveMs=performance.now()-resolveStart;
+    yield {value:.34,message:'Создаём рельеф…'};
+    const terrainStart=performance.now();
     this.meshes.push(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved.mask));
-    this.groundTimings.terrainMs=performance.now()-terrainStart;const meshStart=performance.now();
+    this.groundTimings.terrainMs=performance.now()-terrainStart;
+    yield {value:.55,message:'Оформляем дороги и газоны…'};
+    const meshStart=performance.now();
     for(const item of resolved.layers){this.surfaces.push(...item.quads);if(item.quads.length)addRoad(surfaceMesh(this.scene,item.id,item.quads,item.material,item.solid),item.material);}
     for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark));
     for(const [mat,meshes] of roadGroups) {
@@ -134,6 +149,8 @@ export class World {
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
     this.buildings=buildingModelsAt(this.data,year);
     const modelYear=BUILDING_MODEL_YEAR;
+    let built=0;
+    yield {value:.67,message:'Строим дома…'};
     for(const b of this.buildings) {
       const c=center(b.footprint),stage=stageAt(b,year);
       const appearance=b.appearance&&modelYear>=b.appearance.value.from?b.appearance.value:undefined;
@@ -172,6 +189,7 @@ export class World {
       // Authored house/yard: shared geometry, finishes from the displayed year.
       const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes):undefined;
       if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
+      if(++built%24===0)yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
@@ -179,8 +197,10 @@ export class World {
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
     this.groundIndex=new GroundIndex(this.surfaces);
+    yield {value:.84,message:'Добавляем деревья и сады…'};
     const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z));
     this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
+    yield {value:.94,message:'Расставляем фонари и автомобили…'};
     streetFurniture(this.data,year,batches,mats,this.collision,!this.vehicleAssets,(x,z)=>this.groundAt(x,z));
     this.fleetPlacements=this.vehicleAssets?fleetLayout(this.data,this.buildings,year,this.collision.colliders):[];
     this.fleetStats=renderVehicles(this.scene,this.fleetPlacements,this.vehicleAssets,this.meshes,this.collision,(x,z)=>this.heightAt(x,z)-.005);
@@ -189,6 +209,7 @@ export class World {
     this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
     this.setResearch(this.research);
     this.switchMs=performance.now()-start;
+    yield {value:1,message:'Город готов'};
   }
   setResearch(on:boolean) {
     this.research=on;

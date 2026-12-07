@@ -1,5 +1,11 @@
 # Work queue
 
+## Startup loading feedback — 2026-12-07
+
+- [x] Add an accessible progress bar with percentage and Russian loading stages; paint intermediate city-generation phases and reach100% only when the scene is ready.
+- [x] Preserve synchronous era switches through the same generation sequence; show a readable error with partial progress if startup fails.
+- [x] Pass157 unit +4 API tests, production build and11 native browser checks. Inspect desktop loading/mobile error screens; retain measured trace/performance in reports/loading-browser.json and performance.md.
+
 ## Raised verges, tower paths, October2 parking and CC0 cars — 2026-12-07
 
 - [x] Inspect16 usable2025 Yandex reference views and the October2 hybrid map; retain snapped coordinates, source URLs and occlusions without packaging restricted pixels.
