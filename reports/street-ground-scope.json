@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "baseCommit": "cd31cb6c83fe70a7f16b98a550321a5f25040541",
+  "unchanged": {
+    "buildings": true,
+    "land": true,
+    "meta": true
+  },
+  "unchangedEnvironment": [
+    "description",
+    "objects",
+    "removed_ids",
+    "courts",
+    "busStops",
+    "terrainCuts",
+    "spaces",
+    "landmarks",
+    "fences",
+    "sports"
+  ],
+  "profiles2025": 316,
+  "newCommonPaths": 4,
+  "newGardenTreeAnchors2025": 10,
+  "parkingBays2025": 18,
+  "deterministicRegenerationFiles": {
+    "public/data/world.json": "b4a88011f036d5081ca2dbab3966dd51206c4a0070070686709b7176d8ebef7e",
+    "data/processed/historical/world.json": "df4f0de40141b60b1593aca0d53376328d2093f5ed10961354e83e48117ee5e0",
+    "data/processed/geography/local.geojson": "111174c796cb4c405e9ab0345a638cd241f99e59bbd4bc7011dd49e64591be19",
+    "data/generated/1985/roads.geojson": "6a4199698a8a5bb9a6825d21211b2c75afb0d92f86a47b966312b63808a6c81c",
+    "data/generated/2005/roads.geojson": "f8fb3de0ddaf21a96e7bf62957e481efd038e87628496eef75b98492261f0091",
+    "data/generated/2025/roads.geojson": "4b69944b9827b2a4ead51c075a2bb11693dc8606e2c047eb976a43f36e9f99c9",
+    "public/assets/vehicles/models.json": "8243d447ffeb4acaeadc2a199f4cc9c992f31a66f0fb52155d3058473a4d897b",
+    "assets/vehicles/manifest.json": "d03de8182e0c88c4848c4de4f84d2762bee2868da865b91b6d8eb129cdb8684e"
+  },
+  "limits": "Per-way curb metrics, partly occluded connections, parking bay paint and fleet density inferred;1985 tower paths explicitly owner convention without later towers."
+}

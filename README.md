@@ -37,3 +37,5 @@ npm run dev
 16-этажные башни используют нашу модель Октябрьского проспекта, 4 с отдельными контурами, входами и отделкой. Ранее рассмотренный аналог Randonavt отклонён. Скрытые детали ещё уточняются.
 
 Модель [Soviet Panel Building](https://sketchfab.com/3d-models/soviet-panel-building-54501c691e25441ca2894f3c15227a1b) — **input_render.png**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Адаптирована для Спортивной 7 и 9: пять этажей, четыре секции, адресные входы и масштаб. [Атрибуция и изменения](assets/buildings/low-panel/ATTRIBUTION.txt). Это приблизительный аналог; точная серия и отдельные окна уточняются.
+
+Автомобили: **MadMedicSoft / madmedicsoft** — [советские машины](https://opengameart.org/content/pack-of-extremly-low-poly-soviet-vehicles-in-pixel-art-style), **Kenney** — [Car Kit](https://kenney.nl/assets/car-kit), оба набора **CC0 1.0**. Модели приведены к игровому масштабу и используют общие шаблоны. Количество и состав машин по эпохам приблизительные. [Атрибуция и изменения](assets/vehicles/ATTRIBUTION.txt).

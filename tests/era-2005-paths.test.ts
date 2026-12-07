@@ -11,7 +11,8 @@ describe('owner-stated 2005 path network',()=>{
   const y2005=ids(2005),y2025=ids(2025);
   expect([...y2025].filter(id=>y2005.has(id)).length/y2025.size).toBeGreaterThan(.85);
   for(const id of spec.include)expect(y2005.has(id),id).toBe(true);
-  expect(ids(1985).size).toBe(72);
+  expect(roadsAt(data,1985).filter(r=>!r.id.startsWith('street-review-'))).toHaveLength(72);
+  expect(roadsAt(data,1985).filter(r=>r.id.startsWith('street-review-'))).toHaveLength(4);
  });
  it('keeps explicit exclusions and never backdates cycleways',()=>{
   const y2005=new Set(roadsAt(data,2005).map(r=>r.id));

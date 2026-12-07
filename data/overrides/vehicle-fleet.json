@@ -1,0 +1,94 @@
+{
+  "seed": 19852025,
+  "periods": [
+    {
+      "year": 1985,
+      "limit": 8,
+      "models": [
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2101_albedo_grey.png",
+          "weight": 3
+        },
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2101_albedo_yellow.png",
+          "weight": 2
+        },
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2105_albedo_green.png",
+          "weight": 2
+        },
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2106_albedo_blue.png",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "year": 2005,
+      "limit": 38,
+      "models": [
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2101_albedo_grey.png",
+          "weight": 3
+        },
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2105_albedo_green.png",
+          "weight": 2
+        },
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2106_albedo_blue.png",
+          "weight": 1
+        },
+        {
+          "id": "sedan",
+          "texture": "kenney-colormap.png",
+          "weight": 4
+        },
+        {
+          "id": "van",
+          "texture": "kenney-colormap.png",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "limit": 118,
+      "models": [
+        {
+          "id": "vaz-classic",
+          "texture": "vaz2101_albedo_grey.png",
+          "weight": 1
+        },
+        {
+          "id": "sedan",
+          "texture": "kenney-colormap.png",
+          "weight": 6
+        },
+        {
+          "id": "hatchback",
+          "texture": "kenney-colormap.png",
+          "weight": 4
+        },
+        {
+          "id": "suv",
+          "texture": "kenney-colormap.png",
+          "weight": 4
+        },
+        {
+          "id": "van",
+          "texture": "kenney-colormap.png",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "note": "Deterministic owner-requested qualitative fleet density: very few1985, more2005, many2025. Limits are artistic estimates, not registered-car statistics. MadMedicSoft VAZ classic variants approximate period cars; Kenney anonymous sedan/van and modern hatch/SUV are visual analogues, not dated makes. Parked/static dressing, not traffic simulation."
+}

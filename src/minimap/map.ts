@@ -4,6 +4,7 @@ import type { Building, Elevation, Point, WorldData, Year } from '../world/types
 import { DEFAULT_YEAR } from '../world/types';
 import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt} from '../timeline/environment';
+import {parkingAt} from '../timeline/environment';
 import {isPedestrian,isUnpaved} from '../environment/surfaces';
 import {sportsAt,fencesAt,spacesAt} from '../timeline/environment';
 
@@ -48,6 +49,9 @@ export class MapView {
     for(const r of roadsAt(this.data,this.year)) {
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
       ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
+    }
+    for(const p of parkingAt(this.data,this.year)){
+      ctx.beginPath();p.points.forEach((v,i)=>{const q=at(v);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#74818a';ctx.fill();if(full){const c=at(p.points.reduce((a,v)=>[a[0]+v[0]/p.points.length,a[1]+v[1]/p.points.length],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.font=`${10*ratio}px "PT Sans"`;ctx.textAlign='center';ctx.fillText('P',...c);}
     }
     for(const s of spacesAt(this.data,this.year)){
       ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=this.year===2025?'#b49a7b':'#aaa89b';ctx.fill();

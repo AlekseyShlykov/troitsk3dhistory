@@ -1,0 +1,8 @@
+# Preserve upstream OBJ/MTL/license bytes (CRLF and exporter blank lines).
+# Their original file/archive hashes are recorded in manifest.json/sources.json.
+kenney/*.obj -text -whitespace
+kenney/*.mtl -text -whitespace
+kenney/License.txt -text -whitespace
+madmedicsoft/*.obj -text -whitespace
+madmedicsoft/*.mtl -text -whitespace
+madmedicsoft/credits.txt -text -whitespace

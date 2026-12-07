@@ -54,7 +54,10 @@ try {
   check('Running reaches 7 m/s with run animation',s.speed>6.8&&s.speed<7.2&&s.animation.state==='run'&&s.animation.weights.run>.85);
   const runFrame=s.animation.runFrame;await page.waitForTimeout(300);s=await state();check('Run skeleton advances through its authored clip',Math.abs(s.animation.runFrame-runFrame)>.1);
   await screen('character-running');await page.keyboard.up('w');await page.keyboard.up('Shift');await page.waitForTimeout(350);
-  await page.keyboard.down('w');await page.keyboard.down('d');await page.waitForTimeout(900);s=await state();
+  await page.keyboard.down('w');await page.keyboard.down('d');
+  // Like the stationary A probe below, observe simulated turning rather than
+  // equating wall time with capped simulation time on a loaded integrated GPU.
+  await page.waitForFunction(yaw=>window.__SOLNECHNAYA__.state().camera.yaw>yaw+.9,data.meta.heading,{timeout:5000});s=await state();
   check('Forward movement with D stays at walking speed',s.speed>4.35&&s.speed<4.65);
   check('D turns player and camera together, preserving rear view',Math.abs(s.heading-s.camera.yaw)<.001&&s.camera.yaw>data.meta.heading+.9);
   await page.keyboard.up('w');await page.keyboard.up('d');await page.waitForTimeout(400);
@@ -136,7 +139,7 @@ try {
   await page.keyboard.press('e');check('E opens a source-backed building inspector',await page.locator('#inspector').isVisible());await page.locator('#inspector-close').click();
   await page.locator('#audio-toggle').click();await page.waitForTimeout(200);check('Optional ambience can be enabled',await page.locator('#audio-toggle').getAttribute('aria-pressed')==='true');await page.locator('#audio-toggle').click();
   await page.locator('#settings-toggle').click();await page.locator('[name="quality"]').selectOption('low');await page.locator('[name="shadows"]').uncheck();await page.locator('#settings-dialog [data-close]').click();
-  await page.reload();await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30);await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());s=await state();
+  await page.reload();await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().frames>30,null,{timeout:Number(process.env.QA_READY_TIMEOUT??45000)});await page.evaluate(()=>window.__SOLNECHNAYA__.dismissIntro());s=await state();
   check('Settings persist after reload',s.settings.quality==='low'&&!s.settings.shadows);
   const sampleStart=performance.now(),frameStart=s.frames;await page.waitForTimeout(4000);s=await state();
   results.lowQualityWallFps=(s.frames-frameStart)/((performance.now()-sampleStart)/1000);results.samples.push({name:'low quality',...s});

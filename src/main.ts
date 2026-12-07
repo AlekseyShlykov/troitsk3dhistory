@@ -40,6 +40,7 @@ import type { Building, Elevation, Point, WorldData, Year } from './world/types'
 import { DEFAULT_YEAR } from './world/types';
 import {loadImportedPanels} from './buildings/imported-panel';
 import {loadLowPanel} from './buildings/imported-low-panel';
+import {loadVehicles} from './environment/vehicles';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
 let toastTimer:ReturnType<typeof setTimeout>;
@@ -55,7 +56,7 @@ async function start() {
   const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
   if(!demResponse.ok)throw new Error('Elevation data unavailable');
   const dem:Elevation=await demResponse.json();installElevation(dem);
-  const [panelAssets,lowPanelAsset]=await Promise.all([loadImportedPanels(),loadLowPanel(),loadSurfaceTextures(),document.fonts.load('16px "PT Sans"')]);
+  const [panelAssets,lowPanelAsset,vehicleAssets]=await Promise.all([loadImportedPanels(),loadLowPanel(),loadVehicles(),loadSurfaceTextures(),document.fonts.load('16px "PT Sans"')]);
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'low-power'},false);
   engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
@@ -68,7 +69,7 @@ async function start() {
   const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
-  const world=new World(scene,data,panelAssets,lowPanelAsset);world.generate(DEFAULT_YEAR,settings);
+  const world=new World(scene,data,panelAssets,lowPanelAsset,vehicleAssets);world.generate(DEFAULT_YEAR,settings);
   const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
   $('#loading-message').textContent='Готовим прогулку…';
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
@@ -229,7 +230,7 @@ async function start() {
   window.addEventListener('pagehide',()=>{disposed=true;comments.close();ambience.dispose();world.dispose();scene.dispose();engine.dispose();});
   const state=()=>({ready:true,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
     animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
-    buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
+    buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),fleet:world.fleetStats,groundTimings:world.groundTimings,trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,
     character:{skeletons:scene.skeletons.length,bones:scene.skeletons.reduce((n,s)=>n+s.bones.length,0),skinnedMeshes:playerMeshes.filter(m=>m.skeleton).length},
@@ -237,7 +238,7 @@ async function start() {
   // Explicit test API for reproducible browser interaction and regression evidence.
   (window as unknown as {__SOLNECHNAYA__:unknown}).__SOLNECHNAYA__={state,setYear:changeYear,dismissIntro:()=>intro.skip(),teleport:(p:Point)=>{player.teleport(p);orbit.update(1,player.root.position,[0,0,0],settings,true);},
     setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
-    inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,buildingPresentation:(id:string)=>world.buildingDiagnostics(id),
+    inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,buildingPresentation:(id:string)=>world.buildingDiagnostics(id),vehicles:()=>world.fleetPlacements,groundAt:(x:number,z:number)=>world.groundAt(x,z),
     diagnostics:()=>({renderer:engine.getGlInfo(),memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
   const viewId=new URLSearchParams(location.search).get('view');
   if(viewId){

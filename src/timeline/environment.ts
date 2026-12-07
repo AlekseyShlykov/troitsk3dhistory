@@ -16,3 +16,5 @@ export const fencesAt=(data:WorldData,year:Year)=>(data.environment?.fences??[])
 export const sportsAt=(data:WorldData,year:Year)=>(data.environment?.sports??[]).filter(s=>year>=s.from&&year<=s.to);
 
 export const terrainCutsAt=(data:WorldData,year:Year)=>(data.environment?.terrainCuts??[]).filter(c=>year>=c.from&&year<=c.to);
+
+export const parkingAt=(data:WorldData,year:Year)=>(data.environment?.parkingAreas??[]).filter(p=>year>=p.from&&year<=p.to);

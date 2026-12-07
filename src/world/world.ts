@@ -30,6 +30,10 @@ import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,type SurfaceLayer} from '../environment/surface-layout';
+import {streetGround} from '../environment/street-ground';
+import {GroundIndex} from '../environment/ground-index';
+import {parkingAt,parkingGround,parkingMarkings} from '../environment/parking';
+import {fleetLayout,renderVehicles,type VehicleAssets,type VehiclePlacement} from '../environment/vehicles';
 import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark,planterGround} from '../environment/public-spaces';
 import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
 import {importedLowPanel,lowPanelFor,type LowPanelAsset} from '../buildings/imported-low-panel';
@@ -39,6 +43,8 @@ export class World {
   readonly buildingGeometry=new BuildingGeometryCache();
   meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
   treeCounts={forest:0,observed:0};
+  fleetPlacements:VehiclePlacement[]=[];
+  fleetStats={vehicles:0,models:0,source:'procedural fallback'};
   importedBuildings:{id:string;sections:number;floors:number;asset:string}[]=[];
   authoredTowers:{id:string;basis:string;floors:number;loggiaEdges:number[];bays:number}[]=[];
   private materials:StandardMaterial[]=[];
@@ -46,12 +52,16 @@ export class World {
   private originalMaterials=new Map<Mesh,StandardMaterial>();
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private surfaces:GroundStrip[]=[];
+  private groundIndex?:GroundIndex;
   research=false;
-  constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
+  groundTimings:Record<string,number>={};
+  constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset,private vehicleAssets?:VehicleAssets) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
   generate(year:Year,settings:Settings) {
     const start=performance.now();
     this.disposeGeometry();this.year=year;this.collision.colliders=[];
-    const materialStart=new Set(this.scene.materials);
+    // Babylon can lazily create this during geometry merging. It belongs to
+    // the scene (and later character import), not to one disposable era.
+    const materialStart=new Set([...this.scene.materials,this.scene.defaultMaterial]);
     const mats:Record<string,StandardMaterial>={
       grass:grassMaterial(this.scene),
       pitch:noiseMaterial(this.scene,'stadium-turf','#448750',1),track:noiseMaterial(this.scene,'stadium-track','#ac6750',1),
@@ -91,24 +101,10 @@ export class World {
     const layer=(id:string,quads:GroundStrip[],material:StandardMaterial,priority:number,solid=false)=>layers.push({id,quads,material,priority,solid});
     const roadGroups=new Map<StandardMaterial,Mesh[]>();
     const addRoad=(m:Mesh,mat:StandardMaterial)=>{if(!roadGroups.has(mat))roadGroups.set(mat,[]);roadGroups.get(mat)!.push(m);};
-    this.surfaces=[];
-    for(const r of roadsAt(this.data,year)) {
-      if(this.data.environment?.removed_ids.includes(r.id))continue;
-      if(r.points.length<2)continue;
-      const section=crossSection(r),terminal=section.endLift===undefined?undefined:{endLift:section.endLift,length:section.taperLength??2};
-      const quads=stripQuads(r.points,r.width,section.lift,0,terminal);
-      const mat=isUnpaved(r)?mats.path:r.surface==='paving_stones'?mats.paving:r.surface==='asphalt'?mats.asphalt:r.kind==='cycleway'?mats.cycleway:isPedestrian(r)?mats.sidewalk:mats.asphalt;
-      layer(r.id,quads,mat,section.lift>.08?50:isPedestrian(r)?30:isUnpaved(r)?10:20,section.lift>.08);
-      for(const side of section.kerbSides??[]) {
-        const curb=stripQuads(r.points,section.kerbWidth,section.kerbLift,(side==='left'?1:-1)*(r.width/2+section.kerbWidth/2),
-          section.endLift===undefined?undefined:{endLift:section.endKerbLift??section.endLift,length:section.taperLength??2});
-        // A continuous road kerb stops where a raised approach crosses it.
-        // Otherwise a narrow concrete ridge blocks the photographed crossing.
-        layer(r.id+'-curb-'+side,curb,mats.curb,45,true);
-      }
-      // Sidewalks are separate, dated OSM ways or manual observations. Never
-      // invent a parallel footway on both sides of every vehicular road.
-    }
+    this.surfaces=[];this.groundIndex=undefined;
+    const groundStart=performance.now();
+    for(const p of parkingAt(this.data,year))layer(p.id,parkingGround(p),mats.asphalt,20);
+    for(const item of streetGround(roadsAt(this.data,year),parkingAt(this.data,year).flatMap(parkingGround)).layers)layer(item.id,item.quads,mats[item.material],item.priority,item.solid);
     for(const court of courtsAt(this.data,year)){
       const q=courtSurface(court.points),ramp=courtRamp(court.points),apron=courtApron(court.points),mat=court.style==='wood-low'?mats.path:mats.asphalt;
       layer(court.id,[q],mat,45);layer(court.id+'-approach',[ramp],mat,46);layer(court.id+'-grass-apron',apron,mats.grass,0);
@@ -123,14 +119,18 @@ export class World {
     }
     // Raised beds contain earth/grass; paving must not continue through them.
     for(const landmark of landmarksAt(this.data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),mats.grass,60,true);
+    this.groundTimings={prepareMs:performance.now()-groundStart};const resolveStart=performance.now();
     const resolved=resolveSurfaces(layers);
+    this.groundTimings.resolveMs=performance.now()-resolveStart;const terrainStart=performance.now();
     this.meshes.push(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved.mask));
+    this.groundTimings.terrainMs=performance.now()-terrainStart;const meshStart=performance.now();
     for(const item of resolved.layers){this.surfaces.push(...item.quads);if(item.quads.length)addRoad(surfaceMesh(this.scene,item.id,item.quads,item.material,item.solid),item.material);}
     for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark));
     for(const [mat,meshes] of roadGroups) {
-      const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,true);
+      const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,false);
       if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(merged);}
     }
+    this.groundTimings.meshMs=performance.now()-meshStart;
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
     this.buildings=buildingModelsAt(this.data,year);
     const modelYear=BUILDING_MODEL_YEAR;
@@ -178,9 +178,13 @@ export class World {
     for(const landmark of landmarksAt(this.data,year))renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
-    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision);
+    this.groundIndex=new GroundIndex(this.surfaces);
+    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z));
     this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
-    streetFurniture(this.data,year,batches,mats,this.collision);
+    streetFurniture(this.data,year,batches,mats,this.collision,!this.vehicleAssets,(x,z)=>this.groundAt(x,z));
+    this.fleetPlacements=this.vehicleAssets?fleetLayout(this.data,this.buildings,year,this.collision.colliders):[];
+    this.fleetStats=renderVehicles(this.scene,this.fleetPlacements,this.vehicleAssets,this.meshes,this.collision,(x,z)=>this.heightAt(x,z)-.005);
+    for(const p of parkingAt(this.data,year))parkingMarkings(p,batches,mats.markings);
     batches.finish();
     this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
     this.setResearch(this.research);
@@ -208,9 +212,9 @@ export class World {
     }
     return nearest;
   }
-  heightAt(x:number,z:number,approachY?:number){
+  groundAt(x:number,z:number,approachY?:number){
     let surface=-Infinity;
-    for(const s of this.surfaces) {
+    for(const s of this.groundIndex?.at(x,z)??this.surfaces) {
       // The overhead bridge is walkable from its stair, with a separate
       // passage below. Ordinary road/curb/entrance grounding is unchanged.
       if(s.minimumApproachHeight!==undefined&&(approachY??-Infinity)<s.minimumApproachHeight)continue;
@@ -218,7 +222,10 @@ export class World {
     }
     // Grass was cut out under these surfaces. Its former coarse triangle can
     // no longer lift the character above the road at a DEM diagonal crossing.
-    let ground=(Number.isFinite(surface)?surface:terrainHeight(x,z))+.005;
+    return Number.isFinite(surface)?surface:terrainHeight(x,z);
+  }
+  heightAt(x:number,z:number,approachY?:number){
+    let ground=this.groundAt(x,z,approachY)+.005;
     for(const b of this.buildings)for(const entry of b.entrances?.value??[]) {
       const height=entranceSurface(b,entry,x,z,BUILDING_MODEL_YEAR);if(height!==null)ground=Math.max(ground,height+.005);
     }
@@ -237,5 +244,5 @@ export class World {
     for(const mat of this.materials)mat.dispose(false,true);
     this.meshes=[];this.materials=[];this.importedBuildings=[];this.authoredTowers=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
   }
-  dispose(){this.disposeGeometry();this.buildingGeometry.clear();}
+  dispose(){this.disposeGeometry();this.buildingGeometry.clear();this.groundIndex=undefined;this.surfaces=[];}
 }

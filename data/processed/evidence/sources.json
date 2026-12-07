@@ -1618,5 +1618,45 @@
     "status": "Applied to an explicit reviewed list of 2025 routes (data/overrides/era-2005-paths.json)",
     "license": "Project-authored",
     "notes": "Presence only; 2005 alignment, width and surface are inferred from 2025 geometry. Cycleways, routes serving post-2005 buildings and explicitly modern-only reviewed routes are excluded. 1985 unchanged."
+  },
+  {
+    "id": "curb-garden-panoramas-2025",
+    "title": "Yandex2025 curb, sidewalk and entrance-garden review",
+    "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.292781%2C55.467717&panorama%5Bdirection%5D=280%2C-4.662063",
+    "kind": "panorama",
+    "license": "Reference viewing only; no pixels redistributed",
+    "status": "inferred",
+    "notes": "16 listed/snapped public2025 views; see curb-garden-review.json. Local geometry and metric profiles inferred; no full-city exact curb survey.",
+    "accessed": "2026-12-07"
+  },
+  {
+    "id": "owner-curb-ground-2026",
+    "title": "Owner-requested consistent raised soil/kerb profile",
+    "url": "https://github.com/AlekseyShlykov/troitsk3dhistory",
+    "kind": "owner testimony",
+    "license": "Project instruction",
+    "status": "inferred",
+    "notes": "7Dec2026: soil at kerb top, road below, grass/sidewalk/garden layout follows panorama references. Generic metric profile applied to urban paved routes; not an observation at each metre.",
+    "accessed": "2026-12-07"
+  },
+  {
+    "id": "owner-tower-path-continuity-2026",
+    "title": "Owner convention for Solnechnaya10/12 paths in every era",
+    "url": "https://github.com/AlekseyShlykov/troitsk3dhistory",
+    "kind": "owner testimony",
+    "license": "Project instruction",
+    "status": "inferred",
+    "notes": "7Dec2026 explicit clarification: reuse modern through-path geometry in1985 without the later towers. No historic-presence claim;2005 reuse likewise owner instruction.",
+    "accessed": "2026-12-07"
+  },
+  {
+    "id": "osm-october2-parking",
+    "title": "OSM1139282787 surface parking by October2",
+    "url": "https://www.openstreetmap.org/way/1139282787",
+    "kind": "map",
+    "license": "ODbL-1.0",
+    "status": "inferred",
+    "notes": "Retained expansion-current.osm outline, cross-checked against Yandex hybrid. Current edit timestamps are not construction dates; applied to2025 as inferred, not backdated.",
+    "accessed": "2026-12-07"
   }
 ]

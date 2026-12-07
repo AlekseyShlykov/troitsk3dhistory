@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-07T17:29:53.871Z",
+  "url": "http://127.0.0.1:4184",
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "Four reviewed through-paths retain identical alignments in every era",
+    "2025: dated buildings, roads and imported vehicle count",
+    "2025: imported cars have actual colliders",
+    "2025: parking and fleet respect era",
+    "Solnechnaya14: soil near curb top, both above the drive",
+    "2025: street-review-10-east-walk stays walkable",
+    "2025: street-review-10-12-garden-link stays walkable",
+    "2025: street-review-12-east-walk stays walkable",
+    "2025: street-review-12-facade-west stays walkable",
+    "1985: dated buildings, roads and imported vehicle count",
+    "1985: imported cars have actual colliders",
+    "1985: parking and fleet respect era",
+    "1985: no later Solnechnaya10/12 towers beside conventional paths",
+    "1985: street-review-10-east-walk stays walkable",
+    "1985: street-review-10-12-garden-link stays walkable",
+    "1985: street-review-12-east-walk stays walkable",
+    "1985: street-review-12-facade-west stays walkable",
+    "2005: dated buildings, roads and imported vehicle count",
+    "2005: imported cars have actual colliders",
+    "2005: parking and fleet respect era",
+    "2005: street-review-10-east-walk stays walkable",
+    "2005: street-review-10-12-garden-link stays walkable",
+    "2005: street-review-12-east-walk stays walkable",
+    "2005: street-review-12-facade-west stays walkable",
+    "2025: repeated generation keeps resources stable",
+    "1985: repeated generation keeps resources stable",
+    "2005: repeated generation keeps resources stable",
+    "In-game help credits both vehicle authors",
+    "No runtime exceptions",
+    "Optional vehicle library failure keeps a playable grounded fallback",
+    "Fallback has no runtime exceptions"
+  ],
+  "samples": [
+    {
+      "year": 2025,
+      "view": "sol14",
+      "wallFps": 12.9,
+      "generationMs": 51447,
+      "groundTimings": {
+        "prepareMs": 2006.6000000238419,
+        "resolveMs": 11071.300000011921,
+        "terrainMs": 18033.400000035763,
+        "meshMs": 7163
+      },
+      "drawCalls": 539,
+      "triangles": 8609392,
+      "trees": {
+        "forest": 9237,
+        "observed": 131
+      },
+      "meshes": 1506,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 2025,
+      "view": "sol6-garden",
+      "wallFps": 12.4,
+      "generationMs": 51447,
+      "groundTimings": {
+        "prepareMs": 2006.6000000238419,
+        "resolveMs": 11071.300000011921,
+        "terrainMs": 18033.400000035763,
+        "meshMs": 7163
+      },
+      "drawCalls": 1427,
+      "triangles": 8609392,
+      "trees": {
+        "forest": 9237,
+        "observed": 131
+      },
+      "meshes": 1506,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 2025,
+      "view": "sol10-east",
+      "wallFps": 12.4,
+      "generationMs": 51447,
+      "groundTimings": {
+        "prepareMs": 2006.6000000238419,
+        "resolveMs": 11071.300000011921,
+        "terrainMs": 18033.400000035763,
+        "meshMs": 7163
+      },
+      "drawCalls": 524,
+      "triangles": 8609392,
+      "trees": {
+        "forest": 9237,
+        "observed": 131
+      },
+      "meshes": 1506,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 2025,
+      "view": "sol12-east",
+      "wallFps": 10,
+      "generationMs": 51447,
+      "groundTimings": {
+        "prepareMs": 2006.6000000238419,
+        "resolveMs": 11071.300000011921,
+        "terrainMs": 18033.400000035763,
+        "meshMs": 7163
+      },
+      "drawCalls": 483,
+      "triangles": 8609392,
+      "trees": {
+        "forest": 9237,
+        "observed": 131
+      },
+      "meshes": 1506,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 2025,
+      "view": "october2-parking",
+      "wallFps": 10.5,
+      "generationMs": 51447,
+      "groundTimings": {
+        "prepareMs": 2006.6000000238419,
+        "resolveMs": 11071.300000011921,
+        "terrainMs": 18033.400000035763,
+        "meshMs": 7163
+      },
+      "drawCalls": 1751,
+      "triangles": 8609392,
+      "trees": {
+        "forest": 9237,
+        "observed": 131
+      },
+      "meshes": 1506,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 1985,
+      "view": "sol10-east",
+      "wallFps": 12.3,
+      "generationMs": 30425,
+      "groundTimings": {
+        "prepareMs": 598,
+        "resolveMs": 1375.1000000238419,
+        "terrainMs": 5299.099999964237,
+        "meshMs": 936.1000000238419
+      },
+      "drawCalls": 307,
+      "triangles": 7834916,
+      "trees": {
+        "forest": 12159,
+        "observed": 0
+      },
+      "meshes": 900,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 1985,
+      "view": "sol12-east",
+      "wallFps": 8.1,
+      "generationMs": 30425,
+      "groundTimings": {
+        "prepareMs": 598,
+        "resolveMs": 1375.1000000238419,
+        "terrainMs": 5299.099999964237,
+        "meshMs": 936.1000000238419
+      },
+      "drawCalls": 276,
+      "triangles": 7834916,
+      "trees": {
+        "forest": 12159,
+        "observed": 0
+      },
+      "meshes": 900,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 2005,
+      "view": "sol10-east",
+      "wallFps": 9.9,
+      "generationMs": 19692,
+      "groundTimings": {
+        "prepareMs": 1122.800000011921,
+        "resolveMs": 1874.5,
+        "terrainMs": 5650.400000035763,
+        "meshMs": 892.8999999761581
+      },
+      "drawCalls": 358,
+      "triangles": 7753713,
+      "trees": {
+        "forest": 11125,
+        "observed": 4
+      },
+      "meshes": 1009,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    },
+    {
+      "year": 2005,
+      "view": "sol12-east",
+      "wallFps": 7.5,
+      "generationMs": 19692,
+      "groundTimings": {
+        "prepareMs": 1122.800000011921,
+        "resolveMs": 1874.5,
+        "terrainMs": 5650.400000035763,
+        "meshMs": 892.8999999761581
+      },
+      "drawCalls": 1080,
+      "triangles": 7753713,
+      "trees": {
+        "forest": 11125,
+        "observed": 4
+      },
+      "meshes": 1009,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      }
+    }
+  ],
+  "errors": [],
+  "success": true,
+  "readyMs": 56293,
+  "renderer": {
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "memory": 1023416601
+  },
+  "sol14Profile": {
+    "road": -3.5464893858581137,
+    "curb": -3.4113554913516184,
+    "soil": -3.4373496575630496
+  },
+  "repeatedResources": [
+    {
+      "year": 2025,
+      "expected": [
+        1506,
+        392,
+        281
+      ],
+      "actual": [
+        1506,
+        392,
+        281
+      ]
+    },
+    {
+      "year": 1985,
+      "expected": [
+        900,
+        194,
+        142
+      ],
+      "actual": [
+        900,
+        194,
+        142
+      ]
+    },
+    {
+      "year": 2005,
+      "expected": [
+        1009,
+        221,
+        167
+      ],
+      "actual": [
+        1009,
+        221,
+        167
+      ]
+    }
+  ]
+}

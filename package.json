@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "vitest run && node --test server/validation.mjs",
+    "test": "vitest run --maxWorkers=1 && node --test server/validation.mjs",
     "data:collect": "python3 scripts/collectors/osm.py",
     "data:build": "python3 scripts/geospatial/build.py",
     "reports": "python3 scripts/generators/reports.py",

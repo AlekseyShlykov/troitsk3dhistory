@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT/'scripts/generators'))
 from panel_houses import apply_panel_houses
 from historical_access import apply_historical_access
 from era_2005_paths import apply_era_2005_paths
+from street_ground import apply_street_ground
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -297,6 +298,7 @@ def main():
             tree.update(copy.deepcopy({k:v for k,v in correction.items() if k!='id'}))
     # Owner-stated 2005 network: applied last, after every dated/historical patch.
     apply_era_2005_paths(data, ROOT)
+    apply_street_ground(data, ROOT)
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))

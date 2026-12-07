@@ -9,7 +9,7 @@ export function crossSection(r:Road) {
 }
 /** Shared mesh/grounding quads. Mitres are calculated before densifying, so
  * neighbouring sections meet without rounded gaps. Widths and lifts are metres. */
-export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number}):GroundStrip[] {
+export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number},spacing=1):GroundStrip[] {
   const clean=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1])>1e-5);
   if(clean.length<2)return [];
   const progress=[0];for(let i=1;i<clean.length;i++)progress.push(progress.at(-1)!+Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1]));
@@ -27,7 +27,7 @@ export function stripQuads(points:Point[],width:number,lift:number,offset=0,term
   });
   const result:GroundStrip[]=[];
   for(let i=1;i<edges.length;i++) {
-    const count=Math.max(1,Math.ceil(Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1])/1));
+    const count=Math.max(1,Math.ceil(Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1])/spacing));
     const at=(t:number,s:number):Point=>[edges[i-1][s][0]*(1-t)+edges[i][s][0]*t,edges[i-1][s][1]*(1-t)+edges[i][s][1]*t];
     for(let j=0;j<count;j++) {
       const q=[at(j/count,0),at(j/count,1),at((j+1)/count,0),at((j+1)/count,1)];

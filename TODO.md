@@ -1,5 +1,17 @@
 # Work queue
 
+## Raised verges, tower paths, October2 parking and CC0 cars — 2026-12-07
+
+- [x] Inspect16 usable2025 Yandex reference views and the October2 hybrid map; retain snapped coordinates, source URLs and occlusions without packaging restricted pixels.
+- [x] Apply316 explicit modern edge profiles: soil near curb top, road below, flat verge/blend to original terrain. Preserve known approach tapers; clip curbs/raised walks/soil out of carriageways and parking, retain one visible ground surface and common physical grounding. Preserve Sirenevy15/October4 custom earthworks.
+- [x] Add4 approximate10/12 through-paths in all3 eras. Mark1985 reuse as the owner's explicit convention without future towers; keep modern paving/kerbs out of old paths. Add10 estimated small garden-tree anchors subject to clearance.
+- [x] Add OSM1139282787 October2 modern parking outline with18 estimated bays and a clear aisle; do not infer its historic construction date.
+- [x] Integrate MadMedicSoft classic VAZ and four Kenney car templates (CC0), shared instances/original textures, source/derivative hashes and author/license notices. Era populations8/38/118 are deterministic artistic estimates; protect pedestrian corridors and entries, retain missing-library fallback.
+- [x] Pass157 unit +4 API tests and production build. Use one Vitest worker instead of simultaneous heavy forest scenes; retain all assertions/timeouts.
+- [x] Pass31 street-ground,28 Sirenevy15 and45 full native browser checks, including12 stable resource cycles and optional vehicle404 fallback. Verify8 deterministic regeneration hashes; record performance/source limits in reports/street_ground_review.md and performance.md.
+- [ ] Survey individual curb gaps, widths/heights and occluded garden links citywide; current generic profiles and four partly hidden route connections are inferred. Obtain dated evidence before replacing the explicit1985 convention or backdating parking/modern trees.
+- [ ] Reduce surface-mask/terrain fragmentation without reducing forest density or changing the visible/physical ground. Current Iris Plus655 sample:51.4s cold2025 generation,7.5–12.9 wall FPS across the reviewed views; remeasure on another GPU.
+
 ## 2005 path network from owner statement — 2026-12-07
 
 - [x] Show the 2025 path network in 2005 on the owner's statement; keep explicit, reasoned exclusions and leave 1985 unchanged (data/overrides/era-2005-paths.json).

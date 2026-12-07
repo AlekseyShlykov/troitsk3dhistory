@@ -13,6 +13,8 @@ export interface CrossSection {
   lift?:number;kerbSides?:('left'|'right')[];kerbWidth?:number;kerbLift?:number;
   /** Short, inferred flush transition where a raised approach meets a drive. */
   endLift?:number;endKerbLift?:number;taperLength?:number;
+  /** Inferred soil grading outside an attributed kerb, clipped by all paving. */
+  vergeWidth?:number;vergeLift?:number;vergeBlend?:number;
 }
 export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];surface?:string;crossSection?:CrossSection;accessFor?:string}
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
@@ -115,6 +117,7 @@ export interface TowerDetail {
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
 export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'asphalt';lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface ParkingArea extends PublicSpace {rows:{start:Point;end:Point;inset:number;count:number}[]}
 export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns';position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
@@ -134,6 +137,8 @@ export interface WorldData {
   buildings: Building[]; roads: Road[]; land: Land[]; evidence: Evidence[];
   environment?: {
     fences?:Fence[];sports?:SportsArea[];
+    fleet?:import('../environment/vehicles').FleetPolicy;
+    parkingAreas?:ParkingArea[];
     spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
     trees: {id:string;position:Point;sourcePosition?:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];

@@ -245,3 +245,30 @@ Each of three views per era settles1.8s and samples frames over3s wall time. Rea
 The FPS results are poor under this load; no frame-rate improvement is established. Geometry reuse is independently verified: actual Sol6 shell hash2318935817 is identical across all eras, with the2005 concrete tint separate from modern fallback. The cache holds73 entries /38692736 estimated array bytes (36.9MiB), below48MiB. During repeated2005/2025 switches, cache hits267→471 while misses remain73; mesh/material/texture counts remain stable. This caches CPU arrays, not whole scenes or GPU textures; array-object overhead is outside the estimate. Inventory triangles include instances, not only visible geometry.
 
 Final data:138 unit tests pass with `npx vitest run --maxWorkers=1 --no-file-parallelism`,4 HTTP/SQLite tests pass and production build passes (29.03s). An earlier parallel `npm test` run exceeded the existing30s forest-test limit;137 other tests passed, and the unchanged test passed in the serial run. Full45 movement/camera/atlas checks passed before the final data-only cycleway/tree correction; all34 focused geometry/material/cache/lawn/inventory/grounding checks pass on the final build. Zero runtime/shader errors. Nine final game captures produced; Sol6 modern/2005, northern sidewalk and plaza views inspected. Raw samples: [focused report](era-surfaces-browser.json), [full regression](browser-results.json). Screenshots remain local/ignored. Exact hidden ground edges remain unverified.
+
+
+## Raised verges, parking and CC0 fleet —2026-12-07
+
+Native Chrome 158.0.8127.108, macOS, Intel i5-8259U / Iris Plus655 /8GiB;1440×900, medium/shadows/vegetation.6. Production preview4184, sequential browser runs after tests/build; OS and thermal contention are not controlled. Initial readiness 56293ms. Samples settle1.8s and count frames over3s wall time. These are standing views, not a worst-case guarantee.
+
+| Year / view | Wall FPS | Generation ms | Draw calls incl. shadow pass | Inventory triangles |
+|---|---:|---:|---:|---:|
+| 2025 / sol14 | 12.9 | 51447 | 539 | 8,609,392 |
+| 2025 / sol6-garden | 12.4 | 51447 | 1427 | 8,609,392 |
+| 2025 / sol10-east | 12.4 | 51447 | 524 | 8,609,392 |
+| 2025 / sol12-east | 10 | 51447 | 483 | 8,609,392 |
+| 2025 / october2-parking | 10.5 | 51447 | 1751 | 8,609,392 |
+| 1985 / sol10-east | 12.3 | 30425 | 307 | 7,834,916 |
+| 1985 / sol12-east | 8.1 | 30425 | 276 | 7,834,916 |
+| 2005 / sol10-east | 9.9 | 19692 | 358 | 7,753,713 |
+| 2005 / sol12-east | 7.5 | 19692 | 1080 | 7,753,713 |
+
+31 focused native checks pass: actual traversal of four new paths in each era, Solnechnaya14 road/curb/soil heights,8/38/118 imported cars, old tower absence, stable resources including the first2025 generation, author credits and a playable missing-library fallback. Repeated mesh/material/texture counts:2025=1506/392/281,1985=900/194/142,2005=1009/221/167. No page errors. Raw observations: street-ground-browser.json. GPU memory is not measured.
+
+The cold2025 profile spends about2.0s preparing ground,11.1s resolving ownership,18.0s cutting terrain and7.2s constructing/merging surface meshes, within51.4s generation. Same-material road merges no longer retain per-strip submeshes; a preliminary default-spawn diagnostic changed2126→504 draw calls, but it is not a controlled FPS comparison and is not the final multi-view table. Whole-scene FPS improvement is not established. Surface clipping/terrain fragmentation remain performance work; preserve forest density and physical geometry when optimizing.
+
+Post-street-ground Sirenevy15 check:28 native assertions pass, nine ground/porch probes have identical heights in all3 eras. Seven views per era use1.5s wall samples after.9s settling: 0.8–23.8FPS on the same Chrome/Iris Plus655 environment; this shorter run is not directly comparable to the3s street samples. Raw result: sirenevy15-browser.json.
+
+A read-only thermal probe after the Sirenevy15 run (2026-12-07 17:44UTC) reported CPU_Speed_Limit81%, CPU_Scheduler_Limit100% and8 available CPUs; no thermal warning level. This point sample does not establish a controlled cause for every earlier FPS result.
+
+Final full regression:45 checks pass, no browser/shader errors;12 repeated resource cycles are stable. Ready41489ms. Four-second spawn samples: 1985=28.9 wall FPS, 2005=23.4 wall FPS, 2025=17.4 wall FPS; low-quality/shadows-off=26.5 wall FPS. Repeated generation ranges6925–57352ms. Full raw environment/settings/switches: browser-results.json. D-turn validation now observes the actual angle within a bounded wait, just like A, instead of assuming900 wall milliseconds contain enough capped simulation updates. Readiness uses the same QA_READY_TIMEOUT on initial load and reload. No movement/camera code changed.
