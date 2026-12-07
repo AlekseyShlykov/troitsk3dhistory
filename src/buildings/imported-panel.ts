@@ -153,14 +153,16 @@ export function panelJoinGeometry(b:Building,ring:number[]){
   return {positions,indices,normals,uvs};
 }
 
-export function importedPanel(scene:Scene,b:Building,asset:PanelAsset,roof:StandardMaterial){
+export function importedPanel(scene:Scene,b:Building,asset:PanelAsset,roof:StandardMaterial,wallColor='#e0e3db',cache?:import('./geometry-cache').BuildingGeometryCache){
   const meshes:Mesh[]=[],walls:Mesh[]=[];
-  const concrete=scene.getMaterialByName('imported-ii57-concrete') as StandardMaterial|null??wallMaterial(scene,'panel-concrete','#e0e3db');
-  concrete.name='imported-ii57-concrete';concrete.backFaceCulling=false;
+  const materialName='imported-ii57-concrete-'+wallColor;
+  const concrete=scene.getMaterialByName(materialName) as StandardMaterial|null??wallMaterial(scene,'panel-concrete',wallColor);
+  concrete.name=materialName;concrete.backFaceCulling=false;
   const glass=scene.getMaterialByName('imported-ii57-window') as StandardMaterial|null??panelWindowMaterial(scene);
   glass.name='imported-ii57-window';
+  const signature=JSON.stringify(['ii57',asset.sections,b.id,b.footprint,buildingProfile(b),buildingDatum(b),b.modelAsset?.value,b.panelDetail?.value]);
   for(const [blockIndex,block] of panelBlocks(b).entries())for(const [partIndex,part] of [...panelShadowParts(asset),panelFoundation(b,asset)].entries()){
-    const geometry=panelGeometry(b,asset,part,block);
+    const geometry=cache?cache.get(signature+':'+blockIndex+':'+partIndex,()=>panelGeometry(b,asset,part,block)):panelGeometry(b,asset,part,block);
     const mesh=new Mesh(`${b.id}-imported-ii57-${blockIndex}-${partIndex}`,scene),data=new VertexData();
     Object.assign(data,geometry);data.applyToMesh(mesh);
     mesh.material=part.material===2?roof:part.material===1?glass:concrete;

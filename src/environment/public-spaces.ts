@@ -27,6 +27,7 @@ export function polygonGround(points:Point[],lift:number):GroundStrip[]{
   return out;
 }
 export const spaceGround=(s:PublicSpace)=>polygonGround(s.points,s.lift);
+export const planterGround=(l:Landmark)=>l.kind==='planter'&&l.points?polygonGround(l.points,(l.height??.48)-.05):[];
 export function landmarkPoint(l:Landmark,s:number,d:number):Point {
   const yaw=l.yaw??0;return [l.position[0]+Math.cos(yaw)*s+Math.sin(yaw)*d,l.position[1]-Math.sin(yaw)*s+Math.cos(yaw)*d];
 }

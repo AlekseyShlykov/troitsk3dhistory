@@ -1,0 +1,509 @@
+{
+  "reviewed": "2026-12-07",
+  "method": "Explicit single-side panorama interpretation; source dates separate from model years. Local metric estimates, no full cadastral precision claimed.",
+  "paths": [
+    {
+      "id": "era-review-2025-footway-0",
+      "name": "Солнечная улица · тротуар",
+      "kind": "footway",
+      "width": 2.0,
+      "surface": "asphalt",
+      "points": [
+        [
+          11.0,
+          -145.0
+        ],
+        [
+          4.0,
+          -110.0
+        ],
+        [
+          -2.0,
+          -80.0
+        ],
+        [
+          -8.0,
+          -50.0
+        ],
+        [
+          -14.0,
+          -20.0
+        ],
+        [
+          -20.0,
+          10.0
+        ],
+        [
+          -26.234,
+          41.169
+        ]
+      ],
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "era-surfaces-2025-review",
+            "osm-versions-2025"
+          ],
+          "note": "Observed street-side sidewalk separated by lawn from the existing mapped cycleway osm-way-144315521. Centreline/width/kerb metric heights inferred, not measured. Vehicle crossing remains open; no duplicate cycleway added.",
+          "crossSection": {
+            "lift": 0.15,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.14,
+            "kerbLift": 0.17,
+            "endLift": 0.035,
+            "endKerbLift": 0.035,
+            "taperLength": 1.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "era-review-2025-footway-1",
+      "name": "Солнечная улица · тротуар",
+      "kind": "footway",
+      "width": 2.0,
+      "surface": "asphalt",
+      "points": [
+        [
+          -27.296,
+          46.478
+        ],
+        [
+          -34.0,
+          80.0
+        ],
+        [
+          -41.0,
+          115.0
+        ],
+        [
+          -48.0,
+          150.0
+        ],
+        [
+          -55.0,
+          185.0
+        ],
+        [
+          -62.0,
+          220.0
+        ],
+        [
+          -70.0,
+          263.0
+        ]
+      ],
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "era-surfaces-2025-review",
+            "osm-versions-2025"
+          ],
+          "note": "Observed street-side sidewalk separated by lawn from the existing mapped cycleway osm-way-144315521. Centreline/width/kerb metric heights inferred, not measured. Vehicle crossing remains open; no duplicate cycleway added.",
+          "crossSection": {
+            "lift": 0.15,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.14,
+            "kerbLift": 0.17,
+            "endLift": 0.035,
+            "endKerbLift": 0.035,
+            "taperLength": 1.8
+          }
+        }
+      ]
+    }
+  ],
+  "lawns": [
+    {
+      "id": "era-review-2025-lawn-0",
+      "kind": "grass",
+      "points": [
+        [
+          12.15,
+          -145
+        ],
+        [
+          5.15,
+          -110
+        ],
+        [
+          -0.85,
+          -80
+        ],
+        [
+          -6.85,
+          -50
+        ],
+        [
+          -12.85,
+          -20
+        ],
+        [
+          -18.85,
+          10
+        ],
+        [
+          -25.85,
+          45
+        ],
+        [
+          -32.85,
+          80
+        ],
+        [
+          -39.85,
+          115
+        ],
+        [
+          -46.85,
+          150
+        ],
+        [
+          -53.85,
+          185
+        ],
+        [
+          -60.85,
+          220
+        ],
+        [
+          -68.85,
+          263
+        ],
+        [
+          -68.249,
+          263
+        ],
+        [
+          -59.083,
+          220
+        ],
+        [
+          -52.39,
+          185
+        ],
+        [
+          -45.697,
+          150
+        ],
+        [
+          -38.718,
+          115
+        ],
+        [
+          -31.311,
+          80
+        ],
+        [
+          -23.925,
+          45
+        ],
+        [
+          -16.603,
+          10
+        ],
+        [
+          -10.326,
+          -20
+        ],
+        [
+          -4.049,
+          -50
+        ],
+        [
+          2.228,
+          -80
+        ],
+        [
+          8.505,
+          -110
+        ],
+        [
+          15.828,
+          -145
+        ]
+      ],
+      "holes": [],
+      "periods": [
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "era-surfaces-2025-review"
+          ],
+          "note": "Maintained lawn between observed sidewalk and existing OSM cycleway; approximate perimeter, not surveyed or historical park designation. Route surfaces and service crossing take precedence."
+        }
+      ]
+    }
+  ],
+  "treeCorrections": [
+    {
+      "id": "observed-6-street-spruce-0",
+      "position": [
+        16.506,
+        -127
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-1",
+      "position": [
+        13.148,
+        -112
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-2",
+      "position": [
+        9.119,
+        -94
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-3",
+      "position": [
+        5.089,
+        -76
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-4",
+      "position": [
+        0.612,
+        -56
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-5",
+      "position": [
+        -3.193,
+        -39
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-6",
+      "position": [
+        3.746,
+        -70
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    },
+    {
+      "id": "observed-6-street-spruce-7",
+      "position": [
+        9.282,
+        -126
+      ],
+      "evidence": [
+        "panorama-2025",
+        "era-surfaces-2025-review"
+      ],
+      "note": "Original approximate source coordinate was in a route; manual inferred lawn anchor from2025 frontage observation. Located beside existing OSM cycleway, not on it. Original coordinate retained as sourcePosition; not a surveyed trunk position."
+    }
+  ],
+  "trees": [
+    {
+      "id": "era-2010-proxy-sol6-0",
+      "position": [
+        13.506,
+        -127
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2005,
+      "to": 2005,
+      "confidence": "inferred",
+      "evidence": [
+        "era-panorama-2010-review"
+      ],
+      "note": "Four approximate conifer anchors representing the mature2010 Sol6 frontage group, carried five years to2005 at owner request. Positions/count/height inferred, not a trunk inventory or proven2005 planting; not identified as the same individuals as2025."
+    },
+    {
+      "id": "era-2010-proxy-sol6-1",
+      "position": [
+        6.119,
+        -94
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2005,
+      "to": 2005,
+      "confidence": "inferred",
+      "evidence": [
+        "era-panorama-2010-review"
+      ],
+      "note": "Four approximate conifer anchors representing the mature2010 Sol6 frontage group, carried five years to2005 at owner request. Positions/count/height inferred, not a trunk inventory or proven2005 planting; not identified as the same individuals as2025."
+    },
+    {
+      "id": "era-2010-proxy-sol6-2",
+      "position": [
+        0.746,
+        -70
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2005,
+      "to": 2005,
+      "confidence": "inferred",
+      "evidence": [
+        "era-panorama-2010-review"
+      ],
+      "note": "Four approximate conifer anchors representing the mature2010 Sol6 frontage group, carried five years to2005 at owner request. Positions/count/height inferred, not a trunk inventory or proven2005 planting; not identified as the same individuals as2025."
+    },
+    {
+      "id": "era-2010-proxy-sol6-3",
+      "position": [
+        -2.388,
+        -56
+      ],
+      "height": 14,
+      "species": "spruce",
+      "crownRadius": 2.4,
+      "from": 2005,
+      "to": 2005,
+      "confidence": "inferred",
+      "evidence": [
+        "era-panorama-2010-review"
+      ],
+      "note": "Four approximate conifer anchors representing the mature2010 Sol6 frontage group, carried five years to2005 at owner request. Positions/count/height inferred, not a trunk inventory or proven2005 planting; not identified as the same individuals as2025."
+    }
+  ],
+  "periodCorrections": [
+    {
+      "id": "historical-east-sidewalk",
+      "year": 2005,
+      "period": {
+        "year": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "aerial-1984",
+          "troitsk-plan-2002",
+          "owner-historical-access-2026",
+          "era-panorama-2010-review"
+        ],
+        "note": "Earlier coarse sidewalk alignment refined along Sol6/8 from the displayed2010 reference, carried five years to2005 at owner request. Street-side lawn/house separation inferred; not an exact2005 survey. Older1985 line and original southern continuation retained. No modern cycleway or raised curbs backdated.",
+        "surface": "asphalt",
+        "crossSection": {
+          "lift": 0.035,
+          "kerbSides": []
+        },
+        "points": [
+          [
+            -70,
+            263
+          ],
+          [
+            -62,
+            220
+          ],
+          [
+            -55,
+            185
+          ],
+          [
+            -48,
+            150
+          ],
+          [
+            -41,
+            115
+          ],
+          [
+            -34,
+            80
+          ],
+          [
+            -27,
+            45
+          ],
+          [
+            -20,
+            10
+          ],
+          [
+            -14,
+            -20
+          ],
+          [
+            -8,
+            -50
+          ],
+          [
+            -2,
+            -80
+          ],
+          [
+            4,
+            -110
+          ],
+          [
+            11,
+            -145
+          ],
+          [
+            19,
+            -154
+          ],
+          [
+            25,
+            -185
+          ],
+          [
+            39,
+            -211
+          ],
+          [
+            73,
+            -240
+          ]
+        ]
+      }
+    }
+  ]
+}

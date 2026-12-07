@@ -45,7 +45,10 @@ try {
   check('Walking speed reaches 4.5 m/s',s.speed>4.35&&s.speed<4.65);
   check('Walk skeletal animation plays',s.animation.state==='walk'&&s.animation.weights.walk>.85&&s.animation.walkFrame>0);
   check('Camera heading remains independent during walking',Math.abs(s.camera.yaw-data.meta.heading)<.001);
-  await screen('character-walking');await page.keyboard.up('w');await page.waitForTimeout(450);
+  await screen('character-walking');await page.keyboard.up('w');
+  // Simulation time is capped on slow frames. Observe the actual stop instead
+  // of assuming450 wall milliseconds contain enough animation updates.
+  await page.waitForFunction(()=>window.__SOLNECHNAYA__.state().animation.state==='idle',null,{timeout:10000});
   check('Deceleration returns to idle',(await state()).animation.state==='idle');
   await page.keyboard.down('Shift');await page.keyboard.down('w');await page.waitForTimeout(1300);s=await state();
   check('Running reaches 7 m/s with run animation',s.speed>6.8&&s.speed<7.2&&s.animation.state==='run'&&s.animation.weights.run>.85);
