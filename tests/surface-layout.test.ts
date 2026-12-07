@@ -36,6 +36,22 @@ describe('one physical surface at road intersections',()=>{
   const a:Point[]=[[0,0],[2,0],[2,2],[0,2]],b:Point[]=[[2,0],[4,0],[4,2],[2,2]];
   const out=subtractSurface(a,b);const area=(p:Point[])=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;expect(out.reduce((s,p)=>s+area(p),0)).toBeCloseTo(4);
  });
+ it('retains disjoint diagonal strips without fragmenting their overlapping bounding boxes',()=>{
+  const mask=new SurfaceMask(),q=stripQuads([[0,0],[20,20]],1,.12,0,undefined,100)[0];
+  mask.add(stripQuads([[0,0],[20,20]],1,.17,3,undefined,100)[0]);
+  const out=mask.cut(q);expect(out).toHaveLength(1);expect(out[0]).toBe(q);
+ });
+ it('preserves coverage and sloping heights through oblique convex crossings',()=>{
+  for(const angle of [.07,.43,.91,1.53,2.4,3.8]){
+   const q=stripQuads([[-10,-2],[10,2]],6,.14,0,undefined,100)[0];q.heights=[0,1,2,4];
+   const mask=new SurfaceMask(),clip=stripQuads([[-12*Math.cos(angle),-12*Math.sin(angle)],[12*Math.cos(angle),12*Math.sin(angle)]],.6,.2,0,undefined,100)[0];mask.add(clip);const out=mask.cut(q);
+   for(let x=-8.17;x<8;x+=.71)for(let z=-4.13;z<4;z+=.67){
+    const height=stripHeight(q,x,z),pieces=out.filter(t=>contains(t,[x,z]));
+    expect(pieces.length>0,`${angle}:${x},${z}`).toBe(height!==null&&!contains(clip,[x,z]));
+    if(pieces.length)expect(stripHeight(pieces[0],x,z)).toBeCloseTo(height!,6);
+   }
+  }
+ });
  it('lowers a raised approach and its kerbs flush with a drive without a terminal step',()=>{
   const points:Point[]=[[0,0],[8,0]],terminal={endLift:.035,length:2};
   const path=stripQuads(points,2,.14,0,terminal),kerb=stripQuads(points,.14,.16,1.07,terminal);

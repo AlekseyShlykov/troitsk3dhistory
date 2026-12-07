@@ -1,5 +1,15 @@
 # Work queue
 
+## Loading delay and surface preparation — 2026-12-07
+
+- [x] Replace citywide shader readiness with two confirmed ready rendered frames for the visible view; retain readable failure handling and block movement until the loading overlay closes.
+- [x] Reject disjoint convex surface pairs before clipping; preserve unchanged geometry and cache fragment bounds/interpolation planes instead of repeating their work.
+- [x] Cover a blocked offscreen mesh, visible readiness/timeout/context loss and oblique sloping-surface coverage with regression tests.
+- [x] Pass163 unit +4 API tests, production build,11 loading and45 full native browser checks (12 stable resource cycles). Record fresh-context startup timings and contention limits.
+- [x] Pass31 street-ground checks and inspect modern Sol14/10 views: retain walkable paths, graded soil/curbs, dated fleets and playable optional-asset fallback.
+- [x] Verify the actual localhost5173 development startup in native Chrome (24.09s readiness,18.04s generation, no page errors); retain reports/startup-dev-smoke.json.
+- [ ] Profile the slow post-cycle reload separately on a quiet machine: one low-quality reload reached154.5s generation despite17–25s fresh generation samples. Fresh-context improvements are not a bound for loaded reloads; further terrain/CPU-memory work remains.
+
 ## Startup loading feedback — 2026-12-07
 
 - [x] Add an accessible progress bar with percentage and Russian loading stages; paint intermediate city-generation phases and reach100% only when the scene is ready.
@@ -16,7 +26,7 @@
 - [x] Pass157 unit +4 API tests and production build. Use one Vitest worker instead of simultaneous heavy forest scenes; retain all assertions/timeouts.
 - [x] Pass31 street-ground,28 Sirenevy15 and45 full native browser checks, including12 stable resource cycles and optional vehicle404 fallback. Verify8 deterministic regeneration hashes; record performance/source limits in reports/street_ground_review.md and performance.md.
 - [ ] Survey individual curb gaps, widths/heights and occluded garden links citywide; current generic profiles and four partly hidden route connections are inferred. Obtain dated evidence before replacing the explicit1985 convention or backdating parking/modern trees.
-- [ ] Reduce surface-mask/terrain fragmentation without reducing forest density or changing the visible/physical ground. Current Iris Plus655 sample:51.4s cold2025 generation,7.5–12.9 wall FPS across the reviewed views; remeasure on another GPU.
+- [ ] Continue reducing surface-mask/terrain fragmentation without reducing forest density or changing the visible/physical ground; remeasure on another GPU. The convex broad-phase follow-up above removes428,907 redundant2025 triangles; its two fresh-context generation samples are21.0–25.1s. The earlier51.4s generation/7.5–12.9 wall FPS samples remain in the previous checkpoint report.
 
 ## 2005 path network from owner statement — 2026-12-07
 

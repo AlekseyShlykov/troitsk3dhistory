@@ -6,6 +6,20 @@ const area=(p:Point[])=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[
 const bounds=(p:Point[])=>[Math.min(...p.map(p=>p[0])),Math.min(...p.map(p=>p[1])),Math.max(...p.map(p=>p[0])),Math.max(...p.map(p=>p[1]))];
 const ring=(q:GroundStrip):Point[]=>q.points[2][0]===q.points[3][0]&&q.points[2][1]===q.points[3][1]?q.points.slice(0,3):[q.points[0],q.points[1],q.points[3],q.points[2]];
 const overlaps=(a:number[],b:number[])=>Math.min(a[2],b[2])-Math.max(a[0],b[0])>EPS&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>EPS;
+/** Bounding boxes of parallel diagonal strips overlap even when their polygons
+ * do not. Reject those pairs before subtraction creates needless fragments. */
+function intersects(a:Point[],b:Point[]){
+ const separated=(p:Point[],q:Point[])=>{
+  const sign=area(p)>=0?1:-1;
+  for(let i=0;i<p.length;i++){
+   const c=p[i],d=p[(i+1)%p.length],dx=d[0]-c[0],dz=d[1]-c[1];
+   if(Math.abs(dx)+Math.abs(dz)<EPS)continue;
+   if(q.every(v=>sign*(dx*(v[1]-c[1])-dz*(v[0]-c[0]))<=0))return true;
+  }
+  return false;
+ };
+ return !separated(a,b)&&!separated(b,a);
+}
 function half(p:Point[],a:Point,b:Point,sign:number,inside:boolean):Point[]{
  if(p.length<3)return [];
  const side=(p:Point)=>sign*((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]));
@@ -34,16 +48,24 @@ export class SurfaceMask {
  add(q:GroundStrip){const p=ring(q),b=q.bounds,item={p,b};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
  private each(b:number[],fn:(key:string)=>void){for(let x=Math.floor(b[0]/this.cell);x<=Math.floor(b[2]/this.cell);x++)for(let z=Math.floor(b[1]/this.cell);z<=Math.floor(b[3]/this.cell);z++)fn(x+':'+z);}
  cut(q:GroundStrip):GroundStrip[]{
-  const seen=new Set<object>();let pieces=[ring(q)];
+  const original=ring(q),seen=new Set<object>();let pieces=[{p:original,b:q.bounds}],changed=false;
   this.each(q.bounds,key=>{for(const mask of this.buckets.get(key)??[]){
+   if(!pieces.length)return;
    if(seen.has(mask)||!overlaps(q.bounds,mask.b))continue;seen.add(mask);
-   pieces=pieces.flatMap(p=>overlaps(bounds(p),mask.b)?subtractSurface(p,mask.p):[p]);
+   pieces=pieces.flatMap(piece=>{
+    if(!overlaps(piece.b,mask.b)||!intersects(piece.p,mask.p))return [piece];
+    changed=true;return subtractSurface(piece.p,mask.p).map(p=>({p,b:bounds(p)}));
+   });
   }});
-  if(!seen.size)return [q];
+  if(!changed)return [q];
   const result:GroundStrip[]=[];
+  const planes=[[0,2,1],[1,2,3]].map(ids=>{
+   const [a,b,c]=ids.map(i=>q.points[i]);
+   return {a,b,c,ids,den:(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])};
+  });
   const height=(p:Point)=>{
-   for(const ids of [[0,2,1],[1,2,3]]){
-    const [a,b,c]=ids.map(i=>q.points[i]),den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<EPS)continue;
+   for(const {a,b,c,ids,den} of planes){
+    if(Math.abs(den)<EPS)continue;
     const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/den,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/den,w=1-u-v;
     if(Math.min(u,v,w)>-1e-5)return u*q.heights[ids[0]]+v*q.heights[ids[1]]+w*q.heights[ids[2]];
    }
@@ -51,7 +73,7 @@ export class SurfaceMask {
   };
   // Split the input diagonal first: interpolation stays identical to the
   // original mesh even where a new clip vertex crosses a sloping quad.
-  for(const p of pieces)for(const tri of [[0,2,1],[1,2,3]]){
+  for(const {p} of pieces)for(const tri of [[0,2,1],[1,2,3]]){
    const t=tri.map(i=>q.points[i]);if(Math.abs(area(t))<EPS)continue;
    let clipped=p;const sign=area(t)>=0?1:-1;for(let i=0;i<3;i++)clipped=half(clipped,t[i],t[(i+1)%3],sign,true);
    for(let i=1;i+1<clipped.length;i++){const points=[clipped[0],clipped[i],clipped[i+1],clipped[i+1]];if(Math.abs(area(points.slice(0,3)))<=EPS)continue;result.push({...q,points,heights:points.map(height),bounds:bounds(points)});}

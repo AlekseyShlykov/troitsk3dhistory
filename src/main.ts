@@ -4,6 +4,7 @@ import './photos/style.css';
 import {PhotoPanel} from './photos/panel';
 import {Onboarding} from './ui/onboarding';
 import {LoadingScreen} from './ui/loading';
+import {firstViewReady} from './ui/first-view';
 import {cityAt,streetAt} from './ui/location';
 import {photosRequest,type Capture} from './photos/client';
 // Register Babylon's material, shader, and rendering side effects before scene creation.
@@ -94,7 +95,7 @@ async function start() {
   contactMat.diffuseTexture=contactTexture;contactMat.useAlphaFromDiffuseTexture=true;contactMat.disableLighting=true;contactMat.emissiveColor=Color3.White();contact.material=contactMat;contact.isPickable=false;
   const intro=new Onboarding($('.timeline'),()=>canvas.focus());
   const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
-  let year:Year=DEFAULT_YEAR,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false;
+  let year:Year=DEFAULT_YEAR,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false,starting=true;
   let elapsed=0,frames=0,switches=0,lastSwitch=0;
   function configure() {
     const resolution=settings.quality==='low'?1.8:settings.quality==='high'?1:1.3;
@@ -219,7 +220,7 @@ async function start() {
   engine.runRenderLoop(()=>{
     if(disposed)return;
     const now=performance.now(),dt=Math.min((now-previous)/1000,.05);previous=now;elapsed+=dt;frames++;
-    const modal=intro.active||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
+    const modal=starting||intro.active||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
     player.update(dt,input,orbit.yaw,!modal&&!switching&&!mapExpanded);
     orbit.update(dt,player.root.position,modal?[0,0,0]:look,settings);
@@ -237,7 +238,7 @@ async function start() {
   });
   window.addEventListener('resize',()=>engine.resize());
   window.addEventListener('pagehide',()=>{disposed=true;comments.close();ambience.dispose();world.dispose();scene.dispose();engine.dispose();});
-  const state=()=>({ready:true,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
+  const state=()=>({ready:!starting,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
     animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
     buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),fleet:world.fleetStats,groundTimings:world.groundTimings,trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
@@ -265,8 +266,10 @@ async function start() {
       toast(c.datasetHash===datasetHash?'Сохранённый ракурс открыт.':'Ракурс открыт на обновлённой карте; прежний вид сохранён в галерее.');
     }catch(error){toast(error instanceof Error?error.message:'Не удалось открыть сохранённый ракурс.');}
   }
-  await loading.stage(98,'Почти готово…');
-  scene.executeWhenReady(()=>{void loading.complete().then(()=>setTimeout(()=>{$('#loading')?.remove();intro.start();},600));});canvas.focus();
+  await loading.stage(98,'Подготавливаем изображение…');
+  await firstViewReady(scene,(ready,total)=>loading.update(total&&ready===total?99:98,'Подготавливаем изображение…'));
+  await loading.complete();
+  setTimeout(()=>{$('#loading')?.remove();starting=false;intro.start();},600);canvas.focus();
 }
 type MeshBuilderMesh={thinInstanceCount?:number};
 void start().catch(error=>{
