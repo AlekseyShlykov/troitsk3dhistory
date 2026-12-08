@@ -11,7 +11,9 @@ describe('owner-stated 2005 path network',()=>{
   const y2005=ids(2005),y2025=ids(2025);
   expect([...y2025].filter(id=>y2005.has(id)).length/y2025.size).toBeGreaterThan(.85);
   for(const id of spec.include)expect(y2005.has(id),id).toBe(true);
-  expect(roadsAt(data,1985).filter(r=>!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105')).toHaveLength(72);
+  // Owner-stated 1985 backfill (2026-12-08) is separate; the historical 1985 set is unchanged.
+  const backfill=(r:{periods?:{year:number;evidence:string[]}[]})=>r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-1985-paths-2026');
+  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105')).toHaveLength(72);
   expect(roadsAt(data,1985).filter(r=>r.id.startsWith('street-review-'))).toHaveLength(4);
  });
  it('keeps explicit exclusions and never backdates cycleways',()=>{

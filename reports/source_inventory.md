@@ -193,3 +193,6 @@ Collected/reviewed 2026-11-28. Index-only observations remain inferred.
 | [Dated Pastvu photos of the Shkolnaya/Pushkovykh/Oktyabrsky quarter (e.g. 1092722, 1092673, 2342046, 1078313, 1615481, 1657273)](https://pastvu.com/p/1092722) | dated archival photographs | Viewed for presence/construction; captions read | Per-photo rights; not redistributed |
 | [OSM history of ways 44104660 and 44104681 (Sportivnaya 5 and 3)](https://www.openstreetmap.org/way/44104660/history) | OSM edit history | v6 (2021) five-storey outlines; building tag removed 2024-10-25. Edit dates are not demolition dates | ODbL-1.0 |
 | [Sports palace «Квант», Troitsk: opened 21 June 2007](http://sportcom.ru/portal/table_tennis/place/4394.html) | venue listing | Opening date stated by the listing | Facts only |
+| [Owner statement: footpaths and paths essentially unchanged since 1985]() | owner testimony | Applied by rule (scripts/generators/network_backfill.py); exclusions for post-1985 development | Project-authored |
+| [Owner corrections drawn in the debug map (M)]() | owner correction | Applied at load from data/owner-map-edits.json | Project-authored |
+| [Owner statement: more woodland in 2005 than in 2025]() | owner testimony | 2025 woodland outlines carried back to 2005 (scripts/generators/network_backfill.py) | Project-authored |

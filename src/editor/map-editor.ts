@@ -19,7 +19,7 @@ export class MapEditor{
   constructor(private data:WorldData,private pristine:Pristine,private edits:MapEdits,private onApply:()=>void){
     this.root=document.createElement('section');this.root.id='map-editor';this.root.hidden=true;
     this.root.innerHTML=`<div class="me-bar"><strong>Редактор карты · отладка</strong>
-      <span class="me-group" data-group="year">${YEARS.map(y=>`<button data-year="${y}">${y}</button>`).join('')}</span>
+      <span class="me-group" data-group="year">${YEARS.map(y=>`<button data-edit-year="${y}">${y}</button>`).join('')}</span>
       <label><input type="checkbox" data-all> во все годы</label>
       <span class="me-group" data-group="tool">${TOOLS.map(([t,l])=>`<button data-tool="${t}">${l}</button>`).join('')}</span>
       <label>Стирать <select data-target><option value="all">всё</option><option value="roads">дороги</option><option value="paths">дорожки и тропинки</option><option value="forest">лес</option></select></label>
@@ -28,7 +28,7 @@ export class MapEditor{
       <canvas></canvas><div class="me-status"></div>`;
     this.canvas=this.root.querySelector('canvas')!;this.ctx=this.canvas.getContext('2d')!;this.status=this.root.querySelector('.me-status')!;
     const q=<T extends HTMLElement>(s:string)=>this.root.querySelector<T>(s)!;
-    this.root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(b=>b.onclick=()=>{this.year=Number(b.dataset.year) as Year;this.refresh();});
+    this.root.querySelectorAll<HTMLButtonElement>('[data-edit-year]').forEach(b=>b.onclick=()=>{this.year=Number(b.dataset.editYear) as Year;this.refresh();});
     this.root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach(b=>b.onclick=()=>{this.finishDraft();this.tool=b.dataset.tool as Tool;this.refresh(false);});
     q<HTMLInputElement>('[data-all]').onchange=e=>{this.allYears=(e.target as HTMLInputElement).checked;};
     q<HTMLSelectElement>('[data-target]').onchange=e=>{this.target=(e.target as HTMLSelectElement).value as EraseTarget;};
@@ -54,7 +54,7 @@ export class MapEditor{
   }
   private fit(){const b=this.data.meta.bounds,r=this.canvas.getBoundingClientRect();this.scale=Math.min((r.width||1200)/(b[2]-b[0]),(r.height||800)/(b[3]-b[1]))*.95;this.cx=this.player[0]||(b[0]+b[2])/2;this.cz=this.player[1]||(b[1]+b[3])/2;this.scale*=2.2;}
   private refresh(recompute=true){
-    this.root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.year)===this.year)));
+    this.root.querySelectorAll<HTMLButtonElement>('[data-edit-year]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.editYear)===this.year)));
     this.root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===this.tool)));
     if(recompute||!this.view){const view={...this.data,environment:this.data.environment?{...this.data.environment}:undefined} as WorldData;applyMapEdits(view,this.pristine,this.edits);this.view=view;}
     this.draw();

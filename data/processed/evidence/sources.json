@@ -1881,5 +1881,32 @@
     "date": "2007",
     "status": "Opening date stated by the listing",
     "license": "Facts only"
+  },
+  {
+    "id": "owner-1985-paths-2026",
+    "title": "Owner statement: footpaths and paths essentially unchanged since 1985",
+    "url": "",
+    "kind": "owner testimony",
+    "date": "2026-12-08",
+    "status": "Applied by rule (scripts/generators/network_backfill.py); exclusions for post-1985 development",
+    "license": "Project-authored"
+  },
+  {
+    "id": "owner-map-edits",
+    "title": "Owner corrections drawn in the debug map (M)",
+    "url": "",
+    "kind": "owner correction",
+    "date": "2026-12-08",
+    "status": "Applied at load from data/owner-map-edits.json",
+    "license": "Project-authored"
+  },
+  {
+    "id": "owner-2005-forest-2026",
+    "title": "Owner statement: more woodland in 2005 than in 2025",
+    "url": "",
+    "kind": "owner testimony",
+    "date": "2026-12-08",
+    "status": "2025 woodland outlines carried back to 2005 (scripts/generators/network_backfill.py)",
+    "license": "Project-authored"
   }
 ]

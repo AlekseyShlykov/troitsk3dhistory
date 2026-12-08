@@ -1,0 +1,191 @@
+"""Owner-stated 1985 path network and kerbed profiles for the Pushkovykh extension.
+
+Owner statement 2026-12-08: footpaths and paths have not changed in principle
+since 1985, so the 2025 network is carried back unless a route evidently serves
+later development. A route gets an inferred 1985 period (2025 geometry reused)
+when, along its length,
+  * at most `maxNewShare` of the samples are nearer to a building built after
+    1985 than to any 1985 building (within `newRadius`),
+  * no sample lies inside a building standing in 1985,
+  * it is not already represented by a historical 1985 corridor
+    (`dupShare` of samples within `dupDistance` of an existing 1985 route),
+  * it is not a cycleway, nor excluded from 2005 (no 2005 period).
+Manual include/exclude lists in data/overrides/era-1985-paths.json win.
+This is a presentation convention, not dated evidence for individual paths.
+
+The extension routes also receive the same kerbed/raised-verge profile used on
+the rest of the 2025 map (2025 panoramas show kerbs on all paved streets there).
+"""
+import copy
+import json
+import math
+
+from chronology import stage_at
+
+PAVED_SKIP = {'dirt', 'earth', 'ground', 'unpaved', 'mud', 'gravel', 'fine_gravel', 'sand', 'grass'}
+DEFAULT_PEDESTRIAN = dict(lift=.15, kerbSides=['left', 'right'], kerbWidth=.18, kerbLift=.17, vergeWidth=1.4, vergeLift=.15, vergeBlend=2)
+DEFAULT_ROAD = dict(lift=.035, kerbSides=['left', 'right'], kerbWidth=.18, kerbLift=.17, vergeWidth=2.2, vergeLift=.15, vergeBlend=2)
+
+
+def _samples(points, step=4.0):
+    out = []
+    for a, b in zip(points, points[1:]):
+        n = max(1, int(math.dist(a, b)/step))
+        out += [(a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n) for k in range(n)]
+    return out+[tuple(points[-1])]
+
+
+def _seg_dist(p, a, b):
+    dx, dz = b[0]-a[0], b[1]-a[1]
+    t = max(0, min(1, ((p[0]-a[0])*dx+(p[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
+    return math.hypot(p[0]-a[0]-dx*t, p[1]-a[1]-dz*t)
+
+
+def _inside(p, poly):
+    r = False
+    for i in range(len(poly)):
+        a, c = poly[i], poly[i-1]
+        if (a[1] > p[1]) != (c[1] > p[1]) and p[0] < (c[0]-a[0])*(p[1]-a[1])/(c[1]-a[1])+a[0]:
+            r = not r
+    return r
+
+
+class _Grid:
+    """Coarse spatial hash of polygons/segments for distance queries."""
+    def __init__(self, items, cell=40):
+        self.cell, self.map = cell, {}
+        for item in items:
+            xs, zs = [p[0] for p in item[1]], [p[1] for p in item[1]]
+            for i in range(int(min(xs)//cell), int(max(xs)//cell)+1):
+                for j in range(int(min(zs)//cell), int(max(zs)//cell)+1):
+                    self.map.setdefault((i, j), []).append(item)
+
+    def near(self, p, radius):
+        seen, out = set(), []
+        c = self.cell
+        for i in range(int((p[0]-radius)//c), int((p[0]+radius)//c)+1):
+            for j in range(int((p[1]-radius)//c), int((p[1]+radius)//c)+1):
+                for item in self.map.get((i, j), []):
+                    if id(item) not in seen:
+                        seen.add(id(item)); out.append(item)
+        return out
+
+
+def _poly_dist(p, poly):
+    if _inside(p, poly):
+        return 0.0
+    return min(_seg_dist(p, poly[i-1], poly[i]) for i in range(len(poly)))
+
+
+def _period(route, year):
+    return next((p for p in route.get('periods', []) if p['year'] == year and p['confidence'] in ('verified', 'inferred') and p['evidence']), None)
+
+
+def apply_extension_kerbs(data, root):
+    raw = json.loads((root/'data/raw/osm/pushkovykh-2025.json').read_text())
+    ext = {'osm-way-%d' % e['id'] for e in raw['elements'] if e['type'] == 'way'}
+    count = 0
+    for r in data['roads']+data['environment']['paths']:
+        if r['id'].split('-scope-')[0] not in ext or r['kind'] in ('path', 'steps', 'cycleway', 'track', 'bridleway'):
+            continue
+        modern = _period(r, 2025)
+        if not modern or modern.get('crossSection') or r.get('crossSection'):
+            continue
+        if modern.get('surface', r.get('surface')) in PAVED_SKIP:
+            continue
+        pedestrian = r['kind'] in ('footway', 'pedestrian')
+        modern['crossSection'] = copy.deepcopy(DEFAULT_PEDESTRIAN if pedestrian else DEFAULT_ROAD)
+        modern['evidence'] = list(dict.fromkeys(modern['evidence']+['pushkovykh-panorama-audit-2026']))
+        modern['note'] = (modern.get('note', '')+' Kerbed/raised-verge profile as on the rest of the map; 2025 panoramas show kerbs on the paved streets of the extension. Dimensions are the shared convention, not a survey.').strip()
+        count += 1
+    return count
+
+
+def apply_era_1985_paths(data, root):
+    spec = json.loads((root/'data/overrides/era-1985-paths.json').read_text())
+    prm = spec['parameters']
+    old, new = [], []
+    for b in data['buildings']:
+        s85, s25 = stage_at(b, 1985), stage_at(b, 2025)
+        if s85 != 'absent':
+            old.append((b['id'], b['footprint']))
+        elif s25 != 'absent':
+            new.append((b['id'], b['footprint']))
+    old_grid, new_grid = _Grid(old), _Grid(new)
+    routes = data['roads']+data['environment']['paths']
+    hist = [(r['id'], _period(r, 1985).get('points') or r['points']) for r in routes if _period(r, 1985)]
+    hist_grid = _Grid(hist)
+    exclude = {e['id'] for e in spec['exclude']}
+    report = []
+    for r in routes:
+        if _period(r, 1985) or not _period(r, 2025):
+            continue
+        reason = None
+        modern, p2005 = _period(r, 2025), _period(r, 2005)
+        pts = modern.get('points') or r['points']
+        if r['id'] in exclude:
+            reason = 'manual exclusion'
+        elif r['kind'] == 'cycleway':
+            reason = 'modern cycleway'
+        elif not p2005 and r['id'] not in spec['include']:
+            reason = 'not present in 2005'
+        else:
+            samples = _samples(pts)
+            new_hits = 0
+            for p in samples:
+                dn = min((_poly_dist(p, poly) for _, poly in new_grid.near(p, prm['newRadius'])), default=1e9)
+                if dn >= prm['newRadius']:
+                    continue
+                do = min((_poly_dist(p, poly) for _, poly in old_grid.near(p, dn+1)), default=1e9)
+                if dn < do:
+                    new_hits += 1
+            # Door approaches end at a wall; only a run through a house counts.
+            interior = samples[2:-2]
+            blocked = sum(1 for p in interior if any(_poly_dist(p, poly) == 0 for _, poly in old_grid.near(p, 1))) >= 2
+            dup = sum(1 for p in samples if any(min(_seg_dist(p, a, b) for a, b in zip(line, line[1:])) < prm['dupDistance'] for _, line in hist_grid.near(p, prm['dupDistance']+1)))
+            if r['id'] in spec['include']:
+                reason = None
+            elif blocked:
+                reason = 'crosses a building standing in 1985'
+            elif new_hits/len(samples) > prm['maxNewShare']:
+                reason = 'serves post-1985 development (%.0f%%)' % (100*new_hits/len(samples))
+            elif dup/len(samples) >= prm['dupShare']:
+                reason = 'already represented by a historical 1985 route'
+        report.append((r['id'], r['kind'], reason or 'carried to 1985'))
+        if reason:
+            continue
+        surface = modern.get('surface', r.get('surface'))
+        period = dict(year=1985, confidence='inferred', evidence=list(spec['evidence']),
+                      note='Owner statement: paths essentially unchanged since 1985. Geometry reused from 2025; exact 1985 alignment, width and surface unverified.',
+                      points=copy.deepcopy(pts), width=modern.get('width', r['width']),
+                      surface='concrete' if surface in ('paving_stones', 'sett', 'paved') else surface)
+        if modern.get('crossSection') or r.get('crossSection'):
+            period['crossSection'] = {**copy.deepcopy(modern.get('crossSection', r.get('crossSection'))), 'kerbSides': []}
+        r['periods'].append(period)
+    (root/'reports/era_1985_paths.csv').write_text('id,kind,decision\n'+''.join('%s,%s,%s\n' % row for row in report))
+    return sum(1 for row in report if row[2] == 'carried to 1985'), len(report)
+
+
+def apply_forest_2005(data, root):
+    """Owner statement: woodland was larger in 2005. Every OSM-mapped 2025
+    woodland without its own 2005 period gets a separate 2005 copy (forest is
+    cleared, not grown, in this district over 2005-2025). Satellite-reviewed
+    modern park canopy is not backdated, and the dated 2005 clearings (holes of
+    the Landsat 2005 masks) stay open. 2005 buildings/routes still exclude trees."""
+    clearings = [h for l in data['land'] if l['id'].startswith('woodland-2005-') for h in l.get('holes', [])]
+    def box(pts):
+        return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+    added = []
+    for l in data['land']:
+        if l['kind'] not in ('wood', 'forest') or not l['id'].startswith('osm-'):
+            continue
+        modern = next((p for p in l.get('periods') or [] if p['year'] == 2025), None)
+        if not modern or any(p['year'] == 2005 for p in l['periods']):
+            continue
+        b = box(l['points'])
+        holes = copy.deepcopy(l.get('holes', []))+[copy.deepcopy(h) for h in clearings if (lambda c: c[0] <= b[2] and c[2] >= b[0] and c[1] <= b[3] and c[3] >= b[1])(box(h))]
+        added.append(dict(id=l['id']+'-2005', kind=l['kind'], points=copy.deepcopy(l['points']), holes=holes,
+                          periods=[dict(year=2005, confidence='inferred', evidence=['owner-2005-forest-2026', 'osm-versions-2025'],
+                                        note='Owner statement: more woodland in 2005 than now; the 2025 OSM woodland outline is carried back, keeping dated 2005 clearings. Exact 2005 edges unverified.')]))
+    data['land'] += added
+    return len(added)

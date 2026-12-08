@@ -57,7 +57,8 @@ describe('observed roads, sidewalks and raised edges',()=>{
   expect(back.points[0]).toEqual([-12.475,208.535]);expect(back.points.at(-1)).toEqual([6.481,142.545]);
   // Owner statement 2026-12-07: the 2025 rear walk is shown in 2005 (inferred), never in 1985.
   expect(roadsAt(data,2005).find(r=>r.id===back.id)?.periods?.find(p=>p.year===2005)?.evidence).toContain('owner-2005-paths-2026');
-  expect(roadsAt(data,1985).some(r=>r.id===back.id)).toBe(false);
+  // 1985 only through the owner's 2026-12-08 'paths unchanged since 1985' rule.
+  expect(roadsAt(data,1985).find(r=>r.id===back.id)?.periods?.find(p=>p.year===1985)?.evidence).toContain('owner-1985-paths-2026');
  });
  it('keeps the road below its kerb and the raised sidewalk',()=>{
   const road:Road={id:'probe',name:'',kind:'service',width:4,points:[[0,0],[0,10]],crossSection:{kerbSides:['left'],kerbLift:.17}};
@@ -106,7 +107,7 @@ describe('dense, dated forests with open path corridors',()=>{
     expect(houses.some(({b,x0,x1,z0,z1})=>x>=x0&&x<=x1&&z>=z0&&z<=z1&&(inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(x-e.position[0],z-e.position[1])<4)))).toBe(false);
    }
   }
-  expect(counts).toEqual({1985:12329,2005:11225,2025:9508});
+  expect(counts).toEqual({1985:11880,2005:12263,2025:9508});
   console.log('Forest trees at default vegetation:',counts);
  },30000);
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

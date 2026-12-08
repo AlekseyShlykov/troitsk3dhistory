@@ -14,6 +14,7 @@ from panel_houses import apply_panel_houses
 from historical_access import apply_historical_access
 from era_2005_paths import apply_era_2005_paths
 from street_ground import apply_street_ground
+from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_forest_2005
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -319,6 +320,9 @@ def main():
             tree.update(copy.deepcopy({k:v for k,v in correction.items() if k!='id'}))
     # Owner-stated 2005 network: applied last, after every dated/historical patch.
     apply_era_2005_paths(data, ROOT)
+    apply_extension_kerbs(data, ROOT)
+    print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
+    print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     apply_street_ground(data, ROOT)
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:

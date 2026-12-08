@@ -1,0 +1,7 @@
+{
+ "note": "Owner statement 2026-12-08: footpaths and paths have essentially not changed since 1985; carry the 2025 network back except routes serving post-1985 development. Applied by scripts/generators/network_backfill.py; decisions listed in reports/era_1985_paths.csv. Presentation convention, not dated evidence for individual routes.",
+ "evidence": ["owner-1985-paths-2026", "osm-versions-2025"],
+ "parameters": {"newRadius": 30, "maxNewShare": 0.4, "dupDistance": 6, "dupShare": 0.6},
+ "include": [],
+ "exclude": []
+}
