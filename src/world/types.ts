@@ -84,6 +84,8 @@ export interface Building {
   /** Address-specific authored house/yard model. Geometry is identical in every
    * present era; only per-era palettes (finishes/colours) change. */
   siteModel?:Attribute<import('../buildings/site-model').SiteModel>;
+  /** Address model whose parts may differ by displayed era. */
+  eraModel?:Attribute<import('../buildings/era-model').EraModel>;
 }
 /** Indexes refer to the unchanged geographic footprint. Front pair follows
  * entranceEdge; rear pair runs in the opposite direction around the shell. */

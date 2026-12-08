@@ -1,5 +1,13 @@
 # Work queue
 
+## Building storeys / 2005 presence / Детский мир — 2026-12-08
+
+- [x] Check 98 unverified/2025-only records against 2025 and 2010/2012 panoramas; correct 18 storey counts; add 2005 presence from 29 archive views and 42 low buildings by owner rule; keep 2010 woodland/construction absences.
+- [x] Model «Детский мир» per era: 1985 construction stage, 2005 (2012 view) and 2025 configurations with relief, lanterns, canopy and NE arched stair.
+- [x] Pass 184 unit +4 API tests and production build.
+- [ ] Address-specific shapes for corrected low buildings (pharmacy hipped roof, market hall roof, car services); Fizicheskaya 5 campus storeys (hidden by woodland); Shkolnaya 10A and Cherenkova 8 2005 presence.
+- [ ] Verify the 1987–2000 Детский мир deep entrance canopy and west courtyard features if an in-between era is ever shown.
+
 ## Traversal optimization, Z flight and shader cache —2026-12-08
 
 - [x] Add conservative spatial collision/entrance/forest queries and exact ground/render tiles; preserve dated data, every model/tree and physical grounding.

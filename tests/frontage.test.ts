@@ -23,7 +23,8 @@ describe('modern frontage and fences',()=>{
  it('limits new campus fences, sports and researched frontage to modern evidence',()=>{
   for(const y of [1985,2005] as const){expect(fencesAt(data,y)).toHaveLength(0);expect(sportsAt(data,y)).toHaveLength(1);expect(sportsAt(data,y)[0].historic).toBe(true);}
   expect(fencesAt(data,2025).some(f=>f.style==='picket')).toBe(true);expect(fencesAt(data,2025).some(f=>f.style==='mesh'&&f.height>=5)).toBe(true);
-  const unconfirmed=data.buildings.find(b=>b.osmId===44104669)!;expect(stageAt(unconfirmed,2025)).toBe('complete');expect(stageAt(unconfirmed,2005)).toBe('absent');
+  const unconfirmed=data.buildings.find(b=>b.osmId===44104669)!;expect(stageAt(unconfirmed,2025)).toBe('complete');// Central 12 is visible in a 2010 panorama (owner rule: 2010 stands for 2005).
+  expect(stageAt(unconfirmed,2005)).toBe('complete');
   expect(stageAt(data.buildings.find(b=>b.osmId===138973020)!,2005)).toBe('absent');
  });
  it('keeps athletic surfaces outside pitch corners and matches visual grounding',()=>{

@@ -29,12 +29,13 @@ describe('district expansion and evidence boundaries',()=>{
  it('separates dated completion, construction and unobserved historical presence',()=>{
   const get=(id:string)=>data.buildings.find(b=>b.id==='osm-way-'+id)!;
   expect(stageAt(get('84301838'),1985)).toBe('complete');
-  expect(stageAt(get('41902200'),1985)).toBe('absent');expect(stageAt(get('41902200'),2005)).toBe('complete');
+  expect(stageAt(get('41902200'),1985)).toBe('construction');expect(stageAt(get('41902200'),2005)).toBe('complete');
   expect(stageAt(get('138973020'),1985)).toBe('absent');expect(stageAt(get('138973020'),2005)).toBe('absent');expect(stageAt(get('138973020'),2025)).toBe('complete');
   expect(get('44104666').floors.value).toBe(9);expect(get('144481259').floors.value).toBe(17);
   expect(get('138966478').civic!.value.lowerHeight).toBeLessThan(get('138966478').height.value/2);
   const unknown=data.buildings.filter(b=>b.observedPeriods?.length===1&&b.completed.value===null);
-  expect(unknown.length).toBeGreaterThan(10);expect(snapshot(data,1985).some(b=>unknown.some(u=>u.id===b.id))).toBe(false);
+  // 2026-12-08: many former 2025-only volumes now carry a separate 2005 observation; the rest stay out of 1985.
+  expect(unknown.length).toBeGreaterThan(0);expect(snapshot(data,1985).some(b=>unknown.some(u=>u.id===b.id))).toBe(false);
  });
  it('retains dated pedestrian boulevard evidence without backdating modern monuments',()=>{
   for(const y of [1985,2005,2025] as const)expect(roadsAt(data,y).some(r=>r.name.includes('Сиреневый')&&['pedestrian','footway'].includes(r.kind))).toBe(true);

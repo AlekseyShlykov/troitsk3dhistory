@@ -1,5 +1,5 @@
 id,address,floors,completed,confidence,background,evidence,modelHeightMetres,floorToFloorMetres,heightConfidence
-osm-way-39621940,"Юбилейная улица, 5",3,,unknown,False,,11.8,3.733333333333334;3.733333333333334;3.733333333333334,inferred
+osm-way-39621940,"Юбилейная улица, 5",5,,unknown,False,,19.25,3.73;3.73;3.73;3.73;3.73,inferred
 osm-way-40478076,"Центральная улица, 18",12,1974,verified,False,operator-passport-58762,36.17,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-41902198,"Сиреневый бульвар, 11",16,1985,verified,False,operator-passport-58766,45.77,2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7,inferred
 osm-way-41902200,"Сиреневый бульвар, 7",2,"{'earliest': 1986, 'latest': 1987}",inferred,False,detskiymir-architecture-1988,8.4,3.9000000000000004;3.9000000000000004,inferred
@@ -46,7 +46,7 @@ osm-way-44104662,Unidentified building,1,,unknown,False,,3.1,2.5,inferred
 osm-way-44104664,"Центральная улица, 22",16,1982,verified,False,operator-passport-58764,45.77,2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7,inferred
 osm-way-44104665,"Центральная улица, 20",16,1981,verified,False,operator-passport-58759,45.77,2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7,inferred
 osm-way-44104668,"Центральная улица, 12А",5,1974,verified,False,operator-passport-58761,15.27,2.8;2.8;2.8;2.8;2.8,inferred
-osm-way-44104675,Unidentified building,1,,unknown,False,,3.4,2.8,procedural
+osm-way-44104675,Unidentified building,2,,unknown,False,,6.2,2.8;2.8,inferred
 osm-way-47450705,"Октябрьский проспект, 3А",17,2005,verified,False,operator-october-47450705,51.65,2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9,inferred
 osm-way-47450708,Октябрьский проспект,1,,unknown,True,,3.95,,procedural
 osm-way-47450739,"Октябрьский проспект, 3",5,1995,inferred,False,hospital-commissioning-testimony;hospital-commissioning-directory,15.35,,procedural
@@ -58,11 +58,11 @@ osm-way-137804988,"Октябрьский проспект, 4А",1,,unknown,Fals
 osm-way-138246207,"Сиреневый бульвар, 6",9,1981,verified,False,operator-passport-58768,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-138966440,"Физическая улица, 9",1,,unknown,False,,3.95,,procedural
 osm-way-138966478,"Физическая улица, 3",4,,unknown,True,,17,,inferred
-osm-way-144271762,"Сиреневый бульвар, 8",2,,unknown,False,,7.5,3.45;3.45,inferred
-osm-way-144327014,Троицктеплоэнерго,5,,unknown,False,,15.35,,procedural
+osm-way-144271762,"Сиреневый бульвар, 8",1,,unknown,False,,5.8,5.2,inferred
+osm-way-144327014,Троицктеплоэнерго,1,,unknown,False,,5.75,,inferred
 osm-way-144329567,Unidentified building,1,,unknown,False,,3.5,2.9,procedural
 osm-way-144329569,Unidentified building,1,,unknown,False,,4.0,3.4,procedural
-osm-way-144329570,"Центральная улица, 24",2,,unknown,False,,7.0,3.2;3.2,inferred
+osm-way-144329570,"Центральная улица, 24",1,,unknown,False,,3.8,3.2,inferred
 osm-way-144340418,"Центральная улица, 12Б",1,,unknown,True,,3.7,3.1,procedural
 osm-way-144480152,ПРОДУКТЫ,1,,unknown,False,,3.1,,inferred
 osm-way-158469832,Unidentified building,1,,unknown,False,,3.2,,inferred
@@ -74,7 +74,7 @@ osm-way-161888581,"Физическая улица, 5",5,,unknown,True,,15.35,,p
 osm-way-161888582,Unidentified building,1,,unknown,False,,3.95,,procedural
 osm-way-258625152,"Сиреневый бульвар, 1А",2,,unknown,False,,10.0,4.7;4.7,inferred
 osm-way-447227123,"Троицкий бульвар, 5",6,2014,verified,False,aks-passports-2026,18.200000000000003,,procedural
-osm-way-503207700,"Солнечная улица, 13",2,,unknown,False,,6.800000000000001,,procedural
+osm-way-503207700,"Солнечная улица, 13",3,,unknown,False,,10.15,,inferred
 osm-way-503207701,"Октябрьский проспект, 1 к1",17,2011,inferred,False,osm,49.550000000000004,,procedural
 osm-way-503210194,"Солнечная улица, 9",6,2016,inferred,False,osm,19.6,3.0;3.0;3.0;3.0;3.0;3.0,procedural
 osm-way-503210197,"Солнечная улица, 7",6,2016,inferred,False,osm,19.6,3.0;3.0;3.0;3.0;3.0;3.0,procedural
@@ -89,15 +89,15 @@ osm-way-503217689,"Физическая улица, 10",6,2014,verified,True,aks
 osm-way-503217692,"Физическая улица, 14",6,2014,verified,True,aks-passports-2026,18.200000000000003,,procedural
 osm-way-503217694,"Троицкий бульвар, 4",6,2014,verified,True,aks-passports-2026,18.200000000000003,,procedural
 osm-way-503217696,"Троицкий бульвар, 6",6,2014,verified,True,aks-passports-2026,18.200000000000003,,procedural
-osm-way-503217698,"Троицкий бульвар, 2",5,,unknown,True,,15.35,,procedural
+osm-way-503217698,"Троицкий бульвар, 2",3,,unknown,True,,10.15,,inferred
 osm-way-503221002,"Солнечная улица, 1 · каменный храм",2,2017,verified,False,church;church-review-2022,30,,inferred
 osm-way-522080889,Unidentified building,1,,unknown,False,,3.4,2.8,procedural
 osm-way-522931669,"Сиреневый бульвар, 1с1",3,,unknown,False,,10.2,3.2;3.2;3.2,inferred
-osm-way-688136384,Unidentified building,5,,unknown,True,,15.35,,procedural
+osm-way-688136384,Unidentified building,2,,unknown,True,,6.95,,inferred
 osm-way-692563185,"Центральная улица, с26П",1,,unknown,False,,3.3,2.6999999999999997,procedural
 osm-way-694519271,"Сиреневый бульвар, 1А",1,,unknown,False,,3.9,3.3,inferred
-osm-way-694519272,Unidentified building,5,,unknown,False,,15.35,,procedural
-osm-way-696951549,Unidentified building,5,,unknown,False,,15.35,,procedural
+osm-way-694519272,Unidentified building,1,,unknown,False,,3.55,,inferred
+osm-way-696951549,Unidentified building,6,,unknown,False,,19.75,,inferred
 osm-way-702237241,Unidentified building,1,,unknown,False,,3.5,2.9,procedural
 osm-way-899470613,"Солнечная улица, 1",2,2019,inferred,False,parish-school-2019,6.5,1.65;3.45,inferred
 osm-way-1066977044,"улица Академика Черенкова, 4",3,2018,verified,False,ambulance-2018-report;ambulance-history-2018,11.6,3.6;3.6;3.6,inferred
@@ -107,27 +107,27 @@ osm-way-1139282793,"Малая подстанция севернее Солне�
 osm-way-1139282794,"Низкое служебное здание северо-восточнее Солнечной, 12",1,,unknown,False,,4.2,,inferred
 osm-way-1139282799,Unidentified building,1,,unknown,False,,4.0,3.4,inferred
 osm-way-1223026889,"Октябрьский проспект, 8А",1,,unknown,False,,3.7,,inferred
-osm-way-1251989321,Unidentified building,5,,unknown,False,,15.35,,procedural
-osm-way-1253353043,"улица Академика Черенкова, 6с2",5,,unknown,False,,15.35,,procedural
-osm-way-1265837301,"Октябрьский проспект, 1",5,,unknown,False,,15.35,,procedural
+osm-way-1251989321,Unidentified building,2,,unknown,False,,6.95,,inferred
+osm-way-1253353043,"улица Академика Черенкова, 6с2",2,,unknown,False,,6.95,,inferred
+osm-way-1265837301,"Октябрьский проспект, 1",2,,unknown,False,,6.95,,inferred
 osm-way-1283272815,"улица Академика Черенкова, 8",5,,unknown,False,,15.35,,procedural
 osm-relation-2611805,"Октябрьский проспект, 6",3,,unknown,False,,11.1,,inferred
-osm-way-27950159,"Юбилейная улица, 3",3,,unknown,False,,11.2,3.533333333333333;3.533333333333333;3.533333333333333,inferred
+osm-way-27950159,"Юбилейная улица, 3",4,,unknown,False,,14.72,3.53;3.53;3.53;3.53,inferred
 osm-way-44104641,Октябрьский проспект,1,,unknown,True,,3.3,2.6999999999999997,procedural
 osm-way-44104666,"Центральная улица, 14",9,1971,verified,False,operator-passport-58755,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-44104667,"Юбилейная улица, 1",2,,unknown,False,,7.05,3.225;3.225,inferred
 osm-way-44104670,"Центральная улица, 16",9,1972,verified,False,operator-passport-58754,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-44104671,"Центральная улица, 14А",9,1971,verified,False,operator-passport-58756,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
-osm-way-44104680,"Калужское шоссе, 14с2",2,,unknown,False,,7.8,3.6;3.6,procedural
+osm-way-44104680,"Калужское шоссе, 14с2",3,,unknown,False,,11.4,3.6;3.6;3.6,inferred
 osm-way-46597334,"Октябрьский проспект, 5",4,,unknown,False,,14.2,3.3;3.3;3.3;3.3,inferred
 osm-way-138973020,"Октябрьский проспект, 12",3,2008,verified,False,glinki-building-history,12.0,3.8000000000000003;3.8000000000000003;3.8000000000000003,inferred
 osm-way-144481259,"Октябрьский проспект, 3Б",17,2004,verified,False,operator-october-144481259,51.65,2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9,inferred
 osm-way-503248597,Unidentified building,1,,unknown,True,,5.0,4.4,procedural
 osm-way-503248598,"Калужское шоссе, 16",2,,unknown,True,,8.3,3.8500000000000005;3.8500000000000005,procedural
 osm-way-522080888,Unidentified building,1,,unknown,True,,3.95,,procedural
-osm-way-602891290,Unidentified building,1,,unknown,False,,3.5,2.9,procedural
-osm-way-602891292,"Центральная улица, 15",2,,unknown,False,,7.5,3.45;3.45,inferred
-osm-way-691704722,Unidentified building,2,,unknown,False,,7.2,3.3000000000000003;3.3000000000000003,procedural
+osm-way-602891290,Unidentified building,3,,unknown,False,,9.3,2.9;2.9;2.9,inferred
+osm-way-602891292,"Центральная улица, 15",3,,unknown,False,,10.95,3.45;3.45;3.45,inferred
+osm-way-691704722,Unidentified building,1,,unknown,False,,3.9,3.3,inferred
 osm-way-1124147858,"Октябрьский проспект, 3В",1,,unknown,False,,4.2,3.6,procedural
 osm-relation-2611806,"Сиреневый бульвар, 17",2,,unknown,False,,7.6,3.5;3.5,inferred
 osm-relation-9604729,"Сиреневый бульвар, 15",16,1983,verified,False,operator-passport-58771,46.42,3.4;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7,inferred

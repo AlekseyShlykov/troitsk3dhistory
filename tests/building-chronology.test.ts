@@ -16,7 +16,8 @@ describe('positive historical building presence',()=>{
   for(const row of audit.rows)expect(stageAt(data.buildings.find(b=>b.id===row.id)!,row.year),row.id+' '+row.year).toBe(row.stage);
   for(const [year,inventory] of [[1985,oldInventory],[2005,middleInventory]] as const)
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
-  expect(snapshot(data,1985)).toHaveLength(33);expect(snapshot(data,2005)).toHaveLength(45);
+  // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
+  expect(snapshot(data,1985)).toHaveLength(34);expect(snapshot(data,2005)).toHaveLength(116);
   expect(snapshot(data,2025)).toHaveLength(152);
  });
  it('does not turn missing dates or a bare era allowlist into historical existence',()=>{
@@ -45,9 +46,16 @@ describe('positive historical building presence',()=>{
   for(const id of [41902202,41902204,44104678])for(const year of [1985,2005])expect(stageAt(get(id),year)).toBe('complete');
   expect(stageAt(get(144276426),1985)).toBe('absent');expect(stageAt(get(144276426),2005)).toBe('complete');
   expect(stageAt(get(258625152),1985)).toBe('absent');expect(stageAt(get(258625152),2005)).toBe('complete');
+  // Undated contemporary volumes stay out of 1985. In 2005 they appear only with a 2010/2012
+  // panorama observation or the owner's low-rise statement, never from an invented date.
   for(const id of [44104601,44104626,503207700,1139282793,1139282794,161888574,161888576]){
-   for(const year of [1985,2005])expect(stageAt(get(id),year),id+' '+year).toBe('absent');
+   expect(stageAt(get(id),1985),id+' 1985').toBe('absent');
    expect(stageAt(get(id),2025)).toBe('complete');expect(get(id).completed.value).toBeNull();
+  }
+  for(const id of [503207700,161888576])expect(stageAt(get(id),2005),id+' 2005').toBe('absent');
+  for(const id of [44104601,44104626,1139282793,1139282794,161888574]){
+   expect(stageAt(get(id),2005),id+' 2005').toBe('complete');
+   expect(get(id).presencePeriods!.find(p=>p.year===2005)!.evidence.some(e=>['building-panorama-audit-2026','owner-2005-low-rise-2026'].includes(e))).toBe(true);
   }
   for(const id of [44104622,44104623,44104627,44104628,44104629,44104643])expect(stageAt(get(id),1985)).toBe('absent');
   expect(stageAt(get(138973020),2005)).toBe('absent');

@@ -197,7 +197,7 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
 }
 
 /** Original procedural surfaces in metric tiles. No panorama/archive pixels. */
-function finishMaterial(scene:Scene,name:string,f:SiteFinish){
+export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
   const m=new StandardMaterial(name,scene),t=new DynamicTexture(name+'-texture',256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(hash(name.replace(/-\d{4}-/,'-')));
   m.diffuseColor=color('#ffffff');m.specularColor.set(.04,.04,.04);m.backFaceCulling=false;
   const tile=f.tile??({brick:1,siding:1,frieze:.4,glass:2,blinds:1,paint:1,concrete:1,stone:.6,metal:1,ribs:1,grating:.5,sign:1} as const)[f.finish];
