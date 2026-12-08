@@ -137211,7 +137211,8 @@
         }
       ],
       "note": "Deterministic owner-requested qualitative fleet density: very few1985, more2005, many2025. Limits are artistic estimates, not registered-car statistics. MadMedicSoft VAZ classic variants approximate period cars; Kenney anonymous sedan/van and modern hatch/SUV are visual analogues, not dated makes. Parked/static dressing, not traffic simulation."
-    }
+    },
+    "hedges": []
   },
   "evidence": [
     {
@@ -139123,6 +139124,24 @@
       "date": "2026-12-08",
       "status": "2025 woodland outlines carried back to 2005 (scripts/generators/network_backfill.py)",
       "license": "Project-authored"
+    },
+    {
+      "id": "esri-wayback-2011-worldview2",
+      "title": "Esri World Imagery Wayback release 2014-02-20: WorldView-2 scene of 2011-08-08 over Troitsk",
+      "url": "https://livingatlas.arcgis.com/wayback/",
+      "kind": "satellite imagery (neighbouring year for 2005)",
+      "date": "2011-08-08",
+      "status": "Viewed as a local overlay of the 2005 network/woodland (0.7 m/px); clouds over the SE quarter",
+      "license": "Esri terms; reference viewing only, not redistributed"
+    },
+    {
+      "id": "gs-topo-n37015-1987",
+      "title": "Soviet General Staff 1:100 000 sheet N-37-015 (printed VII 1987; 1963/1982/1985 survey)",
+      "url": "https://maps.vlasenko.net/smtm100/n-37-015.jpg",
+      "kind": "topographic map (neighbouring year for 1985)",
+      "date": "1987 (survey to 1985)",
+      "status": "Overlaid on the 1985 network/woodland after an SK-42 shift; generalised, no intra-block paths",
+      "license": "Reference only; copyright status unclear"
     }
   ]
 }

@@ -324,6 +324,25 @@ def main():
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     apply_street_ground(data, ROOT)
+    # Roadside hedges: OSM barrier=hedge (current extracts) plus the 2025 panorama review.
+    hedges=[]
+    seen=set()
+    for name in ['expansion-current.osm','pushkovykh-current.osm','map.osm']:
+        f=ROOT/'data/raw/osm'/name
+        if not f.exists():continue
+        tree=ET.parse(f).getroot();nodes={n.attrib['id']:n for n in tree.findall('node')}
+        for w in tree.findall('way'):
+            t={x.attrib['k']:x.attrib['v'] for x in w.findall('tag')}
+            if t.get('barrier')!='hedge' or w.attrib['id'] in seen:continue
+            seen.add(w.attrib['id'])
+            pts=[local(float(nodes[n.attrib['ref']].attrib['lon']),float(nodes[n.attrib['ref']].attrib['lat'])) for n in w.findall('nd') if n.attrib['ref'] in nodes]
+            if len(pts)<2 or scope and not inside(pts[len(pts)//2],scope):continue
+            hedges.append(dict(id='osm-hedge-'+w.attrib['id'],points=[[round(x,3),round(z,3)] for x,z in pts],kind='hedge',width=1.0,height=float(t.get('height','1.1').split()[0]) if t.get('height','1.1').split()[0].replace('.','',1).isdigit() else 1.1,from_=2025))
+    for h in hedges:
+        h['from']=h.pop('from_');h.update(to=2025,confidence='inferred',evidence=['osm-versions-2025'],note='OSM barrier=hedge (current mapping); presence before 2025 not established.')
+    review=ROOT/'data/overrides/roadside-hedges.json'
+    if review.exists():hedges+=json.loads(review.read_text())['hedges']
+    data['environment']['hedges']=hedges
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))
