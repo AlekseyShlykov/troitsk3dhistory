@@ -1,5 +1,15 @@
 # Work queue
 
+## Pushkovykh extension, boulevard objects, radio — 2026-12-08
+
+- [x] Model the brick slide (Central26/Sirenevy11), the stone play fortress at Sirenevy6, the Sirenevy6 through-passage, the sundial square and Детский мир entrance group from the owner's2025 panorama screenshots; walkable/collidable, sizes estimated.
+- [x] Show Central30A, new TP502, kindergartens Sirenevy9/4 and the October6 school in all eras (owner statement).
+- [x] Release the mouse when leaving flight; R toggles an (empty) radio playlist, research moved to T.
+- [x] Extend the scope across Oktyabrsky and along Central to Pushkovykh; panorama storeys for22 undated non-residential outlines plus Shkolnaya1; 2005 presence for37 undated outlines; reuse the low-panel asset (Shkolnaya3/5/7/8) and October4 tower generator (Oktyabrsky9/13/15/17). Details: reports/pushkovykh_expansion.md.
+- [ ] Add radio tracks with verified licences to public/audio/radio/playlist.json.
+- [ ] 1985 roads/paths of the Pushkovykh quarter (dated1949–69 houses currently stand without 1985 routes); yard trees there; canopy review of park83914101.
+- [ ] Models for the nine-storey brick Shkolnaya2/4/6, brick five-storeys and 1960s four-storeys; identify the1989–93 panel series on Oktyabrsky; verify TP502 position.
+
 ## Era ground, grove and Sirenevy15 access levels — 2026-12-08
 
 - [x] Reinspect usable2025 panorama views of the east main/basement entrances, west and north-west sides; record occlusions. Keep the hidden upper ramp/stair connections and every metric dimension inferred.
