@@ -1,5 +1,16 @@
 # Work queue
 
+## Era ground, grove and Sirenevy15 access levels — 2026-12-08
+
+- [x] Reinspect usable2025 panorama views of the east main/basement entrances, west and north-west sides; record occlusions. Keep the hidden upper ramp/stair connections and every metric dimension inferred.
+- [x] Add October2 parking to2005, carry modern raised-edge/retained-soil profiles into existing paved1985/2005 routes, preserve historic road alignments/materials and unpaved paths. These transfers are the owner's presentation convention, not dated evidence.
+- [x] Trace six connected grove branches from the detailed current map; show them and the existing OSM144338105 link in all eras by owner instruction; keep trees clear and mark surface/width estimates.
+- [x] Raise the boulevard main entrance, separate the basement descent, add the south vehicle ramp and north stair to the shared upper service level. Clip ordinary ground out of house access surfaces and keep grass grading on its side of retaining walls.
+- [x] Preserve the owner's merged building audit/Детский мир work; pass191 unit +4 API tests and production build; verify12 generated files remain byte-identical after regeneration.
+- [x] Pass69 native Chrome checks on merged main, including both stair flights in one continuous walk; inspect views and retain final performance in reports/era-site-access-browser.json.
+- [ ] Profile the merged-build slowdown on a quiet machine: final9.4/22.7/10.5FPS and22.3–79.6s generation around Sirenevy15; no isolated cause or smoothness claim.
+- [ ] Measure the concealed upper vehicle connection, northern stair and real entrance levels from a clear leafless panorama or on-site survey. Current reconstruction follows available photos plus the owner's description. Details: reports/era_site_access_review.md.
+
 ## Building storeys / 2005 presence / Детский мир — 2026-12-08
 
 - [x] Check 98 unverified/2025-only records against 2025 and 2010/2012 panoramas; correct 18 storey counts; add 2005 presence from 29 archive views and 42 low buildings by owner rule; keep 2010 woodland/construction absences.

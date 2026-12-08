@@ -12,7 +12,7 @@ const check=(name,ok)=>{assert.ok(ok,name);report.checks.push(name);console.log(
 const views=[['west-porch',210.3,324.6,216.7,326.0,-.1,7],['west-from-ssw',211.2,317.5,213.6,330.4,-.05,6],['nw-forecourt-stair',209.0,331.0,212.4,339.0,-.18,5],
  ['east-post-office',244.0,321.2,235.5,319.7,-.08,7],['east-granite',240.5,330.4,233.6,329.6,-.1,8],['south-drive',208,295,240,296.5,-.06,5],['bank',236,299,234.1,306.7,-.08,5]];
 // Walkable probes (edge-frame points converted by the page from the shared data).
-const probes={westLanding:[6,14,1.2],westCourt:[6,14,6.5],eastGranite:[2,22.6,2.5],eastPost:[2,12.5,1],boulevard:[2,22.6,9],bankLanding:[1,8.5,1],nwStairTop:[6,-1.2,1.5],nwForecourt:[6,4,1.6],rampMid:[6,21,1.65]};
+const probes={westLanding:[6,14,1.2],westCourt:[6,14,6.5],eastGranite:[2,22.6,5.5],eastPost:[2,12.5,1],boulevard:[2,22.6,9],bankLanding:[1,8.5,1],nwStairTop:[6,-1.2,1.5],nwForecourt:[6,4,1.6],rampMid:[6,21,1.65]};
 try{
  const page=await browser.newPage({viewport});page.on('pageerror',e=>report.errors.push(e.message));
  const start=performance.now();await page.goto(url);
@@ -35,7 +35,8 @@ try{
   const h=heights[year];
   check(`${year}: porches, ramp and forecourt are reachable`,Object.values(h).every(v=>v.free&&v.grounded));
   check(`${year}: west landing ~1.3 m above the lowered west court`,h.westLanding.y-h.westCourt.y>1.1&&h.westLanding.y-h.westCourt.y<1.5);
-  check(`${year}: boulevard porches ~0.55 m above the boulevard`,Math.abs(h.eastGranite.y-h.westLanding.y)<.02&&h.eastGranite.y-h.boulevard.y>.4&&h.eastGranite.y-h.boulevard.y<.75);
+  check(`${year}: outer granite landing ~0.55 m above the boulevard`,Math.abs(h.eastGranite.y-h.westLanding.y)<.02&&h.eastGranite.y-h.boulevard.y>.4&&h.eastGranite.y-h.boulevard.y<.75);
+  check(`${year}: main entrance and south service door share the higher tier`,Math.abs(h.eastPost.y-h.bankLanding.y)<.02&&h.eastPost.y-h.eastGranite.y>.8);
   check(`${year}: north-west stair rises from the forecourt to the north strip`,h.nwStairTop.y-h.nwForecourt.y>.5);
   check(`${year}: side ramp lies between landing and court`,h.rampMid.y<h.westLanding.y&&h.rampMid.y>h.westCourt.y);
   for(const [name,x,z,lx,lz,pitch,dist] of views){

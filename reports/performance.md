@@ -175,3 +175,16 @@ Modern inventory increases by 40,292 triangles (about 0.92%) for the additional 
 | 2025 / hospital | 152 | 26.1 | 4411469 |
 
 27 browser checks pass: scene inventories/collision exclusions, retained dated landmarks, unchanged contemporary presence and research-atlas parity. No runtime errors. Current historical inventories33/45;2025 remains152. Raw record: chronology-results.json; evidence/coverage limits: historical_buildings_review.md.
+
+
+## Merged era-ground/Sirenevy15 checkpoint — 2026-12-08
+
+The final merged build passes69 focused native Chrome checks. Chrome158.0.8127.108/IrisPlus655/i5-8259U/8GiB/1440×900; medium/shadows/500m/.6. Standing south-access view,1.5s settle and3s wall sampling.
+
+| Year | Wall FPS | Generation seconds | Scene triangles | October2 parked cars |
+|---|---:|---:|---:|---:|
+| 2025 | 9.4 | 79.56 | 8,198,890 | 13 |
+| 1985 | 22.7 | 22.34 | 7,939,913 | 0 |
+| 2005 | 10.5 | 53.51 | 8,570,499 | 13 |
+
+Readiness90.10s. Other desktop browser processes remained open; this is not a controlledA/B and no cause of the slowdown is established. Earlier pre-merge samples34.2/58.8/38.4FPS are not final merged-build performance. Smoothness and long generation stalls remain unresolved. Ground ownership, actual walking and era continuity pass; no runtime/empty-buffer/WebGL errors. Source:era-site-access-browser.json; details:era_site_access_review.md.

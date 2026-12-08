@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08T17:27:13.626Z",
+  "date": "2026-12-08T19:31:32.926Z",
   "url": "http://127.0.0.1:4173",
   "environment": {
     "chrome": "158.0.8127.108",
@@ -8,6 +8,11 @@
     "viewport": {
       "width": 1440,
       "height": 900
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     }
   },
   "checks": [
@@ -77,6 +82,8 @@
     "vehicle: actual movement follows the slope/steps",
     "north-stair: actual movement follows the slope/steps",
     "basement: actual movement follows the slope/steps",
+    "North stair: lower court flight reaches the turning landing",
+    "North stair: continuous turn and upper flight reach the service door",
     "No runtime, empty-buffer or WebGL errors"
   ],
   "samples": [
@@ -88,8 +95,8 @@
         "curb": -3.4113554913516184,
         "soil": -3.4373496575630496
       },
-      "wallFps": 34.172490528294695,
-      "generationMs": 15049.700000000186,
+      "wallFps": 9.399639607227211,
+      "generationMs": 79560.19999999925,
       "settings": {
         "sensitivity": 1,
         "distance": 4.8,
@@ -99,8 +106,8 @@
         "vegetation": 0.6,
         "volume": 0.35
       },
-      "meshes": 4887,
-      "triangles": 8177103,
+      "meshes": 4893,
+      "triangles": 8198890,
       "trees": {
         "forest": 9227,
         "observed": 131
@@ -114,8 +121,8 @@
         "curb": -3.4113554913516246,
         "soil": -3.4379010531207777
       },
-      "wallFps": 58.773135481539796,
-      "generationMs": 5041.200000000186,
+      "wallFps": 22.7244857713752,
+      "generationMs": 22340.699999999255,
       "settings": {
         "sensitivity": 1,
         "distance": 4.8,
@@ -125,8 +132,8 @@
         "vegetation": 0.6,
         "volume": 0.35
       },
-      "meshes": 2578,
-      "triangles": 7939891,
+      "meshes": 2581,
+      "triangles": 7939913,
       "trees": {
         "forest": 12159,
         "observed": 0
@@ -140,8 +147,8 @@
         "curb": -3.4113554913516184,
         "soil": -3.437349657563049
       },
-      "wallFps": 38.446099509919456,
-      "generationMs": 15659.099999999627,
+      "wallFps": 10.540542354446117,
+      "generationMs": 53514.5,
       "settings": {
         "sensitivity": 1,
         "distance": 4.8,
@@ -151,10 +158,10 @@
         "vegetation": 0.6,
         "volume": 0.35
       },
-      "meshes": 3354,
-      "triangles": 8384853,
+      "meshes": 3840,
+      "triangles": 8570499,
       "trees": {
-        "forest": 11099,
+        "forest": 11098,
         "observed": 4
       }
     }
@@ -362,7 +369,7 @@
   "errors": [],
   "warnings": [],
   "success": true,
-  "readyMs": 17458,
+  "readyMs": 90097,
   "vehicleWalk": {
     "before": {
       "y": -5.770686383740663,
@@ -372,10 +379,10 @@
       ]
     },
     "after": {
-      "y": -3.7762351999999977,
+      "y": -3.7762351999999972,
       "position": [
-        233.86967861281477,
-        298.99650226664255
+        232.43171380370302,
+        298.72527152897754
       ]
     }
   },
@@ -390,8 +397,8 @@
     "after": {
       "y": -3.7762351999999977,
       "position": [
-        217.87903667697833,
-        342.03189782638015
+        217.73167756294004,
+        342.0039070504952
       ]
     }
   },
@@ -404,11 +411,34 @@
       ]
     },
     "after": {
-      "y": -5.7412351999999975,
+      "y": -6.176235199999998,
       "position": [
-        236.60191687112788,
-        330.14527913898013
+        235.42409452124707,
+        329.85225523696596
       ]
+    }
+  },
+  "northContinuousWalk": {
+    "first": {
+      "position": [
+        213.24711138650272,
+        336.3686519922316
+      ],
+      "y": -6.096489199317759
+    },
+    "turn": {
+      "position": [
+        212.42562374544698,
+        340.703081967758
+      ],
+      "y": -5.276235199999998
+    },
+    "top": {
+      "position": [
+        217.5833463730167,
+        342.3811822833035
+      ],
+      "y": -3.7762351999999977
     }
   }
 }
