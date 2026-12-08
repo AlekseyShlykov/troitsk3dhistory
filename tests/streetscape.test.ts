@@ -75,8 +75,8 @@ describe('observed roads, sidewalks and raised edges',()=>{
   }
   expect(pos.length).toBeGreaterThan(qs.length*12);scene.dispose();engine.dispose();
  });
- it('makes raised edges period-specific and supplies every observed entrance approach',()=>{
-  for(const year of [1985,2005] as const)expect(roadsAt(data,year).some(r=>crossSection(r).kerbSides?.length)).toBe(false);
+ it('shares requested raised edges across eras and supplies every observed entrance approach',()=>{
+  for(const year of [1985,2005] as const)expect(roadsAt(data,year).some(r=>crossSection(r).kerbSides?.length)).toBe(true);
   const modern=roadsAt(data,2025);expect(modern.filter(r=>r.id.startsWith('observed-entry-')).length).toBe(15);
   const h14=data.buildings.find(b=>b.id==='osm-way-44104608')!;expect(h14.entrances!.value.every(e=>e.normal[0]<-.9)).toBe(true);
   expect(modern.some(r=>isPedestrian(r)&&crossSection(r).lift>=.14)).toBe(true);
@@ -105,7 +105,7 @@ describe('dense, dated forests with open path corridors',()=>{
     expect(houses.some(({b,x0,x1,z0,z1})=>x>=x0&&x<=x1&&z>=z0&&z<=z1&&(inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(x-e.position[0],z-e.position[1])<4)))).toBe(false);
    }
   }
-  expect(counts).toEqual({1985:12159,2005:11129,2025:9383});
+  expect(counts).toEqual({1985:12159,2005:11103,2025:9373});
   console.log('Forest trees at default vegetation:',counts);
  },30000);
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

@@ -1,13 +1,31 @@
 import type {Road} from '../world/types';
 import {terrainHeight} from '../world/math';
-import {terrainCutBounds} from '../world/elevation';
+import {terrainCutBounds,terrainCutExclusions} from '../world/elevation';
 import {crossSection,isPedestrian,isUnpaved,stripQuads,type GroundStrip} from './surfaces';
-import {SurfaceMask,type SurfaceLayer} from './surface-layout';
+import {SurfaceMask,splitSurfaceAtLine,type SurfaceLayer} from './surface-layout';
 
 export type StreetMaterial='asphalt'|'path'|'paving'|'cycleway'|'sidewalk'|'curb'|'grass';
 export const isCarriageway=(r:Road)=>!isPedestrian(r)&&!['bridleway','steps'].includes(r.kind);
 export function pavementMaterial(r:Road):StreetMaterial {
  return isUnpaved(r)?'path':r.surface==='paving_stones'||r.surface==='sett'?'paving':r.surface==='asphalt'?'asphalt':r.kind==='cycleway'?'cycleway':isPedestrian(r)?'sidewalk':'asphalt';
+}
+/** Keep graded soil on its side of a retaining wall. A wide strip sampled only
+ * at its corners otherwise bridges a hard court cut with grass triangles. */
+function respectRetainingWalls(quads:GroundStrip[]){
+ const boundaries=terrainCutExclusions().map(points=>({points,b:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]}));
+ if(!boundaries.length)return quads;
+ return quads.flatMap(q=>{
+  const nearby=boundaries.filter(({b})=>q.bounds[0]<=b[2]&&q.bounds[2]>=b[0]&&q.bounds[1]<=b[3]&&q.bounds[3]>=b[1]);
+  if(!nearby.length)return [q];
+  const lift={...q,heights:q.heights.map((y,i)=>y-terrainHeight(...q.points[i]))};let parts=[lift];
+  for(const {points} of nearby)for(let i=0;i<points.length;i++)parts=parts.flatMap(p=>splitSurfaceAtLine(p,points[i],points[(i+1)%points.length]));
+  if(parts.length===1)return [q];
+  return parts.map(p=>{
+   const cx=p.points.slice(0,3).reduce((s,v)=>s+v[0],0)/3,cz=p.points.slice(0,3).reduce((s,v)=>s+v[1],0)/3;
+   // Sample just inside each fragment to choose the correct side at a seam.
+   return {...p,heights:p.points.map((v,i)=>terrainHeight(v[0]+(cx-v[0])*1e-6,v[1]+(cz-v[1])*1e-6)+p.heights[i])};
+  });
+ });
 }
 /** Local graded soil outside a real/modelled kerb, not a change to the DEM or
  * building datum. Routes/plazas mask this ground; no parallel walk is invented. */
@@ -18,10 +36,10 @@ function vergeBands(r:Road,side:'left'|'right'){
  const sign=side==='left'?1:-1,start=r.width/2+s.kerbWidth,height=s.vergeLift??s.kerbLift-.02,blend=s.vergeBlend??2;
  const terminal=s.endLift===undefined?undefined:{endLift:Math.min(height,s.endLift),length:s.taperLength??2};
  const flat=stripQuads(r.points,width,height,sign*(start+width/2),terminal,spacing);
- if(blend<=0)return {flat,slope:[]};
+ if(blend<=0)return {flat:respectRetainingWalls(flat),slope:[]};
  const slope=stripQuads(r.points,blend,height,sign*(start+width+blend/2),terminal,spacing);
  for(const q of slope)for(const i of side==='left'?[1,3]:[0,2])q.heights[i]=terrainHeight(...q.points[i]);
- return {flat,slope};
+ return {flat:respectRetainingWalls(flat),slope:respectRetainingWalls(slope)};
 }
 export function vergeQuads(r:Road,side:'left'|'right'):GroundStrip[]{const {flat,slope}=vergeBands(r,side);return [...flat,...slope];}
 /** Carriageways own junctions: another way's kerb can bound them but cannot

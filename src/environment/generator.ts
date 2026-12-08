@@ -131,7 +131,7 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
 
 export const FOREST_DENSITY_MULTIPLIER=1.75;
 
-export function vegetation(data:WorldData,buildings:Building[],year:Year,density:number,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,ground=terrainHeight) {
+export function vegetation(data:WorldData,buildings:Building[],year:Year,density:number,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,ground=terrainHeight,siteWalks:GroundStrip[]=[]) {
   const random=seeded(data.meta.seed),bounds=data.meta.vegetationBounds??data.meta.bounds,expanded=data.meta.bounds;
   const originalDomain=[bounds[0]-100,bounds[1]-100,bounds[2]+100,bounds[3]+100];
   const extendedCount=data.meta.vegetationBounds?Math.ceil(14400*(expanded[2]-expanded[0]+200)*(expanded[3]-expanded[1]+200)/((bounds[2]-bounds[0]+200)*(bounds[3]-bounds[1]+200))):0;
@@ -143,6 +143,9 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   const clearTrunk=roadClearance(roads,.65);
+  const siteIndex=new SpatialIndex<Point[]>();
+  for(const s of siteWalks){const ring=[s.points[0],s.points[1],s.points[3],s.points[2]];siteIndex.add(ring,[s.bounds[0]-.65,s.bounds[1]-.65,s.bounds[2]+.65,s.bounds[3]+.65]);}
+  const clearSite=(p:Point)=>![...siteIndex.query([p[0],p[1],p[0],p[1]])].some(r=>inPolygon(p,r)||r.some((a,i)=>{const q=nearestOnSegment(p,a,r[(i+1)%r.length]);return Math.hypot(p[0]-q[0],p[1]-q[1])<.65;}));
   const courtBounds=courts.map(c=>({c,b:box(c.points,'track' in c&&c.track?8:2)})),spaceBounds=spaces.map(s=>({s,b:box(s.points)})),lawnBounds=lawns.map(l=>({l,b:box(l.points)})),forestBounds=forestPolygons.map(l=>({l,b:box(l.points)}));
   const observedIndex=new SpatialIndex<typeof observed[number]>();for(const t of observed)observedIndex.add(t,[t.position[0]-2.5,t.position[1]-2.5,t.position[0]+2.5,t.position[1]+2.5]);
   // Keep the original stream intact; append a separate deterministic stream
@@ -169,7 +172,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     if(!extra&&i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
     const court=courtBounds.some(({c,b:bounds})=>near(x,z,bounds)&&(inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);})));
     const forest=!court&&!spaceBounds.some(({s,b})=>near(x,z,b)&&inPolygon([x,z],s.points))&&!lawnBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l))&&forestBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l));
-    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||!clearBuilding([x,z])||!clearOfRoad([x,z])||[...observedIndex.query([x,z,x,z])].some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
+    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||!clearSite([x,z])||!clearBuilding([x,z])||!clearOfRoad([x,z])||[...observedIndex.query([x,z,x,z])].some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
     const h=size*age,y=ground(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);
@@ -187,7 +190,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     if(data.environment?.removed_ids.includes(tree.id)||tree.from!==undefined&&year<tree.from||tree.to!==undefined&&year>tree.to)continue;
     // Photo-derived positions have metre-level uncertainty too. Preserve the
     // evidence coordinate, but withhold any trunk that would occupy a route.
-    if(!clearTrunk(tree.position)||!clearBuilding(tree.position))continue;
+    if(!clearTrunk(tree.position)||!clearSite(tree.position)||!clearBuilding(tree.position))continue;
     const [x,z]=tree.position,y=ground(x,z),h=tree.height*age;
     const spruce=tree.species==='spruce',radius=tree.crownRadius??h*.22;
     batches.add('observed-trunks-'+(tree.species??'birch'),'cylinder',tree.species==='birch'?mats.birch:mats.bark,new Vector3(x,y+h*.4,z),new Vector3(spruce?.34:.27,h*.8,spruce?.34:.27));

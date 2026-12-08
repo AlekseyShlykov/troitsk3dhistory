@@ -39,6 +39,8 @@ export function installTerrainCuts(list:TerrainCut[]){
   });
 }
 export const terrainCutBounds=()=>cuts.map(c=>c.box);
+/** Hard boundaries behind retaining walls cannot be interpolated across. */
+export const terrainCutExclusions=()=>cuts.flatMap(c=>c.cut.exclusions??[]);
 /** Depth (≥0) removed from the DEM at a point by installed cuts. */
 export function cutDepth(x:number,z:number):number{
   let depth=0;

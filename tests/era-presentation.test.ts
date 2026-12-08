@@ -34,10 +34,10 @@ describe('shared model geometry and independent period finishes',()=>{
  });
 });
 describe('panorama-reviewed ground partitions',()=>{
- it('keeps2010-proxy walks separate from modern cycle lanes, kerbs and lawn boundaries',()=>{
+ it('keeps2010-proxy walks separate from modern cycle lanes and lawn boundaries while sharing owner-requested kerbs',()=>{
   const old=roadsAt(data,2005).filter(r=>r.id==='historical-east-sidewalk');
   const modern=roadsAt(data,2025).filter(r=>r.id.startsWith('era-review-'));
-  expect(old.length).toBeGreaterThan(0);expect(old.every(r=>r.kind==='footway'&&!r.crossSection?.kerbSides?.length)).toBe(true);
+  expect(old.length).toBeGreaterThan(0);expect(old.every(r=>r.kind==='footway'&&r.crossSection?.vergeLift===.15)).toBe(true);
   expect(old[0].periods?.find(p=>p.year===2005)?.evidence).toContain('era-panorama-2010-review');
   expect(modern).toHaveLength(2);expect(roadsAt(data,2025).some(r=>r.id==='osm-way-144315521'&&r.kind==='cycleway')).toBe(true);expect(modern.every(r=>r.surface==='asphalt')).toBe(true);
   expect(roadsAt(data,1985).some(r=>r.id.startsWith('era-review-'))).toBe(false);

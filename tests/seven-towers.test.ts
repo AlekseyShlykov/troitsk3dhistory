@@ -40,6 +40,6 @@ describe('seven tower panorama review',()=>{
   expect(inPolygon([e.position[0]-e.normal[0]*.3,e.position[1]-e.normal[1]*.3],b.footprint)).toBe(true);
   expect(entranceDesign(b,e,2025).wallColor).toBe('#a7b2b5');expect(entranceDesign(b,e,2005).wallColor).toBeUndefined();
   for(const id of ['osm-relation-9604729','osm-way-44104628']){const house=data.buildings.find(b=>b.id===id)!,entry=house.entrances!.value[0];expect(entranceDesign(house,entry,2025).vestibule).toBeDefined();expect(entranceDesign(house,entry,2005).vestibule).toBeUndefined();}
-  expect(data.buildings.find(b=>b.id==='osm-relation-9604729')!.siteModel?.value.basis).toBe('sirenevy15-panoramas-2025');
+  expect(data.buildings.find(b=>b.id==='osm-relation-9604729')!.siteModel?.value.basis).toBe('sirenevy15-access-review-2026');
  });
 });

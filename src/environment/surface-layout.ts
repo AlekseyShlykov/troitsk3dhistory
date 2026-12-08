@@ -1,5 +1,5 @@
 import type {Point} from '../world/types';
-import type {GroundStrip} from './surfaces';
+import {stripHeight,type GroundStrip} from './surfaces';
 
 const EPS=1e-7;
 const area=(p:Point[])=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0)/2;
@@ -41,6 +41,21 @@ export function subtractSurface(subject:Point[],clip:Point[]):Point[][]{
   remaining=half(remaining,a,b,sign,true);
  }
  return out;
+}
+/** Split a strip at a hard terrain boundary, retaining its interpolated values.
+ * Used for soil lift values before resampling the two separate ground levels. */
+export function splitSurfaceAtLine(q:GroundStrip,a:Point,b:Point):GroundStrip[]{
+ const polygon=ring(q),side=(p:Point)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+ if(!polygon.some(p=>side(p)>EPS)||!polygon.some(p=>side(p)<-EPS))return [q];
+ const result:GroundStrip[]=[];
+ for(const inside of [true,false]){
+  const p=half(polygon,a,b,1,inside);
+  for(let i=1;i+1<p.length;i++){
+   const points=[p[0],p[i],p[i+1],p[i+1]];if(Math.abs(area(points.slice(0,3)))<=EPS)continue;
+   result.push({...q,points,heights:points.map(p=>stripHeight(q,...p)??q.heights[0]),bounds:bounds(points)});
+  }
+ }
+ return result;
 }
 /** Broad phase is shared by road overlap resolution and terrain grass holes. */
 export class SurfaceMask {

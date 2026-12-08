@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-08T17:27:13.626Z",
+  "url": "http://127.0.0.1:4173",
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "checks": [
+    "Six mapped grove routes have explicit periods and owner provenance",
+    "2025: west is reachable at its authored point",
+    "2025: main is reachable at its authored point",
+    "2025: outer is reachable at its authored point",
+    "2025: basement is reachable at its authored point",
+    "2025: carLow is reachable at its authored point",
+    "2025: carHigh is reachable at its authored point",
+    "2025: northLow is reachable at its authored point",
+    "2025: northHigh is reachable at its authored point",
+    "2025: high porch and both upper service accesses share a level",
+    "2025: basement descent is below the outer landing and ordinary ground",
+    "2025: October2 parking follows requested periods",
+    "2025: soil and curb stand above the road",
+    "2025: grove cross is clear for walking",
+    "2025: grove north is clear for walking",
+    "2025: grove central is clear for walking",
+    "2025: grove south is clear for walking",
+    "2025: grove southeast is clear for walking",
+    "2025: grove north-loop is clear for walking",
+    "1985: west is reachable at its authored point",
+    "1985: main is reachable at its authored point",
+    "1985: outer is reachable at its authored point",
+    "1985: basement is reachable at its authored point",
+    "1985: carLow is reachable at its authored point",
+    "1985: carHigh is reachable at its authored point",
+    "1985: northLow is reachable at its authored point",
+    "1985: northHigh is reachable at its authored point",
+    "1985: high porch and both upper service accesses share a level",
+    "1985: basement descent is below the outer landing and ordinary ground",
+    "1985: October2 parking follows requested periods",
+    "1985: soil and curb stand above the road",
+    "1985: grove cross is clear for walking",
+    "1985: grove north is clear for walking",
+    "1985: grove central is clear for walking",
+    "1985: grove south is clear for walking",
+    "1985: grove southeast is clear for walking",
+    "1985: grove north-loop is clear for walking",
+    "2005: west is reachable at its authored point",
+    "2005: main is reachable at its authored point",
+    "2005: outer is reachable at its authored point",
+    "2005: basement is reachable at its authored point",
+    "2005: carLow is reachable at its authored point",
+    "2005: carHigh is reachable at its authored point",
+    "2005: northLow is reachable at its authored point",
+    "2005: northHigh is reachable at its authored point",
+    "2005: high porch and both upper service accesses share a level",
+    "2005: basement descent is below the outer landing and ordinary ground",
+    "2005: October2 parking follows requested periods",
+    "2005: soil and curb stand above the road",
+    "2005: grove cross is clear for walking",
+    "2005: grove north is clear for walking",
+    "2005: grove central is clear for walking",
+    "2005: grove south is clear for walking",
+    "2005: grove southeast is clear for walking",
+    "2005: grove north-loop is clear for walking",
+    "west: shared physical geometry across eras",
+    "main: shared physical geometry across eras",
+    "outer: shared physical geometry across eras",
+    "basement: shared physical geometry across eras",
+    "carLow: shared physical geometry across eras",
+    "carHigh: shared physical geometry across eras",
+    "northLow: shared physical geometry across eras",
+    "northHigh: shared physical geometry across eras",
+    "vehicle: actual movement follows the slope/steps",
+    "north-stair: actual movement follows the slope/steps",
+    "basement: actual movement follows the slope/steps",
+    "No runtime, empty-buffer or WebGL errors"
+  ],
+  "samples": [
+    {
+      "year": 2025,
+      "parkingVehicles": 13,
+      "profile": {
+        "road": -3.5464893858581137,
+        "curb": -3.4113554913516184,
+        "soil": -3.4373496575630496
+      },
+      "wallFps": 34.172490528294695,
+      "generationMs": 15049.700000000186,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "meshes": 4887,
+      "triangles": 8177103,
+      "trees": {
+        "forest": 9227,
+        "observed": 131
+      }
+    },
+    {
+      "year": 1985,
+      "parkingVehicles": 0,
+      "profile": {
+        "road": -3.5464893858581137,
+        "curb": -3.4113554913516246,
+        "soil": -3.4379010531207777
+      },
+      "wallFps": 58.773135481539796,
+      "generationMs": 5041.200000000186,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "meshes": 2578,
+      "triangles": 7939891,
+      "trees": {
+        "forest": 12159,
+        "observed": 0
+      }
+    },
+    {
+      "year": 2005,
+      "parkingVehicles": 13,
+      "profile": {
+        "road": -3.5464893858581137,
+        "curb": -3.4113554913516184,
+        "soil": -3.437349657563049
+      },
+      "wallFps": 38.446099509919456,
+      "generationMs": 15659.099999999627,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "meshes": 3354,
+      "triangles": 8384853,
+      "trees": {
+        "forest": 11099,
+        "observed": 4
+      }
+    }
+  ],
+  "heights": {
+    "1985": {
+      "west": {
+        "y": -4.726235199999998,
+        "free": true,
+        "position": [
+          215.55294575054702,
+          325.81341026664364
+        ]
+      },
+      "main": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          236.86373834243005,
+          318.89732843232525
+        ]
+      },
+      "outer": {
+        "y": -4.726235199999998,
+        "free": true,
+        "position": [
+          239.02174384409847,
+          330.6038655913133
+        ]
+      },
+      "basement": {
+        "y": -6.176235199999997,
+        "free": true,
+        "position": [
+          235.60751376806638,
+          329.95682773467905
+        ]
+      },
+      "carLow": {
+        "y": -5.770686383740663,
+        "free": true,
+        "position": [
+          215.3840818974163,
+          295.5097256768872
+        ]
+      },
+      "carHigh": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          235.03752256202057,
+          299.21678246669757
+        ]
+      },
+      "northLow": {
+        "y": -5.276235199999998,
+        "free": true,
+        "position": [
+          213.22566142158277,
+          341.147991970047
+        ]
+      },
+      "northHigh": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          218.1378292507716,
+          342.0810553215308
+        ]
+      }
+    },
+    "2005": {
+      "west": {
+        "y": -4.726235199999998,
+        "free": true,
+        "position": [
+          215.55294575054702,
+          325.81341026664364
+        ]
+      },
+      "main": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          236.86373834243005,
+          318.89732843232525
+        ]
+      },
+      "outer": {
+        "y": -4.726235199999998,
+        "free": true,
+        "position": [
+          239.02174384409847,
+          330.6038655913133
+        ]
+      },
+      "basement": {
+        "y": -6.176235199999997,
+        "free": true,
+        "position": [
+          235.60751376806638,
+          329.95682773467905
+        ]
+      },
+      "carLow": {
+        "y": -5.770686383740663,
+        "free": true,
+        "position": [
+          215.3840818974163,
+          295.5097256768872
+        ]
+      },
+      "carHigh": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          235.03752256202057,
+          299.21678246669757
+        ]
+      },
+      "northLow": {
+        "y": -5.276235199999998,
+        "free": true,
+        "position": [
+          213.22566142158277,
+          341.147991970047
+        ]
+      },
+      "northHigh": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          218.1378292507716,
+          342.0810553215308
+        ]
+      }
+    },
+    "2025": {
+      "west": {
+        "y": -4.726235199999998,
+        "free": true,
+        "position": [
+          215.55294575054702,
+          325.81341026664364
+        ]
+      },
+      "main": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          236.86373834243005,
+          318.89732843232525
+        ]
+      },
+      "outer": {
+        "y": -4.726235199999998,
+        "free": true,
+        "position": [
+          239.02174384409847,
+          330.6038655913133
+        ]
+      },
+      "basement": {
+        "y": -6.176235199999997,
+        "free": true,
+        "position": [
+          235.60751376806638,
+          329.95682773467905
+        ]
+      },
+      "carLow": {
+        "y": -5.770686383740663,
+        "free": true,
+        "position": [
+          215.3840818974163,
+          295.5097256768872
+        ]
+      },
+      "carHigh": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          235.03752256202057,
+          299.21678246669757
+        ]
+      },
+      "northLow": {
+        "y": -5.276235199999998,
+        "free": true,
+        "position": [
+          213.22566142158277,
+          341.147991970047
+        ]
+      },
+      "northHigh": {
+        "y": -3.7762351999999977,
+        "free": true,
+        "position": [
+          218.1378292507716,
+          342.0810553215308
+        ]
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "success": true,
+  "readyMs": 17458,
+  "vehicleWalk": {
+    "before": {
+      "y": -5.770686383740663,
+      "position": [
+        215.3840818974163,
+        295.5097256768872
+      ]
+    },
+    "after": {
+      "y": -3.7762351999999977,
+      "position": [
+        233.86967861281477,
+        298.99650226664255
+      ]
+    }
+  },
+  "north-stairWalk": {
+    "before": {
+      "y": -5.276235199999998,
+      "position": [
+        213.32390477816656,
+        341.1666532370766
+      ]
+    },
+    "after": {
+      "y": -3.7762351999999977,
+      "position": [
+        217.87903667697833,
+        342.03189782638015
+      ]
+    }
+  },
+  "basementWalk": {
+    "before": {
+      "y": -4.726235199999998,
+      "position": [
+        239.02174384409847,
+        330.6038655913133
+      ]
+    },
+    "after": {
+      "y": -5.7412351999999975,
+      "position": [
+        236.60191687112788,
+        330.14527913898013
+      ]
+    }
+  }
+}

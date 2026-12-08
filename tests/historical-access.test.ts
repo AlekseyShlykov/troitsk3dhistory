@@ -46,16 +46,16 @@ describe('historical courtyard access with explicit uncertainty',()=>{
  });
  it('restores the missing 2005 courtyard/sidewalk and resolves each era surface independently',()=>{
   const modern=roadsAt(data,2025);
-  expect(modern.filter(r=>!r.id.startsWith('era-review-')&&!r.id.startsWith('street-review-'))).toHaveLength(396);
+  expect(modern.filter(r=>!r.id.startsWith('era-review-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-'))).toHaveLength(396);
   expect(modern.filter(r=>r.id.startsWith('era-review-'))).toHaveLength(2);
   for(const year of [1985,2005] as const){
    const routes=roadsAt(data,year);
    for(const id of ['historical-east-sidewalk','historical-courtyard-2-8'])expect(routes.some(r=>r.id===id)).toBe(true);
-   for(const r of routes){expect(r.kind).not.toBe('cycleway');expect(crossSection(r).kerbSides??[]).toHaveLength(0);}
+   for(const r of routes){expect(r.kind).not.toBe('cycleway');if(crossSection(r).kerbSides?.length)expect(r.periods!.find(p=>p.year===year)!.evidence).toContain('owner-era-ground-grove-2026');}
    expect(new Set(routes.map(r=>r.id)).size).toBe(routes.length);
   }
   const r=data.environment!.paths.find(r=>r.id==='south-front-walk-44104616')!;
-  expect(crossSection(roadsAt(data,1985).find(p=>p.id===r.id)!).lift).toBe(.055);
+  expect(crossSection(roadsAt(data,1985).find(p=>p.id===r.id)!).lift).toBe(.14);
   expect(crossSection(modern.find(p=>p.id===r.id)!).lift).toBe(.14);
   const fixture={...data,roads:[{id:'surface-probe',kind:'footway',name:'probe',width:2,points:[[0,0],[1,0]],surface:'paving_stones',periods:[{year:2005,confidence:'inferred',evidence:['test'],surface:'asphalt'}]}],environment:undefined} as WorldData;
   expect(roadsAt(fixture,2005)[0].surface).toBe('asphalt');

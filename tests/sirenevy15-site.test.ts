@@ -54,9 +54,9 @@ describe('Сиреневый 15 authored house/yard model',()=>{
  });
  it('has walkable landings at the raised ground storey and plausible stair rises',()=>{
   const b=house(),g=siteGeometry(b)!,base=buildingDatum(b).base,at=(p:Point)=>siteSurface(g,...p,stripHeight);
-  for(const [edge,s,d] of [[6,14,1.2],[2,12.5,1],[2,22.6,2.5],[1,8.5,1]] as const)expect(at(edgePoint(b,edge,s,d))).toBeCloseTo(base+.6,3);
-  // West porch: 9 risers from the lowered court; boulevard granite porch: 4.
-  const westRise=(base+.6-terrainHeight(...edgePoint(b,6,13.8,5.2)))/9,eastRise=(base+.6-terrainHeight(...edgePoint(b,2,22.6,5)))/4;
+  for(const [edge,s,d] of [[6,14,1.2],[2,22.6,5.5]] as const)expect(at(edgePoint(b,edge,s,d))).toBeCloseTo(base+.6,3);
+  // West porch: 9 risers; the raised main boulevard stair has10.
+  const westRise=(base+.6-terrainHeight(...edgePoint(b,6,13.8,5.2)))/9,eastRise=(base+1.55-terrainHeight(...edgePoint(b,2,12.5,5.1)))/10;
   expect(westRise).toBeGreaterThan(.12);expect(westRise).toBeLessThan(.18);
   expect(eastRise).toBeGreaterThan(.11);expect(eastRise).toBeLessThan(.17);
   // North-west stair climbs from the forecourt to the original ground north of the house.
@@ -64,6 +64,24 @@ describe('Сиреневый 15 authored house/yard model',()=>{
   expect(top-bottom).toBeGreaterThan(.5);expect(Math.abs(top-terrainHeight(...edgePoint(b,6,-.8,1.5)))).toBeLessThan(.05);
   // Side ramp descends along the facade to the court.
   const r0=at(edgePoint(b,6,17.6,1.6))!,r1=at(edgePoint(b,6,24.4,1.6))!;expect(r0-r1).toBeGreaterThan(1);
+ });
+
+ it('separates the high boulevard/service level from the sunken basement door',()=>{
+  const b=house(),g=siteGeometry(b)!,base=buildingDatum(b).base;
+  const at=(edge:number,s:number,d:number)=>siteSurface(g,...edgePoint(b,edge,s,d),stripHeight)!-base;
+  expect(at(2,12.5,1)).toBeCloseTo(1.55,3);
+  expect(at(1,8.5,2)).toBeCloseTo(1.55,3);
+  expect(at(5,7.5,1.5)).toBeCloseTo(1.55,3);
+  expect(at(2,22.6,5.5)).toBeCloseTo(.6,3);
+  expect(at(2,22.6,1.8)).toBeCloseTo(-.85,3);
+  const descent=[4.8,4,3.2,2.3].map(d=>at(2,22.6,d));
+  expect(descent.every((h,i)=>!i||h<descent[i-1])).toBe(true);
+  // Five-metre vehicle ramp rises continuously to its full-width turning platform.
+  const road=[-12,-6,0,4.7].map(s=>at(1,s,7.5));
+  expect(road.every((h,i)=>!i||h>road[i-1])).toBe(true);
+  expect(at(1,4.7,7.5)).toBeCloseTo(1.55,1);
+  const body=b.siteModel!.value.parts.find(p=>p.id==='south-car-ramp')!;
+  expect(body.kind==='ramp'&&body.across[1]-body.across[0]).toBeCloseTo(5,6);
  });
  it('keeps the canopies below the first loggia slab and the old generic porch out of the scene',()=>{
   const b=house(),base=buildingDatum(b).base,slab=base+buildingProfile(b).levels[1];

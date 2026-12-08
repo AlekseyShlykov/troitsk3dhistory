@@ -50,14 +50,37 @@ describe('kerbs bound roads and retain raised soil',()=>{
   const strips=vergeQuads(road,'left'),index=new GroundIndex(strips);
   for(let x=-14.8;x<15;x+=.31)for(const z of [2.4,3.8,4.7,5.9])expect(index.at(x,z).some(q=>stripHeight(q,x,z)!==null)).toBe(strips.some(q=>stripHeight(q,x,z)!==null));
  });
+ it('does not bridge the hard edge of a retained courtyard with triangular grass humps',()=>{
+  installTerrainCuts([{id:'court',from:1985,to:2025,confidence:'inferred',evidence:['test'],note:'test',corridors:[{points:[[-20,0],[20,0]],depths:[1,1],halfWidth:15,blend:0}],exclusions:[[[.2,2],[10,2],[10,10],[.2,10]]]}]);
+  try{
+   const strips=vergeQuads(road,'left');
+   for(const x of [-.8,-.1,.19,.21,.6,1.3])for(const z of [2.5,3.1,3.8]){
+    const heights=strips.map(q=>stripHeight(q,x,z)).filter((h):h is number=>h!==null);
+    expect(heights.length).toBeGreaterThan(0);
+    for(const h of heights)expect(h-groundHeight(x,z)).toBeCloseTo(.15,4);
+   }
+  }finally{installTerrainCuts([]);}
+ });
 });
 describe('dated reviewed gardens, paths, parking and fleet',()=>{
- it('retains the owner-selected1985 tower through-path convention without the towers or modern kerbs',()=>{
-  for(const y of [1985,2005,2025] as const){const paths=roadsAt(data,y).filter(r=>r.id.startsWith('street-review-'));expect(paths).toHaveLength(4);expect(paths.every(r=>r.periods?.find(p=>p.year===y)?.evidence.includes('owner-tower-path-continuity-2026'))).toBe(true);if(y!==2025)expect(paths.every(r=>!r.crossSection?.kerbSides?.length)).toBe(true);}
+ it('connects the six mapped grove branches and explicitly marks their reuse in older eras',()=>{
+  const routes=roadsAt(data,2025).filter(r=>r.id.startsWith('grove-october8-sirenevy15-'));
+  expect(routes).toHaveLength(6);
+  const reached=new Set([routes[0].id]);
+  for(let i=0;i<routes.length;i++)for(const r of routes)if(routes.some(q=>reached.has(q.id)&&q.points.some(a=>r.points.some(b=>Math.hypot(a[0]-b[0],a[1]-b[1])<.01))))reached.add(r.id);
+  expect(reached.size).toBe(routes.length);
+  for(const year of [1985,2005,2025] as const){
+   const ways=roadsAt(data,year);expect(ways.some(r=>r.id==='osm-way-144338105')).toBe(true);
+   for(const modern of routes){const r=ways.find(r=>r.id===modern.id)!;expect(r.points).toEqual(modern.points);expect(r.crossSection?.kerbSides).toEqual([]);
+    const period=r.periods!.find(p=>p.year===year)!;expect(period.confidence).toBe('inferred');expect(period.evidence).toContain('yandex-grove-path-map-2026');expect(period.evidence).toContain('owner-era-ground-grove-2026');}
+  }
+ });
+ it('retains the owner-selected1985 tower through-path convention without the towers and shares the requested kerbs',()=>{
+  for(const y of [1985,2005,2025] as const){const paths=roadsAt(data,y).filter(r=>r.id.startsWith('street-review-'));expect(paths).toHaveLength(4);expect(paths.every(r=>r.periods?.find(p=>p.year===y)?.evidence.includes('owner-tower-path-continuity-2026'))).toBe(true);expect(paths.every(r=>r.crossSection?.vergeLift===.15&&r.crossSection?.kerbSides?.length===2)).toBe(true);}
   expect(snapshot(data,1985).some(b=>['osm-way-44104622','osm-way-44104623'].includes(b.id))).toBe(false);
  });
  it('uses the mapped modern car park, leaves its aisle open and does not invent an old completion date',()=>{
-  expect(parkingAt(data,1985)).toEqual([]);expect(parkingAt(data,2005)).toEqual([]);const p=parkingAt(data,2025)[0];expect(p.evidence).toContain('osm-october2-parking');expect(parkingSlots(p)).toHaveLength(18);
+  expect(parkingAt(data,1985)).toEqual([]);expect(parkingAt(data,2005)[0].evidence).toContain('owner-era-ground-grove-2026');expect(parkingAt(data,2005)[0].points).toEqual(parkingAt(data,2025)[0].points);const p=parkingAt(data,2025)[0];expect(p.evidence).toContain('osm-october2-parking');expect(parkingSlots(p)).toHaveLength(18);
   expect(parkingSlots(p).every(s=>s.spacing>2.8)).toBe(true);
  });
  it('populates eras deterministically with increasing density and keeps entire cars out of pedestrian corridors',()=>{

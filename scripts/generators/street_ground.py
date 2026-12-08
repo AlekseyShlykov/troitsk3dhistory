@@ -3,6 +3,35 @@ Modern edge dimensions are an explicit visual convention, never a curb survey.
 """
 import copy,json
 
+def apply_era_ground(data,root):
+ spec=json.loads((root/'data/overrides/era-ground-and-grove.json').read_text())
+ evidence=spec['evidence'];note=spec['note']
+ routes=data['roads']+data['environment']['paths']
+ for route_id in spec['groveRouteIds']:
+  r=next(r for r in routes if r['id']==route_id)
+  modern=next(p for p in r['periods'] if p['year']==2025)
+  for year in [1985,2005]:
+   p=next((p for p in r['periods'] if p['year']==year),None)
+   if p is None:
+    p=copy.deepcopy(modern);p['year']=year;r['periods'].append(p)
+   p['confidence']='inferred';p['evidence']=list(dict.fromkeys(p['evidence']+evidence));p['note']=p.get('note','')+' '+note
+ data['environment']['paths'].extend(copy.deepcopy(spec['grovePaths']))
+ for r in data['roads']+data['environment']['paths']:
+  modern=next((p for p in r.get('periods',[]) if p['year']==2025),{})
+  for p in r.get('periods',[]):
+   if p['year'] not in spec['profileYears']:continue
+   surface=p.get('surface',r.get('surface'))
+   if surface in ['dirt','earth','ground','unpaved','mud','gravel','fine_gravel','sand','grass'] or r['kind']=='path' and not surface or r['kind']=='steps':continue
+   section=modern.get('crossSection',r.get('crossSection'))
+   if section is None:
+    pedestrian=r['kind'] in ['footway','pedestrian','cycleway']
+    section=dict(lift=.15 if pedestrian else .035,kerbSides=['left','right'],kerbWidth=.18,kerbLift=.17,vergeWidth=1.4 if pedestrian else 2.2,vergeLift=.15,vergeBlend=2)
+   p['crossSection']=copy.deepcopy(section)
+   p['evidence']=list(dict.fromkeys(p['evidence']+evidence));p['note']=p.get('note','')+' '+note
+ for area in data['environment']['parkingAreas']:
+  if area['id'] in spec['parkingYears']:
+   area['from']=spec['parkingYears'][area['id']];area['evidence']=list(dict.fromkeys(area['evidence']+evidence));area['note']+=' '+note
+
 def apply_street_ground(data,root):
  spec=json.loads((root/'data/overrides/street-ground-review.json').read_text())
  routes={r['id']:r for r in data['roads']+data['environment']['paths']}
@@ -14,6 +43,7 @@ def apply_street_ground(data,root):
  data['environment']['parkingAreas']=copy.deepcopy(spec['parkingAreas'])
 
  data['environment']['fleet']=json.loads((root/'data/overrides/vehicle-fleet.json').read_text())
+ apply_era_ground(data,root)
  # Keep period route exports consistent without rewriting unrelated reports.
  for year in [1985,2005,2025]:
   features=[]

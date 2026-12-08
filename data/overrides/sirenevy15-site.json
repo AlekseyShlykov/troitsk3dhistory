@@ -4,7 +4,7 @@
   "osm-relation-9604729": {
    "siteModel": {
     "value": {
-     "basis": "sirenevy15-panoramas-2025",
+     "basis": "sirenevy15-access-review-2026",
      "palettes": {
       "2025": {
        "brick": {
@@ -98,6 +98,11 @@
        "plinth": {
         "finish": "stone",
         "color": "#87766a"
+       },
+       "drive": {
+        "finish": "concrete",
+        "color": "#656766",
+        "tile": 3
        }
       },
       "2005": {
@@ -192,6 +197,11 @@
        "plinth": {
         "finish": "stone",
         "color": "#968c82"
+       },
+       "drive": {
+        "finish": "concrete",
+        "color": "#656766",
+        "tile": 3
        }
       },
       "1985": {
@@ -286,6 +296,11 @@
        "plinth": {
         "finish": "stone",
         "color": "#a49a8d"
+       },
+       "drive": {
+        "finish": "concrete",
+        "color": "#656766",
+        "tile": 3
        }
       }
      },
@@ -305,7 +320,8 @@
         -1.3,
         2.3
        ],
-       "mat": "brick"
+       "mat": "brick",
+       "id": "original-0"
       },
       {
        "kind": "box",
@@ -322,7 +338,8 @@
         2.3,
         3.97
        ],
-       "mat": "siding"
+       "mat": "siding",
+       "id": "original-1"
       },
       {
        "kind": "band",
@@ -392,7 +409,8 @@
          ],
          "mat": "siding"
         }
-       ]
+       ],
+       "id": "original-2"
       },
       {
        "kind": "hole-wall",
@@ -413,7 +431,8 @@
         "r": 0.6
        },
        "mat": "brick",
-       "trim": "frame"
+       "trim": "frame",
+       "id": "original-3"
       },
       {
        "kind": "box",
@@ -431,7 +450,8 @@
         3.25
        ],
        "mat": "brick",
-       "solid": true
+       "solid": true,
+       "id": "original-4"
       },
       {
        "kind": "box",
@@ -449,7 +469,8 @@
         0.6
        ],
        "mat": "concrete",
-       "walk": true
+       "walk": true,
+       "id": "original-5"
       },
       {
        "kind": "stairs",
@@ -465,7 +486,8 @@
        ],
        "top": 0.6,
        "steps": 9,
-       "mat": "concrete"
+       "mat": "concrete",
+       "id": "original-6"
       },
       {
        "kind": "beam",
@@ -484,7 +506,8 @@
        ],
        "w": 0.12,
        "h": 0.04,
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-7"
       },
       {
        "kind": "beam",
@@ -503,7 +526,8 @@
        ],
        "w": 0.12,
        "h": 0.04,
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-8"
       },
       {
        "kind": "rail",
@@ -525,7 +549,8 @@
         0.9
        ],
        "post": 1.0,
-       "solid": true
+       "solid": true,
+       "id": "original-9"
       },
       {
        "kind": "rail",
@@ -548,7 +573,8 @@
         0.9
        ],
        "post": 1.1,
-       "solid": true
+       "solid": true,
+       "id": "original-10"
       },
       {
        "kind": "box",
@@ -565,7 +591,8 @@
         0.6,
         2.95
        ],
-       "mat": "brick"
+       "mat": "brick",
+       "id": "original-11"
       },
       {
        "kind": "box",
@@ -582,7 +609,8 @@
         0.6,
         2.95
        ],
-       "mat": "brick"
+       "mat": "brick",
+       "id": "original-12"
       },
       {
        "kind": "box",
@@ -599,7 +627,8 @@
         0.6,
         2.85
        ],
-       "mat": "door"
+       "mat": "door",
+       "id": "original-13"
       },
       {
        "kind": "box",
@@ -616,7 +645,8 @@
         0.62,
         2.83
        ],
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-14"
       },
       {
        "kind": "box",
@@ -633,7 +663,8 @@
         2.85,
         2.95
        ],
-       "mat": "frame"
+       "mat": "frame",
+       "id": "original-15"
       },
       {
        "kind": "pane",
@@ -649,7 +680,8 @@
        "d": 0.02,
        "glass": "glass",
        "frame": "frame",
-       "divisions": 5
+       "divisions": 5,
+       "id": "original-16"
       },
       {
        "kind": "box",
@@ -667,7 +699,8 @@
         3.25
        ],
        "mat": "brick",
-       "solid": true
+       "solid": true,
+       "id": "original-17"
       },
       {
        "kind": "pane",
@@ -683,7 +716,8 @@
        "d": 0.95,
        "glass": "glass",
        "frame": "frame",
-       "divisions": 1
+       "divisions": 1,
+       "id": "original-18"
       },
       {
        "kind": "ramp",
@@ -706,7 +740,8 @@
          0.9
         ],
         "post": 1.2
-       }
+       },
+       "id": "original-19"
       },
       {
        "kind": "box",
@@ -723,7 +758,8 @@
         3.2,
         3.27
        ],
-       "mat": "soffit"
+       "mat": "soffit",
+       "id": "original-20"
       },
       {
        "kind": "box",
@@ -740,7 +776,8 @@
         3.27,
         3.97
        ],
-       "mat": "fascia"
+       "mat": "fascia",
+       "id": "original-21"
       },
       {
        "kind": "box",
@@ -757,7 +794,8 @@
         3.97,
         4.0
        ],
-       "mat": "cap"
+       "mat": "cap",
+       "id": "original-22"
       },
       {
        "kind": "box",
@@ -774,7 +812,8 @@
         3.1,
         3.2
        ],
-       "mat": "frame"
+       "mat": "frame",
+       "id": "original-23"
       },
       {
        "kind": "box",
@@ -793,7 +832,8 @@
        ],
        "mat": "binGrey",
        "onGround": true,
-       "solid": true
+       "solid": true,
+       "id": "original-24"
       },
       {
        "kind": "box",
@@ -812,7 +852,8 @@
        ],
        "mat": "binGrey",
        "onGround": true,
-       "solid": true
+       "solid": true,
+       "id": "original-25"
       },
       {
        "kind": "box",
@@ -831,7 +872,8 @@
        ],
        "mat": "binGreen",
        "onGround": true,
-       "solid": true
+       "solid": true,
+       "id": "original-26"
       },
       {
        "kind": "band",
@@ -901,7 +943,8 @@
          ],
          "mat": "siding"
         }
-       ]
+       ],
+       "id": "original-27"
       },
       {
        "kind": "stairs",
@@ -917,7 +960,8 @@
        ],
        "top": "ground",
        "steps": 6,
-       "mat": "concrete"
+       "mat": "concrete",
+       "id": "original-28"
       },
       {
        "kind": "box",
@@ -935,7 +979,8 @@
         0.75
        ],
        "mat": "brick",
-       "solid": true
+       "solid": true,
+       "id": "original-29"
       },
       {
        "kind": "box",
@@ -952,7 +997,8 @@
         0.75,
         0.8
        ],
-       "mat": "cap"
+       "mat": "cap",
+       "id": "original-30"
       },
       {
        "kind": "rail",
@@ -973,7 +1019,8 @@
        "heights": [
         0.9
        ],
-       "post": 1.2
+       "post": 1.2,
+       "id": "original-31"
       },
       {
        "kind": "band",
@@ -1034,7 +1081,8 @@
          ],
          "mat": "siding"
         }
-       ]
+       ],
+       "id": "original-32"
       },
       {
        "kind": "box",
@@ -1051,7 +1099,8 @@
         2.95,
         3.6
        ],
-       "mat": "bankSign"
+       "mat": "bankSign",
+       "id": "original-33"
       },
       {
        "kind": "band",
@@ -1070,8 +1119,8 @@
        "tiers": [
         {
          "y": [
-          0.6,
-          2.95
+          1.55,
+          3.65
          ],
          "glass": "glass",
          "mullions": 2
@@ -1081,32 +1130,19 @@
         {
          "y": [
           -0.8,
-          0.6
+          1.55
          ],
          "mat": "plinth"
         },
         {
          "y": [
-          2.95,
-          3.05
-         ],
-         "mat": "siding"
-        },
-        {
-         "y": [
-          3.05,
-          3.45
-         ],
-         "mat": "frieze"
-        },
-        {
-         "y": [
-          3.45,
+          3.65,
           3.97
          ],
          "mat": "siding"
         }
-       ]
+       ],
+       "id": "original-34"
       },
       {
        "kind": "box",
@@ -1120,10 +1156,11 @@
         0.18
        ],
        "y": [
-        0.6,
-        2.75
+        1.55,
+        3.65
        ],
-       "mat": "doorGlass"
+       "mat": "doorGlass",
+       "id": "original-35"
       },
       {
        "kind": "box",
@@ -1137,10 +1174,11 @@
         0.21
        ],
        "y": [
-        0.6,
-        2.75
+        1.55,
+        3.65
        ],
-       "mat": "frame"
+       "mat": "frame",
+       "id": "original-36"
       },
       {
        "kind": "box",
@@ -1155,26 +1193,28 @@
        ],
        "y": [
         -0.8,
-        0.6
+        1.55
        ],
        "mat": "concrete",
-       "walk": true
+       "walk": true,
+       "id": "boulevard-main-landing"
       },
       {
        "kind": "stairs",
        "edge": 2,
        "axis": "d",
        "run": [
-        3.2,
+        5.0,
         2.0
        ],
        "across": [
         9.5,
         15.5
        ],
-       "top": 0.6,
-       "steps": 4,
-       "mat": "concrete"
+       "top": 1.55,
+       "steps": 10,
+       "mat": "concrete",
+       "id": "boulevard-main-stairs"
       },
       {
        "kind": "rail",
@@ -1183,11 +1223,11 @@
         [
          12.5,
          2.0,
-         0.6
+         1.55
         ],
         [
          12.5,
-         3.25,
+         5.05,
          "ground"
         ]
        ],
@@ -1195,7 +1235,8 @@
        "heights": [
         0.9
        ],
-       "post": 0.6
+       "post": 0.6,
+       "id": "original-39"
       },
       {
        "kind": "rail",
@@ -1204,16 +1245,16 @@
         [
          9.62,
          0.3,
-         0.6
+         1.55
         ],
         [
          9.62,
          2.0,
-         0.6
+         1.55
         ],
         [
          9.62,
-         3.25,
+         5.05,
          "ground"
         ]
        ],
@@ -1222,7 +1263,8 @@
         0.9
        ],
        "post": 1.0,
-       "solid": true
+       "solid": true,
+       "id": "original-40"
       },
       {
        "kind": "rail",
@@ -1231,16 +1273,16 @@
         [
          15.38,
          0.3,
-         0.6
+         1.55
         ],
         [
          15.38,
          2.0,
-         0.6
+         1.55
         ],
         [
          15.38,
-         3.25,
+         5.05,
          "ground"
         ]
        ],
@@ -1249,7 +1291,8 @@
         0.9
        ],
        "post": 1.0,
-       "solid": true
+       "solid": true,
+       "id": "original-41"
       },
       {
        "kind": "box",
@@ -1263,10 +1306,11 @@
         4.0
        ],
        "y": [
-        3.25,
-        3.32
+        3.78,
+        3.85
        ],
-       "mat": "soffit"
+       "mat": "soffit",
+       "id": "original-42"
       },
       {
        "kind": "box",
@@ -1280,46 +1324,51 @@
         4.0
        ],
        "y": [
-        3.32,
-        3.95
+        3.85,
+        3.99
        ],
-       "mat": "fascia"
+       "mat": "fascia",
+       "id": "original-43"
       },
       {
        "kind": "column",
        "edge": 2,
        "s": 9.3,
        "d": 3.7,
-       "top": 3.25,
+       "top": 3.78,
        "r": 0.13,
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-44"
       },
       {
        "kind": "column",
        "edge": 2,
        "s": 15.7,
        "d": 3.7,
-       "top": 3.25,
+       "top": 3.78,
        "r": 0.13,
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-45"
       },
       {
        "kind": "column",
        "edge": 2,
        "s": 9.3,
        "d": 1.3,
-       "top": 3.25,
+       "top": 3.78,
        "r": 0.13,
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-46"
       },
       {
        "kind": "column",
        "edge": 2,
        "s": 15.7,
        "d": 1.3,
-       "top": 3.25,
+       "top": 3.78,
        "r": 0.13,
-       "mat": "metal"
+       "mat": "metal",
+       "id": "original-47"
       },
       {
        "kind": "band",
@@ -1380,7 +1429,8 @@
          ],
          "mat": "siding"
         }
-       ]
+       ],
+       "id": "original-48"
       },
       {
        "kind": "box",
@@ -1394,11 +1444,12 @@
         1.5
        ],
        "y": [
-        -0.8,
+        -1.1,
         3.97
        ],
        "mat": "brick",
-       "solid": true
+       "solid": true,
+       "id": "basement-vestibule"
       },
       {
        "kind": "box",
@@ -1412,10 +1463,11 @@
         1.56
        ],
        "y": [
-        0.6,
-        2.75
+        -0.85,
+        1.3
        ],
-       "mat": "doorGlass"
+       "mat": "doorGlass",
+       "id": "basement-door"
       },
       {
        "kind": "box",
@@ -1429,10 +1481,11 @@
         1.6
        ],
        "y": [
-        2.75,
-        2.83
+        1.3,
+        1.38
        ],
-       "mat": "frame"
+       "mat": "frame",
+       "id": "original-51"
       },
       {
        "kind": "box",
@@ -1446,10 +1499,11 @@
         2.35
        ],
        "y": [
-        2.9,
-        3.02
+        1.52,
+        1.64
        ],
-       "mat": "fascia"
+       "mat": "fascia",
+       "id": "original-52"
       },
       {
        "kind": "pane",
@@ -1459,13 +1513,14 @@
         22.95
        ],
        "y": [
-        3.2,
-        3.75
+        2.0,
+        3.55
        ],
        "d": 1.5,
        "glass": "glass",
        "frame": "frame",
-       "divisions": 1
+       "divisions": 1,
+       "id": "original-53"
       },
       {
        "kind": "box",
@@ -1475,23 +1530,24 @@
         24.8
        ],
        "d": [
-        1.5,
-        3.6
+        4.9,
+        6.2
        ],
        "y": [
         -0.8,
         0.6
        ],
        "mat": "granite",
-       "walk": true
+       "walk": true,
+       "id": "basement-outer-landing"
       },
       {
        "kind": "stairs",
        "edge": 2,
        "axis": "d",
        "run": [
-        4.8,
-        3.6
+        7.4,
+        6.2
        ],
        "across": [
         21.0,
@@ -1499,7 +1555,8 @@
        ],
        "top": 0.6,
        "steps": 4,
-       "mat": "granite"
+       "mat": "granite",
+       "id": "basement-outer-stairs"
       },
       {
        "kind": "box",
@@ -1510,14 +1567,15 @@
        ],
        "d": [
         1.5,
-        4.9
+        7.5
        ],
        "y": [
-        -0.8,
+        -1.2,
         0.95
        ],
        "mat": "graniteRed",
-       "solid": true
+       "solid": true,
+       "id": "original-56"
       },
       {
        "kind": "box",
@@ -1528,14 +1586,15 @@
        ],
        "d": [
         1.5,
-        4.9
+        7.5
        ],
        "y": [
-        -0.8,
+        -1.2,
         0.95
        ],
        "mat": "graniteRed",
-       "solid": true
+       "solid": true,
+       "id": "original-57"
       },
       {
        "kind": "box",
@@ -1546,13 +1605,14 @@
        ],
        "d": [
         1.5,
-        4.95
+        7.55
        ],
        "y": [
         0.95,
         1.0
        ],
-       "mat": "granite"
+       "mat": "granite",
+       "id": "original-58"
       },
       {
        "kind": "box",
@@ -1563,13 +1623,14 @@
        ],
        "d": [
         1.5,
-        4.95
+        7.55
        ],
        "y": [
         0.95,
         1.0
        ],
-       "mat": "granite"
+       "mat": "granite",
+       "id": "original-59"
       },
       {
        "kind": "band",
@@ -1630,7 +1691,8 @@
          ],
          "mat": "siding"
         }
-       ]
+       ],
+       "id": "original-60"
       },
       {
        "kind": "band",
@@ -1670,7 +1732,8 @@
          ],
          "mat": "brickBank"
         }
-       ]
+       ],
+       "id": "original-61"
       },
       {
        "kind": "box",
@@ -1687,7 +1750,8 @@
         -0.8,
         3.97
        ],
-       "mat": "brickBank"
+       "mat": "brickBank",
+       "id": "original-62"
       },
       {
        "kind": "box",
@@ -1704,7 +1768,8 @@
         -0.8,
         3.97
        ],
-       "mat": "brickBank"
+       "mat": "brickBank",
+       "id": "original-63"
       },
       {
        "kind": "box",
@@ -1721,7 +1786,8 @@
         2.75,
         3.97
        ],
-       "mat": "brickBank"
+       "mat": "brickBank",
+       "id": "original-64"
       },
       {
        "kind": "box",
@@ -1735,114 +1801,11 @@
         0.1
        ],
        "y": [
-        0.6,
-        2.75
+        1.55,
+        3.7
        ],
-       "mat": "doorGlass"
-      },
-      {
-       "kind": "box",
-       "edge": 1,
-       "s": [
-        6.6,
-        10.4
-       ],
-       "d": [
-        0,
-        1.8
-       ],
-       "y": [
-        -0.8,
-        0.6
-       ],
-       "mat": "concrete",
-       "walk": true
-      },
-      {
-       "kind": "stairs",
-       "edge": 1,
-       "axis": "d",
-       "run": [
-        3.0,
-        1.8
-       ],
-       "across": [
-        6.6,
-        10.4
-       ],
-       "top": 0.6,
-       "steps": 4,
-       "mat": "concrete"
-      },
-      {
-       "kind": "box",
-       "edge": 1,
-       "s": [
-        6.2,
-        6.6
-       ],
-       "d": [
-        0.16,
-        3.1
-       ],
-       "y": [
-        -0.8,
-        1.05
-       ],
-       "mat": "brickBank",
-       "solid": true
-      },
-      {
-       "kind": "box",
-       "edge": 1,
-       "s": [
-        10.4,
-        10.8
-       ],
-       "d": [
-        0.16,
-        3.1
-       ],
-       "y": [
-        -0.8,
-        1.05
-       ],
-       "mat": "brickBank",
-       "solid": true
-      },
-      {
-       "kind": "box",
-       "edge": 1,
-       "s": [
-        6.15,
-        6.65
-       ],
-       "d": [
-        0.16,
-        3.15
-       ],
-       "y": [
-        1.05,
-        1.1
-       ],
-       "mat": "cap"
-      },
-      {
-       "kind": "box",
-       "edge": 1,
-       "s": [
-        10.35,
-        10.85
-       ],
-       "d": [
-        0.16,
-        3.15
-       ],
-       "y": [
-        1.05,
-        1.1
-       ],
-       "mat": "cap"
+       "mat": "doorGlass",
+       "id": "original-65"
       },
       {
        "kind": "box",
@@ -1859,7 +1822,8 @@
         2.95,
         3.55
        ],
-       "mat": "bankSign"
+       "mat": "bankSign",
+       "id": "original-72"
       },
       {
        "kind": "box",
@@ -1876,7 +1840,8 @@
         -1.3,
         3.97
        ],
-       "mat": "brickBank"
+       "mat": "brickBank",
+       "id": "original-73"
       },
       {
        "kind": "box",
@@ -1893,7 +1858,8 @@
         -1.3,
         3.97
        ],
-       "mat": "brickBank"
+       "mat": "brickBank",
+       "id": "original-74"
       },
       {
        "kind": "box",
@@ -1910,7 +1876,8 @@
         -0.8,
         1.0
        ],
-       "mat": "brick"
+       "mat": "brick",
+       "id": "original-75"
       },
       {
        "kind": "box",
@@ -1927,7 +1894,8 @@
         1.0,
         3.97
        ],
-       "mat": "siding"
+       "mat": "siding",
+       "id": "original-76"
       },
       {
        "kind": "box",
@@ -1944,7 +1912,8 @@
         -0.8,
         1.0
        ],
-       "mat": "brick"
+       "mat": "brick",
+       "id": "original-77"
       },
       {
        "kind": "box",
@@ -1961,7 +1930,8 @@
         1.0,
         3.97
        ],
-       "mat": "siding"
+       "mat": "siding",
+       "id": "original-78"
       },
       {
        "kind": "box",
@@ -1978,7 +1948,8 @@
         -0.8,
         1.0
        ],
-       "mat": "brick"
+       "mat": "brick",
+       "id": "original-79"
       },
       {
        "kind": "box",
@@ -1995,7 +1966,385 @@
         1.0,
         3.97
        ],
-       "mat": "siding"
+       "mat": "siding",
+       "id": "original-80"
+      },
+      {
+       "id": "basement-descent",
+       "kind": "stairs",
+       "edge": 2,
+       "axis": "d",
+       "run": [
+        4.9,
+        2.1
+       ],
+       "across": [
+        21.0,
+        24.2
+       ],
+       "bottom": 0.6,
+       "top": -0.85,
+       "steps": 10,
+       "mat": "granite"
+      },
+      {
+       "id": "basement-bottom-landing",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        21.0,
+        24.2
+       ],
+       "d": [
+        1.5,
+        2.1
+       ],
+       "y": [
+        -1.2,
+        -0.85
+       ],
+       "mat": "granite",
+       "walk": true
+      },
+      {
+       "id": "basement-handhold",
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         24.12,
+         4.9,
+         0.6
+        ],
+        [
+         24.12,
+         2.1,
+         -0.85
+        ]
+       ],
+       "mat": "metal",
+       "heights": [
+        0.9
+       ],
+       "post": 1.0
+      },
+      {
+       "id": "boulevard-return-upper",
+       "kind": "ramp",
+       "edge": 2,
+       "axis": "d",
+       "run": [
+        2.0,
+        9.8
+       ],
+       "across": [
+        7.3,
+        8.5
+       ],
+       "top": 1.55,
+       "bottom": 0.8,
+       "mat": "grating",
+       "rail": {
+        "mat": "metal",
+        "heights": [
+         0.5,
+         0.9
+        ],
+        "post": 1.3
+       }
+      },
+      {
+       "id": "boulevard-return-turn",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        5.9,
+        8.5
+       ],
+       "d": [
+        9.8,
+        11.3
+       ],
+       "y": [
+        0.66,
+        0.8
+       ],
+       "mat": "grating",
+       "walk": true
+      },
+      {
+       "id": "boulevard-return-lower",
+       "kind": "ramp",
+       "edge": 2,
+       "axis": "d",
+       "run": [
+        9.8,
+        2.0
+       ],
+       "across": [
+        5.9,
+        7.1
+       ],
+       "top": 0.8,
+       "mat": "grating",
+       "rail": {
+        "mat": "metal",
+        "heights": [
+         0.5,
+         0.9
+        ],
+        "post": 1.3
+       }
+      },
+      {
+       "id": "boulevard-return-link",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        7.3,
+        9.5
+       ],
+       "d": [
+        0.2,
+        2.0
+       ],
+       "y": [
+        1.4,
+        1.55
+       ],
+       "mat": "grating",
+       "walk": true
+      },
+      {
+       "id": "south-car-ramp",
+       "kind": "ramp",
+       "edge": 1,
+       "axis": "s",
+       "run": [
+        4.8,
+        -13.0
+       ],
+       "across": [
+        5.2,
+        10.2
+       ],
+       "top": 1.55,
+       "filled": true,
+       "mat": "drive",
+       "rail": {
+        "mat": "metal",
+        "heights": [
+         0.45,
+         0.95
+        ],
+        "post": 2
+       }
+      },
+      {
+       "id": "south-car-turn",
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        4.8,
+        12.25
+       ],
+       "d": [
+        0,
+        10.2
+       ],
+       "y": [
+        -0.9,
+        1.55
+       ],
+       "mat": "drive",
+       "walk": true
+      },
+      {
+       "id": "south-turn-east-parapet",
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        12.25,
+        12.65
+       ],
+       "d": [
+        0.2,
+        10.6
+       ],
+       "y": [
+        -0.9,
+        2.25
+       ],
+       "mat": "brickBank",
+       "solid": true
+      },
+      {
+       "id": "south-turn-outer-parapet",
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        4.8,
+        12.65
+       ],
+       "d": [
+        10.2,
+        10.6
+       ],
+       "y": [
+        -0.9,
+        2.25
+       ],
+       "mat": "brickBank",
+       "solid": true
+      },
+      {
+       "id": "south-service-door",
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        7.0,
+        10.6
+       ],
+       "d": [
+        0.17,
+        0.23
+       ],
+       "y": [
+        1.55,
+        3.72
+       ],
+       "mat": "door"
+      },
+      {
+       "id": "south-service-door-joint",
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        8.77,
+        8.83
+       ],
+       "d": [
+        0.23,
+        0.26
+       ],
+       "y": [
+        1.55,
+        3.72
+       ],
+       "mat": "metal"
+      },
+      {
+       "id": "north-stair-turn",
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        11.87,
+        14.5
+       ],
+       "d": [
+        0.35,
+        2.75
+       ],
+       "y": [
+        -0.25,
+        0.05
+       ],
+       "mat": "concrete",
+       "walk": true
+      },
+      {
+       "id": "north-upper-stairs",
+       "kind": "stairs",
+       "edge": 5,
+       "axis": "s",
+       "run": [
+        11.87,
+        8.87
+       ],
+       "across": [
+        0.35,
+        2.75
+       ],
+       "bottom": 0.05,
+       "top": 1.55,
+       "steps": 10,
+       "mat": "concrete"
+      },
+      {
+       "id": "north-upper-landing",
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        5.8,
+        8.87
+       ],
+       "d": [
+        0,
+        2.75
+       ],
+       "y": [
+        -0.25,
+        1.55
+       ],
+       "mat": "concrete",
+       "walk": true
+      },
+      {
+       "id": "north-upper-door",
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        6.5,
+        8.1
+       ],
+       "d": [
+        0.15,
+        0.22
+       ],
+       "y": [
+        1.55,
+        3.7
+       ],
+       "mat": "doorGlass"
+      },
+      {
+       "id": "north-stair-rail",
+       "kind": "rail",
+       "edge": 5,
+       "points": [
+        [
+         14.5,
+         2.75,
+         0.05
+        ],
+        [
+         11.87,
+         2.75,
+         0.05
+        ],
+        [
+         8.87,
+         2.75,
+         1.55
+        ],
+        [
+         5.8,
+         2.75,
+         1.55
+        ],
+        [
+         5.8,
+         0.15,
+         1.55
+        ]
+       ],
+       "mat": "metal",
+       "heights": [
+        0.5,
+        0.95
+       ],
+       "post": 1.0,
+       "solid": true
       }
      ],
      "walls": [
@@ -2068,9 +2417,10 @@
      "sirenevy15-panoramas-2025",
      "sirenevy15-site-geometry-2026",
      "pastvu-1315688",
-     "pastvu-1570524"
+     "pastvu-1570524",
+     "sirenevy15-access-review-2026"
     ],
-    "note": "Authored house/yard model of Сиреневый бульвар 15 from the owner's ten 2025 panorama frames (west residential porch with round-opening wing wall, 9 steps, pram channels and side metal ramp; north-west forecourt and stair between brick walls; walled drive along the south end; granite porch with red cheek walls and the former post-office stair/canopy on the boulevard side; bank entrance on the south end). Geometry is identical in 1985/2005/2025 by owner request; only palettes differ. 2025 palette follows the photos; 1985 and 2005 palettes are inferences (Pastvu 1985–86 and 2000 views of the east post-office stair: light ribbed aluminium soffit, concrete steps, light metal rails, white siding) and are NOT verified finishes for the other parts. All metric sizes, step counts, hole size/position and the north-west stair top are estimates from perspective, not a survey."
+    "note": "2026-12-08 correction: raised boulevard main porch (~1.55m), separate sunken right-hand basement door, two-run accessible ramp, south5m vehicle ascent and north stair to the upper service tier. Current panoramas inspected first; concealed upper connections and metric dimensions inferred with owner testimony. Same geometry in every era is an owner presentation convention, not a historic completion claim."
    }
   }
  },
@@ -2393,7 +2743,7 @@
     "sirenevy15-panoramas-2025",
     "sirenevy15-site-geometry-2026"
    ],
-   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred."
+   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred. Corrected basement approach; raised outer landing then descending inner stair (2026-12-08)."
   },
   {
    "id": "sirenevy15-east-granite-approach-2005",
@@ -2425,7 +2775,7 @@
     "sirenevy15-panoramas-2025",
     "sirenevy15-site-geometry-2026"
    ],
-   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred."
+   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred. Corrected basement approach; raised outer landing then descending inner stair (2026-12-08)."
   },
   {
    "id": "sirenevy15-east-granite-approach-2025",
@@ -2457,7 +2807,7 @@
     "sirenevy15-panoramas-2025",
     "sirenevy15-site-geometry-2026"
    ],
-   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred."
+   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred. Corrected basement approach; raised outer landing then descending inner stair (2026-12-08)."
   },
   {
    "id": "sirenevy15-bank-approach-1985",

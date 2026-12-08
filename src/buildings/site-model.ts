@@ -19,17 +19,17 @@ export interface SiteFinish {finish:SiteFinishKind;color:string;tile?:number}
 type Range=[number,number];
 /** All parts use the frame of footprint edge `edge`: s runs from point edge to
  * point edge+1 in metres, d is outward from the wall. */
-export type SitePart=
+export type SitePart=(
  |{kind:'box';edge:number;s:Range;d:Range;y:Range;mat:string;onGround?:boolean;walk?:boolean;solid?:boolean}
- |{kind:'stairs';edge:number;axis:'s'|'d';run:Range;across:Range;top:number|'ground';steps:number;mat:string}
- |{kind:'ramp';edge:number;axis:'s'|'d';run:Range;across:Range;top:number;mat:string;rail?:{mat:string;heights:number[];post:number}}
+ |{kind:'stairs';edge:number;axis:'s'|'d';run:Range;across:Range;top:number|'ground';bottom?:number;steps:number;mat:string}
+ |{kind:'ramp';edge:number;axis:'s'|'d';run:Range;across:Range;top:number;bottom?:number;filled?:boolean;mat:string;rail?:{mat:string;heights:number[];post:number}}
  |{kind:'rail';edge:number;points:[number,number,SiteY][];mat:string;heights:number[];post:number;solid?:boolean}
  |{kind:'beam';edge:number;from:[number,number,SiteY];to:[number,number,SiteY];w:number;h:number;mat:string}
  |{kind:'hole-wall';edge:number;at:number;thickness:number;d:Range;y:Range;hole:{d:number;y:number;r:number};mat:string;trim?:string}
  |{kind:'band';edge:number;s:Range;count:number;frame:string;grille?:string;pier:{mat:string;width:number};
    tiers:{y:Range;glass:string;grille?:boolean;mullions?:number}[];bands:{y:Range;mat:string}[]}
  |{kind:'pane';edge:number;s:Range;y:Range;d:number;glass:string;frame:string;divisions?:number}
- |{kind:'column';edge:number;s:number;d:number;top:number;r:number;mat:string};
+ |{kind:'column';edge:number;s:number;d:number;top:number;r:number;mat:string}) & {id?:string};
 export interface SiteWall {id:string;points:Point[];height:number;thickness:number;piers?:boolean}
 export interface SiteModel {
   basis:string;
@@ -91,7 +91,7 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
       const axis=sub(c,a),side=norm(cross([0,1,0],norm(axis))),up=norm(cross(norm(axis),side));
       solid(mat,[a[0]-side[0]*w/2-up[0]*h/2,a[1]-side[1]*w/2-up[1]*h/2,a[2]-side[2]*w/2-up[2]*h/2],scale(side,w),scale(up,h),axis);
     };
-    const id=b.id+'-site-'+index;
+    const id=b.id+'-site-'+(part.id??index);
     if(part.kind==='box'){
       const sm=(part.s[0]+part.s[1])/2,dm=(part.d[0]+part.d[1])/2,y0=part.onGround?yOf(sm,dm,{ground:part.y[0]}):base+part.y[0],y1=part.onGround?yOf(sm,dm,{ground:part.y[1]}):base+part.y[1];
       box(part.mat,part.s,part.d,y0,y1);
@@ -100,7 +100,7 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
     }else if(part.kind==='stairs'){
       const [r0,r1]=part.run,dir=Math.sign(r1-r0);
       const mid=(part.across[0]+part.across[1])/2,[bs,bd]=part.axis==='d'?[mid,r0+dir*-.15]:[r0-dir*.15,mid];
-      const hb=terrainHeight(...f.xz(bs,bd));
+      const hb=part.bottom===undefined?terrainHeight(...f.xz(bs,bd)):base+part.bottom;
       const [ts,td]=part.axis==='d'?[mid,r1+dir*.4]:[r1+dir*.4,mid],ht=part.top==='ground'?terrainHeight(...f.xz(ts,td)):base+part.top;
       const tread=Math.abs(r1-r0)/part.steps,rise=(ht-hb)/part.steps;
       for(let k=0;k<part.steps;k++){
@@ -112,8 +112,14 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
     }else if(part.kind==='ramp'){
       const [r0,r1]=part.run,mid=(part.across[0]+part.across[1])/2,w=Math.abs(part.across[1]-part.across[0]);
       const P=(r:number,c:number):[number,number]=>part.axis==='s'?[r,c]:[c,r];
-      const ht=base+part.top,hb=terrainHeight(...f.xz(...P(r1+Math.sign(r1-r0)*.3,mid)));
-      const A=at(...P(r0,mid),ht-.05),C=at(...P(r1,mid),hb-.05);beam(part.mat,A,C,w,.1);
+      const ht=base+part.top,hb=part.bottom===undefined?terrainHeight(...f.xz(...P(r1+Math.sign(r1-r0)*.3,mid))):base+part.bottom;
+      if(part.filled){
+        // Solid wedge: the rendered top and walk surface use identical vertices.
+        const a=at(...P(r0,part.across[0]),ht),b=at(...P(r0,part.across[1]),ht),c=at(...P(r1,part.across[0]),hb),d=at(...P(r1,part.across[1]),hb),low=Math.min(ht,hb)-.35;
+        let normal=norm(cross(sub(c,a),sub(b,a)));if(normal[1]<0)normal=scale(normal,-1);
+        quad(part.mat,[a,b,d,c],normal,[0,0,w,0,w,Math.abs(r1-r0),0,Math.abs(r1-r0)]);
+        for(const [u,v] of [[a,b],[b,d],[d,c],[c,a]])quad(part.mat,[[u[0],low,u[2]],[v[0],low,v[2]],v,u],norm(cross(sub(v,u),[0,1,0])),[0,0,len(sub(v,u)),0,len(sub(v,u)),Math.max(ht,hb)-low,0,Math.max(ht,hb)-low]);
+      }else{const A=at(...P(r0,mid),ht-.05),C=at(...P(r1,mid),hb-.05);beam(part.mat,A,C,w,.1);}
       const [s0,d0]=P(r0,part.across[0]),[s1,d1]=P(r0,part.across[1]),[s2,d2]=P(r1,part.across[0]),[s3,d3]=P(r1,part.across[1]);
       surfaces.push(strip([f.xz(s0,d0),f.xz(s1,d1),f.xz(s2,d2),f.xz(s3,d3)],[ht,ht,hb,hb]));
       const runLen=Math.abs(r1-r0);
@@ -237,8 +243,8 @@ function finishMaterial(scene:Scene,name:string,f:SiteFinish){
 }
 
 /** Same geometry in every present era; only the era palette changes materials. */
-export function renderSiteModel(scene:Scene,b:Building,year:Year,meshes:Mesh[]){
-  const model=siteModelOf(b),geometry=siteGeometry(b);if(!model||!geometry)return;
+export function renderSiteModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],prepared?:SiteGeometry){
+  const model=siteModelOf(b),geometry=prepared??siteGeometry(b);if(!model||!geometry)return;
   const palette=sitePalette(model,year),fallback=model.palettes['2025'];
   for(const [key,g] of geometry.buffers){
     const finish=palette[key]??fallback[key];if(!finish)throw new Error(`Site palette lacks ${key} for ${b.id} ${year}`);

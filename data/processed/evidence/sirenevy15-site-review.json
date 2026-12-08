@@ -1,26 +1,91 @@
 {
   "id": "osm-relation-9604729",
   "address": "Сиреневый бульвар, 15",
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-08",
   "runtime": "siteModel (data/overrides/sirenevy15-site.json, src/buildings/site-model.ts)",
   "convention": "Owner request 2026-12-07: identical house/yard geometry in 1985/2005/2025, era-specific finishes only. Presentation convention, not evidence of historical presence of porches, ramp, drive or paving.",
   "sources": [
-    {"id": "sirenevy15-panoramas-2025", "frames": 10, "displayedYear": 2025, "reopenedPoints": ["37.295378,55.471256", "37.296169,55.471252"],
-     "observations": [
-       "West residential porch: brick wing wall with a round opening north of the door, brick pier, deep canopy with dark ribbed soffit and grey siding fascia, grey double door with clerestory strip, ~8–9 steps with pram channels, metal ramp descending south along the facade, small brick projection with a window, waste bins.",
-       "North-west: paved forecourt at court level in front of a blank brick wall; stair between brick walls rising north to the strip by the north end.",
-       "South end: drive rising east between two brick retaining walls with concrete copings; red-brown brick ground storey; blue bank signage on south and east faces; bank door hidden by shrubs.",
-       "Boulevard side: granite steps with red granite cheek walls and a projecting brick vestibule; a second stair with railings partly visible further south; grey pavers with red border.",
-       "Ground storey: two glazing tiers (grilled lower, blinds upper), siding bands, dark patterned frieze below the first loggias."
-     ],
-     "occlusion": "East and north facades largely hidden by trees; some points snap to the same capture positions."},
-    {"id": "pastvu-1315688", "date": "1985-1986", "use": "East post-office stair/canopy layout and early finishes (light ribbed soffit, concrete steps, light handrails, white siding). Not redistributed."},
-    {"id": "pastvu-1570524", "date": "2000", "use": "Same east stair around 2000; signage not reproduced. Not redistributed."}
+    {
+      "id": "sirenevy15-panoramas-2025",
+      "frames": 10,
+      "displayedYear": 2025,
+      "reopenedPoints": [
+        "37.295378,55.471256",
+        "37.296169,55.471252"
+      ],
+      "observations": [
+        "West residential porch: brick wing wall with a round opening north of the door, brick pier, deep canopy with dark ribbed soffit and grey siding fascia, grey double door with clerestory strip, ~8–9 steps with pram channels, metal ramp descending south along the facade, small brick projection with a window, waste bins.",
+        "North-west: paved forecourt at court level in front of a blank brick wall; stair between brick walls rising north to the strip by the north end.",
+        "South end: drive rising east between two brick retaining walls with concrete copings; red-brown brick ground storey; blue bank signage on south and east faces; bank door hidden by shrubs.",
+        "Boulevard side: granite steps with red granite cheek walls and a projecting brick vestibule; a second stair with railings partly visible further south; grey pavers with red border.",
+        "Ground storey: two glazing tiers (grilled lower, blinds upper), siding bands, dark patterned frieze below the first loggias."
+      ],
+      "occlusion": "East and north facades largely hidden by trees; some points snap to the same capture positions."
+    },
+    {
+      "id": "pastvu-1315688",
+      "date": "1985-1986",
+      "use": "East post-office stair/canopy layout and early finishes (light ribbed soffit, concrete steps, light handrails, white siding). Not redistributed."
+    },
+    {
+      "id": "pastvu-1570524",
+      "date": "2000",
+      "use": "Same east stair around 2000; signage not reproduced. Not redistributed."
+    }
   ],
   "inferred": [
     "All metric sizes, step counts, hole size/position, canopy depth, porch positions on the east facade, bank porch, NW stair top and walled-drive alignment.",
     "West court lowered 0.65–0.85 m and plinth reduced to 0.60 m from step counts; FABDEM cannot resolve it.",
     "1985 and 2005 palettes except the east post-office stair (Pastvu-supported)."
   ],
-  "verifiedClaims": []
+  "verifiedClaims": [],
+  "accessLevelReview": {
+    "date": "2026-12-08",
+    "supersedes": "2026-12-07 east porch/bank/NW upper-access geometry; previous observations retained below",
+    "evidence": [
+      "sirenevy15-access-review-2026",
+      "owner-era-ground-grove-2026"
+    ],
+    "views": [
+      {
+        "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=270.000000%2C0.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296095%2C55.471485&panorama%5Bspan%5D=95.136766%2C60.000000&z=14",
+        "displayedYear": 2025,
+        "observation": "2025: substantial stair, high entrance and switchback handrails visible through foliage.",
+        "license": "Yandex reference viewing only; no pixels distributed"
+      },
+      {
+        "url": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=260.000000%2C0.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296023%2C55.471719&panorama%5Bspan%5D=95.136766%2C60.000000&z=14",
+        "displayedYear": 2025,
+        "observation": "2025: low right-side door, upper narrow window, short outer stair, red cheek walls and inner descending approach.",
+        "license": "Yandex reference viewing only; no pixels distributed"
+      },
+      {
+        "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=115.000000%2C0.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295274%2C55.471698&panorama%5Bspan%5D=95.136766%2C60.000000&z=14",
+        "displayedYear": 2025,
+        "observation": "2025: residential round-wall porch, forecourt and first north-west stair flight; upper continuation obscured.",
+        "license": "Yandex reference viewing only; no pixels distributed"
+      },
+      {
+        "url": "https://yandex.kz/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=65.000000%2C3.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295380%2C55.471335&panorama%5Bspan%5D=95.136766%2C60.000000&z=14",
+        "displayedYear": 2025,
+        "observation": "2025: west/south ground tier, small low door and waste bins.",
+        "license": "Yandex reference viewing only; no pixels distributed"
+      }
+    ],
+    "modelLevelsMetres": {
+      "westPorch": 0.6,
+      "mainBoulevardPorch": 1.55,
+      "basementOuterLanding": 0.6,
+      "basementDoor": -0.85,
+      "northUpperLanding": 1.55,
+      "southVehicleLanding": 1.55
+    },
+    "datum": "Relative to shared building base; the upper service tier is the owner-described second level within the existing tall ground storey, not a measured floor elevation. Tower storey heights unchanged.",
+    "limits": [
+      "Main entrance partly obscured by trees; dimensions and number of risers estimated.",
+      "South vehicle upper connection and north upper flight not fully visible: form from owner testimony, metrics and joining geometry inferred.",
+      "Shared1985/2005 geometry is an explicit presentation convention, not dated confirmation.",
+      "Existing Pastvu references retained from prior review, not newly inspected this pass."
+    ]
+  }
 }

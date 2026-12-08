@@ -26,12 +26,12 @@ import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt} from '../buildings/construction';
 import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
 import { towerColliders,towerDetailAt } from '../buildings/tower';
-import { renderSiteModel } from '../buildings/site-model';
+import { renderSiteModel,siteGeometry } from '../buildings/site-model';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
-import {resolveSurfaces,type SurfaceLayer} from '../environment/surface-layout';
+import {resolveSurfaces,SurfaceMask,type SurfaceLayer} from '../environment/surface-layout';
 import {streetGround} from '../environment/street-ground';
 import {GroundIndex} from '../environment/ground-index';
 import {parkingAt,parkingGround,parkingMarkings} from '../environment/parking';
@@ -110,6 +110,10 @@ export class World {
     // Evidenced local earthworks (e.g. walled drive cuts) must exist before any
     // terrain-following geometry or grounding is generated for this period.
     installTerrainCuts(terrainCutsAt(this.data,year));
+    this.buildings=buildingModelsAt(this.data,year);
+    const sites=new Map(this.buildings.filter(b=>stageAt(b,year)!=='construction'&&b.siteModel).map(b=>[b.id,siteGeometry(b)!]));
+    const siteMask=new SurfaceMask();
+    for(const site of sites.values())for(const surface of site.surfaces)siteMask.add(surface);
     const layers:SurfaceLayer<StandardMaterial>[]=[];
     const layer=(id:string,quads:GroundStrip[],material:StandardMaterial,priority:number,solid=false)=>layers.push({id,quads,material,priority,solid});
     const roadGroups=new Map<StandardMaterial,Mesh[]>();
@@ -136,7 +140,10 @@ export class World {
     this.groundTimings={prepareMs:performance.now()-groundStart};
     yield {value:.16,message:'Соединяем дороги и тротуары…'};
     const resolveStart=performance.now();
-    const resolved=resolveSurfaces(layers);
+    // House stairs, ramps and basement wells own their footprint. Remove the
+    // ordinary paving/soil beneath them, including surfaces above a sunken stair.
+    const resolved=resolveSurfaces(layers.map(l=>({...l,quads:l.quads.flatMap(q=>siteMask.cut(q))})));
+    for(const site of sites.values())for(const surface of site.surfaces)resolved.mask.add(surface);
     this.groundTimings.resolveMs=performance.now()-resolveStart;
     yield {value:.34,message:'Создаём рельеф…'};
     const terrainStart=performance.now();
@@ -152,7 +159,6 @@ export class World {
     }
     this.groundTimings.meshMs=performance.now()-meshStart;
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
-    this.buildings=buildingModelsAt(this.data,year);
     const modelYear=BUILDING_MODEL_YEAR;
     let built=0;
     yield {value:.67,message:'Строим дома…'};
@@ -192,7 +198,7 @@ export class World {
         if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,modelYear).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
       if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,modelYear));
       // Authored house/yard: shared geometry, finishes from the displayed year.
-      const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes):undefined;
+      const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes,sites.get(b.id)):undefined;
       if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
       if(++built%24===0)yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};
     }
@@ -208,7 +214,7 @@ export class World {
     }
     this.groundIndex=new GroundIndex(this.surfaces);
     yield {value:.84,message:'Добавляем деревья и сады…'};
-    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z));
+    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z),[...sites.values()].flatMap(s=>s.surfaces));
     this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
     yield {value:.94,message:'Расставляем фонари и автомобили…'};
     streetFurniture(this.data,year,batches,mats,this.collision,!this.vehicleAssets,(x,z)=>this.groundAt(x,z));
