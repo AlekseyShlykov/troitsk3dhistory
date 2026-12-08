@@ -26,7 +26,7 @@ describe('2026-12-08 panorama building audit',()=>{
    expect(present,id).toContain(id);
    const b=get(id);
    if(patch.presencePeriods[0].evidence.includes('owner-2005-low-rise-2026'))expect(b.floors.value,id).toBeLessThanOrEqual(3);
-   expect(stageAt(b,1985),id).toBe('absent');
+   if(!b.presencePeriods?.some(p=>p.year===1985))expect(stageAt(b,1985),id).toBe('absent');
   }
   // 2010 woodland/construction on the site keeps these out of 2005.
   for(const id of ['osm-way-503207700','osm-way-1067987564','osm-way-602891292','osm-way-696951549','osm-way-503207701'])expect(present).not.toContain(id);

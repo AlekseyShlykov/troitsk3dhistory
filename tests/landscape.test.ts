@@ -56,7 +56,8 @@ describe('positive period-specific landscape evidence',()=>{
       for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);
       expect(data.buildings.some(b=>inPolygon(tree.position,b.footprint)),tree.id).toBe(false);
     }
-    expect(snapshot(data,1985).some(b=>b.id.startsWith('reference-'))).toBe(false);
+    // TP 502 is shown in every era by owner statement; other manual references stay out of 1985.
+    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')).map(b=>b.id)).toEqual(['reference-tp-502']);
     // 2005: pavilion seen in a 2010 panorama, ventilation structure by the owner's low-rise rule.
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;

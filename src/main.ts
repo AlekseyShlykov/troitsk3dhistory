@@ -30,6 +30,7 @@ import { Input } from './player/input';
 import { OrbitCamera } from './camera/orbit';
 import { MapView } from './minimap/map';
 import { Ambience } from './audio/ambience';
+import { Radio } from './audio/radio';
 import { localToGeo, terrainHeight } from './world/math';
 import { installElevation, absoluteHeight } from './world/elevation';
 import { loadSettings, saveSettings } from './ui/settings';
@@ -91,7 +92,7 @@ async function start() {
   await loading.stage(92,'Готовим персонажа…');
   const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
-  const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience();
+  const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience(),radio=new Radio(import.meta.env.BASE_URL+'audio/radio/',text=>toast(text));
   const comments=new CommentsPanel($('#place-comments'));
   const photos=new PhotoPanel($<HTMLDialogElement>('#photo-dialog'));
   // Soft contact shadow anchors the character even when hardware shadow quality is low.
@@ -111,7 +112,7 @@ async function start() {
     if(!localShadows||lastShadowMeshes!==world.meshes||lastShadowQuality!==settings.quality){localShadows=new LocalShadows(shadow,sun,world.shadowMeshes(),playerMeshes,settings.quality==='high');lastShadowMeshes=world.meshes;lastShadowQuality=settings.quality;}localShadows.update(player.root.position);
     sun.setEnabled(true);
     scene.shadowsEnabled=settings.shadows;scene.fogEnd=settings.renderDistance*.95;scene.fogStart=Math.min(150,scene.fogEnd*.4);
-    ambience.volume(settings.volume);
+    ambience.volume(settings.volume);radio.volume(settings.volume);
   }
   configure();
   function setResearch() {
@@ -163,7 +164,7 @@ async function start() {
     }
     if(dialogs.some(d=>d.open))return;
     if(code==='Digit1')void changeYear(1985);if(code==='Digit2')void changeYear(2005);if(code==='Digit3')void changeYear(2025);
-    if(code==='KeyM')toggleMap();if(code==='KeyR')setResearch();if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
+    if(code==='KeyM')toggleMap();if(code==='KeyT')setResearch();if(code==='KeyR')void radio.toggle(settings.volume);if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
     if(code==='KeyX')toggleBike();
     if(code==='KeyZ')toggleFlight();
     if(code==='KeyF')openPhoto();
@@ -180,6 +181,8 @@ async function start() {
     if(player.flight.mode==='takeoff'){
       canvas.focus();try{const request=canvas.requestPointerLock?.();if(request)void request.catch(()=>{});}catch{/* Drag/free mouse movement remains available. */}
     }
+    // Walking uses the visible cursor: release the flight's mouse capture as soon as landing starts.
+    else if(document.pointerLockElement===canvas)document.exitPointerLock?.();
     toast(player.flight.mode==='landing'?'Приземляемся…':'Полёт · WASD и мышь · Shift — ускорение · Z — приземлиться');
   }
 
@@ -258,9 +261,10 @@ async function start() {
     scene.render();
   });
   window.addEventListener('resize',()=>engine.resize());
-  window.addEventListener('pagehide',()=>{disposed=true;comments.close();ambience.dispose();});
+  window.addEventListener('pagehide',()=>{disposed=true;comments.close();ambience.dispose();radio.dispose();});
   const state=()=>({ready:!starting,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
     flying:player.flight.active,flight:{mode:player.flight.mode,blend:player.flight.blend},animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
+    radio:{on:radio.on,tracks:radio.tracks.length,current:radio.current},pointerLocked:document.pointerLockElement===canvas,
     buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),fleet:world.fleetStats,shadows:{...localShadows.stats},collision:{...world.collision.metrics},groundTimings:world.groundTimings,trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,

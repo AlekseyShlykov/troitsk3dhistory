@@ -1,0 +1,215 @@
+{
+ "note": "Owner-requested presence in every era (2026-12-08): Central 30A, TP 502, kindergartens Sirenevy 9 and 4, Oktyabrsky 6 gymnasium. Presence convention, not dated evidence.",
+ "buildings": {
+  "reference-tp-502": {
+   "id": "reference-tp-502",
+   "osmId": 0,
+   "address": "ТП №502 у хоккейной коробки (Центральная, 30А)",
+   "name": "ТП №502",
+   "footprint": [
+    [
+     92.048,
+     -162.227
+    ],
+    [
+     98.154,
+     -163.303
+    ],
+    [
+     98.952,
+     -158.773
+    ],
+    [
+     92.846,
+     -157.697
+    ]
+   ],
+   "kind": "service",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tp502-panorama-2025"
+    ]
+   },
+   "height": {
+    "value": 3.6,
+    "confidence": "inferred",
+    "evidence": [
+     "tp502-panorama-2025"
+    ],
+    "note": "One-storey white silicate-brick transformer substation with grey double doors and a shallow roof, seen in the 2025 Yandex panorama at 37.29385,55.46684. Not mapped in OSM; position (~3–5 m) and size estimated from the view."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "tp502-panorama-2025"
+    ]
+   },
+   "presence": {
+    "value": "Shown in every era by owner statement; no construction date inferred.",
+    "confidence": "inferred",
+    "evidence": [
+     "owner-presence-all-eras-2026"
+    ]
+   },
+   "states": [],
+   "tags": {
+    "name": "ТП №502",
+    "power": "substation"
+   },
+   "background": false,
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#d9d8cf",
+     "roofColor": "#8e928c",
+     "roofHeight": 0.25,
+     "utilityType": "transformer",
+     "observedFrom": 1985,
+     "observedWallColor": "#dcdbd2",
+     "observedFace": 0,
+     "doorEdge": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tp502-panorama-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    }
+   ]
+  },
+  "osm-way-44104626": {
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    }
+   ]
+  },
+  "osm-way-44104630": {
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    }
+   ]
+  },
+  "osm-way-44104644": {
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    }
+   ],
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ]
+  },
+  "osm-relation-2611805": {
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-presence-all-eras-2026"
+     ],
+     "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+    }
+   ],
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ]
+  }
+ }
+}

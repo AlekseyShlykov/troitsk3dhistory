@@ -201,6 +201,36 @@
     }
   },
   {
+    "id": "osm-way-44104626",
+    "address": "Центральная улица, 30А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "unknown",
+      "evidence": []
+    }
+  },
+  {
+    "id": "osm-way-44104630",
+    "address": "Сиреневый бульвар, 9",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "unknown",
+      "evidence": []
+    }
+  },
+  {
     "id": "osm-way-44104637",
     "address": "Октябрьский проспект, 8",
     "stage": "complete",
@@ -257,6 +287,23 @@
       "confidence": "inferred",
       "evidence": [
         "operator-passport-58747"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104644",
+    "address": "Сиреневый бульвар, 4",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
       ]
     }
   },
@@ -448,6 +495,24 @@
       "evidence": [
         "operator-passport-58768"
       ]
+    }
+  },
+  {
+    "id": "osm-relation-2611805",
+    "address": "Октябрьский проспект, 6",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "2025 school verified by map/panorama; earlier presence remains unestablished.",
+      "confidence": "inferred",
+      "evidence": [
+        "october-panorama-2025"
+      ],
+      "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
     }
   },
   {
@@ -693,6 +758,23 @@
         "yubileynaya-osm-2025"
       ],
       "note": "OSM address12/namePushkov conflicts with current Yandex address10 and 2021 municipal licensing record Shkolnaya10. Current institution tenant is not asserted; original tags preserved."
+    }
+  },
+  {
+    "id": "reference-tp-502",
+    "address": "ТП №502 у хоккейной коробки (Центральная, 30А)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Shown in every era by owner statement; no construction date inferred.",
+      "confidence": "inferred",
+      "evidence": [
+        "owner-presence-all-eras-2026"
+      ]
     }
   }
 ]

@@ -135,7 +135,8 @@ try {
   }
   check('12 repeated switches preserve stable mesh, material, texture and skeleton counts');
   await page.keyboard.press('m');check('M opens the full map',(await state()).mapExpanded);await screen('expanded-map');await page.keyboard.press('m');
-  await page.keyboard.press('r');check('R enables attribute confidence visualization',(await state()).research);await page.keyboard.press('r');
+  await page.keyboard.press('t');check('T enables attribute confidence visualization',(await state()).research);await page.keyboard.press('t');
+  await page.keyboard.press('r');await page.waitForTimeout(300);check('R toggles the radio',(await state()).radio.on===true);await page.keyboard.press('r');await page.waitForTimeout(300);check('R turns the radio off again',(await state()).radio.on===false);
   await page.keyboard.press('e');check('E opens a source-backed building inspector',await page.locator('#inspector').isVisible());await page.locator('#inspector-close').click();
   await page.locator('#audio-toggle').click();await page.waitForTimeout(200);check('Optional ambience can be enabled',await page.locator('#audio-toggle').getAttribute('aria-pressed')==='true');await page.locator('#audio-toggle').click();
   await page.locator('#settings-toggle').click();await page.locator('[name="quality"]').selectOption('low');await page.locator('[name="shadows"]').uncheck();await page.locator('#settings-dialog [data-close]').click();

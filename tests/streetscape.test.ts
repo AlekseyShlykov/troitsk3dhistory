@@ -46,7 +46,8 @@ describe('observed roads, sidewalks and raised edges',()=>{
  it('retains the school multipolygon, low shops and evidence-limited end walls',()=>{
   const school=data.buildings.find(b=>b.id==='osm-relation-2611805')!;
   expect(school.address).toBe('Октябрьский проспект, 6');expect(school.footprint.length).toBeGreaterThan(30);expect(school.floors.value).toBe(3);
-  expect(snapshot(data,1985).some(b=>b.id===school.id)).toBe(false);expect(snapshot(data,2025).some(b=>b.id===school.id)).toBe(true);
+  // Owner statement 2026-12-08: the Oktyabrsky 6 gymnasium is shown in every era.
+  for(const y of [1985,2005,2025] as const)expect(snapshot(data,y).some(b=>b.id===school.id)).toBe(true);
   for(const id of ['osm-way-137804988','osm-way-1223026889'])expect(data.buildings.find(b=>b.id===id)!.floors.value).toBe(1);
   for(const id of ['osm-way-44104622','osm-way-44104623']){
    const end=data.buildings.find(b=>b.id===id)!.wallFinishes!.value.find(f=>f.edges.includes(3))!;

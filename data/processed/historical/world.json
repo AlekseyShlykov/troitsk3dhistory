@@ -8576,12 +8576,20 @@
       },
       "presencePeriods": [
         {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        },
+        {
           "year": 2005,
           "confidence": "inferred",
           "evidence": [
-            "owner-2005-low-rise-2026"
+            "owner-presence-all-eras-2026"
           ],
-          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
         }
       ]
     },
@@ -9889,12 +9897,20 @@
       "background": false,
       "presencePeriods": [
         {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        },
+        {
           "year": 2005,
           "confidence": "inferred",
           "evidence": [
-            "owner-2005-low-rise-2026"
+            "owner-presence-all-eras-2026"
           ],
-          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
         }
       ]
     },
@@ -12458,6 +12474,7 @@
       },
       "background": false,
       "observedPeriods": [
+        1985,
         2005,
         2025
       ],
@@ -12504,12 +12521,20 @@
       },
       "presencePeriods": [
         {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        },
+        {
           "year": 2005,
           "confidence": "inferred",
           "evidence": [
-            "owner-2005-low-rise-2026"
+            "owner-presence-all-eras-2026"
           ],
-          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
         }
       ]
     },
@@ -25341,6 +25366,8 @@
       },
       "background": false,
       "observedPeriods": [
+        1985,
+        2005,
         2025
       ],
       "appearance": {
@@ -25384,7 +25411,25 @@
           "october-panorama-2025"
         ],
         "note": "Not a surveyed staircase count; no residential entrance generation for the school."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        }
+      ]
     },
     {
       "id": "osm-way-27950159",
@@ -39551,6 +39596,126 @@
         ],
         "note": "Full-height frame rather than a generic35%-height box. Slabs/columns are a procedural interpretation. Exact infill/facade progress and structural grid unresolved; do not portray finished2026 cladding."
       }
+    },
+    {
+      "id": "reference-tp-502",
+      "osmId": 0,
+      "address": "ТП №502 у хоккейной коробки (Центральная, 30А)",
+      "name": "ТП №502",
+      "footprint": [
+        [
+          92.048,
+          -162.227
+        ],
+        [
+          98.154,
+          -163.303
+        ],
+        [
+          98.952,
+          -158.773
+        ],
+        [
+          92.846,
+          -157.697
+        ]
+      ],
+      "kind": "service",
+      "floors": {
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "tp502-panorama-2025"
+        ]
+      },
+      "height": {
+        "value": 3.6,
+        "confidence": "inferred",
+        "evidence": [
+          "tp502-panorama-2025"
+        ],
+        "note": "One-storey white silicate-brick transformer substation with grey double doors and a shallow roof, seen in the 2025 Yandex panorama at 37.29385,55.46684. Not mapped in OSM; position (~3–5 m) and size estimated from the view."
+      },
+      "completed": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "demolished": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "series": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": []
+      },
+      "facade": {
+        "value": "utility",
+        "confidence": "inferred",
+        "evidence": [
+          "tp502-panorama-2025"
+        ]
+      },
+      "presence": {
+        "value": "Shown in every era by owner statement; no construction date inferred.",
+        "confidence": "inferred",
+        "evidence": [
+          "owner-presence-all-eras-2026"
+        ]
+      },
+      "states": [],
+      "tags": {
+        "name": "ТП №502",
+        "power": "substation"
+      },
+      "background": false,
+      "lowRise": {
+        "value": {
+          "kind": "utility",
+          "wallColor": "#d9d8cf",
+          "roofColor": "#8e928c",
+          "roofHeight": 0.25,
+          "utilityType": "transformer",
+          "observedFrom": 1985,
+          "observedWallColor": "#dcdbd2",
+          "observedFace": 0,
+          "doorEdge": 0
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "tp502-panorama-2025"
+        ]
+      },
+      "observedPeriods": [
+        1985,
+        2005,
+        2025
+      ],
+      "presencePeriods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-presence-all-eras-2026"
+          ],
+          "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
+        }
+      ]
     }
   ],
   "roads": [
@@ -98063,6 +98228,26 @@
       "status": "Applied only where no 2010/2012 view contradicts it and the building is not dated after 2005",
       "license": "Project-authored",
       "notes": "Presence only; not a dated observation."
+    },
+    {
+      "id": "owner-presence-all-eras-2026",
+      "title": "Owner statement: Central 30A, TP 502, kindergartens Sirenevy 9/4 and the Oktyabrsky 6 gymnasium stood in every shown era",
+      "url": "",
+      "kind": "owner testimony",
+      "date": "2026-12-08",
+      "status": "Applied as presence convention",
+      "license": "Project-authored",
+      "notes": "No construction dates inferred."
+    },
+    {
+      "id": "tp502-panorama-2025",
+      "title": "TP 502 transformer substation by the hockey rink, Yandex 2025 panorama",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.293852%2C55.466837&panorama%5Bdirection%5D=0%2C0&panorama%5Bfull%5D=true",
+      "kind": "panorama reference",
+      "date": "2025",
+      "status": "Viewed 2026-12-08; not in OSM",
+      "license": "Yandex reference viewing only; no pixels redistributed",
+      "notes": "White silicate-brick one-storey substation with grey double doors."
     }
   ]
 }

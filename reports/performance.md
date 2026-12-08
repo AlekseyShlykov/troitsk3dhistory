@@ -1,22 +1,22 @@
 # Measured performance
 
-Date: 2026-12-07T19:26:43.957Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.108"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
+Date: 2026-12-08T19:19:44.821Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.108"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
 
 Renderer: {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)", "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"}.
 
-Initial readiness (navigation through 30 rendered frames, local server): 21078.5 ms. This includes shader warmup; it is not an internet download benchmark.
+Initial readiness (navigation through 30 rendered frames, local server): 23725.5 ms. This includes shader warmup; it is not an internet download benchmark.
 
 | View | Engine FPS sample | 4 s wall FPS | Draw calls incl. shadow pass | Active meshes | Scene triangles incl. instances |
 |---|---:|---:|---:|---:|---:|
-| 2025 initial | 17.3 | — | 1685 | 560 | 8180485 |
-| 1985 | 26.0 | 25.8 | 272 | 282 | 7818940 |
-| 2005 | 22.4 | 22.4 | 309 | 322 | 7665027 |
-| 2025 | 16.5 | 15.5 | 504 | 560 | 8180485 |
-| low quality | 25.1 | — | 503 | 559 | 8180485 |
+| 2025 initial | 30.1 | — | 1009 | 1010 | 8198890 |
+| 1985 | 45.9 | 46.6 | 447 | 448 | 7939913 |
+| 2005 | 40.0 | 39.8 | 703 | 704 | 8570499 |
+| 2025 | 31.6 | 31.8 | 1009 | 1010 | 8198890 |
+| low quality | 30.0 | — | 1009 | 1010 | 8198890 |
 
-Generation 6979.0–46005.4 ms; switch including 170 ms transition 7166.6–46216.2 ms.
+Generation 7369.9–26424.1 ms; switch including 170 ms transition 7580.7–26644.3 ms.
 
-12-switch resource stability check is passed. JS heap sample if supported: 1045865227 bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: 26.0.
+12-switch resource stability check is passed. JS heap sample if supported: 954111682 bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: 30.8.
 
 Full measurements, resource counts and assertions: reports/browser-results.json. Reproduce with `npm run build && npm run qa`. Screenshots are saved in reports/screenshots/ and intentionally excluded from Git.
 
@@ -175,16 +175,3 @@ Modern inventory increases by 40,292 triangles (about 0.92%) for the additional 
 | 2025 / hospital | 152 | 26.1 | 4411469 |
 
 27 browser checks pass: scene inventories/collision exclusions, retained dated landmarks, unchanged contemporary presence and research-atlas parity. No runtime errors. Current historical inventories33/45;2025 remains152. Raw record: chronology-results.json; evidence/coverage limits: historical_buildings_review.md.
-
-
-## Merged era-ground/Sirenevy15 checkpoint — 2026-12-08
-
-The final merged build passes69 focused native Chrome checks. Chrome158.0.8127.108/IrisPlus655/i5-8259U/8GiB/1440×900; medium/shadows/500m/.6. Standing south-access view,1.5s settle and3s wall sampling.
-
-| Year | Wall FPS | Generation seconds | Scene triangles | October2 parked cars |
-|---|---:|---:|---:|---:|
-| 2025 | 9.4 | 79.56 | 8,198,890 | 13 |
-| 1985 | 22.7 | 22.34 | 7,939,913 | 0 |
-| 2005 | 10.5 | 53.51 | 8,570,499 | 13 |
-
-Readiness90.10s. Other desktop browser processes remained open; this is not a controlledA/B and no cause of the slowdown is established. Earlier pre-merge samples34.2/58.8/38.4FPS are not final merged-build performance. Smoothness and long generation stalls remain unresolved. Ground ownership, actual walking and era continuity pass; no runtime/empty-buffer/WebGL errors. Source:era-site-access-browser.json; details:era_site_access_review.md.
