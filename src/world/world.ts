@@ -1,3 +1,5 @@
+import {chunkGround} from '../environment/mesh-chunks';
+import {SpatialIndex} from './spatial-index';
 import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -14,7 +16,7 @@ import { terrainCutsAt } from '../timeline/environment';
 import { stageAt } from '../timeline/snapshot';
 import {BUILDING_MODEL_YEAR,buildingModelsAt,buildingFinishAt} from '../buildings/presentation';
 import {BuildingGeometryCache} from '../buildings/geometry-cache';
-import type { Building, Confidence, Settings, WorldData, Year } from './types';
+import type { Building, Entrance, Confidence, Settings, WorldData, Year } from './types';
 import { DEFAULT_YEAR } from './types';
 import { confidenceColors } from './confidence';
 import { roadsAt, landAt } from '../timeline/environment';
@@ -22,7 +24,7 @@ import {courtsAt,courtSurface,courtRamp,courtApron,hockeyCourt} from '../environ
 import { buildingProfile,collisionFootprint } from '../buildings/profile';
 import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt} from '../buildings/construction';
-import { entranceColliders,entranceSurface,serviceWall } from '../buildings/entrance';
+import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
 import { towerColliders,towerDetailAt } from '../buildings/tower';
 import { renderSiteModel } from '../buildings/site-model';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
@@ -53,6 +55,7 @@ export class World {
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private surfaces:GroundStrip[]=[];
   private groundIndex?:GroundIndex;
+  private entranceIndex=new SpatialIndex<{building:Building;entry:Entrance}>();
   research=false;
   groundTimings:Record<string,number>={};
   constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset,private vehicleAssets?:VehicleAssets) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
@@ -60,8 +63,10 @@ export class World {
     // Era switches and existing consumers retain the synchronous API.
     for(const _ of this.generation(year,settings)){/* consume phase boundaries */}
   }
-  async generateAsync(year:Year,settings:Settings,onProgress:(value:number,message:string)=>Promise<void>){
-    for(const phase of this.generation(year,settings))await onProgress(phase.value,phase.message);
+  async generateAsync(year:Year,settings:Settings,onProgress:(value:number,message:string)=>Promise<void>,signal?:AbortSignal){
+    let final:{value:number;message:string}|undefined;
+    for(const phase of this.generation(year,settings)){if(signal?.aborted)return;if(phase.value===1)final=phase;else await onProgress(phase.value,phase.message);if(signal?.aborted)return;}
+    if(final)await onProgress(final.value,final.message);
   }
   private *generation(year:Year,settings:Settings){
     const start=performance.now();
@@ -135,7 +140,7 @@ export class World {
     this.groundTimings.resolveMs=performance.now()-resolveStart;
     yield {value:.34,message:'Создаём рельеф…'};
     const terrainStart=performance.now();
-    this.meshes.push(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved.mask));
+    this.meshes.push(...chunkGround(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved.mask)));
     this.groundTimings.terrainMs=performance.now()-terrainStart;
     yield {value:.55,message:'Оформляем дороги и газоны…'};
     const meshStart=performance.now();
@@ -143,7 +148,7 @@ export class World {
     for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark));
     for(const [mat,meshes] of roadGroups) {
       const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,false);
-      if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(merged);}
+      if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(...chunkGround(merged));}
     }
     this.groundTimings.meshMs=performance.now()-meshStart;
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
@@ -196,6 +201,11 @@ export class World {
     for(const landmark of landmarksAt(this.data,year))renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
+    this.entranceIndex=new SpatialIndex();
+    for(const building of this.buildings)for(const entry of building.entrances?.value??[]){
+      const d=entranceDesign(building,entry,BUILDING_MODEL_YEAR),r=Math.max(12,d.width+(d.sideRamp?.length??0),d.landingDepth+(d.straightRamp?.length??d.steps*d.tread),d.returnRamp?.outerEnd??0,d.returnRamp?.innerEnd??0)+2;
+      this.entranceIndex.add({building,entry},[entry.position[0]-r,entry.position[1]-r,entry.position[0]+r,entry.position[1]+r]);
+    }
     this.groundIndex=new GroundIndex(this.surfaces);
     yield {value:.84,message:'Добавляем деревья и сады…'};
     const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z));
@@ -247,7 +257,7 @@ export class World {
   }
   heightAt(x:number,z:number,approachY?:number){
     let ground=this.groundAt(x,z,approachY)+.005;
-    for(const b of this.buildings)for(const entry of b.entrances?.value??[]) {
+    for(const {building:b,entry} of this.entranceIndex.query([x,z,x,z])) {
       const height=entranceSurface(b,entry,x,z,BUILDING_MODEL_YEAR);if(height!==null)ground=Math.max(ground,height+.005);
     }
     return ground;
@@ -259,7 +269,7 @@ export class World {
     for(const mesh of meshes)for(const value of [...mesh.getVerticesData('position')??[],...mesh.getIndices()??[]])shapeHash=Math.imul(shapeHash^Math.round(value*10000),16777619)>>>0;
     return {shapeHash,meshes:meshes.length,materials:[...new Set(meshes.map(m=>m.material?.name))]};
   }
-  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.name.includes('network')&&m.name!=='dem-relief'&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
+  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>m.getTotalVertices()>0&&!m.name.includes('network')&&!m.name.startsWith('dem-relief')&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);

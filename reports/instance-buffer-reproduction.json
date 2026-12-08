@@ -1,0 +1,31 @@
+{
+  "method": "NullEngine: inspect actual Geometry-owned world0 bindings without issuing an invalid GPU draw",
+  "shared": [
+    {
+      "instances": 180,
+      "requiredMatrixValues": 2880,
+      "boundMatrixValues": 1920,
+      "firstX": 400
+    },
+    {
+      "instances": 120,
+      "requiredMatrixValues": 1920,
+      "boundMatrixValues": 1920,
+      "firstX": 400
+    }
+  ],
+  "independent": [
+    {
+      "instances": 180,
+      "requiredMatrixValues": 2880,
+      "boundMatrixValues": 2880,
+      "firstX": -400
+    },
+    {
+      "instances": 120,
+      "requiredMatrixValues": 1920,
+      "boundMatrixValues": 1920,
+      "firstX": 400
+    }
+  ]
+}

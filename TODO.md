@@ -1,5 +1,18 @@
 # Work queue
 
+## Traversal optimization, Z flight and shader cache —2026-12-08
+
+- [x] Add conservative spatial collision/entrance/forest queries and exact ground/render tiles; preserve dated data, every model/tree and physical grounding.
+- [x] Give each dense tile independent GPU matrix bindings; regress unequal180/120 groups, preserve all transforms and remove invalid draws. Discard the preliminary51/60FPS results.
+- [x] Cache local static shadows in medium/low, retain animated high-quality actor shadows, remove unused pointer picking and whole-library imports. Bundle5714.85→2704.32kB.
+- [x] Add Z jump/Superman flight/landing, WASD + mouse, Shift boost, swept3D collisions, modal pause, bike/reset/era behavior and airborne photo metadata. Preserve4.5/7/21m/s ground controls.
+- [x] Fix Vite dependency-generation mixing with versioned checkout-local URLs, explicit dependency discovery and forced-rebuild isolation; retain normal warm caches and omit empty facade uploads.
+- [x] Pass184 unit +4 API tests and build. Use a single isolated thread worker; retain exact clearance/geometry checks and explicit forest/fleet limits. Generic geometric correctness deadline15s accommodates the full reference oracles.
+- [x] Pass20 native comparison/flight and13 actual localhost cache/side-pose/roof checks. Verify original forest trunk/height hash, models/era inventories, stable resources, no continuous city-asset requests and no GPU/runtime/504 errors.
+- [x] Inspect forest, ground, flight and side-pose screenshots; record final13–14→26–30FPS ground comparisons and14.6FPS city flight with hardware/settings/limits. Restart authorized localhost/API normally and stop temporary preview services. Details: reports/flight_performance_review.md.
+
+- [ ] Further reduce flight frame drops: final moving traversal14.6FPS/p95 100ms on IrisPlus655. Current ground rendering is about twice baseline; consistently smooth flight is not yet demonstrated.
+
 ## Loading failure after window blur — 2026-12-07
 
 - [x] Reproduce the owner's98% error in native Chrome: blur the window before first-view preparation; actual frames stop while the previous watchdog continues. Record reports/loading-focus-before.json; no runtime/GPU error.

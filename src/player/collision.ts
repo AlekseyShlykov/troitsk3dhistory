@@ -1,4 +1,5 @@
 import { inPolygon, nearestOnSegment } from '../world/math';
+import {SpatialIndex,type Bounds} from '../world/spatial-index';
 import type { Point } from '../world/types';
 
 export interface Collider { id: string; polygon: Point[]; bottom: number; top: number }
@@ -6,7 +7,15 @@ export class CollisionWorld {
   colliders: Collider[]=[];
   bounds: [number,number,number,number]=[-500,-500,500,500];
   areas?:Point[][];
-  isFree(p: Point,radius=.32): boolean {
+  private indexed?:Collider[];private indexedCount=0;private index=new SpatialIndex<Collider>();
+  readonly metrics={queries:0,candidates:0};
+  invalidate(){this.indexed=undefined;}
+  private nearby(bounds:Bounds){
+    if(this.indexed!==this.colliders||this.indexedCount>this.colliders.length){this.index=new SpatialIndex<Collider>();this.indexed=this.colliders;this.indexedCount=0;}
+    for(;this.indexedCount<this.colliders.length;this.indexedCount++){const c=this.colliders[this.indexedCount],p=c.polygon;this.index.add(c,[Math.min(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[0])),Math.max(...p.map(v=>v[1]))]);}
+    const candidates=this.index.query(bounds);this.metrics.queries++;this.metrics.candidates+=candidates.size;return candidates;
+  }
+  isFree(p: Point,radius=.32,bottom=-Infinity,top=Infinity): boolean {
     if(p[0]<this.bounds[0]+radius||p[0]>this.bounds[2]-radius||p[1]<this.bounds[1]+radius||p[1]>this.bounds[3]-radius) return false;
     if(this.areas){
       const covered=(x:number,z:number)=>this.areas!.some(area=>inPolygon([x,z],area));
@@ -15,7 +24,8 @@ export class CollisionWorld {
       // regions have no invisible seams when walking between them.
       for(let i=0;i<8;i++)if(!covered(p[0]+Math.cos(i*Math.PI/4)*radius,p[1]+Math.sin(i*Math.PI/4)*radius))return false;
     }
-    return !this.colliders.some(c=>{
+    return ![...this.nearby([p[0]-radius,p[1]-radius,p[0]+radius,p[1]+radius])].some(c=>{
+      if(c.top<bottom||c.bottom>top)return false;
       if(inPolygon(p,c.polygon)) return true;
       return c.polygon.some((a,i)=>{
         const q=nearestOnSegment(p,a,c.polygon[(i+1)%c.polygon.length]);
@@ -48,12 +58,32 @@ export class CollisionWorld {
     }
     throw new Error('No safe position within 250 metres');
   }
+  /** Swept three-dimensional movement: roofs stay solid, air above them is free. */
+  moveAir(from:[number,number,number],delta:[number,number,number],radius=.9,height=1.6){
+    const p:[number,number,number]=[...from],count=Math.max(1,Math.ceil(Math.hypot(...delta)/.2));
+    for(let i=0;i<count;i++){
+      const next=p.map((v,k)=>v+delta[k]/count) as [number,number,number];
+      if(this.isFree([next[0],next[2]],radius,next[1],next[1]+height)){p.splice(0,3,...next);continue;}
+      for(const k of [1,0,2]){const q:[number,number,number]=[...p];q[k]=next[k];if(this.isFree([q[0],q[2]],radius,q[1],q[1]+height))p[k]=q[k];}
+    }
+    return p;
+  }
   /** Closest segment/polygon intersection including camera body clearance. */
   cameraDistance(start: [number,number,number], end: [number,number,number], radius=.25): number {
     const dx=end[0]-start[0],dy=end[1]-start[1],dz=end[2]-start[2];
     const length=Math.hypot(dx,dy,dz);
     let nearest=length;
-    for(const c of this.colliders) {
+    for(const c of this.nearby([Math.min(start[0],end[0])-radius,Math.min(start[2],end[2])-radius,Math.max(start[0],end[0])+radius,Math.max(start[2],end[2])+radius])) {
+      // A flying camera can enter a roof without crossing a footprint edge.
+      // Test both horizontal caps as well as the existing vertical walls.
+      if(Math.abs(dy)>1e-8)for(const y of [c.bottom-radius,c.top+radius]){
+        const t=(y-start[1])/dy;
+        if(t>=0&&t<=1){
+          const point:Point=[start[0]+dx*t,start[2]+dz*t];
+          const hits=inPolygon(point,c.polygon)||c.polygon.some((a,i)=>{const q=nearestOnSegment(point,a,c.polygon[(i+1)%c.polygon.length]);return Math.hypot(point[0]-q[0],point[1]-q[1])<radius;});
+          if(hits)nearest=Math.min(nearest,Math.max(.25,t*length));
+        }
+      }
       for(let i=0;i<c.polygon.length;i++) {
         const a=c.polygon[i],b=c.polygon[(i+1)%c.polygon.length];
         const sx=b[0]-a[0],sz=b[1]-a[1],den=dx*sz-dz*sx;

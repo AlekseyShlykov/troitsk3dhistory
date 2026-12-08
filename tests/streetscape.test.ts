@@ -93,14 +93,19 @@ describe('dense, dated forests with open path corridors',()=>{
    counts[year]=trees.length;
    const previous={1985:2896,2005:2484,2025:4608};
    expect(trees.length).toBeGreaterThan(previous[year]*1.6);
-   const selectedRoads=roadsAt(data,year);
-   for(const t of trees)expect(roadDistance(t.position,selectedRoads)).toBeGreaterThanOrEqual(t.id.startsWith('tree-')?2.4:.65);
-   const woods=landAt(data,year).filter(l=>['forest','wood'].includes(l.kind)),houses=snapshot(data,year);
+   // Keep the independent exact distance oracle. A conservative road AABB
+   // proves distant roads cannot violate2.4m clearance, avoiding millions of
+   // unnecessary segment projections in this correctness test (not a benchmark).
+   const selectedRoads=roadsAt(data,year).map(r=>({r,x0:Math.min(...r.points.map(p=>p[0]))-r.width/2-2.4,x1:Math.max(...r.points.map(p=>p[0]))+r.width/2+2.4,z0:Math.min(...r.points.map(p=>p[1]))-r.width/2-2.4,z1:Math.max(...r.points.map(p=>p[1]))+r.width/2+2.4}));
+   for(const t of trees){const [x,z]=t.position,near=selectedRoads.filter(b=>x>=b.x0&&x<=b.x1&&z>=b.z0&&z<=b.z1).map(b=>b.r);expect(roadDistance(t.position,near)).toBeGreaterThanOrEqual(t.id.startsWith('tree-')?2.4:.65);}
+   const woods=landAt(data,year).filter(l=>['forest','wood'].includes(l.kind)),houses=snapshot(data,year).map(b=>{const points=[...b.footprint,...(b.entrances?.value.map(e=>e.position)??[])];return {b,x0:Math.min(...points.map(p=>p[0]))-4,x1:Math.max(...points.map(p=>p[0]))+4,z0:Math.min(...points.map(p=>p[1]))-4,z1:Math.max(...points.map(p=>p[1]))+4};});
    for(const t of trees.filter(t=>t.id.startsWith('tree-'))){
     expect(woods.some(l=>inLand(t.position,l))).toBe(true);
-    expect(houses.some(b=>inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(t.position[0]-e.position[0],t.position[1]-e.position[1])<4))).toBe(false);
+    const [x,z]=t.position;
+    expect(houses.some(({b,x0,x1,z0,z1})=>x>=x0&&x<=x1&&z>=z0&&z<=z1&&(inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(x-e.position[0],z-e.position[1])<4)))).toBe(false);
    }
   }
+  expect(counts).toEqual({1985:12159,2005:11129,2025:9383});
   console.log('Forest trees at default vegetation:',counts);
  },30000);
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

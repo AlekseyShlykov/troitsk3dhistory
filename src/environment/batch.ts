@@ -34,7 +34,7 @@ export class Batches {
   add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
     // Distant forest regions can be culled separately as the playable district
     // grows. Instance transforms, deterministic positions and density persist.
-    if(/^(canopy-|leaves-|tree-trunks-)/.test(key))key+='-cell-'+Math.floor(p.x/180)+'-'+Math.floor(p.z/180);
+    // Partition dense batches once in finish(), including facade details.
     let entry=this.entries.get(key);
     if(!entry) {
       const mesh=/^panel-(wedge|slope)-/.test(kind)?panelWedge(kind,this.scene):kind==='arch'?archMesh(key,this.scene):kind==='torus'?MeshBuilder.CreateTorus(key,{diameter:1,thickness:.1,tessellation:16},this.scene):kind==='plane'?MeshBuilder.CreatePlane(key,{size:1,sideOrientation:Mesh.DOUBLESIDE},this.scene):kind==='box'?MeshBuilder.CreateBox(key,{size:1},this.scene):kind==='cone'?MeshBuilder.CreateCylinder(key,{height:1,diameterTop:0,diameterBottom:1,tessellation:9},this.scene):kind==='cylinder'?MeshBuilder.CreateCylinder(key,{height:1,diameter:1,tessellation:7},this.scene):MeshBuilder.CreateSphere(key,{diameter:1,segments:key.startsWith('canopy-')?3:6},this.scene);
@@ -54,12 +54,21 @@ export class Batches {
   }
   finish(){
     for(const {mesh,matrices} of this.entries.values()) {
-      mesh.thinInstanceSetBuffer('matrix',new Float32Array(matrices),16,true);
-      mesh.thinInstanceRefreshBoundingInfo(true);
-      // Solid crowns preserve every distant tree. Alpha leaf cards are only
-      // needed nearby; whole180m cells fade into the existing distance fog.
-      if(mesh.name.startsWith('leaves-'))mesh.addLODLevel(150+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
-      mesh.freezeWorldMatrix();
+      const groups=new Map<string,number[]>();
+      if(matrices.length/16>128)for(let i=0;i<matrices.length;i+=16){
+        const key=Math.floor(matrices[i+12]/96)+':'+Math.floor(matrices[i+14]/96);let values=groups.get(key);if(!values)groups.set(key,values=[]);for(let j=0;j<16;j++)values.push(matrices[i+j]);
+      }else groups.set('',matrices);
+      // Clone the small primitive template before attaching instance buffers.
+      // Babylon8 stores world0..3 on Geometry, so each tile needs its own
+      // Geometry bindings or a sibling's shorter matrix buffer gets reused.
+      const tiles=[...groups].map(([key,values],i)=>{const tile=i?mesh.clone(mesh.name+'-cell-'+key,null,true)!:mesh;if(i)this.meshes.push(tile);return {tile,values};});
+      for(const {tile} of tiles)tile.makeGeometryUnique();
+      for(const {tile,values} of tiles){
+        tile.thinInstanceSetBuffer('matrix',new Float32Array(values),16,true);
+        tile.thinInstanceRefreshBoundingInfo(true);
+        if(tile.name.startsWith('leaves-'))tile.addLODLevel(110+tile.getBoundingInfo().boundingSphere.radiusWorld,null);
+        tile.freezeWorldMatrix();
+      }
     }
   }
 }

@@ -70,9 +70,14 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
     }
   }
   for(const [material,g] of finishGroups){const mesh=new Mesh(b.id+'-wall-'+material.name,scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(g.p,g.i,normals);vd.positions=g.p;vd.indices=g.i;vd.normals=normals;vd.uvs=g.uv;vd.applyToMesh(mesh);mesh.material=material;material.backFaceCulling=false;mesh.metadata={buildingId:b.id};mesh.receiveShadows=!(panelActive&&material===panelPane);mesh.freezeWorldMatrix();extra.push(mesh);}
-  const mesh=new Mesh(b.id,scene),vd=new VertexData(),normals:number[]=[];
-  VertexData.ComputeNormals(positions,indices,normals);
-  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
+  const mesh=new Mesh(b.id,scene);
+  // When every edge has its own finish, extra contains the actual facade.
+  // Preserve the address anchor without uploading an empty position buffer.
+  if(positions.length){
+    const vd=new VertexData(),normals:number[]=[];
+    VertexData.ComputeNormals(positions,indices,normals);
+    vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
+  }
   mat.backFaceCulling=false;mesh.material=mat;mesh.receiveShadows=true;
   mesh.metadata={buildingId:b.id};mesh.freezeWorldMatrix();
   const roof=new Mesh(b.id+'-roof',scene),rvd=new VertexData();

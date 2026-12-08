@@ -1,3 +1,4 @@
+import {SpatialIndex} from '../world/spatial-index';
 import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -135,11 +136,15 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const originalDomain=[bounds[0]-100,bounds[1]-100,bounds[2]+100,bounds[3]+100];
   const extendedCount=data.meta.vegetationBounds?Math.ceil(14400*(expanded[2]-expanded[0]+200)*(expanded[3]-expanded[1]+200)/((bounds[2]-bounds[0]+200)*(bounds[3]-bounds[1]+200))):0;
   const age=1; // A forest in 1985 was not necessarily younger than a forest in 2025.
+  const box=(points:Point[],pad=0)=>[Math.min(...points.map(p=>p[0]))-pad,Math.min(...points.map(p=>p[1]))-pad,Math.max(...points.map(p=>p[0]))+pad,Math.max(...points.map(p=>p[1]))+pad];
+  const near=(x:number,z:number,b:number[])=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3];
   const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind)),lawns=land.filter(l=>l.kind==='grass');
   const clearOfRoad=roadClearance(roads),spaces=spacesAt(data,year),stops=stopsAt(data,year),courts=[...courtsAt(data,year),...sportsAt(data,year)];
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   const clearTrunk=roadClearance(roads,.65);
+  const courtBounds=courts.map(c=>({c,b:box(c.points,'track' in c&&c.track?8:2)})),spaceBounds=spaces.map(s=>({s,b:box(s.points)})),lawnBounds=lawns.map(l=>({l,b:box(l.points)})),forestBounds=forestPolygons.map(l=>({l,b:box(l.points)}));
+  const observedIndex=new SpatialIndex<typeof observed[number]>();for(const t of observed)observedIndex.add(t,[t.position[0]-2.5,t.position[1]-2.5,t.position[0]+2.5,t.position[1]+2.5]);
   // Keep the original stream intact; append a separate deterministic stream
   // over the same district. Dated masks/holes, not the current-year forest,
   // decide where the extra candidates may grow.
@@ -149,7 +154,10 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const structures=collision.colliders.filter(c=>buildingIds.has(c.id)||buildings.some(b=>c.id.startsWith(b.id+'-'))).map(c=>({
     polygon:c.polygon,bounds:[Math.min(...c.polygon.map(p=>p[0]))-1,Math.min(...c.polygon.map(p=>p[1]))-1,Math.max(...c.polygon.map(p=>p[0]))+1,Math.max(...c.polygon.map(p=>p[1]))+1]
   }));
-  const clearBuilding=(p:Point)=>!buildings.some(b=>inPolygon(p,b.footprint)||b.entrances?.value.some(e=>Math.hypot(p[0]-e.position[0],p[1]-e.position[1])<4))&&!structures.some(s=>{
+  const houses=new SpatialIndex<Building>(),solids=new SpatialIndex<typeof structures[number]>();
+  for(const b of buildings){const points=[...b.footprint,...(b.entrances?.value.map(e=>e.position)??[])];houses.add(b,[Math.min(...points.map(p=>p[0]))-4,Math.min(...points.map(p=>p[1]))-4,Math.max(...points.map(p=>p[0]))+4,Math.max(...points.map(p=>p[1]))+4]);}
+  for(const s of structures)solids.add(s,s.bounds as [number,number,number,number]);
+  const clearBuilding=(p:Point)=>![...houses.query([p[0],p[1],p[0],p[1]])].some(b=>inPolygon(p,b.footprint)||b.entrances?.value.some(e=>Math.hypot(p[0]-e.position[0],p[1]-e.position[1])<4))&&![...solids.query([p[0],p[1],p[0],p[1]])].some(s=>{
     const [x0,z0,x1,z1]=s.bounds;if(p[0]<x0||p[0]>x1||p[1]<z0||p[1]>z1)return false;
     return inPolygon(p,s.polygon)||s.polygon.some((a,i)=>{const q=nearestOnSegment(p,a,s.polygon[(i+1)%s.polygon.length]);return Math.hypot(p[0]-q[0],p[1]-q[1])<1;});
   });
@@ -159,9 +167,9 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     const x=area[0]-100+rng()*(area[2]-area[0]+200),z=area[1]-100+rng()*(area[3]-area[1]+200);
     const size=6+rng()*6,rotation=rng()*Math.PI*2,variant=Math.floor(rng()*3),accept=rng();
     if(!extra&&i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
-    const court=courts.some(c=>inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);}));
-    const forest=!court&&!spaces.some(s=>inPolygon([x,z],s.points))&&!lawns.some(l=>inLand([x,z],l))&&forestPolygons.some(l=>inLand([x,z],l));
-    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||!clearBuilding([x,z])||!clearOfRoad([x,z])||observed.some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
+    const court=courtBounds.some(({c,b:bounds})=>near(x,z,bounds)&&(inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);})));
+    const forest=!court&&!spaceBounds.some(({s,b})=>near(x,z,b)&&inPolygon([x,z],s.points))&&!lawnBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l))&&forestBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l));
+    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||!clearBuilding([x,z])||!clearOfRoad([x,z])||[...observedIndex.query([x,z,x,z])].some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
     const h=size*age,y=ground(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);

@@ -313,3 +313,23 @@ Native Chrome158.0.8127.108 /macOS /i5-8259U /Iris Plus655 /8GiB /1440×900: pro
 Secondary actual localhost5173 focus smoke:7 checks pass,1586ms deliberately unfocused/2386ms recovery,20451ms generation,26721ms total and5.6 wall FPS/3s. No runtime/shader errors; scene counts and walking preserved. Concurrent machine load is uncontrolled, so these samples establish focus recovery rather than an FPS improvement. [Development trace](loading-focus-dev.json). The focused test writes completed results before closing its owned browser and bounds automation teardown; one earlier development-check process was terminated after all7 checks logged success because its browser-close transport did not return. The durable development report above comes from the repeated completed check.
 
 Final normal localhost5173 loading regression: all11 checks pass, including painted progress,100% readiness, walking,2005/2025 regeneration/resources, failed-fetch explanation and narrow layout. No page errors. Readiness32412ms/generation25502ms,16.5 wall FPS/3s,8,180,485 inventory triangles and unchanged1506/392/281 resources at medium/shadows/vegetation.6 on the same Chrome/Iris Plus655 environment. [Normal loading report](loading-browser.json) now reflects this focus fix; older startup samples remain in eb65614. Total25 fresh focused browser checks. Paused/resumed screenshots inspected; no frame-rate improvement is claimed.
+
+
+## Resident rendering and Superman flight —2026-12-08
+
+Production build passes.184 unit +4 API tests pass after the buffer fix; the two focused render-buffer tests also pass after type-check refinement.20 sequential native Chrome comparison/flight checks and13 localhost cache/pose/roof checks pass, with no runtime, shader, empty-buffer or WebGL errors. Side-view flight, landed and forest screenshots were inspected.
+
+Native Chrome158.0.8127.108, macOS, i5-8259U/Iris Plus655/8GiB,1440×900, medium/shadows/500m/vegetation.6, hardware scale1.3. Baseline and final production builds were measured sequentially in fresh contexts; no simultaneous build/unit work. Four-second wall-time samples:
+
+| View | Baseline FPS | Final FPS | p95 frame ms |
+| --- | ---: | ---: | ---: |
+| spawn | 14.5 | 29.7 | 100.1 → 33.5 |
+| woodland | 13.2 | 25.7 | 100.1 → 50.1 |
+
+Continuous city flight: 14.6FPS, p95 100ms, maximum300ms. Flight still has substantial frame drops on this hardware; the request for consistently smooth movement is not fully achieved. No city-asset requests occurred during the measured final walking/forest/flight views. All152 buildings,402 routes,9237 procedural +131 observed trees and118 cars remain. The exact modern trunk/collider/height SHA256 matches the baseline. Inventory stays8,180,485 triangles; spatial bounds increase meshes1506→4887 while materials/textures remain392/281. Independent GPU matrix bindings prevent aliasing; the earlier invalid51/60FPS run is explicitly excluded below.
+
+Readiness: baseline22.00s, final19.76s. Generation18.13s versus17.19s: this sample **does not establish a generation-time improvement**. Framework bundle5714.85→2704.32kB (gzip1262.08→619.90kB).
+
+Actual localhost5173 cold/cached reloads finish in19.95/24.47s, generation16.32/20.84s, wall FPS29.6/28.5. The same Chrome context retains HTTP caching (156 CDP cache events, not unique response counts); needed lazy shader modules use one checkout-local versioned namespace. Both runs preserve resources and walking. The side-pose check pauses only its QA render loop and manually renders the unchanged avatar from the side; actual palms point forward. It does not contribute to FPS measurements.
+
+Raw reports: flight-performance-browser.json and dev-cache-browser.json. These short local samples do not guarantee FPS on other machines or explain the older154s reload after12 full era cycles. That stress case remains queued. Main dev/API services were restarted normally and remain on5173/8787; temporary production comparison services were stopped.

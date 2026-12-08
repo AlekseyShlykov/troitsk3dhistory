@@ -48,7 +48,8 @@ describe('dated full-height construction',()=>{
    const ys=result.meshes[0].getVerticesData('position')!.filter((_,i)=>i%3===1);
    expect(Math.max(...ys)-result.base).toBeCloseTo(profile.bodyHeight,4);
    expect(profile.bodyHeight).toBeCloseTo(17.5,5);
-   expect(result.meshes).toHaveLength(1);expect(meshes.map(m=>m.name)).toEqual(['construction-columns']);
+   expect(result.meshes).toHaveLength(1);expect(meshes.every(m=>m.name.startsWith('construction-columns'))).toBe(true);
+   expect(meshes.reduce((n,m)=>n+m.thinInstanceCount,0)).toBe(frameColumns(b.footprint,f.baySpacing,f.columnWidth).length);
    expect(new Set(ys.map(y=>Math.round((y-result.base)*1000))).size).toBe(10); // five slabs, upper/lower faces
   }finally{scene.dispose();engine.dispose();}
  });

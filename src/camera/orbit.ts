@@ -15,14 +15,17 @@ export class OrbitCamera {
     this.camera.inputs.clear();this.camera.minZ=.2;this.camera.maxZ=800;this.camera.fov=Math.PI/3;
     scene.activeCamera=this.camera;
   }
-  update(dt:number,player:Vector3,look:number[],settings:Settings,snap=false) {
+  applyLook(look:number[],settings:Settings,flying=false){
     this.yaw+=look[0]*.003*settings.sensitivity;
-    this.pitch=clamp(this.pitch+look[1]*.0025*settings.sensitivity,-1.05,1.1);
+    this.pitch=clamp(this.pitch+look[1]*.0025*settings.sensitivity,flying?-1.45:-1.05,flying?1.45:1.1);
     this.desiredDistance=clamp(this.desiredDistance+look[2]*.006,2,8);
+  }
+  update(dt:number,player:Vector3,look:number[],settings:Settings,snap=false,flying=false) {
+    this.applyLook(look,settings,flying);
     this.camera.maxZ=settings.renderDistance;
     const target=player.add(new Vector3(0,1.35,0));
     // High follow rate avoids walking lag; camera orbit itself is never re-centered.
-    this.target=snap?target:Vector3.Lerp(this.target,target,1-Math.exp(-22*dt));
+    this.target=snap||flying?target:Vector3.Lerp(this.target,target,1-Math.exp(-22*dt));
     const backwards=new Vector3(-Math.sin(this.yaw)*Math.cos(this.pitch),Math.sin(this.pitch),-Math.cos(this.yaw)*Math.cos(this.pitch));
     let desired=this.target.add(backwards.scale(this.desiredDistance));
     // Multi-ray probe includes near-plane clearance around narrow posts/corners.

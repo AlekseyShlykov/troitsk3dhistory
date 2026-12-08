@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-07T23:07:49.010Z",
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "method": "Sequential production builds in fresh contexts, same viewport/default quality and camera; no simultaneous build/unit tests. Timings are local samples, not a hardware-wide FPS guarantee.",
+  "checks": [
+    "baseline: starts in2025 with dated content",
+    "optimized: starts in2025 with dated content",
+    "Walking still works after optimization",
+    "A/D still turns the walking camera",
+    "Bicycle still toggles",
+    "Z jumps and then changes to the flying pose",
+    "Looking upward and W gains height",
+    "Shift boosts flight",
+    "Mouse changes flight yaw/pitch",
+    "Photo form pauses flight",
+    "Time travel preserves a safe airborne location",
+    "Second Z lands safely on free ground",
+    "Bicycle is available after landing",
+    "Flight works in1985",
+    "Resetting position cancels flight",
+    "Era regeneration preserves geometry and instance totals",
+    "Optimization preserves every forest trunk and its ground height",
+    "Walking views do not continually request city assets",
+    "No runtime or shader errors"
+  ],
+  "samples": [
+    {
+      "build": "baseline",
+      "view": "spawn",
+      "requestsDuringSample": 0,
+      "wallFps": 20.459081836327346,
+      "p50FrameMs": 50,
+      "p95FrameMs": 66.79999999999927,
+      "maxFrameMs": 83.29999999999927,
+      "drawCalls": 504,
+      "activeMeshes": 505,
+      "resources": [
+        1506,
+        392,
+        281
+      ],
+      "triangles": 8180485,
+      "generationMs": 16004.5,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "diagnostics": {
+        "renderer": {
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "memory": 1041466257
+      }
+    },
+    {
+      "build": "baseline",
+      "view": "woodland",
+      "requestsDuringSample": 0,
+      "wallFps": 19.693381528106695,
+      "p50FrameMs": 50,
+      "p95FrameMs": 66.70000000000073,
+      "maxFrameMs": 83.40000000000146,
+      "drawCalls": 1380,
+      "activeMeshes": 200,
+      "resources": [
+        1506,
+        392,
+        281
+      ],
+      "triangles": 8180485,
+      "generationMs": 16004.5,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "diagnostics": {
+        "renderer": {
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "memory": 1045790845
+      }
+    },
+    {
+      "build": "optimized",
+      "view": "spawn",
+      "requestsDuringSample": 0,
+      "wallFps": 51.130048165987404,
+      "p50FrameMs": 16.700000000000728,
+      "p95FrameMs": 33.39999999999782,
+      "maxFrameMs": 66.59999999999854,
+      "drawCalls": 1008,
+      "activeMeshes": 1009,
+      "resources": [
+        4887,
+        392,
+        281
+      ],
+      "triangles": 8180485,
+      "generationMs": 14654.299999952316,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "shadows": {
+        "casters": 503,
+        "updates": 1,
+        "cached": true
+      },
+      "diagnostics": {
+        "renderer": {
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "frameMs": 18.599999964237213,
+        "renderMs": 9,
+        "activeMeshMs": 9.399999976158142,
+        "memory": 877915576
+      }
+    },
+    {
+      "build": "optimized",
+      "view": "woodland",
+      "requestsDuringSample": 0,
+      "wallFps": 60.0518289645958,
+      "p50FrameMs": 16.700000000000728,
+      "p95FrameMs": 16.700000000000728,
+      "maxFrameMs": 16.80000000000291,
+      "drawCalls": 457,
+      "activeMeshes": 458,
+      "resources": [
+        4887,
+        392,
+        281
+      ],
+      "triangles": 8180485,
+      "generationMs": 14654.299999952316,
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "shadows": {
+        "casters": 123,
+        "updates": 2,
+        "cached": true
+      },
+      "diagnostics": {
+        "renderer": {
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "frameMs": 11.5,
+        "renderMs": 3.900000035762787,
+        "activeMeshMs": 7.599999964237213,
+        "memory": 893610208
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x10c00ef6c00] GL_INVALID_OPERATION: glDrawElementsInstanced: Vertex buffer is not big enough for the draw call.",
+    "[.WebGL-0x10c00ef6c00] GL_INVALID_OPERATION: glDrawElementsInstanced: Vertex buffer is not big enough for the draw call.",
+    "[.WebGL-0x10c00ef6c00] GL_INVALID_OPERATION: glDrawElementsInstanced: Vertex buffer is not big enough for the draw call."
+  ],
+  "success": false,
+  "baseline": {
+    "url": "http://127.0.0.1:4188",
+    "readyMs": 18681,
+    "buildings": 152,
+    "trees": {
+      "forest": 9237,
+      "observed": 131
+    },
+    "fleet": {
+      "vehicles": 118,
+      "models": 5,
+      "source": "CC0 imported templates"
+    },
+    "roads": 402,
+    "treeGeometryHash": "54de76bfeae78dc36db61620bce5b3e4c7e668ad73c84be655c27befcfa2b113"
+  },
+  "optimized": {
+    "url": "http://127.0.0.1:4173",
+    "readyMs": 16828,
+    "buildings": 152,
+    "trees": {
+      "forest": 9237,
+      "observed": 131
+    },
+    "fleet": {
+      "vehicles": 118,
+      "models": 5,
+      "source": "CC0 imported templates"
+    },
+    "roads": 402,
+    "treeGeometryHash": "54de76bfeae78dc36db61620bce5b3e4c7e668ad73c84be655c27befcfa2b113"
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: No empty-buffer or WebGL errors",
+  "failureState": {
+    "ready": true,
+    "year": 2025,
+    "position": [
+      -19.302999999999997,
+      26.015
+    ],
+    "y": 0.07205920000000832,
+    "heading": 0.55,
+    "speed": 0,
+    "grounded": true,
+    "flying": false,
+    "flight": {
+      "mode": "ground",
+      "blend": 0
+    },
+    "animation": {
+      "state": "idle",
+      "weights": {
+        "idle": 0.9999999999999998,
+        "walk": 1.7726653973818148e-16,
+        "run": 0
+      },
+      "idleFrame": 108.22208582639678,
+      "walkFrame": 44.54756024287201,
+      "runFrame": 0
+    },
+    "riding": false,
+    "bike": {
+      "visible": false,
+      "speedKmh": 75.60000000000001,
+      "phase": 0,
+      "wheelAngle": 0,
+      "joints": {
+        "L": {
+          "UpperLeg": [
+            -0.10960411589144314,
+            0.771283820271492,
+            0.03945383386007961
+          ],
+          "LowerLeg": [
+            -0.12463459585353576,
+            0.4729533940553665,
+            0.06350937876527496
+          ],
+          "Foot": [
+            -0.11030015903509138,
+            0.018393024802207947,
+            -0.013954292120502032
+          ],
+          "Palm": [
+            -0.22217663055823778,
+            0.8206580430269241,
+            0.09522462671282028
+          ]
+        },
+        "R": {
+          "UpperLeg": [
+            0.11444085048412944,
+            0.7712837010622025,
+            0.03945378931541654
+          ],
+          "LowerLeg": [
+            0.13164586506047726,
+            0.47247280180454254,
+            0.07305088511907343
+          ],
+          "Foot": [
+            0.1137448073404812,
+            0.018393024802207947,
+            -0.013954336665165101
+          ],
+          "Palm": [
+            0.23360008222687156,
+            0.8340586572885513,
+            0.06264611299059197
+          ]
+        }
+      }
+    },
+    "coverage": {
+      "roads": 402,
+      "footways": 237,
+      "forests": 14
+    },
+    "elevation": 199.4580592,
+    "runToggled": false,
+    "camera": {
+      "yaw": 0.55,
+      "pitch": -0.17500000000000002,
+      "desired": 6,
+      "actual": 6,
+      "obstruction": null
+    },
+    "buildingModelYear": 2025,
+    "buildingGeometryCache": {
+      "entries": 73,
+      "estimatedArrayBytes": 38692736,
+      "hits": 199,
+      "misses": 73,
+      "limitBytes": 50331648
+    },
+    "fleet": {
+      "vehicles": 118,
+      "models": 5,
+      "source": "CC0 imported templates"
+    },
+    "shadows": {
+      "casters": 503,
+      "updates": 1,
+      "cached": true
+    },
+    "collision": {
+      "queries": 6692,
+      "candidates": 17610
+    },
+    "groundTimings": {
+      "prepareMs": 934.6999999880791,
+      "resolveMs": 2667.599999964237,
+      "terrainMs": 4740.700000047684,
+      "meshMs": 5179.199999988079
+    },
+    "trees": {
+      "forest": 9237,
+      "observed": 131
+    },
+    "buildingIds": [
+      "osm-way-39621940",
+      "osm-way-40478076",
+      "osm-way-41902198",
+      "osm-way-41902200",
+      "osm-way-41902202",
+      "osm-way-41902204",
+      "osm-way-44104601",
+      "osm-way-44104602",
+      "osm-way-44104603",
+      "osm-way-44104604",
+      "osm-way-44104605",
+      "osm-way-44104606",
+      "osm-way-44104607",
+      "osm-way-44104608",
+      "osm-way-44104609",
+      "osm-way-44104610",
+      "osm-way-44104611",
+      "osm-way-44104612",
+      "osm-way-44104613",
+      "osm-way-44104614",
+      "osm-way-44104615",
+      "osm-way-44104616",
+      "osm-way-44104617",
+      "osm-way-44104618",
+      "osm-way-44104619",
+      "osm-way-44104620",
+      "osm-way-44104622",
+      "osm-way-44104623",
+      "osm-way-44104625",
+      "osm-way-44104626",
+      "osm-way-44104627",
+      "osm-way-44104628",
+      "osm-way-44104629",
+      "osm-way-44104630",
+      "osm-way-44104631",
+      "osm-way-44104637",
+      "osm-way-44104639",
+      "osm-way-44104640",
+      "osm-way-44104643",
+      "osm-way-44104644",
+      "osm-way-44104645",
+      "osm-way-44104646",
+      "osm-way-44104647",
+      "osm-way-44104662",
+      "osm-way-44104664",
+      "osm-way-44104665",
+      "osm-way-44104668",
+      "osm-way-44104675",
+      "osm-way-47450705",
+      "osm-way-47450708",
+      "osm-way-47450739",
+      "osm-way-47463138",
+      "osm-way-84301838",
+      "osm-way-116967650",
+      "osm-way-116967651",
+      "osm-way-137804988",
+      "osm-way-138246207",
+      "osm-way-138966440",
+      "osm-way-138966478",
+      "osm-way-144271762",
+      "osm-way-144327014",
+      "osm-way-144329567",
+      "osm-way-144329569",
+      "osm-way-144329570",
+      "osm-way-144340418",
+      "osm-way-144480152",
+      "osm-way-158469832",
+      "osm-way-161888573",
+      "osm-way-161888574",
+      "osm-way-161888576",
+      "osm-way-161888578",
+      "osm-way-161888581",
+      "osm-way-161888582",
+      "osm-way-258625152",
+      "osm-way-447227123",
+      "osm-way-503207700",
+      "osm-way-503207701",
+      "osm-way-503210194",
+      "osm-way-503210197",
+      "osm-way-503210199",
+      "osm-way-503210959",
+      "osm-way-503211625",
+      "osm-way-503211626",
+      "osm-way-503211627",
+      "osm-way-503211628",
+      "osm-way-503217686",
+      "osm-way-503217689",
+      "osm-way-503217692",
+      "osm-way-503217694",
+      "osm-way-503217696",
+      "osm-way-503217698",
+      "osm-way-503221002",
+      "osm-way-522080889",
+      "osm-way-522931669",
+      "osm-way-688136384",
+      "osm-way-692563185",
+      "osm-way-694519271",
+      "osm-way-694519272",
+      "osm-way-696951549",
+      "osm-way-702237241",
+      "osm-way-899470613",
+      "osm-way-1066977044",
+      "osm-way-1067987564",
+      "osm-way-1124147859",
+      "osm-way-1139282793",
+      "osm-way-1139282794",
+      "osm-way-1139282799",
+      "osm-way-1223026889",
+      "osm-way-1251989321",
+      "osm-way-1253353043",
+      "osm-way-1265837301",
+      "osm-way-1283272815",
+      "osm-relation-2611805",
+      "osm-way-27950159",
+      "osm-way-44104641",
+      "osm-way-44104666",
+      "osm-way-44104667",
+      "osm-way-44104670",
+      "osm-way-44104671",
+      "osm-way-44104680",
+      "osm-way-46597334",
+      "osm-way-138973020",
+      "osm-way-144481259",
+      "osm-way-503248597",
+      "osm-way-503248598",
+      "osm-way-522080888",
+      "osm-way-602891290",
+      "osm-way-602891292",
+      "osm-way-691704722",
+      "osm-way-1124147858",
+      "osm-relation-2611806",
+      "osm-relation-9604729",
+      "osm-way-40478057",
+      "osm-way-44104634",
+      "osm-way-44104656",
+      "osm-way-44104660",
+      "osm-way-44104661",
+      "osm-way-44104663",
+      "osm-way-44104669",
+      "osm-way-44104672",
+      "osm-way-44104673",
+      "osm-way-44104674",
+      "osm-way-44104676",
+      "osm-way-44104678",
+      "osm-way-47943446",
+      "osm-way-144276426",
+      "osm-way-144324767",
+      "osm-way-521743963",
+      "osm-way-44104681",
+      "reference-pavilion-12a",
+      "reference-ventilation-12",
+      "reference-clinic-october5a-construction"
+    ],
+    "buildings": 152,
+    "buildingModels": [
+      {
+        "id": "osm-way-40478076",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104608",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104616",
+        "sections": 6,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104617",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104625",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104637",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104639",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104646",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104647",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-116967650",
+        "sections": 3,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-116967651",
+        "sections": 5,
+        "floors": 12,
+        "asset": "motoonoff-ii57-adapted"
+      },
+      {
+        "id": "osm-way-44104661",
+        "sections": 4,
+        "floors": 5,
+        "asset": "input-render-low-panel-adapted"
+      },
+      {
+        "id": "osm-way-44104674",
+        "sections": 4,
+        "floors": 5,
+        "asset": "input-render-low-panel-adapted"
+      }
+    ],
+    "towerModels": [
+      {
+        "id": "osm-way-41902198",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104622",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104623",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104627",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104628",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104629",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104640",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          2,
+          6
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104643",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104664",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-way-44104665",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          0,
+          4
+        ],
+        "bays": 5
+      },
+      {
+        "id": "osm-relation-9604729",
+        "basis": "october4",
+        "floors": 16,
+        "loggiaEdges": [
+          2,
+          6
+        ],
+        "bays": 5
+      }
+    ],
+    "meshes": 4887,
+    "materials": 392,
+    "textures": 281,
+    "activeMeshes": 1499,
+    "triangles": 8180485,
+    "drawCalls": 1498,
+    "fps": 1.4226369999414863,
+    "frames": 1369,
+    "elapsed": 28.407299999892672,
+    "switches": 3,
+    "switchMs": 19644.100000023842,
+    "generationMs": 19437.100000023842,
+    "character": {
+      "skeletons": 1,
+      "bones": 31,
+      "skinnedMeshes": 6
+    },
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "free": true,
+    "mapExpanded": false,
+    "research": false
+  },
+  "invalidPerformanceEvidence": true,
+  "warningCount": 257,
+  "note": "Shared Geometry overwrote sibling world0 matrix bindings. These FPS samples are invalid; use flight-performance-browser.json after the fix."
+}

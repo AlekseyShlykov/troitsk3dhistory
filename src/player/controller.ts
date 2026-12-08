@@ -1,3 +1,5 @@
+import {Flight} from './flight';
+import {FlightPose} from './flight-pose';
 import { Scene } from '@babylonjs/core/scene';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -16,22 +18,25 @@ export class Player {
   readonly root:TransformNode;
   animation!:Locomotion;
   riding=false;private bicycle!:Bicycle;
+  readonly flight:Flight;private flightPose!:FlightPose;private flightEngaged=false;private flightPitch=0;private flightBank=0;
   speed=0; heading=0; verticalSpeed=0;grounded=true;
   private vx=0;private vz=0;
   constructor(private scene:Scene,readonly collision:CollisionWorld,private heightAt:(x:number,z:number,approachY?:number)=>number) {
-    this.root=new TransformNode('civilian-player',scene);
+    this.root=new TransformNode('civilian-player',scene);this.flight=new Flight(collision,heightAt);
   }
   async load() {
     const container=await LoadAssetContainerAsync(`${import.meta.env.BASE_URL}assets/characters/civilian.glb`,this.scene);
     if(container.skeletons.length!==1) throw new Error('Civilian asset must contain a skin');
     container.addAllToScene();
     for(const group of container.animationGroups) group.stop();
-    const model=new TransformNode('civilian-model',this.scene);model.parent=this.root;
+    const pivot=new TransformNode('civilian-flight-pivot',this.scene);pivot.parent=this.root;
+    const model=new TransformNode('civilian-model',this.scene);model.parent=pivot;
     container.rootNodes.forEach(n=>{n.parent=model;});
     // Source GLB has unusual units. Normalize from bind-pose bounds once only.
     const bounds=model.getHierarchyBoundingVectors(true);
     const scale=movementConfig.height/(bounds.max.y-bounds.min.y);
-    model.scaling.setAll(scale);model.position.y=-bounds.min.y*scale;
+    model.scaling.setAll(scale);model.position.y=-bounds.min.y*scale-.9;pivot.position.y=.9;
+    this.flightPose=new FlightPose(pivot,container.transformNodes);
     // Quaternius faces glTF +Z; Babylon's glTF conversion preserves the forward axis here.
     model.rotation.y=0;
     for(const m of container.meshes) {m.isPickable=false;m.receiveShadows=true;m.alwaysSelectAsActiveMesh=true;}
@@ -41,18 +46,30 @@ export class Player {
     };
     this.animation=new Locomotion(clip('Idle'),clip('Walk'),clip('Run'));
     this.bicycle=new Bicycle(this.scene,this.root,container.transformNodes);
-    this.scene.onBeforeRenderObservable.add(()=>{if(this.riding)this.bicycle.pose();});
+    this.scene.onBeforeRenderObservable.add(()=>{if(this.riding)this.bicycle.pose();else if(this.flight.active)this.flightPose.update(this.flight.blend,this.flightPitch,this.flight.crouch,this.flightBank);});
     return [...container.meshes,...this.bicycle.meshes];
   }
-  toggleBike(){this.riding=!this.riding;this.bicycle.enabled=this.riding;this.animation.setRiding(this.riding);this.vx=this.vz=this.speed=0;}
+  toggleBike(){if(this.flight.active)return false;this.riding=!this.riding;this.bicycle.enabled=this.riding;this.animation.setRiding(this.riding);this.vx=this.vz=this.speed=0;return true;}
+  toggleFlight(){
+    if(this.flight.active){if(this.flight.mode==='landing'){this.flight.mode='flying';return;}this.flight.land(this.position);return;}
+    if(this.riding)this.toggleBike();this.flight.start(this.root.position.y);this.flightEngaged=true;this.animation?.setRiding(true);this.vx=this.vz=this.speed=0;
+  }
+  private endFlight(){this.flight.reset();this.flightPose?.restore();this.flightEngaged=false;this.animation?.setRiding(false);this.verticalSpeed=0;}
   get bikeDebug(){return this.bicycle.debug;}
   teleport(p:Point){
+    if(this.flightEngaged)this.endFlight();
     const safe=this.collision.safePosition(p);
     this.root.position.set(safe[0],this.heightAt(...safe),safe[1]);
-    this.vx=this.vz=this.speed=this.verticalSpeed=0;
+    this.vx=this.vz=this.speed=this.verticalSpeed=0;this.grounded=true;
   }
-  update(dt:number,input:Input,yaw:number,enabled=true) {
+  update(dt:number,input:Input,yaw:number,enabled=true,pitch=0) {
     const m=enabled?input.movement:{x:0,z:0,turn:0,running:false};
+    if(this.flight.active){
+      this.flightPitch=pitch;this.flightBank=m.x;this.flight.update(dt,this.root.position,m,yaw,pitch,enabled);
+      this.speed=this.flight.speed;this.grounded=!this.flight.active;this.heading=yaw;this.root.rotation.y=yaw;
+      if(!this.flight.active)this.endFlight();else if(this.animation)this.animation.state=this.flight.mode;
+      return;
+    }
     const speed=this.riding?movementConfig.bikeSpeed:m.running?movementConfig.runSpeed:movementConfig.walkSpeed;
     const tx=(Math.sin(yaw)*m.z+Math.cos(yaw)*m.x)*speed;
     const tz=(Math.cos(yaw)*m.z-Math.sin(yaw)*m.x)*speed;
@@ -65,7 +82,7 @@ export class Player {
     if(ground-p.y<movementConfig.stepHeight+.02) {p.x=next[0];p.z=next[1];}
     const actualSpeed=Math.hypot(p.x-oldX,p.z-oldZ)/Math.max(dt,.001);
     this.speed=actualSpeed;
-    const floor=this.heightAt(p.x,p.z,p.y);
+    const floor=p.x===next[0]&&p.z===next[1]?ground:this.heightAt(p.x,p.z,p.y);
     this.verticalSpeed-=movementConfig.gravity*dt;
     p.y+=this.verticalSpeed*dt;
     if(p.y<=floor||floor-p.y<=movementConfig.stepHeight&&this.grounded) {

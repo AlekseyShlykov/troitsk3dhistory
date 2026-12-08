@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07T20:28:35.590Z",
+  "url": "http://127.0.0.1:5173",
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "method": "Cold load and ordinary reload in the same Chrome context with HTTP cache enabled; CDP records disk/memory-cache responses. No request interception.",
+  "checks": [],
+  "runs": [],
+  "errors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "emptyGeometryWarnings": [],
+  "cachedResponses": 1,
+  "success": false,
+  "failure": "TimeoutError: page.waitForFunction: Timeout 180000ms exceeded.",
+  "optimizedResponses": 571,
+  "note": "Concurrent full forest tests and production build under memory pressure; no completed startup sample. Full tests exceeded their deadlines too. Repeating checks sequentially."
+}

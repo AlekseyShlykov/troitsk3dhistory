@@ -1,3 +1,8 @@
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {Scene} from '@babylonjs/core/scene';
+import {Vector3} from '@babylonjs/core/Maths/math.vector';
+import {OrbitCamera} from '../src/camera/orbit';
+import {defaults} from '../src/ui/settings';
 import { describe, expect, it } from 'vitest';
 import { CollisionWorld } from '../src/player/collision';
 import { angleDifference, damp, geoToLocal, inPolygon, localToGeo, seeded,outwardNormal } from '../src/world/math';
@@ -67,9 +72,27 @@ describe('collision, relocation and camera clearance',()=>{
   it('retracts the camera for a wall, but allows looking above a building',()=>{
     const w=collision();expect(w.cameraDistance([-3,1.4,5],[5,1.4,5])).toBeCloseTo(2.75,2);expect(w.cameraDistance([-3,40,5],[5,40,5])).toBeCloseTo(8,2);
   });
+  it('keeps an aerial camera above roofs and below bridge undersides',()=>{
+    const w=collision();expect(w.cameraDistance([5,34,5],[5,24,5])).toBeCloseTo(3.75,6);
+    expect(w.cameraDistance([5,-4,5],[5,4,5])).toBeCloseTo(3.75,6);
+    expect(w.cameraDistance([15,34,5],[15,24,5])).toBeCloseTo(10,6);
+    expect(w.cameraDistance([10.1,34,5],[10.1,24,5])).toBeCloseTo(3.75,6);
+  });
   it('enforces the playable boundary',()=>{const w=collision();w.bounds=[-20,-20,20,20];expect(w.isFree([30,0])).toBe(false);expect(w.move([19,15],[10,0])[0]).toBeLessThan(20);});
 });
 describe('movement and animation',()=>{
+  it('keeps the aerial camera with a fast-moving avatar and retains walking smoothing',()=>{
+    const engine=new NullEngine(),scene=new Scene(engine),orbit=new OrbitCamera(scene,new CollisionWorld());
+    try{
+      orbit.update(1,Vector3.Zero(),[0,0,0],defaults,true);
+      orbit.update(1/60,new Vector3(10,100,0),[0,0,0],defaults,false,true);
+      expect(orbit.camera.position.x).toBeCloseTo(10,6);expect(orbit.camera.position.y).toBeGreaterThan(100);
+      orbit.update(1,Vector3.Zero(),[0,0,0],defaults,true);
+      orbit.update(1/60,new Vector3(10,0,0),[0,0,0],defaults);
+      expect(orbit.camera.position.x).toBeGreaterThan(0);expect(orbit.camera.position.x).toBeLessThan(9);
+    }finally{scene.dispose();engine.dispose();}
+  });
+
   it('makes acceleration independent of frame rate',()=>{
     let a=0,b=0;for(let i=0;i<30;i++)a=damp(a,4,9,1/30);for(let i=0;i<120;i++)b=damp(b,4,9,1/120);expect(a).toBeCloseTo(b,9);
   });

@@ -65,6 +65,8 @@ describe('district expansion and evidence boundaries',()=>{
   const roads=roadsAt(data,2025),clear=roadClearance(roads),random=seeded(731),b=data.meta.bounds;
   const points:Point[]=Array.from({length:800},()=>[b[0]+random()*(b[2]-b[0]),b[1]+random()*(b[3]-b[1])]);
   for(const r of roads)for(const p of [r.points[0],r.points.at(-1)!])points.push(p);
+  // The full-city brute-force oracle dominates time; this is a correctness
+  // comparison, not a five-second benchmark of the indexed implementation.
   for(const p of points)expect(clear(p)).toBe(roadDistance(p,roads)>=2.4);
- });
+ },15000);
 });

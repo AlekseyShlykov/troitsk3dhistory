@@ -1,12 +1,12 @@
 export class Input {
   readonly keys=new Set<string>();
-  runToggled=false;
+  runToggled=false;flightControls=false;
   lookX=0; lookY=0; wheel=0; dragging=false; locked=false;
   private lastX=0; private lastY=0;
   constructor(readonly canvas: HTMLCanvasElement,private shortcut:(key: string)=>void) {
     window.addEventListener('keydown',e=>{
       if((e.target as HTMLElement)?.matches('input,select,textarea')||document.querySelector('dialog[open]')) return;
-      if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','KeyX'].includes(e.code)) e.preventDefault();
+      if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','KeyX','KeyZ'].includes(e.code)) e.preventDefault();
       this.keys.add(e.code);
       if(!e.repeat) this.shortcut(e.code);
     });
@@ -23,6 +23,7 @@ export class Input {
     window.addEventListener('pointerup',()=>{this.dragging=false;});
     window.addEventListener('pointermove',e=>{
       if(this.locked) {this.lookX+=e.movementX;this.lookY+=e.movementY;}
+      else if(this.flightControls&&(e.target===canvas||this.dragging)) {this.lookX+=e.movementX;this.lookY+=e.movementY;}
       else if(this.dragging) {this.lookX+=e.clientX-this.lastX;this.lookY+=e.clientY-this.lastY;}
       this.lastX=e.clientX;this.lastY=e.clientY;
     });
@@ -35,6 +36,6 @@ export class Input {
   get movement(){
     const turn=Number(this.keys.has('KeyD')||this.keys.has('ArrowRight'))-Number(this.keys.has('KeyA')||this.keys.has('ArrowLeft'));
     let z=Number(this.keys.has('KeyW')||this.keys.has('ArrowUp'))-Number(this.keys.has('KeyS')||this.keys.has('ArrowDown'));
-    return {x:0,z,turn,running:this.runToggled||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight')};
+    return {x:this.flightControls?turn:0,z,turn:this.flightControls?0:turn,running:this.runToggled||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight')};
   }
 }
