@@ -1,3 +1,4 @@
+import {loadingLine} from './loading-lines';
 /** Give the loading screen a paint before the next CPU-heavy phase. The
  * timeout also lets startup proceed when a background tab suspends rAF. */
 const paint=()=>new Promise<void>(resolve=>{
@@ -18,7 +19,7 @@ export class LoadingScreen {
     if(this.failed)return;
     this.value=Math.max(this.value,Math.min(100,Math.round(value)));
     this.bar.value=this.value;this.percent.value=this.value+'%';
-    this.message.textContent=message;
+    this.message.textContent=loadingLine(message);
     this.bar.setAttribute('aria-valuetext',`${this.value}% · ${message}`);
   }
   async stage(value:number,message:string){this.update(value,message);await paint();}

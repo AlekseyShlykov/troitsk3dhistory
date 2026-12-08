@@ -12,7 +12,7 @@ try{
  await page.addInitScript(()=>{
   window.__LOADING_TRACE__=[];
   const record=()=>requestAnimationFrame(()=>{const p=document.querySelector('#loading-progress');if(!p)return;
-   const entry={value:p.value,message:document.querySelector('#loading-message')?.textContent,at:performance.now(),ready:!!window.__SOLNECHNAYA__};
+   const entry={value:p.value,message:document.querySelector('#loading-progress')?.getAttribute('aria-valuetext')??'',caption:document.querySelector('#loading-message')?.textContent,at:performance.now(),ready:!!window.__SOLNECHNAYA__};
    const last=window.__LOADING_TRACE__.at(-1);if(last?.value!==entry.value||last?.message!==entry.message)window.__LOADING_TRACE__.push(entry);
   });
   new MutationObserver(record).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['value']});
