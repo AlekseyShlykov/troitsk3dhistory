@@ -31,6 +31,8 @@ import { OrbitCamera } from './camera/orbit';
 import { MapView } from './minimap/map';
 import { Ambience } from './audio/ambience';
 import { Radio } from './audio/radio';
+import { MapEditor } from './editor/map-editor';
+import { applyMapEdits, loadMapEdits, pristineOf } from './editor/map-edits';
 import { localToGeo, terrainHeight } from './world/math';
 import { installElevation, absoluteHeight } from './world/elevation';
 import { loadSettings, saveSettings } from './ui/settings';
@@ -59,6 +61,8 @@ async function start() {
   if(!response.ok)throw new Error('Не удалось загрузить карту города. Обновите страницу.');
   const datasetText=await response.text(),data:WorldData=JSON.parse(datasetText),settings=loadSettings();
   const datasetHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(datasetText))),b=>b.toString(16).padStart(2,'0')).join('');
+  // Owner debug-map edits (M) sit on top of the generated geography.
+  const pristine=pristineOf(data),mapEdits=await loadMapEdits(import.meta.env.BASE_URL);applyMapEdits(data,pristine,mapEdits);
   await loading.stage(8,'Загружаем рельеф…');
   const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
   if(!demResponse.ok)throw new Error('Не удалось загрузить рельеф города. Обновите страницу.');
@@ -156,6 +160,10 @@ async function start() {
       $('#time-transition').classList.remove('traveling');switching=false;
     }
   }
+  const editor=new MapEditor(data,pristine,mapEdits,()=>{
+    applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);player.teleport(player.position);toast('Правки карты применены');canvas.focus();
+  });
+  document.body.append(editor.root);
   function shortcut(code:string) {
     if(intro.handleKey(code))return;
     if(code==='Escape'){
@@ -164,7 +172,7 @@ async function start() {
     }
     if(dialogs.some(d=>d.open))return;
     if(code==='Digit1')void changeYear(1985);if(code==='Digit2')void changeYear(2005);if(code==='Digit3')void changeYear(2025);
-    if(code==='KeyM')toggleMap();if(code==='KeyT')setResearch();if(code==='KeyR')void radio.toggle(settings.volume);if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
+    if(code==='KeyM'){editor.player=[player.position[0],player.position[1]];editor.toggle(true,year);input.release();}if(code==='KeyT')setResearch();if(code==='KeyR')void radio.toggle(settings.volume);if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
     if(code==='KeyX')toggleBike();
     if(code==='KeyZ')toggleFlight();
     if(code==='KeyF')openPhoto();

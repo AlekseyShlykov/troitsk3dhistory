@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import type { Plugin } from 'vite';
 
 // Prebundle every application entry together: Babylon's lazy shaders must not
 // trigger a new optimizer generation while an existing page is still loading.
@@ -42,12 +43,38 @@ export const dependencyCacheKey = createHash('sha256')
   .update(readFileSync(new URL('./vite.config.ts', import.meta.url)))
   .digest('hex').slice(0, 12);
 
+
+// Dev-only: the debug map editor (M) saves owner edits into the repository.
+// data/overrides keeps the source copy; public/data serves it to the game.
+function mapEditsPlugin(): Plugin {
+  return {
+    name: 'owner-map-edits',
+    configureServer(server) {
+      server.middlewares.use('/__map-edits', (req, res) => {
+        if (req.method !== 'POST') { res.statusCode = 405; res.end(); return; }
+        let body = '';
+        req.on('data', chunk => { body += chunk; if (body.length > 20e6) req.destroy(); });
+        req.on('end', () => {
+          try {
+            const edits = JSON.parse(body);
+            if (edits?.version !== 1 || !Array.isArray(edits.edits)) throw new Error('Invalid edits');
+            const text = JSON.stringify(edits, null, 1) + '\n';
+            for (const file of ['data/overrides/owner-map-edits.json', 'public/data/owner-map-edits.json']) writeFileSync(new URL('./' + file, import.meta.url), text);
+            res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ ok: true, edits: edits.edits.length }));
+          } catch (error) { res.statusCode = 400; res.end(String(error)); }
+        });
+      });
+    }
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   // A forced rebuild changes Vite's browserHash even for the same graph.
   // Give that explicit operation fresh lazy-module URLs too.
   cacheDir: `.local/${mode === 'test' ? 'vitest' : 'vite'}-${dependencyCacheKey}${mode !== 'test' && process.argv.includes('--force') ? '-force-' + Date.now().toString(36) : ''}`,
   optimizeDeps: { include: optimizedDependencies, noDiscovery: true },
   base: './',
+  plugins: [mapEditsPlugin()],
   server:{proxy:{'/api/comments':'http://127.0.0.1:8787','/api/photos':'http://127.0.0.1:8787'}},
   preview:{proxy:{'/api/comments':'http://127.0.0.1:8787','/api/photos':'http://127.0.0.1:8787'}},
   build: {

@@ -53,3 +53,14 @@
 #loading[data-status=error] #loading-progress{accent-color:#c38e8a}
 #loading[data-status=error] #loading-progress::-webkit-progress-value{background:#c38e8a}
 #loading[data-status=error] #loading-progress::-moz-progress-bar{background:#c38e8a}
+
+/* Debug map editor (M) */
+#map-editor{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#1d2720;color:#f0e6cf;font:13px "PT Sans",sans-serif;outline:none}
+#map-editor[hidden]{display:none}
+#map-editor .me-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#121a15;border-bottom:1px solid #34463a}
+#map-editor .me-group{display:inline-flex;gap:2px}
+#map-editor button{font:inherit;color:inherit;background:#26342b;border:1px solid #3d5245;border-radius:4px;padding:4px 8px;cursor:pointer}
+#map-editor button[aria-pressed="true"]{background:#c9a46a;color:#16201a;border-color:#c9a46a}
+#map-editor select,#map-editor input[type=range]{vertical-align:middle}
+#map-editor canvas{flex:1;width:100%;min-height:0;cursor:crosshair;touch-action:none}
+#map-editor .me-status{padding:5px 12px;background:#121a15;border-top:1px solid #34463a;font-variant-numeric:tabular-nums}
