@@ -1,9 +1,9 @@
-import type {Land,Point,Road,WorldData,Year} from '../world/types';
+import type {Hedge,Land,Point,Road,WorldData,Year} from '../world/types';
 
 /** Owner debug-map edits (M). Stored separately from geography and applied on
  * top of the generated world at load, so every change stays reviewable and can
  * later be folded into data/overrides by the pipeline. */
-export type EditKind='road'|'footway'|'trail'|'forest';
+export type EditKind='road'|'footway'|'trail'|'forest'|'hedge';
 export type EraseTarget='all'|'roads'|'paths'|'forest';
 export interface AddEdit{id:string;op:'add';kind:EditKind;years:Year[];points:Point[];created:string}
 export interface EraseEdit{id:string;op:'erase';target:EraseTarget;years:Year[];circles:[number,number,number][];created:string}
@@ -34,8 +34,8 @@ export async function saveMapEdits(edits:MapEdits):Promise<'file'|'local'>{
   return 'local';
 }
 
-export interface Pristine{roads:Road[];paths:Road[];land:Land[]}
-export const pristineOf=(data:WorldData):Pristine=>structuredClone({roads:data.roads,paths:data.environment?.paths??[],land:data.land});
+export interface Pristine{roads:Road[];paths:Road[];land:Land[];hedges:Hedge[]}
+export const pristineOf=(data:WorldData):Pristine=>structuredClone({roads:data.roads,paths:data.environment?.paths??[],land:data.land,hedges:data.environment?.hedges??[]});
 
 const ROUTE={road:{kind:'residential',width:6,surface:'asphalt'},footway:{kind:'footway',width:1.8,surface:'asphalt'},trail:{kind:'path',width:1.2,surface:'ground'}} as const;
 const period=(year:Year,points?:Point[])=>({year,confidence:'inferred' as const,evidence:[EDIT_EVIDENCE],note:'Нарисовано владельцем в отладочной карте.',...(points?{points}:{})});
@@ -72,9 +72,10 @@ const isPath=(r:Road)=>['footway','path','pedestrian','cycleway','steps','track'
 
 /** Rebuild roads/paths/land from the pristine copy plus every edit, in order. */
 export function applyMapEdits(data:WorldData,pristine:Pristine,edits:MapEdits){
-  const roads=structuredClone(pristine.roads),paths=structuredClone(pristine.paths),land=structuredClone(pristine.land);
+  const roads=structuredClone(pristine.roads),paths=structuredClone(pristine.paths),land=structuredClone(pristine.land);let hedges=structuredClone(pristine.hedges??[]);
   for(const edit of edits.edits){
     if(edit.op==='add'){
+      if(edit.kind==='hedge'){if(edit.points.length>=2)for(const y of edit.years)hedges.push({id:`owner-edit-${edit.id}-${y}`,points:edit.points,kind:'hedge',width:1,height:1.1,from:y,to:y,confidence:'inferred',evidence:[EDIT_EVIDENCE],note:'Нарисовано владельцем в отладочной карте.'});continue;}
       if(edit.kind==='forest'){if(edit.points.length>=3)land.push({id:'owner-edit-'+edit.id,kind:'wood',points:edit.points,periods:edit.years.map(y=>period(y))});continue;}
       if(edit.points.length<2)continue;
       const spec=ROUTE[edit.kind];
@@ -95,6 +96,13 @@ export function applyMapEdits(data:WorldData,pristine:Pristine,edits:MapEdits){
           runs.forEach((run,k)=>list.push({...structuredClone(r),id:`${r.id}~${year}e${edit.id.slice(-4)}${k}`,points:run,periods:[{...structuredClone(p),points:run}]}));
         }
       }
+      if(edit.target==='all')hedges=hedges.flatMap(h=>{
+        if(year<h.from||year>h.to)return [h];
+        const runs=clipPolyline(h.points,edit.circles.map(([x,z,r])=>[x,z,r+h.width/2] as [number,number,number]));
+        if(runs.length===1&&runs[0].length===h.points.length)return [h];
+        const keep=[...(h.from<year?[{...h,to:(year===2025?2005:1985) as Year}]:[]),...(h.to>year?[{...h,id:h.id+'~after'+year,from:(year===1985?2005:2025) as Year}]:[])];
+        return [...keep,...runs.map((run,k)=>({...h,id:`${h.id}~${year}e${k}`,points:run,from:year,to:year}))];
+      });
       if(edit.target!=='all'&&edit.target!=='forest')continue;
       for(const l of [...land]){
         if(!['wood','forest'].includes(l.kind))continue;
@@ -106,6 +114,6 @@ export function applyMapEdits(data:WorldData,pristine:Pristine,edits:MapEdits){
       }
     }
   }
-  data.roads=roads;if(data.environment)data.environment.paths=paths;data.land=land;
+  data.roads=roads;if(data.environment){data.environment.paths=paths;data.environment.hedges=hedges;}data.land=land;
   if(!data.evidence.some(e=>e.id===EDIT_EVIDENCE))data.evidence.push({id:EDIT_EVIDENCE,title:'Правки владельца в отладочной карте (M)',url:'',kind:'owner correction',license:'Project-authored',status:'Applied at load from data/owner-map-edits.json',notes:'Нарисованные дороги, тропинки и лес; стирание существующих.',accessed:''});
 }

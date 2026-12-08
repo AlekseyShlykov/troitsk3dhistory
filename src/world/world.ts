@@ -32,6 +32,8 @@ import { renderSiteModel,siteGeometry } from '../buildings/site-model';
 import { renderEraModel } from '../buildings/era-model';
 import { passageColliders } from '../buildings/passage';
 import { renderPlayObject,playObjectGround } from '../environment/play-objects';
+import { renderHedge } from '../environment/hedges';
+import { hedgesAt } from '../timeline/environment';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
@@ -223,6 +225,7 @@ export class World {
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
     for(const landmark of landmarksAt(this.data,year)){renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);renderPlayObject(this.scene,landmark,batches,this.collision);}
+    for(const hedge of hedgesAt(this.data,year))renderHedge(this.scene,hedge,batches,this.collision);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
     this.entranceIndex=new SpatialIndex();

@@ -1,10 +1,10 @@
 import type {Point,WorldData,Year} from '../world/types';
-import {roadsAt,landAt} from '../timeline/environment';
+import {roadsAt,landAt,hedgesAt} from '../timeline/environment';
 import {snapshot} from '../timeline/snapshot';
 import {applyMapEdits,saveMapEdits,type EditKind,type EraseEdit,type EraseTarget,type MapEdits,type Pristine} from './map-edits';
 
 type Tool='pan'|'erase'|EditKind;
-const TOOLS:[Tool,string][]=[['pan','✋ Рука'],['erase','⌫ Ластик'],['road','Дорога'],['footway','Дорожка'],['trail','Тропинка'],['forest','Лес']];
+const TOOLS:[Tool,string][]=[['pan','✋ Рука'],['erase','⌫ Ластик'],['road','Дорога'],['footway','Дорожка'],['trail','Тропинка'],['forest','Лес'],['hedge','Кусты']];
 const YEARS:Year[]=[1985,2005,2025];
 
 /** Debug top-down editor (M): erase or draw roads, paths and woodland per era.
@@ -115,6 +115,7 @@ export class MapEditor{
       c.strokeStyle=own?'#ffb347':r.surface==='ground'||r.surface==='dirt'||r.kind==='path'?'#c9a46a':path?'#eadcc0':'#9aa6ad';
       c.lineWidth=Math.max(path?1.2:2,r.width*this.scale);c.lineCap='round';c.lineJoin='round';c.setLineDash(r.kind==='path'?[4*k,3*k]:[]);c.stroke();c.setLineDash([]);
     }
+    for(const h of hedgesAt(this.view,this.year)){c.beginPath();h.points.forEach((p,i)=>{const q=at(p);i?c.lineTo(...q):c.moveTo(...q);});c.strokeStyle=h.id.startsWith('owner-edit-')?'#9be37a':'#5fae4a';c.lineWidth=Math.max(2,h.width*this.scale);c.setLineDash([2*k,1.5*k]);c.stroke();c.setLineDash([]);}
     if(this.stroke){c.fillStyle='rgba(255,80,80,.35)';for(const [x,z,r] of this.stroke.circles){const q=at([x,z]);c.beginPath();c.arc(q[0],q[1],r*this.scale,0,Math.PI*2);c.fill();}}
     if(this.draft.length){
       c.beginPath();this.draft.forEach((p,i)=>{const q=at(p);i?c.lineTo(...q):c.moveTo(...q);});c.lineTo(...at(this.cursor));

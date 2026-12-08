@@ -12,6 +12,7 @@ export const spacesAt=(data:WorldData,year:Year)=>(data.environment?.spaces??[])
 export const landmarksAt=(data:WorldData,year:Year)=>(data.environment?.landmarks??[]).filter(s=>year>=s.from&&year<=s.to);
 export const courtsAt=(data:WorldData,year:Year)=>(data.environment?.courts??[]).filter(s=>year>=s.from&&year<=s.to);
 
+export const hedgesAt=(data:WorldData,year:Year)=>(data.environment?.hedges??[]).filter(h=>year>=h.from&&year<=h.to);
 export const fencesAt=(data:WorldData,year:Year)=>(data.environment?.fences??[]).filter(s=>year>=s.from&&year<=s.to);
 export const sportsAt=(data:WorldData,year:Year)=>(data.environment?.sports??[]).filter(s=>year>=s.from&&year<=s.to);
 

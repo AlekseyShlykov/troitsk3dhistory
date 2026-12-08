@@ -139,6 +139,7 @@ export interface BusStop {
 }
 export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
 export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface WorldData {
   meta: { name: string; streetName:string; origin: { lat: number; lon: number }; bounds: [number, number, number, number];
     spawn: Point; heading: number; osmSnapshot: string; seed: number; limitations: string[];playableAreas?:Point[][];vegetationBounds?:[number,number,number,number] };
@@ -154,6 +155,8 @@ export interface WorldData {
     courts?: {id:string;name:string;points:Point[];from:Year;to:Year;style?:'wood-low'|'modern';boardHeight?:number;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
     terrainCuts?:TerrainCut[];
+    /** Roadside hedges/shrub rows read from panoramas; positions approximate. */
+    hedges?:Hedge[];
   };
 }
 export interface Settings {
