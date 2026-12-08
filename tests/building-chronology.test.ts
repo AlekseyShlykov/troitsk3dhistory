@@ -18,8 +18,8 @@ describe('positive historical building presence',()=>{
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
   // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
-  expect(snapshot(data,1985)).toHaveLength(39);expect(snapshot(data,2005)).toHaveLength(118);
-  expect(snapshot(data,2025)).toHaveLength(153);
+  expect(snapshot(data,1985)).toHaveLength(62);expect(snapshot(data,2005)).toHaveLength(184);
+  expect(snapshot(data,2025)).toHaveLength(228);
  });
  it('does not turn missing dates or a bare era allowlist into historical existence',()=>{
   const b=unknown();

@@ -85,6 +85,14 @@ def building_relations(elements):
         if any(m.get('role')=='inner' for m in members):raise ValueError('Building relation holes require explicit support')
         remaining=[copy.deepcopy(ways[int(m['ref'])]['geometry']) for m in members if m['type']=='way' and m.get('role')=='outer']
         if not remaining:continue
+        outer=[int(m['ref']) for m in members if m['type']=='way' and m.get('role')=='outer']
+        if len(remaining)>1 and all(r[0]==r[-1] for r in remaining):
+            # Several closed outer rings = separate blocks of one address
+            # (e.g. Oktyabrsky 15). Keep the relation id for the first block and
+            # emit the others under their member way ids with the relation tags.
+            result.append({**relation,'geometry':remaining[0]})
+            result += [{'type':'way','id':ref,'tags':relation.get('tags',{}),'geometry':ring,'timestamp':relation.get('timestamp'),'evidence':relation.get('evidence')} for ref,ring in zip(outer[1:],remaining[1:])]
+            continue
         ring=remaining.pop(0)
         while remaining:
             for i,part in enumerate(remaining):
@@ -107,7 +115,7 @@ def main():
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
     expansion=CONFIG.get('expansion')
     scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
-    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json']:
+    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json']:
         extension=ROOT/'data/raw/osm'/name
         if expansion and extension.exists():
             extra=json.loads(extension.read_text())['elements']
@@ -115,6 +123,19 @@ def main():
                 # Southern extract supplies fences/paths; new buildings in this
                 # request are limited to the north frontage, not the institute.
                 extra=[e for e in extra if 'building' not in e.get('tags',{}) or not e.get('geometry') or sum(p['lat'] for p in e['geometry'])/len(e['geometry'])>=55.4715]
+            if name=='pushkovykh-2025.json':
+                # The bbox extract also catches the large eastern forest and the
+                # industrial zone; keep landuse/natural areas whose centre lies in scope.
+                def inside(q,poly):
+                    r=False
+                    for i in range(len(poly)):
+                        a,c=poly[i],poly[i-1]
+                        if (a[1]>q[1])!=(c[1]>q[1]) and q[0]<(c[0]-a[0])*(q[1]-a[1])/(c[1]-a[1])+a[0]:r=not r
+                    return r
+                def centre(e):
+                    pts=[local(p['lon'],p['lat']) for p in e['geometry']];return (sum(x for x,_ in pts)/len(pts),sum(z for _,z in pts)/len(pts))
+                area_tags=('landuse','natural','leisure')
+                extra=[e for e in extra if 'building' in e.get('tags',{}) or not any(k in e.get('tags',{}) for k in area_tags) or not e.get('geometry') or inside(centre(e),scope)]
             existing={(e['type'],e['id']) for e in elements}
             elements += [e for e in extra if e['type']=='way' and (e['type'],e['id']) not in existing]
             elements += [e for e in building_relations(extra) if (e['type'],e['id']) not in existing]
@@ -141,7 +162,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())

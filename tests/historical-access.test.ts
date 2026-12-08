@@ -46,7 +46,7 @@ describe('historical courtyard access with explicit uncertainty',()=>{
  });
  it('restores the missing 2005 courtyard/sidewalk and resolves each era surface independently',()=>{
   const modern=roadsAt(data,2025);
-  expect(modern.filter(r=>!r.id.startsWith('era-review-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-'))).toHaveLength(396);
+  expect(modern.filter(r=>!r.id.startsWith('era-review-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-'))).toHaveLength(577); // 396 + 181 Pushkovykh-extension routes (2026-12-08)
   expect(modern.filter(r=>r.id.startsWith('era-review-'))).toHaveLength(2);
   for(const year of [1985,2005] as const){
    const routes=roadsAt(data,year);

@@ -17,6 +17,8 @@ import {Batches} from '../src/environment/batch';
 const data=raw as unknown as WorldData;
 const asset=JSON.parse(readFileSync('public/assets/buildings/low-panel/five-floors.json','utf8')) as LowPanelAsset;
 const houses=data.buildings.filter(b=>b.lowPanelAsset);
+// Pushkovykh extension: five-storey panel blocks seen in 2025 panoramas.
+const EXTENSION_LOW=['Школьная улица, 3','Школьная улица, 5','Школьная улица, 7','Школьная улица, 8'];
 describe('October4-derived towers and supplied low panel model',()=>{
  it('does not backdate the newly observed Sirenevy10 porch geometry',()=>{
   const b=data.buildings.find(b=>b.id==='osm-way-44104643')!,e=b.entrances!.value[0];
@@ -34,7 +36,7 @@ describe('October4-derived towers and supplied low panel model',()=>{
   }finally{scene.dispose();engine.dispose();}
  });
  it('uses the existing October4 generator for every modern16-floor tower without backdating it',()=>{
-  const towers=data.buildings.filter(b=>b.floors.value===16);expect(towers).toHaveLength(11);
+  const towers=data.buildings.filter(b=>b.floors.value===16&&b.appearance);expect(towers).toHaveLength(11);
   for(const b of towers){
    const detail=towerDetailAt(b,2025)!;expect(detail.basis).toBe('october4');expect(detail.loggias!.bays).toBe(5);
    expect(detail.loggias!.edges).toEqual(b.appearance!.value.balconyEdges);
@@ -46,7 +48,7 @@ describe('October4-derived towers and supplied low panel model',()=>{
   expect(towers.filter(b=>b.towerDetail!.value.annexes?.length).map(b=>b.id)).toEqual(['osm-way-44104640']);
  });
  it('binds only the two attributed residential panel five-storey addresses, preserving historic fallback',()=>{
-  expect(houses.map(b=>b.address)).toEqual(['Спортивная улица, 7','Спортивная улица, 9']);
+  expect(houses.map(b=>b.address).sort()).toEqual(['Спортивная улица, 7','Спортивная улица, 9',...EXTENSION_LOW].sort());
   for(const b of data.buildings){
    expect(!!lowPanelFor(b,2025,asset)).toBe(houses.includes(b));expect(lowPanelFor(b,2005,asset)).toBeUndefined();expect(lowPanelFor(b,1985,asset)).toBeUndefined();expect(lowPanelFor(b,2025)).toBeUndefined();
   }

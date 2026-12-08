@@ -21,7 +21,8 @@ describe('dated woodland and park canopy recheck',()=>{
  });
  it('reviews all five parks individually and leaves unsupported1985 small-square cover unresolved',()=>{
   const modern=review.years.find(y=>y.year===2025)!;
-  const parks=data.land.filter(l=>l.kind==='park');expect(parks).toHaveLength(5);
+  // The Pushkovykh-extension park (2026-12-08) is outside the 2026-12-02 canopy review.
+  const parks=data.land.filter(l=>l.kind==='park'&&l.id!=='osm-way-83914101');expect(parks).toHaveLength(5);
   expect(modern.regions.filter(r=>r.kind==='park').map(r=>r.id).sort()).toEqual(parks.map(l=>l.id).sort());
   for(const r of modern.regions){expect(r.positiveCanopyAreaM2).toBeGreaterThan(100);expect(r.positiveCanopyAreaM2).toBeLessThanOrEqual(r.envelopeAreaM2+1);}
   const old=review.years.find(y=>y.year===1985)!.regions.find(r=>r.id==='osm-way-358465613')!;

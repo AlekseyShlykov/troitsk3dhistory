@@ -24,7 +24,9 @@ describe('district expansion and evidence boundaries',()=>{
   const stopped=c.move([18,10],[30,30]);expect(c.isFree(stopped)).toBe(true);expect(stopped[0]).toBeLessThan(23);expect(stopped[1]).toBeLessThan(20);
   const scope=new CollisionWorld();scope.bounds=data.meta.bounds;scope.areas=data.meta.playableAreas;
   expect(scope.isFree([270,760])).toBe(true);expect(scope.isFree([720,370])).toBe(true);
-  expect(scope.isFree([885,580])).toBe(true);expect(scope.isFree([890,820])).toBe(false);
+  expect(scope.isFree([885,580])).toBe(true);expect(scope.isFree([890,820])).toBe(true);
+  // Pushkovykh extension (2026-12-08): Shkolnaya is inside; the industrial zone east of Central is not.
+  expect(scope.isFree([760,780])).toBe(true);expect(scope.isFree([1250,860])).toBe(false);
  });
  it('separates dated completion, construction and unobserved historical presence',()=>{
   const get=(id:string)=>data.buildings.find(b=>b.id==='osm-way-'+id)!;

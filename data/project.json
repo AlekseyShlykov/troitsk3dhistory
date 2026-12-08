@@ -49,8 +49,8 @@
     "sourceBBox": [
       37.288,
       55.4642,
-      37.3065,
-      55.477
+      37.3125,
+      55.4815
     ],
     "polygonWgs84": [
       [
@@ -66,32 +66,64 @@
         55.4728
       ],
       [
-        37.3065,
-        55.4744
+        37.3075986,
+        55.4733431
       ],
       [
-        37.3039,
-        55.475
+        37.3090883,
+        55.4743492
       ],
       [
-        37.302,
-        55.4755
+        37.3111167,
+        55.4756787
       ],
       [
-        37.3009,
-        55.47625
+        37.3101659,
+        55.4763974
       ],
       [
-        37.2985,
-        55.477
+        37.3094528,
+        55.4766399
       ],
       [
-        37.297,
-        55.4765
+        37.3088981,
+        55.4769364
       ],
       [
-        37.2964743,
-        55.4757347
+        37.3074402,
+        55.477691
+      ],
+      [
+        37.3068697,
+        55.4779604
+      ],
+      [
+        37.3049838,
+        55.4780862
+      ],
+      [
+        37.3022423,
+        55.478176
+      ],
+      [
+        37.2995482,
+        55.4781401
+      ],
+      [
+        37.2973296,
+        55.478176
+      ],
+      [
+        37.2953487,
+        55.4772957
+      ],
+      [
+        37.2940809,
+        55.4761638
+      ],
+      [
+        37.2930508,
+        55.4757865
       ],
       [
         37.288,
@@ -99,10 +131,15 @@
       ]
     ],
     "streetNames": [
+      "Лесная улица",
       "Октябрьский проспект",
-      "Центральная улица",
+      "Пионерская улица",
       "Сиреневый бульвар",
-      "Юбилейная улица"
+      "Спортивная улица",
+      "Центральная улица",
+      "Школьная улица",
+      "Юбилейная улица",
+      "улица Пушковых"
     ],
     "corridorMetres": 240,
     "terminalStreet": "Юбилейная улица",
@@ -116,6 +153,6 @@
         55.4721223
       ]
     },
-    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall."
+    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall. 2026-12-08 owner request: extended north-east to улица Пушковых — Октябрьский (both sides) and Центральная (both sides) and everything between; source pushkovykh-2025.json."
   }
 }

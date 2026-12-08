@@ -12,7 +12,8 @@ describe('Russian location and fixed entrance positions',()=>{
   expect(cityAt(1985)).toBe('Троицк, Московская область');expect(cityAt(2005)).toBe(cityAt(1985));expect(cityAt(2025)).toBe('Троицк, Москва');
  });
  it('shares the12-storey vestibule architecture while keeping address-specific stairs and ramps',()=>{
-  const houses=data.buildings.filter(b=>b.floors.value===12&&b.tags.building==='apartments');expect(houses).toHaveLength(11);
+  // II-57 houses; the 1989-93 extension towers reuse the October4 generator instead.
+  const houses=data.buildings.filter(b=>b.floors.value===12&&b.tags.building==='apartments'&&b.modelAsset);expect(houses).toHaveLength(11);
   for(const b of houses)for(const e of b.entrances!.value){const d=entranceDesign(b,e,2025);expect([d.kind,d.width,d.depth,d.doorWidth]).toEqual(['panel-vestibule',2.55,.65,1.75]);}
   expect(entranceDesign(houses.find(b=>b.osmId===44104625)!,houses.find(b=>b.osmId===44104625)!.entrances!.value.find(e=>e.label==='1'),2025).straightRamp).toBeDefined();
  });
