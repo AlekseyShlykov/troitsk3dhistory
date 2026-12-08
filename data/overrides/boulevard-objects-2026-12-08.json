@@ -1,0 +1,246 @@
+{
+ "note": "2026-12-08 owner-requested boulevard objects from 2025 panoramas: brick slide, stone play fortress, sundial and entrance-square beds; Сиреневый 6 through-passage.",
+ "landmarks": [
+  {
+   "id": "sirenevy-brick-slide",
+   "kind": "kids-slide",
+   "position": [
+    300.5,
+    157.5
+   ],
+   "yaw": 0,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "boulevard-objects-panoramas-2025",
+    "pastvu-1614593"
+   ],
+   "note": "Brick slide with a green-tiled square tower, pennant and timber chute between Центральная 26 and Сиреневый 11 (2025 panorama; 1997 Pastvu 'Металло-кирпично-деревянная горка'). Orientation/size estimated."
+  },
+  {
+   "id": "sirenevy6-brick-fort",
+   "kind": "brick-fort",
+   "position": [
+    288.0,
+    257.0
+   ],
+   "yaw": 0,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "boulevard-objects-panoramas-2025",
+    "pastvu-1572062"
+   ],
+   "note": "Stone 'fortress' play town between the boulevard and Сиреневый 6: rusticated ring walls with brick copings, cylindrical turrets with brick cones and a sand circle (2025 panorama and aerial outline; 1998 Pastvu playground view). Layout and sizes estimated.",
+   "sand": {
+    "s": -5.0,
+    "d": 2.5,
+    "r": 8.3
+   },
+   "rings": [
+    {
+     "s": 1.6,
+     "d": -12.2,
+     "r": 5.0,
+     "from": 0.35,
+     "to": 5.6,
+     "h": 1.1
+    },
+    {
+     "s": 10.5,
+     "d": 9.5,
+     "r": 3.2,
+     "from": 3.4,
+     "to": 7.6,
+     "h": 1.1
+    },
+    {
+     "s": 18.0,
+     "d": 15.0,
+     "r": 8.0,
+     "from": -2.3,
+     "to": -0.9,
+     "h": 1.1
+    }
+   ],
+   "towers": [
+    {
+     "s": -3.5,
+     "d": -8.0,
+     "r": 0.75,
+     "h": 2.2
+    },
+    {
+     "s": 6.8,
+     "d": -8.4,
+     "r": 0.75,
+     "h": 2.2
+    },
+    {
+     "s": 7.6,
+     "d": 6.4,
+     "r": 0.75,
+     "h": 2.2
+    },
+    {
+     "s": 13.3,
+     "d": 8.8,
+     "r": 0.75,
+     "h": 2.2
+    },
+    {
+     "s": 22.2,
+     "d": 6.6,
+     "r": 0.75,
+     "h": 2.2
+    }
+   ]
+  },
+  {
+   "id": "sirenevy-sundial",
+   "kind": "sundial",
+   "position": [
+    286.0,
+    92.0
+   ],
+   "yaw": 0.3,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "boulevard-objects-panoramas-2025",
+    "pastvu-1546736"
+   ],
+   "note": "'Солнечные часы' ring sculpture on the square before Детский мир and Сиреневый 5 (2025 panorama label; 1999 Pastvu view). Shape simplified."
+  },
+  {
+   "id": "sirenevy5-square-bed-0",
+   "kind": "planter",
+   "position": [
+    281.4,
+    97.55
+   ],
+   "points": [
+    [
+     279.0,
+     95.5
+    ],
+    [
+     284.5,
+     97.2
+    ],
+    [
+     283.8,
+     99.6
+    ],
+    [
+     278.3,
+     97.9
+    ]
+   ],
+   "height": 0.42,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "boulevard-objects-panoramas-2025"
+   ],
+   "note": "Brick-edged raised flower bed of the entrance square (2025 panorama); outline estimated."
+  },
+  {
+   "id": "sirenevy5-square-bed-1",
+   "kind": "planter",
+   "position": [
+    290.7,
+    87.8
+   ],
+   "points": [
+    [
+     288.5,
+     86.0
+    ],
+    [
+     293.5,
+     87.5
+    ],
+    [
+     292.9,
+     89.6
+    ],
+    [
+     287.9,
+     88.1
+    ]
+   ],
+   "height": 0.42,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "boulevard-objects-panoramas-2025"
+   ],
+   "note": "Brick-edged raised flower bed of the entrance square (2025 panorama); outline estimated."
+  },
+  {
+   "id": "sirenevy5-square-bed-2",
+   "kind": "planter",
+   "position": [
+    277.7,
+    90.3
+   ],
+   "points": [
+    [
+     275.5,
+     88.5
+    ],
+    [
+     280.5,
+     90.0
+    ],
+    [
+     279.9,
+     92.1
+    ],
+    [
+     274.9,
+     90.6
+    ]
+   ],
+   "height": 0.42,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "boulevard-objects-panoramas-2025"
+   ],
+   "note": "Brick-edged raised flower bed of the entrance square (2025 panorama); outline estimated."
+  }
+ ],
+ "buildings": {
+  "osm-way-138246207": {
+   "passage": {
+    "value": {
+     "from": [
+      356.9,
+      321.9
+     ],
+     "to": [
+      362.6,
+      303.4
+     ],
+     "width": 4.6,
+     "height": 3.45,
+     "canopy": true,
+     "gasPipe": true
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "boulevard-objects-panoramas-2025"
+    ],
+    "note": "Ground-storey through-passage at the bend of Сиреневый 6 with a shallow canopy and yellow gas pipe over the north opening (2025 panorama). Position at the bend and width estimated from the view."
+   }
+  }
+ }
+}

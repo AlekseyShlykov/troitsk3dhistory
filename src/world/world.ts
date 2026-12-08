@@ -28,6 +28,8 @@ import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '..
 import { towerColliders,towerDetailAt } from '../buildings/tower';
 import { renderSiteModel,siteGeometry } from '../buildings/site-model';
 import { renderEraModel } from '../buildings/era-model';
+import { passageColliders } from '../buildings/passage';
+import { renderPlayObject,playObjectGround } from '../environment/play-objects';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
@@ -153,7 +155,7 @@ export class World {
     yield {value:.55,message:'Оформляем дороги и газоны…'};
     const meshStart=performance.now();
     for(const item of resolved.layers){this.surfaces.push(...item.quads);if(item.quads.length)addRoad(surfaceMesh(this.scene,item.id,item.quads,item.material,item.solid),item.material);}
-    for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark));
+    for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark),...playObjectGround(landmark));
     for(const [mat,meshes] of roadGroups) {
       const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,false);
       if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(...chunkGround(merged));}
@@ -194,7 +196,8 @@ export class World {
       const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
       const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;
       const volumes=stage!=='construction'?civicVolumeColliders(b,buildingBase,bottom,height,modelYear):undefined;
-      this.collision.colliders.push(...(volumes??[{id:b.id,polygon:collisionFootprint(b,modelYear),bottom,top:fullFrame?buildingBase+height:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}]));
+      // A through-passage splits the footprint collider in two around its strip.
+      this.collision.colliders.push(...(volumes??passageColliders(b,collisionFootprint(b,modelYear)).map((polygon,k)=>({id:k?b.id+'-'+k:b.id,polygon,bottom,top:fullFrame?buildingBase+height:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}))));
       for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,modelYear);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});
         if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,modelYear).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
       if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,modelYear));
@@ -207,7 +210,7 @@ export class World {
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
-    for(const landmark of landmarksAt(this.data,year))renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);
+    for(const landmark of landmarksAt(this.data,year)){renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);renderPlayObject(this.scene,landmark,batches,this.collision);}
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
     this.entranceIndex=new SpatialIndex();

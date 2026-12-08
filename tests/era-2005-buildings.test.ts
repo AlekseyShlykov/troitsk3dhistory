@@ -48,3 +48,22 @@ describe('«Детский мир» per-era model',()=>{
   const p=dm().eraModel!.value.palettes;expect(p['2005'].signBand.color).not.toBe(p['2025'].signBand.color);
  });
 });
+
+import {passageColliders,passageCut} from '../src/buildings/passage';
+import {playObjectGround} from '../src/environment/play-objects';
+import {landmarksAt} from '../src/timeline/environment';
+describe('2026-12-08 boulevard objects and Сиреневый 6 passage',()=>{
+ it('cuts the bend walls and splits the collider so the passage is walkable',()=>{
+  const b=get('osm-way-138246207');expect(b.passage).toBeDefined();
+  const cuts=b.footprint.map((_,i)=>passageCut(b,i)).filter(Boolean);expect(cuts.length).toBeGreaterThanOrEqual(2);
+  const parts=passageColliders(b,b.footprint);expect(parts).toHaveLength(2);
+  const mid:[number,number]=[(356.9+362.6)/2,(321.9+303.4)/2];
+  const inside=(p:[number,number],poly:[number,number][])=>{let r=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],c=poly[j];if((a[1]>p[1])!==(c[1]>p[1])&&p[0]<(c[0]-a[0])*(p[1]-a[1])/(c[1]-a[1])+a[0])r=!r;}return r;};
+  expect(parts.some(poly=>inside(mid,poly))).toBe(false);
+ });
+ it('adds the slide, play fortress and sundial from 2005 with walkable slide tops',()=>{
+  for(const year of [2005,2025] as const){const ids=landmarksAt(data,year).map(l=>l.id);for(const id of ['sirenevy-brick-slide','sirenevy6-brick-fort','sirenevy-sundial'])expect(ids).toContain(id);}
+  expect(landmarksAt(data,1985).some(l=>l.id==='sirenevy-brick-slide')).toBe(false);
+  expect(playObjectGround(landmarksAt(data,2025).find(l=>l.id==='sirenevy-brick-slide')!).length).toBeGreaterThan(5);
+ });
+});

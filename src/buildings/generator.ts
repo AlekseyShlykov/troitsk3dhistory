@@ -15,6 +15,7 @@ import { renderEntrance } from './entrance';
 import {civicDetails} from './civic';
 import {towerDetailAt,towerDetails} from './tower';
 import {panelDetails} from './panel';
+import {passageCut,passageOf,renderPassage} from './passage';
 
 export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
   const points=b.footprint;
@@ -58,15 +59,21 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
       continue;
     }
     const bayWidth=b.architecture?.value.bayWidth??3;
+    const cut=passageCut(b,i),passageTop=passageOf(b)?.height??0;
     for(let floor=0;floor<levels.length-1;floor++) {
-      const start=positions.length/3;
-      positions.push(a[0],base+levels[floor],a[1],p[0],base+levels[floor],p[1],p[0],base+levels[floor+1],p[1],a[0],base+levels[floor+1],a[1]);
       // Below-grade foundations and roof slabs must never repeat residential
       // windows, which would falsely add storeys on sloping terrain.
       const plain=floor===0||floor===levels.length-2||blankEdges.includes(i)||(floor===1&&plainGround.has(i)),v0=plain ? .01 : vLevels[floor],v1=plain ? .01 : vLevels[floor+1];
       const bays=Math.max(1,Math.round(len/bayWidth));
-      uvs.push(0,v0,bays/4,v0,bays/4,v1,0,v1);
-      indices.push(start,start+2,start+1,start,start+3,start+2);
+      // A through-passage leaves its ground-storey rows open on the cut edges.
+      const spans:[number,number][]=cut&&levels[floor+1]<=passageTop+.05?[[0,cut[0]],[cut[1],1]]:[[0,1]];
+      for(const [t0,t1] of spans){
+        if(t1-t0<1e-4)continue;
+        const q0=[a[0]+(p[0]-a[0])*t0,a[1]+(p[1]-a[1])*t0],q1=[a[0]+(p[0]-a[0])*t1,a[1]+(p[1]-a[1])*t1],start=positions.length/3;
+        positions.push(q0[0],base+levels[floor],q0[1],q1[0],base+levels[floor],q1[1],q1[0],base+levels[floor+1],q1[1],q0[0],base+levels[floor+1],q0[1]);
+        uvs.push(bays/4*t0,v0,bays/4*t1,v0,bays/4*t1,v1,bays/4*t0,v1);
+        indices.push(start,start+2,start+1,start,start+3,start+2);
+      }
     }
   }
   for(const [material,g] of finishGroups){const mesh=new Mesh(b.id+'-wall-'+material.name,scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(g.p,g.i,normals);vd.positions=g.p;vd.indices=g.i;vd.normals=normals;vd.uvs=g.uv;vd.applyToMesh(mesh);mesh.material=material;material.backFaceCulling=false;mesh.metadata={buildingId:b.id};mesh.receiveShadows=!(panelActive&&material===panelPane);mesh.freezeWorldMatrix();extra.push(mesh);}
@@ -145,6 +152,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
     }
   }
   panelDetails(b,base,batches,mats,year,adaptedShell);
+  renderPassage(b,base,batches,mats);
   // Context buildings retain a procedural fallback. Address overrides select
   // observed facade sides and distinct panel/tower entrance assemblies.
   const edge=eligible.sort((x,y)=>Math.hypot(y.a[0]-y.b[0],y.a[1]-y.b[1])-Math.hypot(x.a[0]-x.b[0],x.a[1]-x.b[1]))[0];

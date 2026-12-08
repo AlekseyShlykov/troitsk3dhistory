@@ -86,6 +86,8 @@ export interface Building {
   siteModel?:Attribute<import('../buildings/site-model').SiteModel>;
   /** Address model whose parts may differ by displayed era. */
   eraModel?:Attribute<import('../buildings/era-model').EraModel>;
+  /** Ground-level through-passage (opening, tunnel and split collider). */
+  passage?:Attribute<import('../buildings/passage').Passage>;
 }
 /** Indexes refer to the unchanged geographic footprint. Front pair follows
  * entranceEdge; rear pair runs in the opposite direction around the shell. */
@@ -120,7 +122,8 @@ export interface TowerDetail {
 }
 export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'asphalt';lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface ParkingArea extends PublicSpace {rows:{start:Point;end:Point;inset:number;count:number}[]}
-export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns';position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial';
+  rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number}[];sand?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
