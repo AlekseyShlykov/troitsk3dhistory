@@ -206,18 +206,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 3,
+        "value": 5,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: five storeys: glazed ground storey plus four window rows (far 2021/2024/2025 views); brick volume of the same height in 2010"
       },
       "height": {
-        "value": 11.8,
+        "value": 19.25,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -265,14 +267,17 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
-            3.733333333333334,
-            3.733333333333334,
-            3.733333333333334
+            3.73,
+            3.73,
+            3.73,
+            3.73,
+            3.73
           ],
           "plinth": 0.35,
           "roofSlab": 0.25,
@@ -280,7 +285,7 @@
         },
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
+          "building-panorama-audit-2026"
         ]
       },
       "civic": {
@@ -308,7 +313,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). five storeys: glazed ground storey plus four window rows (far 2021/2024/2025 views); brick volume of the same height in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-40478076",
@@ -1304,9 +1319,17 @@
         "note": "Conflicting1986/1987 accounts; both place completion after1985."
       },
       "started": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": {
+          "earliest": 1983,
+          "latest": 1985
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pastvu-665515",
+          "pastvu-664987",
+          "pastvu-617606"
+        ],
+        "note": "Pastvu views dated 1982–85 and 1985–87 show the store as a construction site beside completed towers; exact start month unknown."
       },
       "demolished": {
         "value": null,
@@ -1417,9 +1440,1141 @@
         ]
       },
       "observedPeriods": [
+        1985,
         2005,
         2025
-      ]
+      ],
+      "eraModel": {
+        "value": {
+          "basis": "detskiy-mir-1987-2025",
+          "palettes": {
+            "2005": {
+              "brick": {
+                "finish": "brick",
+                "color": "#c99467"
+              },
+              "plinth": {
+                "finish": "stone",
+                "color": "#857b70"
+              },
+              "glass": {
+                "finish": "glass",
+                "color": "#4a5f63"
+              },
+              "doorGlass": {
+                "finish": "glass",
+                "color": "#46625e"
+              },
+              "frame": {
+                "finish": "paint",
+                "color": "#d8dad6"
+              },
+              "relief": {
+                "finish": "stone",
+                "color": "#cfc6b8"
+              },
+              "lanternGlass": {
+                "finish": "glass",
+                "color": "#8fa7ae"
+              },
+              "metalRoof": {
+                "finish": "metal",
+                "color": "#8d9496"
+              },
+              "canopy": {
+                "finish": "siding",
+                "color": "#c9cbc6"
+              },
+              "soffit": {
+                "finish": "ribs",
+                "color": "#d0d1cc"
+              },
+              "signBand": {
+                "finish": "sign",
+                "color": "#b5302a"
+              },
+              "steel": {
+                "finish": "paint",
+                "color": "#5c6064"
+              },
+              "concrete": {
+                "finish": "concrete",
+                "color": "#9a9a93"
+              },
+              "cap": {
+                "finish": "concrete",
+                "color": "#b0aea6"
+              },
+              "louvre": {
+                "finish": "ribs",
+                "color": "#4a4d4e"
+              }
+            },
+            "2025": {
+              "brick": {
+                "finish": "brick",
+                "color": "#c27a49"
+              },
+              "plinth": {
+                "finish": "stone",
+                "color": "#6f6a64"
+              },
+              "glass": {
+                "finish": "glass",
+                "color": "#3f6a5c"
+              },
+              "doorGlass": {
+                "finish": "glass",
+                "color": "#46625e"
+              },
+              "frame": {
+                "finish": "paint",
+                "color": "#d8dad6"
+              },
+              "relief": {
+                "finish": "stone",
+                "color": "#b7aa98"
+              },
+              "lanternGlass": {
+                "finish": "glass",
+                "color": "#8fa7ae"
+              },
+              "metalRoof": {
+                "finish": "metal",
+                "color": "#9ea4a6"
+              },
+              "canopy": {
+                "finish": "siding",
+                "color": "#c9cbc6"
+              },
+              "soffit": {
+                "finish": "ribs",
+                "color": "#d0d1cc"
+              },
+              "signBand": {
+                "finish": "sign",
+                "color": "#7f3a8a"
+              },
+              "steel": {
+                "finish": "paint",
+                "color": "#5c6064"
+              },
+              "concrete": {
+                "finish": "concrete",
+                "color": "#9a9a93"
+              },
+              "cap": {
+                "finish": "concrete",
+                "color": "#b0aea6"
+              },
+              "louvre": {
+                "finish": "ribs",
+                "color": "#4a4d4e"
+              }
+            }
+          },
+          "parts": [
+            {
+              "kind": "band",
+              "edge": 5,
+              "s": [
+                1.0,
+                9.5
+              ],
+              "count": 2,
+              "frame": "frame",
+              "pier": {
+                "mat": "brick",
+                "width": 0.6
+              },
+              "tiers": [
+                {
+                  "y": [
+                    0.45,
+                    3.15
+                  ],
+                  "glass": "glass",
+                  "mullions": 2
+                }
+              ],
+              "bands": [
+                {
+                  "y": [
+                    0.0,
+                    0.45
+                  ],
+                  "mat": "plinth"
+                },
+                {
+                  "y": [
+                    3.15,
+                    3.55
+                  ],
+                  "mat": "brick"
+                }
+              ]
+            },
+            {
+              "kind": "band",
+              "edge": 6,
+              "s": [
+                1.0,
+                26.5
+              ],
+              "count": 6,
+              "frame": "frame",
+              "pier": {
+                "mat": "brick",
+                "width": 0.6
+              },
+              "tiers": [
+                {
+                  "y": [
+                    0.45,
+                    3.15
+                  ],
+                  "glass": "glass",
+                  "mullions": 2
+                }
+              ],
+              "bands": [
+                {
+                  "y": [
+                    0.0,
+                    0.45
+                  ],
+                  "mat": "plinth"
+                },
+                {
+                  "y": [
+                    3.15,
+                    3.55
+                  ],
+                  "mat": "brick"
+                }
+              ]
+            },
+            {
+              "kind": "band",
+              "edge": 5,
+              "s": [
+                9.5,
+                26.8
+              ],
+              "count": 4,
+              "frame": "frame",
+              "pier": {
+                "mat": "brick",
+                "width": 0.45
+              },
+              "tiers": [
+                {
+                  "y": [
+                    0.3,
+                    3.0
+                  ],
+                  "glass": "glass",
+                  "mullions": 3
+                }
+              ],
+              "bands": [
+                {
+                  "y": [
+                    0.0,
+                    0.3
+                  ],
+                  "mat": "plinth"
+                },
+                {
+                  "y": [
+                    3.0,
+                    3.55
+                  ],
+                  "mat": "brick"
+                }
+              ]
+            },
+            {
+              "kind": "box",
+              "edge": 5,
+              "s": [
+                15.9,
+                18.1
+              ],
+              "d": [
+                0.12,
+                0.2
+              ],
+              "y": [
+                0.3,
+                2.6
+              ],
+              "mat": "doorGlass"
+            },
+            {
+              "kind": "pane",
+              "edge": 5,
+              "s": [
+                12.0,
+                25.5
+              ],
+              "y": [
+                5.45,
+                6.55
+              ],
+              "d": 0.02,
+              "glass": "glass",
+              "frame": "frame",
+              "divisions": 8
+            },
+            {
+              "kind": "pane",
+              "edge": 6,
+              "s": [
+                4.0,
+                20.0
+              ],
+              "y": [
+                5.45,
+                6.55
+              ],
+              "d": 0.02,
+              "glass": "glass",
+              "frame": "frame",
+              "divisions": 8
+            },
+            {
+              "kind": "pane",
+              "edge": 6,
+              "s": [
+                24.0,
+                39.0
+              ],
+              "y": [
+                5.45,
+                6.55
+              ],
+              "d": 0.02,
+              "glass": "glass",
+              "frame": "frame",
+              "divisions": 8
+            },
+            {
+              "kind": "pane",
+              "edge": 7,
+              "s": [
+                6.0,
+                20.0
+              ],
+              "y": [
+                5.45,
+                6.55
+              ],
+              "d": 0.02,
+              "glass": "glass",
+              "frame": "frame",
+              "divisions": 8
+            },
+            {
+              "kind": "disc",
+              "edge": 5,
+              "s": 5.6,
+              "y": 6.0,
+              "r": 1.55,
+              "depth": 0.22,
+              "mat": "relief",
+              "rim": "brick"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                6.5,
+                15.5
+              ],
+              "d": [
+                -14.0,
+                -6.0
+              ],
+              "y": [
+                8.15,
+                8.6
+              ],
+              "mat": "brick"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                6.65,
+                15.35
+              ],
+              "d": [
+                -13.85,
+                -6.15
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "lanternGlass"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                6.61,
+                6.69
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                7.576666666666667,
+                7.656666666666667
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                8.543333333333335,
+                8.623333333333333
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                9.510000000000002,
+                9.59
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                10.476666666666667,
+                10.556666666666665
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                11.443333333333335,
+                11.523333333333333
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                12.41,
+                12.489999999999998
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                13.376666666666667,
+                13.456666666666665
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                14.343333333333334,
+                14.423333333333332
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                15.31,
+                15.389999999999999
+              ],
+              "d": [
+                -6.2,
+                -6.1
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "hip",
+              "edge": 6,
+              "s": [
+                6.5,
+                15.5
+              ],
+              "d": [
+                -14.0,
+                -6.0
+              ],
+              "y": 9.9,
+              "rise": 1.0,
+              "overhang": 0.35,
+              "mat": "metalRoof"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                25.0,
+                33.0
+              ],
+              "d": [
+                -14.5,
+                -7.5
+              ],
+              "y": [
+                8.15,
+                8.6
+              ],
+              "mat": "brick"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                25.15,
+                32.85
+              ],
+              "d": [
+                -14.35,
+                -7.65
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "lanternGlass"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                25.11,
+                25.189999999999998
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                26.072499999999998,
+                26.152499999999996
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                27.035,
+                27.115
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                27.9975,
+                28.077499999999997
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                28.96,
+                29.04
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                29.9225,
+                30.002499999999998
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                30.884999999999998,
+                30.964999999999996
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                31.8475,
+                31.9275
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                32.81,
+                32.89
+              ],
+              "d": [
+                -7.7,
+                -7.6
+              ],
+              "y": [
+                8.6,
+                9.9
+              ],
+              "mat": "frame"
+            },
+            {
+              "kind": "hip",
+              "edge": 6,
+              "s": [
+                25.0,
+                33.0
+              ],
+              "d": [
+                -14.5,
+                -7.5
+              ],
+              "y": 9.9,
+              "rise": 1.0,
+              "overhang": 0.35,
+              "mat": "metalRoof"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                0,
+                26.8
+              ],
+              "d": [
+                0,
+                3.2
+              ],
+              "y": [
+                3.55,
+                3.75
+              ],
+              "mat": "canopy"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                0,
+                26.8
+              ],
+              "d": [
+                0,
+                3.2
+              ],
+              "y": [
+                3.5,
+                3.56
+              ],
+              "mat": "soffit"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                0,
+                26.8
+              ],
+              "d": [
+                3.05,
+                3.25
+              ],
+              "y": [
+                3.75,
+                4.35
+              ],
+              "mat": "signBand"
+            },
+            {
+              "kind": "box",
+              "edge": 5,
+              "s": [
+                0.0,
+                27.3
+              ],
+              "d": [
+                0,
+                3.2
+              ],
+              "y": [
+                3.55,
+                3.75
+              ],
+              "mat": "canopy"
+            },
+            {
+              "kind": "box",
+              "edge": 5,
+              "s": [
+                0.0,
+                27.3
+              ],
+              "d": [
+                0,
+                3.2
+              ],
+              "y": [
+                3.5,
+                3.56
+              ],
+              "mat": "soffit"
+            },
+            {
+              "kind": "box",
+              "edge": 5,
+              "s": [
+                0.0,
+                27.3
+              ],
+              "d": [
+                3.05,
+                3.25
+              ],
+              "y": [
+                3.75,
+                4.35
+              ],
+              "mat": "signBand"
+            },
+            {
+              "kind": "column",
+              "edge": 6,
+              "s": 3.0,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 6,
+              "s": 8.0,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 6,
+              "s": 13.0,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 6,
+              "s": 18.0,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 6,
+              "s": 23.0,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 5,
+              "s": 1.5,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 5,
+              "s": 6.5,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 5,
+              "s": 11.5,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 5,
+              "s": 16.5,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 5,
+              "s": 21.5,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "column",
+              "edge": 5,
+              "s": 26.0,
+              "d": 2.9,
+              "top": 3.5,
+              "r": 0.11,
+              "mat": "steel"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                38.6,
+                42.5
+              ],
+              "d": [
+                0,
+                4.6
+              ],
+              "y": [
+                -0.3,
+                6.6
+              ],
+              "mat": "brick",
+              "solid": true
+            },
+            {
+              "kind": "disc",
+              "edge": 6,
+              "s": 40.55,
+              "y": 5.0,
+              "r": 0.95,
+              "depth": 0.08,
+              "d0": 4.6,
+              "mat": "louvre",
+              "rim": "brick"
+            },
+            {
+              "kind": "arch-wall",
+              "edge": 6,
+              "at": 36.4,
+              "thickness": 1.2,
+              "d": [
+                0,
+                4.6
+              ],
+              "y": [
+                -0.3,
+                1.0
+              ],
+              "arch": {
+                "d": [
+                  0.4,
+                  4.2
+                ],
+                "spring": -0.3
+              },
+              "mat": "brick"
+            },
+            {
+              "kind": "stairs",
+              "edge": 6,
+              "axis": "s",
+              "run": [
+                27.0,
+                38.6
+              ],
+              "across": [
+                3.4,
+                4.6
+              ],
+              "top": 4.25,
+              "steps": 24,
+              "mat": "concrete"
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                27.0,
+                38.6
+              ],
+              "d": [
+                3.3,
+                3.4
+              ],
+              "y": [
+                0.0,
+                0.9
+              ],
+              "mat": "brick"
+            },
+            {
+              "kind": "rail",
+              "edge": 6,
+              "points": [
+                [
+                  27.0,
+                  4.62,
+                  "ground"
+                ],
+                [
+                  38.6,
+                  4.62,
+                  4.25
+                ]
+              ],
+              "mat": "steel",
+              "heights": [
+                0.9
+              ],
+              "post": 1.2,
+              "solid": true
+            },
+            {
+              "kind": "box",
+              "edge": 6,
+              "s": [
+                33.2,
+                36.0
+              ],
+              "d": [
+                0,
+                0.12
+              ],
+              "y": [
+                0.3,
+                2.6
+              ],
+              "mat": "doorGlass"
+            },
+            {
+              "kind": "band",
+              "edge": 6,
+              "s": [
+                36.6,
+                38.5
+              ],
+              "count": 1,
+              "frame": "frame",
+              "pier": {
+                "mat": "brick",
+                "width": 0.3
+              },
+              "tiers": [
+                {
+                  "y": [
+                    0.45,
+                    3.15
+                  ],
+                  "glass": "glass",
+                  "mullions": 1
+                }
+              ],
+              "bands": [
+                {
+                  "y": [
+                    0.0,
+                    0.45
+                  ],
+                  "mat": "plinth"
+                }
+              ]
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "detskiymir-architecture-1988",
+          "pastvu-detskiy-mir-1987",
+          "detskiy-mir-panoramas-2025"
+        ],
+        "note": "Сиреневый 7, former «Детский мир» (design 1983, construction 1986–87). 1985: construction stage (Pastvu 1982–87 site views). 2005 follows the owner rule (oldest available panorama, here Yandex 2012): canopy on columns with sign bands along the south front and the boulevard, round high relief, two glazed roof lanterns, brick block with round louvred window and outer stair on an arched wall at the north-east corner ('Гастроном'). 2025 (Yandex 2025): same volumes and lanterns, renewed sign band/shopfronts and stair railings. The 1987–2000 deep entrance canopy (Pastvu) predates the shown 2005 state and is not drawn. Sizes/positions estimated; 2025 medallion not directly visible."
+      }
     },
     {
       "id": "osm-way-41902202",
@@ -1933,7 +3088,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104602",
@@ -2022,7 +3187,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104603",
@@ -2111,7 +3286,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104604",
@@ -2202,7 +3387,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104605",
@@ -2291,7 +3486,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104606",
@@ -2382,7 +3587,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104607",
@@ -2475,7 +3690,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104608",
@@ -3119,7 +4344,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104610",
@@ -3208,7 +4443,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104611",
@@ -3297,7 +4542,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104612",
@@ -3386,7 +4641,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104613",
@@ -3479,7 +4744,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104614",
@@ -3576,7 +4851,17 @@
           "context-panorama-2025"
         ],
         "note": "Single-storey garage-row interpretation from Cherenkova 2025 public panorama and mapped row footprints; inner rows are occluded. 3.2 m total height and repeated door spacing estimated, not surveyed or proof of historic presence."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104615",
@@ -5618,7 +6903,17 @@
       "tags": {
         "building": "garages"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104619",
@@ -5690,7 +6985,17 @@
         "addr:street": "Физическая улица",
         "building": "garages"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104620",
@@ -5826,7 +7131,17 @@
         "addr:street": "Физическая улица",
         "building": "garages"
       },
-      "background": true
+      "background": true,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104622",
@@ -7258,7 +8573,17 @@
           "context-panorama-2025"
         ],
         "note": "Centralnaya 30A: one-storey pale service building with high glass-block windows and flat roof, visible right of the 2025 view from 37.293658,55.467037 towards 55°. 4.1 m total height estimated."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104627",
@@ -8561,7 +9886,17 @@
         "name:ru": "Детский сад №3 «Светлячок»",
         "source": "http://mosuzedu.ru/nmit/orgs/org.html?id=777"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104631",
@@ -8713,7 +10048,17 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Low service footprint, strongly tree-obscured from adjacent2025 panorama. Height is an explicit provisional low-volume estimate, not verified."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104637",
@@ -11113,6 +12458,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -11155,7 +12501,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104645",
@@ -11231,6 +12587,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -11271,7 +12628,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104646",
@@ -12481,6 +13848,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -12557,7 +13925,17 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104664",
@@ -13585,16 +14963,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 1,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: 2010: beige brick two-storey building behind fence"
       },
       "height": {
-        "value": 3.4,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 6.2,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -13634,19 +15016,23 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
+            2.8,
             2.8
           ],
           "plinth": 0.35,
           "roofSlab": 0.25,
           "technicalHeight": 0
         },
-        "confidence": "procedural",
-        "evidence": [],
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
         "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
       },
       "civic": {
@@ -13674,7 +15060,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). 2010: beige brick two-storey building behind fence"
+        }
+      ]
     },
     {
       "id": "osm-way-47450705",
@@ -13972,7 +15368,17 @@
         "building:levels": "1",
         "name": "Морг"
       },
-      "background": true
+      "background": true,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-47450739",
@@ -14248,7 +15654,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-84301838",
@@ -15774,7 +17190,17 @@
           "october-panorama-2025"
         ],
         "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). small kiosk shop; small building at the spot in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-138246207",
@@ -16148,7 +17574,17 @@
         "name": "ГСК-7",
         "source": "Yahoo"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-138966478",
@@ -16256,6 +17692,7 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
       ],
       "appearance": {
@@ -16313,7 +17750,17 @@
           "expansion-panorama-2025"
         ],
         "note": "2025 street view at37.299169,55.466548; major volume segmentation observed, footprints of sub-volumes and metres approximate."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). fire station: four-storey brick block with one-storey engine hall; same in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-144271762",
@@ -16380,18 +17827,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 2,
+        "value": 1,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: single tall storey brick shop block ('Авоська' in 2012)"
       },
       "height": {
-        "value": 7.5,
+        "value": 5.8,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -16436,13 +17885,13 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
-            3.45,
-            3.45
+            5.2
           ],
           "plinth": 0.35,
           "roofSlab": 0.25,
@@ -16450,7 +17899,7 @@
         },
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
+          "building-panorama-audit-2026"
         ]
       },
       "civic": {
@@ -16507,7 +17956,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). single tall storey brick shop block ('Авоська' in 2012)"
+        }
+      ]
     },
     {
       "id": "osm-way-144327014",
@@ -16534,14 +17993,20 @@
       ],
       "kind": "industrial",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: single tall-storey brick utility hall, not five storeys"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 5.75,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -16578,7 +18043,17 @@
         "building": "industrial",
         "name": "Троицктеплоэнерго"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-144329567",
@@ -16654,6 +18129,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -16694,7 +18170,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-144329569",
@@ -16771,6 +18257,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -16811,7 +18298,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). one-storey metal retail pavilion; pavilions at the spot in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-144329570",
@@ -16854,18 +18351,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 2,
+        "value": 1,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: one-storey retail pavilion (not two); flower/retail pavilions here in 2010"
       },
       "height": {
-        "value": 7.0,
+        "value": 3.8,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -16909,12 +18408,12 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
-            3.2,
             3.2
           ],
           "plinth": 0.35,
@@ -16923,7 +18422,7 @@
         },
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
+          "building-panorama-audit-2026"
         ]
       },
       "civic": {
@@ -16951,7 +18450,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). one-storey retail pavilion (not two); flower/retail pavilions here in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-144340418",
@@ -17033,6 +18542,7 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -17073,7 +18583,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-144480152",
@@ -17168,7 +18688,17 @@
           "october-panorama-2025"
         ],
         "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). kiosk; kiosk with green awning at the spot in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-158469832",
@@ -17257,7 +18787,17 @@
           "october-panorama-2025"
         ],
         "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). small roadside pavilion; green pavilion in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-161888573",
@@ -17506,7 +19046,17 @@
           "isan-grounds-2023"
         ],
         "note": "Small flat-roofed gatehouse, observed street/driveway windows only; exact opening totals and other sides are unresolved. Modern finish is not a verified historical finish."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). low brick campus buildings visible behind fence in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-161888576",
@@ -17754,7 +19304,17 @@
         "addr:street": "Физическая улица",
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). low brick campus buildings behind fence in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-161888582",
@@ -17824,7 +19384,17 @@
       "tags": {
         "building": "hut"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-258625152",
@@ -18250,16 +19820,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 2,
+        "value": 3,
         "confidence": "inferred",
         "evidence": [
-          "osm"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: 2025 red/green/yellow commercial block about three storeys high; 2010 woodland on the site"
       },
       "height": {
-        "value": 6.800000000000001,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 10.15,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -20713,14 +22287,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: modern three-storey building in the post-2005 Troitsky boulevard district"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 10.15,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -20997,6 +22577,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -21037,7 +22618,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-522931669",
@@ -21272,7 +22863,17 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). two-storey plaza block with three-storey rotunda; same in 2012"
+        }
+      ]
     },
     {
       "id": "osm-way-688136384",
@@ -21299,14 +22900,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: modern two-storey building, not five"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 6.95,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -21342,7 +22949,17 @@
       "tags": {
         "building": "yes"
       },
-      "background": true
+      "background": true,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-692563185",
@@ -21422,6 +23039,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -21462,7 +23080,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). small pavilion by the bus stop; kiosk pavilion there in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-694519271",
@@ -21617,7 +23245,17 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "One-storey yellow-brick Nika annex seen from north, gray service door and small red-roof porch; hidden rear unverified."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-694519272",
@@ -21644,14 +23282,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: one-storey pharmacy pavilion with hipped roof (not five storeys); present 2012"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 3.55,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -21687,7 +23331,17 @@
       "tags": {
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). one-storey pharmacy pavilion with hipped roof (not five storeys); present 2012"
+        }
+      ]
     },
     {
       "id": "osm-way-696951549",
@@ -21718,14 +23372,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 6,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: modern brick residential block like the post-2005 district; 2010 woodland"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 19.75,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -21853,6 +23513,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -21893,7 +23554,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). one-storey retail pavilion; pavilions at the spot in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-899470613",
@@ -22733,7 +24404,17 @@
           "panorama-2025"
         ],
         "note": "2025 north-courtyard panorama shows white upper walls, gray metal access, transformer double bays/high vents or heating building high single window/door/flue. Geometry, measured heights and hidden elevations remain inferred; exact function not independently established. Before 2025 only the generic uncertain fallback is used."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-1139282794",
@@ -22833,7 +24514,17 @@
           "panorama-2025"
         ],
         "note": "2025 north-courtyard panorama shows white upper walls, gray metal access, transformer double bays/high vents or heating building high single window/door/flue. Geometry, measured heights and hidden elevations remain inferred; exact function not independently established. Before 2025 only the generic uncertain fallback is used."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-1139282799",
@@ -22985,7 +24676,17 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "One-storey gray-painted blank service block seen from east, shallow roof. Hidden door inferred."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-1223026889",
@@ -23080,7 +24781,17 @@
           "october-panorama-2025"
         ],
         "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-1251989321",
@@ -23107,14 +24818,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: modern two-storey building by the church; 2010 woodland"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 6.95,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -23177,14 +24894,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: long two-storey car-service building; brick commercial building at the spot in 2010"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 6.95,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -23224,7 +24947,17 @@
         "addr:street": "улица Академика Черенкова",
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). long two-storey car-service building; brick commercial building at the spot in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-1265837301",
@@ -23251,14 +24984,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: blue two-storey car-service centre (three at one end); industrial buildings at the spot in 2010"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 6.95,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -23297,7 +25036,17 @@
         "addr:street": "Октябрьский проспект",
         "building": "yes"
       },
-      "background": false
+      "background": false,
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). blue two-storey car-service centre (three at one end); industrial buildings at the spot in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-1283272815",
@@ -23662,18 +25411,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 3,
+        "value": 4,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: four storeys above a semi-basement (not three); same building in 2010"
       },
       "height": {
-        "value": 11.2,
+        "value": 14.72,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -23717,14 +25468,16 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
-            3.533333333333333,
-            3.533333333333333,
-            3.533333333333333
+            3.53,
+            3.53,
+            3.53,
+            3.53
           ],
           "plinth": 0.35,
           "roofSlab": 0.25,
@@ -23732,7 +25485,7 @@
         },
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
+          "building-panorama-audit-2026"
         ]
       },
       "civic": {
@@ -23760,7 +25513,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). four storeys above a semi-basement (not three); same building in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-44104641",
@@ -23856,6 +25619,7 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -23896,7 +25660,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-44104666",
@@ -24243,6 +26017,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -24339,7 +26114,17 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Two-level kindergarten footprint/tag. Frontage through vegetation; exact hidden elevations unresolved."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). kindergarten behind trees; its playground visible in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-44104670",
@@ -24729,16 +26514,20 @@
       ],
       "kind": "industrial",
       "floors": {
-        "value": 2,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: rounded industrial hall about three storeys high; same in 2010"
       },
       "height": {
-        "value": 7.8,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 11.4,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -24780,11 +26569,13 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
+            3.6,
             3.6,
             3.6
           ],
@@ -24792,8 +26583,10 @@
           "roofSlab": 0.25,
           "technicalHeight": 0
         },
-        "confidence": "procedural",
-        "evidence": [],
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
         "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
       },
       "civic": {
@@ -24821,7 +26614,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). rounded industrial hall about three storeys high; same in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-46597334",
@@ -24952,6 +26755,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -24997,7 +26801,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). four-storey brick children's polyclinic; same in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-138973020",
@@ -25631,6 +27445,7 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -25671,7 +27486,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). low part of the auto-service group; group present in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-503248598",
@@ -25762,6 +27587,7 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -25803,7 +27629,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). two-storey auto-service with attic; present 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-522080888",
@@ -25878,7 +27714,18 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
+      ],
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). filling-station canopy; canopy present 2010"
+        }
       ]
     },
     {
@@ -25906,16 +27753,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 1,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 3,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: three-storey office block of the 'Резиденция' complex; 2010 woodland"
       },
       "height": {
-        "value": 3.5,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 9.3,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -25960,14 +27811,18 @@
       "verticalProfile": {
         "value": {
           "floorHeights": [
+            2.9,
+            2.9,
             2.9
           ],
           "plinth": 0.35,
           "roofSlab": 0.25,
           "technicalHeight": 0
         },
-        "confidence": "procedural",
-        "evidence": [],
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
         "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
       },
       "civic": {
@@ -26074,18 +27929,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 2,
+        "value": 3,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: three-storey curved fitness/office building; 2010 woodland"
       },
       "height": {
-        "value": 7.5,
+        "value": 10.95,
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
-        ]
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -26134,6 +27991,7 @@
         "value": {
           "floorHeights": [
             3.45,
+            3.45,
             3.45
           ],
           "plinth": 0.35,
@@ -26142,7 +28000,7 @@
         },
         "confidence": "inferred",
         "evidence": [
-          "expansion-panorama-2025"
+          "building-panorama-audit-2026"
         ]
       },
       "civic": {
@@ -26221,16 +28079,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 2,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: low temporary sheds beside a construction site (not two storeys)"
       },
       "height": {
-        "value": 7.2,
-        "confidence": "procedural",
-        "evidence": [],
-        "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
+        "value": 3.9,
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -26270,20 +28132,22 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
         "value": {
           "floorHeights": [
-            3.3000000000000003,
-            3.3000000000000003
+            3.3
           ],
           "plinth": 0.35,
           "roofSlab": 0.25,
           "technicalHeight": 0
         },
-        "confidence": "procedural",
-        "evidence": [],
+        "confidence": "inferred",
+        "evidence": [
+          "building-panorama-audit-2026"
+        ],
         "note": "Conservative low-rise contextual fallback; not individually surveyed. Replaces an unsupported five-floor default."
       },
       "civic": {
@@ -26311,7 +28175,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-1124147858",
@@ -26390,6 +28264,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -26430,7 +28305,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-relation-2611806",
@@ -26523,6 +28408,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -26550,7 +28436,17 @@
         "evidence": [
           "expansion-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-relation-9604729",
@@ -30626,6 +32522,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -30760,7 +32657,17 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). red-brick two-storey building with arched clerestory; same in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-44104660",
@@ -33483,6 +35390,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -33611,7 +35519,17 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). three-storey building with glazed corner tower; same in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-44104672",
@@ -36361,6 +38279,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -36449,7 +38368,17 @@
           "yubileynaya-panorama-2025"
         ],
         "note": "Low market/pavilion silhouette partly tree-obscured; internal stalls, chimney origin and hidden elevations unresolved."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). single tall-storey market hall with sloping roof; 'Городской рынок' in 2010"
+        }
+      ]
     },
     {
       "id": "osm-way-144276426",
@@ -36766,6 +38695,7 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -36842,7 +38772,17 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "osm-way-521743963",
@@ -36923,6 +38863,7 @@
       },
       "background": true,
       "observedPeriods": [
+        2005,
         2025
       ],
       "verticalProfile": {
@@ -36999,7 +38940,17 @@
         "evidence": [
           "yubileynaya-panorama-2025"
         ]
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). white two-storey office building probably this footprint in 2012 (uncertain match)"
+        }
+      ]
     },
     {
       "id": "osm-way-44104681",
@@ -37291,6 +39242,7 @@
       "tags": {},
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "lowRise": {
@@ -37306,7 +39258,17 @@
           "overture-west-12"
         ],
         "note": "Green hipped roof, pale walls and glazed shop front from licensed photographs 128/141. Footprint from Microsoft/Overture 2026, matched approximately to the 2013 pavilion; exact 2025 outline and rear details remain uncertain. About 6.4 × 9.6 m; height estimated."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "building-panorama-audit-2026"
+          ],
+          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005). small pavilion at the tower base visible in 2010"
+        }
+      ]
     },
     {
       "id": "reference-ventilation-12",
@@ -37386,6 +39348,7 @@
       "tags": {},
       "background": false,
       "observedPeriods": [
+        2005,
         2025
       ],
       "lowRise": {
@@ -37400,7 +39363,17 @@
           "commons-svetlov-2013"
         ],
         "note": "Green sheet-metal enclosure with two curved ventilation cowls, visible in licensed photograph 130 west of house 12. Location (~5–10 m uncertainty) and dimensions inferred from the camera view; User explicitly states this is not the second requested low building. Retained as an additional photographic detail; survival into 2025 is inferred from the pre-2013 photo, not confirmed by that clarification."
-      }
+      },
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner statement 2026-12-08: low buildings of 2025 also stood in 2005. No 2010 panorama view of this footprint; not dated evidence."
+        }
+      ]
     },
     {
       "id": "reference-clinic-october5a-construction",
@@ -96020,6 +97993,76 @@
       "status": "inferred",
       "license": "Yandex reference viewing only; no raster redistribution",
       "notes": "Current detailed map as2025 proxy. Six connected route sections hand interpreted and anchored to existing OSM drives/footway; widths/surfaces inferred. Historical reuse explicitly requested by owner."
+    },
+    {
+      "id": "pastvu-665515",
+      "title": "Площадь. Строительство «Детского мира»",
+      "url": "https://pastvu.com/p/665515",
+      "kind": "archival photograph",
+      "date": "1982–1985",
+      "status": "Viewed as reference 2026-12-08",
+      "license": "No open license stated; not redistributed",
+      "notes": "Construction-stage context of the store site."
+    },
+    {
+      "id": "pastvu-664987",
+      "title": "Вид на строящийся «Детский мир» и Сиреневый д.5",
+      "url": "https://pastvu.com/p/664987",
+      "kind": "archival photograph",
+      "date": "1982–1985",
+      "status": "Viewed as reference 2026-12-08",
+      "license": "No open license stated; not redistributed",
+      "notes": "Elevated view of the excavation/construction site."
+    },
+    {
+      "id": "pastvu-617606",
+      "title": "Сиреневый бульвар: строится магазин «Детский мир»",
+      "url": "https://pastvu.com/p/617606",
+      "kind": "archival photograph",
+      "date": "1985–1987",
+      "status": "Viewed as reference 2026-12-08",
+      "license": "No open license stated; not redistributed",
+      "notes": "Re-photographed display print; site under construction."
+    },
+    {
+      "id": "pastvu-detskiy-mir-1987",
+      "title": "«Детский мир» exterior/interior series 1987–1990 and 1999–2000 (Pastvu 1456262–1456274, 1453693–1453696, 1319082, 933917, 1079398, 1080600, 1080602, 1081270)",
+      "url": "https://pastvu.com/p/1456272",
+      "kind": "archival photographs",
+      "date": "1987–2000",
+      "status": "Viewed as reference 2026-12-08",
+      "license": "No open license stated; not redistributed",
+      "notes": "South front with round high relief and deep entrance canopy, ribbon windows, glazed roof lanterns, west courtyard block with round louvred window, arched bridge and outer stair."
+    },
+    {
+      "id": "detskiy-mir-panoramas-2025",
+      "title": "Сиреневый 7 (ТЦ на Сиреневом): 2025 Yandex panoramas from W/N/E/S and 2012/2021 archive frames",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bpoint%5D=37.296881%2C55.469621&panorama%5Bdirection%5D=288%2C0&panorama%5Bfull%5D=true",
+      "kind": "panorama reference",
+      "date": "2025",
+      "status": "Viewed 2026-12-08; south front largely behind trees",
+      "license": "Yandex reference viewing only; no pixels redistributed",
+      "notes": "Continuous canopy on columns with sign band along the boulevard, green shopfronts, upper-entry stair, two glazed roof lanterns; west service yard."
+    },
+    {
+      "id": "building-panorama-audit-2026",
+      "title": "Storey/presence audit of 98 buildings against 2025 and 2010/2012 Yandex panoramas",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta",
+      "kind": "panorama review",
+      "date": "2025; archive 2010/2012",
+      "status": "Sector crops of public panoramas viewed 2026-12-08; many footprints hidden by trees",
+      "license": "Yandex reference viewing only; no pixels redistributed",
+      "notes": "Per-building notes in data/processed/evidence/building-panorama-audit.json and reports/building_panorama_audit.md."
+    },
+    {
+      "id": "owner-2005-low-rise-2026",
+      "title": "Owner statement: low buildings of the 2025 map also stood in 2005",
+      "url": "",
+      "kind": "owner testimony",
+      "date": "2026-12-08",
+      "status": "Applied only where no 2010/2012 view contradicts it and the building is not dated after 2005",
+      "license": "Project-authored",
+      "notes": "Presence only; not a dated observation."
     }
   ]
 }

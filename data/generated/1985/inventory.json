@@ -40,6 +40,29 @@
     }
   },
   {
+    "id": "osm-way-41902200",
+    "address": "Сиреневый бульвар, 7",
+    "stage": "construction",
+    "completed": {
+      "value": {
+        "earliest": 1986,
+        "latest": 1987
+      },
+      "confidence": "inferred",
+      "evidence": [
+        "detskiymir-architecture-1988"
+      ],
+      "note": "Conflicting1986/1987 accounts; both place completion after1985."
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "detskiymir-architecture-1988"
+      ]
+    }
+  },
+  {
     "id": "osm-way-41902202",
     "address": "Сиреневый бульвар, 1",
     "stage": "complete",

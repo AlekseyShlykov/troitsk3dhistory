@@ -1,0 +1,91 @@
+import { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
+import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import type { Scene } from '@babylonjs/core/scene';
+import earcut from 'earcut';
+import { outwardNormal } from '../world/math';
+import type { Building, Year } from '../world/types';
+import { buildingDatum } from './profile';
+import { finishMaterial, siteGeometry, type SiteFinish, type SiteGeometry, type SiteModel, type SitePart } from './site-model';
+
+type Range=[number,number];
+/** Address model whose parts may differ by era (unlike siteModel, which keeps
+ * one geometry for every era). Each part is drawn only in its listed eras. */
+export type EraPart=(SitePart|
+  {kind:'disc';edge:number;s:number;y:number;r:number;depth:number;d0?:number;mat:string;rim?:string}|
+  {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string}|
+  {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[]};
+export interface EraModel extends Omit<SiteModel,'parts'> {parts:EraPart[]}
+
+export const eraModelOf=(b:Building)=>b.eraModel?.value as EraModel|undefined;
+const BASE_KINDS=new Set(['box','stairs','ramp','rail','beam','hole-wall','band','pane','column']);
+
+/** Geometry for one displayed year; parts without `eras` appear in every year. */
+export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
+  const model=eraModelOf(b);if(!model)return;
+  const parts=model.parts.filter(p=>!p.eras||p.eras.includes(year));
+  const base=parts.filter(p=>BASE_KINDS.has(p.kind)) as SitePart[];
+  const g=siteGeometry({...b,siteModel:{value:{...model,parts:base},confidence:'inferred',evidence:[]}})!;
+  const datum=buildingDatum(b).base;
+  const buf=(mat:string)=>{let v=g.buffers.get(mat);if(!v){v={p:[],n:[],uv:[],i:[]};g.buffers.set(mat,v);}return v;};
+  const tri=(mat:string,a:number[],b:number[],c:number[],uv:number[]=[0,0,1,0,0,1])=>{
+    const v=buf(mat),o=v.p.length/3,u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);
+    v.p.push(...a,...b,...c);v.n.push(...n,...n,...n);v.uv.push(...uv);v.i.push(o,o+1,o+2);
+  };
+  for(const part of parts){
+    if(BASE_KINDS.has(part.kind))continue;
+    const pts=b.footprint,a=pts[part.edge],q=pts[(part.edge+1)%pts.length],L=Math.hypot(q[0]-a[0],q[1]-a[1]),dx=(q[0]-a[0])/L,dz=(q[1]-a[1])/L,[nx,nz]=outwardNormal(pts,part.edge);
+    const at=(s:number,d:number,y:number)=>[a[0]+dx*s+nx*d,datum+y,a[1]+dz*s+nz*d];
+    if(part.kind==='disc'){
+      // Round relief/window panel standing proud of its wall plane d0 (front face + edge band).
+      const n=32,z0=part.d0??0,z1=z0+part.depth,ring=Array.from({length:n},(_,k)=>[part.s+Math.cos(k/n*Math.PI*2)*part.r,part.y+Math.sin(k/n*Math.PI*2)*part.r]);
+      for(let k=0;k<n;k++){
+        const [s0,y0]=ring[k],[s1,y1]=ring[(k+1)%n];
+        tri(part.mat,at(part.s,z1,part.y),at(s1,z1,y1),at(s0,z1,y0),[.5,.5,.5+(s1-part.s)/part.r/2,.5+(y1-part.y)/part.r/2,.5+(s0-part.s)/part.r/2,.5+(y0-part.y)/part.r/2]);
+        const rim=part.rim??part.mat;tri(rim,at(s0,z0,y0),at(s1,z0,y1),at(s1,z1,y1));tri(rim,at(s0,z0,y0),at(s1,z1,y1),at(s0,z1,y0));
+      }
+    }else if(part.kind==='hip'){
+      // Hipped lantern roof: four sloping planes to a short ridge.
+      const [s0,s1]=[Math.min(...part.s)-part.overhang,Math.max(...part.s)+part.overhang],[d0,d1]=[Math.min(...part.d)-part.overhang,Math.max(...part.d)+part.overhang];
+      const ws=s1-s0,wd=d1-d0,inset=Math.min(ws,wd)/2*.85,top=part.y+part.rise;
+      const r0=ws>=wd?[s0+inset,(d0+d1)/2]:[(s0+s1)/2,d0+inset],r1=ws>=wd?[s1-inset,(d0+d1)/2]:[(s0+s1)/2,d1-inset];
+      const c=[at(s0,d0,part.y),at(s1,d0,part.y),at(s1,d1,part.y),at(s0,d1,part.y)],ra=at(r0[0],r0[1],top),rb=at(r1[0],r1[1],top);
+      const near=(p:number[])=>Math.hypot(p[0]-ra[0],p[2]-ra[2])<Math.hypot(p[0]-rb[0],p[2]-rb[2])?ra:rb;
+      for(let k=0;k<4;k++){const p=c[k],r=c[(k+1)%4],m=near(p),o=near(r);tri(part.mat,p,o,r);if(m!==o)tri(part.mat,p,m,o);}
+      for(let k=0;k<4;k++)tri(part.mat,c[(k+1)%4],c[k],at((s0+s1)/2,(d0+d1)/2,part.y));
+    }else if(part.kind==='arch-wall'){
+      // Brick bridge/screen in the plane s=at with a true semicircular arch opening.
+      const [d0,d1]=part.d,[y0,y1]=part.y,[a0,a1]=part.arch.d,rad=(a1-a0)/2,cd=(a0+a1)/2,spring=part.arch.spring,seg=20;
+      const opening:number[][]=[[a0,y0],...Array.from({length:seg+1},(_,k)=>[cd-Math.cos(k/seg*Math.PI)*rad,spring+Math.sin(k/seg*Math.PI)*rad]),[a1,y0]];
+      const outline=[[d0,y0],[a0,y0],...opening.slice(1,-1),[a1,y0],[d1,y0],[d1,y1],[d0,y1]];
+      const idx=earcut(outline.flat());
+      for(const side of [-1,1]){const s=part.at+side*part.thickness/2;for(let k=0;k<idx.length;k+=3){const [p,r,t]=[outline[idx[k]],outline[idx[k+1]],outline[idx[k+2]]];
+        const P=at(s,p[0],p[1]),R=at(s,r[0],r[1]),T=at(s,t[0],t[1]);side>0?tri(part.mat,P,R,T,[p[0],p[1],r[0],r[1],t[0],t[1]]):tri(part.mat,P,T,R,[p[0],p[1],t[0],t[1],r[0],r[1]]);}}
+      for(let k=0;k<outline.length;k++){const p=outline[k],r=outline[(k+1)%outline.length],h=part.thickness/2;
+        const A=at(part.at-h,p[0],p[1]),B=at(part.at+h,p[0],p[1]),C=at(part.at+h,r[0],r[1]),D=at(part.at-h,r[0],r[1]);tri(part.mat,A,B,C);tri(part.mat,A,C,D);}
+      const h=part.thickness/2,cs=(s:number,d:number)=>[a[0]+dx*s+nx*d,a[1]+dz*s+nz*d] as [number,number];
+      for(const [e0,e1] of [[d0,a0],[a1,d1]])g.colliders.push({id:`${b.id}-era-arch-${part.at}-${e0}`,polygon:[cs(part.at-h,e0),cs(part.at+h,e0),cs(part.at+h,e1),cs(part.at-h,e1)],bottom:datum+y0,top:datum+y1});
+    }
+  }
+  return g;
+}
+
+/** Era palette: the displayed year when authored, else the nearest later one. */
+export function eraPalette(model:EraModel,year:Year){
+  const keys=Object.keys(model.palettes).map(Number).sort((x,y)=>x-y);
+  const key=keys.find(k=>k>=year)??keys.at(-1)!;return model.palettes[String(key)];
+}
+
+export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[]){
+  const model=eraModelOf(b),geometry=eraGeometry(b,year);if(!model||!geometry)return;
+  const palette=eraPalette(model,year);
+  for(const [key,g] of geometry.buffers){
+    const finish=palette[key] as SiteFinish|undefined;if(!finish)throw new Error(`Era palette lacks ${key} for ${b.id} ${year}`);
+    const name=`era-${b.id}-${year}-${key}`,mat=scene.getMaterialByName(name) as StandardMaterial|null??finishMaterial(scene,name,finish);
+    const mesh=new Mesh(`era-${b.id}-${key}`,scene),vd=new VertexData();
+    vd.positions=g.p;vd.normals=g.n;vd.uvs=g.uv;vd.indices=g.i;vd.applyToMesh(mesh);
+    mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=['concrete','stone','grating'].includes(finish.finish);mesh.metadata={buildingId:b.id,eraModel:model.basis};mesh.freezeWorldMatrix();meshes.push(mesh);
+  }
+  return geometry;
+}

@@ -27,6 +27,7 @@ import {constructionFrame,frameAt} from '../buildings/construction';
 import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
 import { towerColliders,towerDetailAt } from '../buildings/tower';
 import { renderSiteModel,siteGeometry } from '../buildings/site-model';
+import { renderEraModel } from '../buildings/era-model';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
@@ -200,6 +201,8 @@ export class World {
       // Authored house/yard: shared geometry, finishes from the displayed year.
       const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes,sites.get(b.id)):undefined;
       if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
+      const era=stage!=='construction'?renderEraModel(this.scene,b,year,this.meshes):undefined;
+      if(era){this.surfaces.push(...era.surfaces);this.collision.colliders.push(...era.colliders);}
       if(++built%24===0)yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
