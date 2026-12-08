@@ -157,7 +157,7 @@ export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,
   const ctx=texture.getContext() as CanvasRenderingContext2D,random=seeded(variant*412+year);
   const panel=overrideColor??(kind==='brick'?['#ad8e73','#bea68d','#a9947f'][variant%3]:['#c2bfb0','#ccc9bc','#b6b8b0'][variant%3]);
   ctx.fillStyle=panel;ctx.fillRect(0,0,512,512);
-  if(kind!=='brick'&&panelSurface) {
+  if(kind!=='brick'&&kind!=='paint'&&panelSurface) {
     ctx.globalAlpha=year===2025?.42:.20;ctx.drawImage(panelSurface,0,0,512,512);ctx.globalAlpha=1;
   }
   for(let row=0;row<4;row++)for(let col=0;col<4;col++) {

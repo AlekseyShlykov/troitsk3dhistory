@@ -10,6 +10,8 @@ import { Batches } from '../environment/batch';
 import { makeTerrain, surfaceMesh, streetFurniture, vegetation } from '../environment/generator';
 import {crossSection,isPedestrian,isUnpaved,stripQuads,stripHeight,type GroundStrip} from '../environment/surfaces';
 import { church, details, footprintMesh } from '../buildings/generator';
+import {hippedRoofGeometry} from '../buildings/civic-roof';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { center, hash, terrainHeight } from './math';
 import { installTerrainCuts } from './elevation';
 import { terrainCutsAt } from '../timeline/environment';
@@ -189,6 +191,16 @@ export class World {
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
         if(stage!=='construction'){
           details(this.scene,b,generated.base,height,batches,mats,modelYear,this.meshes,!!adapted||!!lowAdapted);
+          const pitched=b.pitchedRoof?.value;
+          if(pitched&&modelYear>=pitched.from&&!adapted&&!lowAdapted){
+            const corners=pitched.corners?pitched.corners.map(i=>b.footprint[i]):b.footprint;
+            if(corners.length===4){
+              const g=hippedRoofGeometry(corners,generated.base+height,pitched.rise,pitched.overhang),roof=new Mesh('pitched-roof-'+b.id,this.scene),vd=new VertexData(),normals:number[]=[];
+              VertexData.ComputeNormals(g.positions,g.indices,normals);vd.positions=g.positions;vd.indices=g.indices;vd.normals=normals;vd.uvs=g.uvs;vd.applyToMesh(roof);
+              roof.material=(this.scene.getMaterialByName('pitched-roof-'+pitched.color) as StandardMaterial|null)??noiseMaterial(this.scene,'pitched-roof-'+pitched.color,pitched.color,2);
+              roof.isPickable=false;roof.receiveShadows=true;roof.freezeWorldMatrix();this.meshes.push(roof);
+            }
+          }
           const tower=towerDetailAt(b,modelYear);
           if(!adapted&&!lowAdapted&&tower?.basis&&tower.loggias)this.authoredTowers.push({id:b.id,basis:tower.basis,floors:b.floors.value,loggiaEdges:[...tower.loggias.edges],bays:tower.loggias.bays});
         }

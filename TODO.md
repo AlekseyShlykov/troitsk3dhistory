@@ -8,7 +8,10 @@
 - [x] Extend the scope across Oktyabrsky and along Central to Pushkovykh; panorama storeys for22 undated non-residential outlines plus Shkolnaya1; 2005 presence for37 undated outlines; reuse the low-panel asset (Shkolnaya3/5/7/8) and October4 tower generator (Oktyabrsky9/13/15/17). Details: reports/pushkovykh_expansion.md.
 - [ ] Add radio tracks with verified licences to public/audio/radio/playlist.json.
 - [ ] 1985 roads/paths of the Pushkovykh quarter (dated1949–69 houses currently stand without 1985 routes); yard trees there; canopy review of park83914101.
-- [ ] Models for the nine-storey brick Shkolnaya2/4/6, brick five-storeys and 1960s four-storeys; identify the1989–93 panel series on Oktyabrsky; verify TP502 position.
+- [x] Cross-check years/storeys/series against the house registry (ГИС ЖКХ via openaddress.ru, archived Talion list, Pastvu); correct Oktyabrsky9 (1990, 16 floors), Shkolnaya1 (2000, 9), Shkolnaya4/5, Pushkovykh9 (1975), «Квант» (2007); restore the demolished 1-515 houses Sportivnaya3/5 (1966–67, OSM v6 outlines) for 1985/2005.
+- [x] Panorama finishes: facade material/colour for 63 extension buildings (2025), separate 2005 colour where the 2010 view differs; hipped roofs for12 low houses.
+- [ ] Import series models once the owner supplies the CC BY GLBs (Sketchfab needs an account): II-18/12 (coolalext) for Central7, Ivan-Kanaev brick five-storey for 1-447 houses, 4telekanal 1-464 panel, VovaRice 211-2 two-storey. No open К-7/16, II-68, П-44 model found.
+- [ ] Check the Soviet General Staff sheet N-37-015 (1963–85 survey) and 1990/2004 maps once images are reachable; verify TP502 position.
 
 ## Era ground, grove and Sirenevy15 access levels — 2026-12-08
 

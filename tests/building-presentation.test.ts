@@ -14,7 +14,7 @@ const low=JSON.parse(readFileSync('public/assets/buildings/low-panel/five-floors
 describe('shared2025 building appearance with independent historical presence',()=>{
  it('preserves dated inventories, footprints, completion stages and source attributes',()=>{
   const original=JSON.stringify(data);
-  for(const [year,count] of [[1985,62],[2005,184],[2025,228]] as const){
+  for(const [year,count] of [[1985,67],[2005,192],[2025,228]] as const){
    const historic=snapshot(data,year),models=buildingModelsAt(data,year);
    expect(models).toHaveLength(count);expect(models.map(b=>b.id)).toEqual(historic.map(b=>b.id));
    for(const [i,b] of models.entries()){
@@ -36,8 +36,8 @@ describe('shared2025 building appearance with independent historical presence',(
     for(const entry of b.entrances?.value??[])expect(entranceDesign(b,entry,BUILDING_MODEL_YEAR)).toEqual(entranceDesign(source,entry,2025));
     if(b.lowPanelAsset)expect(lowPanelFor(b,BUILDING_MODEL_YEAR,low)).toBe(low);
    }
-   // Shkolnaya 3/7/8 are dated 1968-69; Shkolnaya 5 is carried to 2005 by its 2012 view.
-   expect(models.filter(b=>lowPanelFor(b,BUILDING_MODEL_YEAR,low)).map(b=>b.address).sort()).toEqual(['Спортивная улица, 7','Спортивная улица, 9','Школьная улица, 3','Школьная улица, 7','Школьная улица, 8',...(year===2005?['Школьная улица, 5']:[])].sort());
+   // Shkolnaya 3/5/7/8 are dated 1968-69 (registry); former Sportivnaya 3/5 stood until about 2024.
+   expect(models.filter(b=>lowPanelFor(b,BUILDING_MODEL_YEAR,low)).map(b=>b.address).sort()).toEqual(['Спортивная улица, 7','Спортивная улица, 9','Школьная улица, 3','Школьная улица, 5','Школьная улица, 7','Школьная улица, 8','Спортивная улица, 3 (пятиэтажка 1-515, снесена)','Спортивная улица, 5 (пятиэтажка 1-515, снесена)'].sort());
   }
  });
  it('shows author credits and explains the visual convention in historical inspectors',()=>{

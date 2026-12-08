@@ -2079,9 +2079,14 @@
     "address": "Школьная улица, 5",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
+      "value": 1968,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1968."
     },
     "presence": {
       "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -2097,16 +2102,21 @@
     "stage": "complete",
     "completed": {
       "value": 1990,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1990 (Talion list 1991); Pastvu 2342046 shows the house under construction in 1989-90."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -2116,16 +2126,21 @@
     "stage": "complete",
     "completed": {
       "value": 1989,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry and Talion list 1989; Pastvu 1078313 caption \"сдан в 1989\"."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -2135,16 +2150,21 @@
     "stage": "complete",
     "completed": {
       "value": 1993,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1993 (Talion list 1994); visible on Pastvu 1615481 (1998)."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -2189,17 +2209,22 @@
     "address": "Школьная улица, 4",
     "stage": "complete",
     "completed": {
-      "value": 1967,
-      "confidence": "inferred",
+      "value": 1969,
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1969 (Talion 1968; built 1968, commissioned 1969); Pastvu 1092722 shows it under construction about 1967."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -2610,6 +2635,23 @@
     }
   },
   {
+    "id": "osm-way-137960414",
+    "address": "Центральная улица, 3",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-137960417",
     "address": "Центральная улица, 6",
     "stage": "complete",
@@ -2642,6 +2684,28 @@
       "confidence": "inferred",
       "evidence": [
         "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-137989347",
+    "address": "улица Пушковых, 9",
+    "stage": "complete",
+    "completed": {
+      "value": 1975,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1975 (individual brick project)."
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
       ]
     }
   },
@@ -2705,9 +2769,14 @@
     "address": "Школьная улица, 1",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
+      "value": 2000,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry and Talion list 2000; nine storeys, individual panel project."
     },
     "presence": {
       "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -3060,6 +3129,23 @@
     }
   },
   {
+    "id": "osm-way-514869149",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-515854325",
     "address": "Unidentified building",
     "stage": "complete",
@@ -3179,21 +3265,77 @@
     }
   },
   {
+    "id": "osm-way-522514873",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-693746228",
+    "address": "Пионерская улица, 2А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-1266064041",
+    "address": "улица Пушковых, 10с2",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-relation-17704099",
     "address": "Октябрьский проспект, 15",
     "stage": "complete",
     "completed": {
       "value": 1990,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry and Talion list 1990 (one registry entry covers both blocks)."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -3203,16 +3345,21 @@
     "stage": "complete",
     "completed": {
       "value": 1990,
-      "confidence": "inferred",
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry and Talion list 1990 (one registry entry covers both blocks)."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -3268,6 +3415,48 @@
       "evidence": [
         "owner-presence-all-eras-2026"
       ]
+    }
+  },
+  {
+    "id": "history-sportivnaya-3-1-515",
+    "address": "Спортивная улица, 3 (пятиэтажка 1-515, снесена)",
+    "stage": "complete",
+    "completed": {
+      "value": 1966,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026"
+      ],
+      "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+    },
+    "presence": {
+      "value": "Former house on the renovation site; outline from OSM way 44104681 version 6 (2021-01-30).",
+      "confidence": "inferred",
+      "evidence": [
+        "sportivnaya-osm-history-2026"
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "history-sportivnaya-5-1-515",
+    "address": "Спортивная улица, 5 (пятиэтажка 1-515, снесена)",
+    "stage": "complete",
+    "completed": {
+      "value": 1967,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026"
+      ],
+      "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+    },
+    "presence": {
+      "value": "Former house on the renovation site; outline from OSM way 44104660 version 6 (2021-01-30).",
+      "confidence": "inferred",
+      "evidence": [
+        "sportivnaya-osm-history-2026"
+      ],
+      "note": ""
     }
   }
 ]

@@ -1,0 +1,797 @@
+{
+ "note": "House-registry review 2026-12-08 (scripts/generators/registry_dates.py): construction years, storeys and series from ГИС ЖКХ passports, the archived Talion list, dated Pastvu photos; former Sportivnaya 3/5 five-storeys from OSM history. Registry errors kept out: Pionerskaya 1 (1988 vs 1965 photo), Pushkovykh 7 (1975 vs 1949 photo), Solnechnaya 8 (2015), storeys of the 2016 monolith houses (8 incl. underground vs 6-7 seen).",
+ "buildings": {
+  "osm-way-44104649": {
+   "completed": {
+    "value": 1990,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry 1990 (Talion list 1991); Pastvu 2342046 shows the house under construction in 1989-90."
+   },
+   "started": {
+    "value": 1989,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Construction start inferred from the dated view/opening history."
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "floors": {
+    "value": 16,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive"
+    ],
+    "note": "Registry and Talion list: 16 storeys (OSM had 17)."
+   },
+   "height": {
+    "value": 46.7,
+    "confidence": "inferred",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Derived from the registry storey count."
+   },
+   "series": {
+    "value": "К-7/16 (registry «к7/16»)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104651": {
+   "completed": {
+    "value": 1989,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry and Talion list 1989; Pastvu 1078313 caption \"сдан в 1989\"."
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "К-7/16 (registry «к7/16»)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-relation-17704099": {
+   "completed": {
+    "value": 1990,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry and Talion list 1990 (one registry entry covers both blocks)."
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "II-68 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104655": {
+   "completed": {
+    "value": 1990,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry and Talion list 1990 (one registry entry covers both blocks)."
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "II-68 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104652": {
+   "completed": {
+    "value": 1993,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry 1993 (Talion list 1994); visible on Pastvu 1615481 (1998)."
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "II-68 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-138114946": {
+   "completed": {
+    "value": 2000,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry and Talion list 2000; nine storeys, individual panel project."
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "floors": {
+    "value": 9,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive"
+    ],
+    "note": "Registry: 9 storeys, 91 flats (OSM had 5)."
+   },
+   "height": {
+    "value": 26.75,
+    "confidence": "inferred",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Derived from the registry storey count."
+   },
+   "series": {
+    "value": "individual project, panel",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104684": {
+   "completed": {
+    "value": 1969,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry 1969 (Talion 1968; built 1968, commissioned 1969); Pastvu 1092722 shows it under construction about 1967."
+   },
+   "started": {
+    "value": 1967,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Construction start inferred from the dated view/opening history."
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "II-29-41/37 (brick)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104636": {
+   "completed": {
+    "value": 1968,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry 1968."
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "panel (series not given)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-137989347": {
+   "completed": {
+    "value": 1975,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "talion-house-list-archive",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Registry 1975 (individual brick project)."
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [],
+   "series": {
+    "value": "individual brick project",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-144276424": {
+   "completed": {
+    "value": 2007,
+    "confidence": "verified",
+    "evidence": [
+     "kvant-opening-2007",
+     "pastvu-troitsk-dated-photos-2026"
+    ],
+    "note": "Sports palace «Квант» opened 21 June 2007 (sportcom.ru); autobase on the site on Pastvu 1078313/1095716 (1988-2000)."
+   },
+   "started": {
+    "value": 2006,
+    "confidence": "inferred",
+    "evidence": [
+     "kvant-opening-2007"
+    ],
+    "note": "Construction start inferred from the dated view/opening history."
+   },
+   "observedPeriods": [
+    2025
+   ],
+   "presencePeriods": []
+  },
+  "osm-way-44104685": {
+   "series": {
+    "value": "II-29-41/37 (brick)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104691": {
+   "series": {
+    "value": "II-29-41/37 (brick)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104689": {
+   "series": {
+    "value": "1-р303-2/64 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104679": {
+   "series": {
+    "value": "1-р303-2/64 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104635": {
+   "series": {
+    "value": "1-515-4/м-37 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104690": {
+   "series": {
+    "value": "1-447с-53 (brick)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-44104692": {
+   "series": {
+    "value": "1-447с-7/61 (brick)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series/type field."
+   }
+  },
+  "osm-way-144315524": {
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-troitsk-dated-photos-2026"
+     ],
+     "note": "Pastvu 1657273 (1986) shows the building as a kindergarten; now «Солнышко», Пушковых 5. Build year not found."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-troitsk-dated-photos-2026"
+     ],
+     "note": "Pastvu 1657273 (1986) shows the building as a kindergarten; now «Солнышко», Пушковых 5. Build year not found."
+    }
+   ]
+  },
+  "history-sportivnaya-3-1-515": {
+   "id": "history-sportivnaya-3-1-515",
+   "osmId": 44104681,
+   "address": "Спортивная улица, 3 (пятиэтажка 1-515, снесена)",
+   "footprint": [
+    [
+     813.08,
+     581.388
+    ],
+    [
+     822.779,
+     573.05
+    ],
+    [
+     776.177,
+     518.827
+    ],
+    [
+     766.479,
+     527.165
+    ]
+   ],
+   "kind": "apartments",
+   "floors": {
+    "value": 5,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Registry: five storeys; OSM way 44104681 v5-v6 building:levels=5."
+   },
+   "height": {
+    "value": 15.35,
+    "confidence": "inferred",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Five storeys at the 1-515 pitch used for Sportivnaya 7/9."
+   },
+   "completed": {
+    "value": 1966,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": {
+     "earliest": 2022,
+     "latest": 2024
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "OSM removed the building tag on 2024-10-25 (way 44104681 v7) during the renovation; exact demolition date unknown."
+   },
+   "series": {
+    "value": "1-515-4/м-37 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series field."
+   },
+   "facade": {
+    "value": "panel",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry: panel walls."
+   },
+   "presence": {
+    "value": "Former house on the renovation site; outline from OSM way 44104681 version 6 (2021-01-30).",
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "building": "apartments",
+    "building:levels": "5",
+    "addr:street": "Спортивная улица",
+    "addr:housenumber": "3"
+   },
+   "background": false,
+   "architecture": {
+    "value": {
+     "bayWidth": 3.1,
+     "floorHeight": 2.81,
+     "facadeColor": "#d8d2c0",
+     "balconyEvery": 3
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Shared with the surviving 1-515 houses Sportivnaya 7/9; colour assumed."
+   },
+   "stairwells": {
+    "value": 4,
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Same plan as Sportivnaya 7."
+   },
+   "entrances": {
+    "value": [
+     {
+      "position": [
+       769.331,
+       530.484
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "1"
+     },
+     {
+      "position": [
+       781.383,
+       544.507
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "2"
+     },
+     {
+      "position": [
+       794.06,
+       559.257
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "3"
+     },
+     {
+      "position": [
+       805.814,
+       572.933
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "4"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Doors placed as on the identical neighbouring Sportivnaya 7; not observed."
+   },
+   "lowPanelAsset": {
+    "value": {
+     "id": "input-render-low-panel",
+     "from": 2025,
+     "sections": 4,
+     "corners": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "stairFractions": [
+      0.0612054,
+      0.3198215,
+      0.5918574,
+      0.8440761
+     ],
+     "tint": "#e7d4a9"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026",
+     "input-render-low-panel-asset"
+    ],
+    "note": "Same adapted five-storey panel model as Sportivnaya 7/9 (shared 2025 model convention)."
+   }
+  },
+  "history-sportivnaya-5-1-515": {
+   "id": "history-sportivnaya-5-1-515",
+   "osmId": 44104660,
+   "address": "Спортивная улица, 5 (пятиэтажка 1-515, снесена)",
+   "footprint": [
+    [
+     781.768,
+     608.984
+    ],
+    [
+     791.467,
+     600.647
+    ],
+    [
+     744.872,
+     546.423
+    ],
+    [
+     735.167,
+     554.761
+    ]
+   ],
+   "kind": "apartments",
+   "floors": {
+    "value": 5,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026",
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Registry: five storeys; OSM way 44104660 v5-v6 building:levels=5."
+   },
+   "height": {
+    "value": 15.35,
+    "confidence": "inferred",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Five storeys at the 1-515 pitch used for Sportivnaya 7/9."
+   },
+   "completed": {
+    "value": 1967,
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": {
+     "earliest": 2022,
+     "latest": 2024
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "OSM removed the building tag on 2024-10-25 (way 44104660 v7) during the renovation; exact demolition date unknown."
+   },
+   "series": {
+    "value": "1-515-4/м-37 (panel)",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry series field."
+   },
+   "facade": {
+    "value": "panel",
+    "confidence": "verified",
+    "evidence": [
+     "house-registry-2026"
+    ],
+    "note": "Registry: panel walls."
+   },
+   "presence": {
+    "value": "Former house on the renovation site; outline from OSM way 44104660 version 6 (2021-01-30).",
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "building": "apartments",
+    "building:levels": "5",
+    "addr:street": "Спортивная улица",
+    "addr:housenumber": "5"
+   },
+   "background": false,
+   "architecture": {
+    "value": {
+     "bayWidth": 3.1,
+     "floorHeight": 2.81,
+     "facadeColor": "#d8d2c0",
+     "balconyEvery": 3
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Shared with the surviving 1-515 houses Sportivnaya 7/9; colour assumed."
+   },
+   "stairwells": {
+    "value": 4,
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Same plan as Sportivnaya 7."
+   },
+   "entrances": {
+    "value": [
+     {
+      "position": [
+       738.019,
+       558.08
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "1"
+     },
+     {
+      "position": [
+       750.071,
+       572.103
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "2"
+     },
+     {
+      "position": [
+       762.748,
+       586.853
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "3"
+     },
+     {
+      "position": [
+       774.502,
+       600.529
+      ],
+      "normal": [
+       -0.758404,
+       0.651785
+      ],
+      "label": "4"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026"
+    ],
+    "note": "Doors placed as on the identical neighbouring Sportivnaya 7; not observed."
+   },
+   "lowPanelAsset": {
+    "value": {
+     "id": "input-render-low-panel",
+     "from": 2025,
+     "sections": 4,
+     "corners": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "stairFractions": [
+      0.0612054,
+      0.3198215,
+      0.5918574,
+      0.8440761
+     ],
+     "tint": "#e7d4a9"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sportivnaya-osm-history-2026",
+     "input-render-low-panel-asset"
+    ],
+    "note": "Same adapted five-storey panel model as Sportivnaya 7/9 (shared 2025 model convention)."
+   }
+  }
+ }
+}

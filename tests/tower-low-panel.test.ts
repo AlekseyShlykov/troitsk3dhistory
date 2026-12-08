@@ -18,7 +18,7 @@ const data=raw as unknown as WorldData;
 const asset=JSON.parse(readFileSync('public/assets/buildings/low-panel/five-floors.json','utf8')) as LowPanelAsset;
 const houses=data.buildings.filter(b=>b.lowPanelAsset);
 // Pushkovykh extension: five-storey panel blocks seen in 2025 panoramas.
-const EXTENSION_LOW=['Школьная улица, 3','Школьная улица, 5','Школьная улица, 7','Школьная улица, 8'];
+const EXTENSION_LOW=['Школьная улица, 3','Школьная улица, 5','Школьная улица, 7','Школьная улица, 8','Спортивная улица, 3 (пятиэтажка 1-515, снесена)','Спортивная улица, 5 (пятиэтажка 1-515, снесена)'];
 describe('October4-derived towers and supplied low panel model',()=>{
  it('does not backdate the newly observed Sirenevy10 porch geometry',()=>{
   const b=data.buildings.find(b=>b.id==='osm-way-44104643')!,e=b.entrances!.value[0];

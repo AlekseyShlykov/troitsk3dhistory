@@ -1,22 +1,22 @@
 # Measured performance
 
-Date: 2026-12-08T19:19:44.821Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.108"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
+Date: 2026-12-08T20:20:19.454Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.108"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
 
 Renderer: {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)", "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"}.
 
-Initial readiness (navigation through 30 rendered frames, local server): 23725.5 ms. This includes shader warmup; it is not an internet download benchmark.
+Initial readiness (navigation through 30 rendered frames, local server): 23055.4 ms. This includes shader warmup; it is not an internet download benchmark.
 
 | View | Engine FPS sample | 4 s wall FPS | Draw calls incl. shadow pass | Active meshes | Scene triangles incl. instances |
 |---|---:|---:|---:|---:|---:|
-| 2025 initial | 30.1 | — | 1009 | 1010 | 8198890 |
-| 1985 | 45.9 | 46.6 | 447 | 448 | 7939913 |
-| 2005 | 40.0 | 39.8 | 703 | 704 | 8570499 |
-| 2025 | 31.6 | 31.8 | 1009 | 1010 | 8198890 |
-| low quality | 30.0 | — | 1009 | 1010 | 8198890 |
+| 2025 initial | 36.8 | — | 1018 | 1019 | 8655857 |
+| 1985 | 51.4 | 52.0 | 458 | 459 | 8118442 |
+| 2005 | 38.2 | 38.6 | 773 | 774 | 9229506 |
+| 2025 | 28.2 | 29.5 | 1018 | 1019 | 8655857 |
+| low quality | 36.2 | — | 1017 | 1018 | 8655857 |
 
-Generation 7369.9–26424.1 ms; switch including 170 ms transition 7580.7–26644.3 ms.
+Generation 6333.8–31578.6 ms; switch including 170 ms transition 6595.0–31831.4 ms.
 
-12-switch resource stability check is passed. JS heap sample if supported: 954111682 bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: 30.8.
+12-switch resource stability check is passed. JS heap sample if supported: 1277862382 bytes. GPU memory is not measured. Scene triangle count is a total inventory, not a per-frame visible triangle count. Low quality 4-second wall-clock FPS: 35.9.
 
 Full measurements, resource counts and assertions: reports/browser-results.json. Reproduce with `npm run build && npm run qa`. Screenshots are saved in reports/screenshots/ and intentionally excluded from Git.
 

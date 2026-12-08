@@ -780,6 +780,28 @@
     }
   },
   {
+    "id": "osm-way-44104636",
+    "address": "Школьная улица, 5",
+    "stage": "complete",
+    "completed": {
+      "value": 1968,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1968."
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-44104679",
     "address": "Школьная улица, 7",
     "stage": "complete",
@@ -803,17 +825,22 @@
     "address": "Школьная улица, 4",
     "stage": "complete",
     "completed": {
-      "value": 1967,
-      "confidence": "inferred",
+      "value": 1969,
+      "confidence": "verified",
       "evidence": [
-        "osm"
-      ]
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1969 (Talion 1968; built 1968, commissioned 1969); Pastvu 1092722 shows it under construction about 1967."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
       ]
     }
   },
@@ -1141,6 +1168,28 @@
     }
   },
   {
+    "id": "osm-way-137989347",
+    "address": "улица Пушковых, 9",
+    "stage": "complete",
+    "completed": {
+      "value": 1975,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026",
+        "talion-house-list-archive",
+        "pastvu-troitsk-dated-photos-2026"
+      ],
+      "note": "Registry 1975 (individual brick project)."
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-138003855",
     "address": "улица Пушковых, 1",
     "stage": "complete",
@@ -1198,6 +1247,23 @@
     }
   },
   {
+    "id": "osm-way-144315524",
+    "address": "улица Пушковых, 5",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "reference-tp-502",
     "address": "ТП №502 у хоккейной коробки (Центральная, 30А)",
     "stage": "complete",
@@ -1212,6 +1278,48 @@
       "evidence": [
         "owner-presence-all-eras-2026"
       ]
+    }
+  },
+  {
+    "id": "history-sportivnaya-3-1-515",
+    "address": "Спортивная улица, 3 (пятиэтажка 1-515, снесена)",
+    "stage": "complete",
+    "completed": {
+      "value": 1966,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026"
+      ],
+      "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+    },
+    "presence": {
+      "value": "Former house on the renovation site; outline from OSM way 44104681 version 6 (2021-01-30).",
+      "confidence": "inferred",
+      "evidence": [
+        "sportivnaya-osm-history-2026"
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "history-sportivnaya-5-1-515",
+    "address": "Спортивная улица, 5 (пятиэтажка 1-515, снесена)",
+    "stage": "complete",
+    "completed": {
+      "value": 1967,
+      "confidence": "verified",
+      "evidence": [
+        "house-registry-2026"
+      ],
+      "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+    },
+    "presence": {
+      "value": "Former house on the renovation site; outline from OSM way 44104660 version 6 (2021-01-30).",
+      "confidence": "inferred",
+      "evidence": [
+        "sportivnaya-osm-history-2026"
+      ],
+      "note": ""
     }
   }
 ]

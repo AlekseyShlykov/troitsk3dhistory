@@ -1,3 +1,4 @@
+import {stageAt} from '../src/timeline/snapshot';
 import {describe,it,expect} from 'vitest';
 import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Scene} from '@babylonjs/core/scene';
@@ -54,7 +55,8 @@ describe('positive period-specific landscape evidence',()=>{
       }else{expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);}
       expect(tree.evidence!.length).toBeGreaterThan(0);
       for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);
-      expect(data.buildings.some(b=>inPolygon(tree.position,b.footprint)),tree.id).toBe(false);
+      // Only houses standing in the tree's own period (demolished 1-515 houses predate 2025 trees).
+      expect(data.buildings.some(b=>stageAt(b,tree.from!)!=='absent'&&inPolygon(tree.position,b.footprint)),tree.id).toBe(false);
     }
     // TP 502 is shown in every era by owner statement; other manual references stay out of 1985.
     expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')).map(b=>b.id)).toEqual(['reference-tp-502']);

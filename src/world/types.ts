@@ -86,6 +86,9 @@ export interface Building {
   siteModel?:Attribute<import('../buildings/site-model').SiteModel>;
   /** Address model whose parts may differ by displayed era. */
   eraModel?:Attribute<import('../buildings/era-model').EraModel>;
+  /** Hipped roof over an otherwise procedural shell (corners pick the rectangle
+   * an irregular outline approximates). Rise/overhang are panorama estimates. */
+  pitchedRoof?:Attribute<{from:number;rise:number;overhang:number;color:string;corners?:[number,number,number,number]}>;
   /** Ground-level through-passage (opening, tunnel and split collider). */
   passage?:Attribute<import('../buildings/passage').Passage>;
 }

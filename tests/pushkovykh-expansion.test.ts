@@ -35,4 +35,14 @@ describe('Pushkovykh extension (2026-12-08)',()=>{
   expect(y2005.has('osm-way-27945844')).toBe(true);
   expect(data.land.some(l=>l.id==='osm-way-40075528')).toBe(false);
  });
+ it('follows the house registry for years, storeys and pre-renovation houses',()=>{
+  expect(get('osm-way-44104649').floors.value).toBe(16);expect(get('osm-way-44104649').completed.value).toBe(1990);
+  expect(stageAt(get('osm-way-44104649'),1985)).toBe('absent');expect(stageAt(get('osm-way-44104649'),2005)).toBe('complete');
+  expect(get('osm-way-138114946').completed.value).toBe(2000);expect(get('osm-way-138114946').floors.value).toBe(9);
+  expect(get('osm-way-144276424').completed.value).toBe(2007);
+  expect(stageAt(get('osm-way-137989347'),1985)).toBe('complete');
+  for(const n of ['3','5']){const old=get(`history-sportivnaya-${n}-1-515`);
+   expect(old.series.value).toContain('1-515');expect(stageAt(old,1985)).toBe('complete');expect(stageAt(old,2005)).toBe('complete');expect(stageAt(old,2025)).toBe('absent');}
+  expect(stageAt(get('osm-way-44104660'),2005)).toBe('absent');
+ });
 });

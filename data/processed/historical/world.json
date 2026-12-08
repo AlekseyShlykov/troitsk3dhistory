@@ -39744,14 +39744,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "1-515-4/м-37 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white-grey panels, yellow balcony fronts"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -39770,6 +39776,16 @@
         "start_date": "1969"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#dcdcd5"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "lowPanelAsset": {
         "value": {
           "id": "input-render-low-panel",
@@ -39904,9 +39920,14 @@
         "evidence": []
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 1968,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry 1968."
       },
       "started": {
         "value": null,
@@ -39919,14 +39940,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "panel (series not given)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: yellow render over panels in 2025; white-grey in 2012"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -39944,17 +39971,30 @@
       },
       "background": false,
       "observedPeriods": [
+        1985,
         2005,
         2025
       ],
-      "presencePeriods": [
+      "architecture": {
+        "value": {
+          "facadeColor": "#e6d47c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "finishPeriods": [
         {
           "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#dedcd4",
           "confidence": "inferred",
           "evidence": [
             "pushkovykh-panorama-audit-2026"
           ],
-          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+          "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
         }
       ],
       "lowPanelAsset": {
@@ -40036,7 +40076,8 @@
           "pushkovykh-model-reuse-2026"
         ],
         "note": "Doors on the face seen with entrances in the 2025 panorama, evenly spaced; positions not surveyed."
-      }
+      },
+      "presencePeriods": []
     },
     {
       "id": "osm-way-44104649",
@@ -40079,28 +40120,39 @@
       ],
       "kind": "apartments",
       "floors": {
-        "value": 17,
-        "confidence": "inferred",
+        "value": 16,
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "house-registry-2026",
+          "talion-house-list-archive"
+        ],
+        "note": "Registry and Talion list: 16 storeys (OSM had 17)."
       },
       "height": {
-        "value": 49.550000000000004,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 46.7,
+        "confidence": "inferred",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Derived from the registry storey count."
       },
       "completed": {
         "value": 1990,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry 1990 (Talion list 1991); Pastvu 2342046 shows the house under construction in 1989-90."
       },
       "started": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 1989,
+        "confidence": "inferred",
+        "evidence": [
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Construction start inferred from the dated view/opening history."
       },
       "demolished": {
         "value": null,
@@ -40108,20 +40160,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "К-7/16 (registry «к7/16»)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: grey-white panel tower; red-brick ground-floor annex"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
         ]
       },
       "states": [],
@@ -40134,6 +40194,16 @@
         "start_date": "1990"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#cfd1cc"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "towerDetail": {
         "value": {
           "from": 2025,
@@ -40154,7 +40224,12 @@
           "pushkovykh-model-reuse-2026"
         ],
         "note": "Shared October4 tower generator reused for a grey panel tower of 1989-93; loggia faces = long outline edges, bays inferred."
-      }
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "presencePeriods": []
     },
     {
       "id": "osm-way-44104651",
@@ -40214,10 +40289,13 @@
       },
       "completed": {
         "value": 1989,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry and Talion list 1989; Pastvu 1078313 caption \"сдан в 1989\"."
       },
       "started": {
         "value": null,
@@ -40230,20 +40308,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "К-7/16 (registry «к7/16»)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white-grey panel tower; red-brick shop annex"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
         ]
       },
       "states": [],
@@ -40256,6 +40342,16 @@
         "start_date": "1989"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d9dbd7"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "towerDetail": {
         "value": {
           "from": 2025,
@@ -40277,7 +40373,12 @@
           "pushkovykh-model-reuse-2026"
         ],
         "note": "Shared October4 tower generator reused for a grey panel tower of 1989-93; loggia faces = long outline edges, bays inferred."
-      }
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "presencePeriods": []
     },
     {
       "id": "osm-way-44104652",
@@ -40365,10 +40466,13 @@
       },
       "completed": {
         "value": 1993,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry 1993 (Talion list 1994); visible on Pastvu 1615481 (1998)."
       },
       "started": {
         "value": null,
@@ -40381,20 +40485,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-68 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: light blue-grey panel"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
         ]
       },
       "states": [],
@@ -40409,6 +40521,16 @@
         "start_date": "1993"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#cbd0d1"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "towerDetail": {
         "value": {
           "from": 2025,
@@ -40431,7 +40553,12 @@
           "pushkovykh-model-reuse-2026"
         ],
         "note": "Shared October4 tower generator reused for a grey panel tower of 1989-93; loggia faces = long outline edges, bays inferred."
-      }
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "presencePeriods": []
     },
     {
       "id": "osm-way-44104657",
@@ -40490,9 +40617,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white shop pavilion with glazing"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -40523,7 +40653,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#e9ecea"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-44104679",
@@ -40595,14 +40735,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "1-р303-2/64 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: yellow render over panels in 2025; white-grey in 2012"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -40621,6 +40767,28 @@
         "start_date": "1968"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#e6d47c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#dedcd4",
+          "confidence": "inferred",
+          "evidence": [
+            "pushkovykh-panorama-audit-2026"
+          ],
+          "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
+        }
+      ],
       "lowPanelAsset": {
         "value": {
           "id": "input-render-low-panel",
@@ -40743,16 +40911,22 @@
         "evidence": []
       },
       "completed": {
+        "value": 1969,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry 1969 (Talion 1968; built 1968, commissioned 1969); Pastvu 1092722 shows it under construction about 1967."
+      },
+      "started": {
         "value": 1967,
         "confidence": "inferred",
         "evidence": [
-          "osm"
-        ]
-      },
-      "started": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Construction start inferred from the dated view/opening history."
       },
       "demolished": {
         "value": null,
@@ -40760,20 +40934,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-29-41/37 (brick)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "brick",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: sand-lime (yellow-beige) brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
         ]
       },
       "states": [],
@@ -40787,7 +40969,23 @@
         "roof:shape": "flat",
         "start_date": "1967"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8c8a0"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "observedPeriods": [
+        1985,
+        2005,
+        2025
+      ],
+      "presencePeriods": []
     },
     {
       "id": "osm-way-44104685",
@@ -40847,14 +41045,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-29-41/37 (brick)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: sand-lime (yellow-beige) brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -40872,7 +41076,17 @@
         "building:levels": "9",
         "start_date": "1968"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8c8a0"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-44104686",
@@ -40945,9 +41159,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -40966,7 +41183,17 @@
         "design:ref": "1-447С-7",
         "start_date": "1964"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d4c4a6"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-44104688",
@@ -41039,9 +41266,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41060,7 +41290,17 @@
         "design:ref": "1-447С-7",
         "start_date": "1963"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d4c4a6"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-44104689",
@@ -41132,14 +41372,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "1-р303-2/64 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige panel with orange loggia inserts"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41159,6 +41405,16 @@
         "start_date": "1969"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#ddd4bd"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "lowPanelAsset": {
         "value": {
           "id": "input-render-low-panel",
@@ -41294,14 +41550,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "1-447с-53 (brick)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: yellow-beige brick, grey plinth"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41320,7 +41582,17 @@
         "design:ref": "1-447С-17",
         "start_date": "1965"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d6c399"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-44104691",
@@ -41380,14 +41652,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-29-41/37 (brick)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: sand-lime (yellow-beige) brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41405,7 +41683,17 @@
         "building:levels": "9",
         "start_date": "1969"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8c8a0"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-44104692",
@@ -41473,14 +41761,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "1-447с-7/61 (brick)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41499,7 +41793,17 @@
         "design:ref": "1-447С-7",
         "start_date": "1965"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d4c4a6"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-47450229",
@@ -41526,14 +41830,20 @@
       ],
       "kind": "industrial",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 1248 m2 outline"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 7.4,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -41557,8 +41867,11 @@
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: light concrete ribbon windows, brick stair towers"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -41585,7 +41898,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#d6d1c4"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-83914102",
@@ -41654,9 +41977,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41675,7 +42001,17 @@
         "design:ref": "1-447С-6",
         "start_date": "1962"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d3c29d"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-83914103",
@@ -41744,9 +42080,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41765,7 +42104,17 @@
         "design:ref": "1-447С-2",
         "start_date": "1962"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d3c29d"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-83914104",
@@ -41838,9 +42187,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick; greyer in 2010"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41859,7 +42211,29 @@
         "design:ref": "1-447С-7",
         "start_date": "1963"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d3c29d"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#b9ab95",
+          "confidence": "inferred",
+          "evidence": [
+            "pushkovykh-panorama-audit-2026"
+          ],
+          "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
+        }
+      ]
     },
     {
       "id": "osm-way-83914105",
@@ -41920,9 +42294,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: ochre render, hipped roof"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -41941,7 +42318,30 @@
         "design:ref": "1-225-110",
         "start_date": "1951"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8bf6e"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.6,
+          "overhang": 0.45,
+          "color": "#8a8d88"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-83914106",
@@ -42076,9 +42476,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: red brick store with green fascia"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -42109,7 +42512,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#b8563c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-83914108",
@@ -42170,9 +42583,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick; greyer in 2010"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -42191,7 +42607,29 @@
         "design:ref": "1-447С-7",
         "start_date": "1963"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d3c29d"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#b9ab95",
+          "confidence": "inferred",
+          "evidence": [
+            "pushkovykh-panorama-audit-2026"
+          ],
+          "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
+        }
+      ]
     },
     {
       "id": "osm-way-83914109",
@@ -42260,9 +42698,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: cream brick; greyer in 2010"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -42281,7 +42722,29 @@
         "design:ref": "1-447С-2",
         "start_date": "1961"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d9cba9"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#b9ab95",
+          "confidence": "inferred",
+          "evidence": [
+            "pushkovykh-panorama-audit-2026"
+          ],
+          "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
+        }
+      ]
     },
     {
       "id": "osm-way-83914110",
@@ -42342,9 +42805,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -42363,7 +42829,17 @@
         "design:ref": "1-447С-7",
         "start_date": "1964"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#c6b597"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-87083042",
@@ -42429,8 +42905,11 @@
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white panel point tower"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -42448,7 +42927,17 @@
         "building:levels": "12",
         "start_date": "1969"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#dfe0da"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-92370796",
@@ -42511,9 +43000,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige siding, hipped roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -42544,7 +43036,36 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#ddcfa0"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.2,
+          "overhang": 0.45,
+          "color": "#8a8d88",
+          "corners": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-111620743",
@@ -42605,9 +43126,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: grey-beige brick"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -42626,7 +43150,17 @@
         "design:ref": "1-447С-2",
         "start_date": "1962"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#bfb19a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-137447155",
@@ -42689,9 +43223,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: pale pink render, hipped roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -42721,7 +43258,30 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#ead9dc"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.0,
+          "overhang": 0.45,
+          "color": "#7d6f72"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-137447157",
@@ -42784,9 +43344,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: brown brick, glazed ground floor"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -42815,7 +43378,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#8f5d4c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-137960410",
@@ -42894,9 +43467,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: dark brick shop with brown fascia"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -42925,7 +43501,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#6b4a3a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-137960414",
@@ -42952,14 +43538,20 @@
       ],
       "kind": "house",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: two-storey beige-sided house with gable roof (2010 view)"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 7.4,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -42982,9 +43574,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige siding, gable roof (2010)"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -43001,8 +43596,42 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
-      ]
+      ],
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+        }
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#ddd1a3"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.2,
+          "overhang": 0.45,
+          "color": "#7f8784"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-137960417",
@@ -43061,9 +43690,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick, hipped roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -43094,7 +43726,30 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#c4ab88"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.4,
+          "overhang": 0.45,
+          "color": "#6f4c3e"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-137989346",
@@ -43155,9 +43810,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: ochre render, decorative gable"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -43176,7 +43834,30 @@
         "design:ref": "1-225-109",
         "start_date": "1949"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d9c26a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.6,
+          "overhang": 0.45,
+          "color": "#8a8d88"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-137989347",
@@ -43215,9 +43896,14 @@
         "evidence": []
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 1975,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry 1975 (individual brick project)."
       },
       "started": {
         "value": null,
@@ -43230,14 +43916,20 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "individual brick project",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: beige brick, red plinth"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -43256,8 +43948,21 @@
       },
       "background": false,
       "observedPeriods": [
+        1985,
+        2005,
         2025
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#c9b493"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "presencePeriods": []
     },
     {
       "id": "osm-way-138003855",
@@ -43318,9 +44023,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white render, brown hipped roof"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -43338,7 +44046,30 @@
         "building:levels": "2",
         "start_date": "1949"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#ecebe6"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.6,
+          "overhang": 0.45,
+          "color": "#6f4c3e"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-138003856",
@@ -43399,9 +44130,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white render, decorative gable"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -43421,7 +44155,30 @@
         "building:levels": "2",
         "start_date": "1949"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#ecebe6"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.4,
+          "overhang": 0.45,
+          "color": "#8a8d88"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-138003857",
@@ -43504,9 +44261,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: cream render, brown roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -43536,7 +44296,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#e8ddd0"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-138114946",
@@ -43564,24 +44334,30 @@
       "kind": "apartments",
       "floors": {
         "value": 9,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "pushkovykh-panorama-audit-2026"
+          "house-registry-2026",
+          "talion-house-list-archive"
         ],
-        "note": "2026-12-08 panorama audit: nine window rows above a brick base (OSM levels=5 contradicted by 2012/2024 views)"
+        "note": "Registry: 9 storeys, 91 flats (OSM had 5)."
       },
       "height": {
         "value": 26.75,
         "confidence": "inferred",
         "evidence": [
-          "pushkovykh-panorama-audit-2026"
+          "house-registry-2026"
         ],
-        "note": "Derived from the audited storey count; metric height estimated."
+        "note": "Derived from the registry storey count."
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 2000,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry and Talion list 2000; nine storeys, individual panel project."
       },
       "started": {
         "value": null,
@@ -43594,9 +44370,12 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "individual project, panel",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
@@ -43621,16 +44400,7 @@
         2005,
         2025
       ],
-      "presencePeriods": [
-        {
-          "year": 2005,
-          "confidence": "inferred",
-          "evidence": [
-            "pushkovykh-panorama-audit-2026"
-          ],
-          "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
-        }
-      ]
+      "presencePeriods": []
     },
     {
       "id": "osm-way-138114948",
@@ -43693,9 +44463,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: green-painted render, hipped roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -43726,7 +44499,36 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#a9c79f"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.4,
+          "overhang": 0.45,
+          "color": "#a7aaa6",
+          "corners": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-138114951",
@@ -43787,9 +44589,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: salmon-pink render, white plinth, hipped roof"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
@@ -43810,7 +44615,30 @@
         "design:ref": "1-225-110",
         "start_date": "1949"
       },
-      "background": false
+      "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#e4b4a2"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.6,
+          "overhang": 0.45,
+          "color": "#8a8d88"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-138114952",
@@ -43873,9 +44701,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: red brick"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -43909,7 +44740,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#a65b45"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-138114953",
@@ -43968,9 +44809,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: yellow render"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44001,7 +44845,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#e5d49a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-138205282",
@@ -44092,9 +44946,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: orange and grey cladding"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44123,7 +44980,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#c8692c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-138205283",
@@ -44190,9 +45057,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white render"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44222,7 +45092,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#eceee9"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-138205284",
@@ -44293,9 +45173,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: brick with beige tile cladding"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44325,7 +45208,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#d9b47c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-144276424",
@@ -44384,14 +45277,21 @@
         "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 2007,
+        "confidence": "verified",
+        "evidence": [
+          "kvant-opening-2007",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Sports palace «Квант» opened 21 June 2007 (sportcom.ru); autobase on the site on Pastvu 1078313/1095716 (1988-2000)."
       },
       "started": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": 2006,
+        "confidence": "inferred",
+        "evidence": [
+          "kvant-opening-2007"
+        ],
+        "note": "Construction start inferred from the dated view/opening history."
       },
       "demolished": {
         "value": null,
@@ -44404,9 +45304,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: glazed and silver-clad sports hall"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44428,7 +45331,18 @@
       "background": false,
       "observedPeriods": [
         2025
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#c9d0d4"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "presencePeriods": []
     },
     {
       "id": "osm-way-144276425",
@@ -44491,9 +45405,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white render with blue trim"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44523,7 +45440,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#eef1f2"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-144276675",
@@ -44730,9 +45657,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white render with yellow panels in 2025; dark red brick in 2012"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44761,6 +45691,28 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#eef0ee"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#8a4a3a",
+          "confidence": "inferred",
+          "evidence": [
+            "pushkovykh-panorama-audit-2026"
+          ],
+          "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
+        }
       ]
     },
     {
@@ -44788,14 +45740,20 @@
       ],
       "kind": "garages",
       "floors": {
-        "value": 1,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 1925 m2 outline"
       },
       "height": {
-        "value": 3.95,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 7.4,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -44931,9 +45889,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: buff brick and beige tiles, blue roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -44968,7 +45929,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#d9b47c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-144287601",
@@ -44995,14 +45966,20 @@
       ],
       "kind": "garages",
       "floors": {
-        "value": 1,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 2,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 2297 m2 outline"
       },
       "height": {
-        "value": 3.95,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 7.4,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -45025,9 +46002,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: sand-lime brick garage row"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45058,7 +46038,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#d9d0b8"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-144315524",
@@ -45121,9 +46111,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: orange-render school wing"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45140,19 +46133,38 @@
       },
       "background": false,
       "observedPeriods": [
+        1985,
         2005,
         2025
       ],
       "presencePeriods": [
         {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "pastvu-troitsk-dated-photos-2026"
+          ],
+          "note": "Pastvu 1657273 (1986) shows the building as a kindergarten; now «Солнышко», Пушковых 5. Build year not found."
+        },
+        {
           "year": 2005,
           "confidence": "inferred",
           "evidence": [
-            "owner-2005-low-rise-2026"
+            "pastvu-troitsk-dated-photos-2026"
           ],
-          "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+          "note": "Pastvu 1657273 (1986) shows the building as a kindergarten; now «Солнышко», Пушковых 5. Build year not found."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#d86a3c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-144319254",
@@ -45215,9 +46227,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: red-painted brick pavilion"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45247,7 +46262,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#b8463a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-144319267",
@@ -45406,9 +46431,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white pavilion with red band"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45439,7 +46467,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#efefec"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-416332090",
@@ -45510,9 +46548,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: red brick pavilion, red roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45543,7 +46584,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#b9654a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-416332091",
@@ -45606,9 +46657,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: red brick over grey sand-lime base"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45635,7 +46689,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#b4573c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-416332092",
@@ -45698,9 +46762,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: red brick over grey sand-lime base"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45727,7 +46794,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#b4573c"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-444002026",
@@ -45790,9 +46867,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: yellow brick with gabled attic"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45822,7 +46902,30 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#dcc48f"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 2.4,
+          "overhang": 0.45,
+          "color": "#7a5a48"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-514869149",
@@ -45849,14 +46952,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 18 m2 outline"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -45897,7 +47006,18 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
+      ],
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+        }
       ]
     },
     {
@@ -45965,9 +47085,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white pavilion with blue trim"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -45994,7 +47117,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#e9eef0"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-517920523",
@@ -46021,14 +47154,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: single-storey garage row behind the fence"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -46107,14 +47246,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: single-storey garage row behind the fence"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -46232,9 +47377,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: blue glass curtain wall"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -46261,7 +47409,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#9fb4c4"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-520614846",
@@ -46328,9 +47486,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: brown brick, blue metal roof"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -46357,7 +47518,36 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#a8806a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "pitchedRoof": {
+        "value": {
+          "from": 1985,
+          "rise": 1.8,
+          "overhang": 0.45,
+          "color": "#2f4f9a",
+          "corners": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      }
     },
     {
       "id": "osm-way-520811701",
@@ -46420,9 +47610,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "paint",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: white kiosk"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -46449,7 +47642,17 @@
           ],
           "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#ecebe5"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-520811711",
@@ -46477,13 +47680,19 @@
       "kind": "garage",
       "floors": {
         "value": 1,
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 161 m2 outline"
       },
       "height": {
-        "value": 3.95,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -46506,9 +47715,12 @@
         "evidence": []
       },
       "facade": {
-        "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "value": "brick",
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: yellow sand-lime brick garage"
       },
       "presence": {
         "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -46535,7 +47747,17 @@
           ],
           "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
         }
-      ]
+      ],
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8c27a"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      }
     },
     {
       "id": "osm-way-522514873",
@@ -46570,14 +47792,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 21 m2 outline"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -46617,7 +47845,18 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
+      ],
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+        }
       ]
     },
     {
@@ -46649,14 +47888,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: parking-lot booth/sheds"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -46699,7 +47944,18 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
+      ],
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+        }
       ]
     },
     {
@@ -46727,14 +47983,20 @@
       ],
       "kind": "yes",
       "floors": {
-        "value": 5,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 1,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2026-12-08 panorama audit: single-storey service building (far view only)"
       },
       "height": {
-        "value": 15.35,
-        "confidence": "procedural",
-        "evidence": []
+        "value": 4.0,
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Derived from the audited storey count; metric height estimated."
       },
       "completed": {
         "value": null,
@@ -46777,7 +48039,18 @@
       },
       "background": false,
       "observedPeriods": [
+        2005,
         2025
+      ],
+      "presencePeriods": [
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-2005-low-rise-2026"
+          ],
+          "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+        }
       ]
     },
     {
@@ -46834,10 +48107,13 @@
       },
       "completed": {
         "value": 1990,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry and Talion list 1990 (one registry entry covers both blocks)."
       },
       "started": {
         "value": null,
@@ -46850,20 +48126,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-68 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: light beige panel with rounded bay loggias"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
         ]
       },
       "states": [],
@@ -46878,6 +48162,16 @@
         "type": "multipolygon"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8d3c3"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "towerDetail": {
         "value": {
           "from": 2025,
@@ -46898,7 +48192,12 @@
           "pushkovykh-model-reuse-2026"
         ],
         "note": "Shared October4 tower generator reused for a grey panel tower of 1989-93; loggia faces = long outline edges, bays inferred."
-      }
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "presencePeriods": []
     },
     {
       "id": "osm-way-44104655",
@@ -46954,10 +48253,13 @@
       },
       "completed": {
         "value": 1990,
-        "confidence": "inferred",
+        "confidence": "verified",
         "evidence": [
-          "osm"
-        ]
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
+        ],
+        "note": "Registry and Talion list 1990 (one registry entry covers both blocks)."
       },
       "started": {
         "value": null,
@@ -46970,20 +48272,28 @@
         "evidence": []
       },
       "series": {
-        "value": null,
-        "confidence": "unknown",
-        "evidence": []
+        "value": "II-68 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series/type field."
       },
       "facade": {
         "value": "panel",
-        "confidence": "procedural",
-        "evidence": []
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "2025 panorama: light beige panel with rounded bay loggias"
       },
       "presence": {
         "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
         "confidence": "inferred",
         "evidence": [
-          "osm"
+          "house-registry-2026",
+          "talion-house-list-archive",
+          "pastvu-troitsk-dated-photos-2026"
         ]
       },
       "states": [],
@@ -46998,6 +48308,16 @@
         "type": "multipolygon"
       },
       "background": false,
+      "architecture": {
+        "value": {
+          "facadeColor": "#d8d3c3"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "pushkovykh-panorama-audit-2026"
+        ],
+        "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
       "towerDetail": {
         "value": {
           "from": 2025,
@@ -47018,7 +48338,12 @@
           "pushkovykh-model-reuse-2026"
         ],
         "note": "Shared October4 tower generator reused for a grey panel tower of 1989-93; loggia faces = long outline edges, bays inferred."
-      }
+      },
+      "observedPeriods": [
+        2005,
+        2025
+      ],
+      "presencePeriods": []
     },
     {
       "id": "reference-pavilion-12a",
@@ -47526,6 +48851,402 @@
           "note": "Owner statement 2026-12-08: present in every shown era. Presence only; no construction date inferred."
         }
       ]
+    },
+    {
+      "id": "history-sportivnaya-3-1-515",
+      "osmId": 44104681,
+      "address": "Спортивная улица, 3 (пятиэтажка 1-515, снесена)",
+      "footprint": [
+        [
+          813.08,
+          581.388
+        ],
+        [
+          822.779,
+          573.05
+        ],
+        [
+          776.177,
+          518.827
+        ],
+        [
+          766.479,
+          527.165
+        ]
+      ],
+      "kind": "apartments",
+      "floors": {
+        "value": 5,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026",
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Registry: five storeys; OSM way 44104681 v5-v6 building:levels=5."
+      },
+      "height": {
+        "value": 15.35,
+        "confidence": "inferred",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Five storeys at the 1-515 pitch used for Sportivnaya 7/9."
+      },
+      "completed": {
+        "value": 1966,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "demolished": {
+        "value": {
+          "earliest": 2022,
+          "latest": 2024
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "OSM removed the building tag on 2024-10-25 (way 44104681 v7) during the renovation; exact demolition date unknown."
+      },
+      "series": {
+        "value": "1-515-4/м-37 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series field."
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry: panel walls."
+      },
+      "presence": {
+        "value": "Former house on the renovation site; outline from OSM way 44104681 version 6 (2021-01-30).",
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": ""
+      },
+      "states": [],
+      "tags": {
+        "building": "apartments",
+        "building:levels": "5",
+        "addr:street": "Спортивная улица",
+        "addr:housenumber": "3"
+      },
+      "background": false,
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.81,
+          "facadeColor": "#d8d2c0",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Shared with the surviving 1-515 houses Sportivnaya 7/9; colour assumed."
+      },
+      "stairwells": {
+        "value": 4,
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Same plan as Sportivnaya 7."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              769.331,
+              530.484
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              781.383,
+              544.507
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              794.06,
+              559.257
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              805.814,
+              572.933
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "4"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Doors placed as on the identical neighbouring Sportivnaya 7; not observed."
+      },
+      "lowPanelAsset": {
+        "value": {
+          "id": "input-render-low-panel",
+          "from": 2025,
+          "sections": 4,
+          "corners": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "stairFractions": [
+            0.0612054,
+            0.3198215,
+            0.5918574,
+            0.8440761
+          ],
+          "tint": "#e7d4a9"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026",
+          "input-render-low-panel-asset"
+        ],
+        "note": "Same adapted five-storey panel model as Sportivnaya 7/9 (shared 2025 model convention)."
+      }
+    },
+    {
+      "id": "history-sportivnaya-5-1-515",
+      "osmId": 44104660,
+      "address": "Спортивная улица, 5 (пятиэтажка 1-515, снесена)",
+      "footprint": [
+        [
+          781.768,
+          608.984
+        ],
+        [
+          791.467,
+          600.647
+        ],
+        [
+          744.872,
+          546.423
+        ],
+        [
+          735.167,
+          554.761
+        ]
+      ],
+      "kind": "apartments",
+      "floors": {
+        "value": 5,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026",
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Registry: five storeys; OSM way 44104660 v5-v6 building:levels=5."
+      },
+      "height": {
+        "value": 15.35,
+        "confidence": "inferred",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Five storeys at the 1-515 pitch used for Sportivnaya 7/9."
+      },
+      "completed": {
+        "value": 1967,
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry construction year of the former five-storey house (series 1-515-4/м-37)."
+      },
+      "started": {
+        "value": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": ""
+      },
+      "demolished": {
+        "value": {
+          "earliest": 2022,
+          "latest": 2024
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "OSM removed the building tag on 2024-10-25 (way 44104660 v7) during the renovation; exact demolition date unknown."
+      },
+      "series": {
+        "value": "1-515-4/м-37 (panel)",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry series field."
+      },
+      "facade": {
+        "value": "panel",
+        "confidence": "verified",
+        "evidence": [
+          "house-registry-2026"
+        ],
+        "note": "Registry: panel walls."
+      },
+      "presence": {
+        "value": "Former house on the renovation site; outline from OSM way 44104660 version 6 (2021-01-30).",
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": ""
+      },
+      "states": [],
+      "tags": {
+        "building": "apartments",
+        "building:levels": "5",
+        "addr:street": "Спортивная улица",
+        "addr:housenumber": "5"
+      },
+      "background": false,
+      "architecture": {
+        "value": {
+          "bayWidth": 3.1,
+          "floorHeight": 2.81,
+          "facadeColor": "#d8d2c0",
+          "balconyEvery": 3
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Shared with the surviving 1-515 houses Sportivnaya 7/9; colour assumed."
+      },
+      "stairwells": {
+        "value": 4,
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Same plan as Sportivnaya 7."
+      },
+      "entrances": {
+        "value": [
+          {
+            "position": [
+              738.019,
+              558.08
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "1"
+          },
+          {
+            "position": [
+              750.071,
+              572.103
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "2"
+          },
+          {
+            "position": [
+              762.748,
+              586.853
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "3"
+          },
+          {
+            "position": [
+              774.502,
+              600.529
+            ],
+            "normal": [
+              -0.758404,
+              0.651785
+            ],
+            "label": "4"
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026"
+        ],
+        "note": "Doors placed as on the identical neighbouring Sportivnaya 7; not observed."
+      },
+      "lowPanelAsset": {
+        "value": {
+          "id": "input-render-low-panel",
+          "from": 2025,
+          "sections": 4,
+          "corners": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "stairFractions": [
+            0.0612054,
+            0.3198215,
+            0.5918574,
+            0.8440761
+          ],
+          "tint": "#e7d4a9"
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sportivnaya-osm-history-2026",
+          "input-render-low-panel-asset"
+        ],
+        "note": "Same adapted five-storey panel model as Sportivnaya 7/9 (shared 2025 model convention)."
+      }
     }
   ],
   "roads": [
@@ -122481,6 +124202,51 @@
       "date": "2026-12-08",
       "status": "Low-panel asset and October4 tower generator fitted to OSM outlines; inferred series, not replicas",
       "license": "Project-authored"
+    },
+    {
+      "id": "house-registry-2026",
+      "title": "ГИС ЖКХ / Реформа ЖКХ house passports for Troitsk as republished by openaddress.ru",
+      "url": "https://openaddress.ru/houses/city/7dde11f6-f6ab-4a05-8052-78e0cab8fc59",
+      "kind": "housing registry",
+      "date": "read 2026-12-08",
+      "status": "104 house pages on the map's streets; year, storeys, series, walls. Some fields are wrong (noted per house)",
+      "license": "Facts only; no page content redistributed"
+    },
+    {
+      "id": "talion-house-list-archive",
+      "title": "УК «Талион» list of managed houses (year, max storeys), Wayback Machine 2017-2019",
+      "url": "http://web.archive.org/web/20190822142000/http://talion-troitsk.ru/informatsiya/?page=1",
+      "kind": "management company list",
+      "date": "archived 2017-2019",
+      "status": "Cross-check for registry years",
+      "license": "Facts only"
+    },
+    {
+      "id": "pastvu-troitsk-dated-photos-2026",
+      "title": "Dated Pastvu photos of the Shkolnaya/Pushkovykh/Oktyabrsky quarter (e.g. 1092722, 1092673, 2342046, 1078313, 1615481, 1657273)",
+      "url": "https://pastvu.com/p/1092722",
+      "kind": "dated archival photographs",
+      "date": "1948-2000",
+      "status": "Viewed for presence/construction; captions read",
+      "license": "Per-photo rights; not redistributed"
+    },
+    {
+      "id": "sportivnaya-osm-history-2026",
+      "title": "OSM history of ways 44104660 and 44104681 (Sportivnaya 5 and 3)",
+      "url": "https://www.openstreetmap.org/way/44104660/history",
+      "kind": "OSM edit history",
+      "date": "2009-2025",
+      "status": "v6 (2021) five-storey outlines; building tag removed 2024-10-25. Edit dates are not demolition dates",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "kvant-opening-2007",
+      "title": "Sports palace «Квант», Troitsk: opened 21 June 2007",
+      "url": "http://sportcom.ru/portal/table_tennis/place/4394.html",
+      "kind": "venue listing",
+      "date": "2007",
+      "status": "Opening date stated by the listing",
+      "license": "Facts only"
     }
   ]
 }
