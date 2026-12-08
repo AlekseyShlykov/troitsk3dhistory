@@ -1,5 +1,17 @@
 # Work queue
 
+## 1985/2005 paths, kerbs, 2005 woodland, debug map, hedges — 2026-12-08
+
+- [x] Carry the 2025 path network to 1985 by the owner's "unchanged since 1985" statement, excluding routes of post-1985 development (scripts/generators/network_backfill.py, reports/era_1985_paths.csv): 1985 routes 83 → 341.
+- [x] Kerbed/raised-verge profile on the paved extension streets and footways (2025 panoramas show kerbs everywhere there).
+- [x] 2005 woodland: OSM woodland outlines of 2025 carried back as separate 2005 copies keeping dated 2005 clearings.
+- [x] Cross-check against the 2011 WorldView-2 scene (Esri Wayback) and the 1987 General Staff 1:100k sheet; details in reports/paths_forest_editor.md.
+- [x] Debug map on M (erase/draw roads, footways, trails, woodland, hedges per era; saved to data/overrides/owner-map-edits.json via the dev server; applied at load).
+- [x] Loading captions: 16 stages + final line; owner phrases rotate (src/ui/loading-lines.ts).
+- [ ] Roadside hedges/shrubs from the 2025 panorama crop review → data/overrides/roadside-hedges.json (generator ready; review in progress).
+- [ ] Owner to supply up to 16 loading phrases; decide whether hedges carry to 2005.
+- [ ] Fold owner map edits into overrides once the owner has drawn them.
+
 ## Pushkovykh extension, boulevard objects, radio — 2026-12-08
 
 - [x] Model the brick slide (Central26/Sirenevy11), the stone play fortress at Sirenevy6, the Sirenevy6 through-passage, the sundial square and Детский мир entrance group from the owner's2025 panorama screenshots; walkable/collidable, sizes estimated.

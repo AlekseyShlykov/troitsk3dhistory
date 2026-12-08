@@ -134,7 +134,8 @@ try {
     results.switches.push({year:y,totalMs:s.switchMs,generationMs:s.generationMs,meshes:s.meshes,materials:s.materials,textures:s.textures});
   }
   check('12 repeated switches preserve stable mesh, material, texture and skeleton counts');
-  await page.keyboard.press('m');check('M opens the full map',(await state()).mapExpanded);await screen('expanded-map');await page.keyboard.press('m');
+  await page.keyboard.press('m');check('M opens the debug map editor',await page.locator('#map-editor').isVisible());await screen('map-editor');await page.keyboard.press('m');check('M closes the debug map editor',!(await page.locator('#map-editor').isVisible()));
+  await page.locator('#map-toggle').click();check('The map button opens the full map',(await state()).mapExpanded);await screen('expanded-map');await page.locator('#map-toggle').click();await page.locator('#game').focus();
   await page.keyboard.press('t');check('T enables attribute confidence visualization',(await state()).research);await page.keyboard.press('t');
   await page.keyboard.press('r');await page.waitForTimeout(300);check('R toggles the radio',(await state()).radio.on===true);await page.keyboard.press('r');await page.waitForTimeout(300);check('R turns the radio off again',(await state()).radio.on===false);
   await page.keyboard.press('e');check('E opens a source-backed building inspector',await page.locator('#inspector').isVisible());await page.locator('#inspector-close').click();
