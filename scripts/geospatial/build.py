@@ -284,6 +284,25 @@ def main():
         if po2.exists():data['environment']['fences']+=json.loads(po2.read_text())['fences']
         schools=ROOT/'data/overrides/school-fences.json'
         if schools.exists():data['environment']['fences']+=json.loads(schools.read_text())['fences']
+        # Where another fence runs along a PO-2 line (shared boundary), the solid PO-2 wins: gap the other one.
+        po2_lines=[f['points'] for f in data['environment']['fences'] if f['style']=='po2']
+        def near_po2(q):
+            for line in po2_lines:
+                for a,b in zip(line,line[1:]):
+                    dx,dz=b[0]-a[0],b[1]-a[1];t=max(0,min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
+                    if math.hypot(q[0]-a[0]-dx*t,q[1]-a[1]-dz*t)<1.5:return True
+            return False
+        for f in data['environment']['fences']:
+            if f['style']=='po2':continue
+            gaps=list(f.get('gaps',[]))
+            for i,(a,b) in enumerate(zip(f['points'],f['points'][1:])):
+                L=math.dist(a,b);run=None
+                for k in range(int(L/.5)+2):
+                    s_=min(L,k*.5);q=(a[0]+(b[0]-a[0])*s_/(L or 1),a[1]+(b[1]-a[1])*s_/(L or 1))
+                    if near_po2(q):run=[s_,s_] if run is None else [run[0],s_]
+                    elif run is not None:gaps.append({'segment':i,'start':round(max(0,run[0]-.3),2),'end':round(run[1]+.3,2)});run=None
+                if run is not None:gaps.append({'segment':i,'start':round(max(0,run[0]-.3),2),'end':round(L,2)})
+            if len(gaps)!=len(f.get('gaps',[])):f['gaps']=gaps
         data['environment']['sports']=copy.deepcopy(district.get('sports',[]))
         for key in ['paths','objects','trees']:
             data['environment'][key].extend(copy.deepcopy(district.get(key,[])))

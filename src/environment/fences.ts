@@ -72,7 +72,7 @@ function po2Mesh(scene:Scene,a:FenceAsset,m:StandardMaterial,name:string){
  mesh.material=m;mesh.isPickable=false;mesh.receiveShadows=true;return mesh;
 }
 function po2ModelMaterial(scene:Scene,a:FenceAsset){
- const m=new StandardMaterial('fence-po2-model',scene);m.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/fences/${a.texture}`,scene,false,false);m.specularColor.set(.05,.05,.05);m.backFaceCulling=false;
+ const m=new StandardMaterial('fence-po2-model',scene);m.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/fences/${a.texture}`,scene,true,false,Texture.BILINEAR_SAMPLINGMODE);m.specularColor.set(.05,.05,.05);m.backFaceCulling=false;
  // Typical Troitsk PO-2 panels are whitewashed: lift the source's dark concrete.
  m.diffuseColor.set(1.75,1.75,1.7);m.emissiveColor.set(.12,.12,.12);
  return m;
