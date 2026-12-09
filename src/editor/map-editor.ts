@@ -102,7 +102,7 @@ export class MapEditor{
   async suggest(){
     const mine=this.edits.edits.filter(e=>!this.official.has(e.id));
     if(!mine.length){this.say('Черновик сохранён в браузере. Новых правок для отправки нет.');return;}
-    const author=prompt('Ваше имя (необязательно):','')??null;if(author===null)return;
+    const author=prompt('Ваше имя (необязательно). Отправляя правку, вы разрешаете использовать её в проекте и проектах на его основе (правила — в README на GitHub):','')??null;if(author===null)return;
     const note=prompt('Что исправлено? Коротко опишите (необязательно):','')??'';
     try{await submitSuggestion(mine,author,note);for(const e of mine)this.official.add(e.id);this.say(`Спасибо! Отправлено правок: ${mine.length}. Владелец рассмотрит их, карта пока не изменится.`);}
     catch(error){this.say(error instanceof Error?error.message:'Не удалось отправить');}
