@@ -64,13 +64,18 @@ export async function loadFenceAsset(){
 }
 export const useFenceAsset=(a?:FenceAsset)=>{fenceAsset=a;};
 const PANEL=3;
-function po2Template(scene:Scene,a:FenceAsset){
- const mesh=new Mesh('fence-po2-model',scene),vd=new VertexData(),normals:number[]=[];
+/** Own geometry per mesh: thin-instance matrices live in the geometry's
+ * vertex buffers, so clones sharing geometry would overwrite each other. */
+function po2Mesh(scene:Scene,a:FenceAsset,m:StandardMaterial,name:string){
+ const mesh=new Mesh(name,scene),vd=new VertexData(),normals:number[]=[];
  VertexData.ComputeNormals(a.positions,a.indices,normals);vd.positions=a.positions;vd.indices=a.indices;vd.normals=normals;vd.uvs=a.uvs;vd.applyToMesh(mesh);
+ mesh.material=m;mesh.isPickable=false;mesh.receiveShadows=true;return mesh;
+}
+function po2ModelMaterial(scene:Scene,a:FenceAsset){
  const m=new StandardMaterial('fence-po2-model',scene);m.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/fences/${a.texture}`,scene,false,false);m.specularColor.set(.05,.05,.05);m.backFaceCulling=false;
  // Typical Troitsk PO-2 panels are whitewashed: lift the source's dark concrete.
  m.diffuseColor.set(1.75,1.75,1.7);m.emissiveColor.set(.12,.12,.12);
- mesh.material=m;mesh.isPickable=false;mesh.receiveShadows=true;return mesh;
+ return m;
 }
 export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:CollisionWorld,meshes:Mesh[]){
  const mats=new Map<string,StandardMaterial>();
@@ -98,7 +103,7 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Coll
     // Adapted model: ~3 m panels, legs sunk 0.25 m into the ground.
     const panels=Math.max(1,Math.round(len/PANEL)),q=Quaternion.RotationAxis(Vector3.Up(),yaw);
     for(let i=0;i<panels;i++){const s0=i/panels*len,s1=(i+1)/panels*len,p=at(s0,0),e=at(s1,0);
-     po2Matrices.push(Matrix.Compose(new Vector3(len/panels,f.height+.75,1),q,new Vector3(p.x,Math.min(p.y,e.y)-.25,p.z)));}
+     po2Matrices.push(Matrix.Compose(new Vector3(len/panels*1.03,f.height+.75,1),q,new Vector3(p.x,Math.min(p.y,e.y)-.25,p.z)));}
    }else if(f.style==='po2'){
     // PO-2: ~4 m panels between square concrete posts, panel bottom on the ground.
     const panels=Math.max(1,Math.round(len/4)),po2=po2Material(scene,f.color);
@@ -122,9 +127,9 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Coll
   // One thin-instance mesh per 150 m cell so off-screen fence runs are culled.
   const cells=new Map<string,Matrix[]>();
   for(const m of po2Matrices){const t=m.getTranslation(),key=Math.floor(t.x/150)+':'+Math.floor(t.z/150);if(!cells.has(key))cells.set(key,[]);cells.get(key)!.push(m);}
-  const template=po2Template(scene,fenceAsset);let first=true;
+  const material=po2ModelMaterial(scene,fenceAsset);let n=0;
   for(const list of cells.values()){
-   const mesh=first?template:template.clone('fence-po2-model-cell');first=false;
+   const mesh=po2Mesh(scene,fenceAsset,material,'fence-po2-model-'+n++);
    const buf=new Float32Array(list.length*16);list.forEach((m,i)=>m.copyToArray(buf,i*16));mesh.thinInstanceSetBuffer('matrix',buf,16,true);mesh.thinInstanceRefreshBoundingInfo(false);mesh.freezeWorldMatrix();meshes.push(mesh);
   }
  }

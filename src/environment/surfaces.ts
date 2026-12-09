@@ -25,10 +25,20 @@ export function stripQuads(points:Point[],width:number,lift:number,offset=0,term
     nx/=len;nz/=len;const divisor=Math.max(.4,nx*after[0]+nz*after[1]);
     return [-.5,.5].map(s=>[p[0]+nx*(offset+width*s)/divisor,p[1]+nz*(offset+width*s)/divisor] as Point);
   });
+  // Sharp joins (> ~64°): a mitred offset strip (kerb, verge) would spike metres
+  // into the lawn. Bevel instead: each segment ends on its own normal there.
+  const sharp=clean.map((p,i)=>{
+    if(i===0||i===clean.length-1)return false;
+    const a=clean[i-1],b=clean[i+1],u=[p[0]-a[0],p[1]-a[1]],v=[b[0]-p[0],b[1]-p[1]],lu=Math.hypot(u[0],u[1]),lv=Math.hypot(v[0],v[1]);
+    return (u[0]*v[0]+u[1]*v[1])/(lu*lv)<.45&&Math.abs(offset)+width/2>.5;
+  });
+  const segmentEdge=(i:number,from:number,to:number)=>{const d=Math.hypot(clean[to][0]-clean[from][0],clean[to][1]-clean[from][1]),nx=-(clean[to][1]-clean[from][1])/d,nz=(clean[to][0]-clean[from][0])/d,p=clean[i];
+    return [-.5,.5].map(s=>[p[0]+nx*(offset+width*s),p[1]+nz*(offset+width*s)] as Point);};
   const result:GroundStrip[]=[];
   for(let i=1;i<edges.length;i++) {
     const count=Math.max(1,Math.ceil(Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1])/spacing));
-    const at=(t:number,s:number):Point=>[edges[i-1][s][0]*(1-t)+edges[i][s][0]*t,edges[i-1][s][1]*(1-t)+edges[i][s][1]*t];
+    const e0=sharp[i-1]?segmentEdge(i-1,i-1,i):edges[i-1],e1=sharp[i]?segmentEdge(i,i-1,i):edges[i];
+    const at=(t:number,s:number):Point=>[e0[s][0]*(1-t)+e1[s][0]*t,e0[s][1]*(1-t)+e1[s][1]*t];
     for(let j=0;j<count;j++) {
       const q=[at(j/count,0),at(j/count,1),at((j+1)/count,0),at((j+1)/count,1)];
       const h0=heightAt(progress[i-1]+(progress[i]-progress[i-1])*j/count),h1=heightAt(progress[i-1]+(progress[i]-progress[i-1])*(j+1)/count);

@@ -38,7 +38,7 @@ export class MapEditor{
     q<HTMLButtonElement>('[data-undo]').onclick=()=>this.undo();
     q<HTMLButtonElement>('[data-suggest]').onclick=()=>void this.suggest();
     q<HTMLButtonElement>('[data-save]').onclick=()=>void this.save();
-    q<HTMLButtonElement>('[data-apply]').onclick=()=>{void this.save().then(()=>this.onApply());};
+    q<HTMLButtonElement>('[data-apply]').onclick=()=>{void saveMapEdits(this.edits).then(()=>{this.dirty=false;this.onApply();});};
     q<HTMLButtonElement>('[data-download]').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(this.edits,null,1)],{type:'application/json'}));a.download='owner-map-edits.json';a.click();URL.revokeObjectURL(a.href);};
     q<HTMLButtonElement>('[data-close]').onclick=()=>this.toggle(false);
     this.canvas.addEventListener('wheel',e=>{e.preventDefault();const before=this.world(e.offsetX,e.offsetY);this.scale*=Math.exp(-e.deltaY*.0015);this.scale=Math.max(.15,Math.min(40,this.scale));const after=this.world(e.offsetX,e.offsetY);this.cx+=before[0]-after[0];this.cz+=before[1]-after[1];this.draw();},{passive:false});
@@ -101,13 +101,17 @@ export class MapEditor{
   /** Send the visitor's own edits (not the owner's accepted ones) as a suggestion. */
   async suggest(){
     const mine=this.edits.edits.filter(e=>!this.official.has(e.id));
-    if(!mine.length){this.say('Нет новых правок для отправки');return;}
+    if(!mine.length){this.say('Черновик сохранён в браузере. Новых правок для отправки нет.');return;}
     const author=prompt('Ваше имя (необязательно):','')??null;if(author===null)return;
     const note=prompt('Что исправлено? Коротко опишите (необязательно):','')??'';
     try{await submitSuggestion(mine,author,note);for(const e of mine)this.official.add(e.id);this.say(`Спасибо! Отправлено правок: ${mine.length}. Владелец рассмотрит их, карта пока не изменится.`);}
     catch(error){this.say(error instanceof Error?error.message:'Не удалось отправить');}
   }
-  async save(){const where=await saveMapEdits(this.edits);this.dirty=false;this.say(where==='file'?'Сохранено в data/overrides/owner-map-edits.json':'Сохранено только в этом браузере. Чтобы правки увидел владелец — «Предложить».');}
+  async save(){
+    const where=await saveMapEdits(this.edits);this.dirty=false;
+    // On the published site there is no repository file: saving sends the visitor's edits as a suggestion.
+    if(where==='file')this.say('Сохранено в data/overrides/owner-map-edits.json');else await this.suggest();
+  }
   private say(text:string){this.status.dataset.flash=text;setTimeout(()=>{if(this.status.dataset.flash===text)delete this.status.dataset.flash;this.draw();},3500);this.draw();}
   draw(){
     if(!this.open||!this.view)return;
