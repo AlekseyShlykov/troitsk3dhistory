@@ -1944,5 +1944,14 @@
     "date": "2026-12-09",
     "status": "Applied along OSM territory outlines (scripts/generators/institute_fences.py)",
     "license": "Project-authored; photo not redistributed"
+  },
+  {
+    "id": "road-marking-panoramas-2026",
+    "title": "Road markings read from forward-looking 2025 and 2010/2012 Yandex panorama crops along the vehicle roads",
+    "url": "https://yandex.ru/maps/20674/troitsk/?l=stv%2Csta",
+    "kind": "panorama review",
+    "date": "2025; archive 2010/2012",
+    "status": "Per-sample labels in data/processed/evidence/road-marking-review.json; 2010 stands for 2005",
+    "license": "Yandex reference viewing only; no pixels redistributed"
   }
 ]

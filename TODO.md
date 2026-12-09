@@ -1,5 +1,15 @@
 # Work queue
 
+## Kaluzhskoe shosse, PO-2 fences, road paint, photo server — 2026-12-09
+
+- [x] Extend the scope to Kaluzhskoe shosse (OSM 2025 strip: IFVD, IZMIRAN main, filling stations, Pushkovykh 2A/4); panorama storeys and 2005 presence for 33 new outlines; 2005 paths/kerbs extended.
+- [x] Original PO-2 fence (style `po2`) around IZMIRAN, IZMIRAN CKIT, ISAN, IFVD and the boiler house with gates at entering routes.
+- [x] Road paint from 120 (2025) + 59 (2010/2012) forward panorama crops and 39 OSM crossings; 1985 keeps only the legacy Solnechnaya dashes.
+- [x] Railway project troitsk3dhistory-api / comments-api (europe-west4, volume /data, origins buildtounderstand.dev + alekseyshlykov.github.io); health OK.
+- [ ] Owner decision: set GitHub variables COMMENTS_API_URL/PHOTOS_API_URL and republish Pages; migrate .local/comments.sqlite to the server?
+- [ ] Extend the FABDEM crop to x≈1820, z≈1320 after the concurrent terrain work lands (strip east of x=1100 is clamped).
+- [ ] Import the CC BY "Fence PO-2" (Pryp) GLB once the owner downloads it; decide whether institute buildings (founded before 1985) show in 1985.
+
 ## 1985/2005 paths, kerbs, 2005 woodland, debug map, hedges — 2026-12-08
 
 - [x] Carry the 2025 path network to 1985 by the owner's "unchanged since 1985" statement, excluding routes of post-1985 development (scripts/generators/network_backfill.py, reports/era_1985_paths.csv): 1985 routes 83 → 341.

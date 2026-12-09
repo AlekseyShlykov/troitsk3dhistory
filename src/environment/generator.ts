@@ -207,6 +207,8 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
 
 export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,proceduralCars=true,ground=terrainHeight) {
   const routes=roadsAt(data,year),clearPole=roadClearance(routes,.3),clearBench=roadClearance(routes,.9),clearCar=roadClearance(routes.filter(isPedestrian),2.6);
+  // Legacy procedural centre dashes only where no panorama-reviewed marking exists for this era.
+  const reviewed=new Set((data.environment?.roadMarkings??[]).filter(m=>year>=m.from&&year<=m.to).map(m=>m.route));
   const street=roadsAt(data,year).filter(r=>r.name===data.meta.streetName&&r.points.length>4);
   const random=seeded(179),taken:Point[]=[];
   for(const road of street) {
@@ -215,7 +217,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       const a=road.points[i],b=road.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
       const dx=(b[0]-a[0])/length,dz=(b[1]-a[1])/length,nx=-dz,nz=dx,yaw=Math.atan2(dx,dz);
       // Generic lane paint is procedural; it is not claimed as a surveyed historical marking.
-      for(let d=3;d<length;d+=7) {
+      for(let d=3;!reviewed.has(road.id)&&d<length;d+=7) {
         const x=a[0]+dx*d,z=a[1]+dz*d;
         batches.add('lane-dashes','box',mats.markings,new Vector3(x,terrainHeight(x,z)+.054,z),new Vector3(.11,.006,2.7),yaw);
       }

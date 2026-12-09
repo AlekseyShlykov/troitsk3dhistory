@@ -139,6 +139,8 @@ export interface BusStop {
 }
 export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete'|'po2';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
 export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'solid'|'double'|'none';edges:boolean;confidence:Confidence;evidence:string[];note:string}
+export interface Crossing {id:string;position:Point;yaw:number;length:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface WorldData {
   meta: { name: string; streetName:string; origin: { lat: number; lon: number }; bounds: [number, number, number, number];
@@ -157,6 +159,9 @@ export interface WorldData {
     terrainCuts?:TerrainCut[];
     /** Roadside hedges/shrub rows read from panoramas; positions approximate. */
     hedges?:Hedge[];
+    /** Road paint read from panoramas, per route and era. */
+    roadMarkings?:RoadMarking[];
+    crossings?:Crossing[];
   };
 }
 export interface Settings {

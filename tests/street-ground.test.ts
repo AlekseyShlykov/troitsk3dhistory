@@ -90,7 +90,7 @@ describe('dated reviewed gardens, paths, parking and fleet',()=>{
    for(const c of cars){if(y===1985)expect(c.model).toBe('vaz-classic');for(const r of ped)for(let i=1;i<r.points.length;i++){const a=r.points[i-1],b=r.points[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<.001)continue;const poly=vehiclePolygon([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.atan2(b[0]-a[0],b[1]-a[1]),r.width,len);expect(polygonsOverlap(c.polygon,poly),c.id+' intersects '+r.id).toBe(false);}}
   }
   expect(counts[0]).toBeLessThan(counts[1]);expect(counts[1]).toBeLessThan(counts[2]);console.log('Fleet counts',counts);
- },20000);
+ },45000); // larger network after the Kaluzhskoe strip (2026-12-09)
  it('parks on one side of narrow courtyard drives to leave a continuous passage',()=>{
   const ways=roadsAt(data,2025),cars=fleetLayout(data,snapshot(data,2025),2025);
   for(const r of ways.filter(r=>r.width<6)){

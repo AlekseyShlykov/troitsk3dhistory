@@ -33,6 +33,7 @@ import { renderEraModel } from '../buildings/era-model';
 import { passageColliders } from '../buildings/passage';
 import { renderPlayObject,playObjectGround } from '../environment/play-objects';
 import { renderHedge } from '../environment/hedges';
+import { renderRoadMarkings } from '../environment/road-markings';
 import { hedgesAt } from '../timeline/environment';
 import {stopsAt,stopPlatform,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
@@ -242,6 +243,7 @@ export class World {
     this.fleetPlacements=this.vehicleAssets?fleetLayout(this.data,this.buildings,year,this.collision.colliders):[];
     this.fleetStats=renderVehicles(this.scene,this.fleetPlacements,this.vehicleAssets,this.meshes,this.collision,(x,z)=>this.heightAt(x,z)-.005);
     for(const p of parkingAt(this.data,year))parkingMarkings(p,batches,mats.markings);
+    renderRoadMarkings(this.data,year,batches,mats.markings,(x,z)=>this.groundAt(x,z));
     batches.finish();
     this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
     this.setResearch(this.research);

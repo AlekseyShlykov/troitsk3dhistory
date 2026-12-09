@@ -345,6 +345,9 @@ def main():
     review=ROOT/'data/overrides/roadside-hedges.json'
     if review.exists():hedges+=json.loads(review.read_text())['hedges']
     data['environment']['hedges']=hedges
+    paint=ROOT/'data/overrides/road-markings.json'
+    if paint.exists():
+        spec=json.loads(paint.read_text());data['environment']['roadMarkings']=spec['markings'];data['environment']['crossings']=spec['crossings']
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))
