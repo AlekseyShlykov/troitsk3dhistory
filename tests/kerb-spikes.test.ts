@@ -19,5 +19,5 @@ describe('kerb strips stay along their route',()=>{
    }
   }
   expect(total).toBeGreaterThan(1000);expect(bad).toBe(0);
- });
+ },60000);
 });

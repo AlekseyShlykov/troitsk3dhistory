@@ -123,5 +123,5 @@ describe('October 4 tower from 2025 panoramas',()=>{
    }
    expect(checked).toBeGreaterThan(1000);expect(deep).toBeGreaterThan(50);expect(worst).toBeLessThan(.06);expect(over/checked).toBeLessThan(.01);
   } finally {scene.dispose();engine.dispose();installTerrainCuts([]);}
- });
+ },45000); // ground generation over the larger map
 });
