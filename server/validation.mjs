@@ -56,3 +56,22 @@ test('photo storage quota rejects the pair atomically',async()=>{
  const server=createCommentsServer({database:':memory:',origins:['http://localhost:5173'],photoQuotaBytes:1});await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{const url=`http://127.0.0.1:${server.address().port}/api/photos`;const r=await fetch(url,{method:'POST',headers:{Origin:'http://localhost:5173','Content-Type':'application/json'},body:JSON.stringify({requestId:randomUUID(),photoYear:2005,note:'',photo:photoFixtureImage,gameView:photoFixtureImage,capture:photoFixtureCapture})});assert.equal(r.status,507);assert.equal((await (await fetch(url)).json()).references.length,0);}finally{await new Promise(r=>server.close(r));}
 });
+
+test('map suggestions: anyone submits (idempotent, rate limited), only the owner key reads',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'solnechnaya-map-suggestions-')),origin='http://localhost:5173';
+  const server=createCommentsServer({database:join(dir,'t.sqlite'),origins:[origin],mapSuggestionsKey:'secret-key'});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const url=`http://127.0.0.1:${server.address().port}/api/map-suggestions`;
+  const post=body=>fetch(url,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const edits={version:1,edits:[{id:'a1',op:'add',kind:'trail',years:[1985],points:[[1.234567,2],[3,4]],created:'x'},{id:'e1',op:'erase',target:'all',years:[2005],circles:[[10.04,20.06,3.33]],created:'y'}]};
+  try{
+    const first={requestId:randomUUID(),author:' Аня ',note:'тропинка к роднику',edits};
+    const saved=await post(first);assert.equal(saved.status,201);const s=(await saved.json()).suggestion;assert.equal(s.author,'Аня');assert.equal(s.edits,2);
+    assert.equal((await post(first)).status,200);
+    assert.equal((await post({requestId:randomUUID(),edits:{version:1,edits:[{id:'z',op:'add',kind:'lava',years:[1985],points:[[0,0],[1,1]]}]}})).status,400);
+    assert.equal((await fetch(url)).status,401);assert.equal((await fetch(url,{headers:{'X-Owner-Key':'wrong'}})).status,401);
+    const list=await (await fetch(url,{headers:{'X-Owner-Key':'secret-key'}})).json();assert.equal(list.suggestions.length,1);
+    const full=await (await fetch(url+'/'+s.id,{headers:{'X-Owner-Key':'secret-key'}})).json();assert.deepEqual(full.data.edits[0].points[0],[1.23,2]);assert.deepEqual(full.data.edits[1].circles[0],[10,20.1,3.3]);
+    for(let k=0;k<9;k++)await post({requestId:randomUUID(),edits});
+    assert.equal((await post({requestId:randomUUID(),edits})).status,429);
+  }finally{await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true});}
+});

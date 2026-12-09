@@ -1,7 +1,7 @@
 import type {Point,WorldData,Year} from '../world/types';
 import {roadsAt,landAt,hedgesAt} from '../timeline/environment';
 import {snapshot} from '../timeline/snapshot';
-import {applyMapEdits,saveMapEdits,type EditKind,type EraseEdit,type EraseTarget,type MapEdits,type Pristine} from './map-edits';
+import {applyMapEdits,saveMapEdits,submitSuggestion,type EditKind,type EraseEdit,type EraseTarget,type MapEdits,type Pristine} from './map-edits';
 
 type Tool='pan'|'erase'|EditKind;
 const TOOLS:[Tool,string][]=[['pan','✋ Рука'],['erase','⌫ Ластик'],['road','Дорога'],['footway','Дорожка'],['trail','Тропинка'],['forest','Лес'],['hedge','Кусты']];
@@ -16,7 +16,9 @@ export class MapEditor{
   private scale=1;private cx=0;private cz=0;private draft:Point[]=[];private stroke?:EraseEdit;private drag?:{x:number;y:number;cx:number;cz:number};
   private view?:WorldData;private dirty=false;private cursor:Point=[0,0];private status:HTMLElement;
   player:Point=[0,0];
+  private official:Set<string>;
   constructor(private data:WorldData,private pristine:Pristine,private edits:MapEdits,private onApply:()=>void){
+    this.official=new Set(edits.edits.map(e=>e.id));
     this.root=document.createElement('section');this.root.id='map-editor';this.root.hidden=true;
     this.root.innerHTML=`<div class="me-bar"><strong>Редактор карты · отладка</strong>
       <span class="me-group" data-group="year">${YEARS.map(y=>`<button data-edit-year="${y}">${y}</button>`).join('')}</span>
@@ -24,7 +26,7 @@ export class MapEditor{
       <span class="me-group" data-group="tool">${TOOLS.map(([t,l])=>`<button data-tool="${t}">${l}</button>`).join('')}</span>
       <label>Стирать <select data-target><option value="all">всё</option><option value="roads">дороги</option><option value="paths">дорожки и тропинки</option><option value="forest">лес</option></select></label>
       <label>Кисть <input type="range" min="1" max="40" value="6" data-brush> <span data-brush-label>6 м</span></label>
-      <button data-undo>↶ Отменить</button><button data-save>💾 Сохранить</button><button data-apply>Применить в 3D</button><button data-download>JSON</button><button data-close>✕ (M)</button></div>
+      <button data-undo>↶ Отменить</button><button data-save>💾 Сохранить</button><button data-suggest title="Отправить свои правки владельцу на рассмотрение">📨 Предложить</button><button data-apply>Применить в 3D</button><button data-download>JSON</button><button data-close>✕ (M)</button></div>
       <canvas></canvas><div class="me-status"></div>`;
     this.canvas=this.root.querySelector('canvas')!;this.ctx=this.canvas.getContext('2d')!;this.status=this.root.querySelector('.me-status')!;
     const q=<T extends HTMLElement>(s:string)=>this.root.querySelector<T>(s)!;
@@ -34,6 +36,7 @@ export class MapEditor{
     q<HTMLSelectElement>('[data-target]').onchange=e=>{this.target=(e.target as HTMLSelectElement).value as EraseTarget;};
     q<HTMLInputElement>('[data-brush]').oninput=e=>{this.brush=Number((e.target as HTMLInputElement).value);q('[data-brush-label]').textContent=this.brush+' м';this.draw();};
     q<HTMLButtonElement>('[data-undo]').onclick=()=>this.undo();
+    q<HTMLButtonElement>('[data-suggest]').onclick=()=>void this.suggest();
     q<HTMLButtonElement>('[data-save]').onclick=()=>void this.save();
     q<HTMLButtonElement>('[data-apply]').onclick=()=>{void this.save().then(()=>this.onApply());};
     q<HTMLButtonElement>('[data-download]').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(this.edits,null,1)],{type:'application/json'}));a.download='owner-map-edits.json';a.click();URL.revokeObjectURL(a.href);};
@@ -95,7 +98,16 @@ export class MapEditor{
     else if(e.code==='KeyZ'&&(e.ctrlKey||e.metaKey)){this.undo();e.preventDefault();}
   }
   private changed(){this.dirty=true;this.refresh();}
-  async save(){const where=await saveMapEdits(this.edits);this.dirty=false;this.say(where==='file'?'Сохранено в data/overrides/owner-map-edits.json':'Сервер недоступен: сохранено в браузере (скачайте JSON)');}
+  /** Send the visitor's own edits (not the owner's accepted ones) as a suggestion. */
+  async suggest(){
+    const mine=this.edits.edits.filter(e=>!this.official.has(e.id));
+    if(!mine.length){this.say('Нет новых правок для отправки');return;}
+    const author=prompt('Ваше имя (необязательно):','')??null;if(author===null)return;
+    const note=prompt('Что исправлено? Коротко опишите (необязательно):','')??'';
+    try{await submitSuggestion(mine,author,note);for(const e of mine)this.official.add(e.id);this.say(`Спасибо! Отправлено правок: ${mine.length}. Владелец рассмотрит их, карта пока не изменится.`);}
+    catch(error){this.say(error instanceof Error?error.message:'Не удалось отправить');}
+  }
+  async save(){const where=await saveMapEdits(this.edits);this.dirty=false;this.say(where==='file'?'Сохранено в data/overrides/owner-map-edits.json':'Сохранено только в этом браузере. Чтобы правки увидел владелец — «Предложить».');}
   private say(text:string){this.status.dataset.flash=text;setTimeout(()=>{if(this.status.dataset.flash===text)delete this.status.dataset.flash;this.draw();},3500);this.draw();}
   draw(){
     if(!this.open||!this.view)return;

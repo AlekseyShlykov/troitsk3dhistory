@@ -24,6 +24,17 @@ export async function loadMapEdits(base:string):Promise<MapEdits>{
   return file;
 }
 
+/** Web visitors' edits are suggestions: stored on the API server for the
+ * owner's weekly review and never applied to the shared map. */
+const suggestionsEndpoint=import.meta.env.VITE_MAP_SUGGESTIONS_API_URL||(import.meta.env.VITE_COMMENTS_API_URL?import.meta.env.VITE_COMMENTS_API_URL.replace(/\/comments\/?$/,'/map-suggestions'):`${import.meta.env.BASE_URL}api/map-suggestions`);
+export async function submitSuggestion(edits:MapEdit[],author:string,note:string):Promise<string>{
+  const r=await fetch(suggestionsEndpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(30000),
+    body:JSON.stringify({requestId:crypto.randomUUID(),author,note,edits:{version:1,edits}})});
+  const body=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(body.error??'Сервер предложений недоступен.');
+  return body.suggestion?.id??'';
+}
+
 /** Dev server writes data/overrides + public/data; otherwise keep a local draft. */
 export async function saveMapEdits(edits:MapEdits):Promise<'file'|'local'>{
   try{
