@@ -282,6 +282,8 @@ def main():
         data['environment']['fences']=copy.deepcopy(district.get('fences',[]))
         po2=ROOT/'data/overrides/institute-fences.json'
         if po2.exists():data['environment']['fences']+=json.loads(po2.read_text())['fences']
+        schools=ROOT/'data/overrides/school-fences.json'
+        if schools.exists():data['environment']['fences']+=json.loads(schools.read_text())['fences']
         data['environment']['sports']=copy.deepcopy(district.get('sports',[]))
         for key in ['paths','objects','trees']:
             data['environment'][key].extend(copy.deepcopy(district.get(key,[])))

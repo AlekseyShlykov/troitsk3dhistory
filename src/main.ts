@@ -32,6 +32,7 @@ import { MapView } from './minimap/map';
 import { Ambience } from './audio/ambience';
 import { Radio } from './audio/radio';
 import { MapEditor } from './editor/map-editor';
+import { loadFenceAsset } from './environment/fences';
 import { applyMapEdits, loadMapEdits, pristineOf } from './editor/map-edits';
 import { localToGeo, terrainHeight } from './world/math';
 import { installElevation, absoluteHeight } from './world/elevation';
@@ -69,8 +70,8 @@ async function start() {
   const dem:Elevation=await demResponse.json();installElevation(dem);
   await loading.stage(12,'Загружаем модели и текстуры…');
   let loadedAssets=0;
-  const asset=async<T>(task:Promise<T>)=>{const result=await task;loading.update(12+13*++loadedAssets/5,'Загружаем модели и текстуры…');return result;};
-  const [panelAssets,lowPanelAsset,vehicleAssets]=await Promise.all([asset(loadImportedPanels()),asset(loadLowPanel()),asset(loadVehicles()),asset(loadSurfaceTextures()),asset(document.fonts.load('16px "PT Sans"'))]);
+  const asset=async<T>(task:Promise<T>)=>{const result=await task;loading.update(12+13*++loadedAssets/6,'Загружаем модели и текстуры…');return result;};
+  const [panelAssets,lowPanelAsset,vehicleAssets]=await Promise.all([asset(loadImportedPanels()),asset(loadLowPanel()),asset(loadVehicles()),asset(loadSurfaceTextures()),asset(document.fonts.load('16px "PT Sans"')),asset(loadFenceAsset())]);
   await loading.stage(26,'Готовим город…');
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'high-performance'},false);
   engine.renderEvenInBackground=false;

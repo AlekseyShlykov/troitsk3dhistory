@@ -17,3 +17,11 @@ describe('PO-2 fences around institutes and the boiler house (owner 2026-12-09)'
   expect(data.roads.filter(r=>r.name==='Калужское шоссе').some(r=>r.points.some(p=>p[1]>900))).toBe(true);
  });
 });
+describe('metal bar fences around schools and kindergartens (owner 2026-12-09)',()=>{
+ it('fences every school and kindergarten site with the School 1 look',()=>{
+  const school=fencesAt(data,2025).filter(f=>f.id.startsWith('school-fence-'));
+  expect(school.length).toBeGreaterThanOrEqual(8);
+  for(const f of school){expect(f.style).toBe('picket');expect(f.height).toBe(1.8);expect(f.color).toBe('#4e7057');expect(f.evidence).toContain('owner-school-fences-2026');}
+  for(const id of ['osm-way-44104630','osm-relation-2611805','osm-way-144276675'])expect(school.some(f=>f.id.startsWith('school-fence-'+id)),id).toBe(true);
+ });
+});

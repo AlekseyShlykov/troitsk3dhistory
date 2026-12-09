@@ -21,7 +21,7 @@ describe('modern frontage and fences',()=>{
   expect(c.move([10,-3],[0,6])[1]).toBeCloseTo(3,3);expect(c.move([4,-3],[0,6])[1]).toBeLessThan(0);expect(c.move([16,-3],[0,6])[1]).toBeLessThan(0);
  });
  it('limits new campus fences, sports and researched frontage to modern evidence',()=>{
-  for(const y of [1985,2005] as const){expect(fencesAt(data,y).filter(f=>f.style!=='po2')).toHaveLength(0);/* PO-2 institute fences: owner statement 2026-12-09 */expect(sportsAt(data,y)).toHaveLength(1);expect(sportsAt(data,y)[0].historic).toBe(true);}
+  for(const y of [1985,2005] as const){expect(fencesAt(data,y).filter(f=>f.style!=='po2'&&!f.id.startsWith('school-fence-'))).toHaveLength(0);/* PO-2 institute fences: owner statement 2026-12-09 */expect(sportsAt(data,y)).toHaveLength(1);expect(sportsAt(data,y)[0].historic).toBe(true);}
   expect(fencesAt(data,2025).some(f=>f.style==='picket')).toBe(true);expect(fencesAt(data,2025).some(f=>f.style==='mesh'&&f.height>=5)).toBe(true);
   const unconfirmed=data.buildings.find(b=>b.osmId===44104669)!;expect(stageAt(unconfirmed,2025)).toBe('complete');// Central 12 is visible in a 2010 panorama (owner rule: 2010 stands for 2005).
   expect(stageAt(unconfirmed,2005)).toBe('complete');

@@ -1953,5 +1953,14 @@
     "date": "2025; archive 2010/2012",
     "status": "Per-sample labels in data/processed/evidence/road-marking-review.json; 2010 stands for 2005",
     "license": "Yandex reference viewing only; no pixels redistributed"
+  },
+  {
+    "id": "owner-school-fences-2026",
+    "title": "Owner statement: green metal bar fences (as at the former School 1) around every school and kindergarten",
+    "url": "",
+    "kind": "owner testimony",
+    "date": "2026-12-09",
+    "status": "Applied by scripts/generators/school_fences.py (OSM territory/fence lines, else a 10 m estimated yard)",
+    "license": "Project-authored"
   }
 ]
