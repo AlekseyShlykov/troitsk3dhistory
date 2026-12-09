@@ -8,7 +8,7 @@
 - [x] Cross-check against the 2011 WorldView-2 scene (Esri Wayback) and the 1987 General Staff 1:100k sheet; details in reports/paths_forest_editor.md.
 - [x] Debug map on M (erase/draw roads, footways, trails, woodland, hedges per era; saved to data/overrides/owner-map-edits.json via the dev server; applied at load).
 - [x] Loading captions: 16 stages + final line; owner phrases rotate (src/ui/loading-lines.ts).
-- [ ] Roadside hedges/shrubs from the 2025 panorama crop review → data/overrides/roadside-hedges.json (generator ready; review in progress).
+- [x] Roadside hedges/shrubs from 343 summer 2025 panorama crops → 130 runs ≈2.9 km (data/overrides/roadside-hedges.json), 2025 only.
 - [ ] Owner to supply up to 16 loading phrases; decide whether hedges carry to 2005.
 - [ ] Fold owner map edits into overrides once the owner has drawn them.
 

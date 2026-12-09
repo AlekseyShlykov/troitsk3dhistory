@@ -66,12 +66,12 @@ def main():
 
     def blocked(p, own):
         for r, pts in live:
-            if r['id'] == own:
-                continue
             xs, zs = [q[0] for q in pts], [q[1] for q in pts]
             if p[0] < min(xs)-15 or p[0] > max(xs)+15 or p[1] < min(zs)-15 or p[1] > max(zs)+15:
                 continue
-            if any(_seg_dist(p, a, b) < r['width']/2+.7 for a, b in zip(pts, pts[1:])):
+            # own route: only keep clear of the carriageway on bends
+            clear = r['width']/2+(.6 if r['id'] == own else .7)
+            if any(_seg_dist(p, a, b) < clear for a, b in zip(pts, pts[1:])):
                 return True
         return any(_inside(p, f) for f in buildings if abs(f[0][0]-p[0]) < 120 and abs(f[0][1]-p[1]) < 120)
 

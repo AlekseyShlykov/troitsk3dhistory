@@ -31,14 +31,14 @@ export function renderHedge(scene:Scene,h:Hedge,batch:Batches,collision:Collisio
       }
       for(let s=.4;s<len;s+=.9){
         const p=at(s/len),y=terrainHeight(...p),r=h.width*(.55+random()*.25);
-        batch.add('hedge-tops','sphere',random()<.5?dark:light,new Vector3(p[0],y+h.height*.8,p[1]),new Vector3(r,h.height*.4,r*1.2),yaw);
+        batch.add('canopy-hedge-tops','sphere',random()<.5?dark:light,new Vector3(p[0],y+h.height*.8,p[1]),new Vector3(r,h.height*.4,r*1.2),yaw);
       }
       const nx=-uz*h.width/2,nz=ux*h.width/2,ground=Math.min(terrainHeight(...a),terrainHeight(...b));
       collision.colliders.push({id:`${h.id}-${i}`,polygon:[[a[0]+nx,a[1]+nz],[b[0]+nx,b[1]+nz],[b[0]-nx,b[1]-nz],[a[0]-nx,a[1]-nz]],bottom:ground-.2,top:ground+h.height});
     }else{
       for(let s=random()*1.2;s<len;s+=1.3+random()*1.1){
         const p=at(s/len),y=terrainHeight(...p),r=h.width*(.5+random()*.5),hh=h.height*(.7+random()*.5),off=(random()-.5)*.6;
-        batch.add('shrub-clumps','sphere',random()<.6?dark:light,new Vector3(p[0]-uz*off,y+hh*.45,p[1]+ux*off),new Vector3(r,hh,r),random()*Math.PI);
+        batch.add('canopy-shrub-clumps','sphere',random()<.6?dark:light,new Vector3(p[0]-uz*off,y+hh*.45,p[1]+ux*off),new Vector3(r,hh,r),random()*Math.PI);
       }
     }
   }
