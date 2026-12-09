@@ -9,6 +9,7 @@ import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial'
 import {outwardNormal} from '../world/math';
 import {civicWings} from './civic-profile';
 import {hippedRoofGeometry} from './civic-roof';
+import {passageCut,passageOf} from './passage';
 
 /** Visible public-building character, without residential balconies/doors.
  * The data retains the unmeasured dimensions and hidden-elevation limits. */
@@ -33,6 +34,7 @@ export function civicDetails(scene:Scene,b:Building,base:number,height:number,ye
       continue;
     }
     if(spec.blankEdges?.includes(i)||vault?.edge===i||book&&!spec.glazedEdges.includes(i))continue;
+    const cut=passageCut(b,i),passageTop=passageOf(b)?.height??0;
     const face=spec.faces?.find(f=>f.edge===i),count=face?.bays??Math.max(1,Math.floor(len/(spec.bayWidth??(book?2.3:3.3))));
     for(const panel of spec.panels?.filter(p=>p.edge===i)??[]){const paint=material(scene,'civic-cladding-'+b.id+'-'+i+'-'+panel.fraction,panel.color);box('colour-cladding',paint,panel.fraction,height/2,panel.width,height-.3,.09);}
     for(let j=0;j<count;j++){
@@ -41,6 +43,8 @@ export function civicDetails(scene:Scene,b:Building,base:number,height:number,ye
       const rows=face?.rows??spec.rows??Array.from({length:floors},(_,floor)=>({center:book?1.7:1.6+floor*(height-.6)/floors,height:book?2.5:1.55}));
       for(const row of rows){
         const y=row.center,h=row.height,w=Math.min(face?.windowWidth??(book?len/count-.13:2),len/count-.24);
+        // No window across a ground-level through-passage opening.
+        if(cut&&y-h/2<passageTop&&f+w/2/len>cut[0]-.002&&f-w/2/len<cut[1]+.002)continue;
         // A hollow surround avoids a coplanar full white plate behind glass,
         // whose1.5cm depth separation flickered at long street-view distances.
         for(const side of [-1,1]){box('window-surround',frame,f+side*(w+.075)/2/len,y,.075,h+.15);box('window-surround',frame,f,y+side*(h+.075)/2,w+.15,.075);}

@@ -1,4 +1,6 @@
 import {LocalShadows} from './environment/local-shadows';
+import {MultiPick,CreatePickingRay} from '@babylonjs/core/Culling/ray.core';
+import {Matrix} from '@babylonjs/core/Maths/math.vector';
 import {BUILDING_MODEL_YEAR} from './buildings/presentation';
 import './ui/style.css';
 import './photos/style.css';
@@ -282,6 +284,9 @@ async function start() {
   // Explicit test API for reproducible browser interaction and regression evidence.
   (window as unknown as {__SOLNECHNAYA__:unknown}).__SOLNECHNAYA__={state,setYear:changeYear,editor,dismissIntro:()=>intro.skip(),teleport:(p:Point)=>{player.teleport(p);orbit.update(1,player.root.position,[0,0,0],settings,true);},
     setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
+    /** QA: what the camera sees at a canvas pixel (mesh, material, point). */
+    scene,ray:(x:number,y:number)=>{const r=CreatePickingRay(scene,x,y,Matrix.Identity(),scene.activeCamera);return {origin:r.origin.asArray(),direction:r.direction.asArray()};},
+    pick:(x:number,y:number)=>{const r=MultiPick(scene,x,y,m=>m.isVisible)??[];return r.map(h=>({mesh:h.pickedMesh?.name,material:h.pickedMesh?.material?.name,point:h.pickedPoint?.asArray(),normal:h.getNormal(true)?.asArray()}));},
     inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,buildingPresentation:(id:string)=>world.buildingDiagnostics(id),vehicles:()=>world.fleetPlacements,groundAt:(x:number,z:number)=>world.groundAt(x,z),
     diagnostics:()=>({renderer:engine.getGlInfo(),frameMs:instrumentation.frameTimeCounter.current,renderMs:instrumentation.renderTimeCounter.current,activeMeshMs:instrumentation.activeMeshesEvaluationTimeCounter.current,memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
   await loading.stage(96,'Открываем прогулку…');

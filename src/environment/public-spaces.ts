@@ -97,6 +97,44 @@ export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<str
     for(const side of [-1,1]){box('fountain-rim',m.entryBrick,side*w/2,.24,0,.3,.48,d+.3);box('fountain-rim',m.entryBrick,0,.24,side*d/2,w,.48,.3);}
     for(const x of [-2,0,2])for(const z of [-3,0,3])batch.add('fountain-jets','cylinder',m.water,at(x,.65,z),new Vector3(.035,.85,.035));
     solid('basin',[landmarkPoint(l,-w/2,-d/2),landmarkPoint(l,w/2,-d/2),landmarkPoint(l,w/2,d/2),landmarkPoint(l,-w/2,d/2)],.5);
+  }else if(l.kind==='cascade-fountain'){
+    // Stepped fountain: a low jet pool at +s and stone-capped brick tiers rising
+    // toward -s, each with a shallow water channel running down to the pool.
+    const w=l.width??18,d=l.depth??9,n=l.tiers??4,pool=6,tierRun=(w-pool)/n,s0=-w/2,rise=.3;
+    const p0=w/2-pool;
+    box('cascade-pool-water',m.water,p0+pool/2,.28,0,pool-.6,.04,d-.6);
+    for(const side of [-1,1]){box('cascade-riser',m.entryBrick,p0+pool/2,.22,side*(d/2-.15),pool,.44,.3);box('cascade-cap',m.plinth,p0+pool/2,.47,side*(d/2-.15),pool+.04,.06,.4);}
+    box('cascade-riser',m.entryBrick,w/2-.15,.22,0,.3,.44,d);box('cascade-cap',m.plinth,w/2-.15,.47,0,.4,.06,d+.04);
+    for(const x of [p0+1.3,p0+3,p0+4.7])for(const z of [-d/4,0,d/4])batch.add('fountain-jets','cylinder',m.water,at(x,.8,z),new Vector3(.04,1.05,.04));
+    for(let k=0;k<n;k++){
+      const a=p0-(k+1)*tierRun,c=p0-k*tierRun,h=.5+(k+1)*rise;
+      box('cascade-riser',m.entryBrick,(a+c)/2,h/2-.03,0,c-a,h-.06,d);
+      box('cascade-cap',m.plinth,(a+c)/2,h-.03,0,c-a+.04,.06,d+.04);
+      box('cascade-channel',m.water,(a+c)/2,h+.005,0,c-a,.02,d*.3);
+      box('cascade-lip',m.water,c+.04,h/2,0,.08,h,d*.3);
+    }
+    solid('cascade',[landmarkPoint(l,s0,-d/2),landmarkPoint(l,w/2,-d/2),landmarkPoint(l,w/2,d/2),landmarkPoint(l,s0,d/2)],.5+n*rise);
+  }else if(l.kind==='plaza-bench'){
+    // Long concrete-ended bench with a brick-clad body (2025 square views).
+    const w=l.width??4.2;
+    for(const side of [-1,1])box('plaza-bench-end',m.trim,side*(w/2-.25),.25,0,.5,.5,.55);
+    box('plaza-bench-body',m.entryBrick,0,.2,0,w-1,.4,.42);box('plaza-bench-top',m.trim,0,.43,0,w-.96,.06,.5);
+    solid('bench',[landmarkPoint(l,-w/2,-.28),landmarkPoint(l,w/2,-.28),landmarkPoint(l,w/2,.28),landmarkPoint(l,-w/2,.28)],.5);
+  }else if(l.kind==='globe-lamp'){
+    const h=l.height??4.4;
+    batch.add('globe-lamp-pole','cylinder',m.metal,at(0,h/2,0),new Vector3(.13,h,.13));batch.add('globe-lamp-foot','cylinder',m.metal,at(0,.25,0),new Vector3(.26,.5,.26));
+    if(l.variant==='stack'){
+      for(const [s,y] of [[.32,h+.05],[-.05,h+.55]] as const){box('globe-lamp-arm',m.metal,s/2,y-.3,0,Math.abs(s)+.06,.05,.05);batch.add('globe-lamp-globe','sphere',m.light,at(s,y,0),new Vector3(.52,.52,.52));}
+    }else{
+      box('globe-lamp-arm',m.metal,0,h-.15,0,1.3,.06,.06);
+      for(const s of [-.62,.62]){box('globe-lamp-neck',m.metal,s,h,0,.06,.25,.06);batch.add('globe-lamp-globe','sphere',m.light,at(s,h+.33,0),new Vector3(.55,.55,.55));}
+    }
+    solid('pole',[landmarkPoint(l,-.15,-.15),landmarkPoint(l,.15,-.15),landmarkPoint(l,.15,.15),landmarkPoint(l,-.15,.15)],h);
+  }else if(l.kind==='banner'){
+    // Plain coloured banner; no lettering or emblem is reproduced.
+    const w=l.width??12,h=l.height??1.1,y=l.elevation??3.6;
+    box('banner-cloth',m.playBlue,0,y+h/2,0,w,h,.03);
+    for(const yy of [y+.06,y+h-.06])box('banner-band',m.trim,0,yy,0,w,.08,.035);
   }else if(l.kind==='globe-fountain'){
     const w=l.width??8;
     batch.add('globe-basin','cylinder',m.trim,at(0,.24,0),new Vector3(w,.48,w));batch.add('globe-water','cylinder',m.water,at(0,.5,0),new Vector3(w-.5,.035,w-.5));

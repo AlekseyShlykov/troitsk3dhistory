@@ -99,7 +99,7 @@ export function roadClearance(roads:Road[],clearance=2.4){
 
 /** The mesh and grounding share these triangles. Raised paving has vertical
  * sides; networks and curbs are merged to keep draw calls bounded. */
-export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false) {
+export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false,edgeBase=.015) {
   const mesh=new Mesh(name,scene),positions:number[]=[],uvs:number[]=[],indices:number[]=[];
   const face=(p:number[][],uv:number[][])=>{
     const i=positions.length/3,triangle=p[2].every((v,j)=>v===p[3][j]);
@@ -123,7 +123,7 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
   }
   // Adjacent clipped triangles share an internal edge. Only the exposed rim
   // gets a vertical face; duplicate internal skirts caused shimmer and waste.
-  for(const {a,b,count} of boundary.values())if(count===1){const length=Math.hypot(a[0]-b[0],a[2]-b[2]);face([a,b,[a[0],terrainHeight(a[0],a[2])+.015,a[2]],[b[0],terrainHeight(b[0],b[2])+.015,b[2]]],[[0,0],[length/4,0],[0,1],[length/4,1]]);}
+  for(const {a,b,count} of boundary.values())if(count===1){const length=Math.hypot(a[0]-b[0],a[2]-b[2]);face([a,b,[a[0],terrainHeight(a[0],a[2])+edgeBase,a[2]],[b[0],terrainHeight(b[0],b[2])+edgeBase,b[2]]],[[0,0],[length/4,0],[0,1],[length/4,1]]);}
   const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
   vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
   mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;mat.backFaceCulling=false;return mesh;

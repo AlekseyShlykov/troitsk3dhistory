@@ -115,7 +115,7 @@ export interface PanelDetail {
 export interface TowerDetail {
   from:number;
   basis?:'october4';
-  loggias?:{edges:number[];bays:number;openShare?:number;woodShare?:number;claddingColor?:string;accentColors?:string[];openWindows?:boolean};
+  loggias?:{edges:number[];bays:number;/** First loggia storey per edge (default 1), e.g. above a brick base. */edgeFromFloor?:Record<string,number>;openShare?:number;woodShare?:number;claddingColor?:string;accentColors?:string[];openWindows?:boolean};
   groundFloors?:{edge:number;start:number;end:number;kind:'lattice'|'windows'|'arched-windows'|'service-door';sill:number;height:number;count?:number;width?:number;transom?:number;grilles?:boolean}[];
   plinths?:{edge:number;start?:number;end?:number;height:number;color:string}[];
   annexes?:{edge:number;start:number;end:number;depth:number;height:number;roofRise:number;overhang?:number;wallColor:string;roofColor:string;muralBase?:boolean}[];
@@ -125,7 +125,9 @@ export interface TowerDetail {
 }
 export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'asphalt';lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface ParkingArea extends PublicSpace {rows:{start:Point;end:Point;inset:number;count:number}[]}
-export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial';
+export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'globe-lamp'|'banner';
+  /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
+  variant?:'twin'|'stack';elevation?:number;tiers?:number;
   rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number}[];sand?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }

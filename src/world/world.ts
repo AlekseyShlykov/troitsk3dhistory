@@ -159,7 +159,14 @@ export class World {
     this.groundTimings.terrainMs=performance.now()-terrainStart;
     yield {value:.55,message:'Оформляем дороги и газоны…'};
     const meshStart=performance.now();
-    for(const item of resolved.layers){this.surfaces.push(...item.quads);if(item.quads.length)addRoad(surfaceMesh(this.scene,item.id,item.quads,item.material,item.solid),item.material);}
+    for(const item of resolved.layers){
+      this.surfaces.push(...item.quads);
+      // Clipping is watertight in X/Z, but two grass bands may meet at
+      // different heights. Seal their exposed earth down to the DEM so a
+      // slanted view cannot see the sky through a vertical ground seam.
+      const soil=item.material===mats.grass;
+      if(item.quads.length)addRoad(surfaceMesh(this.scene,item.id,item.quads,item.material,item.solid||soil,soil?-.03:.015),item.material);
+    }
     for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark),...playObjectGround(landmark));
     for(const [mat,meshes] of roadGroups) {
       const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,false);

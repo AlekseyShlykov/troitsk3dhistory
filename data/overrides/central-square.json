@@ -1,0 +1,1359 @@
+{
+ "note": "Square by Сиреневый бульвар 1/1с1/2 (2025), the passage through Сиреневый 1 and the Центральная 28 entrances (scripts/generators/central_square.py).",
+ "landmarks": [
+  {
+   "id": "square-bench-0",
+   "kind": "plaza-bench",
+   "position": [
+    307.78,
+    -11.56
+   ],
+   "yaw": -0.2,
+   "width": 4.4,
+   "note": "Long concrete-ended bench with brick body facing the fountain (2025 views); positions estimated.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-bench-1",
+   "kind": "plaza-bench",
+   "position": [
+    312.48,
+    -10.61
+   ],
+   "yaw": -0.2,
+   "width": 4.4,
+   "note": "Long concrete-ended bench with brick body facing the fountain (2025 views); positions estimated.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-bench-2",
+   "kind": "plaza-bench",
+   "position": [
+    300.82,
+    -12.97
+   ],
+   "yaw": -0.2,
+   "width": 4.4,
+   "note": "As above.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-globe-lamp-0",
+   "kind": "globe-lamp",
+   "position": [
+    315.06,
+    -12.74
+   ],
+   "yaw": -0.2,
+   "variant": "stack",
+   "height": 4.4,
+   "note": "Lamp post with two globe diffusers (2025 square views); number and positions approximate.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-globe-lamp-1",
+   "kind": "globe-lamp",
+   "position": [
+    310.81,
+    10.98
+   ],
+   "yaw": -0.2,
+   "variant": "twin",
+   "height": 4.4,
+   "note": "Lamp post with two globe diffusers (2025 square views); number and positions approximate.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-globe-lamp-2",
+   "kind": "globe-lamp",
+   "position": [
+    293.2,
+    -0.54
+   ],
+   "yaw": -0.2,
+   "variant": "twin",
+   "height": 4.4,
+   "note": "Lamp post with two globe diffusers (2025 square views); number and positions approximate.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-globe-lamp-3",
+   "kind": "globe-lamp",
+   "position": [
+    320.01,
+    15.91
+   ],
+   "yaw": -0.2,
+   "variant": "twin",
+   "height": 4.4,
+   "note": "Lamp post with two globe diffusers (2025 square views); number and positions approximate.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-arch-banner-0",
+   "kind": "banner",
+   "position": [
+    317.22,
+    22.12
+   ],
+   "yaw": -0.2,
+   "width": 13.5,
+   "height": 1.1,
+   "elevation": 3.62,
+   "note": "Blue banner on the bridge parapet between the round-window arch and the culture centre (2025). Rendered plain: no lettering or emblem reproduced.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  },
+  {
+   "id": "square-arch-banner-1",
+   "kind": "banner",
+   "position": [
+    316.76,
+    24.39
+   ],
+   "yaw": -0.2,
+   "width": 13.5,
+   "height": 1.1,
+   "elevation": 3.62,
+   "note": "Blue banner on the bridge parapet between the round-window arch and the culture centre (2025). Rendered plain: no lettering or emblem reproduced.",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "owner-panoramas-2026-12-09",
+    "expansion-panorama-2025"
+   ]
+  }
+ ],
+ "buildings": {
+  "osm-way-41902202": {
+   "passage": {
+    "value": {
+     "from": [
+      246.24,
+      -26.61
+     ],
+     "to": [
+      277.65,
+      -19.53
+     ],
+     "width": 4.4,
+     "height": 3.72
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "owner-panoramas-2026-12-09",
+     "expansion-panorama-2025"
+    ],
+    "note": "Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era (assumed original); the side ramp with teal rails only in 2025."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy1-passage",
+     "palettes": {
+      "2025": {
+       "brick": {
+        "finish": "brick",
+        "color": "#a24f37"
+       },
+       "yellowBrick": {
+        "finish": "brick",
+        "color": "#c08a4e"
+       },
+       "stone": {
+        "finish": "stone",
+        "color": "#9b978d"
+       },
+       "trim": {
+        "finish": "concrete",
+        "color": "#cfccc0"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#56686a"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#3b4a4a"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#dcdcd6"
+       },
+       "metal": {
+        "finish": "metal",
+        "color": "#a9adab"
+       },
+       "rail": {
+        "finish": "paint",
+        "color": "#2f7d78"
+       },
+       "grass": {
+        "finish": "paint",
+        "color": "#557a3c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "stairs",
+       "edge": 0,
+       "axis": "d",
+       "run": [
+        4.6,
+        2.2
+       ],
+       "across": [
+        17.0,
+        26.6
+       ],
+       "top": 0.95,
+       "steps": 6,
+       "mat": "stone"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        17.0,
+        26.6
+       ],
+       "d": [
+        0,
+        2.2
+       ],
+       "y": [
+        -0.3,
+        0.95
+       ],
+       "mat": "stone",
+       "walk": true
+      },
+      {
+       "kind": "ramp",
+       "edge": 0,
+       "axis": "d",
+       "run": [
+        0,
+        -25.6
+       ],
+       "across": [
+        19.6,
+        24.0
+       ],
+       "top": 0.95,
+       "bottom": 0.04,
+       "filled": true,
+       "mat": "stone"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        10.5,
+        17.0
+       ],
+       "d": [
+        0,
+        4.6
+       ],
+       "y": [
+        -0.3,
+        0.95
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "rail",
+       "edge": 0,
+       "points": [
+        [
+         10.5,
+         4.45,
+         0.95
+        ],
+        [
+         17.0,
+         4.45,
+         0.95
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.5,
+        1.0
+       ],
+       "post": 1.6
+      },
+      {
+       "kind": "rail",
+       "edge": 0,
+       "points": [
+        [
+         10.6,
+         0.2,
+         0.95
+        ],
+        [
+         10.6,
+         4.45,
+         0.95
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.5,
+        1.0
+       ],
+       "post": 1.4
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        26.6,
+        26.95
+       ],
+       "d": [
+        2.2,
+        4.6
+       ],
+       "y": [
+        -0.3,
+        1.05
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "ramp",
+       "edge": 0,
+       "axis": "s",
+       "run": [
+        26.6,
+        38.0
+       ],
+       "across": [
+        0.25,
+        2.0
+       ],
+       "top": 0.95,
+       "filled": true,
+       "mat": "stone",
+       "rail": {
+        "mat": "rail",
+        "heights": [
+         0.5,
+         0.9
+        ],
+        "post": 1.6
+       },
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        26.95,
+        38.0
+       ],
+       "d": [
+        2.05,
+        2.35
+       ],
+       "y": [
+        -0.3,
+        0.5
+       ],
+       "mat": "brick",
+       "solid": true,
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "owner-panoramas-2026-12-09",
+     "expansion-panorama-2025"
+    ],
+    "note": "Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era (assumed original); the side ramp with teal rails only in 2025."
+   }
+  },
+  "osm-way-44104629": {
+   "towerDetail": {
+    "value": {
+     "loggias": {
+      "edgeFromFloor": {
+       "0": 2
+      }
+     }
+    }
+   },
+   "eraModel": {
+    "value": {
+     "basis": "central28-brick-base",
+     "palettes": {
+      "2025": {
+       "brick": {
+        "finish": "brick",
+        "color": "#a8553b"
+       },
+       "yellowBrick": {
+        "finish": "brick",
+        "color": "#c08a4e"
+       },
+       "stone": {
+        "finish": "stone",
+        "color": "#9b978d"
+       },
+       "trim": {
+        "finish": "concrete",
+        "color": "#cfccc0"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#56686a"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#3b4a4a"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#dcdcd6"
+       },
+       "metal": {
+        "finish": "metal",
+        "color": "#a9adab"
+       },
+       "rail": {
+        "finish": "paint",
+        "color": "#2f7d78"
+       },
+       "grass": {
+        "finish": "paint",
+        "color": "#557a3c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        33.48
+       ],
+       "d": [
+        0,
+        0.12
+       ],
+       "y": [
+        -0.3,
+        6.05
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        5.0
+       ],
+       "d": [
+        0,
+        0.12
+       ],
+       "y": [
+        -0.3,
+        6.05
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        3.35
+       ],
+       "d": [
+        0,
+        0.12
+       ],
+       "y": [
+        -0.3,
+        6.05
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0,
+        12.26
+       ],
+       "d": [
+        0,
+        0.12
+       ],
+       "y": [
+        -0.3,
+        6.05
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.5,
+        4.6
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.6,
+        8.7
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.6,
+        13.8
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.2,
+        19.4
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        21.5,
+        24.5
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        25.5,
+        28.5
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        29.5,
+        32.4
+       ],
+       "y": [
+        0.8,
+        2.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        14.4,
+        16.4
+       ],
+       "y": [
+        0.05,
+        2.55
+       ],
+       "d": 0.12,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.4000000000000001,
+        3.8
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 2.6,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.45,
+        7.8500000000000005
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 6.65,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        9.5,
+        11.899999999999999
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 10.7,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        13.549999999999999,
+        15.949999999999998
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 14.75,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.6,
+        20.0
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 18.8,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        21.650000000000002,
+        24.05
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 22.85,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        25.7,
+        28.099999999999998
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 26.9,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        29.75,
+        32.15
+       ],
+       "y": [
+        3.55,
+        4.85
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 30.95,
+       "y": 4.85,
+       "r": 1.2,
+       "depth": 0.03,
+       "d0": 0.12,
+       "mat": "glass",
+       "rim": "frame"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        10.5,
+        20.5
+       ],
+       "d": [
+        0.12,
+        3.3
+       ],
+       "y": [
+        3.0,
+        3.8
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        10.4,
+        20.6
+       ],
+       "d": [
+        0.12,
+        3.42
+       ],
+       "y": [
+        3.8,
+        3.92
+       ],
+       "mat": "trim"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        10.7,
+        11.3
+       ],
+       "d": [
+        2.6,
+        3.2
+       ],
+       "y": [
+        -0.3,
+        3.0
+       ],
+       "mat": "stone",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        19.7,
+        20.3
+       ],
+       "d": [
+        2.6,
+        3.2
+       ],
+       "y": [
+        -0.3,
+        3.0
+       ],
+       "mat": "stone",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        20.6,
+        31.5
+       ],
+       "d": [
+        0.12,
+        3.0
+       ],
+       "y": [
+        -0.3,
+        0.9
+       ],
+       "mat": "stone",
+       "walk": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        20.6,
+        31.5
+       ],
+       "d": [
+        3.0,
+        3.3
+       ],
+       "y": [
+        -0.3,
+        1.75
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        20.3,
+        20.6
+       ],
+       "d": [
+        0.12,
+        3.3
+       ],
+       "y": [
+        -0.3,
+        1.75
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "stairs",
+       "edge": 0,
+       "axis": "s",
+       "run": [
+        34.0,
+        31.5
+       ],
+       "across": [
+        0.3,
+        3.0
+       ],
+       "top": 0.9,
+       "steps": 6,
+       "mat": "stone"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0.4,
+        4.4
+       ],
+       "d": [
+        0.12,
+        3.6
+       ],
+       "y": [
+        -0.3,
+        5.3
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0.3,
+        4.5
+       ],
+       "d": [
+        0.05,
+        3.7
+       ],
+       "y": [
+        5.3,
+        5.42
+       ],
+       "mat": "trim"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        4.4,
+        9.4
+       ],
+       "d": [
+        1.2,
+        3.6
+       ],
+       "y": [
+        -0.3,
+        2.55
+       ],
+       "mat": "brick",
+       "walk": true,
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        4.4,
+        9.4
+       ],
+       "d": [
+        3.3,
+        3.6
+       ],
+       "y": [
+        2.55,
+        3.45
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        5.8,
+        7.0
+       ],
+       "y": [
+        0,
+        2.05
+       ],
+       "d": 0.12,
+       "glass": "door",
+       "frame": "metal",
+       "divisions": 1
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        5.6,
+        7.2
+       ],
+       "d": [
+        0.12,
+        0.9
+       ],
+       "y": [
+        2.1,
+        2.18
+       ],
+       "mat": "metal"
+      },
+      {
+       "kind": "stairs",
+       "edge": 7,
+       "axis": "s",
+       "run": [
+        15.8,
+        9.4
+       ],
+       "across": [
+        0.15,
+        3.3
+       ],
+       "top": 2.55,
+       "steps": 16,
+       "mat": "stone"
+      },
+      {
+       "kind": "beam",
+       "edge": 7,
+       "from": [
+        15.8,
+        3.45,
+        {
+         "ground": 0.5
+        }
+       ],
+       "to": [
+        9.4,
+        3.45,
+        2.95
+       ],
+       "w": 0.3,
+       "h": 1.0,
+       "mat": "brick"
+      },
+      {
+       "kind": "rail",
+       "edge": 7,
+       "points": [
+        [
+         15.8,
+         3.45,
+         "ground"
+        ],
+        [
+         9.4,
+         3.45,
+         2.55
+        ]
+       ],
+       "mat": "brick",
+       "heights": [
+        0.95
+       ],
+       "post": 3.3,
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        10.0,
+        18.0
+       ],
+       "d": [
+        5.0,
+        5.3
+       ],
+       "y": [
+        -0.3,
+        0.85
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        10.0,
+        18.0
+       ],
+       "d": [
+        8.2,
+        8.5
+       ],
+       "y": [
+        -0.3,
+        0.85
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        10.0,
+        10.3
+       ],
+       "d": [
+        5.0,
+        8.5
+       ],
+       "y": [
+        -0.3,
+        0.85
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        17.7,
+        18.0
+       ],
+       "d": [
+        5.0,
+        8.5
+       ],
+       "y": [
+        -0.3,
+        0.85
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        9.5,
+        10.3
+       ],
+       "d": [
+        8.55,
+        9.0
+       ],
+       "y": [
+        -0.3,
+        2.6
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        9.4,
+        10.4
+       ],
+       "d": [
+        8.5,
+        9.05
+       ],
+       "y": [
+        2.6,
+        2.7
+       ],
+       "mat": "trim"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        -3.5,
+        0.3
+       ],
+       "d": [
+        3.7,
+        6.6
+       ],
+       "y": [
+        -0.3,
+        0.45
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        -3.3,
+        0.1
+       ],
+       "d": [
+        3.9,
+        6.4
+       ],
+       "y": [
+        0.45,
+        0.47
+       ],
+       "mat": "grass"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "owner-panoramas-2026-12-09",
+     "expansion-panorama-2025"
+    ],
+    "note": "Owner: the street entrance and the south stair platform look like this in every era (owner panoramas 2024/2025; reference crops 2020/2024/2025). Brick lower storeys, arched first-floor windows, canopy on stone piers, terrace and the south stair tower/landing/flight are interpreted volumes; sizes and positions estimated from views."
+   }
+  }
+ }
+}

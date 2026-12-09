@@ -192,3 +192,72 @@ def apply_forest_2005(data, root):
                                         note='Owner statement: more woodland in 2005 than now; the 2025 OSM woodland outline is carried back, keeping dated 2005 clearings. Exact 2005 edges unverified.')]))
     data['land'] += added
     return len(added)
+
+
+def apply_forest_1985_sites(data, root, cell=8.0, buffer=30.0, near_road=70.0):
+    """Owner statement 2026-12-09: in 1985 the sites of later houses along
+    Октябрьский проспект were still forest. Every building on the avenue (by
+    address, or within `near_road` m of its centre line) that is absent in 1985
+    but stands later gets 1985 woodland over its site and yard (`buffer` m),
+    except where something already stood or ran in 1985: 1985 buildings (12 m),
+    1985 roads (half width + 5 m) and paths (2.5 m). Existing 1985 woodland is
+    not duplicated. Cells are merged into row strips; edges are approximate."""
+    import math
+    from chronology import stage_at
+    def seg(p, a, b):
+        dx, dz = b[0]-a[0], b[1]-a[1]; t = max(0, min(1, ((p[0]-a[0])*dx+(p[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
+        return math.hypot(p[0]-a[0]-dx*t, p[1]-a[1]-dz*t)
+    def inside(p, poly):
+        r = False
+        for i in range(len(poly)):
+            a, c = poly[i], poly[i-1]
+            if (a[1] > p[1]) != (c[1] > p[1]) and p[0] < (c[0]-a[0])*(p[1]-a[1])/(c[1]-a[1])+a[0]:
+                r = not r
+        return r
+    def dist_poly(p, poly):
+        return 0 if inside(p, poly) else min(seg(p, poly[i-1], poly[i]) for i in range(len(poly)))
+    avenue = [r['points'] for r in data['roads'] if r.get('name') == 'Октябрьский проспект']
+    on_avenue = lambda c: any(seg(c, a, b) < near_road for line in avenue for a, b in zip(line, line[1:]))
+    sites, old = [], []
+    for b in data['buildings']:
+        fp = b['footprint']; c = (sum(p[0] for p in fp)/len(fp), sum(p[1] for p in fp)/len(fp))
+        if stage_at(b, 1985) != 'absent':
+            old.append(fp); continue
+        if b['id'].startswith('reference-') or all(stage_at(b, y) == 'absent' for y in (2005, 2025)):
+            continue
+        if 'Октябрьский проспект' in b.get('address', '') or on_avenue(c):
+            sites.append(fp)
+    if not sites:
+        return 0
+    routes = []
+    for r in data['roads']+data['environment']['paths']:
+        for p in r.get('periods') or []:
+            if p['year'] == 1985:
+                routes.append((r['width']/2+(5 if r in data['roads'] else 2.5), p.get('points') or r['points']))
+    wood85 = [l for l in data['land'] if l['kind'] in ('wood', 'forest') and any(p['year'] == 1985 for p in l.get('periods') or [])]
+    xs = [p[0] for fp in sites for p in fp]; zs = [p[1] for fp in sites for p in fp]
+    x0, x1, z0, z1 = min(xs)-buffer, max(xs)+buffer, min(zs)-buffer, max(zs)+buffer
+    def bbox(fp):
+        return (min(p[0] for p in fp), min(p[1] for p in fp), max(p[0] for p in fp), max(p[1] for p in fp))
+    site_boxes = [(bbox(fp), fp) for fp in sites]; old_boxes = [(bbox(fp), fp) for fp in old]
+    near = lambda boxes, p, r: [fp for (a, b2, c, d), fp in boxes if a-r <= p[0] <= c+r and b2-r <= p[1] <= d+r]
+    strips = []
+    for k in range(int((z1-z0)/cell)+1):
+        z = z0+(k+.5)*cell; run = None
+        for j in range(int((x1-x0)/cell)+2):
+            x = x0+(j+.5)*cell; p = (x, z)
+            ok = (any(dist_poly(p, fp) < buffer for fp in near(site_boxes, p, buffer))
+                  and not any(dist_poly(p, fp) < 12 for fp in near(old_boxes, p, 12))
+                  and not any(seg(p, a, b) < w for w, line in routes for a, b in zip(line, line[1:]) if abs(a[0]-x) < 400 and abs(a[1]-z) < 400)
+                  and not any(inside(p, l['points']) and not any(inside(p, h) for h in l.get('holes') or []) for l in wood85))
+            if ok and run is None:
+                run = x-cell/2
+            if not ok and run is not None:
+                strips.append((run, x-cell/2, z-cell/2, z+cell/2)); run = None
+        if run is not None:
+            strips.append((run, x1+cell, z-cell/2, z+cell/2))
+    for i, (a, b, c, d) in enumerate(strips):
+        data['land'].append(dict(id=f'forest-1985-oktyabrsky-{i}', kind='wood', points=[[round(a, 1), round(c, 1)], [round(b, 1), round(c, 1)], [round(b, 1), round(d, 1)], [round(a, 1), round(d, 1)]],
+                                 periods=[dict(year=1985, confidence='inferred', evidence=['owner-forest-1985-oktyabrsky'],
+                                               note='Owner statement: the site of a later house on Октябрьский проспект was still forest in 1985. Extent = 30 m around the later footprints minus 1985 buildings and routes; edges approximate.')]))
+    return len(strips)

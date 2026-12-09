@@ -1962,5 +1962,23 @@
     "date": "2026-12-09",
     "status": "Applied by scripts/generators/school_fences.py (OSM territory/fence lines, else a 10 m estimated yard)",
     "license": "Project-authored"
+  },
+  {
+    "id": "owner-panoramas-2026-12-09",
+    "title": "Owner-supplied Yandex panorama screenshots (2024/2025): square by Сиреневый бульвар 1/1с1/2, the passage in Сиреневый 1, Центральная 28 street entrance and south stair",
+    "url": "",
+    "kind": "owner testimony / panorama references",
+    "date": "2026-12-09",
+    "status": "Applied by scripts/generators/central_square.py; reference crops 2020/2024/2025 checked locally, not redistributed",
+    "license": "Reference facts only; no source imagery redistributed"
+  },
+  {
+    "id": "owner-forest-1985-oktyabrsky",
+    "title": "Owner statement: in 1985 the sites of later houses along Октябрьский проспект were still forest",
+    "url": "",
+    "kind": "owner testimony",
+    "date": "2026-12-09",
+    "status": "Applied by scripts/generators/network_backfill.py (apply_forest_1985_sites)",
+    "license": "Project-authored"
   }
 ]

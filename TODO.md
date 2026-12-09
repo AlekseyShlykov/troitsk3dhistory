@@ -1,14 +1,27 @@
 # Work queue
 
+## Square, Сиреневый 1 passage, Центральная 28 entrances, 1985 Октябрьский forest, lawn holes — 2026-12-09
+
+- [x] 2025 square by Сиреневый 1/1с1/2 from the owner's panoramas: stepped fountain (jet pool + 4 stone-capped brick tiers with water channels), three long brick benches, four twin/stacked globe lamps, plain blue banner on the round-window arch bridge (no lettering).
+- [x] Through-passage in Сиреневый 1 (street by Центральная 28 → square): open walls/civic windows on finished facades, tunnel, split collider; 6 steps, landing, brick kiosk platform with teal rails (all eras), side ramp (2025). Passage floor slopes 0.9 m to the square.
+- [x] Центральная 28 in every present era: brick lower two storeys on the street/south faces, arched first-floor windows (loggias start at floor 2 on the street side), canopy on stone piers, raised terrace with parapet and steps, south brick stair tower/landing/16-step flight, brick enclosures, double pier and raised bed.
+- [x] 1985 woodland over the sites of later houses on Октябрьский проспект (owner statement; 30 m around later footprints minus 1985 buildings/routes; 220 strips).
+- [x] White lawn wedges were holes to the sky under seams between grass bands of different height: grass layers now get sealed rims 3 cm below the DEM; folded (non-convex) bands are split into triangles before masking (same fix as the concurrent session's uncommitted work). Browser ray scan over all eras.
+- [x] README: how to contribute (photos, map suggestions, radio music) and rules for reusing the map; consent notes in the photo form and editor.
+- [ ] Owner check of the interpreted volumes (stair tower size, canopy position, passage width, fountain tiers) against the site; send screenshots/corrections.
+- [ ] Banner text, exact lamp count and bench positions are not reproduced/measured.
+
 ## Kaluzhskoe shosse, PO-2 fences, road paint, photo server — 2026-12-09
 
 - [x] Extend the scope to Kaluzhskoe shosse (OSM 2025 strip: IFVD, IZMIRAN main, filling stations, Pushkovykh 2A/4); panorama storeys and 2005 presence for 33 new outlines; 2005 paths/kerbs extended.
 - [x] Original PO-2 fence (style `po2`) around IZMIRAN, IZMIRAN CKIT, ISAN, IFVD and the boiler house with gates at entering routes.
 - [x] Road paint from 120 (2025) + 59 (2010/2012) forward panorama crops and 39 OSM crossings; 1985 keeps only the legacy Solnechnaya dashes.
 - [x] Railway project troitsk3dhistory-api / comments-api (europe-west4, volume /data, origins buildtounderstand.dev + alekseyshlykov.github.io); health OK.
-- [ ] Owner decision: set GitHub variables COMMENTS_API_URL/PHOTOS_API_URL and republish Pages; migrate .local/comments.sqlite to the server?
+- [x] GitHub variables COMMENTS_API_URL/PHOTOS_API_URL set by the owner; Pages republished; map suggestions and photo compression live.
+- [ ] Migrate .local/comments.sqlite to the server?
 - [ ] Extend the FABDEM crop to x≈1820, z≈1320 after the concurrent terrain work lands (strip east of x=1100 is clamped).
-- [ ] Import the CC BY "Fence PO-2" (Pryp) GLB once the owner downloads it; decide whether institute buildings (founded before 1985) show in 1985.
+- [x] Import the CC BY "Fence PO-2" (Pryp) GLB (owner downloaded it; per-cell thin instances).
+- [ ] Decide whether institute buildings (founded before 1985) show in 1985.
 
 ## 1985/2005 paths, kerbs, 2005 woodland, debug map, hedges — 2026-12-08
 

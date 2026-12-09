@@ -6,6 +6,16 @@ const area=(p:Point[])=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[
 const bounds=(p:Point[])=>[Math.min(...p.map(p=>p[0])),Math.min(...p.map(p=>p[1])),Math.max(...p.map(p=>p[0])),Math.max(...p.map(p=>p[1]))];
 const ring=(q:GroundStrip):Point[]=>q.points[2][0]===q.points[3][0]&&q.points[2][1]===q.points[3][1]?q.points.slice(0,3):[q.points[0],q.points[1],q.points[3],q.points[2]];
 const overlaps=(a:number[],b:number[])=>Math.min(a[2],b[2])-Math.max(a[0],b[0])>EPS&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>EPS;
+/** Offset bands at tight bends can fold. Their rendered shape is the union
+ * of the original two triangles; a convex mask must use that same union. */
+function convex(q:GroundStrip){
+ const p=ring(q);let sign=0;
+ for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length],v=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(v)<=EPS)continue;if(sign&&sign*v<0)return false;sign=Math.sign(v);}
+ return true;
+}
+function triangles(q:GroundStrip):GroundStrip[]{
+ return [[0,2,1],[1,2,3]].map(ids=>{const points=[...ids,ids[2]].map(i=>q.points[i]);return {...q,points,heights:[...ids,ids[2]].map(i=>q.heights[i]),bounds:bounds(points)};}).filter(q=>Math.abs(area(q.points.slice(0,3)))>EPS);
+}
 /** Bounding boxes of parallel diagonal strips overlap even when their polygons
  * do not. Reject those pairs before subtraction creates needless fragments. */
 function intersects(a:Point[],b:Point[]){
@@ -59,14 +69,15 @@ export function splitSurfaceAtLine(q:GroundStrip,a:Point,b:Point):GroundStrip[]{
 }
 /** Broad phase is shared by road overlap resolution and terrain grass holes. */
 export class SurfaceMask {
- private cell=12;private buckets=new Map<string,{p:Point[];b:number[]}[]>();
- add(q:GroundStrip){const p=ring(q),b=q.bounds,item={p,b};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
+ private cell=12;private buckets=new Map<string,{p:Point[];b:number[];priority:number}[]>();
+ add(q:GroundStrip,priority=Infinity){if(!convex(q)){for(const tri of triangles(q))this.add(tri,priority);return;}const p=ring(q),b=q.bounds,item={p,b,priority};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
  private each(b:number[],fn:(key:string)=>void){for(let x=Math.floor(b[0]/this.cell);x<=Math.floor(b[2]/this.cell);x++)for(let z=Math.floor(b[1]/this.cell);z<=Math.floor(b[3]/this.cell);z++)fn(x+':'+z);}
- cut(q:GroundStrip):GroundStrip[]{
+ cut(q:GroundStrip,abovePriority=-Infinity):GroundStrip[]{
+  if(!convex(q))return triangles(q).flatMap(tri=>this.cut(tri,abovePriority));
   const original=ring(q),seen=new Set<object>();let pieces=[{p:original,b:q.bounds}],changed=false;
   this.each(q.bounds,key=>{for(const mask of this.buckets.get(key)??[]){
    if(!pieces.length)return;
-   if(seen.has(mask)||!overlaps(q.bounds,mask.b))continue;seen.add(mask);
+   if(mask.priority<=abovePriority||seen.has(mask)||!overlaps(q.bounds,mask.b))continue;seen.add(mask);
    pieces=pieces.flatMap(piece=>{
     if(!overlaps(piece.b,mask.b)||!intersects(piece.p,mask.p))return [piece];
     changed=true;return subtractSurface(piece.p,mask.p).map(p=>({p,b:bounds(p)}));

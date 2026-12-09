@@ -8,6 +8,7 @@ import type { Plugin } from 'vite';
 export const optimizedDependencies = [
   '@babylonjs/core/Animations/animationGroup',
   '@babylonjs/core/Cameras/freeCamera',
+  '@babylonjs/core/Culling/ray.core',
   '@babylonjs/core/Engines/engine',
   '@babylonjs/core/Instrumentation/sceneInstrumentation',
   '@babylonjs/core/Lights/Shadows/shadowGenerator',

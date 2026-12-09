@@ -39,10 +39,18 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
     if(finish){
       const surface=finishMaterial(finish.finish,finish.color),brick=finish.brickBase?finishMaterial('brick',finish.baseColor??'#b36d48'):undefined;
       const groups=finishGroups;
-      const face=(material:StandardMaterial,y0:number,y1:number)=>{
+      // A through-passage leaves the finished wall open below its ceiling.
+      const cut=passageCut(b,i),passageTop=passageOf(b)?.height??0;
+      const quad=(material:StandardMaterial,y0:number,y1:number,t0:number,t1:number)=>{
         if(!groups.has(material))groups.set(material,{p:[],i:[],uv:[]});const g=groups.get(material)!,start=g.p.length/3;
-        g.p.push(a[0],base+y0,a[1],p[0],base+y0,p[1],p[0],base+y1,p[1],a[0],base+y1,a[1]);g.i.push(start,start+2,start+1,start,start+3,start+2);
-        g.uv.push(0,y0/2.7,len/2.7,y0/2.7,len/2.7,y1/2.7,0,y1/2.7);
+        const q0=[a[0]+(p[0]-a[0])*t0,a[1]+(p[1]-a[1])*t0],q1=[a[0]+(p[0]-a[0])*t1,a[1]+(p[1]-a[1])*t1];
+        g.p.push(q0[0],base+y0,q0[1],q1[0],base+y0,q1[1],q1[0],base+y1,q1[1],q0[0],base+y1,q0[1]);g.i.push(start,start+2,start+1,start,start+3,start+2);
+        g.uv.push(t0*len/2.7,y0/2.7,t1*len/2.7,y0/2.7,t1*len/2.7,y1/2.7,t0*len/2.7,y1/2.7);
+      };
+      const face=(material:StandardMaterial,y0:number,y1:number)=>{
+        if(!cut||y0>=passageTop){quad(material,y0,y1,0,1);return;}
+        const top=Math.min(y1,passageTop);quad(material,y0,top,0,cut[0]);quad(material,y0,top,cut[1],1);
+        if(y1>passageTop)quad(material,passageTop,y1,0,1);
       };
       if(brick&&finish.brickLower){face(finishMaterial('brick','#c98559'),bottom-base,finish.brickLower);face(brick,finish.brickLower,finish.brickBase!);face(surface,finish.brickBase!,height);}
       else if(brick){face(brick,bottom-base,finish.brickBase!);face(surface,finish.brickBase!,height);}else face(surface,bottom-base,height);
@@ -95,7 +103,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
 }
 
 export function details(scene:Scene,b:Building,base:number,height:number,batches:Batches,mats:Record<string,StandardMaterial>,year:Year,meshes:Mesh[],adaptedShell=false) {
-  if(b.civic){civicDetails(scene,b,base,height,year,batches,mats,meshes);for(const entry of b.entrances?.value??[])if(year>=b.civic.value.from)renderEntrance(scene,b,entry,year,batches,mats);return;}
+  if(b.civic){civicDetails(scene,b,base,height,year,batches,mats,meshes);renderPassage(b,base,batches,mats);for(const entry of b.entrances?.value??[])if(year>=b.civic.value.from)renderEntrance(scene,b,entry,year,batches,mats);return;}
   if(b.lowRise){lowRiseDetails(scene,b,base,height,batches,mats,meshes,year);return;}
   if(b.background||b.kind==='church'||b.floors.value<2)return;
   const random=seeded(hash(b.id)),points=b.footprint,c=center(points);

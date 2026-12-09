@@ -14,7 +14,7 @@ from panel_houses import apply_panel_houses
 from historical_access import apply_historical_access
 from era_2005_paths import apply_era_2005_paths
 from street_ground import apply_street_ground
-from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_forest_2005
+from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_forest_2005, apply_forest_1985_sites
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -163,7 +163,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())
@@ -346,6 +346,7 @@ def main():
     apply_extension_kerbs(data, ROOT)
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
+    print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)
     # Roadside hedges: OSM barrier=hedge (current extracts) plus the 2025 panorama review.
     hedges=[]

@@ -40,7 +40,7 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   // Full-width loggia bands divided into observed bays by white partition fins.
   for(const edge of spec.loggias?.edges??[]){
     const f=edgeFrame(points,edge,base),bays=spec.loggias!.bays,bay=f.length/bays,front=.62;
-    for(let floor=1;floor<b.floors.value;floor++){
+    for(let floor=spec.loggias!.edgeFromFloor?.[String(edge)]??1;floor<b.floors.value;floor++){
       const y=levels[floor],h=levels[floor+1]-levels[floor];
       add('tower-loggia-slabs',m.trim,f.at(f.length/2,y+.06,front/2+.02),new Vector3(f.length+.05,.14,front+.04),f.yaw);
       add('tower-loggia-parapets',cladding,f.at(f.length/2,y+.6,front),new Vector3(f.length-.1,.92,.06),f.yaw);
