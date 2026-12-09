@@ -84,7 +84,7 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const production=process.env.NODE_ENV==='production',origins=process.env.COMMENTS_ALLOWED_ORIGINS?.split(',').map(s=>s.trim()).filter(Boolean);
   if(production&&!origins?.length)throw new Error('Set COMMENTS_ALLOWED_ORIGINS to the website origin before starting production.');
-  const server=createCommentsServer({database:process.env.COMMENTS_DB_PATH,origins,trustProxy:process.env.COMMENTS_TRUST_PROXY==='1',mapSuggestionsKey:process.env.MAP_SUGGESTIONS_KEY});
+  const server=createCommentsServer({database:process.env.COMMENTS_DB_PATH,origins,trustProxy:process.env.COMMENTS_TRUST_PROXY==='1',mapSuggestionsKey:process.env.MAP_SUGGESTIONS_KEY,photoQuotaBytes:Number(process.env.PHOTO_QUOTA_BYTES)||undefined});
   const port=Number(process.env.COMMENTS_PORT??process.env.PORT??8787);
   server.listen(port,production?'0.0.0.0':'127.0.0.1',()=>console.log(`Comments API listening on ${port}`));
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>process.exit(0)));
