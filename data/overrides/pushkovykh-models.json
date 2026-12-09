@@ -775,6 +775,22 @@
     "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
    }
   },
+  "osm-way-48491567": {
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
   "osm-way-83914102": {
    "facade": {
     "value": "brick",
@@ -2069,6 +2085,22 @@
     "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
    }
   },
+  "osm-way-144287596": {
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
   "osm-way-144287601": {
    "floors": {
     "value": 2,
@@ -2911,6 +2943,38 @@
     2025
    ]
   },
+  "osm-way-602891295": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 1705 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
   "osm-way-693746228": {
    "floors": {
     "value": 1,
@@ -3056,6 +3120,1048 @@
     ],
     "note": "Shared October4 tower generator reused for a grey panel tower of 1989-93; loggia faces = long outline edges, bays inferred."
    }
+  },
+  "osm-way-44104600": {
+   "floors": {
+    "value": 6,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: very tall IFVD press hall, about six storeys high"
+   },
+   "height": {
+    "value": 21.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-47450230": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: two-storey yellow IFVD hall behind trees"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-47463163": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey fast-food restaurant"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-47463165": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey service building behind a PO-2 fence"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-144331945": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey filling-station shop"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-145210738": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: two-storey yellow IFVD hall"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639043": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 139 m2 outline"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639044": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 466 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639045": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 517 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639046": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 624 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639050": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: low building behind the IZMIRAN fence"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639052": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 819 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639053": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey IZMIRAN gatehouse with green roof"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639055": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 37 m2 outline"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639056": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey IZMIRAN gatehouse"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639059": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 290 m2 outline"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639060": {
+   "floors": {
+    "value": 3,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: three-storey brick IZMIRAN building behind trees (2010)"
+   },
+   "height": {
+    "value": 10.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639063": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 477 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639064": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: low buildings behind a PO-2 fence (2010)"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214639065": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 454 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214641253": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 562 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-214641261": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 769 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-269193517": {
+   "floors": {
+    "value": 3,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: three-storey yellow brick IFVD block"
+   },
+   "height": {
+    "value": 10.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-269195631": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 2096 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-400677176": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: filling-station canopy"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-503252563": {
+   "floors": {
+    "value": 3,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: two storeys plus attic, townhouse with green roof (2012)"
+   },
+   "height": {
+    "value": 10.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-602891299": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: grey IFVD industrial hall"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-602891302": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: grey IFVD industrial hall"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-602891303": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: grey IFVD industrial hall"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-602891305": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: grey IFVD industrial hall (2010)"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-1067985353": {
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: facade hidden by trees in every view; storeys estimated from the 1915 m2 outline"
+   },
+   "height": {
+    "value": 7.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   }
+  },
+  "osm-way-1282735600": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey gate pavilion"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pushkovykh-panorama-audit-2026"
+     ],
+     "note": "Visible in the 2010/2012 Yandex panorama (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
+  },
+  "osm-way-1283128890": {
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "2026-12-08 panorama audit: single-storey IZMIRAN gatehouse"
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pushkovykh-panorama-audit-2026"
+    ],
+    "note": "Derived from the audited storey count; metric height estimated."
+   },
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "owner-2005-low-rise-2026"
+     ],
+     "note": "Owner rule: low buildings of the 2025 map also stood in 2005; no 2010/2012 view contradicts it."
+    }
+   ],
+   "observedPeriods": [
+    2005,
+    2025
+   ]
   }
  }
 }

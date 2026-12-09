@@ -26,6 +26,30 @@ export function fenceColliders(f:Fence){return fenceRuns(f).map((r,i)=>{
  const dx=r.b[0]-r.a[0],dz=r.b[1]-r.a[1],len=Math.hypot(dx,dz),nx=-dz/len*.055,nz=dx/len*.055,base=Math.min(terrainHeight(...r.a),terrainHeight(...r.b));
  return {id:f.id+'-'+i,polygon:[[r.a[0]+nx,r.a[1]+nz],[r.b[0]+nx,r.b[1]+nz],[r.b[0]-nx,r.b[1]-nz],[r.a[0]-nx,r.a[1]-nz]] as Point[],bottom:base,top:Math.max(terrainHeight(...r.a),terrainHeight(...r.b))+f.height};
 });}
+
+/** Original texture of the standard Soviet PO-2 fence panel: a framed slab
+ * with a 5x4 grid of truncated pyramids, shaded for an upper-left light. */
+const po2Cache=new Map<Scene,StandardMaterial>();
+function po2Material(scene:Scene,color:string){
+ const key=scene.uid+color;const hit=po2Cache.get(scene);if(hit&&scene.materials.includes(hit))return hit;
+ const m=material(scene,'fence-po2-'+key,'#ffffff'),tex=new DynamicTexture('fence-po2-relief',{width:512,height:256},scene,true),c=tex.getContext() as CanvasRenderingContext2D;
+ c.fillStyle=color;c.fillRect(0,0,512,256);
+ const frame=14,cols=5,rows=4,w=(512-2*frame)/cols,h=(256-2*frame-18)/rows;
+ c.fillStyle='rgba(255,255,255,.10)';c.fillRect(0,0,512,frame);c.fillStyle='rgba(0,0,0,.10)';c.fillRect(0,256-frame-18,512,frame+18);
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+  const x=frame+i*w,y=frame+j*h,ix=w*.22,iy=h*.22;
+  const quad=(pts:number[][],fill:string)=>{c.beginPath();pts.forEach(([px,py],k)=>k?c.lineTo(px,py):c.moveTo(px,py));c.closePath();c.fillStyle=fill;c.fill();};
+  quad([[x,y],[x+w,y],[x+w-ix,y+iy],[x+ix,y+iy]],'rgba(255,255,255,.28)');
+  quad([[x,y],[x+ix,y+iy],[x+ix,y+h-iy],[x,y+h]],'rgba(255,255,255,.12)');
+  quad([[x+w,y],[x+w,y+h],[x+w-ix,y+h-iy],[x+w-ix,y+iy]],'rgba(0,0,0,.14)');
+  quad([[x,y+h],[x+ix,y+h-iy],[x+w-ix,y+h-iy],[x+w,y+h]],'rgba(0,0,0,.24)');
+  c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1.5;c.strokeRect(x,y,w,h);
+ }
+ // Weathering: deterministic stains along the base and joints.
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let k=0;k<70;k++){c.fillStyle=`rgba(90,80,60,${.05+rnd()*.08})`;const x=rnd()*512,y=180+rnd()*76;c.beginPath();c.ellipse(x,y,4+rnd()*14,2+rnd()*8,0,0,Math.PI*2);c.fill();}
+ tex.update(false);m.diffuseTexture=tex;po2Cache.set(scene,m);return m;
+}
 export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:CollisionWorld,meshes:Mesh[]){
  const mats=new Map<string,StandardMaterial>();
  const get=(f:Fence)=>{const key=f.style+f.color;if(!mats.has(key)){
@@ -47,6 +71,11 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Coll
    if(f.style==='picket'){
     for(let s=.1;s<len;s+=.16)batch.add('fence-pickets-'+f.color,'box',paint,at(s,f.height/2),new Vector3(.022,f.height-.12,.025),yaw);
     for(let i=0;i<count;i++)for(const h of [.22,f.height-.15]){const p=at(i/count*len,h),q=at((i+1)/count*len,h),v=q.subtract(p);batch.add('fence-rails-'+f.color,'box',paint,p.add(q).scale(.5),new Vector3(v.length(),.045,.045),yaw,Math.atan2(v.y,Math.hypot(v.x,v.z)));}
+   }else if(f.style==='po2'){
+    // PO-2: ~4 m panels between square concrete posts, panel bottom on the ground.
+    const panels=Math.max(1,Math.round(len/4)),po2=po2Material(scene,f.color);
+    for(let i=0;i<panels;i++)batch.add('fence-po2-panels','box',po2,at((i+.5)/panels*len,f.height/2+.05),new Vector3(len/panels-.06,f.height,.14),yaw);
+    for(let i=0;i<=panels;i++)batch.add('fence-po2-posts','box',paint,at(i/panels*len,(f.height+.25)/2),new Vector3(.24,f.height+.25,.24),yaw);
    }else if(f.style==='solid-metal'||f.style==='concrete'){
     for(let i=0;i<count;i++)batch.add('fence-solid-'+f.color,'box',paint,at((i+.5)/count*len,f.height/2),new Vector3(len/count,f.height,.08),yaw);
    }else{

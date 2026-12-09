@@ -1,0 +1,373 @@
+{
+ "note": "PO-2 fences around institute territories and the boiler house (scripts/generators/institute_fences.py).",
+ "fences": [
+  {
+   "id": "po2-fence-138973018",
+   "points": [
+    [
+     393.645,
+     679.394
+    ],
+    [
+     513.943,
+     577.08
+    ],
+    [
+     497.41,
+     556.943
+    ],
+    [
+     397.21,
+     439.968
+    ],
+    [
+     314.704,
+     474.755
+    ],
+    [
+     374.853,
+     630.113
+    ],
+    [
+     393.645,
+     679.394
+    ]
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#c9c8bf",
+   "from": 1985,
+   "to": 2025,
+   "gaps": [],
+   "confidence": "inferred",
+   "evidence": [
+    "owner-po2-fences-2026",
+    "osm-versions-2025"
+   ],
+   "note": "Standard PO-2 concrete fence around ИЗМИРАН · Центр космических информационных технологий (owner statement); follows the OSM territory outline, gates where mapped routes cross. Gate widths and presence in each era inferred."
+  },
+  {
+   "id": "po2-fence-161888583",
+   "points": [
+    [
+     374.91,
+     -317.995
+    ],
+    [
+     371.029,
+     -315.88
+    ],
+    [
+     359.507,
+     -309.869
+    ],
+    [
+     355.954,
+     -318.496
+    ],
+    [
+     352.06,
+     -323.238
+    ],
+    [
+     321.765,
+     -336.274
+    ],
+    [
+     294.688,
+     -346.426
+    ],
+    [
+     284.472,
+     -350.3
+    ],
+    [
+     271.327,
+     -366.397
+    ],
+    [
+     252.352,
+     -402.264
+    ],
+    [
+     246.762,
+     -415.088
+    ],
+    [
+     288.308,
+     -436.228
+    ],
+    [
+     267.762,
+     -492.277
+    ],
+    [
+     385.107,
+     -535.124
+    ],
+    [
+     400.977,
+     -540.924
+    ],
+    [
+     425.348,
+     -469.824
+    ],
+    [
+     460.723,
+     -368.935
+    ],
+    [
+     369.155,
+     -327.469
+    ],
+    [
+     374.91,
+     -317.995
+    ]
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#c9c8bf",
+   "from": 1985,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 1,
+     "start": 0,
+     "end": 3.2
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "owner-po2-fences-2026",
+    "osm-versions-2025"
+   ],
+   "note": "Standard PO-2 concrete fence around Институт спектроскопии РАН (owner statement); follows the OSM territory outline, gates where mapped routes cross. Gate widths and presence in each era inferred."
+  },
+  {
+   "id": "po2-fence-45862884",
+   "points": [
+    [
+     767.482,
+     230.576
+    ],
+    [
+     762.137,
+     251.504
+    ],
+    [
+     803.57,
+     303.769
+    ],
+    [
+     838.624,
+     327.346
+    ],
+    [
+     855.567,
+     350.534
+    ],
+    [
+     950.674,
+     480.711
+    ],
+    [
+     922.632,
+     520.229
+    ],
+    [
+     971.037,
+     563.588
+    ],
+    [
+     1121.044,
+     582.724
+    ],
+    [
+     1129.159,
+     575.455
+    ],
+    [
+     1167.734,
+     540.901
+    ],
+    [
+     1171.349,
+     532.92
+    ],
+    [
+     923.37,
+     234.005
+    ],
+    [
+     851.093,
+     158.697
+    ],
+    [
+     767.482,
+     230.576
+    ]
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#c9c8bf",
+   "from": 1985,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 10,
+     "start": 0,
+     "end": 3.48
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "owner-po2-fences-2026",
+    "osm-versions-2025"
+   ],
+   "note": "Standard PO-2 concrete fence around ИФВД РАН (owner statement); follows the OSM territory outline, gates where mapped routes cross. Gate widths and presence in each era inferred."
+  },
+  {
+   "id": "po2-fence-47028373",
+   "points": [
+    [
+     526.034,
+     988.628
+    ],
+    [
+     593.66,
+     934.95
+    ],
+    [
+     605.46,
+     925.577
+    ],
+    [
+     486.399,
+     780.906
+    ],
+    [
+     408.985,
+     847.308
+    ],
+    [
+     526.034,
+     988.628
+    ]
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#c9c8bf",
+   "from": 1985,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 2,
+     "start": 41.15,
+     "end": 47.55
+    },
+    {
+     "segment": 4,
+     "start": 66.22,
+     "end": 72.62
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "owner-po2-fences-2026",
+    "osm-versions-2025"
+   ],
+   "note": "Standard PO-2 concrete fence around Котельная (owner statement); follows the OSM territory outline, gates where mapped routes cross. Gate widths and presence in each era inferred."
+  },
+  {
+   "id": "po2-fence-45855028",
+   "points": [
+    [
+     1432.738,
+     1160.417
+    ],
+    [
+     1573.955,
+     1026.009
+    ],
+    [
+     1367.471,
+     785.159
+    ],
+    [
+     1195.732,
+     930.097
+    ],
+    [
+     1192.451,
+     932.735
+    ],
+    [
+     1115.75,
+     994.384
+    ],
+    [
+     1080.457,
+     951.08
+    ],
+    [
+     986.952,
+     1031.331
+    ],
+    [
+     1075.825,
+     1132.42
+    ],
+    [
+     1096.895,
+     1198.009
+    ],
+    [
+     1153.321,
+     1242.058
+    ],
+    [
+     1275.405,
+     1225.539
+    ],
+    [
+     1406.721,
+     1177.493
+    ],
+    [
+     1432.738,
+     1160.417
+    ]
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#c9c8bf",
+   "from": 1985,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 1,
+     "start": 127.2,
+     "end": 133.6
+    },
+    {
+     "segment": 2,
+     "start": 67.75,
+     "end": 74.15
+    },
+    {
+     "segment": 3,
+     "start": 0,
+     "end": 3.2
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "owner-po2-fences-2026",
+    "osm-versions-2025"
+   ],
+   "note": "Standard PO-2 concrete fence around ИЗМИРАН (owner statement); follows the OSM territory outline, gates where mapped routes cross. Gate widths and presence in each era inferred."
+  }
+ ]
+}

@@ -26,7 +26,7 @@ describe('district expansion and evidence boundaries',()=>{
   expect(scope.isFree([270,760])).toBe(true);expect(scope.isFree([720,370])).toBe(true);
   expect(scope.isFree([885,580])).toBe(true);expect(scope.isFree([890,820])).toBe(true);
   // Pushkovykh extension (2026-12-08): Shkolnaya is inside; the industrial zone east of Central is not.
-  expect(scope.isFree([760,780])).toBe(true);expect(scope.isFree([1250,860])).toBe(false);
+  expect(scope.isFree([760,780])).toBe(true);expect(scope.isFree([1250,860])).toBe(true);expect(scope.isFree([1900,900])).toBe(false); // 2026-12-09: scope reaches Kaluzhskoe shosse
  });
  it('separates dated completion, construction and unobserved historical presence',()=>{
   const get=(id:string)=>data.buildings.find(b=>b.id==='osm-way-'+id)!;

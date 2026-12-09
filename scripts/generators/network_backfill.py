@@ -82,8 +82,11 @@ def _period(route, year):
 
 
 def apply_extension_kerbs(data, root):
-    raw = json.loads((root/'data/raw/osm/pushkovykh-2025.json').read_text())
-    ext = {'osm-way-%d' % e['id'] for e in raw['elements'] if e['type'] == 'way'}
+    ext = set()
+    for name in ('pushkovykh-2025.json', 'kaluzhskoe-2025.json'):
+        f = root/'data/raw/osm'/name
+        if f.exists():
+            ext |= {'osm-way-%d' % e['id'] for e in json.loads(f.read_text())['elements'] if e['type'] == 'way'}
     count = 0
     for r in data['roads']+data['environment']['paths']:
         if r['id'].split('-scope-')[0] not in ext or r['kind'] in ('path', 'steps', 'cycleway', 'track', 'bridleway'):

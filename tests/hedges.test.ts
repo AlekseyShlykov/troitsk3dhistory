@@ -12,9 +12,9 @@ describe('roadside hedges from the 2025 panorama review',()=>{
   for(const x of h){expect(['hedge','shrubs']).toContain(x.kind);expect(x.evidence.length).toBeGreaterThan(0);for(const id of x.evidence)expect(data.evidence.some(e=>e.id===id),id).toBe(true);}
  });
  it('keeps hedges off the carriageways and paths',()=>{
-  const routes=roadsAt(data,2025);
-  for(const x of hedgesAt(data,2025))for(const p of x.points)for(const r of routes){
-   if(Math.abs(r.points[0][0]-p[0])>400&&Math.abs(r.points[0][1]-p[1])>400)continue;
+  const routes=roadsAt(data,2025).map(r=>({r,b:[Math.min(...r.points.map(p=>p[0]))-r.width,Math.min(...r.points.map(p=>p[1]))-r.width,Math.max(...r.points.map(p=>p[0]))+r.width,Math.max(...r.points.map(p=>p[1]))+r.width]}));
+  for(const x of hedgesAt(data,2025))for(const p of x.points)for(const {r,b} of routes){
+   if(p[0]<b[0]-1||p[0]>b[2]+1||p[1]<b[1]-1||p[1]>b[3]+1)continue;
    expect(r.points.slice(1).every((b,i)=>segDist(p,r.points[i],b)>=r.width/2+.4),`${x.id} on ${r.id}`).toBe(true);
   }
  });

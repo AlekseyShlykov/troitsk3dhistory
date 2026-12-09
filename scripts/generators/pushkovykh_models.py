@@ -54,6 +54,27 @@ FLOORS = {
     'osm-way-517920524': (1, 'single-storey garage row behind the fence'),
     'osm-way-1266064041': (1, 'single-storey service building (far view only)'),
     'osm-way-693746228': (1, 'parking-lot booth/sheds'),
+    # Kaluzhskoe strip (2026-12-09 review)
+    'osm-way-44104600': (6, 'very tall IFVD press hall, about six storeys high'),
+    'osm-way-47450230': (2, 'two-storey yellow IFVD hall behind trees'),
+    'osm-way-47463163': (1, 'single-storey fast-food restaurant'),
+    'osm-way-47463165': (1, 'single-storey service building behind a PO-2 fence'),
+    'osm-way-144331945': (1, 'single-storey filling-station shop'),
+    'osm-way-145210738': (2, 'two-storey yellow IFVD hall'),
+    'osm-way-214639050': (1, 'low building behind the IZMIRAN fence'),
+    'osm-way-214639053': (1, 'single-storey IZMIRAN gatehouse with green roof'),
+    'osm-way-214639056': (1, 'single-storey IZMIRAN gatehouse'),
+    'osm-way-214639060': (3, 'three-storey brick IZMIRAN building behind trees (2010)'),
+    'osm-way-214639064': (1, 'low buildings behind a PO-2 fence (2010)'),
+    'osm-way-269193517': (3, 'three-storey yellow brick IFVD block'),
+    'osm-way-400677176': (1, 'filling-station canopy'),
+    'osm-way-503252563': (3, 'two storeys plus attic, townhouse with green roof (2012)'),
+    'osm-way-602891299': (2, 'grey IFVD industrial hall'),
+    'osm-way-602891302': (2, 'grey IFVD industrial hall'),
+    'osm-way-602891303': (2, 'grey IFVD industrial hall'),
+    'osm-way-602891305': (2, 'grey IFVD industrial hall (2010)'),
+    'osm-way-1282735600': (1, 'single-storey gate pavilion'),
+    'osm-way-1283128890': (1, 'single-storey IZMIRAN gatehouse'),
     'osm-way-138114946': (9, 'nine window rows above a brick base (OSM levels=5 contradicted by 2012/2024 views)'),
 }
 # Visible in the 2010/2012 panoramas (owner rule: 2010 stands for 2005).
@@ -62,10 +83,12 @@ SEEN_OLD = {
     'osm-way-138205282', 'osm-way-138205283', 'osm-way-144276675', 'osm-way-144276894', 'osm-way-416332089', 'osm-way-416332090',
     'osm-way-416332091', 'osm-way-416332092', 'osm-way-444002026', 'osm-way-520614845', 'osm-way-520614846', 'osm-way-520811701',
     'osm-way-517920523', 'osm-way-517920524', 'osm-way-138114946',
+    'osm-way-44104600', 'osm-way-47450230', 'osm-way-47463163', 'osm-way-47463165', 'osm-way-144331945', 'osm-way-145210738',
+    'osm-way-214639060', 'osm-way-214639064', 'osm-way-269193517', 'osm-way-400677176', 'osm-way-503252563', 'osm-way-602891305', 'osm-way-1282735600',
 }
 # Not carried back: the glazed sports palace is not low-rise and its opening
 # date is unresolved here.
-NOT_2005 = {'osm-way-144276424'}
+NOT_2005 = {'osm-way-144276424', 'osm-way-1067985353'}  # sports palace; Pushkovykh 2A (open lot behind a PO-2 fence in 2012)
 # Five-storey panel blocks (2025 views): tint per the photographed render.
 LOW_PANEL = {'osm-way-44104635': '#e4d08e', 'osm-way-44104636': '#e4d08e', 'osm-way-44104679': '#e4d08e', 'osm-way-44104689': '#e3dccb'}
 # Grey panel towers of 1989-93 (2010/2024 views): October4 loggia generator.
@@ -187,8 +210,11 @@ def main():
     for k, v in index.items():
         if v.get('2025') and 'point' in v['2025']:
             cameras[k] = v['2025']['point']
-    raw = json.loads((ROOT/'data/raw/osm/pushkovykh-2025.json').read_text())
-    new_ids = {'osm-%s-%d' % (e['type'], e['id']) for e in raw['elements']} | {'osm-way-44104655'}
+    new_ids = {'osm-way-44104655'}
+    for name in ('pushkovykh-2025.json', 'kaluzhskoe-2025.json'):
+        f = ROOT/'data/raw/osm'/name
+        if f.exists():
+            new_ids |= {'osm-%s-%d' % (e['type'], e['id']) for e in json.loads(f.read_text())['elements']}
     out, log = {}, []
     for b in world['buildings']:
         if b['id'] not in new_ids or b['id'] == 'osm-relation-9604729':

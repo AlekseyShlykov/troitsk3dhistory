@@ -107,7 +107,7 @@ describe('dense, dated forests with open path corridors',()=>{
     expect(houses.some(({b,x0,x1,z0,z1})=>x>=x0&&x<=x1&&z>=z0&&z<=z1&&(inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(x-e.position[0],z-e.position[1])<4)))).toBe(false);
    }
   }
-  expect(counts).toEqual({1985:11880,2005:12263,2025:9508});
+  expect(counts).toEqual({1985:11875,2005:13262,2025:10499});
   console.log('Forest trees at default vegetation:',counts);
  },30000);
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

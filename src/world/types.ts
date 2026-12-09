@@ -137,7 +137,7 @@ export interface BusStop {
   id:string;name:string;position:Point;platformPoint:Point;yaw:number;width:number;depth:number;height:number;
   platformWidth:number;platformDepth:number;platformOffset?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string;
 }
-export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
+export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete'|'po2';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
 export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface WorldData {

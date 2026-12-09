@@ -116,7 +116,7 @@ def main():
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
     expansion=CONFIG.get('expansion')
     scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
-    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json']:
+    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json']:
         extension=ROOT/'data/raw/osm'/name
         if expansion and extension.exists():
             extra=json.loads(extension.read_text())['elements']
@@ -124,7 +124,7 @@ def main():
                 # Southern extract supplies fences/paths; new buildings in this
                 # request are limited to the north frontage, not the institute.
                 extra=[e for e in extra if 'building' not in e.get('tags',{}) or not e.get('geometry') or sum(p['lat'] for p in e['geometry'])/len(e['geometry'])>=55.4715]
-            if name=='pushkovykh-2025.json':
+            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json'):
                 # The bbox extract also catches the large eastern forest and the
                 # industrial zone; keep landuse/natural areas whose centre lies in scope.
                 def inside(q,poly):
@@ -280,6 +280,8 @@ def main():
         data['environment']['spaces']=copy.deepcopy(district.get('spaces',[]))
         data['environment']['landmarks']=copy.deepcopy(district.get('landmarks',[]))
         data['environment']['fences']=copy.deepcopy(district.get('fences',[]))
+        po2=ROOT/'data/overrides/institute-fences.json'
+        if po2.exists():data['environment']['fences']+=json.loads(po2.read_text())['fences']
         data['environment']['sports']=copy.deepcopy(district.get('sports',[]))
         for key in ['paths','objects','trees']:
             data['environment'][key].extend(copy.deepcopy(district.get(key,[])))
@@ -327,7 +329,7 @@ def main():
     # Roadside hedges: OSM barrier=hedge (current extracts) plus the 2025 panorama review.
     hedges=[]
     seen=set()
-    for name in ['expansion-current.osm','pushkovykh-current.osm','map.osm']:
+    for name in ['expansion-current.osm','pushkovykh-current.osm','kaluzhskoe-current.osm','map.osm']:
         f=ROOT/'data/raw/osm'/name
         if not f.exists():continue
         tree=ET.parse(f).getroot();nodes={n.attrib['id']:n for n in tree.findall('node')}
