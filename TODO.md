@@ -7,7 +7,7 @@
 - [x] Review73 records/266 reference sectors (2025 and2010 proxies); correct34 extension facades, retain explicit limits for hidden balcony/window counts. Refine the stone play fortress using supplied2025/2012/satellite views; no1985 invention.
 - [x] Preserve main street/broad boulevard surfaces at subordinate junctions; give small porch aprons shared terrain-following rendering/grounding.
 - [x] Extend the same FABDEM tile through the Kaluzhskoe bounds with a buffer; preserve previous source samples; make the collector window follow crop bounds. This completes the DEM-crop task in the preceding checkpoint.
-- [x] Add both owner loading phrases, preserve the archive line, apply attribution/non-harm terms in LICENSE/README/NOTICE and preserve asset licences.219 unit +5 API tests and build pass.
+- [x] Add both owner loading phrases, preserve the archive line and asset licences. By the owner's December10 clarification, restore standard MIT with attribution; keep the no-harm request only as non-binding guidance in README.219 unit +5 API tests and build passed before this documentation-only clarification.
 - [x] Complete final merged-build native Chrome checks:26 passed, no runtime/WebGL/empty-buffer errors; six aerial views with132 ray-grid positions each show no confirmed gaps. Record measured readiness46.23s and27.8/29.7/37.7FPS (2025/2005/1985, medium) with environment/limits in reports/performance.md.17 generated files remain byte-identical after regeneration.
 - [ ] Find unobscured views/measurements before claiming exact all-side balcony/window counts or exact hidden upper access levels; the2010 proxy is unavailable at Сиреневый10, so2005 finishes remain inferred.
 

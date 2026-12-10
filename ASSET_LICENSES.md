@@ -1,10 +1,8 @@
 # Asset licenses
 
-The author's current code uses the custom **Troitsk Non-Harm License 1.0**
-(see LICENSE), requiring attribution and use that does not cause harm to people.
-This restriction applies to that code; the independently licensed assets/data
-below retain their original terms. Earlier references to MIT describe the
-code license at the time those derivatives were prepared.
+The author's code uses the standard **MIT License** (see LICENSE).
+The independently licensed assets/data below retain their original terms;
+the code license does not replace them.
 
 ## PO-2 fence
 
