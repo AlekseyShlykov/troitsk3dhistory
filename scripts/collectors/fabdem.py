@@ -62,10 +62,19 @@ def main():
             info=archive.getinfo(name);print(name,info.compress_size,'compressed bytes',flush=True)
             tile.write_bytes(archive.read(name))
     original=json.loads((ROOT/'data/processed/geography/elevation.json').read_text())
+    crop=json.loads((ROOT/'data/project.json').read_text()).get('elevationCropBoundsMetres')
+    if crop:
+        x0,z0,x1,z1=crop;step=original['step']
+        original={**original,'x0':x0,'z0':z0,'columns':round((x1-x0)/step)+1,'rows':round((z1-z0)/step)+1}
     origin=original['origin'];r=6378137*math.pi/180
     with rasterio.open(tile) as ds:
-        # Small local window; affine sample coordinates refer to pixel centres.
-        win=rasterio.windows.from_bounds(origin['lon']-.025,origin['lat']-.015,origin['lon']+.025,origin['lat']+.015,ds.transform).round_offsets().round_lengths()
+        # Bound the window by the configured crop; the former fixed window
+        # stopped before the Kaluzhskoe extension. Keep two source pixels for
+        # bilinear neighbours and round-off at the crop edges.
+        x0,z0=original['x0'],original['z0'];x1=x0+(original['columns']-1)*original['step'];z1=z0+(original['rows']-1)*original['step'];pad=2/3600
+        lon0=origin['lon']+x0/(r*math.cos(math.radians(origin['lat'])));lon1=origin['lon']+x1/(r*math.cos(math.radians(origin['lat'])))
+        lat0=origin['lat']+z0/r;lat1=origin['lat']+z1/r
+        win=rasterio.windows.from_bounds(lon0-pad,lat0-pad,lon1+pad,lat1+pad,ds.transform).round_offsets().round_lengths()
         a=ds.read(1,window=win);affine=ds.window_transform(win)
         def sample(x,z):
             lon=origin['lon']+x/(r*math.cos(math.radians(origin['lat'])));lat=origin['lat']+z/r
@@ -78,6 +87,7 @@ def main():
             'name':'FABDEM','license':'CC-BY-NC-SA-4.0','verticalDatum':'EGM2008 orthometric metres',
             'acquisition':'Copernicus GLO-30 (2011–2015), published FABDEM V1-2 January 2023; static terrain across all periods',
             'reference':round(sample(0,0),3),'heights':heights,'min':min(heights),'max':max(heights),
+            'cropBoundsMetres':[x0,z0,x1,z1],
             'note':'Forest/building height biases removed by provider; ~30 m original data, not a cadastral ground survey. Crop/resampling by Solnechnaya project. CC BY-NC-SA 4.0; see dataset source and asset register.'}
         (ROOT/'data/processed/geography/elevation-fabdem.json').write_text(json.dumps(result,separators=(',',':')))
         print({k:v for k,v in result.items() if k not in ['heights','note']},flush=True)

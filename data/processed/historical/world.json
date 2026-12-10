@@ -13663,27 +13663,11 @@
               "width": 4.2,
               "count": 2,
               "transom": 0.43
-            },
-            {
-              "edge": 4,
-              "start": 0.04,
-              "end": 0.96,
-              "kind": "windows",
-              "sill": 0.12,
-              "height": 2.85,
-              "width": 4.2,
-              "count": 6,
-              "transom": 0.43
             }
           ],
           "plinths": [
             {
               "edge": 0,
-              "height": 0.65,
-              "color": "#9a715e"
-            },
-            {
-              "edge": 4,
               "height": 0.65,
               "color": "#9a715e"
             }
@@ -13705,6 +13689,1372 @@
           "seven-towers-panoramas-2025"
         ],
         "note": "2025 public Yandex references viewed for this address; see seven-towers-panorama-review.json. Visible details separated from concealed elevations. Bay glazing/accent positions, metric sizes and hidden parts remain inferred; no source pixels used. Modern2025 only."
+      },
+      "siteModel": {
+        "value": {
+          "basis": "sirenevy10-owner-panoramas-2026",
+          "entranceEdges": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "parts": [
+            {
+              "id": "main-landing",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                12.8,
+                18.2
+              ],
+              "d": [
+                0.12,
+                2.1
+              ],
+              "y": [
+                -0.3,
+                1.56
+              ],
+              "mat": "brick",
+              "walk": false
+            },
+            {
+              "id": "main-stair",
+              "kind": "stairs",
+              "edge": 4,
+              "axis": "d",
+              "run": [
+                5.3,
+                2.1
+              ],
+              "across": [
+                12.8,
+                18.2
+              ],
+              "top": 1.6,
+              "steps": 10,
+              "mat": "step"
+            },
+            {
+              "id": "main-door",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                14.4,
+                16.6
+              ],
+              "d": [
+                0.13,
+                0.21
+              ],
+              "y": [
+                1.6,
+                3.8
+              ],
+              "mat": "door"
+            },
+            {
+              "id": "main-clerestory",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                14.4,
+                16.6
+              ],
+              "d": [
+                0.215,
+                0.24
+              ],
+              "y": [
+                3.82,
+                4.04
+              ],
+              "mat": "glass"
+            },
+            {
+              "id": "main-canopy",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                12.6,
+                18.4
+              ],
+              "d": [
+                0.0,
+                5.5
+              ],
+              "y": [
+                4.12,
+                4.35
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "main-soffit",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                12.6,
+                18.4
+              ],
+              "d": [
+                0.0,
+                5.5
+              ],
+              "y": [
+                4.07,
+                4.12
+              ],
+              "mat": "ribs"
+            },
+            {
+              "id": "main-post-12.7",
+              "kind": "column",
+              "edge": 4,
+              "s": 12.7,
+              "d": 5.1,
+              "top": 4.13,
+              "r": 0.055,
+              "mat": "metal"
+            },
+            {
+              "id": "main-stair-rail-12.7",
+              "kind": "rail",
+              "edge": 4,
+              "points": [
+                [
+                  12.7,
+                  5.3,
+                  {
+                    "ground": 0.04
+                  }
+                ],
+                [
+                  12.7,
+                  2.1,
+                  1.6
+                ],
+                [
+                  12.7,
+                  0.4,
+                  1.6
+                ]
+              ],
+              "mat": "metal",
+              "heights": [
+                0.5,
+                0.95
+              ],
+              "post": 1.1,
+              "solid": true
+            },
+            {
+              "id": "main-post-18.3",
+              "kind": "column",
+              "edge": 4,
+              "s": 18.3,
+              "d": 5.1,
+              "top": 4.13,
+              "r": 0.055,
+              "mat": "metal"
+            },
+            {
+              "id": "main-stair-rail-18.3",
+              "kind": "rail",
+              "edge": 4,
+              "points": [
+                [
+                  18.3,
+                  5.3,
+                  {
+                    "ground": 0.04
+                  }
+                ],
+                [
+                  18.3,
+                  2.1,
+                  1.6
+                ],
+                [
+                  18.3,
+                  0.4,
+                  1.6
+                ]
+              ],
+              "mat": "metal",
+              "heights": [
+                0.5,
+                0.95
+              ],
+              "post": 1.1,
+              "solid": true
+            },
+            {
+              "id": "main-middle-rail",
+              "kind": "rail",
+              "edge": 4,
+              "points": [
+                [
+                  15.5,
+                  5.1,
+                  {
+                    "ground": 0.15
+                  }
+                ],
+                [
+                  15.5,
+                  2.2,
+                  1.6
+                ]
+              ],
+              "mat": "metal",
+              "heights": [
+                0.5,
+                0.95
+              ],
+              "post": 1.1,
+              "solid": true
+            },
+            {
+              "id": "basement-outer-landing",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                26.8,
+                30.4
+              ],
+              "d": [
+                4.3,
+                5.5
+              ],
+              "y": [
+                -0.3,
+                0.45
+              ],
+              "mat": "step",
+              "walk": true
+            },
+            {
+              "id": "basement-outer-stairs",
+              "kind": "stairs",
+              "edge": 4,
+              "axis": "d",
+              "run": [
+                6.55,
+                5.5
+              ],
+              "across": [
+                26.8,
+                30.4
+              ],
+              "top": 0.45,
+              "steps": 4,
+              "mat": "step"
+            },
+            {
+              "id": "basement-descent",
+              "kind": "stairs",
+              "edge": 4,
+              "axis": "d",
+              "run": [
+                4.3,
+                1.5
+              ],
+              "across": [
+                27.1,
+                30.1
+              ],
+              "top": -0.8,
+              "steps": 9,
+              "mat": "step",
+              "bottom": 0.45
+            },
+            {
+              "id": "basement-bottom-landing",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                27.1,
+                30.1
+              ],
+              "d": [
+                0.55,
+                1.5
+              ],
+              "y": [
+                -1.2,
+                -0.8
+              ],
+              "mat": "step",
+              "walk": true
+            },
+            {
+              "id": "basement-door",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                27.55,
+                29.65
+              ],
+              "d": [
+                0.12,
+                0.2
+              ],
+              "y": [
+                -0.8,
+                1.4
+              ],
+              "mat": "door"
+            },
+            {
+              "id": "basement-signboard",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                26.8,
+                30.4
+              ],
+              "d": [
+                0.12,
+                0.22
+              ],
+              "y": [
+                1.45,
+                1.9
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "basement-cheek-26.65",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                26.49,
+                26.81
+              ],
+              "d": [
+                0.55,
+                5.65
+              ],
+              "y": [
+                -1.2,
+                0.95
+              ],
+              "mat": "brick",
+              "solid": true
+            },
+            {
+              "id": "basement-cheek-30.55",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                30.39,
+                30.71
+              ],
+              "d": [
+                0.55,
+                5.65
+              ],
+              "y": [
+                -1.2,
+                0.95
+              ],
+              "mat": "brick",
+              "solid": true
+            },
+            {
+              "id": "basement-handhold",
+              "kind": "rail",
+              "edge": 4,
+              "points": [
+                [
+                  27,
+                  4.3,
+                  0.45
+                ],
+                [
+                  27,
+                  1.5,
+                  -0.8
+                ]
+              ],
+              "mat": "metal",
+              "heights": [
+                0.5,
+                0.95
+              ],
+              "post": 1.1,
+              "solid": false
+            },
+            {
+              "id": "south-upper-landing",
+              "kind": "box",
+              "edge": 7,
+              "s": [
+                1.15,
+                4.35
+              ],
+              "d": [
+                0.12,
+                2.35
+              ],
+              "y": [
+                -0.3,
+                1.56
+              ],
+              "mat": "brick",
+              "walk": false
+            },
+            {
+              "id": "south-upper-stairs",
+              "kind": "stairs",
+              "edge": 7,
+              "axis": "d",
+              "run": [
+                6.0,
+                2.35
+              ],
+              "across": [
+                1.15,
+                4.35
+              ],
+              "top": 1.6,
+              "steps": 11,
+              "mat": "step"
+            },
+            {
+              "id": "south-service-door",
+              "kind": "box",
+              "edge": 7,
+              "s": [
+                1.65,
+                3.75
+              ],
+              "d": [
+                0.12,
+                0.22
+              ],
+              "y": [
+                1.6,
+                3.8
+              ],
+              "mat": "door"
+            },
+            {
+              "id": "south-service-canopy",
+              "kind": "box",
+              "edge": 7,
+              "s": [
+                1.1,
+                4.4
+              ],
+              "d": [
+                0.1,
+                2.7
+              ],
+              "y": [
+                3.95,
+                4.15
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "south-stair-rail-1.05",
+              "kind": "rail",
+              "edge": 7,
+              "points": [
+                [
+                  1.05,
+                  6.0,
+                  {
+                    "ground": 0.04
+                  }
+                ],
+                [
+                  1.05,
+                  2.35,
+                  1.6
+                ],
+                [
+                  1.05,
+                  0.3,
+                  1.6
+                ]
+              ],
+              "mat": "metal",
+              "heights": [
+                0.5,
+                0.95
+              ],
+              "post": 1.1,
+              "solid": true
+            },
+            {
+              "id": "south-stair-rail-4.45",
+              "kind": "rail",
+              "edge": 7,
+              "points": [
+                [
+                  4.45,
+                  6.0,
+                  {
+                    "ground": 0.04
+                  }
+                ],
+                [
+                  4.45,
+                  2.35,
+                  1.6
+                ],
+                [
+                  4.45,
+                  0.3,
+                  1.6
+                ]
+              ],
+              "mat": "metal",
+              "heights": [
+                0.5,
+                0.95
+              ],
+              "post": 1.1,
+              "solid": true
+            },
+            {
+              "id": "boulevard-window-band-0.4",
+              "kind": "band",
+              "edge": 4,
+              "s": [
+                0.4,
+                12.5
+              ],
+              "count": 5,
+              "frame": "frame",
+              "pier": {
+                "mat": "siding",
+                "width": 0.12
+              },
+              "tiers": [
+                {
+                  "y": [
+                    0.0,
+                    1.22
+                  ],
+                  "glass": "glass",
+                  "mullions": 2
+                },
+                {
+                  "y": [
+                    1.65,
+                    3.65
+                  ],
+                  "glass": "glass",
+                  "mullions": 3
+                }
+              ],
+              "bands": [
+                {
+                  "y": [
+                    1.23,
+                    1.63
+                  ],
+                  "mat": "siding"
+                },
+                {
+                  "y": [
+                    3.66,
+                    4.6
+                  ],
+                  "mat": "siding"
+                }
+              ]
+            },
+            {
+              "id": "boulevard-window-band-18.5",
+              "kind": "band",
+              "edge": 4,
+              "s": [
+                18.5,
+                26.4
+              ],
+              "count": 3,
+              "frame": "frame",
+              "pier": {
+                "mat": "siding",
+                "width": 0.12
+              },
+              "tiers": [
+                {
+                  "y": [
+                    0.0,
+                    1.22
+                  ],
+                  "glass": "glass",
+                  "mullions": 2
+                },
+                {
+                  "y": [
+                    1.65,
+                    3.65
+                  ],
+                  "glass": "glass",
+                  "mullions": 3
+                }
+              ],
+              "bands": [
+                {
+                  "y": [
+                    1.23,
+                    1.63
+                  ],
+                  "mat": "siding"
+                },
+                {
+                  "y": [
+                    3.66,
+                    4.6
+                  ],
+                  "mat": "siding"
+                }
+              ]
+            },
+            {
+              "id": "main-glass-door-0",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                14.48,
+                15.46
+              ],
+              "d": [
+                0.215,
+                0.24
+              ],
+              "y": [
+                1.78,
+                3.7
+              ],
+              "mat": "doorGlass"
+            },
+            {
+              "id": "main-door-frame-0-14.48",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                14.445,
+                14.515
+              ],
+              "d": [
+                0.24,
+                0.275
+              ],
+              "y": [
+                1.6,
+                3.8
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "main-door-frame-0-15.46",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                15.425,
+                15.495000000000001
+              ],
+              "d": [
+                0.24,
+                0.275
+              ],
+              "y": [
+                1.6,
+                3.8
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "main-door-handle-0",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                15.35,
+                15.38
+              ],
+              "d": [
+                0.29,
+                0.34
+              ],
+              "y": [
+                2.15,
+                2.65
+              ],
+              "mat": "metal"
+            },
+            {
+              "id": "main-glass-door-1",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                15.54,
+                16.52
+              ],
+              "d": [
+                0.215,
+                0.24
+              ],
+              "y": [
+                1.78,
+                3.7
+              ],
+              "mat": "doorGlass"
+            },
+            {
+              "id": "main-door-frame-1-15.54",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                15.504999999999999,
+                15.575
+              ],
+              "d": [
+                0.24,
+                0.275
+              ],
+              "y": [
+                1.6,
+                3.8
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "main-door-frame-1-16.52",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                16.485,
+                16.555
+              ],
+              "d": [
+                0.24,
+                0.275
+              ],
+              "y": [
+                1.6,
+                3.8
+              ],
+              "mat": "siding"
+            },
+            {
+              "id": "main-door-handle-1",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                15.62,
+                15.65
+              ],
+              "d": [
+                0.29,
+                0.34
+              ],
+              "y": [
+                2.15,
+                2.65
+              ],
+              "mat": "metal"
+            },
+            {
+              "id": "main-landing-stone-cap",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                12.8,
+                18.2
+              ],
+              "d": [
+                0.12,
+                2.1
+              ],
+              "y": [
+                1.56,
+                1.6
+              ],
+              "mat": "step",
+              "walk": true
+            },
+            {
+              "id": "south-upper-landing-stone-cap",
+              "kind": "box",
+              "edge": 7,
+              "s": [
+                1.15,
+                4.35
+              ],
+              "d": [
+                0.12,
+                2.35
+              ],
+              "y": [
+                1.56,
+                1.6
+              ],
+              "mat": "step",
+              "walk": true
+            },
+            {
+              "id": "main-brick-cheek-12.6",
+              "kind": "stairs",
+              "edge": 4,
+              "axis": "d",
+              "run": [
+                5.3,
+                2.1
+              ],
+              "across": [
+                12.469999999999999,
+                12.73
+              ],
+              "top": 1.72,
+              "steps": 10,
+              "mat": "brick"
+            },
+            {
+              "id": "main-cheek-cap-12.6",
+              "kind": "beam",
+              "edge": 4,
+              "from": [
+                12.6,
+                5.3,
+                {
+                  "ground": 0.12
+                }
+              ],
+              "to": [
+                12.6,
+                2.1,
+                1.75
+              ],
+              "w": 0.32,
+              "h": 0.06,
+              "mat": "step"
+            },
+            {
+              "id": "main-brick-landing-cheek-12.6",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                12.469999999999999,
+                12.73
+              ],
+              "d": [
+                0.12,
+                2.1
+              ],
+              "y": [
+                -0.3,
+                1.72
+              ],
+              "mat": "brick",
+              "solid": true
+            },
+            {
+              "id": "main-brick-cheek-18.4",
+              "kind": "stairs",
+              "edge": 4,
+              "axis": "d",
+              "run": [
+                5.3,
+                2.1
+              ],
+              "across": [
+                18.27,
+                18.529999999999998
+              ],
+              "top": 1.72,
+              "steps": 10,
+              "mat": "brick"
+            },
+            {
+              "id": "main-cheek-cap-18.4",
+              "kind": "beam",
+              "edge": 4,
+              "from": [
+                18.4,
+                5.3,
+                {
+                  "ground": 0.12
+                }
+              ],
+              "to": [
+                18.4,
+                2.1,
+                1.75
+              ],
+              "w": 0.32,
+              "h": 0.06,
+              "mat": "step"
+            },
+            {
+              "id": "main-brick-landing-cheek-18.4",
+              "kind": "box",
+              "edge": 4,
+              "s": [
+                18.27,
+                18.529999999999998
+              ],
+              "d": [
+                0.12,
+                2.1
+              ],
+              "y": [
+                -0.3,
+                1.72
+              ],
+              "mat": "brick",
+              "solid": true
+            },
+            {
+              "id": "south-brick-cheek-0.95",
+              "kind": "stairs",
+              "edge": 7,
+              "axis": "d",
+              "run": [
+                6,
+                2.35
+              ],
+              "across": [
+                0.82,
+                1.08
+              ],
+              "top": 1.72,
+              "steps": 11,
+              "mat": "brick"
+            },
+            {
+              "id": "south-cheek-cap-0.95",
+              "kind": "beam",
+              "edge": 7,
+              "from": [
+                0.95,
+                6,
+                {
+                  "ground": 0.12
+                }
+              ],
+              "to": [
+                0.95,
+                2.35,
+                1.75
+              ],
+              "w": 0.32,
+              "h": 0.06,
+              "mat": "step"
+            },
+            {
+              "id": "south-brick-landing-cheek-0.95",
+              "kind": "box",
+              "edge": 7,
+              "s": [
+                0.82,
+                1.08
+              ],
+              "d": [
+                0.12,
+                2.35
+              ],
+              "y": [
+                -0.3,
+                1.72
+              ],
+              "mat": "brick",
+              "solid": true
+            },
+            {
+              "id": "south-brick-cheek-4.55",
+              "kind": "stairs",
+              "edge": 7,
+              "axis": "d",
+              "run": [
+                6,
+                2.35
+              ],
+              "across": [
+                4.42,
+                4.68
+              ],
+              "top": 1.72,
+              "steps": 11,
+              "mat": "brick"
+            },
+            {
+              "id": "south-cheek-cap-4.55",
+              "kind": "beam",
+              "edge": 7,
+              "from": [
+                4.55,
+                6,
+                {
+                  "ground": 0.12
+                }
+              ],
+              "to": [
+                4.55,
+                2.35,
+                1.75
+              ],
+              "w": 0.32,
+              "h": 0.06,
+              "mat": "step"
+            },
+            {
+              "id": "south-brick-landing-cheek-4.55",
+              "kind": "box",
+              "edge": 7,
+              "s": [
+                4.42,
+                4.68
+              ],
+              "d": [
+                0.12,
+                2.35
+              ],
+              "y": [
+                -0.3,
+                1.72
+              ],
+              "mat": "brick",
+              "solid": true
+            }
+          ],
+          "palettes": {
+            "2025": {
+              "brick": {
+                "finish": "brick",
+                "color": "#c47a4c"
+              },
+              "brickBank": {
+                "finish": "brick",
+                "color": "#9c5a42"
+              },
+              "siding": {
+                "finish": "siding",
+                "color": "#c6c9c6"
+              },
+              "frieze": {
+                "finish": "frieze",
+                "color": "#bcbfba"
+              },
+              "glass": {
+                "finish": "glass",
+                "color": "#46585e"
+              },
+              "blinds": {
+                "finish": "blinds",
+                "color": "#8e999b"
+              },
+              "frame": {
+                "finish": "paint",
+                "color": "#dcdfdb"
+              },
+              "grille": {
+                "finish": "paint",
+                "color": "#3b3e3d"
+              },
+              "concrete": {
+                "finish": "concrete",
+                "color": "#8b8d88"
+              },
+              "granite": {
+                "finish": "stone",
+                "color": "#8c8b87"
+              },
+              "graniteRed": {
+                "finish": "stone",
+                "color": "#8b4337"
+              },
+              "door": {
+                "finish": "metal",
+                "color": "#6b7277"
+              },
+              "doorGlass": {
+                "finish": "glass",
+                "color": "#4f6064"
+              },
+              "soffit": {
+                "finish": "ribs",
+                "color": "#41474a"
+              },
+              "fascia": {
+                "finish": "siding",
+                "color": "#b8bcbb"
+              },
+              "metal": {
+                "finish": "paint",
+                "color": "#5d6264"
+              },
+              "oxide": {
+                "finish": "paint",
+                "color": "#6b3b29"
+              },
+              "grating": {
+                "finish": "grating",
+                "color": "#5a5048"
+              },
+              "cap": {
+                "finish": "concrete",
+                "color": "#aaa9a2"
+              },
+              "bankSign": {
+                "finish": "sign",
+                "color": "#1f4fa3"
+              },
+              "binGrey": {
+                "finish": "metal",
+                "color": "#a8acad"
+              },
+              "binGreen": {
+                "finish": "paint",
+                "color": "#3e6a3c"
+              },
+              "plinth": {
+                "finish": "stone",
+                "color": "#87766a"
+              },
+              "drive": {
+                "finish": "concrete",
+                "color": "#656766",
+                "tile": 3
+              },
+              "step": {
+                "finish": "stone",
+                "color": "#8c8b87"
+              },
+              "ribs": {
+                "finish": "ribs",
+                "color": "#41474a"
+              }
+            },
+            "2005": {
+              "brick": {
+                "finish": "brick",
+                "color": "#b9693f"
+              },
+              "brickBank": {
+                "finish": "brick",
+                "color": "#a65f40"
+              },
+              "siding": {
+                "finish": "siding",
+                "color": "#dad9d0"
+              },
+              "frieze": {
+                "finish": "frieze",
+                "color": "#c6c7c0"
+              },
+              "glass": {
+                "finish": "glass",
+                "color": "#475a5d"
+              },
+              "blinds": {
+                "finish": "blinds",
+                "color": "#a3aaa6"
+              },
+              "frame": {
+                "finish": "paint",
+                "color": "#c8cbc4"
+              },
+              "grille": {
+                "finish": "paint",
+                "color": "#45494a"
+              },
+              "concrete": {
+                "finish": "concrete",
+                "color": "#9b9a92"
+              },
+              "granite": {
+                "finish": "concrete",
+                "color": "#9d9b93"
+              },
+              "graniteRed": {
+                "finish": "concrete",
+                "color": "#a6a298"
+              },
+              "door": {
+                "finish": "paint",
+                "color": "#5b4a3a"
+              },
+              "doorGlass": {
+                "finish": "glass",
+                "color": "#536568"
+              },
+              "soffit": {
+                "finish": "ribs",
+                "color": "#c3c2b8"
+              },
+              "fascia": {
+                "finish": "siding",
+                "color": "#d6d5cc"
+              },
+              "metal": {
+                "finish": "paint",
+                "color": "#787d80"
+              },
+              "oxide": {
+                "finish": "paint",
+                "color": "#64706f"
+              },
+              "grating": {
+                "finish": "grating",
+                "color": "#585b5c"
+              },
+              "cap": {
+                "finish": "concrete",
+                "color": "#b0afa7"
+              },
+              "bankSign": {
+                "finish": "siding",
+                "color": "#d6d5cc"
+              },
+              "binGrey": {
+                "finish": "paint",
+                "color": "#566a5b"
+              },
+              "binGreen": {
+                "finish": "paint",
+                "color": "#4b6550"
+              },
+              "plinth": {
+                "finish": "stone",
+                "color": "#968c82"
+              },
+              "drive": {
+                "finish": "concrete",
+                "color": "#656766",
+                "tile": 3
+              },
+              "step": {
+                "finish": "concrete",
+                "color": "#9d9b93"
+              },
+              "ribs": {
+                "finish": "ribs",
+                "color": "#c3c2b8"
+              }
+            },
+            "1985": {
+              "brick": {
+                "finish": "brick",
+                "color": "#b65e3a"
+              },
+              "brickBank": {
+                "finish": "brick",
+                "color": "#ab5f3d"
+              },
+              "siding": {
+                "finish": "siding",
+                "color": "#e5e4db"
+              },
+              "frieze": {
+                "finish": "frieze",
+                "color": "#cfd0c8"
+              },
+              "glass": {
+                "finish": "glass",
+                "color": "#3e5155"
+              },
+              "blinds": {
+                "finish": "glass",
+                "color": "#4d6164"
+              },
+              "frame": {
+                "finish": "paint",
+                "color": "#bfc2bc"
+              },
+              "grille": {
+                "finish": "paint",
+                "color": "#54585a"
+              },
+              "concrete": {
+                "finish": "concrete",
+                "color": "#a4a49c"
+              },
+              "granite": {
+                "finish": "concrete",
+                "color": "#a2a097"
+              },
+              "graniteRed": {
+                "finish": "concrete",
+                "color": "#aaa69c"
+              },
+              "door": {
+                "finish": "paint",
+                "color": "#6c5237"
+              },
+              "doorGlass": {
+                "finish": "glass",
+                "color": "#4a5b5e"
+              },
+              "soffit": {
+                "finish": "ribs",
+                "color": "#cdccc2"
+              },
+              "fascia": {
+                "finish": "siding",
+                "color": "#e0dfd6"
+              },
+              "metal": {
+                "finish": "paint",
+                "color": "#8a8e8f"
+              },
+              "oxide": {
+                "finish": "paint",
+                "color": "#7a8082"
+              },
+              "grating": {
+                "finish": "grating",
+                "color": "#666a6b"
+              },
+              "cap": {
+                "finish": "concrete",
+                "color": "#b5b4ac"
+              },
+              "bankSign": {
+                "finish": "siding",
+                "color": "#e0dfd6"
+              },
+              "binGrey": {
+                "finish": "paint",
+                "color": "#4d5d50"
+              },
+              "binGreen": {
+                "finish": "paint",
+                "color": "#4d5d50"
+              },
+              "plinth": {
+                "finish": "stone",
+                "color": "#a49a8d"
+              },
+              "drive": {
+                "finish": "concrete",
+                "color": "#656766",
+                "tile": 3
+              },
+              "step": {
+                "finish": "concrete",
+                "color": "#a2a097"
+              },
+              "ribs": {
+                "finish": "ribs",
+                "color": "#cdccc2"
+              }
+            }
+          }
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Attached2025 panorama references; source restricted to reference viewing. Metric dimensions/hidden door framing and2005 finish inferred. 2026-12-10: public2025 views from boulevard north/south and courtyard rechecked. Clear glass replaces the copied blinds; brick cheek walls and stone landing caps added. Four view URLs in the evidence review."
       }
     },
     {
@@ -41433,7 +42783,19 @@
         2005,
         2025
       ],
-      "presencePeriods": []
+      "presencePeriods": [],
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#ced0cc",
+          "confidence": "inferred",
+          "evidence": [
+            "extension-facade-review-2026-12-09"
+          ],
+          "note": "2010 panorama used as explicit2005 proxy; exact repainting date unknown. Geometry shared with2025."
+        }
+      ]
     },
     {
       "id": "osm-way-44104651",
@@ -41582,7 +42944,19 @@
         2005,
         2025
       ],
-      "presencePeriods": []
+      "presencePeriods": [],
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#d1d3cf",
+          "confidence": "inferred",
+          "evidence": [
+            "extension-facade-review-2026-12-09"
+          ],
+          "note": "2010 panorama used as explicit2005 proxy; exact repainting date unknown. Geometry shared with2025."
+        }
+      ]
     },
     {
       "id": "osm-way-44104652",
@@ -41867,6 +43241,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e9ecea",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Low white/cream shop frontage with glazing. Neighbouring annexes partly obstruct it; no residential balconies observed."
       }
     },
     {
@@ -42189,7 +43578,60 @@
         2005,
         2025
       ],
-      "presencePeriods": []
+      "presencePeriods": [],
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d8c8a0",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.8,
+          "balconyEdges": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "balconyColumns": [
+            {
+              "edge": 1,
+              "fractions": [
+                0.29
+              ],
+              "width": 2.8
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff brick nine-storey; visible short end has one balcony stack next to a single window column, not evenly spaced balconies on every bay. Long elevations hidden by leaves."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "brick",
+            "color": "#d5c49e",
+            "windowColumns": [
+              0.29,
+              0.76
+            ],
+            "windowWidth": 1.5,
+            "windowHeight": 1.5
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Visible short end: one balcony stack beside one window column. Long-wall counts remain obscured."
+      }
     },
     {
       "id": "osm-way-44104685",
@@ -42796,6 +44238,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d6c399",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff brick five-storey dormitory with broad paired windows and orange infill panels; no projecting balconies on the clearly visible street elevations."
       }
     },
     {
@@ -42897,6 +44354,59 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d8c8a0",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.8,
+          "balconyEdges": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "balconyColumns": [
+            {
+              "edge": 1,
+              "fractions": [
+                0.29
+              ],
+              "width": 2.8
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff brick nine-storey, single end balcony stack and neighbouring window column seen through foliage; long facade remains obscured."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              1
+            ],
+            "finish": "brick",
+            "color": "#d5c49e",
+            "windowColumns": [
+              0.29,
+              0.76
+            ],
+            "windowWidth": 1.5,
+            "windowHeight": 1.5
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Visible short end: one balcony stack beside one window column. Long-wall counts remain obscured."
       }
     },
     {
@@ -43831,6 +45341,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d8bf6e",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Ochre two-storey with hipped roof, no balconies on visible walls; historical far views partly hidden."
       }
     },
     {
@@ -44234,7 +45759,49 @@
           ],
           "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
         }
-      ]
+      ],
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d9cba9",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": [
+            2,
+            4,
+            5
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff brick four-storey; short end has two window columns and no balconies, grey plinth/red-brown cornice. Street-side balconies partly covered."
+      },
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              0
+            ],
+            "finish": "brick",
+            "color": "#d8c8a4",
+            "windowColumns": [
+              0.25,
+              0.75
+            ],
+            "windowWidth": 1.3,
+            "windowHeight": 1.5
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "2025 clear end photograph: two columns, four rows, no balconies on this end."
+      }
     },
     {
       "id": "osm-way-83914110",
@@ -44427,7 +45994,62 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
-      }
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d7dad5",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.65,
+          "balconyEdges": [
+            1,
+            2,
+            4
+          ],
+          "balconyColumns": [
+            {
+              "edge": 4,
+              "fractions": [
+                0.19,
+                0.81
+              ],
+              "width": 4.2
+            },
+            {
+              "edge": 1,
+              "fractions": [
+                0.38
+              ],
+              "width": 4.2
+            },
+            {
+              "edge": 2,
+              "fractions": [
+                0.62
+              ],
+              "width": 4.2
+            }
+          ]
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "II-18/12 point house, pale concrete: two broad balcony stacks on each long face, narrow ends with sparse windows.2025 and2010 shell/stack arrangement observed; generic repeated balconies removed."
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#d2d3cc",
+          "confidence": "inferred",
+          "evidence": [
+            "extension-facade-review-2026-12-09"
+          ],
+          "note": "2010 panorama used as explicit2005 proxy; exact repainting date unknown. Geometry shared with2025."
+        }
+      ]
     },
     {
       "id": "osm-way-92370796",
@@ -44555,6 +46177,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#ddcfa0",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Two-storey ochre building with steep gabled roof and sparse end windows; no balconies on visible elevations."
       }
     },
     {
@@ -44650,7 +46287,19 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
-      }
+      },
+      "finishPeriods": [
+        {
+          "year": 2005,
+          "observedYear": 2010,
+          "wallColor": "#b9ad99",
+          "confidence": "inferred",
+          "evidence": [
+            "extension-facade-review-2026-12-09"
+          ],
+          "note": "2010 panorama used as explicit2005 proxy; exact repainting date unknown. Geometry shared with2025."
+        }
+      ]
     },
     {
       "id": "osm-way-137447155",
@@ -44878,6 +46527,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#8f5d4c",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Two-storey brown brick shop with glazed lower row, no residential balconies.2010 target partly occluded."
       }
     },
     {
@@ -45239,6 +46903,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c4ab88",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Two-storey corner structure partly hidden; visible2010 buff brick/windows, hipped dark red-brown roof; no balconies on visible walls."
       }
     },
     {
@@ -45347,6 +47026,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d9c26a",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Ochre two-storey rendered house behind trees, pitched roof; no balconies visible on the exposed pieces."
       }
     },
     {
@@ -45452,7 +47146,22 @@
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
       },
-      "presencePeriods": []
+      "presencePeriods": [],
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9b493",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff brick five-storey with red plinth and broad windows; clear street faces have no projecting balconies. Rear partly concealed."
+      }
     },
     {
       "id": "osm-way-138003855",
@@ -45559,6 +47268,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#ecebe6",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Cream/white two-storey with pitched brown roof and simple windows, no visible balconies."
       }
     },
     {
@@ -45668,6 +47392,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#ecebe6",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "White two-storey house with decorative gable; no balconies seen. Rear concealed."
       }
     },
     {
@@ -45796,6 +47535,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e8ddd0",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Cream/light pink two-storey institutional frontage, hipped/gabled roof and irregular window tiers; no residential balconies."
       }
     },
     {
@@ -45890,7 +47644,29 @@
         2005,
         2025
       ],
-      "presencePeriods": []
+      "presencePeriods": [],
+      "wallFinishes": {
+        "value": [
+          {
+            "from": 2025,
+            "edges": [
+              2
+            ],
+            "finish": "brick",
+            "color": "#b95b3b",
+            "windowColumns": [
+              0.5
+            ],
+            "windowWidth": 0.8,
+            "windowHeight": 1.45
+          }
+        ],
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Nine-storey: pale main wall with a distinct full-height orange-red brick stair tower on the end. Foliage hides most long-wall balconies."
+      }
     },
     {
       "id": "osm-way-138114948",
@@ -46018,6 +47794,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#a9c79f",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Green two-storey rendered house with a front gable and modest cornice; no balconies in visible front."
       }
     },
     {
@@ -46128,6 +47919,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e4b4a2",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Salmon-pink two-storey upper wall, white lower wall, hipped roof; no projecting balconies on visible street elevations."
       }
     },
     {
@@ -46345,6 +48151,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#e5d49a",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Yellow two-storey rendered house, simple rectangular windows and shallow pitched roof; no balcony visible on exposed wall."
       }
     },
     {
@@ -46480,6 +48301,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c8692c",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Two-storey orange horizontal cladding above grey lower wall; views of curved taller commercial neighbour are not this wing."
       }
     },
     {
@@ -46592,6 +48428,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#eceee9",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Plain white/light grey two-storey service volume, small isolated windows, no balconies."
       }
     },
     {
@@ -46708,6 +48559,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d9b47c",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Curved buff/orange commercial frontage and glazing; exact boundary with adjoining volume unresolved."
       }
     },
     {
@@ -46832,7 +48698,22 @@
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
       },
-      "presencePeriods": []
+      "presencePeriods": [],
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#c9d0d4",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Квант: silver/blue glazed sports hall, no residential balconies;2010 proxy not used to override known2007 construction."
+      }
     },
     {
       "id": "osm-way-144276425",
@@ -46940,6 +48821,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#eef1f2",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "White two-storey blue-trim frontage, broad tall windows and arched top. Neighbour partly foreground."
       }
     },
     {
@@ -47203,7 +49099,22 @@
           ],
           "note": "Finish seen in the 2010/2012 panorama (owner rule: 2010 stands for 2005); repainting date unknown."
         }
-      ]
+      ],
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#eef0ee",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Low white rendered kindergarten with yellow vertical accents; hidden side/back, no2010 view in coverage."
+      }
     },
     {
       "id": "osm-way-144276677",
@@ -47429,6 +49340,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#d9b47c",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff/orange rounded commercial building, horizontal dark bands, glazed lower tiers; foreground may belong to adjoining outline."
       }
     },
     {
@@ -48058,6 +49984,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#efefec",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Low white shop/pavilion with red fascia, no residential balconies."
       }
     },
     {
@@ -48175,6 +50116,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b9654a",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Low red-brick/orange shop with red roof, no residential balconies; older geometry similar in2010."
       }
     },
     {
@@ -48280,6 +50236,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b4573c",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Red brick service box, grey lower tier, blank side wall; some candidates blocked by neighbours."
       }
     },
     {
@@ -48385,6 +50356,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Wall colour sampled by eye from the 2025 panorama; shared by eras without their own observation."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#b4573c",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Two-storey red brick utility volume over grey base, mostly blank walls; no balconies."
       }
     },
     {
@@ -48506,6 +50492,21 @@
           "pushkovykh-panorama-audit-2026"
         ],
         "note": "Hipped roof seen in the 2025/2010 panorama; rise and overhang estimated, decorative gables omitted."
+      },
+      "appearance": {
+        "value": {
+          "from": 2025,
+          "facadeColor": "#dcc48f",
+          "balconyEvery": 3,
+          "balconyWidth": 2.4,
+          "balconyDepth": 0.9,
+          "balconyEdges": []
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "extension-facade-review-2026-12-09"
+        ],
+        "note": "Buff two-storey shop with brown pitched roof; trees hide much of frontage."
       }
     },
     {
@@ -145482,6 +147483,40 @@
         "from": 2025
       },
       {
+        "id": "sirenevy10-observed-spruce-0",
+        "position": [
+          265.702,
+          392.99
+        ],
+        "height": 5.5,
+        "species": "spruce",
+        "crownRadius": 1.2,
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Visible in public2025 panoramas; trunk/height estimated on the lawn, no2005 tree-age claim."
+      },
+      {
+        "id": "sirenevy10-observed-spruce-1",
+        "position": [
+          266.998,
+          377.561
+        ],
+        "height": 7.5,
+        "species": "spruce",
+        "crownRadius": 1.7,
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Visible in public2025 panoramas; trunk/height estimated on the lawn, no2005 tree-age claim."
+      },
+      {
         "id": "owner-photo-14-grove-01",
         "position": [
           9.1,
@@ -155669,6 +157704,582 @@
           "sirenevy15-site-geometry-2026"
         ],
         "note": "Yard asphalt shared by every era under the owner's same-model convention for Сиреневый 15 (2026-12-07). Outline from the 2025 frames and OSM drives; this is a presentation convention, NOT dated evidence that the surface existed in 1985/2005."
+      },
+      {
+        "id": "sirenevy-fort-square-2005",
+        "name": "Площадка у каменного замка",
+        "points": [
+          [
+            277.286,
+            260.078
+          ],
+          [
+            278.64,
+            263.463
+          ],
+          [
+            281.856,
+            265.663
+          ],
+          [
+            284.902,
+            266.171
+          ],
+          [
+            287.78,
+            265.832
+          ],
+          [
+            290.149,
+            264.478
+          ],
+          [
+            292.011,
+            261.77
+          ],
+          [
+            293.534,
+            260.585
+          ],
+          [
+            296.412,
+            260.755
+          ],
+          [
+            298.104,
+            261.939
+          ],
+          [
+            298.612,
+            263.97
+          ],
+          [
+            299.458,
+            265.832
+          ],
+          [
+            301.151,
+            266.509
+          ],
+          [
+            303.351,
+            265.832
+          ],
+          [
+            304.536,
+            263.632
+          ],
+          [
+            305.044,
+            261.432
+          ],
+          [
+            306.228,
+            259.908
+          ],
+          [
+            311.137,
+            259.57
+          ],
+          [
+            314.014,
+            258.216
+          ],
+          [
+            315.368,
+            255.677
+          ],
+          [
+            315.199,
+            252.8
+          ],
+          [
+            313.676,
+            250.092
+          ],
+          [
+            311.644,
+            248.568
+          ],
+          [
+            309.444,
+            248.23
+          ],
+          [
+            305.89,
+            248.907
+          ],
+          [
+            303.182,
+            249.753
+          ],
+          [
+            299.289,
+            249.415
+          ],
+          [
+            298.273,
+            247.722
+          ],
+          [
+            297.766,
+            245.014
+          ],
+          [
+            295.904,
+            241.29
+          ],
+          [
+            293.704,
+            238.244
+          ],
+          [
+            291.334,
+            237.398
+          ],
+          [
+            288.964,
+            238.582
+          ],
+          [
+            287.61,
+            240.952
+          ],
+          [
+            287.949,
+            243.491
+          ],
+          [
+            289.303,
+            245.86
+          ],
+          [
+            291.334,
+            247.722
+          ],
+          [
+            292.18,
+            249.753
+          ],
+          [
+            290.996,
+            251.446
+          ],
+          [
+            289.134,
+            251.784
+          ],
+          [
+            286.256,
+            250.938
+          ],
+          [
+            282.533,
+            250.769
+          ],
+          [
+            279.825,
+            252.123
+          ],
+          [
+            278.132,
+            254.323
+          ],
+          [
+            277.117,
+            257.2
+          ]
+        ],
+        "from": 2005,
+        "to": 2005,
+        "style": "worn-slabs",
+        "lift": 0.075,
+        "confidence": "inferred",
+        "evidence": [
+          "owner-castle-review-2026"
+        ],
+        "note": "Outline traced from current Yandex map and owner satellite; shared2005 geometry is an approximation supported by supplied2012 view. No1985 claim."
+      },
+      {
+        "id": "sirenevy-fort-square-2025",
+        "name": "Площадка у каменного замка",
+        "points": [
+          [
+            277.286,
+            260.078
+          ],
+          [
+            278.64,
+            263.463
+          ],
+          [
+            281.856,
+            265.663
+          ],
+          [
+            284.902,
+            266.171
+          ],
+          [
+            287.78,
+            265.832
+          ],
+          [
+            290.149,
+            264.478
+          ],
+          [
+            292.011,
+            261.77
+          ],
+          [
+            293.534,
+            260.585
+          ],
+          [
+            296.412,
+            260.755
+          ],
+          [
+            298.104,
+            261.939
+          ],
+          [
+            298.612,
+            263.97
+          ],
+          [
+            299.458,
+            265.832
+          ],
+          [
+            301.151,
+            266.509
+          ],
+          [
+            303.351,
+            265.832
+          ],
+          [
+            304.536,
+            263.632
+          ],
+          [
+            305.044,
+            261.432
+          ],
+          [
+            306.228,
+            259.908
+          ],
+          [
+            311.137,
+            259.57
+          ],
+          [
+            314.014,
+            258.216
+          ],
+          [
+            315.368,
+            255.677
+          ],
+          [
+            315.199,
+            252.8
+          ],
+          [
+            313.676,
+            250.092
+          ],
+          [
+            311.644,
+            248.568
+          ],
+          [
+            309.444,
+            248.23
+          ],
+          [
+            305.89,
+            248.907
+          ],
+          [
+            303.182,
+            249.753
+          ],
+          [
+            299.289,
+            249.415
+          ],
+          [
+            298.273,
+            247.722
+          ],
+          [
+            297.766,
+            245.014
+          ],
+          [
+            295.904,
+            241.29
+          ],
+          [
+            293.704,
+            238.244
+          ],
+          [
+            291.334,
+            237.398
+          ],
+          [
+            288.964,
+            238.582
+          ],
+          [
+            287.61,
+            240.952
+          ],
+          [
+            287.949,
+            243.491
+          ],
+          [
+            289.303,
+            245.86
+          ],
+          [
+            291.334,
+            247.722
+          ],
+          [
+            292.18,
+            249.753
+          ],
+          [
+            290.996,
+            251.446
+          ],
+          [
+            289.134,
+            251.784
+          ],
+          [
+            286.256,
+            250.938
+          ],
+          [
+            282.533,
+            250.769
+          ],
+          [
+            279.825,
+            252.123
+          ],
+          [
+            278.132,
+            254.323
+          ],
+          [
+            277.117,
+            257.2
+          ]
+        ],
+        "from": 2025,
+        "to": 2025,
+        "style": "red-paving",
+        "lift": 0.075,
+        "confidence": "inferred",
+        "evidence": [
+          "owner-castle-review-2026"
+        ],
+        "note": "Outline traced from current Yandex map and owner satellite; shared2005 geometry is an approximation supported by supplied2012 view. No1985 claim."
+      },
+      {
+        "id": "sirenevy10-main-approach-2005",
+        "name": "Сиреневый10, подход к входу",
+        "points": [
+          [
+            267.13,
+            388.68
+          ],
+          [
+            268.322,
+            382.392
+          ],
+          [
+            261.935,
+            381.181
+          ],
+          [
+            260.743,
+            387.47
+          ]
+        ],
+        "from": 2005,
+        "to": 2005,
+        "style": "worn-slabs",
+        "lift": 0.05,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Approach alignment from owner2025 panoramas; widths and2005 finish inferred. No1985 future-house approach added."
+      },
+      {
+        "id": "sirenevy10-basement-approach-2005",
+        "name": "Сиреневый10, подход к входу",
+        "points": [
+          [
+            269.578,
+            374.691
+          ],
+          [
+            270.36,
+            370.565
+          ],
+          [
+            264.17,
+            369.391
+          ],
+          [
+            263.388,
+            373.518
+          ]
+        ],
+        "from": 2005,
+        "to": 2005,
+        "style": "worn-slabs",
+        "lift": 0.05,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Approach alignment from owner2025 panoramas; widths and2005 finish inferred. No1985 future-house approach added."
+      },
+      {
+        "id": "sirenevy10-south-approach-2005",
+        "name": "Сиреневый10, подход к входу",
+        "points": [
+          [
+            283.49,
+            361.397
+          ],
+          [
+            287.519,
+            362.158
+          ],
+          [
+            287.908,
+            360.094
+          ],
+          [
+            283.88,
+            359.334
+          ]
+        ],
+        "from": 2005,
+        "to": 2005,
+        "style": "worn-slabs",
+        "lift": 0.05,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Approach alignment from owner2025 panoramas; widths and2005 finish inferred. No1985 future-house approach added."
+      },
+      {
+        "id": "sirenevy10-main-approach-2025",
+        "name": "Сиреневый10, подход к входу",
+        "points": [
+          [
+            267.13,
+            388.68
+          ],
+          [
+            268.322,
+            382.392
+          ],
+          [
+            261.935,
+            381.181
+          ],
+          [
+            260.743,
+            387.47
+          ]
+        ],
+        "from": 2025,
+        "to": 2025,
+        "style": "red-paving",
+        "lift": 0.05,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Approach alignment from owner2025 panoramas; widths and2005 finish inferred. No1985 future-house approach added."
+      },
+      {
+        "id": "sirenevy10-basement-approach-2025",
+        "name": "Сиреневый10, подход к входу",
+        "points": [
+          [
+            269.578,
+            374.691
+          ],
+          [
+            270.36,
+            370.565
+          ],
+          [
+            264.17,
+            369.391
+          ],
+          [
+            263.388,
+            373.518
+          ]
+        ],
+        "from": 2025,
+        "to": 2025,
+        "style": "red-paving",
+        "lift": 0.05,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Approach alignment from owner2025 panoramas; widths and2005 finish inferred. No1985 future-house approach added."
+      },
+      {
+        "id": "sirenevy10-south-approach-2025",
+        "name": "Сиреневый10, подход к входу",
+        "points": [
+          [
+            283.49,
+            361.397
+          ],
+          [
+            287.519,
+            362.158
+          ],
+          [
+            287.908,
+            360.094
+          ],
+          [
+            283.88,
+            359.334
+          ]
+        ],
+        "from": 2025,
+        "to": 2025,
+        "style": "red-paving",
+        "lift": 0.05,
+        "confidence": "inferred",
+        "evidence": [
+          "sirenevy10-owner-panoramas-2026"
+        ],
+        "note": "Approach alignment from owner2025 panoramas; widths and2005 finish inferred. No1985 future-house approach added."
       }
     ],
     "landmarks": [
@@ -155890,8 +158501,8 @@
         "id": "sirenevy6-brick-fort",
         "kind": "brick-fort",
         "position": [
-          288.0,
-          257.0
+          296.581,
+          261.601
         ],
         "yaw": 0,
         "from": 2005,
@@ -155899,72 +158510,148 @@
         "confidence": "inferred",
         "evidence": [
           "boulevard-objects-panoramas-2025",
-          "pastvu-1572062"
+          "pastvu-1572062",
+          "owner-castle-review-2026"
         ],
-        "note": "Stone 'fortress' play town between the boulevard and Сиреневый 6: rusticated ring walls with brick copings, cylindrical turrets with brick cones and a sand circle (2025 panorama and aerial outline; 1998 Pastvu playground view). Layout and sizes estimated.",
-        "sand": {
-          "s": -5.0,
-          "d": 2.5,
-          "r": 8.3
-        },
+        "note": "2026-12-09 owner2025/2012 panoramas plus current map and attached satellite: broad oval bench square with central flowerbed, three connected curved low white rusticated-block enclosures and one high cone-capped turret; other piers flat red coping. Map traced and snapped in local metres; dimensions/hidden joins inferred.2012 is a disclosed proxy for2005, not a2010 observation.",
         "rings": [
           {
-            "s": 1.6,
-            "d": -12.2,
-            "r": 5.0,
-            "from": 0.35,
-            "to": 5.6,
-            "h": 1.1
+            "s": -4.231,
+            "d": -19.126,
+            "r": 4.5,
+            "from": 0.17453292519943295,
+            "to": 5.497787143782138,
+            "h": 1.05
           },
           {
-            "s": 10.5,
-            "d": 9.5,
-            "r": 3.2,
-            "from": 3.4,
-            "to": 7.6,
-            "h": 1.1
+            "s": 12.525,
+            "d": -7.447,
+            "r": 4.7,
+            "from": -2.356194490192345,
+            "to": 2.007128639793479,
+            "h": 1.05
           },
           {
-            "s": 18.0,
-            "d": 15.0,
-            "r": 8.0,
-            "from": -2.3,
-            "to": -0.9,
-            "h": 1.1
+            "s": 5.078,
+            "d": 1.523,
+            "r": 2.7,
+            "from": 0.08726646259971647,
+            "to": 3.07177948351002,
+            "h": 1.05
           }
         ],
         "towers": [
           {
-            "s": -3.5,
-            "d": -8.0,
-            "r": 0.75,
-            "h": 2.2
+            "s": 1.693,
+            "d": -11.171,
+            "r": 0.72,
+            "h": 2.1,
+            "cap": "cone"
           },
           {
-            "s": 6.8,
-            "d": -8.4,
-            "r": 0.75,
-            "h": 2.2
+            "s": -6.093,
+            "d": -14.556,
+            "r": 0.7,
+            "h": 1.1,
+            "cap": "flat"
           },
           {
-            "s": 7.6,
-            "d": 6.4,
-            "r": 0.75,
-            "h": 2.2
+            "s": -7.786,
+            "d": -21.157,
+            "r": 0.72,
+            "h": 1.1,
+            "cap": "flat"
           },
           {
-            "s": 13.3,
-            "d": 8.8,
-            "r": 0.75,
-            "h": 2.2
+            "s": -1.693,
+            "d": -22.341,
+            "r": 0.72,
+            "h": 1.1,
+            "cap": "flat"
           },
           {
-            "s": 22.2,
-            "d": 6.6,
-            "r": 0.75,
-            "h": 2.2
+            "s": 8.293,
+            "d": -3.724,
+            "r": 0.72,
+            "h": 1.1,
+            "cap": "flat"
+          },
+          {
+            "s": 15.571,
+            "d": -3.724,
+            "r": 0.72,
+            "h": 1.1,
+            "cap": "flat"
+          },
+          {
+            "s": 16.418,
+            "d": -10.494,
+            "r": 0.72,
+            "h": 1.1,
+            "cap": "flat"
           }
-        ]
+        ],
+        "benches": [
+          {
+            "s": -5.297,
+            "d": -8.003,
+            "yaw": -0.6981317007977318,
+            "back": true
+          },
+          {
+            "s": -9.074,
+            "d": -10.409,
+            "yaw": -1.3089969389957472,
+            "back": true
+          },
+          {
+            "s": -13.549,
+            "d": -10.214,
+            "yaw": -1.9198621771937625,
+            "back": true
+          },
+          {
+            "s": -17.102,
+            "d": -7.487,
+            "yaw": -2.530727415391778,
+            "back": true
+          },
+          {
+            "s": -18.449,
+            "d": -3.216,
+            "yaw": -3.141592653589793,
+            "back": false
+          },
+          {
+            "s": -17.102,
+            "d": 1.056,
+            "yaw": -3.7524578917878086,
+            "back": false
+          },
+          {
+            "s": -13.549,
+            "d": 3.782,
+            "yaw": -4.363323129985824,
+            "back": false
+          },
+          {
+            "s": -9.074,
+            "d": 3.978,
+            "yaw": -4.974188368183839,
+            "back": false
+          },
+          {
+            "s": -5.297,
+            "d": 1.571,
+            "yaw": -5.585053606381854,
+            "back": false
+          }
+        ],
+        "flowerbed": {
+          "s": -11.34,
+          "d": -3.385,
+          "r": 1.05
+        }
       },
       {
         "id": "sirenevy-sundial",
@@ -167161,6 +169848,36 @@
       "date": "2026-12-09",
       "status": "Applied by scripts/generators/network_backfill.py (apply_forest_1985_sites)",
       "license": "Project-authored"
+    },
+    {
+      "id": "sirenevy10-owner-panoramas-2026",
+      "title": "Сиреневый10: owner2025 panoramas and explicit address confirmation",
+      "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296221457_676194391_23_1751954771&panorama[direction]=77.65,0&panorama[full]=true",
+      "kind": "owner and public panorama reference",
+      "license": "Yandex reference viewing only; user attachments, no redistribution",
+      "accessed": "2026-12-10",
+      "status": "inferred",
+      "notes": "Owner confirms Sirenevy10, not15. Central high boulevard entrance, right-hand basement descent, right end-side upper entry; opposite residential porch kept. Sizes and2005 finish estimated. Attachments2026-12-09 at16.01.26/16.01.07/16.01.37, displayed panorama year2025. Public2025 boulevard/courtyard panorama review on2026-12-10: four references in extension-facade-review-2026-12-09.json. Brick cheeks, clear lower glazing and two modern conifers refined."
+    },
+    {
+      "id": "owner-castle-review-2026",
+      "title": "Sirenevy stone play fortress: owner2025/2012 panoramas and satellite outline",
+      "url": "https://static-maps.yandex.ru/1.x/?ll=37.2968,55.47095&z=19&size=650,450&l=map",
+      "kind": "owner photograph and map reference",
+      "license": "Yandex reference viewing only; no pixels redistributed",
+      "accessed": "2026-12-09",
+      "status": "inferred",
+      "notes": "User attachments16.00.15,16.00.34,16.00.43: displayed years2025/2012 and satellite. Low white rusticated walls, red copings, flat piers, one higher turret, bench oval and central flowerbed. Dimensions/layout snaps inferred;2012 explicitly a proxy for2005."
+    },
+    {
+      "id": "extension-facade-review-2026-12-09",
+      "title": "Extension facades: strict2025 and2010 panorama reference review",
+      "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta",
+      "kind": "panorama visual review",
+      "license": "Yandex reference viewing only; no source imagery redistributed",
+      "accessed": "2026-12-09",
+      "status": "inferred",
+      "notes": "73-row review including Sirenevy10,262 candidate sectors. Modern sources2025 only, historic sources2010 only as2005 proxies. Dense foliage/foreground buildings hide many facades; source records are availability and partial observations, not exact all-side verification."
     }
   ]
 }

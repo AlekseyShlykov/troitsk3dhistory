@@ -1,5 +1,20 @@
 # Asset licenses
 
+The author's current code uses the custom **Troitsk Non-Harm License 1.0**
+(see LICENSE), requiring attribution and use that does not cause harm to people.
+This restriction applies to that code; the independently licensed assets/data
+below retain their original terms. Earlier references to MIT describe the
+code license at the time those derivatives were prepared.
+
+## PO-2 fence
+
+**Fence PO-2**, **Pryp**, [source](https://sketchfab.com/3d-models/fence-po-2-9e2deba226e243ad9079a11e805300d0), **CC BY 4.0**.
+Source GLB: `assets/fences/pryp-fence-po2.glb`. Baked transforms, resized panel
+geometry, extracted base-colour texture and terrain instancing retain CC BY 4.0;
+the code license does not replace these terms. Full modifications and source hash:
+`public/assets/fences/ATTRIBUTION.txt`. Imported by the preceding parallel work,
+preserved during the December 10 integration.
+
 ## Player source
 Quaternius, **Man**, https://poly.pizza/m/HMnuH5geEG, published 2021-08-24.
 Specific asset page explicitly lists **Public Domain (CC0)**; inspected 2026-11-27.
@@ -99,7 +114,7 @@ Public map metadata and links only; photographs remain at PastVu with their resp
 
 [II-57](https://sketchfab.com/3d-models/ii-57-f05c7cf6e11247eeb4809880a93426e6) by **Alexander Motoonoff (@motoonoff)**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The owner supplied `ii-57.glb`; embedded author, source and license match preserved official API metadata. Original byte-identical archive: `assets/buildings/ii57/source.glb`, SHA256 `de377534b238122dffc11f8b0d5383107633e03dd6062881eb7f4d6baa6bec5f`.
 
-Adapted geometry in `public/assets/buildings/ii57/ii57-{3,5}sections-12floors.json` retains **CC BY 4.0**, separately from MIT code. Changes: remove one source storey (13 regular window rows become12), clip source porches, remove node transforms, remap/recenter/scale coordinates, prepare3/5 sections with mirrored module repetition, add per-window UVs. Runtime fits mapped footprints, existing2.8m floor pitch and per-address total profiles, aligns staircase bays to authored entrances, substitutes authored concrete/window/roof materials, extends the below-datum foundation to sloping ground and retains address-specific porches. Source has no texture images; no panorama pixels were added. These are inferred architectural adaptations, not verified metric replicas or historical finishes.
+Adapted geometry in `public/assets/buildings/ii57/ii57-{3,5}sections-12floors.json` retains **CC BY 4.0**, separately from the project code license. Changes: remove one source storey (13 regular window rows become12), clip source porches, remove node transforms, remap/recenter/scale coordinates, prepare3/5 sections with mirrored module repetition, add per-window UVs. Runtime fits mapped footprints, existing2.8m floor pitch and per-address total profiles, aligns staircase bays to authored entrances, substitutes authored concrete/window/roof materials, extends the below-datum foundation to sloping ground and retains address-specific porches. Source has no texture images; no panorama pixels were added. These are inferred architectural adaptations, not verified metric replicas or historical finishes.
 
 The2025 model is reused in all selected eras where the house is present, by owner request (2026-12-02); period finishes are not established. Used for Solnechnaya2/4/6/8/14, October Avenue2/8/10, Central18/30 and Sirenevy Boulevard13 (all11 reviewed twelve-storey houses). Central30 uses two offset3-section blocks with an original-footprint connector; redundant October8/10 contour vertices are retained in geography. Runtime trims internal source roof overhangs at the Central30 join. Houses10/12 are a different16-storey series and retain their existing models. In-game help, building inspectors, README, NOTICE and accompanying [ATTRIBUTION.txt](assets/buildings/ii57/ATTRIBUTION.txt) credit the author/source/license and modifications. No author endorsement is implied. Other [model candidates](reports/open_house_models_review.md) remain unimported.
 
@@ -113,7 +128,7 @@ Update2026-12-02: the owner rejected the Randonavt visual analogue. The game now
 
 [Soviet Panel Building](https://sketchfab.com/3d-models/soviet-panel-building-54501c691e25441ca2894f3c15227a1b) by **input_render.png** (https://sketchfab.com/input_render.png), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/). Official API metadata and embedded GLB attribution agree. Owner-supplied original preserved byte-identically at `assets/buildings/low-panel/source.glb`; SHA256 `67f79fdf3c3a482ef635aa260fd9ea278c05f5abcee8f7aa017fdfed72c41877`.
 
-Derived geometry in `public/assets/buildings/low-panel/five-floors.json` and the two extracted JPEG material atlases retain **CC BY4.0**, separately from MIT code. Changes: bake node transforms; normalize/recenter coordinates; clip source porch projections; repeat two-entry blocks into four sections; remove internal duplicate gables; fit original address footprints, floor profiles and staircase positions; tint surfaces; extend foundations below datum and retain authored walkable entrances. Five source rows stay five; no panorama pixels added. The source does not establish exact local series, facade/balcony counts or historic finishes.
+Derived geometry in `public/assets/buildings/low-panel/five-floors.json` and the two extracted JPEG material atlases retain **CC BY4.0**, separately from the project code license. Changes: bake node transforms; normalize/recenter coordinates; clip source porch projections; repeat two-entry blocks into four sections; remove internal duplicate gables; fit original address footprints, floor profiles and staircase positions; tint surfaces; extend foundations below datum and retain authored walkable entrances. Five source rows stay five; no panorama pixels added. The source does not establish exact local series, facade/balcony counts or historic finishes.
 
 The2025 model is reused in all selected eras where the house is present, by owner request (2026-12-02); period finishes are not established. Used for **Спортивная7/9**, supported as panel residential blocks by operator cards. Brick houses, schools, civic/retail buildings and unidentified three/four-storey volumes are not assigned this residential analogue. Both shipped ATTRIBUTION files, README, NOTICE, help and building inspectors credit source/author/license and changes. No endorsement implied.
 
@@ -131,6 +146,6 @@ The comparison figure `reports/tree-cover-review.png` combines USGS public-domai
 
 **MadMedicSoft / madmedicsoft**: [Pack of extremly low poly soviet vehicles in pixel art style](https://opengameart.org/content/pack-of-extremly-low-poly-soviet-vehicles-in-pixel-art-style), CC0 1.0. Original OBJ/MTL and credits retained in assets/vehicles/madmedicsoft; four original VAZ classic PNGs shipped. **Kenney**, [Car Kit3.1](https://kenney.nl/assets/car-kit), CC0 1.0: sedan, hatchback-sports, suv, van OBJ/MTL and original License.txt retained in assets/vehicles/kenney. Original colormap shipped; acquired from Kenney's OpenGameArt publication after the primary CDN returned403. Archive URLs/SHA256: assets/vehicles/sources.json.
 
-`prepare-vehicles.py` deterministically triangulates OBJ faces, fits inferred metric dimensions, recentres at ground and converts winding. Derived shared geometry (`public/assets/vehicles/models.json`) and original textures retain CC0, separately from MIT code. No reference panorama pixels used. Names of vehicle types are descriptive; no endorsement claimed. Full optional attribution ships at public/assets/vehicles/ATTRIBUTION.txt and appears in game help. Vehicle counts, locations and anonymous modern/2005 analogues are artistic approximations, not measured historical traffic.
+`prepare-vehicles.py` deterministically triangulates OBJ faces, fits inferred metric dimensions, recentres at ground and converts winding. Derived shared geometry (`public/assets/vehicles/models.json`) and original textures retain CC0, separately from the project code license. No reference panorama pixels used. Names of vehicle types are descriptive; no endorsement claimed. Full optional attribution ships at public/assets/vehicles/ATTRIBUTION.txt and appears in game help. Vehicle counts, locations and anonymous modern/2005 analogues are artistic approximations, not measured historical traffic.
 
 The curb/garden review retains public Yandex URLs and observations only; no restricted panorama/satellite pixels enter the repository. OSM parking way1139282787 retains ODbL geographical attribution. Profiles, garden placement and old through-path reuse are marked inferred/owner convention.

@@ -1,5 +1,40 @@
 # Measured performance
 
+## Reference/integration checkpoint — 2026-12-10
+
+Native Chrome158.0.8127.109, headless1440×900, macOS, Intel i5-8259U2.30GHz,
+8GiB RAM, Iris Plus655 via ANGLE Metal. Production preview on127.0.0.1:4184;
+medium quality,500m render distance, shadows on, vegetation0.6. Samples below
+count rendered frames over3s of wall time after1.3s settling at Сиреневый10.
+Only this QA game was opened by this session; other owner/system workloads
+were not controlled. Results do not establish worst-case walking performance.
+
+Initial navigation-to-ready:46.23s. This includes local generation and shader
+preparation, not an internet transfer measurement.
+
+| Era | Wall FPS | Generation, s | Mesh inventory | Triangle inventory incl. instances |
+|---|---:|---:|---:|---:|
+| 2025 | 27.8 | 37.88 | 7181 | 12669387 |
+| 2005 | 29.7 | 43.25 | 6398 | 13499259 |
+| 1985 | 37.7 | 25.67 | 4518 | 12743597 |
+
+26 focused Chrome checks passed: all-era chronology and walking, preserved
+opposite porch, reachable upper/basement tiers, actual stair movement, dated
+conifers and painted loading captions. No runtime, WebGL or empty-buffer
+errors. The inventory includes culled objects; it is not visible triangles
+per frame. These measurements do not support a claim that all slowdowns
+are resolved. Raw record: `reports/dec9-surfaces-browser.json`;
+reproduce: `QA_URL=http://127.0.0.1:4184 node scripts/validation/dec9-surfaces.mjs`.
+
+Separate aerial QA passed six flight views, including the expanded east and
+Kaluzhskoe strip:132 screen-grid positions per view with neighbour confirmation
+of suspicious sky-only picks, no confirmed gaps, no page errors. Images were
+visually inspected. This sampled coverage is not an exhaustive map scan;
+ray-picking diagnostics are excluded from the FPS samples above. Record:
+`reports/dec9-ground-views.json`.
+
+The older measurements below are retained as dated checkpoints.
+
 Date: 2026-12-09T17:49:13.183Z. Environment: {"platform": "darwin", "arch": "x64", "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz", "memoryGiB": 8, "chrome": "158.0.8127.109"}. Viewport 1440×900, installed Chrome headless, production Vite build on localhost. Local browser/GPU/OS contention varies; this is not a guarantee for other laptops. Medium graphics render at 1/1.3 of CSS resolution. Results are measurements, not target claims. Period samples wait 1.8 s after generation, then count rendered frames over a 4 s wall-clock window; immediate post-switch engine FPS may include generation stalls.
 
 Renderer: {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)", "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"}.

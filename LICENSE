@@ -1,16 +1,28 @@
-MIT License
+Troitsk Non-Harm License 1.0
+Based on the MIT License, with an additional non-harm condition.
 
 Copyright (c) 2026 Aleksey Shlykov (Алексей Шлыков)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
+in the Software, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+The Software may be used, adapted, or incorporated into other games and
+projects only where such use does not cause harm to people. Use of the
+Software to cause, facilitate, or support harm to people is prohibited.
+This condition must be preserved in copies and substantial portions of the
+Software and in permissions granted for their further use.
+
+This is a custom source-available license, not the standard MIT License.
+It applies to the author's code distributed under this license. Third-party
+code, data, and assets retain their own licenses (see ASSET_LICENSES.md).
+It does not withdraw permissions already granted for earlier MIT releases.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -24,10 +36,18 @@ SOFTWARE.
 
 Если вы используете или адаптируете авторский код этого проекта для своей игры
 или другого проекта, сохраняйте имя автора — Алексей Шлыков (Aleksey Shlykov),
-уведомление об авторском праве и полный текст MIT License в распространяемой
+уведомление об авторском праве и полный текст этой лицензии в распространяемой
 копии. Указание можно разместить в LICENSE/NOTICE, README или разделе авторов
 игры вместе с текстом лицензии. Например:
 «Использован код проекта „Троицк: прогулка во времени“, автор — Алексей Шлыков
-(Aleksey Shlykov), https://github.com/AlekseyShlykov/troitsk3dhistory, MIT License».
-Это пояснение требования MIT о сохранении уведомления об авторстве.
+(Aleksey Shlykov), https://github.com/AlekseyShlykov/troitsk3dhistory,
+Troitsk Non-Harm License 1.0».
+
+Использование без вреда людям
+
+Проект и его авторский код можно использовать и включать в другие игры и
+проекты только при условии, что такое использование не причиняет вреда людям.
+Запрещено использовать код для причинения вреда людям, содействия такому
+вреду или его поддержки. Это обязательное условие использования, которое
+нужно сохранять при распространении кода и предоставлении прав на него.
 Сторонние данные и материалы сохраняют лицензии, перечисленные в ASSET_LICENSES.md.

@@ -26,7 +26,7 @@ import {courtsAt,courtSurface,courtRamp,courtApron,hockeyCourt} from '../environ
 import { buildingProfile,collisionFootprint } from '../buildings/profile';
 import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt} from '../buildings/construction';
-import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
+import { entranceColliders,entranceSurface,entranceDesign,entranceAprons,serviceWall } from '../buildings/entrance';
 import { towerColliders,towerDetailAt } from '../buildings/tower';
 import { renderSiteModel,siteGeometry } from '../buildings/site-model';
 import { renderEraModel } from '../buildings/era-model';
@@ -130,7 +130,12 @@ export class World {
     yield {value:.08,message:'Прокладываем дороги и тротуары…'};
     const groundStart=performance.now();
     for(const p of parkingAt(this.data,year))layer(p.id,parkingGround(p),mats.asphalt,20);
-    for(const item of streetGround(roadsAt(this.data,year),parkingAt(this.data,year).flatMap(parkingGround)).layers)layer(item.id,item.quads,mats[item.material],item.priority,item.solid);
+    const streets=streetGround(roadsAt(this.data,year),parkingAt(this.data,year).flatMap(parkingGround));
+    for(const item of streets.layers)layer(item.id,item.quads,mats[item.material],item.priority,item.solid);
+    for(const b of this.buildings)if(stageAt(b,year)!=='construction')for(const [i,entry] of (b.entrances?.value??[]).entries()){
+      const quads=entranceAprons(b,entry,BUILDING_MODEL_YEAR).flatMap(q=>streets.carriageways.cut(q));
+      if(quads.length)layer(b.id+'-entry-apron-'+i,quads,mats.sidewalk,42,true);
+    }
     for(const court of courtsAt(this.data,year)){
       const q=courtSurface(court.points),ramp=courtRamp(court.points),apron=courtApron(court.points),mat=court.style==='wood-low'?mats.path:mats.asphalt;
       layer(court.id,[q],mat,45);layer(court.id+'-approach',[ramp],mat,46);layer(court.id+'-grass-apron',apron,mats.grass,0);

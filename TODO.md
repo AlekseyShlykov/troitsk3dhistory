@@ -1,5 +1,16 @@
 # Work queue
 
+## Reference review and integration — 2026-12-10
+
+- [x] Compare pending work against14 newer main commits; preserve expansion, square/passage/Central28, fences/paint and photo/map contribution changes. Reuse committed grass-seam/kerb fixes and remove duplicate tests.
+- [x] Recheck owner-confirmed Сиреневый10 on four public2025 panoramas; add central upper porch, basement descent, side upper entry, brick cheeks, clear lower glazing and two modern conifers; preserve the opposite residential porch and chronology.
+- [x] Review73 records/266 reference sectors (2025 and2010 proxies); correct34 extension facades, retain explicit limits for hidden balcony/window counts. Refine the stone play fortress using supplied2025/2012/satellite views; no1985 invention.
+- [x] Preserve main street/broad boulevard surfaces at subordinate junctions; give small porch aprons shared terrain-following rendering/grounding.
+- [x] Extend the same FABDEM tile through the Kaluzhskoe bounds with a buffer; preserve previous source samples; make the collector window follow crop bounds. This completes the DEM-crop task in the preceding checkpoint.
+- [x] Add both owner loading phrases, preserve the archive line, apply attribution/non-harm terms in LICENSE/README/NOTICE and preserve asset licences.219 unit +5 API tests and build pass.
+- [x] Complete final merged-build native Chrome checks:26 passed, no runtime/WebGL/empty-buffer errors; six aerial views with132 ray-grid positions each show no confirmed gaps. Record measured readiness46.23s and27.8/29.7/37.7FPS (2025/2005/1985, medium) with environment/limits in reports/performance.md.17 generated files remain byte-identical after regeneration.
+- [ ] Find unobscured views/measurements before claiming exact all-side balcony/window counts or exact hidden upper access levels; the2010 proxy is unavailable at Сиреневый10, so2005 finishes remain inferred.
+
 ## Square, Сиреневый 1 passage, Центральная 28 entrances, 1985 Октябрьский forest, lawn holes — 2026-12-09
 
 - [x] 2025 square by Сиреневый 1/1с1/2 from the owner's panoramas: stepped fountain (jet pool + 4 stone-capped brick tiers with water channels), three long brick benches, four twin/stacked globe lamps, plain blue banner on the round-window arch bridge (no lettering).
@@ -20,7 +31,7 @@
 - [x] Railway project troitsk3dhistory-api / comments-api (europe-west4, volume /data, origins buildtounderstand.dev + alekseyshlykov.github.io); health OK.
 - [x] GitHub variables COMMENTS_API_URL/PHOTOS_API_URL set by the owner; Pages republished; map suggestions and photo compression live.
 - [ ] Migrate .local/comments.sqlite to the server?
-- [ ] Extend the FABDEM crop to x≈1820, z≈1320 after the concurrent terrain work lands (strip east of x=1100 is clamped).
+- [x] Extend the FABDEM crop beyond Kaluzhskoe: source bounds now[-1100,-1100,1900,1400], completed in the2026-12-10 integration; the old strip no longer relies on clamped source heights.
 - [x] Import the CC BY "Fence PO-2" (Pryp) GLB (owner downloaded it; per-cell thin instances).
 - [ ] Decide whether institute buildings (founded before 1985) show in 1985.
 

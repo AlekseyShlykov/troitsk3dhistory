@@ -32,6 +32,8 @@ export type SitePart=(
  |{kind:'column';edge:number;s:number;d:number;top:number;r:number;mat:string}) & {id?:string};
 export interface SiteWall {id:string;points:Point[];height:number;thickness:number;piers?:boolean}
 export interface SiteModel {
+  /** Omit to replace every generic porch; otherwise replace only these faces. */
+  entranceEdges?:number[];
   basis:string;
   /** Palette per displayed era; geometry never reads it. Missing eras use 2025. */
   palettes:Record<string,Record<string,SiteFinish>>;

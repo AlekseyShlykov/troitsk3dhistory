@@ -20,6 +20,12 @@ const flat={source:'test',url:'',sourceResolutionMetres:10,verticalDatum:'test',
 installElevation(flat);installTerrainCuts([]);
 const road:Road={id:'drive',name:'',kind:'service',width:4,points:[[-15,0],[15,0]],crossSection:{kerbSides:['left','right'],kerbLift:.17,vergeWidth:2,vergeLift:.15,vergeBlend:2}};
 describe('kerbs bound roads and retain raised soil',()=>{
+ it('keeps a broad promenade continuous across minor drives and yields to the main street',()=>{
+  const main:Road={id:'promenade',name:'Сиреневый бульвар',kind:'pedestrian',surface:'paving_stones',width:5,points:[[-15,0],[15,0]],crossSection:{lift:.15,kerbSides:['left','right']}},drive:Road={...road,id:'branch',width:3,points:[[0,-12],[0,12]]};
+  const at=(ways:Road[])=>resolveSurfaces(streetGround(ways).layers).layers.filter(l=>l.quads.some(q=>stripHeight(q,.17,.13)!==null));
+  expect(at([main,drive]).map(l=>l.material)).toEqual(['paving']);
+  expect(at([main,{...drive,kind:'secondary',width:7}]).map(l=>l.material)).toEqual(['asphalt']);
+ });
  it('shares road/kerb/soil heights and smoothly rejoins the original DEM on both sides',()=>{
   const layers=resolveSurfaces(streetGround([road]).layers).layers;
   const at=(x:number,z:number)=>layers.flatMap(l=>l.quads.map(q=>stripHeight(q,x,z))).filter((h):h is number=>h!==null);

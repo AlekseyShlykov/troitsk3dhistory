@@ -10,6 +10,8 @@ export const LOADING_STAGES=[
 
 /** Owner phrases (2026-12-08). Until there is one per stage they repeat in order. */
 export const LOADING_LINES=[
+  'Готовим концерт в ЦМД.',
+  'Репетируем театральную постановку.',
   'Измеряем расстояние от Троицка до Парижа…',
   'Реконструируем Сиреневый бульвар…',
   'Выбираем Совет депутатов…',

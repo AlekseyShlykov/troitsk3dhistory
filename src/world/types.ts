@@ -128,7 +128,7 @@ export interface ParkingArea extends PublicSpace {rows:{start:Point;end:Point;in
 export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'globe-lamp'|'banner';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
-  rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number}[];sand?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+  rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number;cap?:'flat'|'cone'}[];sand?:{s:number;d:number;r:number};benches?:{s:number;d:number;yaw:number;back:boolean}[];flowerbed?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {

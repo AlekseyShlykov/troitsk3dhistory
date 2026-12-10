@@ -17,6 +17,11 @@ import type {WorldData} from '../src/world/types';
 const data=raw as unknown as WorldData;
 
 describe('georeferenced elevation and visible ground',()=>{
+  it('covers the entire expanded playable map with source terrain and a buffer',()=>{
+    expect(dem.x0).toBeLessThan(data.meta.bounds[0]-60);expect(dem.z0).toBeLessThan(data.meta.bounds[1]-60);
+    expect(dem.x0+(dem.columns-1)*dem.step).toBeGreaterThan(data.meta.bounds[2]+60);
+    expect(dem.z0+(dem.rows-1)*dem.step).toBeGreaterThan(data.meta.bounds[3]+60);
+  });
   it('retains source resolution, absolute datum and non-synthetic local heights',()=>{
     expect(dem.sourceResolutionMetres).toBe(30);expect(dem.verticalDatum).toContain('EGM2008');
     expect(dem.heights.length).toBe(dem.rows*dem.columns);expect(dem.min).toBeGreaterThan(150);expect(dem.max).toBeLessThan(250);

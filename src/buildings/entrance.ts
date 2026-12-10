@@ -7,8 +7,18 @@ import type { StandardMaterial } from '@babylonjs/core/Materials/standardMateria
 import { Batches } from '../environment/batch';
 import { signMaterial,wallMaterial } from '../environment/materials';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
-import { terrainHeight } from '../world/math';
+import { terrainHeight,nearestOnSegment } from '../world/math';
 import type { Building, Entrance, EntranceDesign, Year,Point } from '../world/types';
+import type {GroundStrip} from '../environment/surfaces';
+
+/** A partial site model can author a shopfront while keeping the residential
+ * porch on the opposite face and its existing movement/collision behavior. */
+export function siteReplacesEntrance(b:Building,entry:Entrance){
+ const model=b.siteModel?.value;if(!model)return false;if(!model.entranceEdges)return true;
+ let edge=-1,distance=Infinity;
+ for(let i=0;i<b.footprint.length;i++){const q=nearestOnSegment(entry.position,b.footprint[i],b.footprint[(i+1)%b.footprint.length]),d=Math.hypot(entry.position[0]-q[0],entry.position[1]-q[1]);if(d<distance){edge=i;distance=d;}}
+ return model.entranceEdges.includes(edge);
+}
 
 export const entranceDesign=(b:Building,entry?:Entrance,year?:Year):EntranceDesign=>{
   const fallback:EntranceDesign=b.entranceDesign?.value??{kind:'generic',observedFrom:2025,width:2.05,depth:.35,doorWidth:1.35,landingHeight:b.entrances?.value.length ? .36 : 0,landingDepth:.55,steps:2,tread:.275};
@@ -49,15 +59,30 @@ export function entryRise(design:EntranceDesign,s:number,d:number):number|null {
 }
 
 export function entranceSurface(b:Building,entry:Entrance,x:number,z:number,year?:Year):number|null {
-  if(b.siteModel)return null;
+  if(siteReplacesEntrance(b,entry))return null;
   const dx=x-entry.position[0],dz=z-entry.position[1],[nx,nz]=entry.normal;
   const rise=entryRise(entranceDesign(b,entry,year),dx*nz-dz*nx,dx*nx+dz*nz);
   return rise===null?null:terrainHeight(...entry.position)+rise;
 }
 
+/** Small pre-existing porch aprons share the ground layout, instead of boxes
+ * buried halfway in the lawn on a slope. Route masks trim their road end. */
+export function entranceAprons(b:Building,entry:Entrance,year:Year):GroundStrip[]{
+  if(siteReplacesEntrance(b,entry))return [];
+  const design=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position;
+  const apron=(s0:number,s1:number,d0:number,d1:number,lift:number):GroundStrip=>{
+    const points=[[s0,d0],[s1,d0],[s0,d1],[s1,d1]].map(([s,d])=>[x+nz*s+nx*d,z-nx*s+nz*d] as Point);
+    return {points,heights:points.map(p=>terrainHeight(...p)+lift),bounds:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]};
+  };
+  const end=design.landingDepth+design.steps*design.tread,half=(design.width+.65)/2;
+  const out=[apron(-half,half,end,end+1.2,.05)];
+  if(year>=design.observedFrom&&design.serviceDoor){const s=design.serviceDoor,mid=s.side*s.offset;out.push(apron(mid-(s.width+.8)/2,mid+(s.width+.8)/2,0,1.7,.025));}
+  return out;
+}
+
 export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,batch:Batches,m:Record<string,StandardMaterial>) {
   // Authored site models render their own porches; entrance records stay as data.
-  if(b.siteModel)return terrainHeight(...entry.position);
+  if(siteReplacesEntrance(b,entry))return terrainHeight(...entry.position);
   const style=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,ground=terrainHeight(x,z),yaw=Math.atan2(nx,nz);
   const at=(s:number,y:number,d:number)=>new Vector3(x+nz*s+nx*d,ground+y,z-nx*s+nz*d);
   const box=(key:string,mat:StandardMaterial,s:number,y:number,d:number,w:number,h:number,depth:number)=>batch.add(key+'-'+mat.name,'box',mat,at(s,y,d),new Vector3(w,h,depth),yaw);
@@ -153,7 +178,6 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     const wing=offset+side*(s.width/2+.19);
     box('entry-service-wingwalls',m.entryWall,wing,s.wingHeight/2,s.wingDepth/2,.18,s.wingHeight,s.wingDepth);
     box('entry-service-canopies',m.entryWall,offset,s.wingHeight-.08,s.wingDepth*.4,s.width+.5,.14,s.wingDepth*.8);
-    box('entry-service-aprons',m.sidewalk,offset,.0125,.85,s.width+.8,.025,1.7);
   }
   if(style.brickCheeks?.length&&landing>0)for(const side of style.brickCheeks){
     if(style.returnRamp?.side!==side)box('entry-brick-cheek-landings',m.entryBrick,side*(total/2+.15),(landing+.12)/2,style.landingDepth/2,.3,landing+.12,style.landingDepth);
@@ -231,13 +255,12 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
       beam('entry-round-white-trim',m.entryWall,at(side+.015,cy+Math.sin(a)*(radius+.045),cd+Math.cos(a)*(radius+.045)),at(side+.015,cy+Math.sin(b)*(radius+.045),cd+Math.cos(b)*(radius+.045)),.13,.10);
     }
   }
-  // A small approach apron, never a newly invented historical network path.
-  box('entry-aprons',m.sidewalk,0,.025,style.landingDepth+style.steps*style.tread+.6,total+.65,.05,1.2);
+  // Approach aprons are drawn once by the shared ground layout.
   return ground+landing;
 }
 
 export function serviceWall(b:Building,entry:Entrance,year:Year){
-  if(b.siteModel)return null;
+  if(siteReplacesEntrance(b,entry))return null;
   const design=entranceDesign(b,entry,year),s=design.serviceDoor;if(!s)return null;
   const offset=s.side*(s.offset+s.width/2+.19),[nx,nz]=entry.normal;
   const polygon:Point[]=[[-.09,0],[.09,0],[.09,s.wingDepth],[-.09,s.wingDepth]].map(([a,d])=>[entry.position[0]+nz*(offset+a)+nx*d,entry.position[1]-nx*(offset+a)+nz*d]);
@@ -246,7 +269,7 @@ export function serviceWall(b:Building,entry:Entrance,year:Year){
 
 /** Solid observed entrance volumes (closed vestibules, canopy columns). */
 export function entranceColliders(b:Building,entry:Entrance,year:Year){
-  if(b.siteModel)return [];
+  if(siteReplacesEntrance(b,entry))return [];
   const design=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,bottom=terrainHeight(x,z),out:{polygon:Point[];bottom:number;top:number}[]=[];
   const rect=(s0:number,s1:number,d0:number,d1:number):Point[]=>[[s0,d0],[s1,d0],[s1,d1],[s0,d1]].map(([s,d])=>[x+nz*s+nx*d,z-nx*s+nz*d]);
   const v=design.vestibule;
