@@ -7,6 +7,7 @@
 - [x] Центральная 28 in every present era: brick lower two storeys on the street/south faces, arched first-floor windows (loggias start at floor 2 on the street side), canopy on stone piers, raised terrace with parapet and steps, south brick stair tower/landing/16-step flight, brick enclosures, double pier and raised bed.
 - [x] 1985 woodland over the sites of later houses on Октябрьский проспект (owner statement; 30 m around later footprints minus 1985 buildings/routes; 220 strips).
 - [x] White lawn wedges were holes to the sky under seams between grass bands of different height: grass layers now get sealed rims 3 cm below the DEM; folded (non-convex) bands are split into triangles before masking (same fix as the concurrent session's uncommitted work). Browser ray scan over all eras.
+- [x] Terrain mesh now spans the whole map bounds (outside the ±1100 m FABDEM grid it uses clamped edge heights); the Pushkovykh/Kaluzhskoe strip no longer shows the sky between roads.
 - [x] README: how to contribute (photos, map suggestions, radio music) and rules for reusing the map; consent notes in the photo form and editor.
 - [ ] Owner check of the interpreted volumes (stair tower size, canopy position, passage width, fountain tiers) against the site; send screenshots/corrections.
 - [ ] Banner text, exact lamp count and bench positions are not reproduced/measured.

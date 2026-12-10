@@ -22,9 +22,15 @@ export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mas
   // Cells touched by an installed local cut are subdivided (0.5 m) with the same
   // diagonal, so rendered ground equals terrainHeight there and stays exact elsewhere.
   const boxes=terrainCutBounds(),pad=grid.step;
-  const fine=(i:number,j:number)=>{const x=grid.x0+i*grid.step,z=grid.z0+j*grid.step;return boxes.some(([x0,z0,x1,z1])=>x+grid.step>=x0-pad&&x<=x1+pad&&z+grid.step>=z0-pad&&z<=z1+pad);};
-  for(let j=0;j<grid.rows;j++)for(let i=0;i<grid.columns;i++) {
-    const x=grid.x0+i*grid.step,z=grid.z0+j*grid.step;
+  // The mesh spans the whole map even where the elevation grid stops (the
+  // extension strips east of x=1100 / north of z=1100): outside the grid
+  // terrainHeight clamps to the edge values. Without this those lawns were
+  // missing and showed the sky as white areas.
+  const i0=Math.min(0,Math.floor((bounds[0]-grid.x0)/grid.step)-1),j0=Math.min(0,Math.floor((bounds[1]-grid.z0)/grid.step)-1);
+  const columns=Math.max(grid.columns,Math.ceil((bounds[2]-grid.x0)/grid.step)+2)-i0,rows=Math.max(grid.rows,Math.ceil((bounds[3]-grid.z0)/grid.step)+2)-j0;
+  const fine=(i:number,j:number)=>{const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step;return boxes.some(([x0,z0,x1,z1])=>x+grid.step>=x0-pad&&x<=x1+pad&&z+grid.step>=z0-pad&&z<=z1+pad);};
+  for(let j=0;j<rows;j++)for(let i=0;i<columns;i++) {
+    const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step;
     positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);
 
   }
@@ -34,11 +40,11 @@ export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mas
     const fragments=mask.cut(q);if(fragments.length===1&&fragments[0]===q){indices.push(a,b,c);return;}
     for(const f of fragments){const start=positions.length/3;for(let i=0;i<3;i++){const p=f.points[i];positions.push(p[0],f.heights[i],p[1]);uvs.push(p[0]/2,p[1]/2);}indices.push(start,start+1,start+2);}
   };
-  for(let j=0;j<grid.rows-1;j++)for(let i=0;i<grid.columns-1;i++)if(!fine(i,j)){const a=j*grid.columns+i,b=a+1,c=a+grid.columns,d=c+1;face(a,b,c);face(b,d,c);}
+  for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++)if(!fine(i,j)){const a=j*columns+i,b=a+1,c=a+columns,d=c+1;face(a,b,c);face(b,d,c);}
   const n=Math.round(grid.step*2);
-  for(let j=0;j<grid.rows-1;j++)for(let i=0;i<grid.columns-1;i++){
+  for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++){
     if(!fine(i,j))continue;
-    const start=positions.length/3,x0=grid.x0+i*grid.step,z0=grid.z0+j*grid.step;
+    const start=positions.length/3,x0=grid.x0+(i+i0)*grid.step,z0=grid.z0+(j+j0)*grid.step;
     for(let b=0;b<=n;b++)for(let a=0;a<=n;a++){const x=x0+a*grid.step/n,z=z0+b*grid.step/n;positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);}
     for(let b=0;b<n;b++)for(let a=0;a<n;a++){const p=start+b*(n+1)+a,q=p+1,r=p+n+1,t=r+1;face(p,q,r);face(q,t,r);}
   }
