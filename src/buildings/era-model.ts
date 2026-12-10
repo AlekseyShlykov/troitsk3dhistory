@@ -13,7 +13,7 @@ type Range=[number,number];
  * one geometry for every era). Each part is drawn only in its listed eras. */
 export type EraPart=(SitePart|
   /** Extruded ornamental silhouette in the facade's (s,y) plane. */
-  {kind:'profile-wall';edge:number;outline:[number,number][];d:Range;mat:string}|
+  {kind:'profile-wall';edge:number;outline:[number,number][];d:Range;mat:string;solid?:boolean}|
   {kind:'disc';edge:number;s:number;y:number;r:number;depth:number;d0?:number;mat:string;rim?:string}|
   {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
   {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[]};
@@ -40,7 +40,7 @@ export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
     const pts=b.footprint,a=pts[part.edge],q=pts[(part.edge+1)%pts.length],L=Math.hypot(q[0]-a[0],q[1]-a[1]),dx=(q[0]-a[0])/L,dz=(q[1]-a[1])/L,[nx,nz]=outwardNormal(pts,part.edge);
     const at=(s:number,d:number,y:number)=>[a[0]+dx*s+nx*d,datum+y,a[1]+dz*s+nz*d];
     if(part.kind==='profile-wall'){
-      const polygon=part.outline,indices=earcut(polygon.flat());
+      const polygon=part.outline,indices=earcut(polygon.flat()),area=polygon.reduce((v,p,i)=>v+p[0]*polygon[(i+1)%polygon.length][1]-polygon[(i+1)%polygon.length][0]*p[1],0);
       for(const side of [0,1])for(let k=0;k<indices.length;k+=3){
         const [a,b,c]=indices.slice(k,k+3).map(i=>at(polygon[i][0],part.d[side],polygon[i][1]));
         const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
@@ -49,7 +49,14 @@ export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
       }
       for(let k=0;k<polygon.length;k++){
         const a=polygon[k],c=polygon[(k+1)%polygon.length],A=at(a[0],part.d[0],a[1]),B=at(c[0],part.d[0],c[1]),C=at(c[0],part.d[1],c[1]),D=at(a[0],part.d[1],a[1]);
-        tri(part.mat,A,B,C);tri(part.mat,A,C,D);
+        // Outward side normals depend on both polygon and footprint winding.
+        const sign=area>0?1:-1,ns=(c[1]-a[1])*sign,ny=-(c[0]-a[0])*sign,u=B.map((v,i)=>v-A[i]),v=C.map((v,i)=>v-A[i]);
+        const facing=(u[1]*v[2]-u[2]*v[1])*ns*dx+(u[2]*v[0]-u[0]*v[2])*ny+(u[0]*v[1]-u[1]*v[0])*ns*dz;
+        if(facing>=0){tri(part.mat,A,B,C);tri(part.mat,A,C,D);}else{tri(part.mat,A,C,B);tri(part.mat,A,D,C);}
+      }
+      if(part.solid){
+        const s0=Math.min(...polygon.map(p=>p[0])),s1=Math.max(...polygon.map(p=>p[0]));
+        g.colliders.push({id:`${b.id}-era-profile-${part.edge}-${s0}`,polygon:[at(s0,part.d[0],0),at(s1,part.d[0],0),at(s1,part.d[1],0),at(s0,part.d[1],0)].map(p=>[p[0],p[2]]),bottom:datum+Math.min(...polygon.map(p=>p[1])),top:datum+Math.max(...polygon.map(p=>p[1]))});
       }
     }else if(part.kind==='disc'){
       // Round relief/window panel standing proud of its wall plane d0 (front face + edge band).

@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-10T21:35:14.835Z",
+  "url": "http://127.0.0.1:4183",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "platform": "darwin",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "chrome": "158.0.8127.109"
+  },
+  "checks": [
+    "Modern inventory and former-house exclusion retained",
+    "Спортивная улица, 5: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 7: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 9: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 3: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 8: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 6: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 11: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 13: visible nonempty shell and attributed model geometry",
+    "Спортивная улица, 13А: visible nonempty shell and attributed model geometry",
+    "odd frontage: free grounded walking4.5m/s",
+    "even frontage: free grounded walking4.5m/s",
+    "panel courtyard: free grounded walking4.5m/s",
+    "2025: presence and existing free walking retained",
+    "No runtime or WebGL buffer errors"
+  ],
+  "errors": [],
+  "gpuErrors": [],
+  "views": [
+    {
+      "id": "osm-way-44104660",
+      "address": "Спортивная улица, 5",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 10,
+        "vertices": 36968,
+        "bottom": -7.5633453999999976,
+        "top": 27.25088945,
+        "authored": 9
+      }
+    },
+    {
+      "id": "osm-way-44104661",
+      "address": "Спортивная улица, 7",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 6,
+        "vertices": 16314,
+        "bottom": -6.870421399999989,
+        "top": 7.82958045566668,
+        "authored": 2
+      }
+    },
+    {
+      "id": "osm-way-44104674",
+      "address": "Спортивная улица, 9",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 6,
+        "vertices": 16410,
+        "bottom": -6.834723150000007,
+        "top": 7.865278705666662,
+        "authored": 2
+      }
+    },
+    {
+      "id": "osm-way-44104681",
+      "address": "Спортивная улица, 3",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 9,
+        "vertices": 22912,
+        "bottom": -7.4249131999999864,
+        "top": 27.276874349999996,
+        "authored": 8
+      }
+    },
+    {
+      "id": "osm-way-83914104",
+      "address": "Спортивная улица, 8",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 11,
+        "vertices": 28108,
+        "bottom": -7.470327600000013,
+        "top": 5.614572700000024,
+        "authored": 10
+      }
+    },
+    {
+      "id": "osm-way-83914108",
+      "address": "Спортивная улица, 6",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 11,
+        "vertices": 27952,
+        "bottom": -7.537054400000011,
+        "top": 5.528955049999992,
+        "authored": 10
+      }
+    },
+    {
+      "id": "osm-way-137447155",
+      "address": "Спортивная улица, 11",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 8,
+        "vertices": 3082,
+        "bottom": -7.29985515416858,
+        "top": -1.3928138499999845,
+        "authored": 7
+      }
+    },
+    {
+      "id": "osm-way-137447157",
+      "address": "Спортивная улица, 13",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 5,
+        "vertices": 7048,
+        "bottom": -7.22854660000001,
+        "top": 0.6313284499999945,
+        "authored": 4
+      }
+    },
+    {
+      "id": "osm-way-520811701",
+      "address": "Спортивная улица, 13А",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 6,
+        "vertices": 1312,
+        "bottom": -7.207610000000011,
+        "top": -3.204529700000003,
+        "authored": 5
+      }
+    }
+  ],
+  "performance": [
+    {
+      "year": 2025,
+      "wallFps": 31.72197680265666,
+      "generationMs": 28791.100000023842,
+      "triangles": 12677445,
+      "meshes": 7205,
+      "materials": 688,
+      "textures": 578,
+      "buildings": 265,
+      "trees": {
+        "forest": 10356,
+        "observed": 133
+      }
+    }
+  ],
+  "success": true,
+  "readyMs": 32378.225846,
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+}

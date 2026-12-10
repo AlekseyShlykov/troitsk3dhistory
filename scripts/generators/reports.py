@@ -29,8 +29,10 @@ with (folder/'height_audit.csv').open('w', newline='') as stream:
     for building in buildings:
         ids=set(building['floors']['evidence']+building['height']['evidence'])
         for key in ['appearance','entrances','lowRise','wallFinishes','facadeWindows','civic']:
-            ids.update(building.get(key,{}).get('evidence',[]))
-        if 'church-review-2022' in ids:
+            ids.update((building.get(key) or {}).get('evidence',[]))
+        if 'sportivnaya-facades-2026-12-10' in ids:
+            status='Sportivnaya2025 street/courtyard/end references; visibility per view in sportivnaya-facades-2026-12-10.json; hidden counts/metres inferred, former same-number houses separate'
+        elif 'church-review-2022' in ids:
             status='Published upper/lower church levels and2022 exterior inspected;30m pre-project height, finish survival and multi-volume silhouette inferred; all-side survey incomplete'
         elif 'clinic-stage-2025' in ids:
             status='Dated2025 four-level construction frame; later OSM plan alignment, slab/column metrics and exact infill progress inferred; completed2026 facade withheld'
@@ -73,7 +75,7 @@ with (folder/'window_audit.csv').open('w',newline='') as stream:
         for face in b.get('wallFinishes',{}).get('value',[]):ends+=len(face['edges'])*len(face.get('windowColumns',[]))*b['floors']['value']
         ids=set(b.get('facadeWindows',{}).get('evidence',[])+b.get('wallFinishes',{}).get('evidence',[]))
         for key in ['appearance','entrances','lowRise','towerDetail']:
-            ids.update(b.get(key,{}).get('evidence',[]))
+            ids.update((b.get(key) or {}).get('evidence',[]))
         known=bool(regular or ends)
         scope='Partial inferred facade pattern; balcony glazing separate; hidden/altered bays unverified' if known else 'No complete counted elevation; generic/occluded or individually authored utility openings'
         tower=b.get('towerDetail',{}).get('value')

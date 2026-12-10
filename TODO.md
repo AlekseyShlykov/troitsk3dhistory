@@ -1,5 +1,14 @@
 # Work queue
 
+## Улица Спортивная — фасады по обе стороны, 2026-12-10
+
+- [x] Review56 sectors/42 cameras, preserve actual2025/2010/2012/2018 capture dates and mark rejected foreground houses/sports hall. Cover nine current addresses, two historical3/5 records and unresolved former1.
+- [x] Refine all nine current models:3/5 fields/glass/retail base,6/8 brick courses/windows/balcony stacks,7/9 tint/plinth/pipe with licensed shell and four existing entrances retained,11 siding/hip/porch,13 glazing and existing kiosk13A. Remove duplicate civic openings on3/5; keep dates and geography unchanged.
+- [x] Separate evidence/manual specs/deterministic generation; no proprietary pixels. Pass238 unit +5API tests/build,14 byte-identical exports,19 three-era functional +15 final modern browser checks; inspect27 modern and2 historical game views. Record environment/FPS in reports/sportivnaya_facade_review.md.
+- [ ] Locate a reliable historical footprint and own readable elevations of former1 before adding its four-storey model; registry/developer mentions alone do not place it.
+- [ ] Obtain own unoccluded old3/5 elevations, concealed6/8 entries/rear ends and complete7/9 balcony arrangements. Current hidden repetitions, porch/roof metres and individual glazed enclosures remain inferred.
+- [ ] Establish dated finish changes and13A's earlier roof form; later2012/2018 views and shared modern models are not proof of2005 appearance.
+
 ## Улица Пушковых — фасады по обе стороны, 2026-12-10
 
 - [x] Inventory14 addresses, review58 panorama sectors/45 cameras with explicit2025/2018/2012 dates; correct former foreground misidentification at1 and missed balconies at7/9.

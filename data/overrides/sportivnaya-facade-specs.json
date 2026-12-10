@@ -1,0 +1,24 @@
+{
+  "note": "Manual interpretation of dated panorama references, separate from collection and chronology. Metres, hidden repetitions and exact colours are estimates. Existing footprints, dates, entrances and licensed panel geometry are retained unless explicitly stated. No source pixels.",
+  "buildings": {
+    "osm-way-44104681": {
+      "type": "renovation", "wall": "#858587", "frontEdge": 1,
+      "faces": {"0": "loggia-end", "1": "residential", "2": "blank-end", "3": "screened"},
+      "entries": [{"edge": 1, "fraction": 0.53}, {"edge": 3, "fraction": 0.86}],
+      "note": "2025 single-section11-level replacement. Grey/buff brick fields, red accents, full-height glazed loggias, dark retail base. Two visible door zones, purposes/numbering unverified. Hidden bay counts estimated."
+    },
+    "osm-way-44104660": {
+      "type": "renovation", "wall": "#858587", "frontEdge": 7,
+      "faces": {"0": "blank-end", "1": "residential", "2": "residential", "3": "window-end", "4": "residential", "6": "blank-end", "7": "residential"},
+      "entries": [{"edge": 0, "fraction": 0.48}, {"edge": 3, "fraction": 0.64}],
+      "note": "2025 three-section L block. Readable blank striped end and opposite single-window end; northwest long face has narrow loggias, red accents and buff/grey vertical fields. Courtyard lower rows tree-obscured."
+    },
+    "osm-way-44104661": {"type": "panel", "wall": "#efeee7", "tint": "#f2f1e9", "plinth": "#929b9f", "frontEdge": 3, "pipeEdge": 3, "note": "Close2025 courtyard views show off-white panel render and grey plinth. Retain the CC BY model, four sourced entries and staircase warp. Individual enclosures and exact balcony openings remain approximate."},
+    "osm-way-44104674": {"type": "panel", "wall": "#e9e9df", "tint": "#efefe7", "plinth": "#959c9c", "frontEdge": 4, "pipeEdge": 3, "pipeLength": 71.5, "note": "Close2025 northwest views show off-white walls, grey plinth and varied broad enclosures. The distant yellow house is Shkolnaya7, not this address. Keep the existing licensed five-row model and four unnumbered source entries."},
+    "osm-way-83914108": {"type": "brick-four", "wall": "#cbbf9a", "frontEdge": 3, "runs": [{"edge": 1, "length": 55.0}, {"edge": 3, "length": 55.0}], "ends": [0,2], "balconies": [0.14,0.38,0.63,0.87], "balconyColours": ["#a7a48b","#7b625c","#aead98","#d3c9ac"], "note": "2025 southeast corner shows buff brick, red brick cornice/vertical courses, white balcony slabs and brown enclosures on floors2–4. The sports hall and foreground8 are rejected as observations of6. Hidden repetitions remain inferred."},
+    "osm-way-83914104": {"type": "brick-four", "wall": "#ccc09c", "frontEdge": 1, "runs": [{"edge": 1, "length": 53.6}, {"edge": 6, "length": 53.6}], "ends": [0,5], "balconies": [0.14,0.38,0.63,0.87], "balconyColours": ["#c8c0a3","#a5ada6","#c1b995","#997b68"], "note": "2025 street end and northwest courtyard: buff brick, sparse staggered end windows, red cornice, four main storeys, separate balcony stacks and grey plinth. Exact hidden openings/doors unverified."},
+    "osm-way-137447155": {"type": "club", "wall": "#d8cfd1", "roof": "#81757c", "frontEdge": 1, "entryFraction": 0.52, "note": "2025 light pink-grey horizontal siding, one storey, mauve hipped roof, shallow gabled metal entrance hood, low steps/rail and white window frames. Rear remains partly hidden."},
+    "osm-way-137447157": {"type": "shop", "wall": "#916e60", "frontEdge": 3, "upperBays": 8, "note": "2025 brown-brick two-level block: broad glazed ground shopfront in three groups, two door zones, dark upper frames and wall air conditioners. Plain two-row rear. Exact hidden side rhythm estimated."},
+    "osm-way-520811701": {"type": "kiosk", "wall": "#c6c8bd", "roof": "#77746b", "frontEdge": 2, "address": "Спортивная улица, 13А", "note": "Mapped13A matches the existing small footprint.2025/2018: weathered horizontal siding, small barred high windows, pitched corrugated roof with red end triangle.2012 roof/side form differs; modern shared geometry is the owner's display convention."}
+  }
+}

@@ -1,5 +1,19 @@
 # Measured performance
 
+## Sportivnaya facade checkpoint — 2026-12-10
+
+Chrome158.0.8127.109 headless, macOS, i5-8259U2.30GHz/8GiB,
+IrisPlus655 via ANGLE Metal,1440×900; medium,500m, shadows on, vegetation0.6.
+Production preview127.0.0.1:4183; camera[833,649], yaw−2.3/pitch0.18/7m.
+After1.8s settling, frames counted over4s wall time. Final2025: readiness
+32.38s, generation28.79s, **31.7FPS**, 12,677,445 triangles,
+7205 meshes, 688 materials/578 textures,265 buildings.
+Tests/build were finished before this sample; other machine load uncontrolled.
+One local sample, no speedup/smoothness guarantee. First functional three-era
+QA19/19 preceded visual follow-up; final modern QA15/15, no runtime/WebGL
+errors. Source files/limits: reports/sportivnaya-facades-final-browser.json
+and reports/sportivnaya_facade_review.md.
+
 ## Reference/integration checkpoint — 2026-12-10
 
 Native Chrome158.0.8127.109, headless1440×900, macOS, Intel i5-8259U2.30GHz,
