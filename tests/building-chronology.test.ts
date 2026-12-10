@@ -3,6 +3,7 @@ import raw from '../public/data/world.json';
 import audit from '../data/processed/historical/building-presence-audit.json';
 import oldInventory from '../data/generated/1985/inventory.json';
 import middleInventory from '../data/generated/2005/inventory.json';
+import modernInventory from '../data/generated/2025/inventory.json';
 import {stageAt,snapshot} from '../src/timeline/snapshot';
 import type {Building,WorldData} from '../src/world/types';
 const data=raw as unknown as WorldData;
@@ -14,12 +15,12 @@ describe('positive historical building presence',()=>{
  it('agrees between the runtime, Python audit and exported inventories for all buildings',()=>{
   expect(audit.rows).toHaveLength(data.buildings.length*3);
   for(const row of audit.rows)expect(stageAt(data.buildings.find(b=>b.id===row.id)!,row.year),row.id+' '+row.year).toBe(row.stage);
-  for(const [year,inventory] of [[1985,oldInventory],[2005,middleInventory]] as const)
+  for(const [year,inventory] of [[1985,oldInventory],[2005,middleInventory],[2025,modernInventory]] as const)
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
   // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
   expect(snapshot(data,1985)).toHaveLength(67);expect(snapshot(data,2005)).toHaveLength(227);
-  expect(snapshot(data,2025)).toHaveLength(264);
+  expect(snapshot(data,2025)).toHaveLength(265);
  });
  it('does not turn missing dates or a bare era allowlist into historical existence',()=>{
   const b=unknown();

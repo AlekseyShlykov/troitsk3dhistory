@@ -4609,11 +4609,12 @@
       "evidence": []
     },
     "presence": {
-      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
-      "confidence": "unknown",
+      "value": "Contemporary six-level building. The existing2025-only chronology gate is preserved after correcting the two-storey fallback.",
+      "confidence": "inferred",
       "evidence": [
-        "osm-versions-2025"
-      ]
+        "pushkovykh-facades-2026-12-10"
+      ],
+      "note": "2012 references do not establish this current volume in2005; construction year not invented."
     }
   },
   {
@@ -4723,6 +4724,24 @@
       "evidence": [
         "owner-presence-all-eras-2026"
       ]
+    }
+  },
+  {
+    "id": "manual-pushkovykh-8",
+    "address": "улица Пушковых, 8",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Separate address8 confirmed by the public map;2025 partly masked,2012 supplies the red-brick/green-roof form. Historical presence unresolved.",
+      "confidence": "inferred",
+      "evidence": [
+        "pushkovykh-facades-2026-12-10"
+      ],
+      "note": "Green roof, red brick, cream bays and chimney visible at the separately located8 envelope in2012;2025 is largely masked. Dimensions/door counts and the map split remain inferred; historical presence unknown."
     }
   }
 ]

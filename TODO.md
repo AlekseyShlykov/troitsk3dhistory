@@ -1,5 +1,15 @@
 # Work queue
 
+## Улица Пушковых — фасады по обе стороны, 2026-12-10
+
+- [x] Inventory14 addresses, review58 panorama sectors/45 cameras with explicit2025/2018/2012 dates; correct former foreground misidentification at1 and missed balconies at7/9.
+- [x] Correct nine existing models and add missing8: roofs/pediments, brick/render/cladding, window rhythms, balcony/entry groups and one-storey garage gates. Keep source pixels out of Git/runtime.
+- [x] Separate the inferred6/8 footprint correction and access envelope from source OSM, chronology, manual model specs and deterministic generation. Keep every other house/road/land/environment record unchanged.
+- [x] Refresh era inventories/footprints with the data build; preserve existing presence/dates (67/227/265). Pass228 unit +5API tests, build, source-preserving deterministic generation and23 three-era +21 final modern focused production browser checks; inspect38 game views and record final28.6FPS/32.74s readiness with environment/limits in the report.
+- [ ] Obtain readable own elevations for1,10,10с2 and internal12с49; current cameras show foreground walls/trees or no target. Do not copy3/1 or Lesnaya4A onto these records.
+- [ ] Resolve2A's five-row lower rear wing and curved facade split; survey6/8 boundary, individual townhouse units/doors, hidden7A/9 balconies/windows and exact porch/roof dimensions. Current meters and hidden repetitions remain inferred.
+- [ ] Obtain independent dated evidence for8 in1985/2005 and old finishes.2012/2018 are later geometry references; modern shared models are a display convention.
+
 ## Reference review and integration — 2026-12-10
 
 - [x] Compare pending work against14 newer main commits; preserve expansion, square/passage/Central28, fences/paint and photo/map contribution changes. Reuse committed grass-seam/kerb fixes and remove duplicate tests.

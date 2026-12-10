@@ -163,7 +163,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())
@@ -275,6 +275,9 @@ def main():
     if scope:
         a,b,c,d=original_bounds
         data['meta']['playableAreas']=[[[a,b],[c,b],[c,d],[a,d]],scope]
+        # Small authored access envelopes do not expand source collection into
+        # an entire institute/campus. They keep newly separated houses reachable.
+        data['meta']['playableAreas'].extend(copy.deepcopy(district.get('playableAreas',[])))
         data['meta']['coverageExpansion']=expansion
         data['meta']['vegetationBounds']=original_bounds
         data['environment']['spaces']=copy.deepcopy(district.get('spaces',[]))

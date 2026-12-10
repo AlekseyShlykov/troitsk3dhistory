@@ -1,6 +1,10 @@
-"""Generate inventories, temporal footprint maps, and honest coverage reports."""
+"""Generate inventories, temporal footprint maps, and honest coverage reports.
+
+--tables-only refreshes machine-readable exports without rewriting reviewed prose.
+"""
 import json
 import csv
+import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 data = json.loads((ROOT / 'public/data/world.json').read_text())
@@ -85,21 +89,16 @@ def write(name, body):
 
 
 # Shared with the data audit; TypeScript parity is covered by tests.
-from chronology import date_bounds, state_at, stage_at
+from chronology import date_bounds, state_at, stage_at, export_building_snapshots
 
 
+export_building_snapshots(data, ROOT)
 counts = {}
 for year in [1985, 2005, 2025]:
     selection = [b for b in buildings if stage_at(b, year) != 'absent']
     counts[year] = len(selection)
     out = ROOT / 'data/generated' / str(year)
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'inventory.json').write_text(json.dumps([dict(id=b['id'], address=b['address'], stage=stage_at(b, year), completed=b['completed'], presence=b['presence']) for b in selection], ensure_ascii=False, indent=2))
-    features = []
-    for b in selection:
-        points = (state_at(b, year) or {}).get('geometry', b['footprint'])
-        features.append(dict(type='Feature', id=b['id'], geometry=dict(type='Polygon', coordinates=[points+[points[0]]]), properties=dict(address=b['address'], confidence=b['completed']['confidence'])))
-    (out / 'footprints.geojson').write_text(json.dumps(dict(type='FeatureCollection', origin=data['meta']['origin'], units='local metres, east/north', year=year, features=features), ensure_ascii=False))
     def supported(f):
         return next((p for p in f.get('periods',[]) if p['year']==year and p['confidence'] in ['verified','inferred'] and p['evidence']),None)
     for name,items in [('roads',data['roads']+data.get('environment',{}).get('paths',[])),('woodland',[l for l in data['land'] if l['kind'] in ['wood','forest']])]:
@@ -111,6 +110,10 @@ for year in [1985, 2005, 2025]:
             geometry=dict(type='LineString',coordinates=p.get('points',f['points'])) if name=='roads' else dict(type='Polygon',coordinates=[r if r[0]==r[-1] else r+[r[0]] for r in rings])
             features.append(dict(type='Feature',id=f['id'],geometry=geometry,properties=dict(kind=f['kind'],evidence=p['evidence'],confidence=p['confidence'],note=p.get('note',''),**({'widthMetres':p.get('width',f['width'])} if name=='roads' else {}))))
         (out/(name+'.geojson')).write_text(json.dumps(dict(type='FeatureCollection',origin=data['meta']['origin'],units='local metres, east/north',year=year,features=features),ensure_ascii=False))
+
+if '--tables-only' in sys.argv:
+    print('Refreshed audit tables and era exports:', counts)
+    sys.exit(0)
 
 source_table = '\n'.join('| ['+s['title']+']('+s['url']+') | '+s['kind']+' | '+s['status']+' | '+s['license']+' |' for s in data['evidence'])
 write('source_inventory.md', '# Source inventory\n\nCollected/reviewed 2026-11-28. Index-only observations remain inferred.\n\n| Source | Type | Access | License / usage |\n|---|---|---|---|\n'+source_table)

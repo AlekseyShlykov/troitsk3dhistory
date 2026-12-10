@@ -12,8 +12,10 @@ type Range=[number,number];
 /** Address model whose parts may differ by era (unlike siteModel, which keeps
  * one geometry for every era). Each part is drawn only in its listed eras. */
 export type EraPart=(SitePart|
+  /** Extruded ornamental silhouette in the facade's (s,y) plane. */
+  {kind:'profile-wall';edge:number;outline:[number,number][];d:Range;mat:string}|
   {kind:'disc';edge:number;s:number;y:number;r:number;depth:number;d0?:number;mat:string;rim?:string}|
-  {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string}|
+  {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
   {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[]};
 export interface EraModel extends Omit<SiteModel,'parts'> {parts:EraPart[]}
 
@@ -37,7 +39,19 @@ export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
     if(BASE_KINDS.has(part.kind))continue;
     const pts=b.footprint,a=pts[part.edge],q=pts[(part.edge+1)%pts.length],L=Math.hypot(q[0]-a[0],q[1]-a[1]),dx=(q[0]-a[0])/L,dz=(q[1]-a[1])/L,[nx,nz]=outwardNormal(pts,part.edge);
     const at=(s:number,d:number,y:number)=>[a[0]+dx*s+nx*d,datum+y,a[1]+dz*s+nz*d];
-    if(part.kind==='disc'){
+    if(part.kind==='profile-wall'){
+      const polygon=part.outline,indices=earcut(polygon.flat());
+      for(const side of [0,1])for(let k=0;k<indices.length;k+=3){
+        const [a,b,c]=indices.slice(k,k+3).map(i=>at(polygon[i][0],part.d[side],polygon[i][1]));
+        const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+        const facing=(u[1]*v[2]-u[2]*v[1])*nx+(u[0]*v[1]-u[1]*v[0])*nz;
+        if(facing*(side?1:-1)>=0)tri(part.mat,a,b,c);else tri(part.mat,a,c,b);
+      }
+      for(let k=0;k<polygon.length;k++){
+        const a=polygon[k],c=polygon[(k+1)%polygon.length],A=at(a[0],part.d[0],a[1]),B=at(c[0],part.d[0],c[1]),C=at(c[0],part.d[1],c[1]),D=at(a[0],part.d[1],a[1]);
+        tri(part.mat,A,B,C);tri(part.mat,A,C,D);
+      }
+    }else if(part.kind==='disc'){
       // Round relief/window panel standing proud of its wall plane d0 (front face + edge band).
       const n=32,z0=part.d0??0,z1=z0+part.depth,ring=Array.from({length:n},(_,k)=>[part.s+Math.cos(k/n*Math.PI*2)*part.r,part.y+Math.sin(k/n*Math.PI*2)*part.r]);
       for(let k=0;k<n;k++){
@@ -52,8 +66,13 @@ export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
       const r0=ws>=wd?[s0+inset,(d0+d1)/2]:[(s0+s1)/2,d0+inset],r1=ws>=wd?[s1-inset,(d0+d1)/2]:[(s0+s1)/2,d1-inset];
       const c=[at(s0,d0,part.y),at(s1,d0,part.y),at(s1,d1,part.y),at(s0,d1,part.y)],ra=at(r0[0],r0[1],top),rb=at(r1[0],r1[1],top);
       const near=(p:number[])=>Math.hypot(p[0]-ra[0],p[2]-ra[2])<Math.hypot(p[0]-rb[0],p[2]-rb[2])?ra:rb;
-      for(let k=0;k<4;k++){const p=c[k],r=c[(k+1)%4],m=near(p),o=near(r);tri(part.mat,p,o,r);if(m!==o)tri(part.mat,p,m,o);}
+      const roofTri=(a:number[],b:number[],c:number[])=>{
+        const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
+        if(up>=0)tri(part.mat,a,b,c);else tri(part.mat,a,c,b);
+      };
+      for(let k=0;k<4;k++){const p=c[k],r=c[(k+1)%4],m=near(p),o=near(r);roofTri(p,o,r);if(m!==o)roofTri(p,m,o);}
       for(let k=0;k<4;k++)tri(part.mat,c[(k+1)%4],c[k],at((s0+s1)/2,(d0+d1)/2,part.y));
+      if(part.solid)g.colliders.push({id:`${b.id}-era-roof-${part.edge}-${part.s[0]}`,polygon:c.map(p=>[p[0],p[2]]),bottom:datum+part.y,top:datum+top});
     }else if(part.kind==='arch-wall'){
       // Brick bridge/screen in the plane s=at with a true semicircular arch opening.
       const [d0,d1]=part.d,[y0,y1]=part.y,[a0,a1]=part.arch.d,rad=(a1-a0)/2,cd=(a0+a1)/2,spring=part.arch.spring,seg=20;

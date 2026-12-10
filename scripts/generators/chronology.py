@@ -46,6 +46,20 @@ def stage_at(building, year):
     return 'complete'
 
 
+def export_building_snapshots(data, root):
+    """Keep inventories and footprint exports in step with the runtime build."""
+    for year in (1985, 2005, 2025):
+        selected = [b for b in data['buildings'] if stage_at(b, year) != 'absent']
+        out = root/'data/generated'/str(year)
+        out.mkdir(parents=True, exist_ok=True)
+        (out/'inventory.json').write_text(json.dumps([dict(id=b['id'], address=b['address'], stage=stage_at(b, year), completed=b['completed'], presence=b['presence']) for b in selected], ensure_ascii=False, indent=2))
+        features = []
+        for b in selected:
+            points = (state_at(b, year) or {}).get('geometry', b['footprint'])
+            features.append(dict(type='Feature', id=b['id'], geometry=dict(type='Polygon', coordinates=[points+[points[0]]]), properties=dict(address=b['address'], confidence=b['completed']['confidence'])))
+        (out/'footprints.geojson').write_text(json.dumps(dict(type='FeatureCollection', origin=data['meta']['origin'], units='local metres, east/north', year=year, features=features), ensure_ascii=False))
+
+
 def apply_building_chronology(data, root):
     overrides = json.loads((root/'data/overrides/building-chronology.json').read_text())
     by_id = {b['id']: b for b in data['buildings']}
@@ -92,3 +106,4 @@ def apply_building_chronology(data, root):
             writer.writerow([b['id'], b['address'], json.dumps(b['completed']['value']),
                              *[r['stage'] for r in selected], *[r['reason'] for r in selected[:2]],
                              ';'.join(sources[id] for id in ids if id in sources)])
+    export_building_snapshots(data, root)

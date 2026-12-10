@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-10T20:24:57.438Z",
+  "url": "http://127.0.0.1:4183",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "memoryGiB": 8,
+    "platform": "darwin",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "chrome": "158.0.8127.109"
+  },
+  "checks": [
+    "Modern inventory includes separate8 and every previous contemporary building",
+    "улица Пушковых, 7А: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 7: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 9: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 1: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 3: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 6: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 10А: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 5: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 10: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 10с2: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 12с49: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 4: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 2А: visible nonempty shell and attributed model geometry",
+    "улица Пушковых, 8: visible nonempty shell and attributed model geometry",
+    "odd frontage: walking remains free, grounded and reaches4.5m/s",
+    "even frontage: walking remains free, grounded and reaches4.5m/s",
+    "garage frontage: walking remains free, grounded and reaches4.5m/s",
+    "Separate6/8 gap has no overlapping house collider",
+    "2025: presence and existing free walking retained",
+    "2005: presence and existing free walking retained",
+    "1985: presence and existing free walking retained",
+    "No runtime or WebGL buffer errors"
+  ],
+  "errors": [],
+  "gpuErrors": [],
+  "views": [
+    {
+      "id": "osm-way-83914110",
+      "address": "улица Пушковых, 7А",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 5,
+        "vertices": 1424,
+        "bottom": -8.573824400000001,
+        "top": 3.9811393499999888,
+        "authored": 3
+      }
+    },
+    {
+      "id": "osm-way-137989346",
+      "address": "улица Пушковых, 7",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 9,
+        "vertices": 4592,
+        "bottom": -8.982082999999983,
+        "top": -0.20490721616016516,
+        "authored": 7
+      }
+    },
+    {
+      "id": "osm-way-137989347",
+      "address": "улица Пушковых, 9",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 9,
+        "vertices": 4560,
+        "bottom": -8.760186400000004,
+        "top": 6.652314699999993,
+        "authored": 7
+      }
+    },
+    {
+      "id": "osm-way-138003855",
+      "address": "улица Пушковых, 1",
+      "sourceStatus": "occluded",
+      "geometry": {
+        "meshes": 1,
+        "vertices": 64,
+        "bottom": -9.306125099999997,
+        "top": -2.0507030999999927,
+        "authored": 0
+      }
+    },
+    {
+      "id": "osm-way-138003856",
+      "address": "улица Пушковых, 3",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 6,
+        "vertices": 2408,
+        "bottom": -9.205293500000005,
+        "top": -0.4317424375499213,
+        "authored": 4
+      }
+    },
+    {
+      "id": "osm-way-144287596",
+      "address": "улица Пушковых, 6",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 11,
+        "vertices": 5792,
+        "bottom": -9.347930700000001,
+        "top": 1.5530548000000124,
+        "authored": 9
+      }
+    },
+    {
+      "id": "osm-way-144287601",
+      "address": "улица Пушковых, 10А",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 9,
+        "vertices": 6472,
+        "bottom": -11.91930379999999,
+        "top": -7.158607600000004,
+        "authored": 8
+      }
+    },
+    {
+      "id": "osm-way-144315524",
+      "address": "улица Пушковых, 5",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 8,
+        "vertices": 688,
+        "bottom": -8.564587900000015,
+        "top": -1.0241261500000034,
+        "authored": 5
+      }
+    },
+    {
+      "id": "osm-way-517920524",
+      "address": "улица Пушковых, 10",
+      "sourceStatus": "occluded",
+      "geometry": {
+        "meshes": 1,
+        "vertices": 48,
+        "bottom": -13.339487800000024,
+        "top": -8.115624299999997,
+        "authored": 0
+      }
+    },
+    {
+      "id": "osm-way-1266064041",
+      "address": "улица Пушковых, 10с2",
+      "sourceStatus": "occluded",
+      "geometry": {
+        "meshes": 1,
+        "vertices": 48,
+        "bottom": -12.78095199999998,
+        "top": -8.20745905,
+        "authored": 0
+      }
+    },
+    {
+      "id": "osm-way-214641261",
+      "address": "улица Пушковых, 12с49",
+      "sourceStatus": "unavailable",
+      "geometry": {
+        "meshes": 1,
+        "vertices": 64,
+        "bottom": -15.915091900000016,
+        "top": -7.514301649999988,
+        "authored": 0
+      }
+    },
+    {
+      "id": "osm-way-503252563",
+      "address": "улица Пушковых, 4",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 11,
+        "vertices": 2220,
+        "bottom": -9.572811200000013,
+        "top": 1.2922312500000146,
+        "authored": 9
+      }
+    },
+    {
+      "id": "osm-way-1067985353",
+      "address": "улица Пушковых, 2А",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 7,
+        "vertices": 54284,
+        "bottom": -10.30529939999999,
+        "top": 10.507179200000014,
+        "authored": 6
+      }
+    },
+    {
+      "id": "manual-pushkovykh-8",
+      "address": "улица Пушковых, 8",
+      "sourceStatus": "partial",
+      "geometry": {
+        "meshes": 11,
+        "vertices": 1470,
+        "bottom": -9.183533199999994,
+        "top": 1.5795612999999946,
+        "authored": 9
+      }
+    }
+  ],
+  "performance": [
+    {
+      "year": 2025,
+      "wallFps": 29.052238687606152,
+      "generationMs": 28630.399999976158,
+      "triangles": 12703019,
+      "meshes": 7198,
+      "materials": 624,
+      "textures": 506,
+      "buildings": 265,
+      "trees": {
+        "forest": 10356,
+        "observed": 133
+      }
+    },
+    {
+      "year": 2005,
+      "wallFps": 34.34977160022941,
+      "generationMs": 45262.20000001788,
+      "triangles": 13505721,
+      "meshes": 6404,
+      "materials": 547,
+      "textures": 451,
+      "buildings": 227,
+      "trees": {
+        "forest": 13255,
+        "observed": 4
+      }
+    },
+    {
+      "year": 1985,
+      "wallFps": 36.93216649324334,
+      "generationMs": 45640,
+      "triangles": 12748467,
+      "meshes": 4532,
+      "materials": 285,
+      "textures": 228,
+      "buildings": 67,
+      "trees": {
+        "forest": 14715,
+        "observed": 0
+      }
+    }
+  ],
+  "success": true,
+  "readyMs": 31998.453941999996,
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+}

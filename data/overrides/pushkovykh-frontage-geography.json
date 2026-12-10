@@ -1,0 +1,73 @@
+{
+  "note": "Original manual interpretation of the public street map/address point and facade observations; raw OSM is unchanged. House6 outline covers separate8; inferred 32m cut and20x14m envelope, not measured geography.",
+  "sourceUrl": "https://yandex.com.tr/maps/20674/troitsk/house/ulitsa_pushkovykh_no_8/Z04YdQdnS0MAQFtvfXh2dntqYg==/?ll=37.307267%2C55.477797&z=19",
+  "license": "Reference viewing only; project-authored approximate geometry, no image redistribution",
+  "confidence": "inferred",
+  "buildings": {
+    "osm-way-144287596": {
+      "footprint": [
+        [
+          982.083,
+          1025.152
+        ],
+        [
+          967.632,
+          1008.61
+        ],
+        [
+          1056.97,
+          930.575
+        ],
+        [
+          1071.421,
+          947.106
+        ]
+      ]
+    },
+    "manual-pushkovykh-8": {
+      "footprint": [
+        [
+          954.146,
+          1035.545
+        ],
+        [
+          944.936,
+          1025.001
+        ],
+        [
+          959.999,
+          1011.843
+        ],
+        [
+          969.209,
+          1022.388
+        ]
+      ],
+      "address": "улица Пушковых, 8",
+      "kind": "house"
+    }
+  },
+  "playableAreas": [
+    [
+      [
+        936,
+        998
+      ],
+      [
+        992,
+        998
+      ],
+      [
+        992,
+        1045
+      ],
+      [
+        936,
+        1045
+      ]
+    ]
+  ],
+  "accessNote": "Small inferred access envelope for the separated8 and6/8 gap, overlapping the existing street area. Does not extend source collection into the institute.",
+  "sourceOsmUrl": "https://www.openstreetmap.org/way/144287596",
+  "osmLicense": "ODbL-1.0, © OpenStreetMap contributors; original source outline retained in data/raw/osm/"
+}

@@ -210,3 +210,23 @@ Modern inventory increases by 40,292 triangles (about 0.92%) for the additional 
 | 2025 / hospital | 152 | 26.1 | 4411469 |
 
 27 browser checks pass: scene inventories/collision exclusions, retained dated landmarks, unchanged contemporary presence and research-atlas parity. No runtime errors. Current historical inventories33/45;2025 remains152. Raw record: chronology-results.json; evidence/coverage limits: historical_buildings_review.md.
+
+
+## Улица Пушковых — 2026-12-10
+
+228 unit +5API, production build;23 focused three-era +21 final2025 browser checks pass.
+Both street sides and6/8 gap remain walkable at4.5m/s, no runtime/WebGL/empty-buffer errors.
+14 addressed records reviewed,10 models changed/added; no imagery distributed.
+
+Native Chrome158.0.8127.109 headless, macOS/i5-8259U/8GiB/IrisPlus655,
+ANGLE Metal,1440×900, medium/shadows/500m/vegetation0.6. Final2025 standing sample
+at[1056.4,907.7], yaw−2.45/pitch0.18/distance7;1.8s settle +4s wall-frame count,
+after unit/build work ended: **28.6FPS**, readiness **32.74s**,
+generation **29.56s**; 12,703,019 triangles,
+7198 meshes/624 materials/506 textures.
+
+Initial three-era samples2025/2005/1985: 29.1/34.3/36.9FPS,
+readiness32.00s. Some generation overlapped test work; these are not an
+isolated before/after comparison. No speedup or worst-case guarantee is claimed.
+Raw environment/settings/counts: pushkovykh-facades-browser.json and
+pushkovykh-facades-final-browser.json; sources/limits: pushkovykh_facade_review.md.
