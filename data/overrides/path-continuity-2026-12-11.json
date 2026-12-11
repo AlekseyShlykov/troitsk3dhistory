@@ -1,0 +1,77 @@
+{
+  "note": "Manual correction relative to the already authored open passage. No raw OSM edit; preserve current/2005 networks elsewhere.",
+  "evidence": [
+    "owner-path-continuity-2026-12-11"
+  ],
+  "routeCorrections": [
+    {
+      "id": "osm-way-689863439",
+      "years": [
+        2005,
+        2025
+      ],
+      "points": [
+        [
+          277.65,
+          -19.53
+        ],
+        [
+          246.24,
+          -26.61
+        ]
+      ],
+      "referenceBuilding": "osm-way-41902202",
+      "evidence": [
+        "owner-panoramas-2026-12-09"
+      ],
+      "note": "Raw OSM line runs through solid facade about6m from the authored open passage. Align the route with that existing passage in both eras;1985 inherits the2005 route. Placement/width are inferred, not a survey."
+    },
+    {
+      "id": "osm-way-691939293",
+      "years": [
+        2005,
+        2025
+      ],
+      "points": [
+        [
+          362.6,
+          303.4
+        ],
+        [
+          356.9,
+          321.9
+        ]
+      ],
+      "referenceBuilding": "osm-way-138246207",
+      "evidence": [
+        "boulevard-objects-panoramas-2025"
+      ],
+      "note": "Raw OSM path crosses the solid wing east of the authored Sirenevy6 passage. Align with the existing all-era opening; centreline and width remain inferred."
+    }
+  ],
+  "landmarkCorrections": [
+    {
+      "id": "bookshop-planter-2",
+      "routeId": "osm-way-691939290",
+      "points": [
+        [
+          312.2444,
+          65.156
+        ],
+        [
+          311,
+          72
+        ],
+        [
+          298,
+          69
+        ],
+        [
+          299.1904,
+          62.4527
+        ]
+      ],
+      "note": "Trim the inferred planter edge1.35m from the mapped1.8m footway centreline, preserving the footway and the remaining raised bed. Exact planter boundary is not surveyed."
+    }
+  ]
+}

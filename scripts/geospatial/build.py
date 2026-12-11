@@ -15,6 +15,7 @@ from historical_access import apply_historical_access
 from era_2005_paths import apply_era_2005_paths
 from street_ground import apply_street_ground
 from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_forest_2005, apply_forest_1985_sites
+from path_continuity import apply_path_alignment, audit_path_continuity
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -163,7 +164,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades','sportivnaya-facades','three-streets-eras']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades','sportivnaya-facades','three-streets-eras','path-passages-2026-12-11']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())
@@ -346,11 +347,13 @@ def main():
             tree.update(copy.deepcopy({k:v for k,v in correction.items() if k!='id'}))
     # Owner-stated 2005 network: applied last, after every dated/historical patch.
     apply_era_2005_paths(data, ROOT)
+    apply_path_alignment(data, ROOT)
     apply_extension_kerbs(data, ROOT)
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)
+    audit_path_continuity(data, ROOT)
     # Roadside hedges: OSM barrier=hedge (current extracts) plus the 2025 panorama review.
     hedges=[]
     seen=set()

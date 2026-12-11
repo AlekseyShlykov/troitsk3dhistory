@@ -1,8 +1,7 @@
 """Owner-stated 1985 path network and kerbed profiles for the Pushkovykh extension.
 
 Owner statement 2026-12-08: footpaths and paths have not changed in principle
-since 1985, so the 2025 network is carried back unless a route evidently serves
-later development. A route gets an inferred 1985 period (2025 geometry reused)
+since 1985. Vehicle routes get an inferred1985 period (2025 geometry reused)
 when, along its length,
   * at most `maxNewShare` of the samples are nearer to a building built after
     1985 than to any 1985 building (within `newRadius`),
@@ -10,6 +9,11 @@ when, along its length,
   * it is not already represented by a historical 1985 corridor
     (`dupShare` of samples within `dupDistance` of an existing 1985 route),
   * it is not a cycleway, nor excluded from 2005 (no 2005 period).
+2026-12-11 owner clarification: pedestrian routes follow the2005 network;
+proximity to a future house is not an exclusion. Vehicle roads retain the
+older proximity rule. Only actual solid building parts and near-identical
+pedestrian corridors exclude automatic walking transfers. Dated1985 geometry
+and explicit exclusions still win.
 Manual include/exclude lists in data/overrides/era-1985-paths.json win.
 This is a presentation convention, not dated evidence for individual paths.
 
@@ -20,9 +24,10 @@ import copy
 import json
 import math
 
-from chronology import stage_at
+from chronology import stage_at, state_at
 
 PAVED_SKIP = {'dirt', 'earth', 'ground', 'unpaved', 'mud', 'gravel', 'fine_gravel', 'sand', 'grass'}
+PEDESTRIAN_KINDS = {'footway', 'path', 'pedestrian', 'steps', 'track', 'bridleway'}
 DEFAULT_PEDESTRIAN = dict(lift=.15, kerbSides=['left', 'right'], kerbWidth=.18, kerbLift=.17, vergeWidth=1.4, vergeLift=.15, vergeBlend=2)
 DEFAULT_ROAD = dict(lift=.035, kerbSides=['left', 'right'], kerbWidth=.18, kerbLift=.17, vergeWidth=2.2, vergeLift=.15, vergeBlend=2)
 
@@ -81,6 +86,25 @@ def _period(route, year):
     return next((p for p in route.get('periods', []) if p['year'] == year and p['confidence'] in ('verified', 'inferred') and p['evidence']), None)
 
 
+def _ground_solids(building,year):
+    """Use the same open passage strip as runtime passageColliders, not a
+    filled outline that would incorrectly block a walk through the arch."""
+    fp=(state_at(building,year) or {}).get('geometry',building['footprint'])
+    passage=building.get('passage',{}).get('value')
+    if not passage:return [fp]
+    a,b=passage['from'],passage['to'];dx,dz=b[0]-a[0],b[1]-a[1];L=math.hypot(dx,dz)
+    def clip(sign):
+        side=lambda p:sign*((p[0]-a[0])*(-dz/L)+(p[1]-a[1])*(dx/L))-passage['width']/2
+        out=[]
+        for p,q in zip(fp,fp[1:]+fp[:1]):
+            u,v=side(p),side(q)
+            if u>=0:out.append(p)
+            if (u>=0)!=(v>=0):
+                t=u/(u-v);out.append([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])
+        return out
+    return [p for p in (clip(-1),clip(1)) if len(p)>=3]
+
+
 def apply_extension_kerbs(data, root):
     ext = set()
     for name in ('pushkovykh-2025.json', 'kaluzhskoe-2025.json'):
@@ -111,21 +135,24 @@ def apply_era_1985_paths(data, root):
     for b in data['buildings']:
         s85, s25 = stage_at(b, 1985), stage_at(b, 2025)
         if s85 != 'absent':
-            old.append((b['id'], b['footprint']))
+            old.extend((b['id'],fp) for fp in _ground_solids(b,1985))
         elif s25 != 'absent':
             new.append((b['id'], b['footprint']))
     old_grid, new_grid = _Grid(old), _Grid(new)
     routes = data['roads']+data['environment']['paths']
     hist = [(r['id'], _period(r, 1985).get('points') or r['points']) for r in routes if _period(r, 1985)]
     hist_grid = _Grid(hist)
+    walking_grid = _Grid([(r['id'], _period(r,1985).get('points') or r['points']) for r in routes if r['kind'] in PEDESTRIAN_KINDS and _period(r,1985)])
     exclude = {e['id'] for e in spec['exclude']}
     report = []
     for r in routes:
-        if _period(r, 1985) or not _period(r, 2025):
+        pedestrian = r['kind'] in PEDESTRIAN_KINDS
+        if _period(r, 1985) or not (_period(r, 2025) or pedestrian and _period(r,2005)):
             continue
         reason = None
         modern, p2005 = _period(r, 2025), _period(r, 2005)
-        pts = modern.get('points') or r['points']
+        source = p2005 if pedestrian and p2005 else modern
+        pts = source.get('points') or r['points']
         if r['id'] in exclude:
             reason = 'manual exclusion'
         elif r['kind'] == 'cycleway':
@@ -143,27 +170,30 @@ def apply_era_1985_paths(data, root):
                 if dn < do:
                     new_hits += 1
             # Door approaches end at a wall; only a run through a house counts.
-            interior = samples[2:-2]
+            interior = _samples(pts,2)[1:-1] if pedestrian else samples[2:-2]
             blocked = sum(1 for p in interior if any(_poly_dist(p, poly) == 0 for _, poly in old_grid.near(p, 1))) >= 2
-            dup = sum(1 for p in samples if any(min(_seg_dist(p, a, b) for a, b in zip(line, line[1:])) < prm['dupDistance'] for _, line in hist_grid.near(p, prm['dupDistance']+1)))
+            duplicate_distance = prm['pedestrianDupDistance'] if pedestrian else prm['dupDistance']
+            duplicate_share = prm['pedestrianDupShare'] if pedestrian else prm['dupShare']
+            grid = walking_grid if pedestrian else hist_grid
+            dup = sum(1 for p in samples if any(min(_seg_dist(p, a, b) for a, b in zip(line, line[1:])) < duplicate_distance for _, line in grid.near(p, duplicate_distance+1)))
             if r['id'] in spec['include']:
                 reason = None
             elif blocked:
                 reason = 'crosses a building standing in 1985'
-            elif new_hits/len(samples) > prm['maxNewShare']:
+            elif not pedestrian and new_hits/len(samples) > prm['maxNewShare']:
                 reason = 'serves post-1985 development (%.0f%%)' % (100*new_hits/len(samples))
-            elif dup/len(samples) >= prm['dupShare']:
+            elif dup/len(samples) >= duplicate_share:
                 reason = 'already represented by a historical 1985 route'
         report.append((r['id'], r['kind'], reason or 'carried to 1985'))
         if reason:
             continue
-        surface = modern.get('surface', r.get('surface'))
-        period = dict(year=1985, confidence='inferred', evidence=list(spec['evidence']),
-                      note='Owner statement: paths essentially unchanged since 1985. Geometry reused from 2025; exact 1985 alignment, width and surface unverified.',
-                      points=copy.deepcopy(pts), width=modern.get('width', r['width']),
+        surface = source.get('surface', r.get('surface'))
+        period = dict(year=1985, confidence='inferred', evidence=list(dict.fromkeys(spec['evidence']+(spec['pedestrianEvidence']+source['evidence'] if pedestrian else []))),
+                      note=('Owner clarification2026-12-11:1985 pedestrian network almost matches2005. Geometry/width/surface reused from the2005 interpretation; later nearby houses do not date a path. Exact1985 details unverified.' if pedestrian else 'Owner statement: paths essentially unchanged since 1985. Geometry reused from 2025; exact 1985 alignment, width and surface unverified.'),
+                      points=copy.deepcopy(pts), width=source.get('width', r['width']),
                       surface='concrete' if surface in ('paving_stones', 'sett', 'paved') else surface)
-        if modern.get('crossSection') or r.get('crossSection'):
-            period['crossSection'] = {**copy.deepcopy(modern.get('crossSection', r.get('crossSection'))), 'kerbSides': []}
+        if source.get('crossSection') or r.get('crossSection'):
+            period['crossSection'] = {**copy.deepcopy(source.get('crossSection', r.get('crossSection'))), 'kerbSides': []}
         r['periods'].append(period)
     (root/'reports/era_1985_paths.csv').write_text('id,kind,decision\n'+''.join('%s,%s,%s\n' % row for row in report))
     return sum(1 for row in report if row[2] == 'carried to 1985'), len(report)

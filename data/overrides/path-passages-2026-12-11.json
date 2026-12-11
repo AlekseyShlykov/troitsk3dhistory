@@ -1,0 +1,27 @@
+{
+  "note": "Separate model opening for a mapped pedestrian tunnel; geography and building dates unchanged.",
+  "buildings": {
+    "osm-way-503248597": {
+      "passage": {
+        "value": {
+          "from": [
+            804.1704,
+            147.5018
+          ],
+          "to": [
+            810.2776,
+            140.1362
+          ],
+          "width": 2.6,
+          "height": 2.6
+        },
+        "confidence": "inferred",
+        "evidence": [
+          "osm-tunnel-525195669-2025",
+          "owner-path-continuity-2026-12-11"
+        ],
+        "note": "Raw selected2025 OSM way525195669 is highway=footway,tunnel=yes,layer=-1 through this low building. Open the existing mapped passage;2.6m width/headroom are estimates.2005 continuity follows the owner path rule; no construction date inferred."
+      }
+    }
+  }
+}

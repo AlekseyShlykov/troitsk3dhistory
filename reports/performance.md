@@ -257,3 +257,15 @@ macOS, Intel i5-8259U2.30GHz,8GiB RAM, Iris Plus655/ANGLE Metal, native headless
 | 1985 | 25.1 | 31.07 | 12799593 | 4258 / 327 / 270 |
 
 131 focused all-era browser checks pass;243 unit +5API tests/build pass. Skin height1.743524m, feet within0.5mm of ground. Runtime raw evidence: reports/three-streets-eras-browser.json; source/scale limits: reports/three_streets_era_review.md. No source pixels redistributed.
+
+## Pedestrian continuity — 2026-12-11
+
+Native headless Chrome 158.0.8127.109, macOS, Intel i5-8259U 2.30GHz, 8GiB RAM, Iris Plus655 / ANGLE Metal. Production localhost build, 1440×900, medium, shadows on, 500m render distance, vegetation0.6. One game QA browser after unit/build work ended. Initial readiness **30.10s**. Standing samples at Yubileynaya[608,503], yaw−2.2/pitch0.18/distance4.8, after1.8s settling over3.5s wall-clock windows.
+
+| Era | Wall FPS | Generation, s | Inventory triangles | Meshes | Forest / observed trees |
+|---|---:|---:|---:|---:|---:|
+| 2025 | 23.8 | 27.14 | 12,723,184 | 7204 | 10,356 / 133 |
+| 1985 | 35.1 | 31.35 | 12,916,613 | 4309 | 14,406 / 0 |
+| 2005 | 26.5 | 45.63 | 13,581,961 | 6456 | 13,255 / 4 |
+
+248 unit +5API tests and production build pass; 28 focused browser checks pass. Every sampled midpoint is free without a teleport adjustment (105 each in1985/2005,104 modern IDs), normal walking remains4.5m/s, three passage locations per era are walkable. The modern tunnel building is absent in1985, so that location is open ground then. Twelve aerial and nine passage screenshots inspected; no runtime or WebGL errors. Measurements are local samples, not a controlled speedup comparison or worst-case movement guarantee. Triangles count the total scene inventory, not per-frame visible geometry. Raw environment/settings/results: path-continuity-browser.json; evidence and inferred historical limits: path_continuity_review.md.

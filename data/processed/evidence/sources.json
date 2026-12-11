@@ -2050,5 +2050,26 @@
     "accessed": "2026-12-10",
     "status": "inferred",
     "notes": "{'targets': 40, 'sectors': 194, 'cameras': 127, 'captureYears': {2025: 83, 2010: 50, 2012: 57, 2024: 4}}. Per-target observations, capture years, source URLs and gaps in three-streets-era-review-2026-12-10.json.2010/2012 are proxies, not proof of2005 finishes; no all-side survey claim."
+  },
+  {
+    "id": "owner-path-continuity-2026-12-11",
+    "title": "Owner:1985 paths almost the same as2005; check mostly existing2025 network",
+    "url": "",
+    "kind": "owner testimony",
+    "date": "2026-12-11",
+    "accessed": "2026-12-11",
+    "license": "Project-authored",
+    "status": "inferred",
+    "notes": "Pedestrian continuity is a model assumption explicitly requested by the owner, not independently verified chronology. Preserve dated older alignments, known absent-building door exclusions and modern cycleways."
+  },
+  {
+    "id": "osm-tunnel-525195669-2025",
+    "title": "OSM2025 snapshot: pedestrian tunnel under low auto-service building",
+    "url": "https://www.openstreetmap.org/way/525195669",
+    "kind": "selected OSM geometry/tags",
+    "license": "ODbL1.0; OpenStreetMap contributors",
+    "accessed": "2026-12-11",
+    "status": "inferred",
+    "notes": "Raw expansion-2025.json: highway=footway,tunnel=yes,layer=-1; connects opposite building edges. Mapping is not a construction date. Width/headroom estimated;2005 continuity is an owner-requested inference."
   }
 ]

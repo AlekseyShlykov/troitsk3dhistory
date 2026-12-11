@@ -1,5 +1,13 @@
 # Work queue
 
+## Дорожки 1985 / 2005 / 2025 — 2026-12-11
+
+- [x] Apply the owner's 1985 ≈ 2005 clarification: restore 105 walking routes using 2005 geometry and attribution, retain separately dated old corridors, exclude only four approaches to future Solnechnaya10/12 doors. Walking IDs: 361/365/387 for 1985/2005/2025; vehicle-road rules and modern cycleways stay separate.
+- [x] Audit the 2025 network geometrically against older IDs; retain all 643 routes and six cycleways without duplicating already represented or realigned corridors. Align two lines with the existing Sirenevy1/6 passages.
+- [x] Resolve browser-discovered obstructions: open source-tagged tunnel525195669 through the existing 2005/2025 low building (estimated headroom/width), trim the inferred bookshop-planter-2 edge away from footway691939290. Recompute 1985 forest clearance around restored paths.
+- [x] Pass 248 unit +5API tests/build and 28 native Chrome checks; all 314 sampled midpoints are free with zero displacement. Inspect 12 aerial/nine passage screenshots, record performance/environment, 23 byte-identical derivatives/180 unchanged inputs and data scope; save the coherent Git checkpoint. Reports: path_continuity_review.md, path-continuity-audit.json, path-continuity-browser.json, path-continuity-reproducibility.json.
+- [ ] Obtain independent dated path/width/surface evidence before describing owner-inferred historical continuity or estimated tunnel/planter dimensions as verified.
+
 ## Юбилейная + повтор Пушковых/Спортивной, эпохи и масштаб — 2026-12-10
 
 - [x] Review40 records/194 new sectors/127 cameras on both sides and adjacent frontage, retaining actual2024/2025 vs2010/2012 capture dates and rejected foreground/foliage candidates; reuse the own2012 kiosk side reference.

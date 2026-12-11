@@ -1,7 +1,41 @@
 {
- "note": "Owner statement 2026-12-08: footpaths and paths have essentially not changed since 1985; carry the 2025 network back except routes serving post-1985 development. Applied by scripts/generators/network_backfill.py; decisions listed in reports/era_1985_paths.csv. Presentation convention, not dated evidence for individual routes.",
- "evidence": ["owner-1985-paths-2026", "osm-versions-2025"],
- "parameters": {"newRadius": 30, "maxNewShare": 0.4, "dupDistance": 6, "dupShare": 0.6},
- "include": [],
- "exclude": []
+  "note": "Owner statement 2026-12-08: footpaths and paths have essentially not changed since 1985; carry the 2025 network back except routes serving post-1985 development. Applied by scripts/generators/network_backfill.py; decisions listed in reports/era_1985_paths.csv. Presentation convention, not dated evidence for individual routes. 2026-12-11 clarification: pedestrian routes follow2005 almost unchanged, regardless of later nearby houses. Vehicle-road rules remain separate. Existing dated1985 geometry is preserved.",
+  "evidence": [
+    "owner-1985-paths-2026",
+    "osm-versions-2025"
+  ],
+  "parameters": {
+    "newRadius": 30,
+    "maxNewShare": 0.4,
+    "dupDistance": 6,
+    "dupShare": 0.6,
+    "pedestrianDupDistance": 1.0,
+    "pedestrianDupShare": 0.95
+  },
+  "include": [],
+  "exclude": [
+    {
+      "id": "observed-entry-44104622-1",
+      "reason": "Door approach to a tower absent in1985; surrounding through-paths are retained.",
+      "buildingId": "osm-way-44104622"
+    },
+    {
+      "id": "observed-entry-44104622-2",
+      "reason": "Door approach to a tower absent in1985; surrounding through-paths are retained.",
+      "buildingId": "osm-way-44104622"
+    },
+    {
+      "id": "observed-entry-44104623-1",
+      "reason": "Door approach to a tower absent in1985; surrounding through-paths are retained.",
+      "buildingId": "osm-way-44104623"
+    },
+    {
+      "id": "observed-entry-44104623-2",
+      "reason": "Door approach to a tower absent in1985; surrounding through-paths are retained.",
+      "buildingId": "osm-way-44104623"
+    }
+  ],
+  "pedestrianEvidence": [
+    "owner-path-continuity-2026-12-11"
+  ]
 }
