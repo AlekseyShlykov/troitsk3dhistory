@@ -1,5 +1,16 @@
 # Work queue
 
+## Юбилейная + повтор Пушковых/Спортивной, эпохи и масштаб — 2026-12-10
+
+- [x] Review40 records/194 new sectors/127 cameras on both sides and adjacent frontage, retaining actual2024/2025 vs2010/2012 capture dates and rejected foreground/foliage candidates; reuse the own2012 kiosk side reference.
+- [x] Author five modern assemblies and13 distinct2005 interpretations; keep geography/presence independent of allowlisted visual patches and state the later-proxy limitation in the inspector. Preserve licensed panel geometry/entrances.
+- [x] Correct October9Б from5 to2 floors; add inferred2005 presence for that annex and Pushkovykh8 from2010/2012 without inventing construction dates. Keep1985 unchanged; inventories67/229/265.
+- [x] Audit40 building heights/proportions,255 raw-coordinate geodesic edges, footprint gaps, street widths, actual skinned avatar, cars, doors/bike/trees and camera perspective. Preserve requested speeds4.5/7/21m/s and camera behavior.
+- [x] Correct shared pitched-roof winding; regression now uses Babylon's computed normals instead of duplicating a misleading geometric cross-product check. Remove duplicate seam grids on the two newly tiled civic facades.
+- [x] Complete243 unit +5API tests/build,131 all-era native Chrome checks,18 byte-identical exports/66 unchanged source inputs; record70 game screenshots,32.70s readiness and19.5/20.9/25.1FPS with environment/limits in the report. Save the coherent checkpoint in Git.
+- [ ] Obtain own unoccluded old polyclinic/hidden kindergarten elevations and Pushkovykh1/10/10с2/12с49; exact concealed windows/balconies/doors, surveyed heights and manual6/8 boundaries remain estimates.
+- [ ] Locate former Sportivnaya1 reliably before adding a historical volume; obtain own old3/5 facades.2010/2012 proxy display does not establish exact pre2005 finish changes or construction dates.
+
 ## Улица Спортивная — фасады по обе стороны, 2026-12-10
 
 - [x] Review56 sectors/42 cameras, preserve actual2025/2010/2012/2018 capture dates and mark rejected foreground houses/sports hall. Cover nine current addresses, two historical3/5 records and unresolved former1.

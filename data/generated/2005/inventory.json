@@ -1661,6 +1661,24 @@
     }
   },
   {
+    "id": "osm-way-426138916",
+    "address": "Октябрьский проспект, 9Б",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Two-storey annex visible in2010, used as an inferred2005 proxy; the former five-floor fallback had incorrectly excluded it.",
+      "confidence": "inferred",
+      "evidence": [
+        "three-streets-era-review-2026-12-10"
+      ],
+      "note": "2010 low two-storey white/gray shop annex; modern blue band/diamond decoration is not backdated. Window rhythm on hidden parts remains inferred."
+    }
+  },
+  {
     "id": "osm-way-503248597",
     "address": "Unidentified building",
     "stage": "complete",
@@ -4052,6 +4070,24 @@
         "sportivnaya-osm-history-2026"
       ],
       "note": ""
+    }
+  },
+  {
+    "id": "manual-pushkovykh-8",
+    "address": "улица Пушковых, 8",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Own2012 observation used as an inferred2005 proxy at the owner request; historical completion/1985 presence unknown.",
+      "confidence": "inferred",
+      "evidence": [
+        "three-streets-era-review-2026-12-10"
+      ],
+      "note": "Own2012 house8 shows two main floors, red brick, cream bays and green roof. Display in2005 is explicitly inferred using the requested near2010 proxy; construction year and1985 presence remain unknown."
     }
   }
 ]

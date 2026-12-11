@@ -59,6 +59,9 @@ export interface Building {
   facade: Attribute<string>; presence: Attribute<string>; states: HistoricalState[];
   /** Material observations never change model geometry or construction dates. */
   finishPeriods?:{year:Year;observedYear:number;wallColor?:string;facade?:string;confidence:Confidence;evidence:string[];note:string}[];
+  /** Explicit visual interpretation for a displayed era. Capture year remains
+   * separate; these patches cannot change geography, presence or build dates. */
+  presentationPeriods?:{year:Year;observedYear:number;confidence:Confidence;evidence:string[];note:string;model:BuildingVisualPatch}[];
   tags: Record<string, string>; background?: boolean;
   architecture?: Attribute<{bayWidth?:number;floorHeight?:number;balconyEvery?:number;balconyDepth?:number;facadeColor?:string}>;
   entrances?:Attribute<Entrance[]>;
@@ -92,6 +95,10 @@ export interface Building {
   /** Ground-level through-passage (opening, tunnel and split collider). */
   passage?:Attribute<import('../buildings/passage').Passage>;
 }
+export type BuildingVisualKey='facade'|'floors'|'height'|'architecture'|'appearance'|'verticalProfile'|'entrances'|'entranceDesign'|'facadeWindows'|'wallFinishes'|'lowRise'|'civic'|'towerDetail'|'panelDetail'|'modelAsset'|'lowPanelAsset'|'siteModel'|'eraModel'|'pitchedRoof';
+/** Null explicitly removes an obsolete optional generator, rather than merging
+ * it into the dated address model. Required facade/height/floors stay present. */
+export type BuildingVisualPatch={[K in BuildingVisualKey]?:Building[K]|null};
 /** Indexes refer to the unchanged geographic footprint. Front pair follows
  * entranceEdge; rear pair runs in the opposite direction around the shell. */
 export interface PanelModelBlock {

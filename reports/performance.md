@@ -244,3 +244,16 @@ readiness32.00s. Some generation overlapped test work; these are not an
 isolated before/after comparison. No speedup or worst-case guarantee is claimed.
 Raw environment/settings/counts: pushkovykh-facades-browser.json and
 pushkovykh-facades-final-browser.json; sources/limits: pushkovykh_facade_review.md.
+
+
+## Three-street eras and metric scale (completed2026-12-11)
+
+macOS, Intel i5-8259U2.30GHz,8GiB RAM, Iris Plus655/ANGLE Metal, native headless Chrome158.0.8127.109,1440×900, medium, shadows on, vegetation0.6. Production localhost build, one game QA browser. Initial readiness: 32.70s. Standing samples at Yubileynaya[608,503], camera yaw−2.2/pitch0.18/distance4.8, after1.8s settling over a4s wall-clock window. These are local measurements, not worst-case movement or other-machine guarantees; triangles are total scene inventory, not per-frame visible triangles.
+
+| Era | Wall FPS | Generation, s | Inventory triangles | Meshes / materials / textures |
+|---|---:|---:|---:|---:|
+| 2025 | 19.5 | 29.23 | 12723203 | 7204 / 719 / 610 |
+| 2005 | 20.9 | 48.51 | 13581470 | 6456 / 640 / 545 |
+| 1985 | 25.1 | 31.07 | 12799593 | 4258 / 327 / 270 |
+
+131 focused all-era browser checks pass;243 unit +5API tests/build pass. Skin height1.743524m, feet within0.5mm of ground. Runtime raw evidence: reports/three-streets-eras-browser.json; source/scale limits: reports/three_streets_era_review.md. No source pixels redistributed.

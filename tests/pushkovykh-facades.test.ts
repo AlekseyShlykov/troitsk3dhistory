@@ -34,11 +34,11 @@ describe('Pushkovykh facade review on both sides',()=>{
   const b=get('osm-way-1067985353');expect(b.height.value).toBeGreaterThan(19);
   expect(b.completed.value).toBeNull();expect(stageAt(b,2005)).toBe('absent');expect(stageAt(b,2025)).toBe('complete');
  });
- it('separates the manually located8 envelope from the coarse source6 row without asserting historical presence',()=>{
+ it('separates the manually located8 envelope from the coarse source6 row with separately attributed later2005 proxy',()=>{
   const b=get('manual-pushkovykh-8'),six=get('osm-way-144287596');
   for(const p of [...b.footprint,center(b.footprint)])expect(inPolygon(p,six.footprint)).toBe(false);
   for(const p of six.footprint)expect(inPolygon(p,b.footprint)).toBe(false);
-  expect(stageAt(b,1985)).toBe('absent');expect(stageAt(b,2005)).toBe('absent');expect(b.completed.value).toBeNull();
+  expect(stageAt(b,1985)).toBe('absent');expect(stageAt(b,2005)).toBe('complete');expect(b.completed.value).toBeNull();expect(b.presencePeriods?.find(p=>p.year===2005)?.evidence).toContain('three-streets-era-review-2026-12-10');
   for(const p of [...b.footprint,[969.731,1016.998] as Point])expect(data.meta.playableAreas!.some(area=>inPolygon(p,area))).toBe(true);
  });
  it('builds finite nonempty facade geometry with upward walkable landings in every present era',()=>{

@@ -1,0 +1,827 @@
+{
+  "units": "One Babylon world unit = one local metre; no map/avatar scale multiplier.",
+  "method": "Independent spherical geodesic comparison against raw WGS84 edges (mean Earth radius6371008.8), not a repeated projection roundtrip. Raw vertex deviations are independently reported. Heights except storey counts remain inferred; uncalibrated panorama vertical angles are not used.",
+  "projection": {
+    "origin": {
+      "lat": 55.4686,
+      "lon": 37.2921
+    },
+    "sampleEdges": 255,
+    "localToGeodesicRatioMin": 1.0011188724837246,
+    "localToGeodesicRatioMax": 1.0013976056287206,
+    "note": "Small radius/projection difference; no order-of-magnitude scaling error. Source-map accuracy and manual6/8 envelopes remain separate limitations."
+  },
+  "avatar": {
+    "requestedHeightMetres": 1.75,
+    "collisionRadiusMetres": 0.32,
+    "stepHeightMetres": 0.24
+  },
+  "camera": {
+    "verticalFovDegrees": 60,
+    "defaultDistanceMetres": 4.8,
+    "targetHeightMetres": 1.35,
+    "defaultPitchRadians": 0.18,
+    "note": "Third-person perspective; human-eye reference QA uses fixed1.65m eye in a disposable page, without changing user controls."
+  },
+  "speeds": {
+    "walkMetresPerSecond": 4.5,
+    "runMetresPerSecond": 7,
+    "bikeMetresPerSecond": 21,
+    "kmPerHour": [
+      16.2,
+      25.2,
+      75.6
+    ],
+    "note": "Previously explicit owner settings retained. These fast game speeds compress perceived travel time, not geographic distances."
+  },
+  "vehicles": {
+    "sedanMetres": [
+      1.78,
+      1.48,
+      4.5
+    ],
+    "suvMetres": [
+      1.88,
+      1.76,
+      4.65
+    ],
+    "source": "src/environment/vehicles.ts; width,height,length; runtime geometry checked separately."
+  },
+  "doors": {
+    "defaultClearPanelHeightMetres": 2.25,
+    "source": "src/buildings/entrance.ts; authored glass groups may include transoms, not all are door leaves."
+  },
+  "roads": [
+    {
+      "id": "osm-way-27945833",
+      "name": "Юбилейная улица",
+      "widthMetres": 6.0
+    },
+    {
+      "id": "osm-way-1453003090",
+      "name": "Юбилейная улица",
+      "widthMetres": 6.0
+    },
+    {
+      "id": "osm-way-1453003169",
+      "name": "Юбилейная улица",
+      "widthMetres": 6.0
+    },
+    {
+      "id": "osm-way-27950931",
+      "name": "улица Пушковых",
+      "widthMetres": 6.0
+    },
+    {
+      "id": "osm-way-27950960",
+      "name": "улица Пушковых",
+      "widthMetres": 6.0
+    },
+    {
+      "id": "osm-way-41817311",
+      "name": "Спортивная улица",
+      "widthMetres": 4.0
+    },
+    {
+      "id": "osm-way-1353193815",
+      "name": "улица Пушковых",
+      "widthMetres": 6.0
+    }
+  ],
+  "buildings": [
+    {
+      "id": "osm-way-39621940",
+      "address": "Юбилейная улица, 5",
+      "floors": 5,
+      "bodyHeightMetres": 19.25,
+      "bodyToAvatarRatio": 11.0,
+      "floorPitchesMetres": [
+        3.73,
+        3.73,
+        3.73,
+        3.73,
+        3.73
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 73.673
+    },
+    {
+      "id": "osm-way-44104662",
+      "address": "Unidentified building",
+      "floors": 1,
+      "bodyHeightMetres": 3.1,
+      "bodyToAvatarRatio": 1.771,
+      "floorPitchesMetres": [
+        2.5
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 154.96
+    },
+    {
+      "id": "osm-way-44104675",
+      "address": "Unidentified building",
+      "floors": 2,
+      "bodyHeightMetres": 6.2,
+      "bodyToAvatarRatio": 3.543,
+      "floorPitchesMetres": [
+        2.8,
+        2.8
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 21.789
+    },
+    {
+      "id": "osm-way-27950159",
+      "address": "Юбилейная улица, 3",
+      "floors": 4,
+      "bodyHeightMetres": 14.72,
+      "bodyToAvatarRatio": 8.411,
+      "floorPitchesMetres": [
+        3.53,
+        3.53,
+        3.53,
+        3.53
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 54.904
+    },
+    {
+      "id": "osm-way-44104667",
+      "address": "Юбилейная улица, 1",
+      "floors": 2,
+      "bodyHeightMetres": 7.05,
+      "bodyToAvatarRatio": 4.029,
+      "floorPitchesMetres": [
+        3.225,
+        3.225
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0007,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 22.688
+    },
+    {
+      "id": "osm-way-138973020",
+      "address": "Октябрьский проспект, 12",
+      "floors": 3,
+      "bodyHeightMetres": 12.0,
+      "bodyToAvatarRatio": 6.857,
+      "floorPitchesMetres": [
+        3.8000000000000003,
+        3.8000000000000003,
+        3.8000000000000003
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0007,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 26.756
+    },
+    {
+      "id": "osm-way-426138916",
+      "address": "Октябрьский проспект, 9Б",
+      "floors": 2,
+      "bodyHeightMetres": 7.5,
+      "bodyToAvatarRatio": 4.286,
+      "floorPitchesMetres": [
+        3.45,
+        3.45
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 24.516
+    },
+    {
+      "id": "osm-way-602891292",
+      "address": "Центральная улица, 15",
+      "floors": 3,
+      "bodyHeightMetres": 10.95,
+      "bodyToAvatarRatio": 6.257,
+      "floorPitchesMetres": [
+        3.45,
+        3.45,
+        3.45
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 49.962
+    },
+    {
+      "id": "osm-way-40478057",
+      "address": "Юбилейная улица, 4",
+      "floors": 5,
+      "bodyHeightMetres": 14.65,
+      "bodyToAvatarRatio": 8.371,
+      "floorPitchesMetres": [
+        2.81,
+        2.81,
+        2.81,
+        2.81,
+        2.81
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 98.82
+    },
+    {
+      "id": "osm-way-44104656",
+      "address": "Октябрьский проспект, 12",
+      "floors": 2,
+      "bodyHeightMetres": 9.7,
+      "bodyToAvatarRatio": 5.543,
+      "floorPitchesMetres": [
+        4.55,
+        4.55
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 44.388
+    },
+    {
+      "id": "osm-way-44104660",
+      "address": "Спортивная улица, 5",
+      "floors": 11,
+      "bodyHeightMetres": 34.2,
+      "bodyToAvatarRatio": 19.543,
+      "floorPitchesMetres": [
+        3.1,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 57.855
+    },
+    {
+      "id": "osm-way-44104661",
+      "address": "Спортивная улица, 7",
+      "floors": 5,
+      "bodyHeightMetres": 14.65,
+      "bodyToAvatarRatio": 8.371,
+      "floorPitchesMetres": [
+        2.81,
+        2.81,
+        2.81,
+        2.81,
+        2.81
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 71.498
+    },
+    {
+      "id": "osm-way-44104669",
+      "address": "Центральная улица, 12",
+      "floors": 3,
+      "bodyHeightMetres": 10.6,
+      "bodyToAvatarRatio": 6.057,
+      "floorPitchesMetres": [
+        3.3333,
+        3.3333,
+        3.3333
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 36.688
+    },
+    {
+      "id": "osm-way-44104672",
+      "address": "Школьная улица, 11",
+      "floors": 9,
+      "bodyHeightMetres": 26.1,
+      "bodyToAvatarRatio": 14.914,
+      "floorPitchesMetres": [
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 30.88
+    },
+    {
+      "id": "osm-way-44104673",
+      "address": "Школьная улица, 13",
+      "floors": 9,
+      "bodyHeightMetres": 26.1,
+      "bodyToAvatarRatio": 14.914,
+      "floorPitchesMetres": [
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333,
+        2.8333
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 30.887
+    },
+    {
+      "id": "osm-way-44104674",
+      "address": "Спортивная улица, 9",
+      "floors": 5,
+      "bodyHeightMetres": 14.65,
+      "bodyToAvatarRatio": 8.371,
+      "floorPitchesMetres": [
+        2.81,
+        2.81,
+        2.81,
+        2.81,
+        2.81
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 71.507
+    },
+    {
+      "id": "osm-way-44104678",
+      "address": "Школьная улица, 10 · бывшая школа №1",
+      "floors": 3,
+      "bodyHeightMetres": 10.5,
+      "bodyToAvatarRatio": 6.0,
+      "floorPitchesMetres": [
+        3.3,
+        3.3,
+        3.3
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 81.733
+    },
+    {
+      "id": "osm-way-44104681",
+      "address": "Спортивная улица, 3",
+      "floors": 11,
+      "bodyHeightMetres": 34.2,
+      "bodyToAvatarRatio": 19.543,
+      "floorPitchesMetres": [
+        3.1,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05,
+        3.05
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 42.517
+    },
+    {
+      "id": "osm-way-44104657",
+      "address": "Октябрьский проспект, 9А",
+      "floors": 2,
+      "bodyHeightMetres": 6.8,
+      "bodyToAvatarRatio": 3.886,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 31.954
+    },
+    {
+      "id": "osm-way-83914104",
+      "address": "Спортивная улица, 8",
+      "floors": 4,
+      "bodyHeightMetres": 12.5,
+      "bodyToAvatarRatio": 7.143,
+      "floorPitchesMetres": [
+        2.95,
+        2.95,
+        2.95,
+        2.95
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 53.6
+    },
+    {
+      "id": "osm-way-83914108",
+      "address": "Спортивная улица, 6",
+      "floors": 4,
+      "bodyHeightMetres": 12.5,
+      "bodyToAvatarRatio": 7.143,
+      "floorPitchesMetres": [
+        2.95,
+        2.95,
+        2.95,
+        2.95
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 54.995
+    },
+    {
+      "id": "osm-way-83914110",
+      "address": "улица Пушковых, 7А",
+      "floors": 4,
+      "bodyHeightMetres": 12.08,
+      "bodyToAvatarRatio": 6.903,
+      "floorPitchesMetres": [
+        2.85,
+        2.85,
+        2.85,
+        2.85
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 52.946
+    },
+    {
+      "id": "osm-way-137447155",
+      "address": "Спортивная улица, 11",
+      "floors": 1,
+      "bodyHeightMetres": 3.6,
+      "bodyToAvatarRatio": 2.057,
+      "floorPitchesMetres": [
+        3.05
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 32.66
+    },
+    {
+      "id": "osm-way-137447157",
+      "address": "Спортивная улица, 13",
+      "floors": 2,
+      "bodyHeightMetres": 7.4,
+      "bodyToAvatarRatio": 4.229,
+      "floorPitchesMetres": [
+        3.75,
+        3.05
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 23.39
+    },
+    {
+      "id": "osm-way-137989346",
+      "address": "улица Пушковых, 7",
+      "floors": 2,
+      "bodyHeightMetres": 6.78,
+      "bodyToAvatarRatio": 3.874,
+      "floorPitchesMetres": [
+        3.05,
+        3.05
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 23.986
+    },
+    {
+      "id": "osm-way-137989347",
+      "address": "улица Пушковых, 9",
+      "floors": 5,
+      "bodyHeightMetres": 14.93,
+      "bodyToAvatarRatio": 8.531,
+      "floorPitchesMetres": [
+        2.85,
+        2.85,
+        2.85,
+        2.85,
+        2.85
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 67.951
+    },
+    {
+      "id": "osm-way-138003855",
+      "address": "улица Пушковых, 1",
+      "floors": 2,
+      "bodyHeightMetres": 6.8,
+      "bodyToAvatarRatio": 3.886,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 24.787
+    },
+    {
+      "id": "osm-way-138003856",
+      "address": "улица Пушковых, 3",
+      "floors": 2,
+      "bodyHeightMetres": 6.78,
+      "bodyToAvatarRatio": 3.874,
+      "floorPitchesMetres": [
+        3.05,
+        3.05
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 23.188
+    },
+    {
+      "id": "osm-way-144287596",
+      "address": "улица Пушковых, 6",
+      "floors": 2,
+      "bodyHeightMetres": 6.8,
+      "bodyToAvatarRatio": 3.886,
+      "floorPitchesMetres": [
+        3.1,
+        3.1
+      ],
+      "heightConfidence": "procedural",
+      "maxVertexDeviationFromRawMetres": 32.0002,
+      "geography": "manual/inferred frontage",
+      "longestEdgeMetres": 118.627
+    },
+    {
+      "id": "osm-way-144287601",
+      "address": "улица Пушковых, 10А",
+      "floors": 1,
+      "bodyHeightMetres": 3.1,
+      "bodyToAvatarRatio": 1.771,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 198.032
+    },
+    {
+      "id": "osm-way-144315524",
+      "address": "улица Пушковых, 5",
+      "floors": 2,
+      "bodyHeightMetres": 7.08,
+      "bodyToAvatarRatio": 4.046,
+      "floorPitchesMetres": [
+        3.2,
+        3.2
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 49.41
+    },
+    {
+      "id": "osm-way-517920524",
+      "address": "улица Пушковых, 10",
+      "floors": 1,
+      "bodyHeightMetres": 4.0,
+      "bodyToAvatarRatio": 2.286,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 62.711
+    },
+    {
+      "id": "osm-way-520811701",
+      "address": "Спортивная улица, 13А",
+      "floors": 1,
+      "bodyHeightMetres": 2.65,
+      "bodyToAvatarRatio": 1.514,
+      "floorPitchesMetres": [
+        2.25
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 9.86
+    },
+    {
+      "id": "osm-way-1266064041",
+      "address": "улица Пушковых, 10с2",
+      "floors": 1,
+      "bodyHeightMetres": 4.0,
+      "bodyToAvatarRatio": 2.286,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0005,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 18.67
+    },
+    {
+      "id": "osm-way-214641261",
+      "address": "улица Пушковых, 12с49",
+      "floors": 2,
+      "bodyHeightMetres": 7.4,
+      "bodyToAvatarRatio": 4.229,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0006,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 29.833
+    },
+    {
+      "id": "osm-way-503252563",
+      "address": "улица Пушковых, 4",
+      "floors": 2,
+      "bodyHeightMetres": 6.8,
+      "bodyToAvatarRatio": 3.886,
+      "floorPitchesMetres": [
+        3.1,
+        3.1
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0004,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 39.687
+    },
+    {
+      "id": "osm-way-1067985353",
+      "address": "улица Пушковых, 2А",
+      "floors": 6,
+      "bodyHeightMetres": 20.15,
+      "bodyToAvatarRatio": 11.514,
+      "floorPitchesMetres": [
+        3.6,
+        3.8,
+        3.3,
+        3.1,
+        3.0,
+        2.7
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": 0.0007,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 36.253
+    },
+    {
+      "id": "history-sportivnaya-3-1-515",
+      "address": "Спортивная улица, 3 (пятиэтажка 1-515, снесена)",
+      "floors": 5,
+      "bodyHeightMetres": 15.35,
+      "bodyToAvatarRatio": 8.771,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": null,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 71.497
+    },
+    {
+      "id": "history-sportivnaya-5-1-515",
+      "address": "Спортивная улица, 5 (пятиэтажка 1-515, снесена)",
+      "floors": 5,
+      "bodyHeightMetres": 15.35,
+      "bodyToAvatarRatio": 8.771,
+      "floorPitchesMetres": [
+        "unprofiled"
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": null,
+      "geography": "source outline; see any attributed override",
+      "longestEdgeMetres": 71.497
+    },
+    {
+      "id": "manual-pushkovykh-8",
+      "address": "улица Пушковых, 8",
+      "floors": 2,
+      "bodyHeightMetres": 6.8,
+      "bodyToAvatarRatio": 3.886,
+      "floorPitchesMetres": [
+        3.1,
+        3.1
+      ],
+      "heightConfidence": "inferred",
+      "maxVertexDeviationFromRawMetres": null,
+      "geography": "manual/inferred frontage",
+      "longestEdgeMetres": 20.001
+    }
+  ],
+  "gaps": [
+    {
+      "a": "osm-way-39621940",
+      "b": "osm-way-27950159",
+      "addressA": "Юбилейная улица, 5",
+      "addressB": "Юбилейная улица, 3",
+      "minimumFootprintGapMetres": 17.416,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-27950159",
+      "b": "osm-way-44104667",
+      "addressA": "Юбилейная улица, 3",
+      "addressB": "Юбилейная улица, 1",
+      "minimumFootprintGapMetres": 61.493,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-27950159",
+      "b": "osm-way-40478057",
+      "addressA": "Юбилейная улица, 3",
+      "addressB": "Юбилейная улица, 4",
+      "minimumFootprintGapMetres": 33.124,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-137989346",
+      "b": "osm-way-137989347",
+      "addressA": "улица Пушковых, 7",
+      "addressB": "улица Пушковых, 9",
+      "minimumFootprintGapMetres": 18.244,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-144287596",
+      "b": "manual-pushkovykh-8",
+      "addressA": "улица Пушковых, 6",
+      "addressB": "улица Пушковых, 8",
+      "minimumFootprintGapMetres": 7.876,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-83914108",
+      "b": "osm-way-44104661",
+      "addressA": "Спортивная улица, 6",
+      "addressB": "Спортивная улица, 7",
+      "minimumFootprintGapMetres": 94.056,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-83914108",
+      "b": "osm-way-83914104",
+      "addressA": "Спортивная улица, 6",
+      "addressB": "Спортивная улица, 8",
+      "minimumFootprintGapMetres": 26.77,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-44104661",
+      "b": "osm-way-44104674",
+      "addressA": "Спортивная улица, 7",
+      "addressB": "Спортивная улица, 9",
+      "minimumFootprintGapMetres": 29.35,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-83914104",
+      "b": "osm-way-44104674",
+      "addressA": "Спортивная улица, 8",
+      "addressB": "Спортивная улица, 9",
+      "minimumFootprintGapMetres": 96.981,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    },
+    {
+      "a": "osm-way-137447157",
+      "b": "osm-way-520811701",
+      "addressA": "Спортивная улица, 13",
+      "addressB": "Спортивная улица, 13А",
+      "minimumFootprintGapMetres": 4.693,
+      "note": "Shortest plan gap between retained footprints, not centroid distance or a field survey; excludes projecting balconies/porches."
+    }
+  ]
+}

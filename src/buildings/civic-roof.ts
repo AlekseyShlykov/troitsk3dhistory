@@ -14,7 +14,10 @@ export function hippedRoofGeometry(points:Point[],eave:number,rise:number,overha
  const indices:number[]=[];
  for(const [a,b,c] of [[0,3,4],[1,2,5],[0,1,5],[0,5,4],[3,2,5],[3,5,4]]){
   const y=(positions[b*3+2]-positions[a*3+2])*(positions[c*3]-positions[a*3])-(positions[b*3]-positions[a*3])*(positions[c*3+2]-positions[a*3+2]);
-  indices.push(a,...(y>=0?[b,c]:[c,b]));
+  // Babylon's default left-handed ComputeNormals/front winding is opposite
+  // the ordinary cross product above. Face the slopes towards the sky so
+  // single-sided pitched-roof materials remain visible from outside.
+  indices.push(a,...(y<=0?[b,c]:[c,b]));
  }
  return {positions,indices,uvs:positions.flatMap((_,i)=>i%3===0?[positions[i]/3,positions[i+2]/3]:[])};
 }

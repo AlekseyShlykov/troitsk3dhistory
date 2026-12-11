@@ -8,6 +8,7 @@ import {stageAt} from '../src/timeline/snapshot';
 import {entranceColliders} from '../src/buildings/entrance';
 import {installElevation} from '../src/world/elevation';
 import {hippedRoofGeometry} from '../src/buildings/civic-roof';
+import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import type {WorldData} from '../src/world/types';
 
 const data=raw as unknown as WorldData,get=(id:number)=>data.buildings.find(b=>b.osmId===id)!;
@@ -63,11 +64,9 @@ describe('attributed service-building volumes',()=>{
    const g=hippedRoofGeometry(points,profile.bodyHeight,roof.rise,roof.overhang),p=g.positions;
    expect(Math.max(...p.filter((_,i)=>i%3===1))).toBeCloseTo(profile.totalHeight,5);
    expect(Math.hypot(p[15]-p[12],p[17]-p[14])).toBeGreaterThan(10);
-   for(let i=0;i<g.indices.length;i+=3){
-    const [a,c,d]=g.indices.slice(i,i+3).map(n=>n*3);
-    const normalY=(p[c+2]-p[a+2])*(p[d]-p[a])-(p[c]-p[a])*(p[d+2]-p[a+2]);
-    expect(normalY).toBeGreaterThan(0);
-   }
+   const normals:number[]=[];VertexData.ComputeNormals(p,g.indices,normals);
+   expect(normals.every(Number.isFinite)).toBe(true);
+   for(let i=1;i<normals.length;i+=3)expect(normals[i]).toBeGreaterThan(0);
   }
  });
 });

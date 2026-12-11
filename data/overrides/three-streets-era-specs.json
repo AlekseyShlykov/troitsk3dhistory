@@ -1,0 +1,171 @@
+{
+  "note": "Manually interpreted reference descriptions and approximate metric dimensions. Actual capture dates/URLs in the separate evidence manifest; generators contain no collection or dating logic.",
+  "modern": {
+    "osm-way-39621940": {
+      "type": "clinic",
+      "wall": "#d5c6bf",
+      "base": "#a8a7a0",
+      "front": 0,
+      "pitch": 3.73,
+      "floors": 5,
+      "bayPitch": 3.8,
+      "note": "2025 own front: five levels, four upper rows, pale pink square cladding, ochre cornice, long glazed ground floor. Rear/end concealed; those repetitions and all metre dimensions remain inferred."
+    },
+    "osm-way-27950159": {
+      "type": "administration",
+      "wall": "#d7d4cb",
+      "base": "#8a8c88",
+      "front": 0,
+      "pitch": 3.53,
+      "floors": 4,
+      "bayPitch": 3.5,
+      "note": "Own 2025 front and ends: four rows, pale square cladding, gray plinth, sparse air conditioners, white frames and stair glazing. Exact concealed openings and metric heights not surveyed."
+    },
+    "osm-way-44104667": {
+      "type": "kindergarten",
+      "wall": "#dedcd1",
+      "base": "#98978b",
+      "front": 9,
+      "pitch": 3.225,
+      "floors": 2,
+      "bayPitch": 3.9,
+      "note": "Own 2025 glimpses through trees: two floors, white/light panels, red vertical fields. Keep H-shaped geography; hidden elevations inferred; no invented numbered porch."
+    },
+    "osm-way-40478057": {
+      "type": "brick-five",
+      "wall": "#c5b88e",
+      "base": "#aaada4",
+      "front": 9,
+      "pitch": 2.81,
+      "floors": 5,
+      "bayPitch": 3.3,
+      "balconyWidth": 3.35,
+      "balconies": [
+        0.09,
+        0.255,
+        0.42,
+        0.585,
+        0.75,
+        0.915
+      ],
+      "note": "2025/2010 own views show buff brick, five floors, broad balcony stacks, mixed open/glazed enclosures, gray modern/red-brown older plinth. Six existing mapped entrance nodes retained; concealed per-unit arrangements are approximated."
+    },
+    "osm-way-426138916": {
+      "type": "annex",
+      "wall": "#babbb0",
+      "base": "#527e9b",
+      "front": 9,
+      "pitch": 3.45,
+      "floors": 2,
+      "bayPitch": 3.5,
+      "note": "Own 2025 and2010 references identify a TWO-storey low annex, not a five-storey residential block. Attached sixteen-storey tower is a separate record. Gray render, blue lower band, white frames; decorative dark diamonds on the other elevation."
+    }
+  },
+  "period2005": {
+    "osm-way-27950159": {
+      "year": 2010,
+      "wall": "#d1d1c6",
+      "base": "#878c87",
+      "finish": "stucco",
+      "removeAC": true,
+      "note": "2010 own four-storey facade has old rendered finish and barred ground windows, not the modern tile grid; 2005 is a five-year proxy, unchanged geometry is an inference."
+    },
+    "osm-way-40478057": {
+      "year": 2010,
+      "wall": "#bcae8c",
+      "base": "#976c63",
+      "finish": "brick",
+      "olderBalconies": true,
+      "note": "2010 own five-storey buff brick with reddish plinth, open metal rails and mixed older balcony enclosures. Exact enclosure history is unknown; 2005 uses this2010 proxy."
+    },
+    "osm-way-426138916": {
+      "year": 2010,
+      "wall": "#d3d2c8",
+      "base": "#b1b2a7",
+      "finish": "stucco",
+      "removeDiamonds": true,
+      "note": "2010 low two-storey white/gray shop annex; modern blue band/diamond decoration is not backdated. Window rhythm on hidden parts remains inferred."
+    },
+    "osm-way-137447155": {
+      "year": 2012,
+      "wall": "#c4c6a9",
+      "base": "#8f9688",
+      "roof": "#6d7f85",
+      "finish": "siding",
+      "note": "2012 own low building shows pale green/cream horizontal siding and blue-gray metal hip roof; modern pink siding/mauve roof is not backdated. Seven-year proxy, not a2005 proof."
+    },
+    "osm-way-137447157": {
+      "year": 2012,
+      "wall": "#c6c1a8",
+      "base": "#a9a89a",
+      "frame": "#e3e3d8",
+      "finish": "brick",
+      "removeAC": true,
+      "note": "2012 own two-level shop has pale buff brick, white frames and tall ground glazing. Modern dark frames/AC arrangement removed in the2005 proxy; old individual door divisions remain inferred."
+    },
+    "osm-way-520811701": {
+      "year": 2012,
+      "wall": "#d5d6cc",
+      "base": "#aaa99e",
+      "roof": "#5a544c",
+      "finish": "siding",
+      "kiosk": true,
+      "note": "2012 own side reference (extra-13a-2012 in prior review) shows white horizontal siding, small barred window and dark pitched roof. The roof remains pitched; modern red end is removed. Exact earlier door hidden."
+    },
+    "osm-way-137989346": {
+      "year": 2012,
+      "wall": "#d5c595",
+      "base": "#b3af9c",
+      "roof": "#717e7c",
+      "finish": "stucco",
+      "note": "2012 own yellow two-storey building, shaped pediment and two balconies; older roof is gray-blue. Existing dimensions/hidden facade rhythms retained as estimates."
+    },
+    "osm-way-138003856": {
+      "year": 2012,
+      "wall": "#deded2",
+      "base": "#9f9e94",
+      "roof": "#71746d",
+      "finish": "stucco",
+      "note": "2012 own light rendered two-storey pediment building (2010 candidate is wrong foreground). Geometry continuity inferred; no claim that2012 proves every2005 detail."
+    },
+    "osm-way-137989347": {
+      "year": 2012,
+      "wall": "#bdb79f",
+      "base": "#a77f77",
+      "finish": "brick",
+      "green": "#667261",
+      "note": "2012 own five-storey brick facade, reddish plinth and darker shop entry. Keep photographed short-end balcony positions; concealed enclosures inferred."
+    },
+    "osm-way-144287596": {
+      "year": 2012,
+      "wall": "#aa6048",
+      "base": "#97938a",
+      "roof": "#4f6858",
+      "finish": "brick",
+      "note": "2012 own red-brick townhouse frontage with cream projecting upper bays and green pitched roof. It is the nearest readable old source; geometry remains inferred from oblique views."
+    },
+    "osm-way-503252563": {
+      "year": 2012,
+      "wall": "#ae6048",
+      "base": "#97938a",
+      "roof": "#506957",
+      "finish": "brick",
+      "note": "2012 own red-brick/cream townhouse form and green roof. No full attic facade row; frontage placement and exact unit dimensions remain inferred."
+    },
+    "manual-pushkovykh-8": {
+      "year": 2012,
+      "wall": "#ae6048",
+      "base": "#97938a",
+      "roof": "#506957",
+      "finish": "brick",
+      "note": "Own2012 house8 shows two main floors, red brick, cream bays and green roof. Display in2005 is explicitly inferred using the requested near2010 proxy; construction year and1985 presence remain unknown."
+    },
+    "osm-way-44104678": {
+      "year": 2010,
+      "wall": "#c3b796",
+      "base": "#99988e",
+      "finish": "stucco",
+      "note": "2010 own school wing glimpses show older cream/brown rendered surfaces and white frames. Retain the previously interpreted three-storey wings/lower connector; exact old courtyard facade remains occluded."
+    }
+  }
+}
