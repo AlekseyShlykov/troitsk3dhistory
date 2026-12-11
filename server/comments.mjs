@@ -1,6 +1,7 @@
 import http from 'node:http';
 import {photoStore} from './photos.mjs';
 import {mapSuggestionStore} from './map-edits.mjs';
+import {modelSuggestionStore} from './models.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
@@ -8,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export function createCommentsServer({database=resolve(root,'.local/comments.sqlite'),origins=['http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:4173','http://localhost:4173'],postLimit=15,trustProxy=false,photoQuotaBytes,photoUploadLimit,mapSuggestionsKey}={}) {
+export function createCommentsServer({database=resolve(root,'.local/comments.sqlite'),origins=['http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:4173','http://localhost:4173'],postLimit=15,trustProxy=false,photoQuotaBytes,photoUploadLimit,mapSuggestionsKey,modelSuggestionsKey,modelQuotaBytes,modelUploadLimit,modelMaxFileBytes}={}) {
   if(database!==':memory:')mkdirSync(dirname(database),{recursive:true,mode:0o700});
   const db=new DatabaseSync(database);db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
   db.exec(`CREATE TABLE IF NOT EXISTS comments (
@@ -18,6 +19,7 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
   const world=JSON.parse(readFileSync(resolve(root,'public/data/world.json'),'utf8'));
   const photos=photoStore(db,world,{quotaBytes:photoQuotaBytes,uploadLimit:photoUploadLimit});
   const suggestions=mapSuggestionStore(db,{ownerKey:mapSuggestionsKey});
+  const models=modelSuggestionStore(db,world,{ownerKey:modelSuggestionsKey??mapSuggestionsKey,quotaBytes:modelQuotaBytes,uploadLimit:modelUploadLimit,maxFileBytes:modelMaxFileBytes});
   const buildings=new Set(world.buildings.map(b=>'building:'+b.id)),rates=new Map();
   const allowed=new Set(origins),row=r=>({id:r.id,placeId:r.place_id,author:r.author,body:r.body,year:r.year,createdAt:r.created_at,sequence:r.sequence});
   function validPlace(id) {
@@ -40,6 +42,7 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
     const url=new URL(req.url,'http://localhost');
     if(url.pathname==='/api/comments/health'&&req.method==='GET'){send(res,200,{ok:true});return;}
     try {
+      if(await models(req,res,url,send,trustProxy?String(req.headers['x-forwarded-for']??req.socket.remoteAddress).split(',')[0].trim():req.socket.remoteAddress))return;
       if(await suggestions(req,res,url,send,trustProxy?String(req.headers['x-forwarded-for']??req.socket.remoteAddress).split(',')[0].trim():req.socket.remoteAddress))return;
       if(await photos(req,res,url,send,trustProxy?String(req.headers['x-forwarded-for']??req.socket.remoteAddress).split(',')[0].trim():req.socket.remoteAddress))return;
       if(url.pathname!=='/api/comments'){send(res,404,{error:'Not found'});return;}
@@ -84,7 +87,7 @@ export function createCommentsServer({database=resolve(root,'.local/comments.sql
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const production=process.env.NODE_ENV==='production',origins=process.env.COMMENTS_ALLOWED_ORIGINS?.split(',').map(s=>s.trim()).filter(Boolean);
   if(production&&!origins?.length)throw new Error('Set COMMENTS_ALLOWED_ORIGINS to the website origin before starting production.');
-  const server=createCommentsServer({database:process.env.COMMENTS_DB_PATH,origins,trustProxy:process.env.COMMENTS_TRUST_PROXY==='1',mapSuggestionsKey:process.env.MAP_SUGGESTIONS_KEY,photoQuotaBytes:Number(process.env.PHOTO_QUOTA_BYTES)||undefined});
+  const server=createCommentsServer({database:process.env.COMMENTS_DB_PATH,origins,trustProxy:process.env.COMMENTS_TRUST_PROXY==='1',mapSuggestionsKey:process.env.MAP_SUGGESTIONS_KEY,photoQuotaBytes:Number(process.env.PHOTO_QUOTA_BYTES)||undefined,modelSuggestionsKey:process.env.MODEL_SUGGESTIONS_KEY,modelQuotaBytes:Number(process.env.MODEL_QUOTA_BYTES)||undefined});
   const port=Number(process.env.COMMENTS_PORT??process.env.PORT??8787);
   server.listen(port,production?'0.0.0.0':'127.0.0.1',()=>console.log(`Comments API listening on ${port}`));
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>process.exit(0)));

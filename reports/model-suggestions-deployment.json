@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11T10:28:08.101Z",
+  "deploymentId": "1cebfd60-1995-45d0-9609-b0c17d8d8e85",
+  "status": "SUCCESS",
+  "base": "https://comments-api-production-15ba8807.up.railway.app",
+  "checks": {
+    "health": {
+      "status": 200
+    },
+    "photos": {
+      "status": 200
+    },
+    "comments": {
+      "status": 200
+    },
+    "privateModelList": {
+      "status": 401
+    },
+    "modelPreflight": {
+      "status": 204,
+      "origin": "https://buildtounderstand.dev"
+    },
+    "ownerModelList": {
+      "status": 200
+    },
+    "invalidGlb": {
+      "status": 400,
+      "error": "Некорректный GLB 2.0. Экспортируйте модель заново с геометрией и текстурами внутри файла."
+    }
+  },
+  "success": true,
+  "deployedSha256": {
+    "server/Dockerfile": "7b4f63b3e6ca4b2057d04a683b30ea63a22557216548cfe815a857aa47fe92d5",
+    "server/comments.mjs": "f8be18c2b78cd43e44bfa12826e369e156d1bb272dec16dd086d99f29c452bff",
+    "server/photos.mjs": "202c372b7dd943fb1fa47fada99b79f79534e54f5d77d42abbfff5a79b919f9e",
+    "server/map-edits.mjs": "6ee233e303001fe5e0527488491b1b3912ec8f3754670a5a01d92633dd164311",
+    "server/models.mjs": "b2fb0b51662c747a2dc59ecbfc450d7cadcc01d67b4eadfd823b0a7c067dd2d2",
+    "public/data/world.json": "eb7f650d5b59ad25025af86615daa8a0250ee96cfb0e7b356eba55dfa1dcfb25"
+  }
+}

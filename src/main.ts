@@ -5,6 +5,7 @@ import {BUILDING_MODEL_YEAR} from './buildings/presentation';
 import './ui/style.css';
 import './photos/style.css';
 import {PhotoPanel} from './photos/panel';
+import {ModelProposalPanel} from './models/panel';
 import {Onboarding} from './ui/onboarding';
 import {LoadingScreen} from './ui/loading';
 import {firstViewReady} from './ui/first-view';
@@ -102,6 +103,7 @@ async function start() {
   const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience(),radio=new Radio(import.meta.env.BASE_URL+'audio/radio/',text=>toast(text));
   const comments=new CommentsPanel($('#place-comments'));
   const photos=new PhotoPanel($<HTMLDialogElement>('#photo-dialog'));
+  const modelProposals=new ModelProposalPanel($<HTMLDialogElement>('#model-dialog'),data);
   // Soft contact shadow anchors the character even when hardware shadow quality is low.
   const contact=MeshBuilder.CreateGround('character-contact-shadow',{width:1.3,height:1.3},scene);
   const contactMat=new StandardMaterial('contact-shadow-material',scene),contactTexture=new DynamicTexture('contact-shadow',64,scene,false);
@@ -165,7 +167,7 @@ async function start() {
   }
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
     applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);player.teleport(player.position);toast('Правки карты применены');canvas.focus();
-  });
+  },(buildingId,modelYear)=>{input.clear();input.release();modelProposals.open(buildingId,modelYear);});
   document.body.append(editor.root);
   function shortcut(code:string) {
     if(intro.handleKey(code))return;
@@ -220,7 +222,7 @@ async function start() {
   };
   for(const dialog of dialogs) {
     dialog.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>dialog.close();
-    dialog.addEventListener('close',()=>canvas.focus());
+    dialog.addEventListener('close',()=>{if(editor.open)editor.root.focus();else canvas.focus();});
   }
   $('#restart-tour').onclick=()=>{$<HTMLDialogElement>('#help-dialog').close();input.clear();input.release();intro.restart();};
   $('#audio-toggle').onclick=focusCanvas(()=>{void ambience.toggle(settings.volume).then(on=>{
@@ -251,7 +253,7 @@ async function start() {
   engine.runRenderLoop(()=>{
     if(disposed)return;
     const now=performance.now(),dt=Math.min((now-previous)/1000,.2);previous=now;elapsed+=dt;frames++;
-    const modal=starting||intro.active||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
+    const modal=starting||intro.active||editor.open||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
     orbit.applyLook(modal?[0,0,0]:look,settings,player.flight.active);
     accumulator=Math.min(.2,accumulator+dt);

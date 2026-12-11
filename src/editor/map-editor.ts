@@ -1,10 +1,11 @@
 import type {Point,WorldData,Year} from '../world/types';
 import {roadsAt,landAt,hedgesAt} from '../timeline/environment';
 import {snapshot} from '../timeline/snapshot';
+import {inPolygon} from '../world/math';
 import {applyMapEdits,saveMapEdits,submitSuggestion,type EditKind,type EraseEdit,type EraseTarget,type MapEdits,type Pristine} from './map-edits';
 
-type Tool='pan'|'erase'|EditKind;
-const TOOLS:[Tool,string][]=[['pan','✋ Рука'],['erase','⌫ Ластик'],['road','Дорога'],['footway','Дорожка'],['trail','Тропинка'],['forest','Лес'],['hedge','Кусты']];
+type Tool='pan'|'erase'|'model'|EditKind;
+const TOOLS:[Tool,string][]=[['pan','✋ Рука'],['erase','⌫ Ластик'],['road','Дорога'],['footway','Дорожка'],['trail','Тропинка'],['forest','Лес'],['hedge','Кусты'],['model','3D-модель дома']];
 const YEARS:Year[]=[1985,2005,2025];
 
 /** Debug top-down editor (M): erase or draw roads, paths and woodland per era.
@@ -17,7 +18,8 @@ export class MapEditor{
   private view?:WorldData;private dirty=false;private cursor:Point=[0,0];private status:HTMLElement;
   player:Point=[0,0];
   private official:Set<string>;
-  constructor(private data:WorldData,private pristine:Pristine,private edits:MapEdits,private onApply:()=>void){
+  private selectedBuilding?:string;
+  constructor(private data:WorldData,private pristine:Pristine,private edits:MapEdits,private onApply:()=>void,private onProposeModel:(buildingId:string,year:Year)=>void){
     this.official=new Set(edits.edits.map(e=>e.id));
     this.root=document.createElement('section');this.root.id='map-editor';this.root.hidden=true;
     this.root.innerHTML=`<div class="me-bar"><strong>Редактор карты · отладка</strong>
@@ -59,6 +61,8 @@ export class MapEditor{
   private refresh(recompute=true){
     this.root.querySelectorAll<HTMLButtonElement>('[data-edit-year]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.editYear)===this.year)));
     this.root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===this.tool)));
+    this.root.querySelector<HTMLInputElement>('[data-all]')!.disabled=this.tool==='model';
+    this.root.querySelector<HTMLInputElement>('[data-all]')!.checked=this.tool!=='model'&&this.allYears;
     if(recompute||!this.view){const view={...this.data,environment:this.data.environment?{...this.data.environment}:undefined} as WorldData;applyMapEdits(view,this.pristine,this.edits);this.view=view;}
     this.draw();
   }
@@ -68,6 +72,11 @@ export class MapEditor{
   private down(e:PointerEvent){
     this.canvas.setPointerCapture(e.pointerId);const p=this.world(e.offsetX,e.offsetY);
     if(this.tool==='pan'||e.button!==0){this.drag={x:e.offsetX,y:e.offsetY,cx:this.cx,cz:this.cz};return;}
+    if(this.tool==='model'){
+      const b=this.view&&snapshot(this.view,this.year).reverse().find(b=>inPolygon(p,b.footprint));
+      if(!b){this.say('Нажмите на контур дома, для которого хотите предложить модель.');return;}
+      this.selectedBuilding=b.id;this.draw();this.onProposeModel(b.id,this.year);return;
+    }
     if(this.tool==='erase'){this.stroke={id:uid(),op:'erase',target:this.target,years:this.years(),circles:[[...p,this.brush]],created:new Date().toISOString()};this.draw();return;}
     this.draft.push(p);this.draw();
   }
@@ -84,7 +93,7 @@ export class MapEditor{
   private finishDraft(){
     // Double-click also lands as clicks: drop repeated vertices.
     this.draft=this.draft.filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>.3);
-    if(this.tool!=='pan'&&this.tool!=='erase'&&this.draft.length>=(this.tool==='forest'?3:2)){
+    if(this.tool!=='pan'&&this.tool!=='erase'&&this.tool!=='model'&&this.draft.length>=(this.tool==='forest'?3:2)){
       this.edits.edits.push({id:uid(),op:'add',kind:this.tool,years:this.years(),points:this.draft.map(p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100]),created:new Date().toISOString()});this.changed();
     }
     this.draft=[];this.draw();
@@ -124,7 +133,7 @@ export class MapEditor{
       c.beginPath();poly(l.points);for(const h of l.holes??[])poly(h);
       c.fillStyle=['wood','forest'].includes(l.kind)?(l.id.startsWith('owner-edit-')?'#2f7a3c':'#2f5e36'):'#3a4c3a';c.fill('evenodd');
     }
-    for(const b of snapshot(this.view,this.year)){c.beginPath();poly(b.footprint);c.fillStyle='#8c8578';c.fill();}
+    for(const b of snapshot(this.view,this.year)){c.beginPath();poly(b.footprint);c.fillStyle=this.tool==='model'&&b.id===this.selectedBuilding?'#e1ac59':'#8c8578';c.fill();}
     for(const r of roadsAt(this.view,this.year)){
       c.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?c.lineTo(...q):c.moveTo(...q);});
       const path=['footway','path','pedestrian','cycleway','steps','track'].includes(r.kind),own=r.id.startsWith('owner-edit-');
@@ -140,8 +149,8 @@ export class MapEditor{
     }
     if(this.tool==='erase'){const q=at(this.cursor);c.beginPath();c.arc(q[0],q[1],this.brush*this.scale,0,Math.PI*2);c.strokeStyle='#ff6b6b';c.lineWidth=1.5*k;c.stroke();}
     const p=at(this.player);c.beginPath();c.arc(p[0],p[1],5*k,0,Math.PI*2);c.fillStyle='#ffe15a';c.fill();
-    const n=this.edits.edits.length,hint=this.tool==='erase'?'Тяните мышью, чтобы стереть':this.tool==='pan'?'Тяните — перемещение, колесо — масштаб':this.tool==='forest'?'Клики — вершины леса, двойной клик/Enter — замкнуть':'Клики — точки линии, двойной клик/Enter — закончить';
-    this.status.textContent=`${this.status.dataset.flash??hint} · правок: ${n}${this.dirty?' (не сохранено)':''} · ${this.year}${this.allYears?' (+все годы)':''} · x ${this.cursor[0].toFixed(1)} z ${this.cursor[1].toFixed(1)}`;
+    const n=this.edits.edits.length,hint=this.tool==='model'?'Нажмите на дом — предложить свою 3D-модель':this.tool==='erase'?'Тяните мышью, чтобы стереть':this.tool==='pan'?'Тяните — перемещение, колесо — масштаб':this.tool==='forest'?'Клики — вершины леса, двойной клик/Enter — замкнуть':'Клики — точки линии, двойной клик/Enter — закончить';
+    this.status.textContent=`${this.status.dataset.flash??hint} · правок: ${n}${this.dirty?' (не сохранено)':''} · ${this.year}${this.allYears&&this.tool!=='model'?' (+все годы)':''} · x ${this.cursor[0].toFixed(1)} z ${this.cursor[1].toFixed(1)}`;
   }
 }
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);

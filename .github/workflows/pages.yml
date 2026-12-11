@@ -30,6 +30,7 @@ jobs:
         env:
           VITE_COMMENTS_API_URL: ${{ vars.COMMENTS_API_URL }}
           VITE_PHOTOS_API_URL: ${{ vars.PHOTOS_API_URL }}
+          VITE_MODEL_SUGGESTIONS_API_URL: ${{ vars.MODEL_SUGGESTIONS_API_URL }}
       - if: github.event_name == 'workflow_dispatch' && inputs.publish
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - if: github.event_name == 'workflow_dispatch' && inputs.publish

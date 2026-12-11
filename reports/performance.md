@@ -269,3 +269,9 @@ Native headless Chrome 158.0.8127.109, macOS, Intel i5-8259U 2.30GHz, 8GiB RAM, 
 | 2005 | 26.5 | 45.63 | 13,581,961 | 6456 | 13,255 / 4 |
 
 248 unit +5API tests and production build pass; 28 focused browser checks pass. Every sampled midpoint is free without a teleport adjustment (105 each in1985/2005,104 modern IDs), normal walking remains4.5m/s, three passage locations per era are walkable. The modern tunnel building is absent in1985, so that location is open ground then. Twelve aerial and nine passage screenshots inspected; no runtime or WebGL errors. Measurements are local samples, not a controlled speedup comparison or worst-case movement guarantee. Triangles count the total scene inventory, not per-frame visible geometry. Raw environment/settings/results: path-continuity-browser.json; evidence and inferred historical limits: path_continuity_review.md.
+
+## House model proposals — 2026-12-11
+
+248 unit +9API tests/build and21 native Chrome checks pass. The UI binds a model to a clicked house/era, keeps failed/in-flight drafts, checks mobile390×844, and returns to normal walking without replacing shared geometry. A separate API test uploads/downloads a project-authored fixture near25MiB. Production tests send only an invalid GLB and leave no model fixture in the live database.
+
+Native headless Chrome158.0.8127.109, macOS/i5-8259U2.30GHz/8GiB/IrisPlus655/ANGLE Metal,1440×900, medium/shadows/500m/vegetation0.6. Readiness33.04s, generation29.32s; initial loading overlapped the API boundary test. After that test ended and the form/editor closed, standing at[608,503], yaw−2.2/pitch0.18/distance4.8,1.8s settle +3.5s wall-frame count: **23.2FPS**,12,723,184 inventory triangles/7204 meshes. No runtime/WebGL errors. A local sample, not a speedup or worst-case guarantee. Raw record: model-suggestions-browser.json; deployment scope: model-suggestions-deployment.json.

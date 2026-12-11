@@ -1,5 +1,12 @@
 # Work queue
 
+## Предложения 3D-моделей домов — 2026-12-11
+
+- [x] Add an M-editor house tool and real footprint selection; bind the form to canonical house ID and editor year, accept GLB with embedded textures, author/source/license/rights and notes.
+- [x] Store exact bytes/SHA/metadata separately as pending SQLite proposals. Validate size/container/resources, enforce quota/rate/CORS and idempotent retry; protect reads/files with the owner key. Provide owner list/download CLI with hash verification.
+- [x] Preserve drafts and in-flight uploads, visible success/errors, modal focus and walk pause/resume; check desktop and390×844 layouts. Pass248 unit +9API tests/build and21 Chrome checks, including restart and near25MiB boundary upload; record environment/performance.
+- [x] Deploy the API to the existing Railway service/volume; observe SUCCESS for1cebfd60-1995-45d0-9609-b0c17d8d8e85 and read back endpoint behavior. Restart local5173/8787 with the same database/key; keep it running. Save docs/models.md, reports and a coherent Git checkpoint. Public frontend release uses the existing explicit Pages workflow when requested.
+
 ## Дорожки 1985 / 2005 / 2025 — 2026-12-11
 
 - [x] Apply the owner's 1985 ≈ 2005 clarification: restore 105 walking routes using 2005 geometry and attribution, retain separately dated old corridors, exclude only four approaches to future Solnechnaya10/12 doors. Walking IDs: 361/365/387 for 1985/2005/2025; vehicle-road rules and modern cycleways stay separate.
