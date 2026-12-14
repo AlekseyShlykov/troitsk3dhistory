@@ -85,7 +85,7 @@ export default defineConfig(({ mode }) => ({
   preview:{proxy:{'/api/comments':'http://127.0.0.1:8787','/api/photos':'http://127.0.0.1:8787','/api/map-suggestions':'http://127.0.0.1:8787','/api/model-suggestions':'http://127.0.0.1:8787'}},
   build: {
     rollupOptions: {
-      input: { game: 'index.html', research: 'research.html', photos:'photos.html' },
+      input: { game: 'index.html', research: 'research.html', photos:'photos.html', streetLighting:'reports/street-lighting.html' },
       output: { manualChunks: id => /node_modules\/@babylonjs\/(core|loaders)\//.test(id) ? 'babylon' : undefined }
     },
     chunkSizeWarningLimit: 2400
