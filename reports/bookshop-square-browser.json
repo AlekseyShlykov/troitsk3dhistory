@@ -1,0 +1,207 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+  "ramGiB": 8,
+  "chrome": "158.0.8127.109",
+  "samples": [
+    {
+      "year": 2025,
+      "fps": 33.753874309403734,
+      "drawCalls": 900,
+      "activeMeshes": 901,
+      "triangles": 9830474,
+      "lamps": 151,
+      "weather": "sunny",
+      "hour": 10,
+      "generationMs": 36766.5,
+      "groundTimings": {
+        "prepareMs": 1928.2000000178814,
+        "resolveMs": 4081.0999999940395,
+        "terrainMs": 6658.699999988079,
+        "meshMs": 13188.59999999404
+      }
+    },
+    {
+      "year": 2005,
+      "fps": 22.823443192736107,
+      "drawCalls": 796,
+      "activeMeshes": 797,
+      "triangles": 10143759,
+      "lamps": 149,
+      "weather": "sunny",
+      "hour": 10,
+      "generationMs": 83199.29999998212,
+      "groundTimings": {
+        "prepareMs": 3196.0999999940395,
+        "resolveMs": 7008.9000000059605,
+        "terrainMs": 11763.09999999404,
+        "meshMs": 43526.5
+      }
+    },
+    {
+      "year": 1985,
+      "fps": 25.272311548355344,
+      "drawCalls": 595,
+      "activeMeshes": 596,
+      "triangles": 9183031,
+      "lamps": 93,
+      "weather": "sunny",
+      "hour": 10,
+      "generationMs": 69762.40000000596,
+      "groundTimings": {
+        "prepareMs": 2152.199999988079,
+        "resolveMs": 4995.300000011921,
+        "terrainMs": 19087,
+        "meshMs": 32295.30000001192
+      }
+    }
+  ],
+  "walks": [
+    {
+      "year": 2025,
+      "name": "west ramp",
+      "distance": 10.936562851432317,
+      "rise": 0.6595188144299535,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 2025,
+      "name": "court to shop",
+      "distance": 7.486562909012397,
+      "rise": 0.30549185972359716,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 2025,
+      "name": "round stair",
+      "distance": 8.686562856603267,
+      "rise": 3.73354180644788,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 2005,
+      "name": "high stage",
+      "distance": 5.536565698830668,
+      "rise": 1.1751169372123567,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 2005,
+      "name": "west ramp",
+      "distance": 10.861562851441716,
+      "rise": 0.6594351309973083,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 2005,
+      "name": "court to shop",
+      "distance": 6.886563042739191,
+      "rise": 0.30678244617508366,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 1985,
+      "name": "west ramp",
+      "distance": 10.936562851432317,
+      "rise": 0.6595188144299535,
+      "free": true,
+      "grounded": true
+    },
+    {
+      "year": 1985,
+      "name": "court to shop",
+      "distance": 6.961563016083625,
+      "rise": 0.3066831279269966,
+      "free": true,
+      "grounded": true
+    }
+  ],
+  "errors": [],
+  "before": [
+    {
+      "position": [
+        298.64931450691057,
+        0.26180203727669493
+      ],
+      "yaw": 0.53,
+      "readings": [
+        30.392836575060933,
+        32.073035492714354,
+        29.595489098726233
+      ],
+      "median": 30.392836575060933,
+      "drawCalls": 898,
+      "triangles": 9822490
+    },
+    {
+      "position": [
+        321,
+        -20
+      ],
+      "yaw": -0.1,
+      "readings": [
+        22.20633005650313,
+        18.502581006582012,
+        15.221683609551784
+      ],
+      "median": 18.502581006582012,
+      "drawCalls": 1046,
+      "triangles": 9822490
+    }
+  ],
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "after": [
+    {
+      "position": [
+        298.64931450691057,
+        0.26180203727669493
+      ],
+      "yaw": 0.53,
+      "readings": [
+        32.280014621694335,
+        33.88008552829306,
+        34.03799109629996
+      ],
+      "median": 33.88008552829306,
+      "drawCalls": 900,
+      "triangles": 9830474
+    },
+    {
+      "position": [
+        321,
+        -20
+      ],
+      "yaw": -0.1,
+      "readings": [
+        30.3800553036436,
+        30.29723580241256,
+        27.109061568800456
+      ],
+      "median": 30.29723580241256,
+      "drawCalls": 1045,
+      "triangles": 9830474
+    }
+  ]
+}

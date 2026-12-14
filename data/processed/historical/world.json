@@ -30342,6 +30342,7 @@
           "kind": "bookshop",
           "from": 1985,
           "glazedEdges": [
+            0,
             1
           ],
           "frameColor": "#d6d3c3",
@@ -30349,7 +30350,10 @@
         },
         "confidence": "inferred",
         "evidence": [
-          "yubileynaya-panorama-2025"
+          "yubileynaya-panorama-2025",
+          "bookshop-architecture-1985",
+          "plaza-day-2005",
+          "plaza-promenade"
         ]
       },
       "wallFinishes": {
@@ -283347,32 +283351,64 @@
         "name": "Площадь у Книжника",
         "points": [
           [
-            286,
-            -30
+            277.09069,
+            -31.55546
           ],
           [
-            326,
-            -22
+            309.30707,
+            -25.63708
           ],
           [
-            326,
-            8
+            328.57465,
+            -21.52728
           ],
           [
-            320,
-            44
+            330.51216,
+            -4.91114
           ],
           [
-            316,
-            74
+            320.41975,
+            44.87624
           ],
           [
-            282,
-            67
+            316.04898,
+            73.9882
           ],
           [
-            276,
-            36
+            281.96253,
+            66.9765
+          ],
+          [
+            272.02433,
+            34.96397
+          ],
+          [
+            276.29572,
+            13.89254
+          ],
+          [
+            280.35373,
+            14.51107
+          ],
+          [
+            283.1708,
+            9.67432
+          ],
+          [
+            283.37876,
+            5.12495
+          ],
+          [
+            279.47178,
+            -0.76873
+          ],
+          [
+            277.12758,
+            -4.30494
+          ],
+          [
+            271.87629,
+            -6.08366
           ]
         ],
         "from": 1985,
@@ -283382,42 +283418,75 @@
         "confidence": "inferred",
         "evidence": [
           "bookshop-architecture-1985",
-          "sirenevy-2005-newspaper",
-          "expansion-panorama-2025"
+          "plaza-rails",
+          "plaza-basin",
+          "plaza-lotov"
         ],
-        "note": "Court/terrace composition from1985 sheet and2025 views; approximate manual alignment.2005 detail continuity not fully photographed."
+        "note": "План, террасы и чаша видны в публикации 1985 г. Каменная облицовка и ограждения уточнены по более поздним снимкам. Работа фонтана не установлена."
       },
       {
         "id": "bookshop-plaza-2005",
         "name": "Площадь у Книжника",
         "points": [
           [
-            286,
-            -30
+            277.09069,
+            -31.55546
           ],
           [
-            326,
-            -22
+            309.30707,
+            -25.63708
           ],
           [
-            326,
-            8
+            328.57465,
+            -21.52728
           ],
           [
-            320,
-            44
+            330.51216,
+            -4.91114
           ],
           [
-            316,
-            74
+            320.41975,
+            44.87624
           ],
           [
-            282,
-            67
+            316.04898,
+            73.9882
           ],
           [
-            276,
-            36
+            281.96253,
+            66.9765
+          ],
+          [
+            272.02433,
+            34.96397
+          ],
+          [
+            276.29572,
+            13.89254
+          ],
+          [
+            280.35373,
+            14.51107
+          ],
+          [
+            283.1708,
+            9.67432
+          ],
+          [
+            283.37876,
+            5.12495
+          ],
+          [
+            279.47178,
+            -0.76873
+          ],
+          [
+            277.12758,
+            -4.30494
+          ],
+          [
+            271.87629,
+            -6.08366
           ]
         ],
         "from": 2005,
@@ -283426,43 +283495,80 @@
         "lift": 0.08,
         "confidence": "inferred",
         "evidence": [
-          "bookshop-architecture-1985",
-          "sirenevy-2005-newspaper",
-          "expansion-panorama-2025"
+          "plaza-day-2005",
+          "plaza-stage-1997",
+          "plaza-shop-1998",
+          "plaza-west-1999",
+          "plaza-stage-1999",
+          "plaza-owner",
+          "plaza-lotov",
+          "sirenevy-2005-newspaper"
         ],
-        "note": "Court/terrace composition from1985 sheet and2025 views; approximate manual alignment.2005 detail continuity not fully photographed."
+        "note": "Обычный день. Сохранён высокий помост. Низкий праздничный настил исключён по воспоминанию владельца. Точные размеры, ремонт плит и состояние старой чаши предположительны."
       },
       {
         "id": "bookshop-plaza-2025",
         "name": "Площадь у Книжника",
         "points": [
           [
-            286,
-            -30
+            277.09069,
+            -31.55546
           ],
           [
-            326,
-            -22
+            309.30707,
+            -25.63708
           ],
           [
-            326,
-            8
+            328.57465,
+            -21.52728
           ],
           [
-            320,
-            44
+            330.51216,
+            -4.91114
           ],
           [
-            316,
-            74
+            320.41975,
+            44.87624
           ],
           [
-            282,
-            67
+            316.04898,
+            73.9882
           ],
           [
-            276,
-            36
+            281.96253,
+            66.9765
+          ],
+          [
+            272.02433,
+            34.96397
+          ],
+          [
+            276.29572,
+            13.89254
+          ],
+          [
+            280.35373,
+            14.51107
+          ],
+          [
+            283.1708,
+            9.67432
+          ],
+          [
+            283.37876,
+            5.12495
+          ],
+          [
+            279.47178,
+            -0.76873
+          ],
+          [
+            277.12758,
+            -4.30494
+          ],
+          [
+            271.87629,
+            -6.08366
           ]
         ],
         "from": 2025,
@@ -283471,11 +283577,14 @@
         "lift": 0.08,
         "confidence": "inferred",
         "evidence": [
-          "bookshop-architecture-1985",
-          "sirenevy-2005-newspaper",
-          "expansion-panorama-2025"
+          "plaza-may-2025",
+          "plaza-promenade",
+          "plaza-grandstand",
+          "plaza-south",
+          "municipal-2007",
+          "owner-panoramas-2026-12-09"
         ],
-        "note": "Court/terrace composition from1985 sheet and2025 views; approximate manual alignment.2005 detail continuity not fully photographed."
+        "note": "Сетка на площади, цветная кайма и ромб на променаде, скамьи, ступени и каскад. Интервалы и рисунок отдельных вставок оценены по ракурсам."
       },
       {
         "id": "sirenevy15-nw-forecourt-1985",
@@ -284711,41 +284820,6 @@
         "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved."
       },
       {
-        "id": "bookshop-planter-1",
-        "kind": "planter",
-        "points": [
-          [
-            290,
-            -13
-          ],
-          [
-            299,
-            -11
-          ],
-          [
-            297,
-            1
-          ],
-          [
-            288,
-            -1
-          ]
-        ],
-        "position": [
-          290,
-          -13
-        ],
-        "from": 1985,
-        "to": 2005,
-        "height": 0.48,
-        "confidence": "inferred",
-        "evidence": [
-          "bookshop-architecture-1985",
-          "expansion-panorama-2025"
-        ],
-        "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved."
-      },
-      {
         "id": "bookshop-planter-2",
         "kind": "planter",
         "points": [
@@ -284783,26 +284857,6 @@
         "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved. Trim the inferred planter edge1.35m from the mapped1.8m footway centreline, preserving the footway and the remaining raised bed. Exact planter boundary is not surveyed."
       },
       {
-        "id": "bookshop-fountain-2025",
-        "kind": "cascade-fountain",
-        "position": [
-          304.0,
-          -6.0
-        ],
-        "yaw": -0.2,
-        "width": 18,
-        "depth": 9,
-        "tiers": 4,
-        "from": 2025,
-        "to": 2025,
-        "confidence": "inferred",
-        "evidence": [
-          "expansion-panorama-2025",
-          "municipal-2007"
-        ],
-        "note": "2025 stepped fountain: low jet pool with stone-capped brick tiers and water channels rising toward 1с1/library (owner square panoramas 2026-12-09; sizes estimated). Pre2007 basin history is unresolved; no claim that water feature was absent in2005."
-      },
-      {
         "id": "sirenevy-globe-2025",
         "kind": "globe-fountain",
         "position": [
@@ -284834,25 +284888,6 @@
           "expansion-panorama-2025"
         ],
         "note": "Mapped2007 monument; simplified authored frame/books/glasses, not a sculpture scan."
-      },
-      {
-        "id": "bookshop-west-terrace",
-        "kind": "terrace",
-        "position": [
-          286,
-          17
-        ],
-        "yaw": 3.34,
-        "width": 18,
-        "depth": 4,
-        "from": 1985,
-        "to": 2025,
-        "confidence": "inferred",
-        "evidence": [
-          "bookshop-architecture-1985",
-          "expansion-panorama-2025"
-        ],
-        "note": "Stepped forecourt composition visible in original ensemble and2025 views. Four14cm risers/metric placement and2005 continuity inferred; not DEM-derived."
       },
       {
         "id": "sirenevy-brick-slide",
@@ -285145,60 +285180,6 @@
           "boulevard-objects-panoramas-2025"
         ],
         "note": "Brick-edged raised flower bed of the entrance square (2025 panorama); outline estimated."
-      },
-      {
-        "id": "square-bench-0",
-        "kind": "plaza-bench",
-        "position": [
-          307.78,
-          -11.56
-        ],
-        "yaw": -0.2,
-        "width": 4.4,
-        "note": "Long concrete-ended bench with brick body facing the fountain (2025 views); positions estimated.",
-        "from": 2025,
-        "to": 2025,
-        "confidence": "inferred",
-        "evidence": [
-          "owner-panoramas-2026-12-09",
-          "expansion-panorama-2025"
-        ]
-      },
-      {
-        "id": "square-bench-1",
-        "kind": "plaza-bench",
-        "position": [
-          312.48,
-          -10.61
-        ],
-        "yaw": -0.2,
-        "width": 4.4,
-        "note": "Long concrete-ended bench with brick body facing the fountain (2025 views); positions estimated.",
-        "from": 2025,
-        "to": 2025,
-        "confidence": "inferred",
-        "evidence": [
-          "owner-panoramas-2026-12-09",
-          "expansion-panorama-2025"
-        ]
-      },
-      {
-        "id": "square-bench-2",
-        "kind": "plaza-bench",
-        "position": [
-          300.82,
-          -12.97
-        ],
-        "yaw": -0.2,
-        "width": 4.4,
-        "note": "As above.",
-        "from": 2025,
-        "to": 2025,
-        "confidence": "inferred",
-        "evidence": [
-          "owner-panoramas-2026-12-09",
-          "expansion-panorama-2025"
-        ]
       },
       {
         "id": "square-globe-lamp-0",
@@ -296313,6 +296294,136 @@
       "accessed": "2026-12-11",
       "status": "inferred",
       "notes": "Raw expansion-2025.json: highway=footway,tunnel=yes,layer=-1; connects opposite building edges. Mapping is not a construction date. Width/headroom estimated;2005 continuity is an owner-requested inference."
+    },
+    {
+      "id": "plaza-rails",
+      "title": "На \"площади 41-го км\" Троицка МО · 1986–1987",
+      "url": "https://pastvu.com/p/1673586",
+      "kind": "PastVu · 1673586",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Светлое трубчатое ограждение, кирпичная стенка. Уточнение по соседним годам."
+    },
+    {
+      "id": "plaza-basin",
+      "title": "Калифорнийский кинооператор снимает Сиреневый бульвар, сидя на краю неработающего фонтана · 1989",
+      "url": "https://pastvu.com/p/2594989",
+      "kind": "PastVu · 2594989",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Наклонная внутренняя стенка из камня, широкая светлая окантовка. Дата съёмки позднее публикации плана."
+    },
+    {
+      "id": "plaza-stage-1997",
+      "title": "Трибуна у КТЦ ПК ТРИНИТИ · 1997",
+      "url": "https://pastvu.com/p/978281",
+      "kind": "PastVu · 978281",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Высокий деревянный настил на открытых тонких опорах у перехода."
+    },
+    {
+      "id": "plaza-stage-1999",
+      "title": "На Сиреневом бульваре. Веселится и ликует молодёжь · 1999",
+      "url": "https://pastvu.com/p/1558237",
+      "kind": "PastVu · 1558237",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Зелёные балки и стойки, видна лестница под помостом. Вывеска за сценой."
+    },
+    {
+      "id": "plaza-lotov",
+      "title": "Валерий Лотов о реконструкции Сиреневого бульвара",
+      "url": "https://ktogorod.ru/view-lotov",
+      "kind": "интервью",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Рассказ об изношенных плитах метрового формата у Книжника до переустройства бульвара. Не подтверждает каждый шов в 1985 году."
+    },
+    {
+      "id": "plaza-day-2005",
+      "title": "Троицкий вариант № 27 (664), 14.06.2005, с. 1",
+      "url": "https://trv.trovant.ru/arhiv/664/trv-664.pdf",
+      "kind": "газетная фотография",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "День города на 41-м км. Высокая сцена перед переходом, отдельный низкий настил, возвраты стенок, шар на тонкой стойке, витрина Дома книги."
+    },
+    {
+      "id": "plaza-owner",
+      "title": "Воспоминание об обычном дне в 2005 году",
+      "url": "",
+      "kind": "устное свидетельство",
+      "license": "Наблюдение владельца проекта, без вложений.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "На площади оставалась только высокая площадка. Уточнение 14.12.2026 относится к двум уровням на праздничном снимке."
+    },
+    {
+      "id": "plaza-may-2025",
+      "title": "Городской ритм Троицк, № 6 (1030), 16.05.2025, с. 1",
+      "url": "https://troitsk-smi.ru/wp-content/uploads/2025/06/%E2%84%966-1030-16-%D0%BC%D0%B0%D1%8F-2025.pdf",
+      "kind": "газетная фотография",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Вид в сторону западных витрин. Красные поля из мелкой плитки, светлая сетка, маленькие контрастные квадраты в центре полей."
+    },
+    {
+      "id": "plaza-promenade",
+      "title": "Сиреневый бульвар · панорама 2025, азимут 334°",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bdirection%5D=334%2C-11&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.297296%2C55.468528",
+      "kind": "Яндекс Панорамы",
+      "license": "© Яндекс. Визуальная сверка, без копирования изображений или текстур.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Серое мощение перед магазином, красный бордюр со светлыми полосами, ромб, пара входных ступеней."
+    },
+    {
+      "id": "plaza-grandstand",
+      "title": "Сиреневый бульвар · панорама 2025, азимут 246°",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bdirection%5D=246%2C-10&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.297229%2C55.468704",
+      "kind": "Яндекс Панорамы",
+      "license": "© Яндекс. Визуальная сверка, без копирования изображений или текстур.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Две группы тёмных многоярусных сидений со ступенями и проходом, Г-образные стенки, рейки скамеек и урна."
+    },
+    {
+      "id": "plaza-south",
+      "title": "Сиреневый бульвар · панорама 2025, азимут 204°",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&panorama%5Bdirection%5D=204%2C-12&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.297229%2C55.468704",
+      "kind": "Яндекс Панорамы",
+      "license": "© Яндекс. Визуальная сверка, без копирования изображений или текстур.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Южный подход к 1А, цветные полосы, окантовка стенок и скамьи."
+    },
+    {
+      "id": "plaza-shop-1998",
+      "title": "У книжного магазина на Сиреневом бульваре Троицка МО · 1998",
+      "url": "https://pastvu.com/p/1696969",
+      "kind": "PastVu · 1696969",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Надпись на витрине. Консольная металлическая ферма над кирпичной опорой. Сетка крупных серых плит."
+    },
+    {
+      "id": "plaza-west-1999",
+      "title": "Народные гуляния в День города · 1999",
+      "url": "https://pastvu.com/p/1066779",
+      "kind": "PastVu · 1066779",
+      "license": "Только наблюдения. Права на изображения у правообладателей, изображения не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14",
+      "notes": "Перила над подпорной стенкой, фонари с зелёной стойкой на противоположной стороне площади."
     }
   ]
 }

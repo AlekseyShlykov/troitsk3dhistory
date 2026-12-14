@@ -60,8 +60,8 @@ export function circleWall(scene:Scene,l:Landmark,mat:StandardMaterial){
   for(const ring of rings){for(let j=0;j<ring.length;j++){const a=start+j,b=start+(j+1)%ring.length;idx.push(a,n+a,b,b,n+a,n+b);}start+=ring.length;}
   const mesh=new Mesh(l.id+'-aperture',scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(p,idx,normals);vd.positions=p;vd.indices=idx;vd.normals=normals;vd.uvs=uv;vd.applyToMesh(mesh);mesh.material=mat;mat.backFaceCulling=false;mesh.isPickable=false;mesh.receiveShadows=true;mesh.freezeWorldMatrix();return mesh;
 }
-export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<string,StandardMaterial>,collision:CollisionWorld,meshes:Mesh[]){
-  const ground=terrainHeight(...l.position)+.08,yaw=l.yaw??0;
+export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<string,StandardMaterial>,collision:CollisionWorld,meshes:Mesh[],footing?:number){
+  const ground=footing??terrainHeight(...l.position)+.08,yaw=l.yaw??0;
   const at=(s:number,h:number,d:number)=>{const p=landmarkPoint(l,s,d);return new Vector3(p[0],ground+h,p[1]);};
   const box=(key:string,mat:StandardMaterial,s:number,h:number,d:number,w:number,height:number,depth:number)=>batch.add('landmark-'+key,'box',mat,at(s,h,d),new Vector3(w,height,depth),yaw);
   const solid=(id:string,points:Point[],height:number)=>collision.colliders.push({id:l.id+'-'+id,polygon:points,bottom:ground,top:ground+height});

@@ -283,6 +283,23 @@ def main():
         data['meta']['vegetationBounds']=original_bounds
         data['environment']['spaces']=copy.deepcopy(district.get('spaces',[]))
         data['environment']['landmarks']=copy.deepcopy(district.get('landmarks',[]))
+        # One survey frame for the paving footprint, street furniture and
+        # walkable terraces. Supersede the old isolated blocks after all imports.
+        plaza=json.loads((ROOT/'data/overrides/bookshop-square.json').read_text())
+        data['evidence'].extend(json.loads((ROOT/'data/processed/evidence/bookshop-square.json').read_text()))
+        env=data['environment']
+        env['landmarks']=[l for l in env['landmarks'] if l['id'] not in plaza['replace']]
+        x,z=plaza['origin']
+        c,s=math.cos(plaza['yaw']),math.sin(plaza['yaw'])
+        for space in env['spaces']:
+            if not space['id'].startswith('bookshop-plaza-'):continue
+            era=plaza['eras'][str(space['from'])]
+            space.update({k:era[k] for k in ('note','confidence','evidence')})
+            space['points']=[[round(x+c*u+s*v,5),round(z-s*u+c*v,5)] for u,v in plaza['outline']]
+        # Edge 1 faces the road. Edge 0 is the long shop window facing the court.
+        shop=next(b for b in buildings if b['id']==plaza['bookshop'])
+        shop['civic']['value']['glazedEdges']=[0,1]
+        shop['civic']['evidence'].extend(['bookshop-architecture-1985','plaza-day-2005','plaza-promenade'])
         data['environment']['fences']=copy.deepcopy(district.get('fences',[]))
         po2=ROOT/'data/overrides/institute-fences.json'
         if po2.exists():data['environment']['fences']+=json.loads(po2.read_text())['fences']

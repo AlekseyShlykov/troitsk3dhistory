@@ -7,7 +7,6 @@ import type {Point,WorldData,Year} from '../world/types';
 import {landmarksAt} from '../timeline/environment';
 import {lampLayout} from './lamp-layout';
 import {landmarkPoint} from './public-spaces';
-import {terrainHeight} from '../world/math';
 
 export interface LightSource {x:number;y:number;z:number;radius:number}
 type Section=[reach:number,height:number,radius:number,halfWidth?:number];
@@ -68,7 +67,7 @@ export function streetLights(scene:Scene,data:WorldData,year:Year,collision:Coll
   }
   // Existing square landmarks own their posts and collision.
   for(const l of landmarksAt(data,year))if(l.kind==='globe-lamp'){
-    const base=terrainHeight(...l.position)+.08+(l.height??4.4);
+    const base=ground(...l.position)+(l.height??4.4);
     for(const [d,h] of l.variant==='stack'?[[.32,.05],[-.05,.55]]:[[-.62,.33],[.62,.33]]){
       const [x,z]:Point=landmarkPoint(l,d,0);sources.push({x,y:base+h,z,radius:7});
     }

@@ -37,7 +37,7 @@ export async function renderMap(browser,dir){
     const {groups}=await read('data/processed/evidence/street-lighting.json');
     const {evidence}=await read('public/data/world.json');
     const sources=Object.fromEntries(Object.entries(groups).map(([k,g])=>[k,g.references.map(r=>[
-      r.yearNote?'Commons · загружено в 2013':(r.url.includes('pastvu')?'PastVu':'Панорама')+' · '+r.year+(r.year2&&r.year2!==r.year?'–'+r.year2:''),r.url])]));
+      r.url.includes('trv.trovant.ru')?r.title:r.yearNote?'Commons · загружено в 2013':(r.url.includes('pastvu')?'PastVu':'Панорама')+' · '+r.year+(r.year2&&r.year2!==r.year?'–'+r.year2:''),r.url])]));
     for(const id of ['october-panorama-2025','expansion-panorama-2025'])sources[id]=[['Панорама · 2025',evidence.find(e=>e.id===id).url]];
     for(const f of Object.values(frames))for(const [,basis] of f.lights)assert.ok(sources[basis],basis);
     const template=await fs.readFile('scripts/generators/street-lighting.template.html','utf8');

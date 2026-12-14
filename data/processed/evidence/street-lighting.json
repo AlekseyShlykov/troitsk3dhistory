@@ -1,8 +1,14 @@
 {
   "reviewed": "2026-12-14",
   "confidence": "inferred",
-  "limits": "Camera markers are not pole coordinates. These are sample sightings, not an inventory. No dated 2005 street-level match established. Uses older and later proxies. Older road head shared with 1985 by request. No archival pixels used.",
+  "limits": "Camera markers are not pole coordinates. These are sample sightings, not an inventory. The 2005 stage photograph shows a single globe. Other locations use older and later proxies. Older road head shared with 1985 by request. No archival pixels used.",
   "groups": {
+    "bookshop-stage": {
+      "observations": "One white globe on a narrow post to the right of the high stage. Position estimated relative to the return wall.",
+      "references": [
+        {"year":2005,"title":"Троицкий вариант, № 27 (664), 14.06.2005, с. 1","url":"https://trv.trovant.ru/arhiv/664/trv-664.pdf","license":"Reference only. Photograph not redistributed."}
+      ]
+    },
     "corner-old": {
       "observations": "South end of Oktyabrsky. A tall, slim standard bends into a single upturned bracket with an elongated rounded head by the snowy open ground. The adjoining frame and newspaper overview provide context only. Extrapolation south along Solnechnaya is uncertain.",
       "references": [

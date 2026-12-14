@@ -7,6 +7,9 @@ import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { CollisionWorld } from '../player/collision';
 import { entranceBrick, facadeMaterial, groundMaterial, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial,panelBalconyGlazing } from '../environment/materials';
 import { Batches } from '../environment/batch';
+import {bookshopSquare,type SquareModel} from '../environment/bookshop-square';
+import {bookshopMaterials} from '../environment/bookshop-materials';
+import {renderBookshop} from '../environment/render-bookshop';
 import { makeTerrain, surfaceMesh, streetFurniture, vegetation } from '../environment/generator';
 import {crossSection,isPedestrian,isUnpaved,stripQuads,stripHeight,type GroundStrip} from '../environment/surfaces';
 import { church, details, footprintMesh } from '../buildings/generator';
@@ -149,7 +152,14 @@ export class World {
       layer(sport.id,[q],mat,45);layer(sport.id+'-track',trackGround(sport),mats.track,44);layer(sport.id+'-graded-edge',courtApron(sport.points),mats.grass,0);
     }
     for(const stop of stopsAt(this.data,year))layer(stop.id+'-platform',stopPlatform(stop),mats.sidewalk,55,true);
+    let square:SquareModel|undefined;
+    const squareFinish=bookshopMaterials(this.scene,mats,year);
     for(const space of spacesAt(this.data,year)){
+      if(space.id==='bookshop-plaza-'+year){
+        square=bookshopSquare(space,year);
+        for(const item of square.layers)layer(item.id,item.quads,squareFinish.get(item.material),item.priority,item.solid);
+        continue;
+      }
       const mat=space.style==='asphalt'?mats.asphalt:plazaMaterial(this.scene,space.style);layer(space.id,spaceGround(space),mat,40,true);
     }
     // Raised beds contain earth/grass; paving must not continue through them.
@@ -183,6 +193,11 @@ export class World {
     }
     this.groundTimings.meshMs=performance.now()-meshStart;
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
+    if(square){
+      this.surfaces.push(...square.decks);
+      this.collision.colliders.push(...square.colliders);
+      renderBookshop(this.scene,square,squareFinish,batches);
+    }
     const modelYear=BUILDING_MODEL_YEAR;
     let built=0;
     yield {value:.67,message:'Строим дома…'};
@@ -241,7 +256,11 @@ export class World {
     }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
-    for(const landmark of landmarksAt(this.data,year)){renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes);renderPlayObject(this.scene,landmark,batches,this.collision);}
+    for(const landmark of landmarksAt(this.data,year)){
+      const footing=landmark.kind==='globe-lamp'?this.groundAt(...landmark.position):undefined;
+      renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes,footing);
+      renderPlayObject(this.scene,landmark,batches,this.collision);
+    }
     for(const hedge of hedgesAt(this.data,year))renderHedge(this.scene,hedge,batches,this.collision);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);

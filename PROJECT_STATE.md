@@ -1,5 +1,12 @@
 # Project state
 
+## 2026-12-14 · Площадь у Книжника
+
+- Общий ракурс доступен по `?view=plaza1985`, `?view=plaza2005` и `?view=plaza2025`. Изменены основание площади, витрины Сиреневого, 2, подпорные стенки, наклонные подходы и ступени. В [разборе источников](reports/bookshop_square_review.md) указаны ограничения датировки и масштаба. Архивные изображения в сборку не входят.
+- В 1985 году показаны светлые метровые плиты и старая чаша. В 2005 году сохранён высокий помост с открытыми опорами и боковым подъёмом. Владелец подтвердил, что в обычный день нижний настил убирали. Для 2025 года сделаны каскад, ярусы сидений, скамьи, цветники, разные рисунки замощения центра и аллеи. Фотография Дня города 2005 года дала отдельную привязку фонаря справа от сцены. Обновлённая [схема](reports/street-lighting.html) содержит 93, 149 и 151 опору соответственно.
+- `npm run data:build` применяет план площади после объединения импортов. `npm test` прошёл 267 тестов Vitest и 9 тестов API. `npm run build` прошёл с прежним предупреждением о размере Babylon. [Проверка Chrome](reports/bookshop-square-browser.json) включает ходьбу по двору, подъёмам, сцене и лестнице на мост, проход внизу, ночной дождь и проверку схемы освещения.
+- Chrome 158.0.8127.109, Intel i5-8259U, Iris Plus 655, 8 ГиБ, 1440 × 900, среднее качество, тени включены, дальность 500 м. В центре площади 2025 года медиана трёх отрезков по 4 секунды составила 33,9 кадра/с при 900 вызовах отрисовки. У сборки `bedd16a` в том же прогоне было 30,4 кадра/с и 898 вызовов. На южном подходе разброс повторных замеров был велик. Локальный файл `reports/screenshots/bookshop-square.html` позволяет сравнить 15 кадров без загрузки игры.
+
 ## 2026-12-14 · Street lighting and summer weather
 
 - The GitHub Pages build includes the [standalone lighting map](https://buildtounderstand.dev/troitsk3dhistory/reports/street-lighting.html) at `reports/street-lighting.html`. Vite emits just that report alongside the game, research and photos entry points. Checked the resulting HTML byte-for-byte against the generated file and exercised all three years, filters and source links in Chrome. The game bundle is unchanged by the extra entry.
