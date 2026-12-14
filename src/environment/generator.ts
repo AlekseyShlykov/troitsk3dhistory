@@ -112,24 +112,26 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
     positions.push(...(triangle?p.slice(0,3):p).flat());uvs.push(...(triangle?uv.slice(0,3):uv).flat());indices.push(i,i+2,i+1);
     if(!triangle)indices.push(i+1,i+2,i+3);
   };
-  const boundary=new Map<string,{a:number[];b:number[];count:number}>();
+  const boundary=new Map<string,{a:number[];b:number[];count:number;u0:number;u1:number}>();
   const vertexKey=(p:number[])=>p.map(v=>Math.round(v*1e5)).join(':');
   let along=0;
   for(const q of quads) {
     const p=q.points.map((p,i)=>[p[0],q.heights[i],p[1]]);
     const length=Math.hypot(p[2][0]-p[0][0],p[2][2]-p[0][2]),curb=name.includes('-curb-');
     const scale=name.includes('grass-apron')?2:4;
-    face(p,curb?[[along/4,0],[along/4,1],[(along+length)/4,0],[(along+length)/4,1]]:q.points.map(p=>[p[0]/scale,p[1]/scale]));
+    face(p,q.surfaceUV?q.points.map(point=>q.surfaceUV!(...point)):curb?[[along/4,0],[along/4,1],[(along+length)/4,0],[(along+length)/4,1]]:q.points.map(p=>[p[0]/scale,p[1]/scale]));
     if(solid)for(const [a,b] of [[0,1],[1,3],[3,2],[2,0]]){
       const ka=vertexKey(p[a]),kb=vertexKey(p[b]);if(ka===kb)continue;
       const key=ka<kb?ka+'|'+kb:kb+'|'+ka,edge=boundary.get(key);
-      if(edge)edge.count++;else boundary.set(key,{a:p[a],b:p[b],count:1});
+      if(edge)edge.count++;else boundary.set(key,{a:p[a],b:p[b],count:1,
+        u0:curb&&q.surfaceUV?q.surfaceUV(...q.points[a])[0]:0,
+        u1:curb&&q.surfaceUV?q.surfaceUV(...q.points[b])[0]:Math.hypot(p[a][0]-p[b][0],p[a][2]-p[b][2])/4});
     }
     along+=length;
   }
   // Adjacent clipped triangles share an internal edge. Only the exposed rim
   // gets a vertical face; duplicate internal skirts caused shimmer and waste.
-  for(const {a,b,count} of boundary.values())if(count===1){const length=Math.hypot(a[0]-b[0],a[2]-b[2]);face([a,b,[a[0],terrainHeight(a[0],a[2])+edgeBase,a[2]],[b[0],terrainHeight(b[0],b[2])+edgeBase,b[2]]],[[0,0],[length/4,0],[0,1],[length/4,1]]);}
+  for(const {a,b,count,u0,u1} of boundary.values())if(count===1){face([a,b,[a[0],terrainHeight(a[0],a[2])+edgeBase,a[2]],[b[0],terrainHeight(b[0],b[2])+edgeBase,b[2]]],[[u0,0],[u1,0],[u0,1],[u1,1]]);}
   const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
   vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
   mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;mat.backFaceCulling=false;return mesh;
@@ -213,8 +215,6 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
 
 export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,proceduralCars=true,ground=terrainHeight) {
   const routes=roadsAt(data,year),clearPole=roadClearance(routes,.3),clearBench=roadClearance(routes,.9),clearCar=roadClearance(routes.filter(isPedestrian),2.6);
-  // Legacy procedural centre dashes only where no panorama-reviewed marking exists for this era.
-  const reviewed=new Set((data.environment?.roadMarkings??[]).filter(m=>year>=m.from&&year<=m.to).map(m=>m.route));
   const street=roadsAt(data,year).filter(r=>r.name===data.meta.streetName&&r.points.length>4);
   const random=seeded(179),taken:Point[]=[];
   for(const road of street) {
@@ -222,11 +222,6 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
     for(let i=0;i<road.points.length-1;i++) {
       const a=road.points[i],b=road.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
       const dx=(b[0]-a[0])/length,dz=(b[1]-a[1])/length,nx=-dz,nz=dx,yaw=Math.atan2(dx,dz);
-      // Generic lane paint is procedural; it is not claimed as a surveyed historical marking.
-      for(let d=3;!reviewed.has(road.id)&&d<length;d+=7) {
-        const x=a[0]+dx*d,z=a[1]+dz*d;
-        batches.add('lane-dashes','box',mats.markings,new Vector3(x,terrainHeight(x,z)+.054,z),new Vector3(.11,.006,2.7),yaw);
-      }
       for(let d=carried;d<length;d+=28) {
         const p:Point=[a[0]+dx*d,a[1]+dz*d];
         if(spacesAt(data,year).some(s=>inPolygon(p,s.points)||s.points.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<15)))continue;
@@ -234,12 +229,8 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
         if(stopsAt(data,year).some(s=>Math.hypot(s.position[0]-p[0],s.position[1]-p[1])<12))continue;
         taken.push(p);
         for(const side of [-1,1]) {
-          const x=p[0]+nx*(road.width/2+3.2)*side,z=p[1]+nz*(road.width/2+3.2)*side,y=ground(x,z);
+          const x=p[0]+nx*(road.width/2+3.2)*side,z=p[1]+nz*(road.width/2+3.2)*side;
           if(!clearPole([x,z])||(data.environment?.objects??[]).some(o=>o.kind==='lamp'&&Math.hypot(o.position[0]-x,o.position[1]-z)<12))continue;
-          const lampHeight=year===2025?6.8:7.8;
-          batches.add('lamp-poles','cylinder',mats.metal,new Vector3(x,y+lampHeight/2,z),new Vector3(.12,lampHeight,.12));
-          collision.colliders.push({id:'lamp-'+x+'-'+z,polygon:[[x-.07,z-.07],[x+.07,z-.07],[x+.07,z+.07],[x-.07,z+.07]],bottom:y,top:y+lampHeight});
-          batches.add('lamp-heads','box',mats.light,new Vector3(x-nx*side*.55,y+lampHeight,z-nz*side*.55),new Vector3(year===2025?.65:.9,.16,.35),yaw);
           if(side===1&&random()>.35&&clearBench([x+dx*3,z+dz*3])) bench(batches,mats,x+dx*3,z+dz*3,yaw+Math.PI/2,ground);
         }
         // Period-specific fleet density, silhouettes and muted colors are procedural.
@@ -270,7 +261,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
   for(const object of data.environment?.objects??[]) {
     if(data.environment?.removed_ids.includes(object.id)||object.from!==undefined&&year<object.from||object.to!==undefined&&year>object.to)continue;
     const [x,z]=object.position,y=ground(x,z),yaw=object.yaw??0;
-    if(object.kind==='lamp'&&!clearPole([x,z])||object.kind==='bench'&&!clearBench([x,z])||object.kind==='bin'&&!clearPole([x,z]))continue;
+    if(object.kind==='lamp'||object.kind==='bench'&&!clearBench([x,z])||object.kind==='bin'&&!clearPole([x,z]))continue;
     if(object.kind==='bench')bench(batches,mats,x,z,yaw,ground);
     else if(object.kind==='bin') {
       const h=1.06;
@@ -303,10 +294,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       const c=Math.cos(yaw),s=Math.sin(yaw),polygon:Point[]=[[-length/2,-.05],[length/2,-.05],[length/2,.05],[-length/2,.05]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
       collision.colliders.push({id:object.id,polygon,bottom:y,top:y+fh});
     }
-    else if(object.kind==='lamp') {
-      batches.add('observed-lamp-poles','cylinder',mats.metal,new Vector3(x,y+3.4,z),new Vector3(.12,6.8,.12));
-      batches.add('observed-lamp-heads','box',mats.light,new Vector3(x,y+6.8,z),new Vector3(.7,.16,.35),yaw);
-    } else {
+    else {
       const width=3.4,depth=5.5,height=2.5;
       batches.add('override-'+object.kind,'box',mats.plinth,new Vector3(x,y+height/2,z),new Vector3(width,height,depth),yaw);
       const c=Math.cos(yaw),s=Math.sin(yaw),polygon:Point[]=[[-width/2,-depth/2],[width/2,-depth/2],[width/2,depth/2],[-width/2,depth/2]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);

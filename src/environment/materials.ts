@@ -3,6 +3,7 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import {apartmentWindows} from './illumination';
 import { seeded } from '../world/math';
 import type { Year } from '../world/types';
 
@@ -45,13 +46,45 @@ export function grassMaterial(scene:Scene) {
   const source=groundSurfaces.get('grass');if(source)c.drawImage(source,0,0,1024,1024);else {c.fillStyle='#727c50';c.fillRect(0,0,1024,1024);}
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.update(false);m.diffuseTexture=t;return m;
 }
-export function groundMaterial(scene:Scene,kind:'asphalt'|'paving'|'curb'|'cycleway'|'sidewalk') {
+export function groundMaterial(scene:Scene,kind:'asphalt'|'path'|'paving'|'curb'|'cycleway'|'sidewalk') {
+  if(kind==='path'){
+    const m=noiseMaterial(scene,'gravel-footpath','#ad9875',1,522),t=m.diffuseTexture as DynamicTexture;
+    const c=t.getContext() as CanvasRenderingContext2D,r=seeded(826);
+    // A compacted tread fades to loose aggregate and earth at both shoulders.
+    const band=c.createLinearGradient(0,0,0,256);
+    for(const [at,color] of [[0,'#696038'],[.12,'#8e7754'],[.36,'#b59f7f'],[.66,'#bba785'],[.9,'#937f5f'],[1,'#696038']] as const)band.addColorStop(at,color);
+    c.fillStyle=band;c.fillRect(0,0,256,256);
+    for(let i=0;i<6800;i++){
+      const v=r(),k=1+Math.abs(v-.5)*3;
+      c.fillStyle=r()<.5?'rgba(75,63,38,.22)':'rgba(242,222,183,.22)';
+      c.fillRect(r()*256,v*256,.4+r()*k,.4+r()*k);
+    }
+    t.update(false);return m;
+  }
   const source=groundSurfaces.get(kind==='sidewalk'?'asphalt':kind);
   if(source){
     const m=material(scene,'ground-'+kind,'#ffffff'),t=new DynamicTexture('original-'+kind,1024,scene,true),c=t.getContext() as CanvasRenderingContext2D;
     c.drawImage(source,0,0,1024,1024);
-    if(kind==='sidewalk'){c.fillStyle='rgba(205,204,193,.24)';c.fillRect(0,0,1024,1024);}
-    if(kind==='curb'){c.fillStyle='rgba(55,59,53,.25)';for(let x=0;x<1024;x+=256)c.fillRect(x,0,2,1024);}
+    if(kind==='sidewalk'){
+      const band=c.createLinearGradient(0,0,0,1024);
+      for(const [at,color] of [[0,'#342b1e88'],[.03,'#90816566'],[.12,'#c4b49844'],[.5,'#cfc7ad55'],[.88,'#c4b49844'],[.97,'#90816566'],[1,'#342b1e88']] as const)band.addColorStop(at,color);
+      c.fillStyle=band;c.fillRect(0,0,1024,1024);
+      const r=seeded(553);
+      for(let i=0;i<840;i++){
+        c.fillStyle=r()<.6?'#392c1f55':'#b3965166';
+        c.fillRect(r()*1024,(r()>.5?0:1024)+(r()-.5)*r()*220,1+r()*6,1+r()*8);
+      }
+    }
+    if(kind==='curb'){
+      const bevel=c.createLinearGradient(0,0,0,1024);
+      bevel.addColorStop(0,'#443e3666');bevel.addColorStop(.09,'#fdfaf466');bevel.addColorStop(.18,'#807f7600');
+      bevel.addColorStop(.82,'#807f7600');bevel.addColorStop(.92,'#ffffff55');bevel.addColorStop(1,'#44443466');
+      c.fillStyle=bevel;c.fillRect(0,0,1024,1024);
+      for(let x=0;x<1024;x+=256){
+        c.fillStyle='rgba(42,40,33,.74)';c.fillRect(x,0,3,1024);
+        c.fillStyle='rgba(255,244,227,.56)';c.fillRect(x+3,0,2,1024);
+      }
+    }
     t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.uScale=t.vScale=kind==='paving'?2:1;t.update(false);m.diffuseTexture=t;return m;
   }
   const m=noiseMaterial(scene,'ground-'+kind,{asphalt:'#50595a',sidewalk:'#777b74',paving:'#b0ada0',curb:'#b9b9ab',cycleway:'#895e53'}[kind],1,57);
@@ -145,7 +178,14 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
     c.fillStyle='rgba(120,110,90,.35)';c.fillRect(0,3,256,1);c.fillRect(3,0,1,256);
   }else if(finish==='metal'){
     for(let x=0;x<256;x+=8){c.fillStyle='rgba(30,35,34,.18)';c.fillRect(x,0,1,256);c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+2,0,1,256);}
-  }else if(finish!=='panel-concrete'){
+  }else if(finish==='panel-concrete'){
+    if(panelSurface){c.globalAlpha=.24;c.drawImage(panelSurface,0,0,256,256);c.globalAlpha=1;}
+    c.fillStyle='#48483855';c.fillRect(0,0,256,2);c.fillRect(0,0,2,256);
+    c.fillStyle='#fffef355';c.fillRect(0,2,256,1);c.fillRect(2,0,1,256);
+    for(let i=0;i<60;i++){
+      c.fillStyle='rgba(69,60,46,.04)';c.fillRect(r()*256,2,1+r()*3,r()*48);
+    }
+  }else {
     c.strokeStyle='rgba(95,100,94,.2)';c.lineWidth=1.5;c.strokeRect(0,0,256,256);
   }
   t.update(false);return m;
@@ -171,7 +211,10 @@ export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,
     ctx.fillStyle='#6b706b';ctx.fillRect(x+26,y+29,78,74);
     ctx.fillStyle=year===1985?'#ddd7bf':'#e4e4d7';ctx.fillRect(x+29,y+30,72,68);
     const panes=['#3e5357','#44585b','#5a6967','#6c7770','#394d51'];
-    ctx.fillStyle=panes[Math.floor(random()*panes.length)];ctx.fillRect(x+33,y+34,64,59);
+    const reflection=ctx.createLinearGradient(0,y+34,0,y+93);
+    reflection.addColorStop(0,'#8da6ae');reflection.addColorStop(.55,panes[Math.floor(random()*panes.length)]);reflection.addColorStop(1,'#354346');
+    ctx.fillStyle=reflection;ctx.fillRect(x+33,y+34,64,59);
+    ctx.fillStyle='rgba(22,28,30,.32)';ctx.fillRect(x+33,y+34,64,5);ctx.fillRect(x+33,y+39,4,54);
     ctx.fillStyle='rgba(183,199,194,.24)';ctx.fillRect(x+35,y+35,27,25);
     if(random()>.45) {ctx.fillStyle='rgba(226,216,187,.40)';ctx.fillRect(x+35,y+38,12+random()*9,53);}
     ctx.fillStyle=year===1985?'#ccc8ad':'#dedfd6';ctx.fillRect(x+64,y+33,4,61);ctx.fillRect(x+32,y+60,64,3);
@@ -193,7 +236,7 @@ export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,
     ctx.fillStyle=random()>.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.035)';ctx.fillRect(random()*512,random()*512,1.5,1.5);
   }
   texture.wrapU=texture.wrapV=Texture.WRAP_ADDRESSMODE;texture.anisotropicFilteringLevel=4;
-  texture.update(false);m.diffuseTexture=texture;return m;
+  texture.update(false);m.diffuseTexture=texture;apartmentWindows(m,year+variant*33);return m;
 }
 
 /** Original transparent leaf sprays soften canopy edges without a high polygon count. */

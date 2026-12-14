@@ -43,7 +43,9 @@ import { loadSettings, saveSettings } from './ui/settings';
 import { CommentsPanel } from './comments/panel';
 import { commentPlace, type CommentPlace } from './comments/place';
 import { buildingHTML } from './historical-inspector/inspector';
-import { createSky } from './environment/sky';
+import {createAtmosphere} from './environment/atmosphere';
+import {readClimate} from './environment/climate';
+import {climateControls} from './ui/climate-controls';
 import {loadReferences} from './research-references';
 import {loadSurfaceTextures} from './environment/materials';
 import type { Building, Elevation, Point, WorldData, Year } from './world/types';
@@ -80,7 +82,7 @@ async function start() {
   engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
   const instrumentation=new SceneInstrumentation(scene);instrumentation.captureFrameTime=true;instrumentation.captureRenderTime=true;instrumentation.captureActiveMeshesEvaluationTime=true;
-  createSky(scene);
+
   scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogColor=new Color3(.77,.83,.79);scene.fogStart=100;scene.fogEnd=480;
   scene.ambientColor=new Color3(.26,.29,.24);scene.skipPointerMovePicking=true;scene.skipPointerDownPicking=true;scene.skipPointerUpPicking=true;
   scene.imageProcessingConfiguration.contrast=1.07;scene.imageProcessingConfiguration.exposure=1.05;
@@ -88,6 +90,7 @@ async function start() {
   const sun=new DirectionalLight('afternoon-sun',new Vector3(-.55,-1,.35),scene);sun.intensity=1.4;sun.diffuse=new Color3(1,.91,.72);
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
+  const climate=readClimate(),atmosphere=createAtmosphere(scene,sun,ambient,shadow,climate);
   const world=new World(scene,data,panelAssets,lowPanelAsset,vehicleAssets);
   // Install teardown before any long generation/import await, including a reload
   // while the progress screen is still visible.
@@ -118,12 +121,19 @@ async function start() {
   function configure() {
     const resolution=settings.quality==='low'?1.8:settings.quality==='high'?1:1.3;
     engine.setHardwareScalingLevel(resolution);
-    if(!localShadows||lastShadowMeshes!==world.meshes||lastShadowQuality!==settings.quality){localShadows=new LocalShadows(shadow,sun,world.shadowMeshes(),playerMeshes,settings.quality==='high');lastShadowMeshes=world.meshes;lastShadowQuality=settings.quality;}localShadows.update(player.root.position);
+    if(!localShadows||lastShadowMeshes!==world.meshes||lastShadowQuality!==settings.quality){localShadows=new LocalShadows(shadow,sun,world.shadowMeshes(),playerMeshes,settings.quality==='high');lastShadowMeshes=world.meshes;lastShadowQuality=settings.quality;}
     sun.setEnabled(true);
-    scene.shadowsEnabled=settings.shadows;scene.fogEnd=settings.renderDistance*.95;scene.fogStart=Math.min(150,scene.fogEnd*.4);
+    if(scene.shadowsEnabled!==settings.shadows){
+      // The old PCF program expects a depth-comparison sampler. Reusing it
+      // after the shadow map is unbound triggers INVALID_OPERATION on ANGLE.
+      for(const mat of scene.materials)mat.allowShaderHotSwapping=false;
+      scene.shadowsEnabled=settings.shadows;
+    }
+    atmosphere.configure(world,settings.renderDistance);
     ambience.volume(settings.volume);radio.volume(settings.volume);
   }
   configure();
+  const climateUI=climateControls(climate,()=>atmosphere.refresh(settings.renderDistance),()=>input.release());
   function setResearch() {
     world.setResearch(!world.research);map.research=world.research;
     $('#research-legend').hidden=!world.research;$('#research-toggle').setAttribute('aria-pressed',String(world.research));
@@ -166,7 +176,7 @@ async function start() {
     }
   }
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
-    applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);player.teleport(player.position);toast('Правки карты применены');canvas.focus();
+    applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);configure();player.teleport(player.position);toast('Правки карты применены');canvas.focus();
   },(buildingId,modelYear)=>{input.clear();input.release();modelProposals.open(buildingId,modelYear);});
   document.body.append(editor.root);
   function shortcut(code:string) {
@@ -178,6 +188,8 @@ async function start() {
     if(dialogs.some(d=>d.open))return;
     if(code==='Digit1')void changeYear(1985);if(code==='Digit2')void changeYear(2005);if(code==='Digit3')void changeYear(2025);
     if(code==='KeyM'){editor.player=[player.position[0],player.position[1]];editor.toggle(true,year);input.release();}if(code==='KeyT')setResearch();if(code==='KeyR')void radio.toggle(settings.volume);if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
+    if(code==='KeyN')climateUI.toggleNight();
+    if(code==='KeyP')toast(climateUI.nextWeather());
     if(code==='KeyX')toggleBike();
     if(code==='KeyZ')toggleFlight();
     if(code==='KeyF')openPhoto();
@@ -263,10 +275,12 @@ async function start() {
     if(look[2]){settings.distance=orbit.desiredDistance;saveSettings(settings);}
     const contactGround=world.heightAt(...player.position,player.root.position.y);
     contact.position.set(player.root.position.x,contactGround+.008,player.root.position.z);contact.visibility=Math.max(0,1-Math.max(0,player.root.position.y-contactGround)/12);
-    localShadows.update(player.root.position);
-    ambience.update(dt,player.speed,year);
+    const sunAngle=atmosphere.tick(dt,settings.renderDistance);
+    localShadows.update(player.root.position,sunAngle);
+    ambience.update(dt,player.speed,year,climate.weather==='rain',atmosphere.light.day);
     if(now-lastMapUpdate>200){map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);lastMapUpdate=now;}
     if(now-lastUIUpdate>600){
+      if(climate.cycle)climateUI.sync();
       const [lon,lat]=localToGeo(...player.position,data.meta.origin);$('#coordinates').textContent=lat.toFixed(4)+'° N · '+lon.toFixed(4)+'° E';
       updatePlaceLabel();updateRun();
       const nearby=world.nearestBuilding(player.position,70);$('#inspect-nearby').title=(nearby?.name??nearby?.address??'Точка на карте')+' · E';lastUIUpdate=now;
@@ -282,10 +296,12 @@ async function start() {
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,
     character:{skeletons:scene.skeletons.length,bones:scene.skeletons.reduce((n,s)=>n+s.bones.length,0),skinnedMeshes:playerMeshes.filter(m=>m.skeleton).length},
+    atmosphere:{...climate,...atmosphere.light,lamps:world.lampCount,sources:world.lightSources.length},
     settings:{...settings},free:world.collision.isFree(player.position,movementConfig.radius,player.flight.active?player.root.position.y:-Infinity,player.flight.active?player.root.position.y+movementConfig.height:Infinity),mapExpanded,research:world.research});
   // Explicit test API for reproducible browser interaction and regression evidence.
   (window as unknown as {__SOLNECHNAYA__:unknown}).__SOLNECHNAYA__={state,setYear:changeYear,editor,dismissIntro:()=>intro.skip(),teleport:(p:Point)=>{player.teleport(p);orbit.update(1,player.root.position,[0,0,0],settings,true);},
     setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
+    streetLamps:()=>world.lamps,
     /** QA: what the camera sees at a canvas pixel (mesh, material, point). */
     scene,ray:(x:number,y:number)=>{const r=CreatePickingRay(scene,x,y,Matrix.Identity(),scene.activeCamera);return {origin:r.origin.asArray(),direction:r.direction.asArray()};},
     pick:(x:number,y:number)=>{const r=MultiPick(scene,x,y,m=>m.isVisible)??[];return r.map(h=>({mesh:h.pickedMesh?.name,material:h.pickedMesh?.material?.name,point:h.pickedPoint?.asArray(),normal:h.getNormal(true)?.asArray()}));},

@@ -1,0 +1,26 @@
+{
+  "note": "Inferred only. Spacing, sides between views, widths, power, hours and colours are scene choices. Offset is measured from the road edge, left/right in route order. Do not extend runs beyond the selected period geometry.",
+  "runs": [
+    {"route":"osm-way-47521029","years":[2025],"style":"paired","sides":"both","start":17,"step":38,"offset":1.35,"basis":"sol-modern"},
+    {"route":"osm-way-47521029","years":[1985,2005],"style":"oval","sides":"alternate","start":19,"step":32,"offset":1.85,"basis":"corner-old"},
+    {"route":"osm-way-49055865","years":[1985,2005,2025],"style":"avenue","sides":"both","start":16,"step":39,"offset":1.6,"basis":"corner-old"},
+    {"route":"osm-way-1353193817","years":[1985,2005,2025],"style":"avenue","sides":"both","start":17,"step":39,"offset":1.6,"basis":"october"},
+    {"route":"osm-way-1353193818","years":[1985,2005,2025],"style":"avenue","sides":"both","start":20,"step":39,"offset":1.6,"basis":"october"},
+    {"route":"osm-way-48491564","years":[2005,2025],"style":"avenue","sides":"both","start":17,"step":39,"offset":1.6,"basis":"october"},
+    {"route":"osm-way-27945831","years":[1985,2005,2025],"style":"road","sides":"alternate","start":12,"step":31,"offset":1.45,"basis":"central"},
+    {"route":"osm-way-27945844","years":[1985,2005,2025],"style":"road","sides":"alternate","start":20,"step":33,"offset":1.45,"basis":"central"},
+    {"route":"osm-way-28042573","years":[2005,2025],"style":"road","sides":"right","start":22,"step":35,"offset":1.15,"basis":"school"},
+    {"route":"osm-way-27945833","years":[2005,2025],"style":"road","sides":"left","start":18,"step":34,"offset":1.25,"basis":"jubilee"},
+    {"route":"osm-way-1453003169","years":[2005,2025],"style":"road","sides":"left","start":14,"step":34,"offset":1.25,"basis":"jubilee"},
+    {"route":"osm-way-1453003090","years":[2025],"style":"road","sides":"left","start":13,"step":34,"offset":1.25,"basis":"jubilee"},
+    {"route":"osm-way-27950188","years":[1985,2005],"style":"lantern","sides":"both","start":19,"step":31,"offset":2.3,"endMargin":94,"basis":"bookshop"},
+    {"route":"osm-way-27950188","years":[2025],"style":"globe","sides":"alternate","start":15,"step":23,"offset":2.7,"endMargin":96,"basis":"boulevard"}
+  ],
+  "points": [
+    {"id":"bookshop-west","years":[1985,2005],"style":"lantern","position":[294,-2],"basis":"bookshop"},
+    {"id":"bookshop-east","years":[1985,2005],"style":"lantern","position":[317,-10],"basis":"bookshop"},
+    {"id":"bookshop-clock","years":[1985,2005],"style":"lantern","position":[300,11],"basis":"bookshop"},
+    {"id":"bookshop-stair","years":[1985,2005],"style":"lantern","position":[314,38],"basis":"bookshop"},
+    {"id":"bookshop-walk","years":[1985,2005],"style":"lantern","position":[293,56],"basis":"bookshop"}
+  ]
+}

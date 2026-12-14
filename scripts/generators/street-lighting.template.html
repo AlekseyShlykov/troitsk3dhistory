@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Троицк · Уличные фонари</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#112424;color:#f6f2e3;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1220px,100%);margin:auto;padding:20px;display:grid;grid-template-columns: minmax(0,1.8fr) minmax(320px,1fr);gap:30px}
+#map{display:block;width:100%;height:auto;background:#182e2d;border:1px solid #41605a;border-radius:8px}
+h1{font-size:clamp(28px,3vw,42px);line-height:1.04;font-weight:600;letter-spacing:-.04em;margin:8px 0 20px}
+h2{font-size:20px;margin:12px 0 0}
+p{margin:10px 0;color:#d3dcd4}
+small,footer{font-size:14px;color:#a8bfb8}
+a{color:#f9cc90;text-underline-offset:3px}
+nav{display:flex;gap:4px}
+button{color:inherit;font:inherit;border:1px solid #49635f;background:transparent;cursor:pointer;border-radius:6px;padding:8px 12px;flex:1}
+button:hover{background:#23403a}
+[aria-pressed=true],[aria-pressed=true]:hover{color:#122827;background:#ffce85}
+#lamps circle{stroke:#0b211f;stroke-width:2;cursor:pointer}
+#lamps circle:hover,#lamps .active{stroke:white;stroke-width:4}
+#lamps .active{r:14}
+#names{font:500 27px system-ui;fill:#d9e6d9;stroke:#182e2d;stroke-width:7;paint-order:stroke;pointer-events:none}
+#styles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:18px 0}
+#styles button{padding:5px;text-align:left;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25;min-height:62px}
+#styles button[aria-pressed=true]{color:white;border-color:white;background:#2c4742}
+#styles svg{flex-shrink:0;width:38px;height:53px}
+#refs{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px}
+aside{padding:14px 0}
+footer{padding-top:16px;border-top:1px solid #33534d;margin-top:18px}
+#total{font-weight:600;color:#ffce85}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:12px;gap:8px}article{display:contents}header{grid-row:1}aside{padding:0}h1{margin-bottom:10px}#styles{margin:8px 0}}
+</style>
+<main>
+<svg id="map" viewBox="-180 -1150 1420 1510" xmlns="http://www.w3.org/2000/svg" aria-label="Схема размещения фонарей в игре">
+  <path id="blocks" fill="#35504b"/>
+  <g fill="none" stroke="#607770" stroke-linecap="round" stroke-linejoin="round"><path id="paths" stroke-width="1.7" opacity=".65"/><path id="streets" stroke-width="7"/></g>
+  <g id="names">
+    <text transform="translate(-104,-346)rotate(-55)">Октябрьский пр.</text>
+    <text transform="translate(-13,276)rotate(-106)">Солнечная</text>
+    <text transform="translate(251,-155)rotate(-100)">Сиреневый бульвар</text>
+    <text transform="translate(448,-710)rotate(41)">Юбилейная</text>
+    <text transform="translate(695,-814)rotate(-50)">Школьная</text>
+    <text transform="translate(654,-209)rotate(-50)">Центральная</text>
+    <text x="400" y="46">Книжник</text>
+    <text x="-92" y="-1072" text-anchor="middle">С</text>
+    <path d="M-92 -1059 l-14 40 14 -9 14 9z" fill="#f3ce91" stroke="none"/>
+    <path d="M914 286v14h200v-14" stroke="#d9e6d9" stroke-width="3" fill="none"/>
+    <text x="1014" y="273" text-anchor="middle">200 м</text>
+  </g>
+  <g id="lamps"></g>
+</svg>
+<article>
+  <header><small>ТРОИЦК, МОСКВА · РЕКОНСТРУКЦИЯ</small>
+  <h1>Уличные фонари</h1>
+  <nav aria-label="Год"><button data-year="1985">1985</button><button data-year="2005">2005</button><button data-year="2025">2025</button></nav>
+  <p id="total" aria-live="polite"></p></header>
+  <section><p id="note"></p>
+  <div id="styles"></div>
+  <small>Нажмите на тип, чтобы выделить его на схеме. Выберите точку, чтобы посмотреть источники для участка.</small>
+  <aside aria-live="polite"><h2 id="kind"></h2><p id="basis"></p><div id="refs"></div></aside>
+  <footer>Показаны опоры в игре при стандартной плотности деревьев. Положение, количество и интервалы приблизительны. Снимки относятся к участку и могут быть сделаны в другие годы. Отсутствие точки означает, что в модели здесь нет опоры.<p>Картографическая основа © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL. Изображения из архивов и панорам открываются по ссылкам у правообладателей.</p></footer>
+  </section>
+</article>
+</main>
+<script>
+const {frames,sources}=/*MODEL*/;
+const $=id=>document.getElementById(id);
+const types={
+ paired:['Парные дуги','#ffcf7e','M15 54V19Q15 6 33 6M15 23Q16 14 31 14M29 6h7M27 14h7'],
+ slim:['Одиночная дуга','#65d7df','M14 54V24Q14 15 31 15H35'],
+ oval:['Овальный плафон','#ffa078','M12 54V19Q12 11 28 8M28 8q6 -5 10 0q-5 5 -10 0'],
+ reverse:['Обратное плечо','#bbabff','M18 54V19Q18 7 34 7M18 20Q16 13 3 13M3 13h5M31 7h6'],
+ lantern:['Под колпаком','#f0ef88','M19 54V36M15 36h8l2 -12H13zM10 24H28L19 21z'],
+ globe:['Шар','#91e6b4','M19 54V36M19 36a6 6 0 1 1 .01 0'],
+ twin:['Два шара','#ff9eae','M19 54V31l-7 -4M19 31l7 -4M12 27a5 5 0 1 1 .01 0M26 27a5 5 0 1 1 .01 0']
+};
+const notes={
+  2025:'Вдоль Солнечной и Октябрьского в модели стоят высокие опоры с двумя дугами. На бульваре и у фонтана — более низкие шаровые светильники.',
+  2005:'Форма опор на Октябрьском восстановлена по панораме 2010 года. У Книжника использован снимок 1998–2000 годов. Сохранность этих деталей в 2005 году требует проверки.',
+  1985:'На снимках 1985–1986 годов видны вытянутые уличные светильники и фонари с колпаком у лестницы. Часть бульвара ещё благоустраивали. На Солнечной использована та же модель фонаря, что и в 2005 году.'
+};
+const areas={
+ 'corner-old':'Солнечная и южная часть Октябрьского. Виды перекрёстка дают ориентир для старой расстановки. Форма двойных кронштейнов перенесена с соседнего участка проспекта.',
+ 'bookshop':'Площадь у Книжника и дорожки Сиреневого бульвара. Часть фотографий относится к периоду строительства.',
+ central:'Центральная улица. Стороны установки вдоль улицы предположительны.',
+ october:'Октябрьский проспект. Лучше всего различимы кронштейны рядом с домом 9.',
+ 'sol-modern':'Солнечная улица. Опоры у остановок стоят в полосе между проезжей частью и дорожками.',
+ boulevard:'Сиреневый бульвар и площадь с фонтаном. У фонтана сохранены четыре опоры с двумя шарами.',
+ school:'Школьная улица. Ориентиром послужили светильники со стороны парковки у дома 8.',
+ jubilee:'Юбилейная улица. Часть плафонов закрывают деревья. Форма приблизительна.',
+ 'october-panorama-2025':'Двор на Октябрьском проспекте. Положение уточнено по ранее размеченным объектам.',
+ 'expansion-panorama-2025':'Сиреневый бульвар. Взяты ранее размеченные точки вдоль дорожки.'
+};
+let frame,filter;
+function select(i){
+ const [style,basis]=frame.lights[i];
+ $('lamps').querySelector('.active')?.classList.remove('active');
+ $('lamps').children[i].classList.add('active');
+ $('kind').textContent=types[style][0];$('basis').textContent=areas[basis];
+ const refs=basis==='corner-old'?[...sources[basis],...sources.october.slice(0,2)]:sources[basis];
+ $('refs').replaceChildren(...refs.map(([label,url],i)=>{
+   const a=document.createElement('a');a.textContent=label;
+   if(refs.filter(r=>r[0]===label).length>1)a.textContent+=' · вид '+refs.slice(0,i+1).filter(r=>r[0]===label).length;
+   a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+ }));
+}
+function highlight(type){
+ filter=type===filter?null:type;
+ for(const b of $('styles').children)b.setAttribute('aria-pressed',String(b.dataset.style===filter));
+ Array.from($('lamps').children).forEach((el,i)=>el.style.opacity=!filter||frame.lights[i][0]===filter?1:.13);
+ select(frame.lights.findIndex(l=>l[0]===type));
+}
+function draw(year){
+ frame=frames[year];filter=null;
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.year===String(year)));
+ for(const key of ['blocks','paths','streets'])$(key).setAttribute('d',frame[key]);
+ $('total').textContent='Опор в модели · '+frame.total;
+ $('note').textContent=notes[year];
+ $('lamps').replaceChildren(...frame.lights.map(([style,key,x,z],i)=>{
+   const el=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   el.setAttribute('cx',x);el.setAttribute('cy',-z);el.setAttribute('r',8.5);el.setAttribute('fill',types[style][1]);
+   el.onclick=()=>{if(filter&&filter!==style)highlight(style);select(i);};
+   return el;
+ }));
+ $('styles').replaceChildren();
+ for(const [type,[name,color,path]] of Object.entries(types)){
+   const n=frame.lights.filter(l=>l[0]===type).length;if(!n)continue;
+   const b=document.createElement('button');b.dataset.style=type;b.setAttribute('aria-pressed','false');
+   b.innerHTML='<svg viewBox="0 0 40 58" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span>'+name+' · '+n+'</span>';
+   b.onclick=()=>highlight(type);$('styles').append(b);
+ }
+ select(frame.lights.findIndex(l=>l[1]===(year===2025?'sol-modern':year===2005?'october':'bookshop')));
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>draw(+b.dataset.year);
+draw(2025);
+</script>
+</html>

@@ -42,7 +42,9 @@ import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,SurfaceMask,type SurfaceLayer} from '../environment/surface-layout';
 import {streetGround} from '../environment/street-ground';
 import {GroundIndex} from '../environment/ground-index';
-import {parkingAt,parkingGround,parkingMarkings} from '../environment/parking';
+import {streetLights,type LightSource} from '../environment/street-lights';
+import type {Lamp} from '../environment/lamp-layout';
+import {parkingAt,parkingGround} from '../environment/parking';
 import {fleetLayout,renderVehicles,type VehicleAssets,type VehiclePlacement} from '../environment/vehicles';
 import {spacesAt,spaceGround,landmarksAt,stairGround,renderLandmark,planterGround} from '../environment/public-spaces';
 import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
@@ -52,6 +54,7 @@ export class World {
   readonly collision=new CollisionWorld();
   readonly buildingGeometry=new BuildingGeometryCache();
   meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
+  lightSources:LightSource[]=[];lamps:Lamp[]=[];lampCount=0;
   treeCounts={forest:0,observed:0};
   fleetPlacements:VehiclePlacement[]=[];
   fleetStats={vehicles:0,models:0,source:'procedural fallback'};
@@ -87,13 +90,13 @@ export class World {
       grass:grassMaterial(this.scene),
       pitch:noiseMaterial(this.scene,'stadium-turf','#448750',1),track:noiseMaterial(this.scene,'stadium-track','#ac6750',1),
       asphalt:groundMaterial(this.scene,'asphalt'),
-      path:noiseMaterial(this.scene,'gravel-footpath','#aaa18a',1),
+      path:groundMaterial(this.scene,'path'),
       sidewalk:groundMaterial(this.scene,'sidewalk'),
       paving:groundMaterial(this.scene,'paving'),cycleway:groundMaterial(this.scene,'cycleway'),
       curb:groundMaterial(this.scene,'curb'),trim:material(this.scene,'concrete-trim','#ceccbe'),
       stopRoof:material(this.scene,'shelter-flat-roof','#c9c9bd'),stopGlass:material(this.scene,'shelter-glass','#b3c2bd'),stopPaper:material(this.scene,'shelter-paper','#dfdfce'),
       plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
-      rail:loggiaCladding(this.scene),balconyGlass:material(this.scene,'balcony-glass','#718080'),
+      rail:loggiaCladding(this.scene),balconyGlass:panelBalconyGlazing(this.scene),
       panelJoint:material(this.scene,'panel-seam','#989d98'),panelFrame:material(this.scene,'panel-window-frame','#d9deda'),panelGlass:panelBalconyGlazing(this.scene),
       panelTile:wallMaterial(this.scene,'cladding','#a99370'),gasPipe:material(this.scene,'14-gas-pipe','#d7a820'),
       panelWarm:material(this.scene,'panel-occasional-warm-cladding','#aea7a0'),panelGlassWarm:panelBalconyGlazing(this.scene,true),
@@ -111,8 +114,9 @@ export class World {
       playGreen:material(this.scene,'playground-fence-green','#2d6e48'),playRubber:noiseMaterial(this.scene,'playground-rubber','#3d4643',2,77),
       water:material(this.scene,'fountain-water','#7aadb2'),
       car0:material(this.scene,'car-cream','#bfb8a2'),car1:material(this.scene,'car-blue','#708283'),car2:material(this.scene,'car-charcoal','#777c76'),
-      carGlass:material(this.scene,'car-windows','#516267'),rubber:material(this.scene,'rubber','#3b403a'),church:material(this.scene,'church-plaster','#dedcc8'),markings:material(this.scene,'road-marking','#d3d0b8')
+      carGlass:material(this.scene,'car-windows','#516267'),rubber:material(this.scene,'rubber','#3b403a'),church:material(this.scene,'church-plaster','#dedcc8'),markings:noiseMaterial(this.scene,'road-marking','#e5e3d9',1,713),lampFrame:material(this.scene,'lamp-frame',year===2025?'#919a9b':'#686b67')
     };
+    mats.balconyGlass.name='balcony-glass';
     mats.balconyGlass.specularColor.set(.15,.17,.17);mats.balconyGlass.zOffset=-1;mats.carGlass.zOffset=-1;
     mats.stopGlass.alpha=.22;mats.stopGlass.backFaceCulling=false;mats.stopGlass.specularColor.set(.28,.3,.3);
     // Evidenced local earthworks (e.g. walled drive cuts) must exist before any
@@ -252,10 +256,12 @@ export class World {
     this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
     yield {value:.94,message:'Расставляем фонари и автомобили…'};
     streetFurniture(this.data,year,batches,mats,this.collision,!this.vehicleAssets,(x,z)=>this.groundAt(x,z));
+    const lighting=streetLights(this.scene,this.data,year,this.collision,(x,z)=>this.groundAt(x,z),mats.lampFrame,mats.light,this.meshes);
+    this.lightSources=lighting.sources;this.lamps=lighting.lamps;
+    this.lampCount=this.lamps.length+landmarksAt(this.data,year).filter(l=>l.kind==='globe-lamp').length;
     this.fleetPlacements=this.vehicleAssets?fleetLayout(this.data,this.buildings,year,this.collision.colliders):[];
     this.fleetStats=renderVehicles(this.scene,this.fleetPlacements,this.vehicleAssets,this.meshes,this.collision,(x,z)=>this.heightAt(x,z)-.005);
-    for(const p of parkingAt(this.data,year))parkingMarkings(p,batches,mats.markings);
-    renderRoadMarkings(this.data,year,batches,mats.markings,(x,z)=>this.groundAt(x,z));
+    renderRoadMarkings(this.data,year,mats.markings,(x,z)=>this.groundAt(x,z),this.meshes);
     batches.finish();
     this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
     this.setResearch(this.research);
@@ -310,7 +316,7 @@ export class World {
     for(const mesh of meshes)for(const value of [...mesh.getVerticesData('position')??[],...mesh.getIndices()??[]])shapeHash=Math.imul(shapeHash^Math.round(value*10000),16777619)>>>0;
     return {shapeHash,meshes:meshes.length,materials:[...new Set(meshes.map(m=>m.material?.name))]};
   }
-  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>m.getTotalVertices()>0&&!m.name.includes('network')&&!m.name.startsWith('dem-relief')&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
+  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>m.getTotalVertices()>0&&!m.name.includes('network')&&!m.name.startsWith('street-light-')&&!m.name.startsWith('dem-relief')&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);

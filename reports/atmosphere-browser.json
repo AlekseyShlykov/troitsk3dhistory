@@ -1,0 +1,728 @@
+{
+  "date": "2026-12-14",
+  "baseCheckout": "b9e29e0",
+  "method": "Native Chrome headless, local Vite preview. Fresh contexts, 1800 ms settling before each 4000 ms sample. FPS from frame counter over wall time. Draw calls sampled at end. Triangles include offscreen instances. Resources ordered meshes, textures, materials.",
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+  "ramGiB": 8,
+  "chrome": "158.0.8127.109",
+  "settings": {
+    "sensitivity": 1,
+    "distance": 4.8,
+    "quality": "medium",
+    "renderDistance": 500,
+    "shadows": true,
+    "vegetation": 0.6,
+    "volume": 0.35
+  },
+  "before": {
+    "readyMs": 54025,
+    "generationMs": 48653,
+    "samples": [
+      {
+        "name": "spawn",
+        "year": 2025,
+        "fps": 31.08,
+        "drawCalls": 1054,
+        "activeMeshes": 1055,
+        "triangles": 12723184,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true
+      },
+      {
+        "name": "walk",
+        "year": 2025,
+        "fps": 27.22,
+        "drawCalls": 1046,
+        "activeMeshes": 1047,
+        "triangles": 12723184,
+        "position": [
+          -24.128601526734577,
+          42.796529939718525
+        ],
+        "free": true,
+        "grounded": true
+      },
+      {
+        "name": "square",
+        "year": 2025,
+        "fps": 17.44,
+        "drawCalls": 1536,
+        "activeMeshes": 1537,
+        "triangles": 12723184,
+        "position": [
+          321,
+          -20
+        ],
+        "free": true,
+        "grounded": true
+      },
+      {
+        "name": "stadium",
+        "year": 2025,
+        "fps": 26.88,
+        "drawCalls": 733,
+        "activeMeshes": 734,
+        "triangles": 12723184,
+        "position": [
+          395,
+          691
+        ],
+        "free": true,
+        "grounded": true
+      }
+    ],
+    "errors": []
+  },
+  "after": {
+    "readyMs": 35285,
+    "generationMs": 32120,
+    "samples": [
+      {
+        "name": "spawn",
+        "year": 2025,
+        "fps": 42.17,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "walk",
+        "year": 2025,
+        "fps": 39.84,
+        "drawCalls": 740,
+        "activeMeshes": 741,
+        "triangles": 9822490,
+        "position": [
+          -24.232234894946117,
+          43.15692572908508
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "square",
+        "year": 2025,
+        "fps": 28.05,
+        "drawCalls": 1046,
+        "activeMeshes": 1047,
+        "triangles": 9822490,
+        "position": [
+          321,
+          -20
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "stadium",
+        "year": 2025,
+        "fps": 45.97,
+        "drawCalls": 564,
+        "activeMeshes": 565,
+        "triangles": 9822490,
+        "position": [
+          395,
+          691
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "night",
+        "year": 2025,
+        "fps": 39.41,
+        "drawCalls": 758,
+        "activeMeshes": 759,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 23,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 1,
+          "wet": 0,
+          "day": 0,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "night-rain",
+        "year": 2025,
+        "fps": 34.77,
+        "drawCalls": 759,
+        "activeMeshes": 760,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 23,
+          "cycle": false,
+          "weather": "rain",
+          "night": 1,
+          "wet": 1,
+          "day": 0,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "rain",
+        "year": 2025,
+        "fps": 17.26,
+        "drawCalls": 758,
+        "activeMeshes": 759,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "rain",
+          "night": 0,
+          "wet": 1,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "cloudy",
+        "year": 2025,
+        "fps": 35.38,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "cloudy",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "evening",
+        "year": 2025,
+        "fps": 24.68,
+        "drawCalls": 758,
+        "activeMeshes": 759,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 19,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0.3608273740948691,
+          "wet": 0,
+          "day": 0.5839041938310783,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "square-night",
+        "year": 2025,
+        "fps": 27.85,
+        "drawCalls": 1047,
+        "activeMeshes": 1048,
+        "triangles": 9822490,
+        "position": [
+          321,
+          -20
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 23,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 1,
+          "wet": 0,
+          "day": 0,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "storm-2005",
+        "year": 2005,
+        "fps": 42.81,
+        "drawCalls": 614,
+        "activeMeshes": 615,
+        "triangles": 10146673,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 23,
+          "cycle": false,
+          "weather": "rain",
+          "night": 1,
+          "wet": 1,
+          "day": 0,
+          "modern": 0,
+          "lamps": 148,
+          "sources": 193
+        }
+      },
+      {
+        "name": "storm-1985",
+        "year": 1985,
+        "fps": 52.21,
+        "drawCalls": 487,
+        "activeMeshes": 488,
+        "triangles": 9186719,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 23,
+          "cycle": false,
+          "weather": "rain",
+          "night": 1,
+          "wet": 1,
+          "day": 0,
+          "modern": 0,
+          "lamps": 93,
+          "sources": 93
+        }
+      },
+      {
+        "name": "storm-2025",
+        "year": 2025,
+        "fps": 42.48,
+        "drawCalls": 759,
+        "activeMeshes": 760,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 23,
+          "cycle": false,
+          "weather": "rain",
+          "night": 1,
+          "wet": 1,
+          "day": 0,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      }
+    ],
+    "errors": []
+  },
+  "weatherRepeat": {
+    "readyMs": 32486,
+    "generationMs": 28971,
+    "samples": [
+      {
+        "name": "sunny-1",
+        "year": 2025,
+        "fps": 39.51,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "cloudy-1",
+        "year": 2025,
+        "fps": 39.63,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "cloudy",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "rain-1",
+        "year": 2025,
+        "fps": 38.89,
+        "drawCalls": 758,
+        "activeMeshes": 759,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "rain",
+          "night": 0,
+          "wet": 1,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "sunny-2",
+        "year": 2025,
+        "fps": 27.01,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "cloudy-2",
+        "year": 2025,
+        "fps": 21.59,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "cloudy",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "rain-2",
+        "year": 2025,
+        "fps": 29.23,
+        "drawCalls": 758,
+        "activeMeshes": 759,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "rain",
+          "night": 0,
+          "wet": 1,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "sunny-3",
+        "year": 2025,
+        "fps": 23.1,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "sunny",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "cloudy-3",
+        "year": 2025,
+        "fps": 29.67,
+        "drawCalls": 757,
+        "activeMeshes": 758,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "cloudy",
+          "night": 0,
+          "wet": 0,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      },
+      {
+        "name": "rain-3",
+        "year": 2025,
+        "fps": 33.17,
+        "drawCalls": 758,
+        "activeMeshes": 759,
+        "triangles": 9822490,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "free": true,
+        "grounded": true,
+        "atmosphere": {
+          "hour": 10,
+          "cycle": false,
+          "weather": "rain",
+          "night": 0,
+          "wet": 1,
+          "day": 1,
+          "modern": 1,
+          "lamps": 151,
+          "sources": 228
+        }
+      }
+    ],
+    "errors": []
+  },
+  "lampSurvey": {
+    "1985": {
+      "styles": {
+        "lantern": 15,
+        "oval": 78
+      },
+      "basis": {
+        "bookshop": 15,
+        "corner-old": 22,
+        "october": 26,
+        "central": 30
+      },
+      "landmarks": 0
+    },
+    "2005": {
+      "styles": {
+        "lantern": 35,
+        "oval": 68,
+        "reverse": 45
+      },
+      "basis": {
+        "bookshop": 35,
+        "corner-old": 22,
+        "october": 41,
+        "central": 30,
+        "school": 10,
+        "jubilee": 10
+      },
+      "landmarks": 0
+    },
+    "2025": {
+      "styles": {
+        "slim": 50,
+        "globe": 24,
+        "paired": 73
+      },
+      "basis": {
+        "october-panorama-2025": 2,
+        "expansion-panorama-2025": 8,
+        "sol-modern": 30,
+        "corner-old": 4,
+        "october": 39,
+        "central": 27,
+        "school": 10,
+        "jubilee": 11,
+        "boulevard": 16
+      },
+      "landmarks": 4
+    }
+  },
+  "resources": {
+    "1985": [
+      4071,
+      315,
+      330
+    ],
+    "2005": [
+      5587,
+      661,
+      643
+    ],
+    "2025": [
+      6259,
+      741,
+      722
+    ],
+    "start": [
+      6259,
+      741,
+      722
+    ]
+  },
+  "walkingSpeed": 4.499949620318267,
+  "flightAndLanding": true,
+  "shadowToggle": true
+}

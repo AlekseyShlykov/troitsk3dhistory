@@ -1,39 +1,97 @@
-import { Vector3 } from '@babylonjs/core/Maths/math.vector';
-import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import type { Batches } from './batch';
-import { roadsAt } from '../timeline/environment';
-import { terrainHeight } from '../world/math';
-import type { Point, WorldData, Year } from '../world/types';
+import {Mesh} from '@babylonjs/core/Meshes/mesh';
+import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
+import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import {roadsAt} from '../timeline/environment';
+import type {Point,WorldData,Year} from '../world/types';
+import {parkingAt} from './parking';
+import {nearestOnSegment} from '../world/math';
+import {isPedestrian} from './surfaces';
+import {yellowCrossings} from '../../data/overrides/crossing-paint.json';
 
-// Paint sits just above the walkable road surface (kerbed profiles lift it).
-const LIFT=.012;
 export const markingsAt=(data:WorldData,year:Year)=>(data.environment?.roadMarkings??[]).filter(m=>year>=m.from&&year<=m.to);
 export const crossingsAt=(data:WorldData,year:Year)=>(data.environment?.crossings??[]).filter(c=>year>=c.from&&year<=c.to);
 
-/** Panorama-reviewed paint: centre line (dashed 3 m / 6 m gap, solid or double),
- * edge lines 0.35 m inside the carriageway edge, and zebra crossings. */
-export function renderRoadMarkings(data:WorldData,year:Year,batch:Batches,paint:StandardMaterial,ground:(x:number,z:number)=>number=terrainHeight){
-  const routes=new Map(roadsAt(data,year).map(r=>[r.id,r]));
-  const line=(a:Point,b:Point,offset:number,from:number,to:number,width=.12)=>{
-    const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,yaw=Math.atan2(ux,uz);
-    for(let s=from;s<to-.05;s+=6){const e=Math.min(to,s+6),m=(s+e)/2,x=a[0]+ux*m-uz*offset,z=a[1]+uz*m+ux*offset;
-      batch.add('road-marking-lines','box',paint,new Vector3(x,ground(x,z)+LIFT,z),new Vector3(width,.006,e-s),yaw);}
-  };
-  for(const m of markingsAt(data,year)){
-    const r=routes.get(m.route);if(!r)continue;
-    let carried=0;
-    for(let i=0;i+1<r.points.length;i++){
-      const a=r.points[i],b=r.points[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.3)continue;
-      if(m.center==='dashed'){let s=carried;for(;s<L;s+=9)line(a,b,0,s,Math.min(L,s+3));carried=s-L;}
-      else if(m.center==='solid')line(a,b,0,0,L);
-      else if(m.center==='double'){line(a,b,.12,0,L,.1);line(a,b,-.12,0,L,.1);}
-      if(m.edges)for(const side of [-1,1])line(a,b,side*(r.width/2-.35),0,L,.15);
+/** Cumulative chainage keeps a partial dash on both sides of a map node. */
+export function dashSpans(start:number,length:number){
+  const spans:[number,number][]=[];
+  for(let d=Math.floor(start/9)*9-start;d<length;d+=9){
+    const from=Math.max(0,d),to=Math.min(length,d+3);
+    if(to>from)spans.push([from,to]);
+  }
+  return spans;
+}
+
+export function paintGeometry(data:WorldData,year:Year,ground:(x:number,z:number)=>number){
+  const roads=roadsAt(data,year).filter(r=>!isPedestrian(r)),routes=new Map(roads.map(r=>[r.id,r]));
+  const positions:number[]=[],indices:number[]=[],colors:number[]=[],normals:number[]=[],uvs:number[]=[];
+  // Sample both sides of every strip, including ramps and pitched parking areas.
+  function stripe(x:number,z:number,ux:number,uz:number,length:number,width:number,yellow=false){
+    const steps=Math.ceil(length/1.5);
+    for(let i=0;i<=steps;i++){
+      const n=positions.length/3,along=length*i/steps;
+      for(const side of [-.5,.5]){
+        const px=x+ux*along-uz*side*width,pz=z+uz*along+ux*side*width;
+        positions.push(px,ground(px,pz)+.009,pz);normals.push(0,1,0);uvs.push(px/2,pz/2);
+        if(yellow)colors.push(.98,.72,.21,1);else colors.push(.94,.93,.86,1);
+      }
+      if(i)indices.push(n-2,n,n-1,n-1,n,n+1);
     }
   }
-  for(const c of crossingsAt(data,year)){
-    // Stripes run along the carriageway, 0.45 m wide with 0.45 m gaps.
-    const n=Math.max(3,Math.round(c.length/.9)),ux=Math.sin(c.yaw),uz=Math.cos(c.yaw);
-    for(let k=0;k<n;k++){const o=(k-(n-1)/2)*.9,x=c.position[0]-uz*o,z=c.position[1]+ux*o;
-      batch.add('road-marking-zebra','box',paint,new Vector3(x,ground(x,z)+LIFT+.002,z),new Vector3(.45,.006,3),c.yaw);}
+  const crossings=crossingsAt(data,year);
+  for(const m of markingsAt(data,year)){
+    const road=routes.get(m.route);if(!road)continue;
+    let distance=0;
+    for(let i=0;i+1<road.points.length;i++){
+      const a=road.points[i],b=road.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(length<1e-5)continue;
+      const ux=(b[0]-a[0])/length,uz=(b[1]-a[1])/length;
+      // Break all paint across the full width of a zebra, including when
+      // its centre is exactly at a junction of two source segments.
+      const gaps=crossings.map(c=>{
+        const x=c.position[0]-a[0],z=c.position[1]-a[1];
+        return {s:x*ux+z*uz,offset:Math.abs(x*uz-z*ux)};
+      }).filter(c=>c.offset<1.6&&c.s>-1.8&&c.s<length+1.8).sort((a,b)=>a.s-b.s);
+      const line=(offset:number,from:number,to:number,width=.12)=>{
+        const draw=(s:number,e:number)=>{
+          if(e>s+.001)stripe(a[0]+ux*s-uz*offset,a[1]+uz*s+ux*offset,ux,uz,e-s,width);
+        };
+        for(const gap of gaps){draw(from,Math.min(to,gap.s-1.8));from=Math.max(from,gap.s+1.8);}
+        draw(from,to);
+      };
+      if(m.center==='dashed')for(const [s,t] of dashSpans(distance,length))line(0,s,t);
+      else if(m.center==='solid')line(0,0,length);
+      else if(m.center==='double')for(const side of [-1,1])line(side*.12,0,length,.1);
+      if(m.edges)for(const side of [-1,1])line(side*(road.width/2-.35),0,length,.15);
+      distance+=length;
+    }
   }
+  for(const c of crossings){
+    // Withhold orphaned markings after an owner edit removes the road.
+    if(!roads.some(r=>r.points.slice(1).some((b,i)=>{
+      const p=nearestOnSegment(c.position,r.points[i],b);
+      return Math.hypot(p[0]-c.position[0],p[1]-c.position[1])<r.width/2;
+    })))continue;
+    const twoTone=year===2025&&yellowCrossings.includes(c.id);
+    const n=Math.max(3,Math.floor((c.length-.3)/.9)),ux=Math.sin(c.yaw),uz=Math.cos(c.yaw);
+    for(let k=0;k<=2*n-2;k+=twoTone?1:2){
+      const offset=(k-n+1)*.45;
+      stripe(c.position[0]-uz*offset-ux*1.5,c.position[1]+ux*offset-uz*1.5,ux,uz,3,.44,k%2===1);
+    }
+  }
+  for(const p of parkingAt(data,year))for(const row of p.rows){
+    const dx=row.end[0]-row.start[0],dz=row.end[1]-row.start[1],len=Math.hypot(dx,dz);
+    if(!len||row.count<1)continue;
+    const ux=-dz/len*Math.sign(row.inset),uz=dx/len*Math.sign(row.inset);
+    for(let i=0;i<=row.count;i++)stripe(row.start[0]+dx*i/row.count+ux*.175,row.start[1]+dz*i/row.count+uz*.175,ux,uz,4.35,.075);
+  }
+  return {positions,indices,colors,normals,uvs};
+}
+
+export function renderRoadMarkings(data:WorldData,year:Year,paint:StandardMaterial,ground:(x:number,z:number)=>number,meshes:Mesh[]){
+  const geometry=paintGeometry(data,year,ground);
+  if(!geometry.indices.length)return;
+  const mesh=new Mesh('road-marking-network',paint.getScene()),vd=new VertexData();
+  Object.assign(vd,geometry);vd.applyToMesh(mesh);
+  mesh.material=paint;paint.zOffset=-1;mesh.receiveShadows=true;mesh.isPickable=false;
+  mesh.freezeWorldMatrix();meshes.push(mesh);
 }

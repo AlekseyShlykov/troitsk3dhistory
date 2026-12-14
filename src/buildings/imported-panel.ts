@@ -5,7 +5,8 @@ import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial'
 import type {Building,Year,PanelModelBlock} from '../world/types';
 import earcut from 'earcut';
 import {buildingDatum,buildingProfile} from './profile';
-import {outwardNormal} from '../world/math';
+import {apartmentWindows} from '../environment/illumination';
+import {hash,outwardNormal,seeded} from '../world/math';
 import {wallMaterial,panelWindowMaterial} from '../environment/materials';
 
 /** Prepared derivatives retain their source attribution; original GLB is kept
@@ -153,6 +154,22 @@ export function panelJoinGeometry(b:Building,ring:number[]){
   return {positions,indices,normals,uvs};
 }
 
+/** The five-section export interleaves window vertices. Assign a single
+ * atlas cell to each connected pane using its actual triangle indices. */
+export function windowAtlasUV(uvs:number[],indices:number[],seed:number){
+  const parent=Uint32Array.from({length:uvs.length/2},(_,i)=>i);
+  const root=(i:number):number=>parent[i]===i?i:(parent[i]=root(parent[i]));
+  for(let i=0;i<indices.length;i+=3){
+    const r=root(indices[i]);
+    parent[root(indices[i+1])]=r;parent[root(indices[i+2])]=r;
+  }
+  const random=seeded(seed),slots=Uint8Array.from(parent,()=>Math.floor(random()*16));
+  return uvs.map((v,i)=>{
+    const slot=slots[root(i>>1)];
+    return (v+(i%2?slot>>2:slot%4))/4;
+  });
+}
+
 export function importedPanel(scene:Scene,b:Building,asset:PanelAsset,roof:StandardMaterial,wallColor='#e0e3db',cache?:import('./geometry-cache').BuildingGeometryCache){
   const meshes:Mesh[]=[],walls:Mesh[]=[];
   const materialName='imported-ii57-concrete-'+wallColor;
@@ -160,11 +177,15 @@ export function importedPanel(scene:Scene,b:Building,asset:PanelAsset,roof:Stand
   concrete.name=materialName;concrete.backFaceCulling=false;
   const glass=scene.getMaterialByName('imported-ii57-window') as StandardMaterial|null??panelWindowMaterial(scene);
   glass.name='imported-ii57-window';
+  if(!glass.emissiveTexture)apartmentWindows(glass,357,true);
   const signature=JSON.stringify(['ii57',asset.sections,b.id,b.footprint,buildingProfile(b),buildingDatum(b),b.modelAsset?.value,b.panelDetail?.value]);
   for(const [blockIndex,block] of panelBlocks(b).entries())for(const [partIndex,part] of [...panelShadowParts(asset),panelFoundation(b,asset)].entries()){
     const geometry=cache?cache.get(signature+':'+blockIndex+':'+partIndex,()=>panelGeometry(b,asset,part,block)):panelGeometry(b,asset,part,block);
     const mesh=new Mesh(`${b.id}-imported-ii57-${blockIndex}-${partIndex}`,scene),data=new VertexData();
     Object.assign(data,geometry);data.applyToMesh(mesh);
+    if(part.material===1&&part.uvs){
+      mesh.setVerticesData('uv2',windowAtlasUV(part.uvs,part.indices,hash(b.id+'-'+blockIndex)));
+    }
     mesh.material=part.material===2?roof:part.material===1?glass:concrete;
     mesh.material.backFaceCulling=false;mesh.receiveShadows=part.material!==1&&part.receiveShadows!==false;
     mesh.metadata={buildingId:b.id,asset:'motoonoff-ii57-adapted',block:blockIndex,sections:asset.sections,floors:asset.floors};

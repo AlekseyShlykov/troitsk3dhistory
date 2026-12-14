@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {panelAssetFor,panelBlocks,panelPlacement,panelGeometry,panelFoundation,panelShadowParts,panelJoinGeometry,type PanelAssets} from '../src/buildings/imported-panel';
+import {panelAssetFor,panelBlocks,panelPlacement,panelGeometry,panelFoundation,panelShadowParts,panelJoinGeometry,windowAtlasUV,type PanelAssets} from '../src/buildings/imported-panel';
 import {buildingDatum,buildingProfile} from '../src/buildings/profile';
 import {outwardNormal} from '../src/world/math';
 import type {WorldData,Building} from '../src/world/types';
@@ -10,6 +10,13 @@ const assets:PanelAssets=Object.fromEntries([3,5].map(s=>[s,JSON.parse(readFileS
 const houses=data.buildings.filter(b=>b.modelAsset);
 
 describe('adapted CC BY II-57 shells',()=>{
+  for(const s of [3,5] as const)it('keeps every triangle inside a single light mask on the '+s+'-section asset',()=>{
+    const {uvs,indices}=assets[s]!.parts.find(p=>p.material===1)!;
+    const uv2=windowAtlasUV(uvs!,indices,63);
+    const cell=(i:number)=>Math.round(4*uv2[2*i]-uvs![2*i])+4*Math.round(4*uv2[2*i+1]-uvs![2*i+1]);
+    expect(new Set(indices.map(cell)).size).toBe(16);
+    expect(indices.every((i,k)=>cell(i)===cell(indices[k-k%3]))).toBe(true);
+  });
   it('covers every reviewed twelve-storey panel building, with a modern-only gate',()=>{
     expect(houses).toHaveLength(11);
     expect(houses.map(b=>b.id).sort()).toEqual(data.buildings.filter(b=>b.floors.value===12&&b.panelDetail).map(b=>b.id).sort());

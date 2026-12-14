@@ -3,13 +3,13 @@ import {terrainHeight} from '../world/math';
 
 export const isPedestrian=(r:Road)=>['footway','path','cycleway','pedestrian','steps'].includes(r.kind);
 export const isUnpaved=(r:Road)=>['unpaved','ground','dirt','earth','grass','gravel','fine_gravel','sand'].includes(r.surface??'')||r.kind==='path'&&!r.surface;
-export interface GroundStrip {points:Point[];heights:number[];bounds:number[];minimumApproachHeight?:number}
+export interface GroundStrip {points:Point[];heights:number[];bounds:number[];minimumApproachHeight?:number;surfaceUV?:(x:number,z:number)=>Point}
 export function crossSection(r:Road) {
   return {lift:isUnpaved(r)?.022:isPedestrian(r)?.055:.035,kerbWidth:.18,kerbLift:.17,...r.crossSection};
 }
 /** Shared mesh/grounding quads. Mitres are calculated before densifying, so
  * neighbouring sections meet without rounded gaps. Widths and lifts are metres. */
-export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number},spacing=1):GroundStrip[] {
+export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number},spacing=1,alignTexture=false):GroundStrip[] {
   const clean=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1])>1e-5);
   if(clean.length<2)return [];
   const progress=[0];for(let i=1;i<clean.length;i++)progress.push(progress.at(-1)!+Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1]));
@@ -39,10 +39,17 @@ export function stripQuads(points:Point[],width:number,lift:number,offset=0,term
     const count=Math.max(1,Math.ceil(Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1])/spacing));
     const e0=sharp[i-1]?segmentEdge(i-1,i-1,i):edges[i-1],e1=sharp[i]?segmentEdge(i,i-1,i):edges[i];
     const at=(t:number,s:number):Point=>[e0[s][0]*(1-t)+e1[s][0]*t,e0[s][1]*(1-t)+e1[s][1]*t];
+    // Keep the original route station through junction clipping. In particular
+    // a cut triangle must not restart a concrete joint on either exposed rim.
+    const [x0,z0]=clean[i-1],len=progress[i]-progress[i-1],ux=(clean[i][0]-x0)/len,uz=(clean[i][1]-z0)/len;
+    const surfaceUV=alignTexture?(x:number,z:number):Point=>[
+      (progress[i-1]+(x-x0)*ux+(z-z0)*uz)/4,
+      .5+((z-z0)*ux-(x-x0)*uz-offset)/width
+    ]:undefined;
     for(let j=0;j<count;j++) {
       const q=[at(j/count,0),at(j/count,1),at((j+1)/count,0),at((j+1)/count,1)];
       const h0=heightAt(progress[i-1]+(progress[i]-progress[i-1])*j/count),h1=heightAt(progress[i-1]+(progress[i]-progress[i-1])*(j+1)/count);
-      result.push({points:q,heights:q.map((p,index)=>terrainHeight(...p)+(index<2?h0:h1)),bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]});
+      result.push({points:q,surfaceUV,heights:q.map((p,index)=>terrainHeight(...p)+(index<2?h0:h1)),bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]});
     }
   }
   return result;

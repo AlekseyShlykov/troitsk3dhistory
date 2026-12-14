@@ -74,14 +74,21 @@ export function fleetLayout(data:WorldData,buildings:Building[],year:Year,collid
 export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:VehicleAssets|undefined,meshes:Mesh[],collision:CollisionWorld,height:(x:number,z:number)=>number){
  const groups=new Map<string,{mesh:Mesh;matrices:number[]}>();
  for(const p of placements){const source=assets?.models.find(m=>m.id===p.model);if(!source)continue;
-  const key=p.model+'/'+p.texture;let group=groups.get(key);
-  if(!group){const mat=new StandardMaterial('vehicle-'+key,scene);mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/vehicles/${p.texture}`,scene);mat.specularColor.set(.12,.12,.12);mat.backFaceCulling=false;
+  const key=p.model+'/'+p.texture;
+  // A single bounds box for the fleet used to submit every car in the city.
+  const tile=key+'-cell-'+Math.floor(p.position[0]/210)+':'+Math.floor(p.position[1]/210);
+  let group=groups.get(tile);
+  if(!group){
+   const existing=scene.getMaterialByName('vehicle-'+key) as StandardMaterial|null;
+   const mat=existing??new StandardMaterial('vehicle-'+key,scene);
+   if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/vehicles/${p.texture}`,scene);mat.specularColor.set(.12,.12,.12);mat.backFaceCulling=false;
    if(p.model==='vaz-classic'){mat.diffuseTexture.updateSamplingMode(Texture.NEAREST_SAMPLINGMODE);mat.diffuseTexture.anisotropicFilteringLevel=2;}
-   const mesh=new Mesh('vehicle-'+key,scene),vd=new VertexData();Object.assign(vd,source);vd.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[]};groups.set(key,group);meshes.push(mesh);}
+   }
+   const mesh=new Mesh('vehicle-'+tile,scene),vd=new VertexData();Object.assign(vd,source);vd.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[]};groups.set(tile,group);meshes.push(mesh);}
   const y=height(...p.position),front:Point=[p.position[0]+Math.sin(p.yaw)*p.dimensions[2]*.3,p.position[1]+Math.cos(p.yaw)*p.dimensions[2]*.3],back:Point=[2*p.position[0]-front[0],2*p.position[1]-front[1]],pitch=-Math.atan2(height(...front)-height(...back),p.dimensions[2]*.6);
   const matrix=Matrix.Compose(Vector3.One(),Quaternion.RotationYawPitchRoll(p.yaw,pitch,0),new Vector3(p.position[0],y,p.position[1]));group.matrices.push(...matrix.asArray());
   collision.colliders.push({id:p.id,polygon:p.polygon,bottom:y,top:y+p.dimensions[1]});
  }
  for(const {mesh,matrices} of groups.values()){mesh.thinInstanceSetBuffer('matrix',new Float32Array(matrices),16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();}
- return {vehicles:placements.length,models:groups.size,source:assets?'CC0 imported templates':'procedural fallback'};
+ return {vehicles:placements.length,models:new Set([...groups.values()].map(g=>g.mesh.material)).size,source:assets?'CC0 imported templates':'procedural fallback'};
 }
