@@ -1,3 +1,4 @@
+import {rimDepth} from './lawn';
 import {terrainHeight} from '../world/math';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -107,7 +108,7 @@ export function addPaving(scene:Scene,meshes:Mesh[],ground:PackedGround,getMater
       if(!side)index.add(r,tri);
       for(let k=0;k<count;k++){
         const id=3*refs[r+(side?k%2:k)],pos=3*(v+k),t=2*(v+k);
-        p[pos]=xyz[id];p[pos+1]=side&&k>1?terrainHeight(xyz[id],xyz[id+2])+(chunk.material==='grass'?-.03:.015):xyz[id+1];p[pos+2]=xyz[id+2];
+        p[pos]=xyz[id];p[pos+1]=side&&k>1?terrainHeight(xyz[id],xyz[id+2])-rimDepth:xyz[id+1];p[pos+2]=xyz[id+2];
         if(side){tex[t]=uv[u+k%2];tex[t+1]=k>>1;}
         else if(code&4){tex[t]=uv[u++];tex[t+1]=uv[u++];}
         else {tex[t]=p[pos]/scale;tex[t+1]=p[pos+2]/scale;}

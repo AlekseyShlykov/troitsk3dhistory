@@ -37,7 +37,7 @@ function half(p:Point[],a:Point,b:Point,sign:number,inside:boolean):Point[]{
  for(let i=0;i<p.length;i++){
   const c=p[i],d=p[(i+1)%p.length],u=side(c),v=side(d),cu=inside?u>=-EPS:u<=EPS,cv=inside?v>=-EPS:v<=EPS;
   if(cu)out.push(c);
-  if(cu!==cv){const t=u/(u-v);out.push([c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t]);}
+  if(cu!==cv){const t=Math.max(0,Math.min(1,u/(u-v)));out.push([c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t]);}
  }
  return out.filter((p,i)=>!i||Math.hypot(p[0]-out[i-1][0],p[1]-out[i-1][1])>EPS);
 }
@@ -69,8 +69,39 @@ export function splitSurfaceAtLine(q:GroundStrip,a:Point,b:Point):GroundStrip[]{
 }
 /** Broad phase is shared by road overlap resolution and terrain grass holes. */
 export class SurfaceMask {
- private cell=12;private buckets=new Map<string,{p:Point[];b:number[];priority:number}[]>();
- add(q:GroundStrip,priority=Infinity){if(!convex(q)){for(const tri of triangles(q))this.add(tri,priority);return;}const p=ring(q),b=q.bounds,item={p,b,priority};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
+ private cell=12;private buckets=new Map<string,{p:Point[];b:number[];priority:number;q:GroundStrip}[]>();
+ add(q:GroundStrip,priority=Infinity){if(!convex(q)){for(const tri of triangles(q))this.add(tri,priority);return;}const p=ring(q),b=q.bounds,item={p,b,priority,q};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
+ /** When turf is higher than the neighbouring path, close its exposed
+  * cross section. Clipping creates T-junctions, so match overlapping
+  * intervals on the same line, not just identical pairs of vertices. */
+ needsBank(a:Point,b:Point,h0:number,h1:number){
+  const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz;
+  if(l2<1e-14)return false;
+  const x0=Math.min(a[0],b[0])-EPS,x1=Math.max(a[0],b[0])+EPS;
+  const z0=Math.min(a[1],b[1])-EPS,z1=Math.max(a[1],b[1])+EPS;
+  const tol=EPS*Math.sqrt(l2);
+  for(let x=Math.floor(x0/this.cell);x<=Math.floor(x1/this.cell);x++)for(let z=Math.floor(z0/this.cell);z<=Math.floor(z1/this.cell);z++){
+   const bucket=this.buckets.get(x+':'+z);
+   if(!bucket)continue;
+   for(const mask of bucket){
+    const r=mask.b;
+    if(x0>r[2]||x1<r[0]||z0>r[3]||z1<r[1])continue;
+    const p=mask.p;
+    for(let i=0;i<p.length;i++){
+     const c=p[i],d=p[(i+1)%p.length];
+     if(Math.abs((c[0]-a[0])*dz-(c[1]-a[1])*dx)>tol||Math.abs((d[0]-a[0])*dz-(d[1]-a[1])*dx)>tol)continue;
+     const u=((c[0]-a[0])*dx+(c[1]-a[1])*dz)/l2,v=((d[0]-a[0])*dx+(d[1]-a[1])*dz)/l2;
+     const lo=Math.max(0,Math.min(u,v)),hi=Math.min(1,Math.max(u,v));
+     if(hi-lo<=EPS)continue;
+     for(const t of [lo,hi]){
+      const h=stripHeight(mask.q,a[0]+t*dx,a[1]+t*dz);
+      if(h===null||h<h0+(h1-h0)*t+EPS)return true;
+     }
+    }
+   }
+  }
+  return false;
+ }
  private each(b:number[],fn:(key:string)=>void){for(let x=Math.floor(b[0]/this.cell);x<=Math.floor(b[2]/this.cell);x++)for(let z=Math.floor(b[1]/this.cell);z<=Math.floor(b[3]/this.cell);z++)fn(x+':'+z);}
  cut(q:GroundStrip,abovePriority=-Infinity):GroundStrip[]{
   if(!convex(q))return triangles(q).flatMap(tri=>this.cut(tri,abovePriority));

@@ -2,12 +2,13 @@ import {describe,it,expect} from 'vitest';
 import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Scene} from '@babylonjs/core/scene';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
-import {streetGround,vergeQuads} from '../src/environment/street-ground';
+import {streetGround} from '../src/environment/street-ground';
 import {resolveSurfaces} from '../src/environment/surface-layout';
 import {stripHeight,stripQuads} from '../src/environment/surfaces';
-import {GroundIndex} from '../src/environment/ground-index';
+import {courtApron,courtRamp,courtSurface} from '../src/environment/courts';
+import {lawnHeight} from '../src/environment/lawn';
 import {installElevation,installTerrainCuts,groundHeight} from '../src/world/elevation';
-import {surfaceMesh} from '../src/environment/generator';
+import {surfaceMesh,makeTerrain,terrainArrays} from '../src/environment/generator';
 import {roadsAt} from '../src/timeline/environment';
 import {snapshot} from '../src/timeline/snapshot';
 import {fleetLayout,vehiclePolygon,polygonsOverlap} from '../src/environment/vehicles';
@@ -16,7 +17,7 @@ import {nearestOnSegment} from '../src/world/math';
 import type {WorldData,Road} from '../src/world/types';
 import raw from '../public/data/world.json';
 const data=raw as unknown as WorldData;
-const flat={source:'test',url:'',sourceResolutionMetres:10,verticalDatum:'test',x0:-1000,z0:-1000,step:1000,columns:3,rows:3,reference:0,min:0,max:0,heights:Array(9).fill(0)};
+const flat={source:'test',url:'',sourceResolutionMetres:10,verticalDatum:'test',x0:-40,z0:-40,step:2,columns:41,rows:41,reference:0,min:0,max:0,heights:Array(41**2).fill(0)};
 installElevation(flat);installTerrainCuts([]);
 const road:Road={id:'drive',name:'',kind:'service',width:4,points:[[-15,0],[15,0]],crossSection:{kerbSides:['left','right'],kerbLift:.17,vergeWidth:2,vergeLift:.15,vergeBlend:2}};
 describe('kerbs bound roads and retain raised soil',()=>{
@@ -30,7 +31,14 @@ describe('kerbs bound roads and retain raised soil',()=>{
   const layers=resolveSurfaces(streetGround([road]).layers).layers;
   const at=(x:number,z:number)=>layers.flatMap(l=>l.quads.map(q=>stripHeight(q,x,z))).filter((h):h is number=>h!==null);
   expect([...new Set(at(0,0))]).toEqual([.035]);expect(at(0,2.09)[0]).toBeCloseTo(.17);
-  for(const side of [-1,1]){expect(at(0,side*3)[0]).toBeCloseTo(.15);expect(at(0,side*5.18)[0]).toBeCloseTo(.075);expect(at(0,side*6.18)[0]).toBeCloseTo(0);}
+  const soil=lawnHeight([road]);
+  for(const side of [-1,1]){
+    expect(soil(0,side*3)).toBeCloseTo(.15);
+    expect(soil(0,side*5.18)).toBeGreaterThan(0);
+    expect(soil(0,side*5.18)).toBeLessThan(.15);
+    expect(soil(0,side*8)).toBe(0);
+  }
+  expect(layers.some(l=>l.material==='grass')).toBe(false);
   expect(groundHeight(0,3)).toBe(0); // Soil grading cannot move house foundations.
  });
  it('cuts intersecting kerbs, raised walks and soil out of every carriageway',()=>{
@@ -43,27 +51,54 @@ describe('kerbs bound roads and retain raised soil',()=>{
  });
  it('keeps retained soil high where a neighbouring sidewalk blend overlaps it',()=>{
   const walk:Road={...road,id:'aaa-walk',kind:'footway',width:1.8,points:[[-15,7],[15,7]],crossSection:{lift:.15,kerbSides:['right'],vergeWidth:1.4,vergeLift:.15,vergeBlend:2}};
-  const layers=resolveSurfaces(streetGround([road,walk]).layers).layers;
-  const heights=layers.flatMap(l=>l.quads.map(q=>stripHeight(q,.1,3.8))).filter(h=>h!==null);
-  expect(heights).toHaveLength(1);expect(heights[0]).toBeCloseTo(.15);
+  const first=lawnHeight([road,walk]),second=lawnHeight([walk,road]);
+  expect(first(.1,3.8)).toBeCloseTo(.15);
+  for(let z=1;z<=12;z+=.2)expect(first(.1,z)).toBe(second(.1,z));
  });
  it('emits exposed vertical rims without duplicated internal one-metre skirts',()=>{
   const engine=new NullEngine(),scene=new Scene(engine),mesh=surfaceMesh(scene,'probe',stripQuads([[0,0],[4,0]],2,.15),new StandardMaterial('probe',scene),true),ps=mesh.getVerticesData('position')!,idx=mesh.getIndices()!;
   for(let i=0;i<idx.length;i+=3){const tri=Array.from(idx).slice(i,i+3).map(v=>[ps[v*3],ps[v*3+1],ps[v*3+2]]);if(Math.max(...tri.map(v=>v[1]))-Math.min(...tri.map(v=>v[1]))>.05)expect([1,2,3].some(x=>tri.every(v=>v[0]===x))).toBe(false);}
   scene.dispose();engine.dispose();
  });
- it('indexes the same grounding triangles across cell boundaries and graded slopes',()=>{
-  const strips=vergeQuads(road,'left'),index=new GroundIndex(strips);
-  for(let x=-14.8;x<15;x+=.31)for(const z of [2.4,3.8,4.7,5.9])expect(index.at(x,z).some(q=>stripHeight(q,x,z)!==null)).toBe(strips.some(q=>stripHeight(q,x,z)!==null));
+ it('continues the turf across a dead end without a vertical edge or a shadow wedge',()=>{
+  const soil=lawnHeight([road]);
+  for(let z=-6;z<6;z+=.13){
+    expect(Math.abs(soil(-15-.001,z)-soil(-15+.001,z))).toBeLessThan(.001);
+    expect(Math.abs(soil(15-.001,z)-soil(15+.001,z))).toBeLessThan(.001);
+  }
+  const engine=new NullEngine(),scene=new Scene(engine);
+  const {mask}=resolveSurfaces(streetGround([road]).layers);
+  const mesh=makeTerrain(scene,[-20,-20,20,20],new StandardMaterial('lawn',scene),mask,soil);
+  const p=mesh.getVerticesData('position')!,idx=mesh.getIndices()!;
+  let bank=0;
+  for(let i=0;i<idx.length;i+=3){
+    const a=3*idx[i],b=3*idx[i+1],c=3*idx[i+2];
+    const x=(p[a]+p[b]+p[c])/3,z=(p[a+2]+p[b+2]+p[c+2])/3;
+    if(Math.min(p[a+1],p[b+1],p[c+1])<0){
+      expect(Math.abs(x)).toBeCloseTo(15,4);bank++;
+    }else expect((p[a+1]+p[b+1]+p[c+1])/3).toBeCloseTo(soil(x,z),5);
+  }
+  expect(bank).toBeGreaterThan(0);
+  scene.dispose();engine.dispose();
  });
  it('does not bridge the hard edge of a retained courtyard with triangular grass humps',()=>{
   installTerrainCuts([{id:'court',from:1985,to:2025,confidence:'inferred',evidence:['test'],note:'test',corridors:[{points:[[-20,0],[20,0]],depths:[1,1],halfWidth:15,blend:0}],exclusions:[[[.2,2],[10,2],[10,10],[.2,10]]]}]);
   try{
-   const strips=vergeQuads(road,'left');
+   const soil=lawnHeight([road]);
+   const {positions:p,indices:idx}=terrainArrays([-40,-40,40,40],undefined,soil);
+   let crossings=0;
+   for(let i=0;i<idx.length;i+=3){
+    const tri=idx.slice(i,i+3).map(n=>n*3);
+    if(!tri.every(j=>Math.abs(p[j]-.2)<1&&p[j+2]>2.5&&p[j+2]<8.5))continue;
+    const h=tri.map(j=>p[j+1]);
+    if(Math.max(...h)-Math.min(...h)<.5)continue;
+    crossings++;
+    // The full metre of cut fits inside a 2 cm band behind the wall.
+    for(const j of tri)expect(Math.abs(p[j]-.2)).toBeLessThan(.01);
+   }
+   expect(crossings).toBeGreaterThan(10);
    for(const x of [-.8,-.1,.19,.21,.6,1.3])for(const z of [2.5,3.1,3.8]){
-    const heights=strips.map(q=>stripHeight(q,x,z)).filter((h):h is number=>h!==null);
-    expect(heights.length).toBeGreaterThan(0);
-    for(const h of heights)expect(h-groundHeight(x,z)).toBeCloseTo(.15,4);
+    expect(soil(x,z)).toBeCloseTo(groundHeight(x,z),4);
    }
   }finally{installTerrainCuts([]);}
  });
@@ -109,4 +144,23 @@ describe('dated reviewed gardens, paths, parking and fleet',()=>{
    expect(new Set(signs).size,r.id+' parks on both sides of a narrow way').toBeLessThanOrEqual(1);
   }
  });
+});
+
+it('samples grass continuously along both windings of a long sports apron',()=>{
+  const soil=(x:number,z:number)=>Math.sin(x*.2)+Math.cos(z*.4);
+  const points:[number,number][]=[[10,20],[10,80],[40,80],[40,20]];
+  for(const ring of [points,points.slice().reverse()]){
+    const apron=courtApron(ring,soil);
+    const engine=new NullEngine(),scene=new Scene(engine);
+    const mesh=surfaceMesh(scene,'entry',[courtRamp(ring,soil),courtSurface(ring)],new StandardMaterial('test',scene));
+    expect(mesh.getVerticesData('normal')!.filter((_,i)=>i%3===1).every(y=>y>0)).toBe(true);
+    engine.dispose();
+    expect(apron.length).toBeGreaterThan(100);
+    for(const q of apron){
+      const [a,c,b,d]=q.points;
+      expect((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])).toBeGreaterThan(0);
+      expect(q.heights[1]).toBe(soil(...c));expect(q.heights[3]).toBe(soil(...d));
+      expect(Math.hypot(c[0]-d[0],c[1]-d[1])).toBeLessThanOrEqual(1.501);
+    }
+  }
 });

@@ -107,8 +107,18 @@ export function groundMaterial(scene:Scene,kind:'asphalt'|'path'|'paving'|'curb'
   t.update(false);return m;
 }
 /** Four-metre tile: one-metre concrete slabs before the 2007 renewal. */
-export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving'){
+export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving'|'bordered'){
   const m=noiseMaterial(scene,'plaza-'+style,style==='red-paving'?'#a58c76':'#b0ada1',1,1985),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(2005);
+  if(style==='bordered'){
+    c.fillStyle='#76716a';c.fillRect(0,0,256,256);
+    for(let row=0;row<20;row++)for(let col=-1;col<16;col++){
+      const curb=row===0||row===19,red=row===1||row===18;
+      const x=col*16+(row%2)*8,y=row*12.8;
+      c.fillStyle=curb?'#cccac2':red?'#98534b':'#9e9c92';c.fillRect(x+.5,y+.5,15,11.8);
+      c.fillStyle='rgba(255,255,255,'+r()*.12+')';c.fillRect(x+.5,y+.5,15,11.8);
+    }
+    t.anisotropicFilteringLevel=8;t.update(false);return m;
+  }
   const size=style==='red-paving'?16:64;
   c.lineWidth=style==='worn-slabs'?1.8:.7;c.strokeStyle=style==='red-paving'?'#775e4d':'#7c8070';
   for(let row=0;row<256/size;row++)for(let col=0;col<256/size;col++){

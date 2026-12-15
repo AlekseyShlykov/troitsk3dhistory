@@ -26,7 +26,17 @@ export function polygonGround(points:Point[],lift:number):GroundStrip[]{
   for(let i=0;i<indices.length;i+=3)triangle(points[indices[i]],points[indices[i+1]],points[indices[i+2]]);
   return out;
 }
-export const spaceGround=(s:PublicSpace)=>polygonGround(s.points,s.lift);
+export function spaceGround(s:PublicSpace){
+  const quads=polygonGround(s.points,s.lift);
+  if(s.bordered){
+    // Use the first edge as the longitudinal axis and put one border
+    // across the approach, even when the pavement is clipped.
+    const [[x,z],[a,b],,[c,d]]=s.points,dx=a-x,dz=b-z,L=Math.hypot(dx,dz),W=Math.hypot(c-x,d-z);
+    const uv=(u:number,v:number):Point=>[((u-x)*dx+(v-z)*dz)/(4*L),((u-x)*(c-x)+(v-z)*(d-z))/(W*W)];
+    for(const q of quads)q.surfaceUV=uv;
+  }
+  return quads;
+}
 export const planterGround=(l:Landmark)=>l.kind==='planter'&&l.points?polygonGround(l.points,(l.height??.48)-.05):[];
 export function landmarkPoint(l:Landmark,s:number,d:number):Point {
   const yaw=l.yaw??0;return [l.position[0]+Math.cos(yaw)*s+Math.sin(yaw)*d,l.position[1]-Math.sin(yaw)*s+Math.cos(yaw)*d];

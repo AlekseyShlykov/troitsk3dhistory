@@ -56,13 +56,18 @@ describe('compiled terrain',()=>{
   it('keeps the same UVs and vertex positions on a raised strip and its four rims',()=>{
     const engine=new NullEngine(),scene=new Scene(engine),mat=new StandardMaterial('paving',scene),meshes:Mesh[]=[];
     const packed:PackedGround={year:2005,flags:new Uint8Array([0,2,2,2,2]),xyz,
-      refs:new Uint32Array([0,1,2,3,0,1,1,3,3,2,2,0]),uv:new Float32Array([0,.5,0,.5,0,.5,0,.5]),
+      // The input is clockwise. Bake reverses the shared diagonal along
+      // with its UVs for upward normals and preserves the same two planes.
+      refs:new Uint32Array([0,2,1,3,0,2,2,3,3,1,1,0]),uv:new Float32Array([0,.5,0,.5,0,.5,0,.5]),
       chunks:[{key:'0:0',material:'sidewalk',faces:5,vertices:20,indices:30}],
       terrain:new Float64Array(),triangles:new Uint32Array()};
     const heights=addPaving(scene,meshes,packed,()=>mat),live=pavingArrays('sample',[strip],true);
     expect(meshes[0].getVerticesData('position')).toEqual(new Float32Array(live.positions));
     expect(meshes[0].getVerticesData('uv')).toEqual(new Float32Array(live.uvs));
     expect(Array.from(meshes[0].getIndices()!)).toEqual(live.indices);
+    const normals=meshes[0].getVerticesData('normal')!;
+    for(let i=0;i<4;i++)expect(normals[i*3+1]).toBeGreaterThan(0);
+    for(const x of [-.7,0,.4])for(const z of [-.2,.1,.9])expect(heights.height(x,z)).toBeCloseTo(stripHeight(strip,x,z)!,10);
     expect(heights.height(0,0)).toEqual(stripHeight(strip,0,0));
     expect(heights.height(2,1)).toBe(-Infinity);
     scene.dispose();engine.dispose();

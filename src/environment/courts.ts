@@ -13,20 +13,34 @@ export function courtSurface(points:Point[]):GroundStrip {
 }
 /** Graded grass hides false retaining walls introduced by the coarse DEM.
  * This is modelling, not evidence of a historical earthwork. */
-export function courtApron(points:Point[]):GroundStrip[] {
+export function courtApron(points:Point[],soil=terrainHeight):GroundStrip[] {
   const width=Math.hypot(points[1][0]-points[0][0],points[1][1]-points[0][1]),length=Math.hypot(points[2][0]-points[1][0],points[2][1]-points[1][1]);
   const ux:Point=[(points[1][0]-points[0][0])/width,(points[1][1]-points[0][1])/width],uz:Point=[(points[2][0]-points[1][0])/length,(points[2][1]-points[1][1])/length];
   const center:Point=[(points[0][0]+points[2][0])/2,(points[0][1]+points[2][1])/2],y=courtSurface(points).heights[0]-.025;
   const outer:Point[]=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[center[0]+a*ux[0]*(width/2+6)+b*uz[0]*(length/2+6),center[1]+a*ux[1]*(width/2+6)+b*uz[1]*(length/2+6)]);
-  return points.map((p,i)=>{const j=(i+1)%4,q=[p,outer[i],points[j],outer[j]];return {points:q,heights:[y,terrainHeight(...outer[i])+.005,y,terrainHeight(...outer[j])+.005],bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]};});
+  // Sample the outer edge along its entire length. An interpolation
+  // between two corners can leave a ledge several metres long.
+  const blend=(a:Point,b:Point,t:number):Point=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  const out:GroundStrip[]=[];
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4,n=Math.ceil(Math.hypot(outer[j][0]-outer[i][0],outer[j][1]-outer[i][1])/1.5);
+    for(let k=0;k<n;k++){
+      const a=blend(points[i],points[j],k/n),b=blend(points[i],points[j],(k+1)/n);
+      const c=blend(outer[i],outer[j],k/n),d=blend(outer[i],outer[j],(k+1)/n);
+      const q=(b[0]-a[0])*(c[1]-a[1])>(b[1]-a[1])*(c[0]-a[0])?[a,c,b,d]:[b,d,a,c];
+      const xs=q.map(p=>p[0]),zs=q.map(p=>p[1]);
+      out.push({points:q,heights:[y,soil(...q[1]),y,soil(...q[3])],bounds:[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)]});
+    }
+  }
+  return out;
 }
 /** Estimated gentle approach compensates the coarse DEM at the observed gate. */
-export function courtRamp(points:Point[]):GroundStrip {
+export function courtRamp(points:Point[],soil=terrainHeight):GroundStrip {
   const width=Math.hypot(points[1][0]-points[0][0],points[1][1]-points[0][1]),length=Math.hypot(points[2][0]-points[1][0],points[2][1]-points[1][1]);
   const ux:Point=[(points[1][0]-points[0][0])/width,(points[1][1]-points[0][1])/width],uz:Point=[(points[2][0]-points[1][0])/length,(points[2][1]-points[1][1])/length];
   const gate:Point=[(points[0][0]+points[3][0])/2,(points[0][1]+points[3][1])/2];
   const p:Point[]=[[-6,-.9],[-6,.9],[1,-.9],[1,.9]].map(([x,z])=>[gate[0]+ux[0]*x+uz[0]*z,gate[1]+ux[1]*x+uz[1]*z]);
-  const top=courtSurface(points).heights[0];return {points:p,heights:[terrainHeight(...p[0])+.035,terrainHeight(...p[1])+.035,top,top],bounds:[Math.min(...p.map(p=>p[0])),Math.min(...p.map(p=>p[1])),Math.max(...p.map(p=>p[0])),Math.max(...p.map(p=>p[1]))]};
+  const top=courtSurface(points).heights[0];return {points:p,heights:[soil(...p[0])+.035,soil(...p[1])+.035,top,top],bounds:[Math.min(...p.map(p=>p[0])),Math.min(...p.map(p=>p[1])),Math.max(...p.map(p=>p[0])),Math.max(...p.map(p=>p[1]))]};
 }
 /** Summer rink: the project always shows summer, so no winter ice. */
 export function hockeyCourt(points:Point[],batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,style:'wood-low'|'modern'='modern',boardHeight=.8) {

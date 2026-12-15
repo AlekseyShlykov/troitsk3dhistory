@@ -42,6 +42,7 @@ import {stopsAt,busShelter} from '../environment/stops';
 import {renderFences} from '../environment/fences';
 import {sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
+import {lawnHeight} from '../environment/lawn';
 import {groundPlan} from '../environment/ground-plan';
 import {addTerrain,addPaving,type PackedGround,type PackedHeights} from '../environment/packed-ground';
 import {sirenevyBoulevard} from '../environment/sirenevy-boulevard';
@@ -70,6 +71,7 @@ export class World {
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private surfaces:GroundStrip[]=[];
   private prepared?:PackedGround;
+  private soil=terrainHeight;
   private pavement?:PackedHeights;
   useGround(ground?:PackedGround){this.prepared=ground;}
   private groundIndex?:GroundIndex;
@@ -129,6 +131,7 @@ export class World {
     // Evidenced local earthworks (e.g. walled drive cuts) must exist before any
     // terrain-following geometry or grounding is generated for this period.
     installTerrainCuts(terrainCutsAt(this.data,year));
+    this.soil=lawnHeight(roadsAt(this.data,year));
     this.buildings=buildingModelsAt(this.data,year);
     const sites=new Map(this.buildings.filter(b=>stageAt(b,year)!=='construction'&&b.siteModel).map(b=>[b.id,siteGeometry(b)!]));
     this.surfaces=[];this.groundIndex=undefined;this.pavement=undefined;
@@ -141,19 +144,19 @@ export class World {
     const plazas=new Map<string,StandardMaterial>();
     const getMaterial=(key:string)=>{
       if(!key.startsWith('plaza:'))return squareFinish.get(key);
-      if(!plazas.has(key))plazas.set(key,plazaMaterial(this.scene,key.split(':')[1] as 'slabs'|'worn-slabs'|'red-paving'));
+      if(!plazas.has(key))plazas.set(key,plazaMaterial(this.scene,key.split(':')[1] as Parameters<typeof plazaMaterial>[1]));
       return plazas.get(key)!;
     };
     const packed=this.prepared?.year===year?this.prepared:undefined;
     this.groundTimings={prepared:packed?1:0,prepareMs:performance.now()-groundStart};
     yield {value:.16,message:'Соединяем дороги и тротуары…'};
     const resolveStart=performance.now();
-    const resolved=packed?undefined:groundPlan(this.data,year,this.buildings,sites,boulevard,square);
+    const resolved=packed?undefined:groundPlan(this.data,year,this.buildings,sites,boulevard,square,this.soil);
     this.groundTimings.resolveMs=performance.now()-resolveStart;
     yield {value:.34,message:'Создаём рельеф…'};
     const terrainStart=performance.now();
     if(packed)addTerrain(this.scene,this.meshes,mats.grass,packed);
-    else this.meshes.push(...chunkGround(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved!.mask)));
+    else this.meshes.push(...chunkGround(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved!.mask,this.soil)));
     this.groundTimings.terrainMs=performance.now()-terrainStart;
     yield {value:.55,message:'Оформляем дороги и газоны…'};
     const meshStart=performance.now();
@@ -163,9 +166,9 @@ export class World {
       for(const item of resolved!.layers){
         this.surfaces.push(...item.quads);
         if(!item.quads.length)continue;
-        const material=getMaterial(item.material),soil=material===mats.grass;
+        const material=getMaterial(item.material);
         if(!roadGroups.has(material))roadGroups.set(material,[]);
-        roadGroups.get(material)!.push(surfaceMesh(this.scene,item.id,item.quads,material,item.solid||soil,soil?-.03:.015));
+        roadGroups.get(material)!.push(surfaceMesh(this.scene,item.id,item.quads,material,item.solid));
       }
       for(const [mat,meshes] of roadGroups){
         const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,false);
@@ -303,7 +306,7 @@ export class World {
     }
     // Grass was cut out under these surfaces. Its former coarse triangle can
     // no longer lift the character above the road at a DEM diagonal crossing.
-    return Number.isFinite(surface)?surface:terrainHeight(x,z);
+    return Number.isFinite(surface)?surface:this.soil(x,z);
   }
   heightAt(x:number,z:number,approachY?:number){
     let ground=this.groundAt(x,z,approachY)+.005;

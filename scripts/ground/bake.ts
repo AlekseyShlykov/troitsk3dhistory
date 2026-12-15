@@ -5,6 +5,8 @@ import {siteGeometry} from '../../src/buildings/site-model';
 import {landmarksAt,spacesAt,terrainCutsAt} from '../../src/timeline/environment';
 import {sirenevyBoulevard} from '../../src/environment/sirenevy-boulevard';
 import {bookshopSquare} from '../../src/environment/bookshop-square';
+import {lawnHeight} from '../../src/environment/lawn';
+import {roadsAt} from '../../src/timeline/environment';
 import {groundPlan} from '../../src/environment/ground-plan';
 import {terrainArrays,pavingArrays} from '../../src/environment/generator';
 import type {WorldData,Elevation,Year} from '../../src/world/types';
@@ -15,7 +17,8 @@ export function bake(data:WorldData,dem:Elevation,year:Year){
   const sites=new Map(buildings.filter(b=>stageAt(b,year)!=='construction'&&b.siteModel).map(b=>[b.id,siteGeometry(b)!]));
   const boulevard=sirenevyBoulevard(year,landmarksAt(data,year));
   const space=spacesAt(data,year).find(s=>s.id==='bookshop-plaza-'+year);
-  const {layers,mask}=groundPlan(data,year,buildings,sites,boulevard,space&&bookshopSquare(space,year));
+  const soil=lawnHeight(roadsAt(data,year));
+  const {layers,mask}=groundPlan(data,year,buildings,sites,boulevard,space&&bookshopSquare(space,year),soil);
   console.log(year,'plan',layers.length);
   const groups=new Map<string,typeof layers>();
   for(const l of layers)if(l.quads.length){
@@ -39,8 +42,7 @@ export function bake(data:WorldData,dem:Elevation,year:Year){
   for(const [material,items] of groups){
     const tiles=new Map<string,{flags:number[];refs:number[];uv:number[];vertices:number;indices:number}>();
     for(const l of items){
-      const soil=material==='grass';
-      const {positions:p,uvs,indices,top}=pavingArrays(l.id,l.quads,l.solid||soil,soil?-.03:.015);
+      const {positions:p,uvs,indices,top}=pavingArrays(l.id,l.quads,l.solid);
       for(let i=0,v=0;i<indices.length;){
         const triangle=indices[i+3]!==v+1,n=triangle?3:4,side=i>=top;
         const key=Math.floor((p[3*v]+p[3*v+3]+p[3*v+6])/288)+':'+Math.floor((p[3*v+2]+p[3*v+5]+p[3*v+8])/288);
@@ -67,7 +69,7 @@ export function bake(data:WorldData,dem:Elevation,year:Year){
     }
   }
   lookup.clear();
-  const terrain=terrainArrays(data.meta.bounds,mask);
+  const terrain=terrainArrays(data.meta.bounds,mask,soil);
   console.log(year,'points',xyz.length/3,'faces',flags.length,'terrain',terrain.indices.length/3);
   return {chunks,arrays:[new Float64Array(xyz),new Float64Array(terrain.positions),new Float32Array(uv),
     new Uint32Array(refs),new Uint32Array(terrain.indices),new Uint8Array(flags)]};

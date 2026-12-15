@@ -1,3 +1,4 @@
+import {rimDepth} from './lawn';
 import {SpatialIndex} from '../world/spatial-index';
 import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
@@ -16,15 +17,15 @@ import type {SurfaceMask} from './surface-layout';
 import {stopsAt} from './stops';
 import {sportsAt,spacesAt} from '../timeline/environment';
 
-export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mask?:SurfaceMask) {
-  const {positions,indices,uvs,colors}=terrainArrays(bounds,mask);
+export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mask?:SurfaceMask,soil=terrainHeight) {
+  const {positions,indices,uvs,colors}=terrainArrays(bounds,mask,soil);
   const mesh=new Mesh('dem-relief',scene);
   const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
   vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.colors=colors;vd.uvs=uvs;vd.applyToMesh(mesh);
   mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;mesh.freezeWorldMatrix();return mesh;
 }
 
-export function terrainArrays(bounds:number[],mask?:SurfaceMask){
+export function terrainArrays(bounds:number[],mask?:SurfaceMask,soil=terrainHeight){
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
   const positions:number[]=[],indices:number[]=[],uvs:number[]=[];
   // Cells touched by an installed local cut are subdivided (0.5 m) with the same
@@ -39,22 +40,80 @@ export function terrainArrays(bounds:number[],mask?:SurfaceMask){
   const fine=(i:number,j:number)=>{const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step;return boxes.some(([x0,z0,x1,z1])=>x+grid.step>=x0-pad&&x<=x1+pad&&z+grid.step>=z0-pad&&z<=z1+pad);};
   for(let j=0;j<rows;j++)for(let i=0;i<columns;i++) {
     const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step;
-    positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);
+    positions.push(x,soil(x,z),z);uvs.push(x/2,z/2);
 
   }
+  const bank=(p:Point,q:Point,y:number,h:number)=>{
+    if(!mask?.needsBank(p,q,y,h))return;
+    const start=positions.length/3,depth=rimDepth+.2;
+    positions.push(p[0],y,p[1],q[0],h,q[1],p[0],y-depth,p[1],q[0],h-depth,q[1]);
+    for(const v of [p,q,p,q])uvs.push(v[0]/2,v[1]/2);
+    indices.push(start,start+2,start+1,start+1,start+2,start+3);
+  };
   const face=(a:number,b:number,c:number)=>{
     if(!mask){indices.push(a,b,c);return;}
     const ids=[a,b,c,c],points=ids.map(i=>[positions[i*3],positions[i*3+2]] as Point),q={points,heights:ids.map(i=>positions[i*3+1]),bounds:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]};
-    const fragments=mask.cut(q);if(fragments.length===1&&fragments[0]===q){indices.push(a,b,c);return;}
-    for(const f of fragments){const start=positions.length/3;for(let i=0;i<3;i++){const p=f.points[i];positions.push(p[0],f.heights[i],p[1]);uvs.push(p[0]/2,p[1]/2);}indices.push(start,start+1,start+2);}
+    const fragments=mask.cut(q);
+    for(const f of fragments){
+      if(f===q)indices.push(a,b,c);
+      else{
+        const start=positions.length/3;
+        for(let i=0;i<3;i++){const p=f.points[i];positions.push(p[0],f.heights[i],p[1]);uvs.push(p[0]/2,p[1]/2);}
+        indices.push(start,start+1,start+2);
+      }
+      for(let i=0;i<3;i++){
+        const j=(i+1)%3;
+        bank(f.points[i],f.points[j],f.heights[i],f.heights[j]);
+      }
+    }
   };
   for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++)if(!fine(i,j)){const a=j*columns+i,b=a+1,c=a+columns,d=c+1;face(a,b,c);face(b,d,c);}
+  // A half-metre triangle straddling a retaining wall can poke through
+  // its masonry. Locate the step on both sloping edges and keep the steep
+  // connecting face inside the wall. The two lawns stay at their own levels.
+  const splitEdge=(i:number,j:number)=>{
+    const at=(k:number)=>[positions[3*k],positions[3*k+1],positions[3*k+2]];
+    let a=at(i),b=at(j);
+    for(let k=0;k<6;k++){
+      const x=(a[0]+b[0])/2,z=(a[2]+b[2])/2,h=soil(x,z);
+      if(Math.abs(h-a[1])<Math.abs(h-b[1]))a=[x,h,z];else b=[x,h,z];
+    }
+    const add=(p:number[],id:number)=>{
+      if(p[0]===positions[3*id]&&p[2]===positions[3*id+2])return id;
+      const n=positions.length/3;positions.push(...p);uvs.push(p[0]/2,p[2]/2);return n;
+    };
+    return [add(a,i),add(b,j)];
+  };
+  const reliefFace=(a:number,b:number,c:number)=>{
+    const u=positions[3*a+1],v=positions[3*b+1],w=positions[3*c+1];
+    if(Math.max(u,v,w)-Math.min(u,v,w)<.17){face(a,b,c);return;}
+    // Rotate, preserving winding, so that A is the isolated corner.
+    const ab=Math.abs(u-v),bc=Math.abs(v-w),ca=Math.abs(w-u);
+    if(ab<bc&&ab<=ca)[a,b,c]=[c,a,b];
+    else if(ca<bc&&ca<ab)[a,b,c]=[b,c,a];
+    const [p,q]=splitEdge(a,b),[r,s]=splitEdge(a,c);
+    // A bend can enter and leave through the same edge. Sample the
+    // interior of the two terraces as well, so corners cannot bridge a cut.
+    const terrace=(i:number,j:number,k:number)=>{
+      const x=(positions[3*i]+positions[3*j]+positions[3*k])/3;
+      const z=(positions[3*i+2]+positions[3*j+2]+positions[3*k+2])/3;
+      const h=soil(x,z),average=(positions[3*i+1]+positions[3*j+1]+positions[3*k+1])/3;
+      if(Math.abs(h-average)<.05){face(i,j,k);return;}
+      const mid=positions.length/3;positions.push(x,h,z);uvs.push(x/2,z/2);
+      face(i,j,mid);face(j,k,mid);face(k,i,mid);
+    };
+    if(p!==a&&r!==a)terrace(a,p,r);
+    if(p!==r)face(p,q,r);
+    face(q,s,r);
+    if(q!==b)terrace(q,b,c);
+    if(s!==c)terrace(q,c,s);
+  };
   const n=Math.round(grid.step*2);
   for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++){
     if(!fine(i,j))continue;
     const start=positions.length/3,x0=grid.x0+(i+i0)*grid.step,z0=grid.z0+(j+j0)*grid.step;
-    for(let b=0;b<=n;b++)for(let a=0;a<=n;a++){const x=x0+a*grid.step/n,z=z0+b*grid.step/n;positions.push(x,terrainHeight(x,z),z);uvs.push(x/2,z/2);}
-    for(let b=0;b<n;b++)for(let a=0;a<n;a++){const p=start+b*(n+1)+a,q=p+1,r=p+n+1,t=r+1;face(p,q,r);face(q,t,r);}
+    for(let b=0;b<=n;b++)for(let a=0;a<=n;a++){const x=x0+a*grid.step/n,z=z0+b*grid.step/n;positions.push(x,soil(x,z),z);uvs.push(x/2,z/2);}
+    for(let b=0;b<n;b++)for(let a=0;a<n;a++){const p=start+b*(n+1)+a,q=p+1,r=p+n+1,t=r+1;reliefFace(p,q,r);reliefFace(q,t,r);}
   }
   const colors:number[]=[];
   for(let i=0;i<positions.length;i+=3){const v=.93+.055*Math.sin(positions[i]/23)*Math.cos(positions[i+2]/31);colors.push(v,v,.98*v,1);}
@@ -111,17 +170,26 @@ export function roadClearance(roads:Road[],clearance=2.4){
 
 /** The mesh and grounding share these triangles. Raised paving has vertical
  * sides; networks and curbs are merged to keep draw calls bounded. */
-export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false,edgeBase=.015) {
+export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false,edgeBase=-rimDepth) {
   const mesh=new Mesh(name,scene),{positions,indices,uvs}=pavingArrays(name,quads,solid,edgeBase);
   const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
   vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
   mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;mat.backFaceCulling=false;return mesh;
 }
 
-export function pavingArrays(name:string,quads:GroundStrip[],solid=false,edgeBase=.015){
+export function pavingArrays(name:string,quads:GroundStrip[],solid=false,edgeBase=-rimDepth){
   const positions:number[]=[],uvs:number[]=[],indices:number[]=[];
   const face=(p:number[][],uv:number[][])=>{
     const i=positions.length/3,triangle=p[2].every((v,j)=>v===p[3][j]);
+    // Both polygon windings occur on the map. Swap the ends of the
+    // shared diagonal together with their UVs to light the road from above.
+    // Vertical rims have zero projected area and retain their edge order.
+    const [a,b,c]=p;
+    if((c[0]-a[0])*(b[2]-a[2])<(c[2]-a[2])*(b[0]-a[0])){
+      [p[1],p[2]]=[p[2],p[1]];
+      [uv[1],uv[2]]=[uv[2],uv[1]];
+      if(triangle)p[3]=p[2];
+    }
     positions.push(...(triangle?p.slice(0,3):p).flat());uvs.push(...(triangle?uv.slice(0,3):uv).flat());indices.push(i,i+2,i+1);
     if(!triangle)indices.push(i+1,i+2,i+3);
   };
