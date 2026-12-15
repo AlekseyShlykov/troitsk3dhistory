@@ -1,0 +1,55 @@
+import type {WorldData,Year,Building} from '../world/types';
+import {stageAt} from '../timeline/snapshot';
+import {BUILDING_MODEL_YEAR} from '../buildings/presentation';
+import {entranceAprons} from '../buildings/entrance';
+import {landmarksAt,roadsAt,spacesAt,sportsAt,courtsAt,parkingAt} from '../timeline/environment';
+import {parkingGround} from './parking';
+import {sportsGround,trackGround} from './sports';
+import {courtSurface,courtRamp,courtApron} from './courts';
+import {stopsAt,stopPlatform} from './stops';
+import {spaceGround,planterGround} from './public-spaces';
+import {streetGround} from './street-ground';
+import {boulevardRoutes,boulevardPaving} from './sirenevy-boulevard';
+import type {SquareModel} from './bookshop-square';
+import type {GroundStrip} from './surfaces';
+import {resolveSurfaces,SurfaceMask,type SurfaceLayer} from './surface-layout';
+
+/** The live editor and the static build use the very same layers and masks. */
+export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:Map<string,{surfaces:GroundStrip[]}>,boulevard:SquareModel,square?:SquareModel){
+    const siteMask=new SurfaceMask();
+    for(const site of sites.values())for(const surface of site.surfaces)siteMask.add(surface);
+    const layers:SurfaceLayer<string>[]=[];
+    const layer=(id:string,quads:GroundStrip[],material:string,priority:number,solid=false)=>layers.push({id,quads,material,priority,solid});
+    for(const p of parkingAt(data,year))layer(p.id,parkingGround(p),'asphalt',20);
+    for(const item of boulevard.layers)layer(item.id,item.quads,item.material,item.priority,item.solid);
+    const streets=streetGround(roadsAt(data,year),parkingAt(data,year).flatMap(parkingGround),boulevardRoutes);
+    for(const item of streets.layers){
+      const mat=boulevardRoutes.has(item.id)?boulevardPaving(item.id,item.quads,year):item.material;
+      layer(item.id,item.quads,mat,item.priority,item.solid);
+    }
+    for(const b of buildings)if(stageAt(b,year)!=='construction')for(const [i,entry] of (b.entrances?.value??[]).entries()){
+      const quads=entranceAprons(b,entry,BUILDING_MODEL_YEAR).flatMap(q=>streets.carriageways.cut(q));
+      if(quads.length)layer(b.id+'-entry-apron-'+i,quads,'sidewalk',42,true);
+    }
+    for(const court of courtsAt(data,year)){
+      const q=courtSurface(court.points),ramp=courtRamp(court.points),apron=courtApron(court.points),mat=court.style==='wood-low'?'path':'asphalt';
+      layer(court.id,[q],mat,45);layer(court.id+'-approach',[ramp],mat,46);layer(court.id+'-grass-apron',apron,'grass',0);
+    }
+    for(const sport of sportsAt(data,year)){
+      const q=sportsGround(sport),mat=sport.historic?'path':sport.kind==='football'?'pitch':'play';
+      layer(sport.id,[q],mat,45);layer(sport.id+'-track',trackGround(sport),'track',44);layer(sport.id+'-graded-edge',courtApron(sport.points),'grass',0);
+    }
+    for(const stop of stopsAt(data,year))layer(stop.id+'-platform',stopPlatform(stop),'sidewalk',55,true);
+    for(const space of spacesAt(data,year)){
+      if(space.id==='bookshop-plaza-'+year&&square){
+        for(const item of square.layers)layer(item.id,item.quads,item.material,item.priority,item.solid);
+        continue;
+      }
+      const mat=space.style==='asphalt'?'asphalt':'plaza:'+space.style+':'+space.id;layer(space.id,spaceGround(space),mat,40,true);
+    }
+    // Raised beds contain earth/grass; paving must not continue through them.
+    for(const landmark of landmarksAt(data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),'grass',60,true);
+    const resolved=resolveSurfaces(layers.map(l=>({...l,quads:l.quads.flatMap(q=>siteMask.cut(q))})));
+    for(const site of sites.values())for(const surface of site.surfaces)resolved.mask.add(surface);
+    return resolved;
+}

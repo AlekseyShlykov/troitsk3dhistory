@@ -17,8 +17,16 @@ import {stopsAt} from './stops';
 import {sportsAt,spacesAt} from '../timeline/environment';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mask?:SurfaceMask) {
+  const {positions,indices,uvs,colors}=terrainArrays(bounds,mask);
+  const mesh=new Mesh('dem-relief',scene);
+  const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
+  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.colors=colors;vd.uvs=uvs;vd.applyToMesh(mesh);
+  mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;mesh.freezeWorldMatrix();return mesh;
+}
+
+export function terrainArrays(bounds:number[],mask?:SurfaceMask){
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
-  const mesh=new Mesh('dem-relief',scene),positions:number[]=[],indices:number[]=[],uvs:number[]=[];
+  const positions:number[]=[],indices:number[]=[],uvs:number[]=[];
   // Cells touched by an installed local cut are subdivided (0.5 m) with the same
   // diagonal, so rendered ground equals terrainHeight there and stays exact elsewhere.
   const boxes=terrainCutBounds(),pad=grid.step;
@@ -50,9 +58,7 @@ export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mas
   }
   const colors:number[]=[];
   for(let i=0;i<positions.length;i+=3){const v=.93+.055*Math.sin(positions[i]/23)*Math.cos(positions[i+2]/31);colors.push(v,v,.98*v,1);}
-  const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
-  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.colors=colors;vd.uvs=uvs;vd.applyToMesh(mesh);
-  mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;mesh.freezeWorldMatrix();return mesh;
+  return {positions,indices,colors,uvs};
 }
 
 export function ribbon(scene:Scene,name:string,points:Point[],width:number,mat:StandardMaterial,lift=.035,offset=0) {
@@ -106,7 +112,14 @@ export function roadClearance(roads:Road[],clearance=2.4){
 /** The mesh and grounding share these triangles. Raised paving has vertical
  * sides; networks and curbs are merged to keep draw calls bounded. */
 export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:StandardMaterial,solid=false,edgeBase=.015) {
-  const mesh=new Mesh(name,scene),positions:number[]=[],uvs:number[]=[],indices:number[]=[];
+  const mesh=new Mesh(name,scene),{positions,indices,uvs}=pavingArrays(name,quads,solid,edgeBase);
+  const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
+  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
+  mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;mat.backFaceCulling=false;return mesh;
+}
+
+export function pavingArrays(name:string,quads:GroundStrip[],solid=false,edgeBase=.015){
+  const positions:number[]=[],uvs:number[]=[],indices:number[]=[];
   const face=(p:number[][],uv:number[][])=>{
     const i=positions.length/3,triangle=p[2].every((v,j)=>v===p[3][j]);
     positions.push(...(triangle?p.slice(0,3):p).flat());uvs.push(...(triangle?uv.slice(0,3):uv).flat());indices.push(i,i+2,i+1);
@@ -129,12 +142,11 @@ export function surfaceMesh(scene:Scene,name:string,quads:GroundStrip[],mat:Stan
     }
     along+=length;
   }
+  const top=indices.length;
   // Adjacent clipped triangles share an internal edge. Only the exposed rim
   // gets a vertical face; duplicate internal skirts caused shimmer and waste.
   for(const {a,b,count,u0,u1} of boundary.values())if(count===1){face([a,b,[a[0],terrainHeight(a[0],a[2])+edgeBase,a[2]],[b[0],terrainHeight(b[0],b[2])+edgeBase,b[2]]],[[u0,0],[u1,0],[u0,1],[u1,1]]);}
-  const vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
-  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
-  mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;mat.backFaceCulling=false;return mesh;
+  return {positions,indices,uvs,top};
 }
 
 export const FOREST_DENSITY_MULTIPLIER=1.75;

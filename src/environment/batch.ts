@@ -29,6 +29,8 @@ function panelWedge(name:string,scene:Scene){
 
 /** Thin-instance batches keep hundreds of windows/trees/props to a few draw calls. */
 export class Batches {
+  private rotation=Quaternion.Identity();
+  private matrix=Matrix.Identity();
   private entries=new Map<string,{mesh:Mesh;matrices:number[];range:number}>();
   constructor(private scene:Scene,readonly meshes:Mesh[]) {}
   add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
@@ -70,8 +72,10 @@ export class Batches {
       entry={mesh,matrices:[],range};this.entries.set(group,entry);this.meshes.push(mesh);
     }
     if(kind==='arch')mat.backFaceCulling=false;
-    const matrix=Matrix.Compose(scale,Quaternion.RotationYawPitchRoll(yaw,pitch,0),p);
-    entry.matrices.push(...matrix.asArray());
+    Quaternion.RotationYawPitchRollToRef(yaw,pitch,0,this.rotation);
+    Matrix.ComposeToRef(scale,this.rotation,p,this.matrix);
+    const values=this.matrix.asArray();
+    for(let i=0;i<16;i++)entry.matrices.push(values[i]);
   }
   finish(){
     for(const {mesh,matrices,range} of this.entries.values()) {
@@ -80,14 +84,20 @@ export class Batches {
       if(matrices.length/16>128)for(let i=0;i<matrices.length;i+=16){
         const key=Math.floor(matrices[i+12]/cell)+':'+Math.floor(matrices[i+14]/cell);let values=groups.get(key);if(!values)groups.set(key,values=[]);for(let j=0;j<16;j++)values.push(matrices[i+j]);
       }else groups.set('',matrices);
-      // Clone the small primitive template before attaching instance buffers.
-      // Babylon8 stores world0..3 on Geometry, so each tile needs its own
-      // Geometry bindings or a sibling's shorter matrix buffer gets reused.
-      const tiles=[...groups].map(([key,values],i)=>{const tile=i?mesh.clone(mesh.name+'-cell-'+key,null,true)!:mesh;if(i)this.meshes.push(tile);return {tile,values};});
-      for(const {tile} of tiles)tile.makeGeometryUnique();
-      for(const {tile,values} of tiles){
+      // Copy only the prototype's vertex channels. Mesh.clone also walks
+      // the scene to clone dependencies and shares geometry until detached.
+      const prototype=groups.size>1?VertexData.ExtractFromMesh(mesh):undefined;
+      let first=true;
+      for(const [key,values] of groups){
+        const tile=first?mesh:new Mesh(mesh.name+'-cell-'+key,this.scene);
+        if(!first){
+          prototype!.applyToMesh(tile);
+          tile.material=mesh.material;tile.isPickable=false;
+          tile.receiveShadows=mesh.receiveShadows;this.meshes.push(tile);
+        }
+        first=false;
+        // Setting the matrix buffer already refreshes the instance bounds.
         tile.thinInstanceSetBuffer('matrix',new Float32Array(values),16,true);
-        tile.thinInstanceRefreshBoundingInfo(true);
         if(range)tile.addLODLevel(range+tile.getBoundingInfo().boundingSphere.radiusWorld,null);
         tile.freezeWorldMatrix();
       }

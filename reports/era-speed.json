@@ -1,0 +1,911 @@
+{
+  "date": "2026-12-15",
+  "baseline": "fd0371f",
+  "method": "Локальный Vite Preview. Для каждой сборки отдельный новый профиль Chrome, один проход. Старт от навигации до доступности управления. Дальше от вызова setYear до двух отрисованных кадров. Время в миллисекундах, память JS в байтах на момент замера. Разброс зависит от нагрузки и сборки мусора.",
+  "directView": "?view=sirenevy1985",
+  "groundBytes": {
+    "c614f8334f37b2ea89ad-2025.bin": 22001613,
+    "c614f8334f37b2ea89ad-2005.bin": 20346359,
+    "c614f8334f37b2ea89ad-1985.bin": 16274784
+  },
+  "before": {
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "runs": [
+      {
+        "year": 2025,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.07205920000000832,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 10355,
+          "observed": 173
+        },
+        "fleet": {
+          "vehicles": 118,
+          "models": 5,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepareMs": 1905.800000011921,
+          "resolveMs": 3842.7999999821186,
+          "terrainMs": 6627.100000023842,
+          "meshMs": 13316.800000011921
+        },
+        "generationMs": 39014.5,
+        "switchMs": 0,
+        "meshes": 6265,
+        "materials": 724,
+        "textures": 750,
+        "triangles": 9900102,
+        "lamps": 154,
+        "switches": 0,
+        "memory": 1330807989,
+        "elapsed": 48822
+      },
+      {
+        "year": 2005,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.0642790109837461,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 13253,
+          "observed": 27
+        },
+        "fleet": {
+          "vehicles": 38,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepareMs": 2885.7999999821186,
+          "resolveMs": 4370.200000017881,
+          "terrainMs": 7791,
+          "meshMs": 20497.79999998212
+        },
+        "generationMs": 45254.70000001788,
+        "switchMs": 45486,
+        "meshes": 5609,
+        "materials": 642,
+        "textures": 667,
+        "triangles": 10172662,
+        "lamps": 138,
+        "switches": 1,
+        "memory": 2036794772,
+        "elapsed": 45852
+      },
+      {
+        "year": 1985,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.16705920000000296,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 14406,
+          "observed": 6
+        },
+        "fleet": {
+          "vehicles": 8,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepareMs": 1605.9000000059605,
+          "resolveMs": 4564.199999988079,
+          "terrainMs": 6375.5,
+          "meshMs": 16451.5
+        },
+        "generationMs": 34652,
+        "switchMs": 34836.80000001192,
+        "meshes": 4113,
+        "materials": 327,
+        "textures": 319,
+        "triangles": 9224128,
+        "lamps": 102,
+        "switches": 2,
+        "memory": 1260555478,
+        "elapsed": 35034
+      },
+      {
+        "year": 2025,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.07205920000000832,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 10355,
+          "observed": 173
+        },
+        "fleet": {
+          "vehicles": 118,
+          "models": 5,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepareMs": 2517.7000000178814,
+          "resolveMs": 4575.799999982119,
+          "terrainMs": 10229.600000023842,
+          "meshMs": 20661.5
+        },
+        "generationMs": 52265.09999999404,
+        "switchMs": 52547.29999998212,
+        "meshes": 6265,
+        "materials": 724,
+        "textures": 750,
+        "triangles": 9900102,
+        "lamps": 154,
+        "switches": 3,
+        "memory": 1571104183,
+        "elapsed": 53237
+      },
+      {
+        "year": 2005,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.0642790109837461,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 13253,
+          "observed": 27
+        },
+        "fleet": {
+          "vehicles": 38,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepareMs": 3645.699999988079,
+          "resolveMs": 7080.700000017881,
+          "terrainMs": 14786.199999988079,
+          "meshMs": 39840.19999998808
+        },
+        "generationMs": 75338.09999999404,
+        "switchMs": 75562.59999999404,
+        "meshes": 5609,
+        "materials": 642,
+        "textures": 667,
+        "triangles": 10172662,
+        "lamps": 138,
+        "switches": 4,
+        "memory": 1971624207,
+        "elapsed": 75923
+      }
+    ],
+    "startup": {
+      "readyMs": 48822,
+      "trace": [
+        {
+          "value": 0,
+          "at": 88
+        },
+        {
+          "value": 2,
+          "at": 334
+        },
+        {
+          "value": 8,
+          "at": 726
+        },
+        {
+          "value": 12,
+          "at": 797
+        },
+        {
+          "value": 14,
+          "at": 816
+        },
+        {
+          "value": 16,
+          "at": 831
+        },
+        {
+          "value": 19,
+          "at": 862
+        },
+        {
+          "value": 21,
+          "at": 937
+        },
+        {
+          "value": 23,
+          "at": 951
+        },
+        {
+          "value": 25,
+          "at": 1009
+        },
+        {
+          "value": 26,
+          "at": 1009
+        },
+        {
+          "value": 27,
+          "at": 1142
+        },
+        {
+          "value": 32,
+          "at": 1432
+        },
+        {
+          "value": 37,
+          "at": 3353
+        },
+        {
+          "value": 48,
+          "at": 7206
+        },
+        {
+          "value": 62,
+          "at": 13840
+        },
+        {
+          "value": 69,
+          "at": 27593
+        },
+        {
+          "value": 70,
+          "at": 28206
+        },
+        {
+          "value": 71,
+          "at": 28901
+        },
+        {
+          "value": 72,
+          "at": 29258
+        },
+        {
+          "value": 73,
+          "at": 29397
+        },
+        {
+          "value": 74,
+          "at": 30787
+        },
+        {
+          "value": 75,
+          "at": 32807
+        },
+        {
+          "value": 76,
+          "at": 33474
+        },
+        {
+          "value": 77,
+          "at": 33856
+        },
+        {
+          "value": 78,
+          "at": 34004
+        },
+        {
+          "value": 79,
+          "at": 34225
+        },
+        {
+          "value": 80,
+          "at": 34819
+        },
+        {
+          "value": 86,
+          "at": 35868
+        },
+        {
+          "value": 90,
+          "at": 40156
+        },
+        {
+          "value": 92,
+          "at": 40164
+        },
+        {
+          "value": 96,
+          "at": 46090
+        },
+        {
+          "value": 98,
+          "at": 47313
+        },
+        {
+          "value": 99,
+          "at": 48010
+        },
+        {
+          "value": 100,
+          "at": 48042
+        }
+      ],
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "renderer": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    }
+  },
+  "after": {
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "runs": [
+      {
+        "year": 2025,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.07205920000000832,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 10355,
+          "observed": 173
+        },
+        "fleet": {
+          "vehicles": 118,
+          "models": 5,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepared": 1,
+          "prepareMs": 11.199999988079071,
+          "resolveMs": 0,
+          "terrainMs": 451.59999999403954,
+          "meshMs": 2243
+        },
+        "groundHash": 1894289958,
+        "generationMs": 9074.5,
+        "switchMs": 0,
+        "meshes": 6310,
+        "materials": 723,
+        "textures": 749,
+        "triangles": 9900102,
+        "lamps": 154,
+        "switches": 0,
+        "memory": 792960239,
+        "elapsed": 11950
+      },
+      {
+        "year": 2005,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.0642790109837461,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 13253,
+          "observed": 27
+        },
+        "fleet": {
+          "vehicles": 38,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepared": 1,
+          "prepareMs": 6.9000000059604645,
+          "resolveMs": 0,
+          "terrainMs": 908.6999999880791,
+          "meshMs": 1990.4000000059605
+        },
+        "groundHash": 4006649311,
+        "generationMs": 8641.799999982119,
+        "switchMs": 9337.699999988079,
+        "meshes": 5644,
+        "materials": 641,
+        "textures": 666,
+        "triangles": 10172662,
+        "lamps": 138,
+        "switches": 1,
+        "memory": 931128243,
+        "elapsed": 9804
+      },
+      {
+        "year": 1985,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.16705920000000296,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 14406,
+          "observed": 6
+        },
+        "fleet": {
+          "vehicles": 8,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepared": 1,
+          "prepareMs": 3.300000011920929,
+          "resolveMs": 0,
+          "terrainMs": 643.5999999940395,
+          "meshMs": 1737.1000000238419
+        },
+        "groundHash": 1880513817,
+        "generationMs": 5930.800000011921,
+        "switchMs": 6277.9000000059605,
+        "meshes": 4142,
+        "materials": 326,
+        "textures": 318,
+        "triangles": 9224128,
+        "lamps": 102,
+        "switches": 2,
+        "memory": 866019367,
+        "elapsed": 6511
+      },
+      {
+        "year": 2025,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.07205920000000832,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 10355,
+          "observed": 173
+        },
+        "fleet": {
+          "vehicles": 118,
+          "models": 5,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepared": 1,
+          "prepareMs": 4.800000011920929,
+          "resolveMs": 0,
+          "terrainMs": 689.9000000059605,
+          "meshMs": 2615
+        },
+        "groundHash": 1894289958,
+        "generationMs": 9498.5,
+        "switchMs": 9620.300000011921,
+        "meshes": 6310,
+        "materials": 723,
+        "textures": 749,
+        "triangles": 9900102,
+        "lamps": 154,
+        "switches": 3,
+        "memory": 984727935,
+        "elapsed": 10238
+      },
+      {
+        "year": 2005,
+        "position": [
+          -19.302999999999997,
+          26.015
+        ],
+        "y": 0.0642790109837461,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 13253,
+          "observed": 27
+        },
+        "fleet": {
+          "vehicles": 38,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepared": 1,
+          "prepareMs": 3.5999999940395355,
+          "resolveMs": 0,
+          "terrainMs": 1014.7999999821186,
+          "meshMs": 2162.5
+        },
+        "groundHash": 4006649311,
+        "generationMs": 9226.799999982119,
+        "switchMs": 9344,
+        "meshes": 5644,
+        "materials": 641,
+        "textures": 666,
+        "triangles": 10172662,
+        "lamps": 138,
+        "switches": 4,
+        "memory": 978900287,
+        "elapsed": 9543
+      }
+    ],
+    "groundRequests": [
+      {
+        "file": "c614f8334f37b2ea89ad-2025.bin",
+        "status": 200
+      },
+      {
+        "file": "c614f8334f37b2ea89ad-2005.bin",
+        "status": 200
+      },
+      {
+        "file": "c614f8334f37b2ea89ad-1985.bin",
+        "status": 200
+      }
+    ],
+    "startup": {
+      "readyMs": 11950,
+      "trace": [
+        {
+          "value": 0,
+          "at": 58
+        },
+        {
+          "value": 2,
+          "at": 255
+        },
+        {
+          "value": 8,
+          "at": 517
+        },
+        {
+          "value": 12,
+          "at": 525
+        },
+        {
+          "value": 14,
+          "at": 637
+        },
+        {
+          "value": 16,
+          "at": 859
+        },
+        {
+          "value": 19,
+          "at": 988
+        },
+        {
+          "value": 21,
+          "at": 1008
+        },
+        {
+          "value": 23,
+          "at": 1008
+        },
+        {
+          "value": 25,
+          "at": 1010
+        },
+        {
+          "value": 26,
+          "at": 1010
+        },
+        {
+          "value": 27,
+          "at": 1198
+        },
+        {
+          "value": 32,
+          "at": 1376
+        },
+        {
+          "value": 37,
+          "at": 1399
+        },
+        {
+          "value": 48,
+          "at": 1422
+        },
+        {
+          "value": 62,
+          "at": 1908
+        },
+        {
+          "value": 69,
+          "at": 4260
+        },
+        {
+          "value": 70,
+          "at": 4695
+        },
+        {
+          "value": 71,
+          "at": 5193
+        },
+        {
+          "value": 72,
+          "at": 5450
+        },
+        {
+          "value": 73,
+          "at": 5558
+        },
+        {
+          "value": 74,
+          "at": 6686
+        },
+        {
+          "value": 75,
+          "at": 7004
+        },
+        {
+          "value": 76,
+          "at": 7793
+        },
+        {
+          "value": 77,
+          "at": 8185
+        },
+        {
+          "value": 78,
+          "at": 8310
+        },
+        {
+          "value": 79,
+          "at": 8476
+        },
+        {
+          "value": 80,
+          "at": 8710
+        },
+        {
+          "value": 86,
+          "at": 9302
+        },
+        {
+          "value": 90,
+          "at": 10272
+        },
+        {
+          "value": 92,
+          "at": 10287
+        },
+        {
+          "value": 96,
+          "at": 10519
+        },
+        {
+          "value": 98,
+          "at": 11014
+        },
+        {
+          "value": 99,
+          "at": 11206
+        },
+        {
+          "value": 100,
+          "at": 11226
+        }
+      ],
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "renderer": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    },
+    "walked": 3.286819171217711
+  },
+  "direct": {
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "runs": [
+      {
+        "year": 1985,
+        "position": [
+          292.3,
+          143
+        ],
+        "y": -4.540059999999999,
+        "grounded": true,
+        "free": true,
+        "trees": {
+          "forest": 14406,
+          "observed": 6
+        },
+        "fleet": {
+          "vehicles": 8,
+          "models": 4,
+          "source": "CC0 imported templates"
+        },
+        "groundTimings": {
+          "prepared": 1,
+          "prepareMs": 9.699999988079071,
+          "resolveMs": 0,
+          "terrainMs": 332.5,
+          "meshMs": 1464.7999999821186
+        },
+        "groundHash": 1880513817,
+        "generationMs": 5095.800000011921,
+        "switchMs": 0,
+        "meshes": 4142,
+        "materials": 326,
+        "textures": 318,
+        "triangles": 9224128,
+        "lamps": 102,
+        "switches": 0,
+        "memory": 528177836,
+        "elapsed": 7602
+      }
+    ],
+    "groundRequests": [
+      {
+        "file": "c614f8334f37b2ea89ad-1985.bin",
+        "status": 200
+      }
+    ],
+    "startup": {
+      "readyMs": 7602,
+      "trace": [
+        {
+          "value": 0,
+          "at": 29
+        },
+        {
+          "value": 2,
+          "at": 260
+        },
+        {
+          "value": 8,
+          "at": 487
+        },
+        {
+          "value": 12,
+          "at": 490
+        },
+        {
+          "value": 14,
+          "at": 671
+        },
+        {
+          "value": 16,
+          "at": 871
+        },
+        {
+          "value": 19,
+          "at": 879
+        },
+        {
+          "value": 21,
+          "at": 880
+        },
+        {
+          "value": 23,
+          "at": 886
+        },
+        {
+          "value": 25,
+          "at": 886
+        },
+        {
+          "value": 26,
+          "at": 887
+        },
+        {
+          "value": 27,
+          "at": 1046
+        },
+        {
+          "value": 32,
+          "at": 1211
+        },
+        {
+          "value": 37,
+          "at": 1239
+        },
+        {
+          "value": 48,
+          "at": 1260
+        },
+        {
+          "value": 62,
+          "at": 1627
+        },
+        {
+          "value": 69,
+          "at": 3176
+        },
+        {
+          "value": 73,
+          "at": 3787
+        },
+        {
+          "value": 76,
+          "at": 4198
+        },
+        {
+          "value": 80,
+          "at": 4762
+        },
+        {
+          "value": 86,
+          "at": 5637
+        },
+        {
+          "value": 90,
+          "at": 6142
+        },
+        {
+          "value": 92,
+          "at": 6143
+        },
+        {
+          "value": 96,
+          "at": 6301
+        },
+        {
+          "value": 98,
+          "at": 6621
+        },
+        {
+          "value": 99,
+          "at": 6924
+        },
+        {
+          "value": 100,
+          "at": 6940
+        }
+      ],
+      "settings": {
+        "sensitivity": 1,
+        "distance": 4.8,
+        "quality": "medium",
+        "renderDistance": 500,
+        "shadows": true,
+        "vegetation": 0.6,
+        "volume": 0.35
+      },
+      "renderer": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    },
+    "walked": 3.2118606525454663
+  }
+}

@@ -145,8 +145,34 @@ export function panelBalconyGlazing(scene:Scene,warm=false) {
   c.fillRect(0,0,256,7);c.fillRect(0,249,256,7);
   t.update(false);m.diffuseTexture=t;m.specularColor.set(.11,.12,.12);m.backFaceCulling=false;return m;
 }
+/** Only immutable painted pixels are reused. GPU textures, lighting state
+ * and material identities still belong to the current scene. */
+class PaintedTiles {
+  private cache=new Map<string,HTMLCanvasElement>();
+  constructor(private limit:number){}
+  get(key:string){
+    const tile=this.cache.get(key);
+    if(tile){this.cache.delete(key);this.cache.set(key,tile);}
+    return tile;
+  }
+  save(key:string,tile:HTMLCanvasElement){
+    if(!tile?.getContext)return;
+    this.cache.set(key,tile);
+    if(this.cache.size>this.limit)this.cache.delete(this.cache.keys().next().value!);
+  }
+}
+// 192 x 256² and 64 x 512² pixels, at most 112 MiB of RGBA data.
+const wallPaint=new PaintedTiles(192),facadePaint=new PaintedTiles(64);
+
 /** Original reference-informed surfaces, with metric UVs; no panorama pixels. */
 export function wallMaterial(scene:Scene,finish:string,base:string) {
+  const name='wall-'+finish+'-'+base,key=name+Boolean(panelSurface);
+  const image=wallPaint.get(key);
+  if(image){
+    const m=material(scene,name,'#ffffff'),t=new DynamicTexture(name+'-grain',image,scene,true);
+    t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=4;
+    t.update(false);m.diffuseTexture=t;return m;
+  }
   const m=noiseMaterial(scene,'wall-'+finish+'-'+base,base,1,66),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(92);
   if(finish==='cladding'||finish==='stucco') {
     // Smooth civic finishes should not inherit the rough concrete grain.
@@ -188,12 +214,14 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
   }else {
     c.strokeStyle='rgba(95,100,94,.2)';c.lineWidth=1.5;c.strokeRect(0,0,256,256);
   }
-  t.update(false);return m;
+  t.update(false);wallPaint.save(key,c.canvas);return m;
 }
 /** A four-bay, four-floor atlas with actual frames, reveals, curtains and panel joints. */
 export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,overrideColor?:string) {
   const m=material(scene,`facade-${year}-${kind}-${variant}`,'#ffffff');
-  const texture=new DynamicTexture(m.name,512,scene,true);
+  const key=JSON.stringify([year,kind,variant,overrideColor,Boolean(panelSurface)]),image=facadePaint.get(key);
+  const texture=new DynamicTexture(m.name,image??512,scene,true);
+  if(!image){
   const ctx=texture.getContext() as CanvasRenderingContext2D,random=seeded(variant*412+year);
   const panel=overrideColor??(kind==='brick'?['#ad8e73','#bea68d','#a9947f'][variant%3]:['#c2bfb0','#ccc9bc','#b6b8b0'][variant%3]);
   ctx.fillStyle=panel;ctx.fillRect(0,0,512,512);
@@ -234,6 +262,8 @@ export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,
   }
   for(let i=0;i<11000;i++) {
     ctx.fillStyle=random()>.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.035)';ctx.fillRect(random()*512,random()*512,1.5,1.5);
+  }
+  facadePaint.save(key,ctx.canvas);
   }
   texture.wrapU=texture.wrapV=Texture.WRAP_ADDRESSMODE;texture.anisotropicFilteringLevel=4;
   texture.update(false);m.diffuseTexture=texture;apartmentWindows(m,year+variant*33);return m;

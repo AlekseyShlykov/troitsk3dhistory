@@ -106,3 +106,5 @@
   #climate-dialog{inset:65px 4vw auto auto;padding:18px;max-height:calc(100dvh - 76px)}
 }
 @media(max-width:370px){.masthead{grid-template-columns:minmax(0,1fr) auto;gap:5px}.tools{gap:3px}.tools .icon-button,#climate-toggle{min-width:30px;width:30px;height:32px}.identity h1{font-size:12px}}
+#time-transition{display:grid;place-items:center;text-align:center;padding:24px;font-size:clamp(20px,3vw,34px);color:#182a25;font-weight:700}
+#time-transition.traveling{pointer-events:auto;z-index:30}

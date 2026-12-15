@@ -26,6 +26,7 @@
 | Ручные уточнения объектов и геометрии | [data/overrides](data/overrides) |
 | Сборка данных и выбор эпохи | [scripts/geospatial/build.py](scripts/geospatial/build.py), [src/timeline](src/timeline) |
 | Здания, окружение и загрузка мира | [src/buildings](src/buildings), [src/environment](src/environment), [src/world](src/world) |
+| Подготовка поверхностей для трёх эпох | [Общие правила](src/environment/ground-plan.ts), [сборка](scripts/ground), [загрузка](src/environment/ground-loader.ts) |
 | Движение и камера | [src/player](src/player), [src/camera](src/camera) |
 | Проверки и примеры воспроизводимых ракурсов | [tests](tests), [scripts/validation](scripts/validation) |
 
@@ -51,5 +52,7 @@ npm run preview -- --port 4216 --strictPort
 ```
 
 Во втором терминале можно выполнить `node scripts/validation/boulevard.mjs`. Сценарий использует установленный Chrome, записывает локальные кадры в `.local/boulevard/qa/` и обновляет [схему освещения](reports/street-lighting.html). После изменения схемы повторите сборку для публикации.
+
+Для замеров запуска и переходов между годами выполните `node scripts/validation/era-speed.mjs`. Сравните результат с `QA_NAME=live QA_SAVE_DATA=1 node scripts/validation/era-speed.mjs`, где поверхности вычисляются в браузере. В файлах `.local/fast/after/report.json` и `.local/fast/live/report.json` должны совпасть значения `groundHash` для одного года. Этот показатель учитывает высоты в 10 000 точек центра города. Не редактируйте двоичные файлы в `dist/ground/` и `.local/ground/` вручную.
 
 Проверяйте условия использования каждого материала в [ASSET_LICENSES.md](ASSET_LICENSES.md), [LICENSE](LICENSE) и [NOTICE](NOTICE). Храните в проекте только разрешённые материалы. Ссылки и описания наблюдений позволяют повторно проверить реконструкцию без раздачи чужих снимков.

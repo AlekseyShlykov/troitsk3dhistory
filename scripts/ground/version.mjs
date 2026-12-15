@@ -1,0 +1,18 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+// Key generated geometry by *inputs*, not a mutable "latest" link. Browsers
+// still holding an older JS bundle can fall back to the local generator.
+export function groundVersion(){
+  const hash=createHash('sha256').update(readFileSync('package-lock.json'));
+  const visit=dir=>{
+    for(const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
+      const path=join(dir,entry.name);
+      if(entry.isDirectory())visit(path);
+      else if(!['world.ts','packed-ground.ts','ground-loader.ts','batch.ts','materials.ts','illumination.ts'].includes(entry.name)&&/\.(ts|mjs|json)$/.test(path))hash.update(readFileSync(path));
+    }
+  };
+  for(const dir of ['src/buildings','src/environment','src/world','src/timeline','src/editor','scripts/ground','data/overrides'])visit(dir);
+  for(const name of ['world','elevation','owner-map-edits'])hash.update(readFileSync('public/data/'+name+'.json'));
+  return hash.digest('hex').slice(0,20);
+}

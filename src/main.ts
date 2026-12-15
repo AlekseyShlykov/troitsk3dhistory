@@ -1,3 +1,4 @@
+import {GroundLoader,digest} from './environment/ground-loader';
 import {LocalShadows} from './environment/local-shadows';
 import {MultiPick,CreatePickingRay} from '@babylonjs/core/Culling/ray.core';
 import {Matrix} from '@babylonjs/core/Maths/math.vector';
@@ -63,16 +64,29 @@ async function start() {
   const canvas=$<HTMLCanvasElement>('#game');
   await loading.stage(2,'Загружаем карту города…');
   if(!Engine.isSupported())throw new Error('Браузер не поддерживает WebGL. Включите аппаратное ускорение и обновите страницу.');
-  const response=await fetch(`${import.meta.env.BASE_URL}data/world.json`);
-  if(!response.ok)throw new Error('Не удалось загрузить карту города. Обновите страницу.');
-  const datasetText=await response.text(),data:WorldData=JSON.parse(datasetText),settings=loadSettings();
-  const datasetHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(datasetText))),b=>b.toString(16).padStart(2,'0')).join('');
-  // Owner debug-map edits (M) sit on top of the generated geography.
-  const pristine=pristineOf(data),mapEdits=await loadMapEdits(import.meta.env.BASE_URL);applyMapEdits(data,pristine,mapEdits);
-  await loading.stage(8,'Загружаем рельеф…');
-  const demResponse=await fetch(`${import.meta.env.BASE_URL}data/elevation.json`);
-  if(!demResponse.ok)throw new Error('Не удалось загрузить рельеф города. Обновите страницу.');
-  const dem:Elevation=await demResponse.json();installElevation(dem);
+  const search=new URLSearchParams(location.search),viewId=search.get('view'),referenceId=search.get('reference');
+  const read=async(name:string,message:string)=>{
+    const response=await fetch(import.meta.env.BASE_URL+'data/'+name+'.json');
+    if(!response.ok)throw Error(message);
+    const text=await response.text();
+    return {value:JSON.parse(text),hash:await digest(text)};
+  };
+  let referenceError:unknown;
+  const referenceRequest:Promise<Capture|undefined>=referenceId&&/^[a-f0-9-]{36}$/.test(referenceId)
+    ?photosRequest('/'+referenceId).then(r=>r.reference.capture).catch(error=>{referenceError=error;})
+    :Promise.resolve(undefined);
+  const [city,elevation,mapEdits,view,capture]=await Promise.all([
+    read('world','Не удалось загрузить карту города. Обновите страницу.'),
+    read('elevation','Не удалось загрузить рельеф города. Обновите страницу.'),
+    loadMapEdits(import.meta.env.BASE_URL),
+    viewId?loadReferences().then(c=>c.views.find(v=>v.id===viewId)):undefined,referenceRequest
+  ]);
+  const data:WorldData=city.value,dem:Elevation=elevation.value,settings=loadSettings(),datasetHash=city.hash;
+  const initialYear=capture?.gameYear??view?.year??DEFAULT_YEAR;
+  const grounds=new GroundLoader(datasetHash,elevation.hash,JSON.stringify(mapEdits));
+  const initialGround=grounds.get(initialYear);
+  const pristine=pristineOf(data);applyMapEdits(data,pristine,mapEdits);
+  await loading.stage(8,'Загружаем рельеф…');installElevation(dem);
   await loading.stage(12,'Загружаем модели и текстуры…');
   let loadedAssets=0;
   const asset=async<T>(task:Promise<T>)=>{const result=await task;loading.update(12+13*++loadedAssets/6,'Загружаем модели и текстуры…');return result;};
@@ -112,11 +126,14 @@ async function start() {
   let engineDisposed=false;const startupAbort=new AbortController();
   window.addEventListener('pagehide',()=>{if(!engineDisposed){engineDisposed=true;startupAbort.abort();world.dispose();scene.dispose();engine.dispose();}},{once:true});
   window.addEventListener('pageshow',event=>{if(event.persisted&&engineDisposed)location.reload();});
-  await world.generateAsync(DEFAULT_YEAR,settings,(progress,message)=>loading.stage(27+progress*63,message),startupAbort.signal);
-  if(startupAbort.signal.aborted)return;
   const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
+  const [playerMeshes,packed]=await Promise.all([player.load(),initialGround]);
+  if(startupAbort.signal.aborted)return;
+  world.useGround(packed);
+  await world.generateAsync(initialYear,settings,(progress,message)=>loading.stage(27+progress*63,message),startupAbort.signal);
+  if(startupAbort.signal.aborted)return;
   await loading.stage(92,'Готовим персонажа…');
-  const playerMeshes=await player.load();player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
+  player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
   const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience(),radio=new Radio(import.meta.env.BASE_URL+'audio/radio/',text=>toast(text));
   const comments=new CommentsPanel($('#place-comments'));
@@ -130,7 +147,7 @@ async function start() {
   contactMat.diffuseTexture=contactTexture;contactMat.useAlphaFromDiffuseTexture=true;contactMat.disableLighting=true;contactMat.emissiveColor=Color3.White();contact.material=contactMat;contact.isPickable=false;
   const intro=new Onboarding($('.timeline'),()=>canvas.focus());
   const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
-  let year:Year=DEFAULT_YEAR,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false,starting=true;
+  let year:Year=initialYear,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false,starting=true;
   let elapsed=0,frames=0,switches=0,lastSwitch=0;
   let localShadows:LocalShadows,lastShadowMeshes:unknown,lastShadowQuality='';
   function configure() {
@@ -168,33 +185,52 @@ async function start() {
   $('#inspector').addEventListener('focusin',()=>input.clear());
   $('#inspector').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeInspector();}});
   $('#comment-this-point').onclick=()=>inspect();
+  function syncTimeline(){
+    map.year=year;
+    for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]')) {
+      const active=Number(button.dataset.year)===year;
+      button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+    }
+  }
+  syncTimeline();
   async function changeYear(next:Year) {
-    if(next===year||switching)return;
+    if(next===year||switching||starting)return;
     switching=true;input.clear();$('#time-transition').classList.add('traveling');
     const start=performance.now();
-    await new Promise(resolve=>setTimeout(resolve,170));
+    const transition=$('#time-transition');
+    transition.textContent='Загружаем карту · '+next;
+    transition.removeAttribute('aria-hidden');
     try {
+      const [prepared]=await Promise.all([grounds.get(next),new Promise(resolve=>setTimeout(resolve,100))]);
+      if(disposed)return;
+      world.useGround(prepared);
       const position=player.position;
-      world.generate(next,settings);year=next;
+      let lastPaint=performance.now();
+      await world.generateAsync(next,settings,async(progress,message)=>{
+        if(progress===1||performance.now()-lastPaint<180)return;
+        transition.textContent=next+' · '+message+' '+Math.round(progress*100)+'%';
+        await new Promise(resolve=>setTimeout(resolve,16));
+        lastPaint=performance.now();
+      },startupAbort.signal);
+      if(disposed)return;
+      year=next;
       if(!world.collision.isFree(position,player.flight.active ? .32 : movementConfig.radius,player.flight.active?player.root.position.y:-Infinity,player.flight.active?player.root.position.y+1.75:Infinity)) {
-        const safe=world.collision.safePosition(position);player.teleport(safe);toast('This place changed. You have been moved to the nearest open space.');
+        const safe=world.collision.safePosition(position);player.teleport(safe);toast('Это место изменилось. Вы на ближайшем свободном участке.');
       } else if(!player.flight.active)player.root.position.y=world.heightAt(...position,player.root.position.y);
       configure();switches++;lastSwitch=performance.now()-start;
-      for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]')) {
-        const active=Number(button.dataset.year)===year;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
-      }
-      updatePlaceLabel();
+      syncTimeline();
       if(selectedPlace){const b=world.buildings.find(b=>b.id===selectedPlace!.buildingId);inspect(b||undefined,selectedPlace);}
-      map.year=year;updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
+      updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
     } finally {
-      $('#time-transition').classList.remove('traveling');switching=false;previous=performance.now();
+      transition.classList.remove('traveling');transition.setAttribute('aria-hidden','true');switching=false;previous=performance.now();
     }
   }
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
-    applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);configure();player.teleport(player.position);toast('Правки карты применены');canvas.focus();
+    grounds.invalidate();world.useGround();applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);configure();player.teleport(player.position);toast('Правки карты применены');canvas.focus();
   },(buildingId,modelYear)=>{input.clear();input.release();modelProposals.open(buildingId,modelYear);});
   document.body.append(editor.root);
   function shortcut(code:string) {
+    if(switching||starting)return;
     if(intro.handleKey(code))return;
     if(code==='Escape'){
       if(dialogs.some(d=>d.open))return;
@@ -211,7 +247,17 @@ async function start() {
     if(code==='Slash'){input.release();$<HTMLDialogElement>('#help-dialog').showModal();}
   }
   const focusCanvas=(fn:()=>void)=>()=>{fn();canvas.focus();};
-  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]'))button.onclick=focusCanvas(()=>{void changeYear(Number(button.dataset.year) as Year);});
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-year]')){
+    const next=Number(button.dataset.year) as Year;
+    button.onclick=focusCanvas(()=>{void changeYear(next);});
+    let hover:number|undefined;
+    button.onpointerenter=event=>{
+      if(event.pointerType==='mouse')hover=window.setTimeout(()=>{
+        if(next!==year&&!starting&&!switching)void grounds.get(next);
+      },300);
+    };
+    button.onpointerleave=()=>clearTimeout(hover);
+  }
   $('#research-toggle').onclick=focusCanvas(setResearch);$('#map-toggle').onclick=toggleMap;
   function toggleBike(){if(!player.toggleBike()){toast('Сначала приземлитесь · Z');return;}$('#bike-toggle').setAttribute('aria-pressed',String(player.riding));$('#bike-toggle').textContent=player.riding?'Пешком · X':'Велосипед · X';toast(player.riding?`Велосипед · ${(movementConfig.bikeSpeed*3.6).toLocaleString('ru-RU',{maximumFractionDigits:1})} км/ч · W/S — ехать, A/D — поворот`:'Пешком · 4,5 м/с');}
   $('#bike-toggle').onclick=focusCanvas(toggleBike);
@@ -279,7 +325,9 @@ async function start() {
   let previous=performance.now(),accumulator=0;
   document.addEventListener('visibilitychange',()=>{previous=performance.now();});
   engine.runRenderLoop(()=>{
-    if(disposed)return;
+    // Keep the last complete frame under the transition, including while
+    // Babylon is replacing geometry, materials and the collision index.
+    if(disposed||switching)return;
     const now=performance.now(),realDt=(now-previous)/1000,dt=Math.min(realDt,.2);previous=now;elapsed+=dt;frames++;
     const modal=starting||intro.active||editor.open||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
@@ -291,7 +339,7 @@ async function start() {
     if(look[2]){settings.distance=orbit.desiredDistance;saveSettings(settings);}
     const contactGround=world.heightAt(...player.position,player.root.position.y);
     contact.position.set(player.root.position.x,contactGround+.008,player.root.position.z);contact.visibility=Math.max(0,1-Math.max(0,player.root.position.y-contactGround)/12);
-    const sunAngle=atmosphere.tick(dt,settings.renderDistance,starting||switching||document.hidden?0:realDt);
+    const sunAngle=atmosphere.tick(dt,settings.renderDistance,starting||document.hidden?0:realDt);
     if(climate.cycle)climateUI.syncClock();
     localShadows.update(player.root.position,sunAngle);
     ambience.update(dt,player.speed,year,climate.weather==='rain',atmosphere.light.day);
@@ -324,16 +372,13 @@ async function start() {
     inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,buildingPresentation:(id:string)=>world.buildingDiagnostics(id),vehicles:()=>world.fleetPlacements,groundAt:(x:number,z:number)=>world.groundAt(x,z),
     diagnostics:()=>({renderer:engine.getGlInfo(),frameMs:instrumentation.frameTimeCounter.current,renderMs:instrumentation.renderTimeCounter.current,activeMeshMs:instrumentation.activeMeshesEvaluationTimeCounter.current,memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
   await loading.stage(96,'Открываем прогулку…');
-  const viewId=new URLSearchParams(location.search).get('view');
-  if(viewId){
-    const view=(await loadReferences()).views.find(v=>v.id===viewId);
-    if(view){await changeYear(view.year);player.teleport(world.collision.safePosition(view.position));player.heading=view.yaw;player.root.rotation.y=view.yaw;orbit.yaw=view.yaw;orbit.pitch=view.pitch;orbit.desiredDistance=view.distance;orbit.update(1,player.root.position,[0,0,0],settings,true);toast('Ракурс для сравнения · '+view.title);}
+  if(view&&!capture){
+    player.teleport(world.collision.safePosition(view.position));player.heading=view.yaw;player.root.rotation.y=view.yaw;orbit.yaw=view.yaw;orbit.pitch=view.pitch;orbit.desiredDistance=view.distance;orbit.update(1,player.root.position,[0,0,0],settings,true);toast('Ракурс для сравнения · '+view.title);
   }
-  const referenceId=new URLSearchParams(location.search).get('reference');
-  if(referenceId&&/^[a-f0-9-]{36}$/.test(referenceId)){
+  if(referenceError)toast(referenceError instanceof Error?referenceError.message:'Не удалось открыть сохранённый ракурс.');
+  if(capture){
     try{
-      const {reference}=await photosRequest('/'+referenceId),c:Capture=reference.capture;
-      await changeYear(c.gameYear);const position:Point=[c.position[0],c.position[2]],safe=world.collision.safePosition(position);player.teleport(safe);player.heading=c.heading;player.root.rotation.y=c.heading;
+      const c=capture,position:Point=[c.position[0],c.position[2]],safe=world.collision.safePosition(position);player.teleport(safe);player.heading=c.heading;player.root.rotation.y=c.heading;
       if(c.flying){player.toggleFlight();player.flight.mode='flying';player.flight.blend=1;player.root.position.set(c.position[0],c.position[1],c.position[2]);input.flightControls=true;}else if(player.riding!==c.riding)toggleBike();if(world.research!==c.research)setResearch();
       orbit.yaw=c.camera.yaw;orbit.pitch=c.camera.pitch;orbit.desiredDistance=c.camera.desiredDistance;orbit.camera.fov=c.camera.fov;orbit.update(1,player.root.position,[0,0,0],settings,true);
       toast(c.datasetHash===datasetHash?'Сохранённый ракурс открыт.':'Ракурс открыт на обновлённой карте; прежний вид сохранён в галерее.');
