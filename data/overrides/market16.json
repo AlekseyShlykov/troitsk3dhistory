@@ -1,0 +1,7334 @@
+{
+ "note": "Market, Октябрьский пр. 16, by era (scripts/generators/market16.py).",
+ "buildings": {
+  "reference-market-kiosk-2005-0": {
+   "id": "reference-market-kiosk-2005-0",
+   "osmId": 0,
+   "address": "Октябрьский проспект, 14 · киоск у рынка",
+   "footprint": [
+    [
+     340.54,
+     837.09
+    ],
+    [
+     343.2,
+     841.08
+    ],
+    [
+     345.86,
+     839.31
+    ],
+    [
+     343.2,
+     835.32
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 2.9,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated.",
+    "confidence": "unknown",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "market-panoramas-2010-2025"
+     ],
+     "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#94452f",
+     "roofColor": "#2a376e",
+     "roofHeight": 0.7,
+     "roofForm": "gable"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   }
+  },
+  "reference-market-kiosk-2005-1": {
+   "id": "reference-market-kiosk-2005-1",
+   "osmId": 0,
+   "address": "Октябрьский проспект, 14 · киоск у рынка",
+   "footprint": [
+    [
+     345.94,
+     840.79
+    ],
+    [
+     348.6,
+     844.78
+    ],
+    [
+     351.26,
+     843.01
+    ],
+    [
+     348.6,
+     839.02
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 2.9,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated.",
+    "confidence": "unknown",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "market-panoramas-2010-2025"
+     ],
+     "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#94452f",
+     "roofColor": "#2a376e",
+     "roofHeight": 0.7,
+     "roofForm": "gable"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   }
+  },
+  "reference-market-flowers-2005-0": {
+   "id": "reference-market-flowers-2005-0",
+   "osmId": 0,
+   "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+   "footprint": [
+    [
+     340.96,
+     850.81
+    ],
+    [
+     343.62,
+     854.8
+    ],
+    [
+     346.04,
+     853.19
+    ],
+    [
+     343.38,
+     849.2
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 2.6,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated.",
+    "confidence": "unknown",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "market-panoramas-2010-2025"
+     ],
+     "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#8a9096",
+     "roofColor": "#6f767c",
+     "roofHeight": 0.25,
+     "roofForm": "shed"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   }
+  },
+  "reference-market-flowers-2005-1": {
+   "id": "reference-market-flowers-2005-1",
+   "osmId": 0,
+   "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+   "footprint": [
+    [
+     345.46,
+     853.81
+    ],
+    [
+     348.12,
+     857.8
+    ],
+    [
+     350.54,
+     856.19
+    ],
+    [
+     347.88,
+     852.2
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 2.6,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated.",
+    "confidence": "unknown",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "market-panoramas-2010-2025"
+     ],
+     "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#8a9096",
+     "roofColor": "#6f767c",
+     "roofHeight": 0.25,
+     "roofForm": "shed"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Kiosks in the 2010 panorama from the prospekt (stands for 2005); positions estimated."
+   }
+  },
+  "reference-market-beer-2025": {
+   "id": "reference-market-beer-2025",
+   "osmId": 0,
+   "address": "Октябрьский проспект, 14 · киоск «Пивная»",
+   "footprint": [
+    [
+     346.56,
+     843.83
+    ],
+    [
+     349.44,
+     848.16
+    ],
+    [
+     352.44,
+     846.17
+    ],
+    [
+     349.56,
+     841.84
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 3.0,
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Brick «ПИВНАЯ» kiosk with a maroon barrel canopy, 2021/2025 panoramas; position estimated."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Brick «ПИВНАЯ» kiosk with a maroon barrel canopy, 2021/2025 panoramas; position estimated.",
+    "confidence": "unknown",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2025
+   ],
+   "presencePeriods": [],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#a24e37",
+     "roofColor": "#ad675d",
+     "roofHeight": 0.7,
+     "roofForm": "gable"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Brick «ПИВНАЯ» kiosk with a maroon barrel canopy, 2021/2025 panoramas; position estimated."
+   }
+  },
+  "reference-autobase-shed-0": {
+   "id": "reference-autobase-shed-0",
+   "osmId": 0,
+   "address": "Октябрьский проспект · автобаза (до 2006)",
+   "footprint": [
+    [
+     454.46,
+     942.82
+    ],
+    [
+     483.6,
+     985.9
+    ],
+    [
+     493.54,
+     979.18
+    ],
+    [
+     464.4,
+     936.1
+    ]
+   ],
+   "kind": "garage",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ]
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ],
+    "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ]
+   },
+   "presence": {
+    "value": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-market-1984-2000"
+     ],
+     "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "garage",
+     "wallColor": "#b9b4a6",
+     "roofColor": "#5b5d5a",
+     "roofHeight": 0.2
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ],
+    "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+   }
+  },
+  "reference-autobase-shed-1": {
+   "id": "reference-autobase-shed-1",
+   "osmId": 0,
+   "address": "Октябрьский проспект · автобаза (до 2006)",
+   "footprint": [
+    [
+     442.66,
+     1002.96
+    ],
+    [
+     467.51,
+     986.15
+    ],
+    [
+     461.34,
+     977.04
+    ],
+    [
+     436.49,
+     993.85
+    ]
+   ],
+   "kind": "garage",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ]
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ],
+    "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ]
+   },
+   "presence": {
+    "value": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-market-1984-2000"
+     ],
+     "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "garage",
+     "wallColor": "#b9b4a6",
+     "roofColor": "#5b5d5a",
+     "roofHeight": 0.2
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ],
+    "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+   }
+  },
+  "osm-way-47943446": {
+   "name": "Городской рынок",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market hall review 2026-12-15 (PastVu 1982–2000, panoramas 2010–2025); estimated, not surveyed."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market hall review 2026-12-15 (PastVu 1982–2000, panoramas 2010–2025); estimated, not surveyed."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      2.7
+     ],
+     "plinth": 0.35,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Base extrusion is the brick arm; the hall above it is part of the era model."
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "finish": "brick",
+      "color": "#b87c42"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Orange-buff brick with dark brown bands (2010, 2025 panoramas)."
+   },
+   "appearance": {
+    "value": {
+     "from": 2005,
+     "facadeColor": "#b87c42",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 2.1,
+     "balconyDepth": 0.7,
+     "blankEdges": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market hall review 2026-12-15 (PastVu 1982–2000, panoramas 2010–2025); estimated, not surveyed."
+   },
+   "civic": {
+    "value": {
+     "kind": "centre",
+     "from": 2005,
+     "glazedEdges": [],
+     "blankEdges": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      10
+     ],
+     "frameColor": "#3d4047",
+     "rows": [
+      {
+       "center": 1.75,
+       "height": 1.5
+      }
+     ],
+     "faces": [
+      {
+       "edge": 3,
+       "bays": 6,
+       "windowWidth": 1.6
+      },
+      {
+       "edge": 9,
+       "bays": 4,
+       "windowWidth": 1.6
+      },
+      {
+       "edge": 8,
+       "bays": 2,
+       "windowWidth": 1.4
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Shop windows only on the arm faces toward the yards; hidden elevations are not asserted."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "market-hall-1990s-2025",
+     "note": "Hip-roofed glazed market hall on a brick arm; dimensions estimated from photographs.",
+     "palettes": {
+      "2005": {
+       "upper": {
+        "finish": "glass",
+        "color": "#384046"
+       },
+       "roof": {
+        "finish": "ribs",
+        "color": "#6e6e6a"
+       },
+       "soffit": {
+        "finish": "metal",
+        "color": "#9a9b98"
+       },
+       "plinth": {
+        "finish": "brick",
+        "color": "#6e3324"
+       },
+       "panel": {
+        "finish": "paint",
+        "color": "#d6d7d8"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#4b585c"
+       },
+       "white": {
+        "finish": "paint",
+        "color": "#eeeeea"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#36403f"
+       },
+       "mullion": {
+        "finish": "metal",
+        "color": "#3d4047"
+       },
+       "brick": {
+        "finish": "brick",
+        "color": "#8c3f2a"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#8b8d8a"
+       },
+       "canopy": {
+        "finish": "metal",
+        "color": "#c9cbc8"
+       },
+       "band": {
+        "finish": "brick",
+        "color": "#3a2d28"
+       },
+       "mural": {
+        "finish": "paint",
+        "color": "#5f8fb0"
+       },
+       "sign25Market": {
+        "finish": "sign",
+        "color": "#1f2a33",
+        "legend": [
+         [
+          "ГОРОДСКОЙ РЫНОК"
+         ]
+        ],
+        "tile": 6.0,
+        "flipU": true
+       },
+       "sign25Shop": {
+        "finish": "sign",
+        "color": "#c8102e",
+        "legend": [
+         [
+          "ПЯТЁРОЧКА"
+         ]
+        ],
+        "tile": 8.0,
+        "flipU": true
+       },
+       "hallGlass": {
+        "finish": "glass",
+        "color": "#46545a"
+       },
+       "tentBlue": {
+        "finish": "paint",
+        "color": "#2d58a6"
+       },
+       "tentWhite": {
+        "finish": "paint",
+        "color": "#e8e8e4"
+       },
+       "stall": {
+        "finish": "paint",
+        "color": "#8e8a80"
+       },
+       "sign05Market": {
+        "finish": "sign",
+        "color": "#1a1a1c",
+        "legend": [
+         [
+          "ГОРОДСКОЙ РЫНОК"
+         ]
+        ],
+        "tile": 6.0,
+        "flipU": true
+       }
+      },
+      "2025": {
+       "upper": {
+        "finish": "paint",
+        "color": "#d6d7d8"
+       },
+       "roof": {
+        "finish": "ribs",
+        "color": "#6e6e6a"
+       },
+       "soffit": {
+        "finish": "metal",
+        "color": "#9a9b98"
+       },
+       "plinth": {
+        "finish": "brick",
+        "color": "#6e3324"
+       },
+       "panel": {
+        "finish": "paint",
+        "color": "#d6d7d8"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#4b585c"
+       },
+       "white": {
+        "finish": "paint",
+        "color": "#eeeeea"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#36403f"
+       },
+       "mullion": {
+        "finish": "metal",
+        "color": "#3d4047"
+       },
+       "brick": {
+        "finish": "brick",
+        "color": "#7a3a26"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#8b8d8a"
+       },
+       "canopy": {
+        "finish": "metal",
+        "color": "#c9cbc8"
+       },
+       "band": {
+        "finish": "brick",
+        "color": "#3a2d28"
+       },
+       "mural": {
+        "finish": "paint",
+        "color": "#5f8fb0"
+       },
+       "sign25Market": {
+        "finish": "sign",
+        "color": "#1f2a33",
+        "legend": [
+         [
+          "ГОРОДСКОЙ РЫНОК"
+         ]
+        ],
+        "tile": 6.0,
+        "flipU": true
+       },
+       "sign25Shop": {
+        "finish": "sign",
+        "color": "#c8102e",
+        "legend": [
+         [
+          "ПЯТЁРОЧКА"
+         ]
+        ],
+        "tile": 8.0,
+        "flipU": true
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        31.097
+       ],
+       "d": [
+        -0.3,
+        0
+       ],
+       "y": [
+        3.3,
+        4.6
+       ],
+       "mat": "upper"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        31.097
+       ],
+       "d": [
+        -32.114,
+        -31.814
+       ],
+       "y": [
+        3.3,
+        4.6
+       ],
+       "mat": "upper"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        0.3
+       ],
+       "d": [
+        -32.114,
+        0
+       ],
+       "y": [
+        3.3,
+        4.6
+       ],
+       "mat": "upper"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        30.797,
+        31.097
+       ],
+       "d": [
+        -32.114,
+        0
+       ],
+       "y": [
+        3.3,
+        4.6
+       ],
+       "mat": "upper"
+      },
+      {
+       "kind": "hip",
+       "edge": 0,
+       "s": [
+        0,
+        31.097
+       ],
+       "d": [
+        -32.114,
+        0
+       ],
+       "y": 4.6,
+       "rise": 4.4,
+       "overhang": 1.5,
+       "mat": "roof"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -1.5,
+        32.597
+       ],
+       "d": [
+        0,
+        1.5
+       ],
+       "y": [
+        4.48,
+        4.6
+       ],
+       "mat": "soffit"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        -1.5,
+        33.614
+       ],
+       "d": [
+        0,
+        1.5
+       ],
+       "y": [
+        4.48,
+        4.6
+       ],
+       "mat": "soffit"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        31.097
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        0.42
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        32.114
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        0.42
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        19.857
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        0.42
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        0,
+        19.75
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        0.42
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.06,
+        2.161
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.06,
+        2.161
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.06,
+        2.161
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.281,
+        4.382
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.281,
+        4.382
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.281,
+        4.382
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        4.502,
+        6.604
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        4.502,
+        6.604
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        4.502,
+        6.604
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.724,
+        8.825
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.724,
+        8.825
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.724,
+        8.825
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.945,
+        11.046
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.945,
+        11.046
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.945,
+        11.046
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.166,
+        13.267
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.166,
+        13.267
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.166,
+        13.267
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        13.387,
+        15.489
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        13.387,
+        15.489
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        13.387,
+        15.489
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        15.609,
+        17.71
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        15.609,
+        17.71
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        15.609,
+        17.71
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.83,
+        19.931
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.83,
+        19.931
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.83,
+        19.931
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.051,
+        22.152
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.051,
+        22.152
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.051,
+        22.152
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        31.097
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0.42,
+        3.3
+       ],
+       "mat": "panel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.161,
+        2.061
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.382,
+        4.282
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        4.603,
+        6.503
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.824,
+        8.724
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        9.046,
+        10.946
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.267,
+        13.167
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        13.488,
+        15.388
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        15.709,
+        17.609
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.93,
+        19.83
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.152,
+        22.052
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        22.373,
+        24.273
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.201,
+        4.222
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.201,
+        4.222
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.201,
+        4.222
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        4.342,
+        6.363
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        4.342,
+        6.363
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        4.342,
+        6.363
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.483,
+        8.504
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.483,
+        8.504
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.483,
+        8.504
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.624,
+        10.645
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.624,
+        10.645
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.624,
+        10.645
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        10.765,
+        12.786
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        10.765,
+        12.786
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        10.765,
+        12.786
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.906,
+        14.927
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.906,
+        14.927
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.906,
+        14.927
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.047,
+        17.068
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.047,
+        17.068
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.047,
+        17.068
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        17.188,
+        19.209
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        17.188,
+        19.209
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        17.188,
+        19.209
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.329,
+        21.35
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.329,
+        21.35
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.329,
+        21.35
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        21.47,
+        23.491
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        21.47,
+        23.491
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        21.47,
+        23.491
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        23.611,
+        25.632
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        23.611,
+        25.632
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        23.611,
+        25.632
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        25.752,
+        27.772
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        25.752,
+        27.772
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        25.752,
+        27.772
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        27.892,
+        29.913
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        27.892,
+        29.913
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        27.892,
+        29.913
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        30.033,
+        32.054
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        30.033,
+        32.054
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        30.033,
+        32.054
+       ],
+       "y": [
+        3.35,
+        4.42
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        32.114
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0.42,
+        3.3
+       ],
+       "mat": "panel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        0.12,
+        2.02
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.261,
+        4.161
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        4.402,
+        6.302
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.543,
+        8.443
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.684,
+        10.584
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        10.825,
+        12.725
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.966,
+        14.866
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.107,
+        17.007
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        17.248,
+        19.148
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.389,
+        21.289
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        21.53,
+        23.43
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        23.671,
+        25.571
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        25.812,
+        27.712
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        27.953,
+        29.853
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        30.094,
+        31.994
+       ],
+       "y": [
+        3.45,
+        4.35
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        0.06,
+        2.146
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        0.06,
+        2.146
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.266,
+        4.353
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.266,
+        4.353
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        4.473,
+        6.559
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        4.473,
+        6.559
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        6.679,
+        8.765
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        6.679,
+        8.765
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.885,
+        10.972
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.885,
+        10.972
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.092,
+        13.178
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.092,
+        13.178
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        13.298,
+        15.384
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        13.298,
+        15.384
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        15.504,
+        17.59
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        15.504,
+        17.59
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        17.71,
+        19.797
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        17.71,
+        19.797
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        19.857
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0.42,
+        3.3
+       ],
+       "mat": "panel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        0.06,
+        2.134
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        0.06,
+        2.134
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        2.254,
+        4.329
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        2.254,
+        4.329
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        4.449,
+        6.523
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        4.449,
+        6.523
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        6.643,
+        8.718
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        6.643,
+        8.718
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        8.838,
+        10.912
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        8.838,
+        10.912
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        11.032,
+        13.106
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        11.032,
+        13.106
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        13.226,
+        15.301
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        13.226,
+        15.301
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        15.421,
+        17.495
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        15.421,
+        17.495
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        17.615,
+        19.69
+       ],
+       "y": [
+        0.42,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        17.615,
+        19.69
+       ],
+       "y": [
+        2.36,
+        3.25
+       ],
+       "d": 0.1,
+       "glass": "hallGlass",
+       "frame": "mullion",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        0,
+        19.75
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0.42,
+        3.3
+       ],
+       "mat": "panel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        24.697,
+        30.897
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        0,
+        3.5
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        24.547,
+        31.047
+       ],
+       "d": [
+        -0.1,
+        3.15
+       ],
+       "y": [
+        3.5,
+        3.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        26.297,
+        29.297
+       ],
+       "y": [
+        0,
+        2.45
+       ],
+       "d": 3.08,
+       "glass": "door",
+       "frame": "mullion",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        24.797,
+        30.797
+       ],
+       "d": [
+        3.04,
+        3.08
+       ],
+       "y": [
+        3.72,
+        4.47
+       ],
+       "mat": "sign05Market",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        24.797,
+        30.797
+       ],
+       "d": [
+        3.04,
+        3.08
+       ],
+       "y": [
+        3.72,
+        4.47
+       ],
+       "mat": "sign25Market",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        26.114,
+        31.914
+       ],
+       "d": [
+        0,
+        0.45
+       ],
+       "y": [
+        0,
+        3.35
+       ],
+       "mat": "brick",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        27.214,
+        30.814
+       ],
+       "y": [
+        0,
+        2.5
+       ],
+       "d": 0.5,
+       "glass": "door",
+       "frame": "white",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        26.714,
+        31.314
+       ],
+       "d": [
+        0,
+        1.6
+       ],
+       "y": [
+        2.75,
+        2.9
+       ],
+       "mat": "canopy",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        12.057,
+        20.057
+       ],
+       "d": [
+        0.12,
+        0.16
+       ],
+       "y": [
+        3.35,
+        4.35
+       ],
+       "mat": "sign25Shop",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        2,
+        4.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        2.1,
+        4.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 2.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 4.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5,
+        7.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5.1,
+        7.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 5.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 7.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        8,
+        10.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        8.1,
+        10.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 8.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 10.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        11,
+        13.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        11.1,
+        13.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 11.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 13.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        14,
+        16.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        14.1,
+        16.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 14.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 16.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        17,
+        19.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        17.1,
+        19.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 17.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 19.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        20,
+        22.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        20.1,
+        22.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 20.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 22.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        2,
+        4.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        2.1,
+        4.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 2.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 4.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        5,
+        7.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        5.1,
+        7.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 5.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 7.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        8,
+        10.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        8.1,
+        10.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 8.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 10.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        11,
+        13.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        11.1,
+        13.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 11.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 13.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        14,
+        16.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        14.1,
+        16.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 14.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 16.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        17,
+        19.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        17.1,
+        19.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 17.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 19.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        20,
+        22.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        20.1,
+        22.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 20.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 22.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        23,
+        25.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentWhite",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        23.1,
+        25.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 23.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 25.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        26,
+        28.8
+       ],
+       "d": [
+        0.4,
+        3.2
+       ],
+       "y": [
+        2.25,
+        2.4
+       ],
+       "mat": "tentBlue",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        26.1,
+        28.7
+       ],
+       "d": [
+        0.6,
+        1.4
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "stall",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 26.1,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 1,
+       "s": 28.7,
+       "d": 3.1,
+       "top": 2.25,
+       "r": 0.03,
+       "mat": "mullion",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        25.898
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.55,
+        2.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        25.898
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        74.45
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.55,
+        2.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        74.45
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 8,
+       "s": [
+        0,
+        9.787
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.55,
+        2.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 8,
+       "s": [
+        0,
+        9.787
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        18.891
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.55,
+        2.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        18.891
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0.6,
+        8.205
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.6,
+        2.9
+       ],
+       "mat": "mural",
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "2005 shows the 2010 state (dark curtain glazing, «ГОРОДСКОЙ РЫНОК» board, tent stalls); 2025 the re-clad hall with clerestory and supermarket sign."
+   },
+   "completed": {
+    "value": {
+     "earliest": 1989,
+     "latest": 1997
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ],
+    "note": "Two volumes under one OSM outline: a one-storey glazed market hall (eave ~4.6 m, hipped grey steel roof to ~9 m, deep eaves) on the west and a flat-roofed buff-brick arm (~3.3 m) wrapping east and south. Hall present in Jan 1998 (PastVu 1613571), not on the autobase views of 1984 and 1988–89; build year unknown (about 1989–1997)."
+   },
+   "presence": {
+    "value": "Two volumes under one OSM outline: a one-storey glazed market hall (eave ~4.6 m, hipped grey steel roof to ~9 m, deep eaves) on the west and a flat-roofed buff-brick arm (~3.3 m) wrapping east and south. Hall present in Jan 1998 (PastVu 1613571), not on the autobase views of 1984 and 1988–89; build year unknown (about 1989–1997).",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market hall review 2026-12-15 (PastVu 1982–2000, panoramas 2010–2025); estimated, not surveyed."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Doors are part of the era model."
+   }
+  },
+  "osm-way-144276426": {
+   "name": null,
+   "kind": "retail",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      2.6
+     ],
+     "plinth": 0.35,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "One-storey red-brick market pavilion row (OSM building:levels=1), present in Jan 1998 (PastVu 1613570/1613571). Not the bath: the bath is way 44104656. Eave about 3.2 m, arched white fascia about 4.6 m (estimated)."
+   },
+   "architecture": {
+    "value": {
+     "bayWidth": 3.1,
+     "floorHeight": 2.6,
+     "facadeColor": "#9a4a32",
+     "balconyEvery": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   },
+   "appearance": {
+    "value": {
+     "from": 2005,
+     "facadeColor": "#9a4a32",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 2.1,
+     "balconyDepth": 0.7,
+     "blankEdges": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "finish": "brick",
+      "color": "#8e4430"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   },
+   "civic": {
+    "value": {
+     "kind": "centre",
+     "from": 2005,
+     "glazedEdges": [],
+     "blankEdges": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "rows": [],
+     "faces": [],
+     "frameColor": "#2f2b29"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "market-row-1998-2025",
+     "note": "One-storey red-brick pavilion row; white arched fascia in the middle, sheet roofs at both ends.",
+     "palettes": {
+      "2005": {
+       "base": {
+        "finish": "brick",
+        "color": "#6c3027"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4a4c"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#333b3b"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#2f2b29"
+       },
+       "roof": {
+        "finish": "ribs",
+        "color": "#7b5e51"
+       },
+       "fascia": {
+        "finish": "paint",
+        "color": "#e8eaec"
+       },
+       "archInner": {
+        "finish": "paint",
+        "color": "#dcdfe2"
+       },
+       "sign05Home": {
+        "finish": "sign",
+        "color": "#b3262a",
+        "legend": [
+         [
+          "ТОВАРЫ ДЛЯ ДОМА И ДАЧИ"
+         ]
+        ],
+        "tile": 4.0,
+        "flipU": true
+       },
+       "sign05Swim": {
+        "finish": "sign",
+        "color": "#e7b928",
+        "legend": [
+         [
+          "КУПАЛЬНИКИ"
+         ]
+        ],
+        "tile": 3.6,
+        "flipU": true,
+        "ink": "#1d1d1d"
+       },
+       "sign05Linen": {
+        "finish": "sign",
+        "color": "#e7b928",
+        "legend": [
+         [
+          "ЖЕНСКОЕ БЕЛЬЁ"
+         ]
+        ],
+        "tile": 3.6,
+        "flipU": true,
+        "ink": "#1d1d1d"
+       }
+      },
+      "2025": {
+       "base": {
+        "finish": "brick",
+        "color": "#6c3027"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4a4c"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#333b3b"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#2f2b29"
+       },
+       "roof": {
+        "finish": "ribs",
+        "color": "#7c5c54"
+       },
+       "fascia": {
+        "finish": "paint",
+        "color": "#e8eaec"
+       },
+       "archInner": {
+        "finish": "paint",
+        "color": "#dcdfe2"
+       },
+       "sign05Home": {
+        "finish": "sign",
+        "color": "#b3262a",
+        "legend": [
+         [
+          "ТОВАРЫ ДЛЯ ДОМА И ДАЧИ"
+         ]
+        ],
+        "tile": 4.0,
+        "flipU": true
+       },
+       "sign05Swim": {
+        "finish": "sign",
+        "color": "#e7b928",
+        "legend": [
+         [
+          "КУПАЛЬНИКИ"
+         ]
+        ],
+        "tile": 3.6,
+        "flipU": true,
+        "ink": "#1d1d1d"
+       },
+       "sign05Linen": {
+        "finish": "sign",
+        "color": "#e7b928",
+        "legend": [
+         [
+          "ЖЕНСКОЕ БЕЛЬЁ"
+         ]
+        ],
+        "tile": 3.6,
+        "flipU": true,
+        "ink": "#1d1d1d"
+       },
+       "sign25Home": {
+        "finish": "sign",
+        "color": "#b3262a",
+        "legend": [
+         [
+          "ХОЗТОВАРЫ"
+         ]
+        ],
+        "tile": 4.0,
+        "flipU": true
+       },
+       "sign25Flowers": {
+        "finish": "sign",
+        "color": "#ba7449",
+        "legend": [
+         [
+          "ЦВЕТЫ"
+         ]
+        ],
+        "tile": 3.2,
+        "flipU": true,
+        "ink": "#c4262e",
+        "plain": true
+       },
+       "flowerbox": {
+        "finish": "paint",
+        "color": "#5b4636"
+       },
+       "flowers": {
+        "finish": "paint",
+        "color": "#b8495c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        37.436
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        0,
+        0.6
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        0.51,
+        2.61
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        3.63,
+        5.73
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        6.749,
+        8.849
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        10.119,
+        11.719
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        9.819,
+        12.019
+       ],
+       "d": [
+        0,
+        0.9
+       ],
+       "y": [
+        2.45,
+        2.55
+       ],
+       "mat": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        12.989,
+        15.089
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        16.108,
+        18.208
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        19.228,
+        21.328
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        22.348,
+        24.448
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        25.717,
+        27.317
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        25.417,
+        27.617
+       ],
+       "d": [
+        0,
+        0.9
+       ],
+       "y": [
+        2.45,
+        2.55
+       ],
+       "mat": "frame"
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        28.587,
+        30.687
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        31.707,
+        33.807
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        34.826,
+        36.926
+       ],
+       "y": [
+        0.65,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "hip",
+       "edge": 4,
+       "s": [
+        0,
+        12.0
+       ],
+       "d": [
+        -6.742,
+        0
+       ],
+       "y": 3.2,
+       "rise": 1.3,
+       "overhang": 0.45,
+       "mat": "roof"
+      },
+      {
+       "kind": "hip",
+       "edge": 4,
+       "s": [
+        25.036,
+        37.436
+       ],
+       "d": [
+        -6.742,
+        0
+       ],
+       "y": 3.2,
+       "rise": 1.3,
+       "overhang": 0.45,
+       "mat": "roof"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        12.0,
+        25.036
+       ],
+       "d": [
+        0,
+        0.22
+       ],
+       "y": [
+        2.65,
+        3.55
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         12.15,
+         3.55
+        ],
+        [
+         12.363,
+         3.813
+        ],
+        [
+         12.61,
+         4.044
+        ],
+        [
+         12.886,
+         4.239
+        ],
+        [
+         13.186,
+         4.395
+        ],
+        [
+         13.504,
+         4.508
+        ],
+        [
+         13.835,
+         4.577
+        ],
+        [
+         14.173,
+         4.6
+        ],
+        [
+         14.51,
+         4.577
+        ],
+        [
+         14.841,
+         4.508
+        ],
+        [
+         15.159,
+         4.395
+        ],
+        [
+         15.46,
+         4.239
+        ],
+        [
+         15.736,
+         4.044
+        ],
+        [
+         15.982,
+         3.813
+        ],
+        [
+         16.195,
+         3.55
+        ]
+       ],
+       "d": [
+        0,
+        0.22
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         12.45,
+         2.85
+        ],
+        [
+         12.609,
+         3.107
+        ],
+        [
+         12.807,
+         3.337
+        ],
+        [
+         13.038,
+         3.533
+        ],
+        [
+         13.296,
+         3.691
+        ],
+        [
+         13.576,
+         3.806
+        ],
+        [
+         13.871,
+         3.876
+        ],
+        [
+         14.173,
+         3.9
+        ],
+        [
+         14.475,
+         3.876
+        ],
+        [
+         14.769,
+         3.806
+        ],
+        [
+         15.049,
+         3.691
+        ],
+        [
+         15.308,
+         3.533
+        ],
+        [
+         15.538,
+         3.337
+        ],
+        [
+         15.736,
+         3.107
+        ],
+        [
+         15.895,
+         2.85
+        ]
+       ],
+       "d": [
+        0.22,
+        0.25
+       ],
+       "mat": "archInner"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         16.495,
+         3.55
+        ],
+        [
+         16.708,
+         3.813
+        ],
+        [
+         16.955,
+         4.044
+        ],
+        [
+         17.231,
+         4.239
+        ],
+        [
+         17.531,
+         4.395
+        ],
+        [
+         17.85,
+         4.508
+        ],
+        [
+         18.181,
+         4.577
+        ],
+        [
+         18.518,
+         4.6
+        ],
+        [
+         18.855,
+         4.577
+        ],
+        [
+         19.186,
+         4.508
+        ],
+        [
+         19.505,
+         4.395
+        ],
+        [
+         19.805,
+         4.239
+        ],
+        [
+         20.081,
+         4.044
+        ],
+        [
+         20.328,
+         3.813
+        ],
+        [
+         20.541,
+         3.55
+        ]
+       ],
+       "d": [
+        0,
+        0.22
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         16.795,
+         2.85
+        ],
+        [
+         16.955,
+         3.107
+        ],
+        [
+         17.152,
+         3.337
+        ],
+        [
+         17.383,
+         3.533
+        ],
+        [
+         17.642,
+         3.691
+        ],
+        [
+         17.922,
+         3.806
+        ],
+        [
+         18.216,
+         3.876
+        ],
+        [
+         18.518,
+         3.9
+        ],
+        [
+         18.82,
+         3.876
+        ],
+        [
+         19.114,
+         3.806
+        ],
+        [
+         19.394,
+         3.691
+        ],
+        [
+         19.653,
+         3.533
+        ],
+        [
+         19.884,
+         3.337
+        ],
+        [
+         20.081,
+         3.107
+        ],
+        [
+         20.241,
+         2.85
+        ]
+       ],
+       "d": [
+        0.22,
+        0.25
+       ],
+       "mat": "archInner"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         20.841,
+         3.55
+        ],
+        [
+         21.054,
+         3.813
+        ],
+        [
+         21.301,
+         4.044
+        ],
+        [
+         21.577,
+         4.239
+        ],
+        [
+         21.877,
+         4.395
+        ],
+        [
+         22.195,
+         4.508
+        ],
+        [
+         22.526,
+         4.577
+        ],
+        [
+         22.863,
+         4.6
+        ],
+        [
+         23.201,
+         4.577
+        ],
+        [
+         23.532,
+         4.508
+        ],
+        [
+         23.85,
+         4.395
+        ],
+        [
+         24.15,
+         4.239
+        ],
+        [
+         24.426,
+         4.044
+        ],
+        [
+         24.673,
+         3.813
+        ],
+        [
+         24.886,
+         3.55
+        ]
+       ],
+       "d": [
+        0,
+        0.22
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         21.141,
+         2.85
+        ],
+        [
+         21.3,
+         3.107
+        ],
+        [
+         21.498,
+         3.337
+        ],
+        [
+         21.729,
+         3.533
+        ],
+        [
+         21.987,
+         3.691
+        ],
+        [
+         22.267,
+         3.806
+        ],
+        [
+         22.562,
+         3.876
+        ],
+        [
+         22.863,
+         3.9
+        ],
+        [
+         23.165,
+         3.876
+        ],
+        [
+         23.46,
+         3.806
+        ],
+        [
+         23.74,
+         3.691
+        ],
+        [
+         23.998,
+         3.533
+        ],
+        [
+         24.229,
+         3.337
+        ],
+        [
+         24.427,
+         3.107
+        ],
+        [
+         24.586,
+         2.85
+        ]
+       ],
+       "d": [
+        0.22,
+        0.25
+       ],
+       "mat": "archInner"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        12.0,
+        25.036
+       ],
+       "d": [
+        -6.742,
+        -6.542
+       ],
+       "y": [
+        3.2,
+        3.55
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        20.863,
+        24.863
+       ],
+       "d": [
+        0.26,
+        0.3
+       ],
+       "y": [
+        3.75,
+        4.25
+       ],
+       "mat": "sign05Home",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        26.636,
+        30.236
+       ],
+       "d": [
+        0.46,
+        0.5
+       ],
+       "y": [
+        3.45,
+        3.9
+       ],
+       "mat": "sign05Swim",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        31.136,
+        34.736
+       ],
+       "d": [
+        0.46,
+        0.5
+       ],
+       "y": [
+        3.45,
+        3.9
+       ],
+       "mat": "sign05Linen",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        20.863,
+        24.863
+       ],
+       "d": [
+        0.26,
+        0.3
+       ],
+       "y": [
+        3.75,
+        4.25
+       ],
+       "mat": "sign25Home",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        4.4,
+        7.6
+       ],
+       "d": [
+        0.08,
+        0.12
+       ],
+       "y": [
+        2.72,
+        3.12
+       ],
+       "mat": "sign25Flowers",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        1.2,
+        4.6
+       ],
+       "d": [
+        0,
+        0.35
+       ],
+       "y": [
+        0.62,
+        0.85
+       ],
+       "mat": "flowerbox",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        1.3,
+        4.5
+       ],
+       "d": [
+        0.05,
+        0.3
+       ],
+       "y": [
+        0.85,
+        1.05
+       ],
+       "mat": "flowers",
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Signs follow the 2010 panorama (2005) and the 2025 «ЦВЕТЫ» kiosk end."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000",
+     "market-panoramas-2010-2025"
+    ],
+    "note": "Shop doors are part of the era model."
+   },
+   "presence": {
+    "value": "One-storey red-brick market pavilion row (OSM building:levels=1), present in Jan 1998 (PastVu 1613570/1613571). Not the bath: the bath is way 44104656. Eave about 3.2 m, arched white fascia about 4.6 m (estimated).",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-market-1984-2000"
+    ],
+    "note": "Market pavilion row review 2026-12-15; replaces the earlier bath interpretation of this outline."
+   }
+  }
+ },
+ "spaces": [
+  {
+   "id": "autobase-yard-2005",
+   "name": "Двор автобазы",
+   "style": "asphalt",
+   "lift": 0.03,
+   "from": 2005,
+   "to": 2005,
+   "points": [
+    [
+     418.5,
+     967.5
+    ],
+    [
+     455.5,
+     1011.5
+    ],
+    [
+     493.5,
+     986.5
+    ],
+    [
+     448.9,
+     920.6
+    ],
+    [
+     414.5,
+     944.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-market-1984-2000"
+   ],
+   "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+  },
+  {
+   "id": "market-plaza-2005",
+   "name": "Площадка у рынка",
+   "style": "asphalt",
+   "lift": 0.04,
+   "from": 2005,
+   "to": 2005,
+   "points": [
+    [
+     315.1,
+     834.9
+    ],
+    [
+     324.9,
+     828.9
+    ],
+    [
+     334.0,
+     823.5
+    ],
+    [
+     341.0,
+     829.0
+    ],
+    [
+     356.6,
+     841.0
+    ],
+    [
+     345.5,
+     855.0
+    ],
+    [
+     341.0,
+     859.6
+    ],
+    [
+     329.5,
+     859.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Asphalt forecourt with kiosks, 2010 panorama."
+  },
+  {
+   "id": "market-plaza-2025",
+   "name": "Площадь у рынка",
+   "style": "grey-pavers",
+   "lift": 0.06,
+   "from": 2025,
+   "to": 2025,
+   "points": [
+    [
+     315.1,
+     834.9
+    ],
+    [
+     324.9,
+     828.9
+    ],
+    [
+     334.0,
+     823.5
+    ],
+    [
+     341.0,
+     829.0
+    ],
+    [
+     356.6,
+     841.0
+    ],
+    [
+     345.5,
+     855.0
+    ],
+    [
+     341.0,
+     859.6
+    ],
+    [
+     329.5,
+     859.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Grey concrete pavers by the bus stop, 2025 panorama."
+  },
+  {
+   "id": "market-north-yard-2005",
+   "name": "Двор рынка",
+   "style": "asphalt",
+   "lift": 0.035,
+   "from": 2005,
+   "to": 2005,
+   "points": [
+    [
+     390.0,
+     921.0
+    ],
+    [
+     384.0,
+     908.0
+    ],
+    [
+     414.0,
+     913.5
+    ],
+    [
+     413.0,
+     919.5
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Asphalt north of the hall before the Kvant car park."
+  }
+ ],
+ "parkingAreas": [
+  {
+   "id": "parking-osm-way-1123917267",
+   "name": "Парковка у рынка и «Кванта»",
+   "style": "asphalt",
+   "from": 2025,
+   "to": 2025,
+   "lift": 0.035,
+   "points": [
+    [
+     390.0,
+     921.0
+    ],
+    [
+     384.0,
+     908.0
+    ],
+    [
+     439.0,
+     915.0
+    ],
+    [
+     442.0,
+     920.0
+    ],
+    [
+     423.0,
+     933.0
+    ],
+    [
+     396.0,
+     930.0
+    ]
+   ],
+   "kerbs": [],
+   "rows": [
+    {
+     "start": [
+      398.0,
+      926.0
+     ],
+     "end": [
+      422.0,
+      929.5
+     ],
+     "inset": 0,
+     "count": 9
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025",
+    "osm-versions-2025"
+   ],
+   "note": "OSM parking 1123917267 with granite ball bollards on its edge (2025 panorama)."
+  },
+  {
+   "id": "parking-osm-way-1123304537",
+   "name": "Стоянка за рынком",
+   "style": "asphalt",
+   "from": 2005,
+   "to": 2025,
+   "lift": 0.035,
+   "points": [
+    [
+     383.0,
+     864.0
+    ],
+    [
+     363.0,
+     835.0
+    ],
+    [
+     383.0,
+     821.0
+    ],
+    [
+     401.0,
+     844.0
+    ],
+    [
+     391.0,
+     851.0
+    ],
+    [
+     389.0,
+     861.0
+    ]
+   ],
+   "kerbs": [],
+   "rows": [
+    {
+     "start": [
+      383.0,
+      821.0
+     ],
+     "end": [
+      401.0,
+      844.0
+     ],
+     "inset": 2.6,
+     "count": 10
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025",
+    "osm-versions-2025"
+   ],
+   "note": "OSM parking 1123304537; 2005 continuity inferred."
+  }
+ ],
+ "hedges": [
+  {
+   "id": "market-lawn-hedge-2005-0",
+   "kind": "hedge",
+   "points": [
+    [
+     345.36,
+     861.12
+    ],
+    [
+     368.05,
+     894.06
+    ]
+   ],
+   "width": 1.2,
+   "height": 1.5,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Two clipped hedge rows parallel to the prospekt, 2010 panorama."
+  },
+  {
+   "id": "market-lawn-hedge-2005-1",
+   "kind": "hedge",
+   "points": [
+    [
+     348.08,
+     859.25
+    ],
+    [
+     370.77,
+     892.19
+    ]
+   ],
+   "width": 1.2,
+   "height": 1.5,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Two clipped hedge rows parallel to the prospekt, 2010 panorama."
+  }
+ ],
+ "trees": [
+  {
+   "id": "market-lawn-oak",
+   "position": [
+    366.0,
+    887.0
+   ],
+   "height": 14,
+   "species": "broadleaf",
+   "crownRadius": 5.0,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Large broadleaf tree on the lawn before the row (2010, 2025 panoramas)."
+  },
+  {
+   "id": "market-south-tree-0",
+   "position": [
+    368.0,
+    828.5
+   ],
+   "height": 13,
+   "species": "broadleaf",
+   "crownRadius": 4.2,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Broadleaf crowns around the south car park (Esri imagery)."
+  },
+  {
+   "id": "market-south-tree-1",
+   "position": [
+    376.5,
+    823.0
+   ],
+   "height": 13,
+   "species": "broadleaf",
+   "crownRadius": 4.2,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Broadleaf crowns around the south car park (Esri imagery)."
+  },
+  {
+   "id": "market-south-tree-2",
+   "position": [
+    395.0,
+    836.5
+   ],
+   "height": 13,
+   "species": "broadleaf",
+   "crownRadius": 4.2,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Broadleaf crowns around the south car park (Esri imagery)."
+  },
+  {
+   "id": "market-south-tree-3",
+   "position": [
+    404.5,
+    849.0
+   ],
+   "height": 13,
+   "species": "broadleaf",
+   "crownRadius": 4.2,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Broadleaf crowns around the south car park (Esri imagery)."
+  },
+  {
+   "id": "market-south-tree-4",
+   "position": [
+    360.5,
+    831.0
+   ],
+   "height": 13,
+   "species": "broadleaf",
+   "crownRadius": 4.2,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Broadleaf crowns around the south car park (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-0",
+   "position": [
+    428.0,
+    862.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-1",
+   "position": [
+    437.0,
+    869.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-2",
+   "position": [
+    446.0,
+    877.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-3",
+   "position": [
+    433.0,
+    852.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-4",
+   "position": [
+    443.0,
+    860.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-5",
+   "position": [
+    454.0,
+    868.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-6",
+   "position": [
+    425.0,
+    872.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-east-tree-7",
+   "position": [
+    438.0,
+    846.0
+   ],
+   "height": 15,
+   "species": "broadleaf",
+   "crownRadius": 4.5,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Dense trees east of the service road (Esri imagery)."
+  },
+  {
+   "id": "market-columnar-tree-0",
+   "position": [
+    328.01,
+    851.92
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-2",
+   "position": [
+    335.81,
+    863.65
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-3",
+   "position": [
+    339.88,
+    869.59
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-4",
+   "position": [
+    343.94,
+    875.53
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-5",
+   "position": [
+    348.01,
+    881.47
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-6",
+   "position": [
+    352.08,
+    887.42
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-7",
+   "position": [
+    356.14,
+    893.36
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-columnar-tree-8",
+   "position": [
+    360.21,
+    899.3
+   ],
+   "height": 8.5,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Young columnar trees along the east sidewalk (absent 2015, young 2021, 2025 panoramas)."
+  },
+  {
+   "id": "market-bench-tree",
+   "position": [
+    337.0,
+    846.5
+   ],
+   "height": 7,
+   "species": "broadleaf",
+   "crownRadius": 1.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Tree inside the round bench."
+  }
+ ],
+ "fences": [
+  {
+   "id": "autobase-concrete-2005",
+   "points": [
+    [
+     417.0,
+     969.0
+    ],
+    [
+     455.5,
+     1013.5
+    ],
+    [
+     495.5,
+     987.0
+    ],
+    [
+     449.2,
+     918.3
+    ],
+    [
+     412.5,
+     943.0
+    ],
+    [
+     417.0,
+     962.0
+    ]
+   ],
+   "style": "concrete",
+   "height": 2.0,
+   "color": "#a8a59b",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-market-1984-2000"
+   ],
+   "note": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted."
+  },
+  {
+   "id": "market-lawn-railing-2005",
+   "points": [
+    [
+     343.47,
+     861.2
+    ],
+    [
+     367.87,
+     896.61
+    ]
+   ],
+   "style": "picket",
+   "height": 0.7,
+   "color": "#5f786b",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Low grey-green railing along the lawn, 2010 panorama; gone by 2025."
+  },
+  {
+   "id": "market-kiosk-wall-2025",
+   "points": [
+    [
+     341.5,
+     836.0
+    ],
+    [
+     351.0,
+     840.6
+    ]
+   ],
+   "style": "concrete",
+   "height": 1.2,
+   "color": "#8f4636",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Graffitied low red-brick wall behind the kiosks (2025 panorama)."
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "market-round-bench",
+   "kind": "round-bench",
+   "position": [
+    337.0,
+    846.5
+   ],
+   "yaw": 0,
+   "width": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "Round wooden bench around a tree (2025 panorama; position estimated)."
+  }
+ ],
+ "objects": [
+  {
+   "id": "market-info-stand",
+   "kind": "sign-board",
+   "position": [
+    339.5,
+    855.2
+   ],
+   "yaw": 0.6,
+   "width": 1.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025"
+   ],
+   "note": "«ИНФОРМАЦИЯ район Троицк» stand (2025 panorama)."
+  }
+ ],
+ "busStops": [
+  {
+   "id": "bus-stop-538159077",
+   "name": "Детская художественная школа",
+   "position": [
+    330.1,
+    858.6
+   ],
+   "platformPoint": [
+    327.45,
+    860.4
+   ],
+   "yaw": -0.97,
+   "width": 4.6,
+   "depth": 1.7,
+   "height": 2.5,
+   "platformWidth": 8,
+   "platformDepth": 4.4,
+   "platformOffset": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "market-panoramas-2010-2025",
+    "osm-versions-2025"
+   ],
+   "note": "OSM platform 538159077 (shelter=yes); glass shelter seen in the 2025 panorama. In 2010 only a pole sign is visible."
+  }
+ ],
+ "eraEdits": [
+  {
+   "collection": "roads",
+   "id": "osm-way-521736544",
+   "action": "periodPoints",
+   "years": [
+    2005
+   ],
+   "points": [
+    [
+     401.2,
+     979.3
+    ],
+    [
+     412.0,
+     970.4
+    ],
+    [
+     417.0,
+     969.0
+    ]
+   ],
+   "evidence": [
+    "pastvu-market-1984-2000"
+   ],
+   "note": "Before Kvant (2007) only the stub from the prospekt to the autobase gate is drawn."
+  }
+ ]
+}

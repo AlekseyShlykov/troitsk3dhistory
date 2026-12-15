@@ -1,0 +1,87 @@
+{
+  "buildings": {
+    "reference-pavilion-12a": {
+      "footprint": [
+        [
+          -20.98,
+          126.63
+        ],
+        [
+          -26.98,
+          125.38
+        ],
+        [
+          -25.02,
+          115.96
+        ],
+        [
+          -19.02,
+          117.22
+        ]
+      ],
+      "presence": {
+        "value": "Only 2025 rendered. Documented by 2013 photographs; presence in 1985/2005 remains unresolved. No construction year inferred from company registration.",
+        "confidence": "unknown",
+        "evidence": [
+          "commons-svetlov-2013",
+          "local-observation-2026",
+          "owner-review-2026-12-15"
+        ],
+        "note": "2026-12-15: the map owner reported the pavilion slightly too far north for 2005 and 2025. The same 6.1 × 9.6 m outline was moved about 7 m south and 5 m west, triangulated from Yandex panoramas 2010/2025 (west of house 12) and the Esri aerial. Position is still approximate (±2 m)."
+      }
+    }
+  },
+  "paths": [
+    {
+      "id": "owner-forest-link-west",
+      "name": "Лесная тропа",
+      "kind": "path",
+      "width": 1.2,
+      "surface": "ground",
+      "points": [
+        [
+          -345.6,
+          468.74
+        ],
+        [
+          -331,
+          473.5
+        ],
+        [
+          -312,
+          472.8
+        ],
+        [
+          -291.21,
+          465.45
+        ]
+      ],
+      "periods": [
+        {
+          "year": 1985,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-review-2026-12-15"
+          ],
+          "note": "Owner rule 2026-12-15: forest paths must lead somewhere. OSM paths 363627218 and 553210874 both stop in the same pine wood 55 m apart; a joining forest track is inferred, not mapped."
+        },
+        {
+          "year": 2005,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-review-2026-12-15"
+          ],
+          "note": "Owner rule 2026-12-15: forest paths must lead somewhere. OSM paths 363627218 and 553210874 both stop in the same pine wood 55 m apart; a joining forest track is inferred, not mapped."
+        },
+        {
+          "year": 2025,
+          "confidence": "inferred",
+          "evidence": [
+            "owner-review-2026-12-15"
+          ],
+          "note": "Owner rule 2026-12-15: forest paths must lead somewhere. OSM paths 363627218 and 553210874 both stop in the same pine wood 55 m apart; a joining forest track is inferred, not mapped."
+        }
+      ]
+    }
+  ]
+}

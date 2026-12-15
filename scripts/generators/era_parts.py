@@ -1,0 +1,130 @@
+"""Shared helpers for per-address era generators (market, schools).
+
+Parts use the era-model frame of src/buildings/era-model.ts: `s` runs along
+footprint edge i from vertex i, `d` is the outward distance from that wall.
+"""
+import math
+
+
+def r3(v):
+    return [round(x, 3) for x in v]
+
+
+def attr(value, evidence, note=None, confidence='inferred'):
+    a = {'value': value, 'confidence': confidence, 'evidence': list(evidence)}
+    if note:
+        a['note'] = note
+    return a
+
+
+def signed_area(fp):
+    return sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(fp, fp[1:]+fp[:1]))/2
+
+
+class Frame:
+    """Edge frames of one footprint, matching outwardNormal() at runtime."""
+
+    def __init__(self, fp):
+        self.fp = fp
+        self.ccw = signed_area(fp) > 0
+
+    def length(self, e):
+        a, b = self.fp[e], self.fp[(e+1) % len(self.fp)]
+        return math.dist(a, b)
+
+    def axes(self, e):
+        a, b = self.fp[e], self.fp[(e+1) % len(self.fp)]
+        n = math.dist(a, b)
+        ux, uz = (b[0]-a[0])/n, (b[1]-a[1])/n
+        # Counter-clockwise rings (x east, z north) have their exterior on the right.
+        nx, nz = (uz, -ux) if self.ccw else (-uz, ux)
+        return a, (ux, uz), (nx, nz)
+
+    def at(self, e, s, d):
+        a, (ux, uz), (nx, nz) = self.axes(e)
+        return [round(a[0]+ux*s+nx*d, 2), round(a[1]+uz*s+nz*d, 2)]
+
+    def local(self, e, p):
+        """(s, d) of a world point in edge e's frame."""
+        a, (ux, uz), (nx, nz) = self.axes(e)
+        dx, dz = p[0]-a[0], p[1]-a[1]
+        return dx*ux+dz*uz, dx*nx+dz*nz
+
+
+def box(edge, s, d, y, mat, eras=None, **k):
+    p = {'kind': 'box', 'edge': edge, 's': r3(s), 'd': r3(d), 'y': r3(y), 'mat': mat, **k}
+    if eras:
+        p['eras'] = list(eras)
+    return p
+
+
+def pane(edge, s, y, divisions=2, d=.1, glass='glass', frame='frame', eras=None):
+    p = {'kind': 'pane', 'edge': edge, 's': r3(s), 'y': r3(y), 'd': d, 'glass': glass, 'frame': frame, 'divisions': divisions}
+    if eras:
+        p['eras'] = list(eras)
+    return p
+
+
+def column(edge, s, d, top, r, mat, eras=None):
+    p = {'kind': 'column', 'edge': edge, 's': round(s, 3), 'd': round(d, 3), 'top': round(top, 3), 'r': r, 'mat': mat}
+    if eras:
+        p['eras'] = list(eras)
+    return p
+
+
+def sign(edge, c, width, y0, key, eras=None, d=.06):
+    """8:1 legend board; `tile` of the palette entry must equal `width`."""
+    return box(edge, [c-width/2, c+width/2], [d-.04, d], [y0, y0+width/8], key, eras)
+
+
+def legend(color, text, width, ink=None, plain=False):
+    f = {'finish': 'sign', 'color': color, 'legend': [[text]], 'tile': width, 'flipU': True}
+    if ink:
+        f['ink'] = ink
+    if plain:
+        f['plain'] = True
+    return f
+
+
+def segment_outline(c, half, spring, rise, n=14):
+    """Segmental arch outline in the facade (s, y) plane."""
+    R = (rise*rise+half*half)/(2*rise)
+    cy = spring+rise-R
+    phi = math.asin(half/R)
+    return [[round(c+R*math.sin(-phi+2*phi*k/n), 3), round(cy+R*math.cos(-phi+2*phi*k/n), 3)] for k in range(n+1)]
+
+
+def rect(c, u, hu, hv):
+    """Rectangle centred at c with half sizes hu along unit u and hv across."""
+    v = (u[1], -u[0])
+    return [[round(c[0]+sx*u[0]*hu+sy*v[0]*hv, 2), round(c[1]+sx*u[1]*hu+sy*v[1]*hv, 2)] for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def unit(a, b):
+    n = math.dist(a, b)
+    return ((b[0]-a[0])/n, (b[1]-a[1])/n)
+
+
+def reference_building(id, address, footprint, kind, floors, height, observed, note, evidence, extra):
+    """A structure absent from OSM, reconstructed from photographs."""
+    return {'id': id, 'osmId': 0, 'address': address, 'footprint': footprint, 'kind': kind,
+            'floors': attr(floors, evidence), 'height': attr(height, evidence, note),
+            'completed': attr(None, [], confidence='unknown'), 'started': attr(None, [], confidence='unknown'),
+            'demolished': attr(None, [], confidence='unknown'), 'series': attr(None, [], confidence='unknown'),
+            'facade': attr('brick' if kind not in ('kiosk', 'garage') else 'utility', evidence),
+            'presence': attr(note, evidence, confidence='unknown'), 'states': [], 'tags': {}, 'background': False,
+            'observedPeriods': list(observed),
+            'presencePeriods': [{'year': y, 'confidence': 'inferred', 'evidence': list(evidence), 'note': note} for y in observed if y < 2025],
+            **extra}
+
+
+def line_points(a, b, step):
+    n = max(1, round(math.dist(a, b)/step))
+    return [[round(a[0]+(b[0]-a[0])*k/n, 2), round(a[1]+(b[1]-a[1])*k/n, 2)] for k in range(n+1)]
+
+
+def parking_rows(points, edge=0, inset=2.5, slot=2.6):
+    """One row of bays along an edge of a parking polygon."""
+    a, b = points[edge], points[(edge+1) % len(points)]
+    n = max(1, int(math.dist(a, b)/slot)-1)
+    return [{'start': a, 'end': b, 'inset': inset, 'count': n}]

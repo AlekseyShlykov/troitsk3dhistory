@@ -21,9 +21,10 @@ installElevation(dem);
 
 describe('observed roads, sidewalks and raised edges',()=>{
  it('keeps shelter fronts open, backs solid and platforms grounded in the observed era',()=>{
-  expect(stopsAt(data,2005)).toEqual([]);expect(stopsAt(data,1985)).toEqual([]);expect(stopsAt(data,2025)).toHaveLength(5);
+  expect(stopsAt(data,2005)).toEqual([]);expect(stopsAt(data,1985)).toEqual([]);expect(stopsAt(data,2025)).toHaveLength(6);// +«Детская художественная школа» (market review 2026-12-15)
   for(const stop of stopsAt(data,2025)){
    const collision=new CollisionWorld(),fake={add:()=>{}} as unknown as Batches;
+   collision.bounds=data.meta.bounds;// the default ±500 m box excludes the northern stops
    busShelter(stop,fake,{},collision);
    const front=stopPoint(stop,0,.25),back=stopPoint(stop,0,-stop.depth/2),platform=stopPlatform(stop);
    expect(collision.isFree(front)).toBe(true);expect(collision.isFree(back)).toBe(false);
@@ -83,7 +84,8 @@ describe('observed roads, sidewalks and raised edges',()=>{
   const h14=data.buildings.find(b=>b.id==='osm-way-44104608')!;expect(h14.entrances!.value.every(e=>e.normal[0]<-.9)).toBe(true);
   expect(modern.some(r=>isPedestrian(r)&&crossSection(r).lift>=.14)).toBe(true);
   expect(isUnpaved({...modern[0],kind:'footway',surface:'dirt'})).toBe(true);
-  for(const p of data.environment!.objects){expect(p.from).toBe(2025);expect(p.to).toBe(2025);expect(p.evidence!.length).toBeGreaterThan(0);}
+  // Only the 1985 grove benches of School 1 are dated earlier, by 1985 photographs.
+  for(const p of data.environment!.objects){if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
  });
 });
 
@@ -108,7 +110,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:14522,2005:13358,2025:10607}); // Woodland at Центральная 28 and reviewed gardens on Солнечная.
+  expect(counts).toEqual({1985:14526,2005:13404,2025:10668}); // Woodland at Центральная 28 and reviewed gardens on Солнечная.
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

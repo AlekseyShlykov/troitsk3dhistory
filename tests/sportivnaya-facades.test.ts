@@ -31,7 +31,7 @@ describe('Sportivnaya facade review',()=>{
    expect(stageAt(get(`history-sportivnaya-${number}-1-515`),year)).toBe(year===2025?'absent':'complete');
   }
   expect(get('osm-way-520811701').completed.value).toBeNull();
-  expect([1985,2005,2025].map(year=>data.buildings.filter(b=>stageAt(b,year as 1985|2005|2025)!=='absent').length)).toEqual([68,231,266]);
+  expect([1985,2005,2025].map(year=>data.buildings.filter(b=>stageAt(b,year as 1985|2005|2025)!=='absent').length)).toEqual([71,241,270]);
  });
  it('preserves licensed panel geometry bindings and independently sourced entrance coordinates',()=>{
   for(const id of ['osm-way-44104661','osm-way-44104674'] as const){

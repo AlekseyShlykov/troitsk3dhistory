@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest';
+import {designed} from './helpers/connectors';
 import raw from '../public/data/world.json';
 import audit from '../data/processed/historical/access-audit.json';
 import {roadsAt} from '../src/timeline/environment';
@@ -24,7 +25,7 @@ describe('historical courtyard access with explicit uncertainty',()=>{
     expect(p.accessFor).toBe(b.id);expect(p.confidence).toBe('inferred');
     expect(p.evidence).toContain('owner-historical-access-2026');
     const modern=roadsAt(data,2025).find(r=>r.id===row.id)!;
-    expect(r.points.slice(0,modern.points.length)).toEqual(modern.points);
+    const base=designed(modern,2025);expect(designed(r,year).slice(0,base.length)).toEqual(base);
    }
   }
   for(const id of ['44104622','44104623']){
@@ -46,7 +47,7 @@ describe('historical courtyard access with explicit uncertainty',()=>{
  });
  it('restores the missing 2005 courtyard/sidewalk and resolves each era surface independently',()=>{
   const modern=roadsAt(data,2025);
-  expect(modern.filter(r=>!r.id.startsWith('era-review-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-'))).toHaveLength(631); // 396 + 181 Pushkovykh + 54 Kaluzhskoe-strip routes
+  expect(modern.filter(r=>!r.id.startsWith('era-review-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-'))).toHaveLength(635); // 396 + 181 Pushkovykh + 54 Kaluzhskoe-strip routes + 4 owner-review 2026-12-15 walks (forest link, School 3 alley and passage, School 5 approach)
   expect(modern.filter(r=>r.id.startsWith('era-review-'))).toHaveLength(2);
   for(const year of [1985,2005] as const){
    const routes=roadsAt(data,year);

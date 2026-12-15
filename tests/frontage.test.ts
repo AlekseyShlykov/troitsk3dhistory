@@ -21,7 +21,12 @@ describe('modern frontage and fences',()=>{
   expect(c.move([10,-3],[0,6])[1]).toBeCloseTo(3,3);expect(c.move([4,-3],[0,6])[1]).toBeLessThan(0);expect(c.move([16,-3],[0,6])[1]).toBeLessThan(0);
  });
  it('limits new campus fences, sports and researched frontage to modern evidence',()=>{
-  for(const y of [1985,2005] as const){expect(fencesAt(data,y).filter(f=>f.style!=='po2'&&!f.id.startsWith('school-fence-'))).toHaveLength(0);/* PO-2 institute fences: owner statement 2026-12-09 */expect(sportsAt(data,y)).toHaveLength(1);expect(sportsAt(data,y)[0].historic).toBe(true);}
+  // Earlier fences other than PO-2 (owner statement 2026-12-09) come only from the dated
+  // school/market reviews of 2026-12-15, each carrying its photo evidence.
+  const reviewed=['pastvu-school1-1965-2000','pastvu-school3-1977-1999','school5-panoramas-2010-2025','pastvu-market-1984-2000','market-panoramas-2010-2025'];
+  for(const y of [1985,2005] as const)for(const f of fencesAt(data,y).filter(f=>f.style!=='po2'&&!f.id.startsWith('school-fence-')))expect(f.evidence.some(e=>reviewed.includes(e)),f.id).toBe(true);
+  expect(sportsAt(data,1985).map(s=>[s.id,s.historic])).toEqual([['school3-field-1985',true]]);
+  expect(sportsAt(data,2005).map(s=>s.id).sort()).toEqual(['school5-gravel-field-2005','sport-447227601']);
   expect(fencesAt(data,2025).some(f=>f.style==='picket')).toBe(true);expect(fencesAt(data,2025).some(f=>f.style==='mesh'&&f.height>=5)).toBe(true);
   const unconfirmed=data.buildings.find(b=>b.osmId===44104669)!;expect(stageAt(unconfirmed,2025)).toBe('complete');// Central 12 is visible in a 2010 panorama (owner rule: 2010 stands for 2005).
   expect(stageAt(unconfirmed,2005)).toBe('complete');
@@ -42,7 +47,8 @@ describe('modern frontage and fences',()=>{
  it('identifies the correct vaulted hall and removes low service building floor fallbacks',()=>{
   const get=(id:number)=>data.buildings.find(b=>b.osmId===id)!;
   expect(get(258625152).civic!.value.vault?.edge).toBe(0);expect(get(41902204).civic!.value.vault).toBeUndefined();
-  expect(get(144276426).civic!.value.kind).toBe('bathhouse');expect(get(44104669).floors.value).toBe(3);expect(get(44104678).civic!.value.wings).toHaveLength(2);
+  expect(get(44104656).civic!.value.kind).toBe('bathhouse');expect(get(144276426).civic!.value.kind).toBe('centre');// 144276426 is the market pavilion row (review 2026-12-15).
+  expect(get(44104669).floors.value).toBe(3);expect(get(44104678).civic!.value.wings).toHaveLength(2);
   for(const id of [694519271,1139282799,521743963])expect(get(id).floors.value).toBe(1);
   expect(get(44104660).floors.value).toBe(11);expect(get(44104660).observedPeriods).toEqual([2025]);
  });

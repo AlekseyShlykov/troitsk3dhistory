@@ -107,8 +107,8 @@ export function groundMaterial(scene:Scene,kind:'asphalt'|'path'|'paving'|'curb'
   t.update(false);return m;
 }
 /** Four-metre tile: one-metre concrete slabs before the 2007 renewal. */
-export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving'|'bordered'){
-  const m=noiseMaterial(scene,'plaza-'+style,style==='red-paving'?'#a58c76':'#b0ada1',1,1985),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(2005);
+export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'bordered'){
+  const m=noiseMaterial(scene,'plaza-'+style,style==='red-paving'?'#a58c76':style==='grey-pavers'?'#a4a39d':'#b0ada1',1,1985),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(2005);
   if(style==='bordered'){
     c.fillStyle='#76716a';c.fillRect(0,0,256,256);
     for(let row=0;row<20;row++)for(let col=-1;col<16;col++){
@@ -117,6 +117,12 @@ export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving
       c.fillStyle=curb?'#cccac2':red?'#98534b':'#9e9c92';c.fillRect(x+.5,y+.5,15,11.8);
       c.fillStyle='rgba(255,255,255,'+r()*.12+')';c.fillRect(x+.5,y+.5,15,11.8);
     }
+    t.anisotropicFilteringLevel=8;t.update(false);return m;
+  }
+  if(style==='grey-pavers'){
+    // 2025 concrete pavers: 0.5 × 0.25 m stretcher bond in two greys.
+    for(let row=0;row<16;row++)for(let col=-1;col<8;col++){const x=col*32+(row%2)*16,y=row*16;c.fillStyle=r()>.82?'#8f8e89':`rgba(${r()>.5?'235,234,228':'60,60,58'},${.05+r()*.1})`;c.fillRect(x+.6,y+.6,30.8,14.8);}
+    c.strokeStyle='#7d7c77';c.lineWidth=.8;for(let row=0;row<16;row++){c.beginPath();c.moveTo(0,row*16);c.lineTo(256,row*16);c.stroke();for(let col=-1;col<9;col++){const x=col*32+(row%2)*16;c.beginPath();c.moveTo(x,row*16);c.lineTo(x,row*16+16);c.stroke();}}
     t.anisotropicFilteringLevel=8;t.update(false);return m;
   }
   const size=style==='red-paving'?16:64;

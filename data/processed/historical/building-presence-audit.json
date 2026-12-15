@@ -3644,7 +3644,7 @@
       "evidence": [
         "owner-presence-all-eras-2026"
       ],
-      "completed": null
+      "completed": 1981
     },
     {
       "id": "osm-relation-2611805",
@@ -3655,18 +3655,18 @@
       "evidence": [
         "owner-presence-all-eras-2026"
       ],
-      "completed": null
+      "completed": 1981
     },
     {
       "id": "osm-relation-2611805",
       "address": "Октябрьский проспект, 6",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-school5-1978-2000"
       ],
-      "completed": null
+      "completed": 1981
     },
     {
       "id": "osm-way-27950159",
@@ -4398,34 +4398,34 @@
       "id": "osm-way-44104634",
       "address": "Школьная улица, 10А",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-school3-1977-1999"
       ],
-      "completed": null
+      "completed": 1976
     },
     {
       "id": "osm-way-44104634",
       "address": "Школьная улица, 10А",
       "year": 2005,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-school3-1977-1999"
       ],
-      "completed": null
+      "completed": 1976
     },
     {
       "id": "osm-way-44104634",
       "address": "Школьная улица, 10А",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-school3-1977-1999"
       ],
-      "completed": null
+      "completed": 1976
     },
     {
       "id": "osm-way-44104656",
@@ -4434,9 +4434,9 @@
       "stage": "absent",
       "reason": "outside-observed-periods",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-bath-1980-2000"
       ],
-      "completed": null
+      "completed": 1988
     },
     {
       "id": "osm-way-44104656",
@@ -4447,18 +4447,18 @@
       "evidence": [
         "building-panorama-audit-2026"
       ],
-      "completed": null
+      "completed": 1988
     },
     {
       "id": "osm-way-44104656",
       "address": "Октябрьский проспект, 12",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-bath-1980-2000"
       ],
-      "completed": null
+      "completed": 1988
     },
     {
       "id": "osm-way-44104660",
@@ -4733,7 +4733,7 @@
       "evidence": [
         "pastvu-review-2026"
       ],
-      "completed": null
+      "completed": 1966
     },
     {
       "id": "osm-way-44104678",
@@ -4744,18 +4744,18 @@
       "evidence": [
         "pastvu-review-2026"
       ],
-      "completed": null
+      "completed": 1966
     },
     {
       "id": "osm-way-44104678",
       "address": "Школьная улица, 10 · бывшая школа №1",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-school1-1965-2000"
       ],
-      "completed": null
+      "completed": 1966
     },
     {
       "id": "osm-way-47943446",
@@ -4764,9 +4764,13 @@
       "stage": "absent",
       "reason": "outside-observed-periods",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-market-1984-2000",
+        "market-panoramas-2010-2025"
       ],
-      "completed": null
+      "completed": {
+        "earliest": 1989,
+        "latest": 1997
+      }
     },
     {
       "id": "osm-way-47943446",
@@ -4777,18 +4781,24 @@
       "evidence": [
         "building-panorama-audit-2026"
       ],
-      "completed": null
+      "completed": {
+        "earliest": 1989,
+        "latest": 1997
+      }
     },
     {
       "id": "osm-way-47943446",
       "address": "Октябрьский проспект, 16",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-market-1984-2000"
       ],
-      "completed": null
+      "completed": {
+        "earliest": 1989,
+        "latest": 1997
+      }
     },
     {
       "id": "osm-way-144276426",
@@ -4797,7 +4807,7 @@
       "stage": "absent",
       "reason": "outside-observed-periods",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-market-1984-2000"
       ],
       "completed": null
     },
@@ -8580,7 +8590,8 @@
       "reason": "outside-observed-periods",
       "evidence": [
         "commons-svetlov-2013",
-        "local-observation-2026"
+        "local-observation-2026",
+        "owner-review-2026-12-15"
       ],
       "completed": null
     },
@@ -8880,6 +8891,351 @@
         "operator-passport-58757"
       ],
       "completed": null
+    },
+    {
+      "id": "reference-market-kiosk-2005-0",
+      "address": "Октябрьский проспект, 14 · киоск у рынка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-kiosk-2005-0",
+      "address": "Октябрьский проспект, 14 · киоск у рынка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-kiosk-2005-0",
+      "address": "Октябрьский проспект, 14 · киоск у рынка",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-kiosk-2005-1",
+      "address": "Октябрьский проспект, 14 · киоск у рынка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-kiosk-2005-1",
+      "address": "Октябрьский проспект, 14 · киоск у рынка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-kiosk-2005-1",
+      "address": "Октябрьский проспект, 14 · киоск у рынка",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-flowers-2005-0",
+      "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-flowers-2005-0",
+      "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-flowers-2005-0",
+      "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-flowers-2005-1",
+      "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-flowers-2005-1",
+      "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-flowers-2005-1",
+      "address": "Октябрьский проспект, 14 · киоск «Цветы»",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-beer-2025",
+      "address": "Октябрьский проспект, 14 · киоск «Пивная»",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-beer-2025",
+      "address": "Октябрьский проспект, 14 · киоск «Пивная»",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "market-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-market-beer-2025",
+      "address": "Октябрьский проспект, 14 · киоск «Пивная»",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-autobase-shed-0",
+      "address": "Октябрьский проспект · автобаза (до 2006)",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-autobase-shed-0",
+      "address": "Октябрьский проспект · автобаза (до 2006)",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-autobase-shed-0",
+      "address": "Октябрьский проспект · автобаза (до 2006)",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-autobase-shed-1",
+      "address": "Октябрьский проспект · автобаза (до 2006)",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-autobase-shed-1",
+      "address": "Октябрьский проспект · автобаза (до 2006)",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-autobase-shed-1",
+      "address": "Октябрьский проспект · автобаза (до 2006)",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-school1-shed",
+      "address": "Школьная, 10 · хозпостройка школы №1",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-school1-shed",
+      "address": "Школьная, 10 · хозпостройка школы №1",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-school1-shed",
+      "address": "Школьная, 10 · хозпостройка школы №1",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-school1-garages",
+      "address": "Школьная, 10 · гаражи школы №1",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-school1-garages",
+      "address": "Школьная, 10 · гаражи школы №1",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-school1-garages",
+      "address": "Школьная, 10 · гаражи школы №1",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-stadium-stand",
+      "address": "Стадион у школ №1 и №3 · трибуна",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-school3-1977-1999",
+        "school3-panoramas-2010-2025"
+      ],
+      "completed": {
+        "earliest": 2000,
+        "latest": 2003
+      }
+    },
+    {
+      "id": "reference-stadium-stand",
+      "address": "Стадион у школ №1 и №3 · трибуна",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-school3-1977-1999",
+        "school3-panoramas-2010-2025"
+      ],
+      "completed": {
+        "earliest": 2000,
+        "latest": 2003
+      }
+    },
+    {
+      "id": "reference-stadium-stand",
+      "address": "Стадион у школ №1 и №3 · трибуна",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "attributed-completion",
+      "evidence": [
+        "pastvu-school3-1977-1999"
+      ],
+      "completed": {
+        "earliest": 2000,
+        "latest": 2003
+      }
     }
   ]
 }

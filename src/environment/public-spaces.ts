@@ -138,6 +138,14 @@ export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<str
     for(const side of [-1,1])box('plaza-bench-end',m.trim,side*(w/2-.25),.25,0,.5,.5,.55);
     box('plaza-bench-body',m.entryBrick,0,.2,0,w-1,.4,.42);box('plaza-bench-top',m.trim,0,.43,0,w-.96,.06,.5);
     solid('bench',[landmarkPoint(l,-w/2,-.28),landmarkPoint(l,w/2,-.28),landmarkPoint(l,w/2,.28),landmarkPoint(l,-w/2,.28)],.5);
+  }else if(l.kind==='round-bench'){
+    // Ring of wooden slats on a concrete plinth around a young tree (2025 forecourts).
+    const r=(l.width??3.6)/2,n=14;
+    for(let k=0;k<n;k++){const a=k/n*Math.PI*2,x=Math.cos(a)*(r-.3),z=Math.sin(a)*(r-.3);
+      batch.add('round-bench-seat','box',m.wood,at(x,.44,z),new Vector3(.5,.06,2*Math.PI*(r-.3)/n+.04),-a+(l.yaw??0));
+      batch.add('round-bench-plinth','box',m.trim,at(x,.2,z),new Vector3(.36,.4,2*Math.PI*(r-.3)/n+.02),-a+(l.yaw??0));}
+    batch.add('round-bench-soil','cylinder',m.plinth,at(0,.08,0),new Vector3(2*(r-.6),.16,2*(r-.6)));
+    solid('bench',[landmarkPoint(l,-r,-r),landmarkPoint(l,r,-r),landmarkPoint(l,r,r),landmarkPoint(l,-r,r)],.48);
   }else if(l.kind==='globe-lamp'){
     const h=l.height??4.4;
     batch.add('globe-lamp-pole','cylinder',m.metal,at(0,h/2,0),new Vector3(.13,h,.13));batch.add('globe-lamp-foot','cylinder',m.metal,at(0,.25,0),new Vector3(.26,.5,.26));

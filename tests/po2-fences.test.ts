@@ -22,6 +22,10 @@ describe('metal bar fences around schools and kindergartens (owner 2026-12-09)',
   const school=fencesAt(data,2025).filter(f=>f.id.startsWith('school-fence-'));
   expect(school.length).toBeGreaterThanOrEqual(8);
   for(const f of school){expect(f.style).toBe('picket');expect(f.height).toBe(1.8);expect(f.color).toBe('#4e7057');expect(f.evidence).toContain('owner-school-fences-2026');}
-  for(const id of ['osm-way-44104630','osm-relation-2611805','osm-way-144276675'])expect(school.some(f=>f.id.startsWith('school-fence-'+id)),id).toBe(true);
+  for(const id of ['osm-way-44104630','osm-way-144276675'])expect(school.some(f=>f.id.startsWith('school-fence-'+id)),id).toBe(true);
+  // School 5: owner fence kept for 1985; 2005/2025 follow the panoramas (review 2026-12-15).
+  expect(fencesAt(data,1985).some(f=>f.id.startsWith('school-fence-osm-relation-2611805'))).toBe(true);
+  expect(fencesAt(data,2005).find(f=>f.id==='school5-rod-fence-2005')?.color).toBe('#2b2e2c');
+  expect(fencesAt(data,2025).find(f=>f.id==='school5-panel-fence-2025')?.color).toBe('#a9adab');
  });
 });

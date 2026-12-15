@@ -15,7 +15,8 @@ import { wallPieces } from './tower';
 /** Heights are metres above the building datum; 'ground' samples the (cut) terrain. */
 export type SiteY=number|'ground'|{ground:number};
 export type SiteFinishKind='brick'|'siding'|'frieze'|'glass'|'blinds'|'paint'|'concrete'|'stone'|'metal'|'ribs'|'grating'|'sign';
-export interface SiteFinish {finish:SiteFinishKind;color:string;tile?:number;legend?:string[][];side?:string}
+export interface SiteFinish {finish:SiteFinishKind;color:string;tile?:number;legend?:string[][];side?:string;
+  /** Letters straight on the wall colour: no cell frames. */plain?:boolean;ink?:string;flipU?:boolean}
 type Range=[number,number];
 /** All parts use the frame of footprint edge `edge`: s runs from point edge to
  * point edge+1 in metres, d is outward from the wall. */
@@ -248,11 +249,11 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
     c.fillStyle=f.color;c.fillRect(0,0,1024,128);
     c.textAlign='center';c.textBaseline='middle';c.font='bold 46px sans-serif';
     const width=f.side?672:1024,height=128/f.legend.length;
-    c.lineWidth=3;c.strokeStyle='#ecebe5';c.fillStyle='#fffef5';
+    c.lineWidth=3;c.strokeStyle='#ecebe5';c.fillStyle=f.ink??'#fffef5';
     for(const [j,row] of f.legend.entries()){
       const cell=width/row.length;
       for(const [i,word] of row.entries()){
-        c.strokeRect(i*cell,j*height,cell,height);
+        if(!f.plain)c.strokeRect(i*cell,j*height,cell,height);
         c.fillText(word,(i+.5)*cell,(j+.53)*height,cell-16);
       }
     }
@@ -265,7 +266,10 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
     // Plain coloured fascia: no lettering or logo is reproduced.
     c.fillStyle='rgba(255,255,255,.85)';c.fillRect(0,200,256,10);speck(600,.03);m.emissiveColor=color('#1b1b1b');
   }else speck(2500,.04);
-  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.uScale=t.vScale=1/tile;t.anisotropicFilteringLevel=4;t.update(false);m.diffuseTexture=t;
+  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.uScale=t.vScale=1/tile;
+  // A legend is one 8:1 board: `tile` is its width in metres.
+  // Canvas rows run downwards; flipU for façades whose edge runs right-to-left seen from outside.
+  if(f.legend){t.vScale=-8/tile;if(f.flipU)t.uScale=-1/tile;}t.anisotropicFilteringLevel=4;t.update(false);m.diffuseTexture=t;
   return m;
 }
 

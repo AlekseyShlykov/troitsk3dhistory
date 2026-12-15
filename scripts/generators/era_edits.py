@@ -1,0 +1,44 @@
+"""Late research corrections that remove a record or one of its years.
+
+Overrides may list `eraEdits`:
+  {"collection": "roads"|"fences"|"landmarks"|"objects"|"trees"|"spaces"|..., "id": str,
+   "action": "remove"|"dropYears"|"periodPoints"|"set", "fields": {..}, "years": [..], "points": [..], "note": str, "evidence": [..]}
+`roads` lives at the top level; every other collection under `environment`.
+An edit whose target is missing fails the build, so stale corrections surface.
+"""
+
+
+def _items(data, collection):
+    return data['roads'] if collection == 'roads' else data['environment'][collection]
+
+
+def apply_era_edits(data, edits):
+    for edit in edits:
+        items = _items(data, edit['collection'])
+        item = next((x for x in items if x['id'] == edit['id']), None)
+        if item is None:
+            raise ValueError('eraEdits target missing: %s %s' % (edit['collection'], edit['id']))
+        action = edit['action']
+        if action == 'remove':
+            items.remove(item)
+        elif action == 'dropYears':
+            before = len(item.get('periods', []))
+            item['periods'] = [p for p in item.get('periods', []) if p['year'] not in edit['years']]
+            if len(item['periods']) == before:
+                raise ValueError('eraEdits dropYears changed nothing: ' + edit['id'])
+            if not item['periods'] and edit['collection'] == 'roads':
+                items.remove(item)
+        elif action == 'periodPoints':
+            for p in item['periods']:
+                if p['year'] in edit['years']:
+                    p['points'] = [list(q) for q in edit['points']]
+                    p['note'] = (p.get('note', '') + ' ' + edit.get('note', '')).strip()
+                    p['evidence'] = sorted(set(p.get('evidence', [])) | set(edit.get('evidence', [])))
+        elif action == 'set':
+            item.update(edit['fields'])
+            if edit.get('note'):
+                item['note'] = (item.get('note', '') + ' ' + edit['note']).strip()
+            if edit.get('evidence') and 'evidence' in item:
+                item['evidence'] = list(dict.fromkeys(item['evidence'] + edit['evidence']))
+        else:
+            raise ValueError('Unknown eraEdits action ' + action)

@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest';
+import {designed} from './helpers/connectors';
 import {execFileSync} from 'node:child_process';
 import raw from '../public/data/world.json';
 import audit from '../reports/path-continuity-audit.json';
@@ -12,13 +13,13 @@ const data=raw as unknown as WorldData,walking=new Set(['footway','path','pedest
 describe('owner-requested1985/2005 path continuity',()=>{
  it('retains the2005 pedestrian network in1985 except four future tower door approaches',()=>{
   const old=roadsAt(data,1985),middle=roadsAt(data,2005),ids=new Set(old.map(r=>r.id));
-  expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual(['observed-entry-44104622-1','observed-entry-44104622-2','observed-entry-44104623-1','observed-entry-44104623-2']);
-  expect(audit.added1985).toHaveLength(105);expect(old.filter(r=>walking.has(r.kind))).toHaveLength(361);expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(365);expect(roadsAt(data,2025)).toHaveLength(643);
+  expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual(['observed-entry-44104622-1','observed-entry-44104622-2','observed-entry-44104623-1','observed-entry-44104623-2','osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','school3-stadium-alley']);// + market walks (no market before ~1989) and the post-2000 stadium alley
+  expect(audit.added1985).toHaveLength(105);expect(old.filter(r=>walking.has(r.kind))).toHaveLength(361);expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(368);expect(roadsAt(data,2025)).toHaveLength(647);// +3/+4 owner-review walks 2026-12-15
  });
  it('inherits actual2005 geometry and attribution while keeping modern cycleways separate',()=>{
   const middle=new Map(roadsAt(data,2005).map(r=>[r.id,r]));
   for(const r of roadsAt(data,1985).filter(r=>walking.has(r.kind)&&r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-path-continuity-2026-12-11'))){
-   const p=r.periods!.find(p=>p.year===1985)!;expect(r.points,r.id).toEqual(middle.get(r.id)!.points);expect(r.width).toBe(middle.get(r.id)!.width);expect(p.confidence).toBe('inferred');
+   const p=r.periods!.find(p=>p.year===1985)!;expect(designed(r,1985),r.id).toEqual(designed(middle.get(r.id)!,2005));expect(r.width).toBe(middle.get(r.id)!.width);expect(p.confidence).toBe('inferred');
   }
   expect(roadsAt(data,1985).some(r=>r.kind==='cycleway')).toBe(false);expect(roadsAt(data,2005).some(r=>r.kind==='cycleway')).toBe(false);
   expect(roadsAt(data,2025).filter(r=>r.kind==='cycleway')).toHaveLength(6);
@@ -26,7 +27,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
  it('places both corrected lines through the same actual ground openings as runtime collision in all eras',()=>{
   for(const c of corrections.routeCorrections){const b=data.buildings.find(b=>b.id===c.referenceBuilding)!,collision=new CollisionWorld();
    collision.colliders.push(...passageColliders(b,b.footprint).map((polygon,i)=>({id:String(i),polygon,bottom:-20,top:40})));
-   for(const y of [1985,2005,2025] as const){const r=roadsAt(data,y).find(r=>r.id===c.id)!;expect(r.points).toEqual(c.points);
+   for(const y of [1985,2005,2025] as const){const r=roadsAt(data,y).find(r=>r.id===c.id)!;expect(designed(r,y)).toEqual(c.points);
     const [a,z]=r.points;for(let i=1;i<20;i++){const t=i/20,p:Point=[a[0]*(1-t)+z[0]*t,a[1]*(1-t)+z[1]*t];expect(collision.isFree(p,.32),c.id+' '+y+' '+t).toBe(true);}
    }
   }

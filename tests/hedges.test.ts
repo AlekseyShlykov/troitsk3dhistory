@@ -9,11 +9,12 @@ describe('roadside hedges from the 2025 panorama review',()=>{
  it('keeps modern hedges out of earlier years and dates the two post office shrub rows',()=>{
   const h=hedgesAt(data,2025);expect(h.length).toBeGreaterThan(50);
   expect(hedgesAt(data,1985)).toHaveLength(0);const earlier=hedgesAt(data,2005);
-  expect(earlier).toHaveLength(2);
-  for(const row of earlier){
-    expect(row.kind).toBe('shrubs');expect(row.evidence).toContain('pastvu-1080597');
-    expect(row.confidence).toBe('inferred');expect(row.to).toBe(2005);
-  }
+  // Two post office shrub rows plus the 2010-panorama rows at the bath and the market (owner review 2026-12-15).
+  const post=earlier.filter(row=>row.evidence.includes('pastvu-1080597'));
+  expect(post).toHaveLength(2);
+  expect(earlier.filter(row=>!post.includes(row)).map(row=>row.id).sort()).toEqual(['bath-front-shrubs-2005-0','bath-front-shrubs-2005-1','market-lawn-hedge-2005-0','market-lawn-hedge-2005-1']);
+  for(const row of post)expect(row.kind).toBe('shrubs');
+  for(const row of earlier){expect(row.confidence).toBe('inferred');expect(row.to).toBe(2005);}
   for(const x of h){expect(['hedge','shrubs']).toContain(x.kind);expect(x.evidence.length).toBeGreaterThan(0);for(const id of x.evidence)expect(data.evidence.some(e=>e.id===id),id).toBe(true);}
  });
  it('keeps hedges off the carriageways and paths',()=>{

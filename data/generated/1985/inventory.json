@@ -522,15 +522,19 @@
     "address": "Октябрьский проспект, 6",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
-    },
-    "presence": {
-      "value": "2025 school verified by map/panorama; earlier presence remains unestablished.",
+      "value": 1981,
       "confidence": "inferred",
       "evidence": [
-        "october-panorama-2025"
+        "pastvu-school5-1978-2000"
+      ],
+      "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
+    },
+    "presence": {
+      "value": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown).",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-school5-1978-2000",
+        "school5-panoramas-2010-2025"
       ],
       "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
     }
@@ -634,6 +638,28 @@
         "operator-passport-58827"
       ],
       "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
+    }
+  },
+  {
+    "id": "osm-way-44104634",
+    "address": "Школьная улица, 10А",
+    "stage": "complete",
+    "completed": {
+      "value": 1976,
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-school3-1977-1999"
+      ],
+      "note": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas."
+    },
+    "presence": {
+      "value": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-school3-1977-1999",
+        "school3-panoramas-2010-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
     }
   },
   {
@@ -767,15 +793,19 @@
     "address": "Школьная улица, 10 · бывшая школа №1",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
-    },
-    "presence": {
-      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "value": 1966,
       "confidence": "inferred",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-school1-1965-2000"
+      ],
+      "note": "Under construction in 1965 (PastVu 786729), finished by 1968 (786687); first school of Troitsk, opened 1966 by secondary sources. Bare cream silicate brick with pilasters until the 2014–16 recladding; the SW 12 m of the NW wing is a two-storey rendered annex."
+    },
+    "presence": {
+      "value": "Under construction in 1965 (PastVu 786729), finished by 1968 (786687); first school of Troitsk, opened 1966 by secondary sources. Bare cream silicate brick with pilasters until the 2014–16 recladding; the SW 12 m of the NW wing is a two-storey rendered annex.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
       ],
       "note": "OSM address12/namePushkov conflicts with current Yandex address10 and 2021 municipal licensing record Shkolnaya10. Current institution tenant is not asserted; original tags preserved."
     }
@@ -1340,6 +1370,42 @@
         "sportivnaya-osm-history-2026"
       ],
       "note": ""
+    }
+  },
+  {
+    "id": "reference-school1-shed",
+    "address": "Школьная, 10 · хозпостройка школы №1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey silicate-brick outbuilding by the Юбилейная fence (1985 photo, 2010 panorama with mural, aerial).",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-school1-garages",
+    "address": "Школьная, 10 · гаражи школы №1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Garages and sheds along the NW fence: dark metal garage in 1985 (PastVu 1323941), sheds on the 2025 aerial; exact count unknown.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-school1-1965-2000",
+        "school1-panoramas-2010-2025"
+      ]
     }
   }
 ]

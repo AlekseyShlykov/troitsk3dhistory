@@ -2,18 +2,18 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 478,
+      "routes": 481,
       "walkingRoutes": 361,
-      "walkingMetres": 32050.63,
+      "walkingMetres": 33535.32,
       "kinds": {
         "secondary": 23,
         "pedestrian": 3,
         "tertiary": 5,
-        "service": 67,
-        "footway": 341,
-        "path": 13,
+        "service": 69,
+        "footway": 340,
+        "path": 14,
         "bridleway": 2,
-        "residential": 5,
+        "residential": 6,
         "trunk": 11,
         "track": 2,
         "secondary_link": 1,
@@ -22,16 +22,16 @@
       }
     },
     "2005": {
-      "routes": 594,
-      "walkingRoutes": 365,
-      "walkingMetres": 32117.38,
+      "routes": 597,
+      "walkingRoutes": 368,
+      "walkingMetres": 32711.8,
       "kinds": {
         "secondary": 25,
         "service": 161,
         "pedestrian": 3,
         "tertiary": 6,
-        "footway": 345,
-        "path": 13,
+        "footway": 347,
+        "path": 14,
         "bridleway": 2,
         "residential": 15,
         "trunk": 12,
@@ -42,17 +42,17 @@
       }
     },
     "2025": {
-      "routes": 643,
-      "walkingRoutes": 387,
-      "walkingMetres": 34257.14,
+      "routes": 647,
+      "walkingRoutes": 391,
+      "walkingMetres": 34999.96,
       "kinds": {
         "secondary": 27,
         "service": 180,
         "pedestrian": 4,
         "tertiary": 6,
-        "footway": 365,
+        "footway": 368,
         "cycleway": 6,
-        "path": 14,
+        "path": 15,
         "bridleway": 2,
         "residential": 15,
         "trunk": 12,
@@ -71,11 +71,8 @@
     "osm-way-1123304543",
     "osm-way-1123304544",
     "osm-way-1123917260",
-    "osm-way-1123917266",
     "osm-way-1124147855",
     "osm-way-1124147856",
-    "osm-way-1135652233",
-    "osm-way-1135652234",
     "osm-way-1139282795",
     "osm-way-1139282798",
     "osm-way-1139282800",
@@ -168,9 +165,69 @@
     "osm-way-701020332",
     "osm-way-968854945",
     "osm-way-968854948",
-    "osm-way-968854949"
+    "osm-way-968854949",
+    "owner-forest-link-west",
+    "school3-field-path-1985",
+    "school5-avenue-approach"
   ],
   "withheld1985": [
+    {
+      "id": "osm-way-1123917266",
+      "kind": "footway",
+      "metres": 47.225,
+      "present1985": false,
+      "reason1985": "Market-side walk; no market in 1985 (review 2026-12-15).",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0455,
+          "within3m": 0.0909,
+          "within6m": 0.1364
+        },
+        "2025": {
+          "within1m": 0.8182,
+          "within3m": 0.8636,
+          "within6m": 0.9091
+        }
+      }
+    },
+    {
+      "id": "osm-way-1135652233",
+      "kind": "footway",
+      "metres": 6.039,
+      "present1985": false,
+      "reason1985": "Leads to the market hall, built about 1989–97; forest and autobase sheds in 1984 photos (review 2026-12-15).",
+      "coverage": {
+        "1985": {
+          "within1m": 0.25,
+          "within3m": 0.5,
+          "within6m": 0.75
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-1135652234",
+      "kind": "footway",
+      "metres": 90.98,
+      "present1985": false,
+      "reason1985": "Leads to the market hall, built about 1989–97; forest and autobase sheds in 1984 photos (review 2026-12-15).",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0444,
+          "within3m": 0.0889,
+          "within6m": 0.1333
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
     {
       "id": "observed-entry-44104622-1",
       "kind": "footway",
@@ -193,13 +250,13 @@
     {
       "id": "observed-entry-44104622-2",
       "kind": "footway",
-      "metres": 8.616,
+      "metres": 8.618,
       "present1985": false,
       "reason1985": "Door approach to a tower absent in1985; surrounding through-paths are retained.",
       "coverage": {
         "1985": {
           "within1m": 0.2,
-          "within3m": 0.6,
+          "within3m": 0.8,
           "within6m": 1.0
         },
         "2025": {
@@ -239,6 +296,25 @@
           "within1m": 0.2,
           "within3m": 0.6,
           "within6m": 0.8
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "school3-stadium-alley",
+      "kind": "footway",
+      "metres": 167.673,
+      "present1985": false,
+      "reason1985": "Alley laid along the stadium fence of 2000–2003; in 1985 the way crossed the open school field (school3-field-path-1985).",
+      "coverage": {
+        "1985": {
+          "within1m": 0.012,
+          "within3m": 0.0361,
+          "within6m": 0.0723
         },
         "2025": {
           "within1m": 1.0,
@@ -442,7 +518,7 @@
     {
       "id": "osm-way-144313738",
       "kind": "footway",
-      "metres": 290.772,
+      "metres": 293.451,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -518,14 +594,14 @@
     {
       "id": "osm-way-144338105",
       "kind": "footway",
-      "metres": 106.66,
+      "metres": 131.433,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.8154,
+          "within3m": 0.8308,
+          "within6m": 0.8462
         },
         "2025": {
           "within1m": 1.0,
@@ -822,7 +898,7 @@
     {
       "id": "osm-way-144340647",
       "kind": "footway",
-      "metres": 15.61,
+      "metres": 20.061,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -860,7 +936,7 @@
     {
       "id": "osm-way-144340650",
       "kind": "path",
-      "metres": 4.797,
+      "metres": 8.883,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1031,7 +1107,7 @@
     {
       "id": "osm-way-522514894",
       "kind": "footway",
-      "metres": 1251.089,
+      "metres": 1256.378,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1088,7 +1164,7 @@
     {
       "id": "osm-way-606384229",
       "kind": "footway",
-      "metres": 52.311,
+      "metres": 68.149,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1107,7 +1183,7 @@
     {
       "id": "osm-way-606386444",
       "kind": "footway",
-      "metres": 35.008,
+      "metres": 44.207,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1117,7 +1193,7 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.9545,
           "within3m": 1.0,
           "within6m": 1.0
         }
@@ -1164,7 +1240,7 @@
     {
       "id": "osm-way-689863439",
       "kind": "footway",
-      "metres": 32.198,
+      "metres": 36.943,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1278,7 +1354,7 @@
     {
       "id": "osm-way-691939293",
       "kind": "footway",
-      "metres": 19.358,
+      "metres": 25.581,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1335,7 +1411,7 @@
     {
       "id": "osm-way-694519275",
       "kind": "footway",
-      "metres": 9.531,
+      "metres": 19.06,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1392,7 +1468,7 @@
     {
       "id": "osm-way-968854951",
       "kind": "footway",
-      "metres": 866.283,
+      "metres": 871.538,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1411,7 +1487,7 @@
     {
       "id": "osm-way-1122007520",
       "kind": "footway",
-      "metres": 15.773,
+      "metres": 26.259,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1525,7 +1601,7 @@
     {
       "id": "osm-way-1123917264",
       "kind": "footway",
-      "metres": 43.121,
+      "metres": 56.921,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1582,7 +1658,7 @@
     {
       "id": "osm-way-1139282788",
       "kind": "footway",
-      "metres": 31.667,
+      "metres": 34.364,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2114,7 +2190,7 @@
     {
       "id": "osm-way-144324775",
       "kind": "footway",
-      "metres": 320.128,
+      "metres": 331.893,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2513,7 +2589,7 @@
     {
       "id": "osm-way-968854948",
       "kind": "footway",
-      "metres": 121.864,
+      "metres": 126.722,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2523,8 +2599,8 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.9683,
+          "within3m": 0.9841,
           "within6m": 1.0
         }
       }
@@ -2551,7 +2627,7 @@
     {
       "id": "osm-way-1123917265",
       "kind": "footway",
-      "metres": 36.876,
+      "metres": 53.44,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2561,7 +2637,7 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.9231,
           "within3m": 1.0,
           "within6m": 1.0
         }
@@ -2589,7 +2665,7 @@
     {
       "id": "osm-way-144308377",
       "kind": "footway",
-      "metres": 86.739,
+      "metres": 89.865,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2608,7 +2684,7 @@
     {
       "id": "osm-way-144308379",
       "kind": "footway",
-      "metres": 174.11,
+      "metres": 176.499,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2722,18 +2798,18 @@
     {
       "id": "osm-way-144324774",
       "kind": "footway",
-      "metres": 2.954,
+      "metres": 12.072,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.3333,
+          "within3m": 0.5,
+          "within6m": 0.6667
         },
         "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.5,
+          "within3m": 0.8333,
           "within6m": 1.0
         }
       }
@@ -2931,7 +3007,7 @@
     {
       "id": "osm-way-520811695",
       "kind": "footway",
-      "metres": 16.559,
+      "metres": 24.003,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2969,7 +3045,7 @@
     {
       "id": "osm-way-520811697",
       "kind": "footway",
-      "metres": 12.357,
+      "metres": 22.963,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -3007,7 +3083,7 @@
     {
       "id": "osm-way-520811699",
       "kind": "footway",
-      "metres": 39.795,
+      "metres": 50.573,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -3159,19 +3235,19 @@
     {
       "id": "osm-way-1123917266",
       "kind": "footway",
-      "metres": 37.501,
-      "present1985": true,
-      "reason1985": "present",
+      "metres": 47.225,
+      "present1985": false,
+      "reason1985": "Market-side walk; no market in 1985 (review 2026-12-15).",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.0455,
+          "within3m": 0.0909,
+          "within6m": 0.1364
         },
         "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.8182,
+          "within3m": 0.8636,
+          "within6m": 0.9091
         }
       }
     },
@@ -3179,13 +3255,13 @@
       "id": "osm-way-1135652233",
       "kind": "footway",
       "metres": 6.039,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "Leads to the market hall, built about 1989–97; forest and autobase sheds in 1984 photos (review 2026-12-15).",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.25,
+          "within3m": 0.5,
+          "within6m": 0.75
         },
         "2025": {
           "within1m": 1.0,
@@ -3198,13 +3274,13 @@
       "id": "osm-way-1135652234",
       "kind": "footway",
       "metres": 90.98,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "Leads to the market hall, built about 1989–97; forest and autobase sheds in 1984 photos (review 2026-12-15).",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.0444,
+          "within3m": 0.0889,
+          "within6m": 0.1333
         },
         "2025": {
           "within1m": 1.0,
@@ -5610,18 +5686,18 @@
     {
       "id": "osm-way-1123304543",
       "kind": "footway",
-      "metres": 88.138,
+      "metres": 97.385,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.9149,
+          "within3m": 0.9574,
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.9149,
+          "within3m": 0.9574,
           "within6m": 1.0
         }
       }
@@ -5686,14 +5762,14 @@
     {
       "id": "osm-way-45855029",
       "kind": "path",
-      "metres": 248.213,
+      "metres": 276.821,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.8971,
+          "within3m": 0.9044,
+          "within6m": 0.9191
         },
         "2025": {
           "within1m": 1.0,
@@ -5781,14 +5857,14 @@
     {
       "id": "osm-way-521778920",
       "kind": "footway",
-      "metres": 35.339,
+      "metres": 49.356,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.72,
+          "within3m": 0.76,
+          "within6m": 0.8
         },
         "2025": {
           "within1m": 1.0,
@@ -5800,7 +5876,7 @@
     {
       "id": "osm-way-521778921",
       "kind": "footway",
-      "metres": 201.41,
+      "metres": 210.065,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -6123,26 +6199,26 @@
     {
       "id": "historical-east-sidewalk",
       "kind": "footway",
-      "metres": 533.801,
+      "metres": 545.085,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.2054,
-          "within3m": 0.4922,
+          "within1m": 0.2015,
+          "within3m": 0.5019,
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.9767,
-          "within3m": 0.9961,
-          "within6m": 1.0
+          "within1m": 0.9582,
+          "within3m": 0.981,
+          "within6m": 0.9924
         }
       }
     },
     {
       "id": "observed-6-front-walk",
       "kind": "footway",
-      "metres": 99.405,
+      "metres": 104.253,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -6161,7 +6237,7 @@
     {
       "id": "observed-8-front-walk",
       "kind": "footway",
-      "metres": 62.454,
+      "metres": 70.399,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -6180,7 +6256,7 @@
     {
       "id": "observed-14-front-walk",
       "kind": "footway",
-      "metres": 62.592,
+      "metres": 71.131,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -6190,8 +6266,8 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.9429,
+          "within3m": 0.9714,
           "within6m": 1.0
         }
       }
@@ -6370,13 +6446,13 @@
     {
       "id": "observed-entry-44104622-2",
       "kind": "footway",
-      "metres": 8.616,
+      "metres": 8.618,
       "present1985": false,
       "reason1985": "Door approach to a tower absent in1985; surrounding through-paths are retained.",
       "coverage": {
         "1985": {
           "within1m": 0.2,
-          "within3m": 0.6,
+          "within3m": 0.8,
           "within6m": 1.0
         },
         "2025": {
@@ -6503,7 +6579,7 @@
     {
       "id": "observed-north12-play-access",
       "kind": "footway",
-      "metres": 19.184,
+      "metres": 27.654,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -6532,8 +6608,8 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.5,
-          "within3m": 0.75,
+          "within1m": 0.75,
+          "within3m": 1.0,
           "within6m": 1.0
         }
       }
@@ -6551,8 +6627,8 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.5,
-          "within3m": 0.75,
+          "within1m": 0.75,
+          "within3m": 1.0,
           "within6m": 1.0
         }
       }
@@ -6570,8 +6646,8 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.5,
-          "within3m": 0.75,
+          "within1m": 0.75,
+          "within3m": 1.0,
           "within6m": 1.0
         }
       }
@@ -6712,7 +6788,7 @@
     {
       "id": "south-entry-44104625-2",
       "kind": "footway",
-      "metres": 8.256,
+      "metres": 13.98,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -6995,6 +7071,63 @@
       }
     },
     {
+      "id": "owner-forest-link-west",
+      "kind": "path",
+      "metres": 56.42,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "school5-avenue-approach",
+      "kind": "footway",
+      "metres": 55.588,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8148,
+          "within3m": 0.8519,
+          "within6m": 0.9259
+        }
+      }
+    },
+    {
+      "id": "school3-stadium-alley",
+      "kind": "footway",
+      "metres": 167.673,
+      "present1985": false,
+      "reason1985": "Alley laid along the stadium fence of 2000–2003; in 1985 the way crossed the open school field (school3-field-path-1985).",
+      "coverage": {
+        "1985": {
+          "within1m": 0.012,
+          "within3m": 0.0361,
+          "within6m": 0.0723
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
       "id": "street-review-10-east-walk",
       "kind": "footway",
       "metres": 56.102,
@@ -7016,17 +7149,17 @@
     {
       "id": "street-review-10-12-garden-link",
       "kind": "footway",
-      "metres": 41.449,
+      "metres": 44.214,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
+          "within1m": 0.9545,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.9545,
           "within3m": 1.0,
           "within6m": 1.0
         }
@@ -7054,7 +7187,7 @@
     {
       "id": "street-review-12-facade-west",
       "kind": "footway",
-      "metres": 83.246,
+      "metres": 82.456,
       "present1985": true,
       "reason1985": "present",
       "coverage": {

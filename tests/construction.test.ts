@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest';
+import {designed} from './helpers/connectors';
 import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Scene} from '@babylonjs/core/scene';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
@@ -55,7 +56,7 @@ describe('dated full-height construction',()=>{
  });
  it('withholds the mapped continuation under the frame while retaining the outside path',()=>{
   const road=roadsAt(data,2025).find(r=>r.id==='osm-way-1023933109')!;
-  expect(road.points).toEqual([[55.416,780.984],[91.019,769.897]]);
+  expect(designed(road,2025)).toEqual([[55.416,780.984],[91.019,769.897]]);
   for(const p of road.points)expect(inPolygon(p as Point,b.footprint)).toBe(false);
   expect(data.roads.find(r=>r.id===road.id)!.points).toHaveLength(4);
  });

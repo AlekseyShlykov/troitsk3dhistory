@@ -1,0 +1,6862 @@
+{
+ "note": "School No.3 (Лицей) and the school stadium by era (scripts/generators/school3.py).",
+ "buildings": {
+  "osm-way-44104634": {
+   "name": "Школа №3 (Лицей)",
+   "completed": {
+    "value": 1976,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999"
+    ],
+    "note": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas."
+   },
+   "presence": {
+    "value": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "floors": {
+    "value": 3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      3.6,
+      3.6,
+      3.6
+     ],
+     "plinth": 0.9,
+     "roofSlab": 0.25,
+     "technicalHeight": 0.65
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "About 12.6 m from the 2025 panorama angle (±1 m); window rows about 3.6 m apart."
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-school3-1977-1999"
+     ],
+     "note": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-school3-1977-1999"
+     ],
+     "note": "Средняя школа №3, opened 1976 (secondary source; 1977 and 1980 photos). Three storeys on both wings (1980, 1993, 1999 photos; 2010–2025 panoramas), a one-storey glazed link between them. Re-clad in light tiles between the 2010 and 2015 panoramas."
+    }
+   ],
+   "facade": {
+    "value": "panel",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "Light panels or tiles with red-brown spandrels; light warm-grey tiles after about 2012."
+   },
+   "architecture": {
+    "value": {
+     "bayWidth": 3.06,
+     "floorHeight": 3.6,
+     "facadeColor": "#dcdcd6",
+     "balconyEvery": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "appearance": {
+    "value": {
+     "from": 1985,
+     "facadeColor": "#dcdcd6",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 2.1,
+     "balconyDepth": 0.7,
+     "blankEdges": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "finish": "paint",
+      "color": "#e1dcd6"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "finish": "paint",
+      "color": "#d8d0c4"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "finish": "paint",
+      "color": "#dcdcd6"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "Colours estimated from 1999 colour photos and panoramas."
+   },
+   "civic": {
+    "value": {
+     "kind": "school",
+     "from": 1985,
+     "glazedEdges": [],
+     "lowerHeight": 4.0,
+     "frameColor": "#eeeeea",
+     "trimColor": "#e1dcd6",
+     "historicTrimColor": "#dad5cb",
+     "historicBefore": 2025,
+     "blankEdges": [
+      4,
+      14
+     ],
+     "rows": [
+      {
+       "center": 2.7,
+       "height": 1.8
+      }
+     ],
+     "faces": [
+      {
+       "edge": 13,
+       "bays": 22,
+       "windowWidth": 1.6
+      },
+      {
+       "edge": 5,
+       "bays": 18,
+       "windowWidth": 1.6
+      },
+      {
+       "edge": 0,
+       "bays": 4,
+       "windowWidth": 2.6,
+       "rows": [
+        {
+         "center": 2.0,
+         "height": 2.6
+        }
+       ]
+      },
+      {
+       "edge": 10,
+       "bays": 4,
+       "windowWidth": 2.6,
+       "rows": [
+        {
+         "center": 2.0,
+         "height": 2.6
+        }
+       ]
+      }
+     ],
+     "wings": [
+      {
+       "points": [
+        [
+         534.2,
+         722.9
+        ],
+        [
+         577.0,
+         775.1
+        ],
+        [
+         564.6,
+         785.3
+        ],
+        [
+         521.8,
+         733.2
+        ]
+       ],
+       "height": 12.6,
+       "levels": 3,
+       "facade": {
+        "rows": [
+         {
+          "center": 2.3,
+          "height": 1.8
+         },
+         {
+          "center": 5.9,
+          "height": 1.8
+         }
+        ],
+        "faces": [
+         {
+          "edge": 0,
+          "bays": 22,
+          "windowWidth": 1.6
+         },
+         {
+          "edge": 2,
+          "bays": 22,
+          "windowWidth": 1.6
+         },
+         {
+          "edge": 1,
+          "bays": 4,
+          "windowWidth": 1.5
+         }
+        ],
+        "blankEdges": [
+         3
+        ]
+       }
+      },
+      {
+       "points": [
+        [
+         501.9,
+         759.1
+        ],
+        [
+         511.8,
+         751.0
+        ],
+        [
+         545.9,
+         792.4
+        ],
+        [
+         536.0,
+         800.6
+        ]
+       ],
+       "height": 12.6,
+       "levels": 3,
+       "facade": {
+        "rows": [
+         {
+          "center": 2.3,
+          "height": 1.8
+         },
+         {
+          "center": 5.9,
+          "height": 1.8
+         }
+        ],
+        "faces": [
+         {
+          "edge": 2,
+          "bays": 4,
+          "windowWidth": 1.5
+         },
+         {
+          "edge": 1,
+          "bays": 18,
+          "windowWidth": 1.6
+         },
+         {
+          "edge": 3,
+          "bays": 18,
+          "windowWidth": 1.6
+         }
+        ],
+        "blankEdges": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "Two three-storey wings and a one-storey glazed link; the SW end of wing A has three window columns, the SW end of wing B is blank."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "The main entrance is part of the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "school3-1976-2025",
+     "note": "Entrance canopy, red-brown spandrels (until about 2012) and the 2015+ coloured panel bands.",
+     "palettes": {
+      "1985": {
+       "vestibule": {
+        "finish": "concrete",
+        "color": "#d8d6cf"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#4a5658"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#eeeeea"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#dcdad2"
+       },
+       "ribs": {
+        "finish": "ribs",
+        "color": "#cfcdc5"
+       },
+       "stone": {
+        "finish": "concrete",
+        "color": "#a5a29a"
+       },
+       "spandrel": {
+        "finish": "paint",
+        "color": "#a0645e"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#8d8a84"
+       }
+      },
+      "2005": {
+       "vestibule": {
+        "finish": "concrete",
+        "color": "#d8d6cf"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#4a5658"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#eeeeea"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#dcdad2"
+       },
+       "ribs": {
+        "finish": "ribs",
+        "color": "#cfcdc5"
+       },
+       "stone": {
+        "finish": "concrete",
+        "color": "#a5a29a"
+       },
+       "spandrel": {
+        "finish": "paint",
+        "color": "#9b4f4a"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#8d8a84"
+       }
+      },
+      "2025": {
+       "vestibule": {
+        "finish": "concrete",
+        "color": "#d8d6cf"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#4a5658"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#eeeeea"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#dcdad2"
+       },
+       "ribs": {
+        "finish": "ribs",
+        "color": "#cfcdc5"
+       },
+       "stone": {
+        "finish": "stone",
+        "color": "#8e8c86"
+       },
+       "spandrel": {
+        "finish": "paint",
+        "color": "#9b4f4a"
+       },
+       "plinth": {
+        "finish": "paint",
+        "color": "#9a9892"
+       },
+       "bandTerracotta": {
+        "finish": "paint",
+        "color": "#cc9583"
+       },
+       "bandGreen": {
+        "finish": "paint",
+        "color": "#68901d"
+       },
+       "bandBlue": {
+        "finish": "paint",
+        "color": "#3c99dd"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        29.796,
+        35.796
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        0,
+        2.9
+       ],
+       "mat": "vestibule",
+       "solid": true
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        29.896,
+        35.696
+       ],
+       "y": [
+        0.3,
+        2.8
+       ],
+       "d": 3.05,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        28.296,
+        37.296
+       ],
+       "d": [
+        0,
+        6.0
+       ],
+       "y": [
+        3.0,
+        3.3
+       ],
+       "mat": "canopy"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        28.246,
+        37.346
+       ],
+       "d": [
+        5.85,
+        6.05
+       ],
+       "y": [
+        2.95,
+        3.5
+       ],
+       "mat": "ribs"
+      },
+      {
+       "kind": "column",
+       "edge": 13,
+       "s": 28.896,
+       "d": 5.4,
+       "top": 3.0,
+       "r": 0.18,
+       "mat": "canopy"
+      },
+      {
+       "kind": "column",
+       "edge": 13,
+       "s": 36.696,
+       "d": 5.4,
+       "top": 3.0,
+       "r": 0.18,
+       "mat": "canopy"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        29.796,
+        35.796
+       ],
+       "d": [
+        3.0,
+        4.4
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "stone",
+       "walk": true,
+       "solid": true
+      },
+      {
+       "kind": "stairs",
+       "edge": 13,
+       "axis": "d",
+       "run": [
+        5.0,
+        4.4
+       ],
+       "across": [
+        29.796,
+        35.796
+       ],
+       "top": 0.3,
+       "steps": 2,
+       "mat": "stone"
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        7.85,
+        9.35
+       ],
+       "y": [
+        1.8,
+        3.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        7.8,
+        9.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        7.85,
+        9.35
+       ],
+       "y": [
+        5.4,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        7.8,
+        9.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        7.85,
+        9.35
+       ],
+       "y": [
+        9.0,
+        10.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        7.8,
+        9.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        10.75,
+        12.25
+       ],
+       "y": [
+        1.8,
+        3.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        10.7,
+        12.3
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        10.75,
+        12.25
+       ],
+       "y": [
+        5.4,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        10.7,
+        12.3
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        10.75,
+        12.25
+       ],
+       "y": [
+        9.0,
+        10.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        10.7,
+        12.3
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        13.65,
+        15.15
+       ],
+       "y": [
+        1.8,
+        3.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        13.6,
+        15.2
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        13.65,
+        15.15
+       ],
+       "y": [
+        5.4,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        13.6,
+        15.2
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        13.65,
+        15.15
+       ],
+       "y": [
+        9.0,
+        10.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        13.6,
+        15.2
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        13.2,
+        15.6
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0.9,
+        12.5
+       ],
+       "mat": "bandTerracotta",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        10.3,
+        12.7
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0.9,
+        12.5
+       ],
+       "mat": "bandGreen",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        7.4,
+        9.8
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0.9,
+        12.5
+       ],
+       "mat": "bandBlue",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0.733,
+        2.333
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0.733,
+        2.333
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0.733,
+        2.333
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        3.798,
+        5.398
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        3.798,
+        5.398
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        3.798,
+        5.398
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        6.863,
+        8.463
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        6.863,
+        8.463
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        6.863,
+        8.463
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        9.928,
+        11.528
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        9.928,
+        11.528
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        9.928,
+        11.528
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        12.993,
+        14.593
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        12.993,
+        14.593
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        12.993,
+        14.593
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        16.059,
+        17.659
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        16.059,
+        17.659
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        16.059,
+        17.659
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        19.124,
+        20.724
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        19.124,
+        20.724
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        19.124,
+        20.724
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        22.189,
+        23.789
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        22.189,
+        23.789
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        22.189,
+        23.789
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        25.254,
+        26.854
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        25.254,
+        26.854
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        25.254,
+        26.854
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        37.515,
+        39.115
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        37.515,
+        39.115
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        37.515,
+        39.115
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        40.58,
+        42.18
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        40.58,
+        42.18
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        40.58,
+        42.18
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        43.645,
+        45.245
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        43.645,
+        45.245
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        43.645,
+        45.245
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        46.71,
+        48.31
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        46.71,
+        48.31
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        46.71,
+        48.31
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        49.776,
+        51.376
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        49.776,
+        51.376
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        49.776,
+        51.376
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        52.841,
+        54.441
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        52.841,
+        54.441
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        52.841,
+        54.441
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        55.906,
+        57.506
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        55.906,
+        57.506
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        55.906,
+        57.506
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        58.971,
+        60.571
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        58.971,
+        60.571
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        58.971,
+        60.571
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        62.036,
+        63.636
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        62.036,
+        63.636
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        62.036,
+        63.636
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        65.102,
+        66.702
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        65.102,
+        66.702
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        65.102,
+        66.702
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0.691,
+        2.291
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0.691,
+        2.291
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0.691,
+        2.291
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        3.672,
+        5.272
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        3.672,
+        5.272
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        3.672,
+        5.272
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        6.654,
+        8.254
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        6.654,
+        8.254
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        6.654,
+        8.254
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        9.635,
+        11.235
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        9.635,
+        11.235
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        9.635,
+        11.235
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        12.617,
+        14.217
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        12.617,
+        14.217
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        12.617,
+        14.217
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        15.598,
+        17.198
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        15.598,
+        17.198
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        15.598,
+        17.198
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        18.58,
+        20.18
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        18.58,
+        20.18
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        18.58,
+        20.18
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        21.561,
+        23.161
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        21.561,
+        23.161
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        21.561,
+        23.161
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        24.543,
+        26.143
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        24.543,
+        26.143
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        24.543,
+        26.143
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        27.524,
+        29.124
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        27.524,
+        29.124
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        27.524,
+        29.124
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        30.506,
+        32.106
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        30.506,
+        32.106
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        30.506,
+        32.106
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        33.487,
+        35.087
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        33.487,
+        35.087
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        33.487,
+        35.087
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        36.469,
+        38.069
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        36.469,
+        38.069
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        36.469,
+        38.069
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        39.45,
+        41.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        39.45,
+        41.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        39.45,
+        41.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        42.432,
+        44.032
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        42.432,
+        44.032
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        42.432,
+        44.032
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        45.413,
+        47.013
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        45.413,
+        47.013
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        45.413,
+        47.013
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        48.395,
+        49.995
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        48.395,
+        49.995
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        48.395,
+        49.995
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        51.376,
+        52.976
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.95,
+        1.75
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        51.376,
+        52.976
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.55,
+        5.35
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        51.376,
+        52.976
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        8.15,
+        8.95
+       ],
+       "mat": "spandrel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        10.605,
+        12.405
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0.9,
+        12.5
+       ],
+       "mat": "bandTerracotta",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        15.662
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        1.625
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        3.315
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        22.877
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        12.805
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        53.667
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        12.797
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0,
+        23.494
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 8,
+       "s": [
+        0,
+        3.31
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        1.153
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        0,
+        15.662
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 11,
+       "s": [
+        0,
+        30.959
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        0,
+        16.102
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0,
+        67.434
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        0,
+        16.102
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 15,
+       "s": [
+        0,
+        31.953
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   }
+  },
+  "reference-stadium-stand": {
+   "id": "reference-stadium-stand",
+   "osmId": 0,
+   "address": "Стадион у школ №1 и №3 · трибуна",
+   "footprint": [
+    [
+     348.1,
+     750.93
+    ],
+    [
+     423.77,
+     685.55
+    ],
+    [
+     427.3,
+     689.64
+    ],
+    [
+     351.63,
+     755.01
+    ]
+   ],
+   "kind": "grandstand",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.6,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "Open stand without a roof along the SW side of the big field, about 100 m and six rows; built with the artificial turf by 2003 (PastVu 1547032 note). Red seats in the 2010 panorama, mixed blue/red seats and a banner wall in 2025."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      0.1
+     ],
+     "plinth": 0.25,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ],
+    "note": "Open stand without a roof along the SW side of the big field, about 100 m and six rows; built with the artificial turf by 2003 (PastVu 1547032 note). Red seats in the 2010 panorama, mixed blue/red seats and a banner wall in 2025."
+   },
+   "completed": {
+    "value": {
+     "earliest": 2000,
+     "latest": 2003
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999"
+    ],
+    "note": "Open stand without a roof along the SW side of the big field, about 100 m and six rows; built with the artificial turf by 2003 (PastVu 1547032 note). Red seats in the 2010 panorama, mixed blue/red seats and a banner wall in 2025."
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "concrete",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Open stand without a roof along the SW side of the big field, about 100 m and six rows; built with the artificial turf by 2003 (PastVu 1547032 note). Red seats in the 2010 panorama, mixed blue/red seats and a banner wall in 2025.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-school3-1977-1999",
+      "school3-panoramas-2010-2025"
+     ],
+     "note": "Open stand without a roof along the SW side of the big field, about 100 m and six rows; built with the artificial turf by 2003 (PastVu 1547032 note). Red seats in the 2010 panorama, mixed blue/red seats and a banner wall in 2025."
+    }
+   ],
+   "civic": {
+    "value": {
+     "kind": "centre",
+     "from": 2005,
+     "glazedEdges": [],
+     "blankEdges": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "rows": [],
+     "faces": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "concrete",
+      "color": "#a6a49c"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   },
+   "eraModel": {
+    "value": {
+     "basis": "stadium-stand-2003",
+     "note": "Open stand without a roof along the SW side of the big field, about 100 m and six rows; built with the artificial turf by 2003 (PastVu 1547032 note). Red seats in the 2010 panorama, mixed blue/red seats and a banner wall in 2025.",
+     "palettes": {
+      "2005": {
+       "concrete": {
+        "finish": "concrete",
+        "color": "#a6a49c"
+       },
+       "wall": {
+        "finish": "concrete",
+        "color": "#b9b6ad"
+       },
+       "seatRed": {
+        "finish": "paint",
+        "color": "#b3262a"
+       },
+       "seatBlue": {
+        "finish": "paint",
+        "color": "#b3262a"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#b9bcba"
+       }
+      },
+      "2025": {
+       "concrete": {
+        "finish": "concrete",
+        "color": "#a6a49c"
+       },
+       "wall": {
+        "finish": "paint",
+        "color": "#c9473d"
+       },
+       "seatRed": {
+        "finish": "paint",
+        "color": "#b3262a"
+       },
+       "seatBlue": {
+        "finish": "paint",
+        "color": "#2c5ea8"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#b9bcba"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "stairs",
+       "edge": 2,
+       "axis": "d",
+       "run": [
+        -0.2,
+        -5.4
+       ],
+       "across": [
+        0.3,
+        99.696
+       ],
+       "bottom": 0.6,
+       "top": 2.7,
+       "steps": 6,
+       "mat": "concrete"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        99.996
+       ],
+       "d": [
+        -5.5,
+        -5.25
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "wall"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.6,
+        4.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.6,
+        8.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        8.6,
+        12.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.6,
+        16.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16.6,
+        20.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        20.6,
+        24.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.6,
+        28.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.6,
+        32.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        32.6,
+        36.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.6,
+        40.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        40.6,
+        44.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        44.6,
+        48.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        48.6,
+        52.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        52.6,
+        56.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        56.6,
+        60.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        60.6,
+        64.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        64.6,
+        68.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        68.6,
+        72.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        72.6,
+        76.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        76.6,
+        80.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        80.6,
+        84.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        84.6,
+        88.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        88.6,
+        92.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        92.6,
+        96.2
+       ],
+       "d": [
+        -0.75,
+        -0.4
+       ],
+       "y": [
+        0.95,
+        1.33
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.6,
+        4.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.6,
+        8.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        8.6,
+        12.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.6,
+        16.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16.6,
+        20.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        20.6,
+        24.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.6,
+        28.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.6,
+        32.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        32.6,
+        36.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.6,
+        40.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        40.6,
+        44.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        44.6,
+        48.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        48.6,
+        52.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        52.6,
+        56.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        56.6,
+        60.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        60.6,
+        64.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        64.6,
+        68.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        68.6,
+        72.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        72.6,
+        76.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        76.6,
+        80.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        80.6,
+        84.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        84.6,
+        88.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        88.6,
+        92.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        92.6,
+        96.2
+       ],
+       "d": [
+        -1.617,
+        -1.267
+       ],
+       "y": [
+        1.3,
+        1.68
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.6,
+        4.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.6,
+        8.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        8.6,
+        12.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.6,
+        16.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16.6,
+        20.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        20.6,
+        24.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.6,
+        28.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.6,
+        32.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        32.6,
+        36.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.6,
+        40.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        40.6,
+        44.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        44.6,
+        48.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        48.6,
+        52.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        52.6,
+        56.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        56.6,
+        60.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        60.6,
+        64.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        64.6,
+        68.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        68.6,
+        72.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        72.6,
+        76.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        76.6,
+        80.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        80.6,
+        84.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        84.6,
+        88.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        88.6,
+        92.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        92.6,
+        96.2
+       ],
+       "d": [
+        -2.483,
+        -2.133
+       ],
+       "y": [
+        1.65,
+        2.03
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.6,
+        4.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.6,
+        8.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        8.6,
+        12.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.6,
+        16.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16.6,
+        20.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        20.6,
+        24.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.6,
+        28.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.6,
+        32.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        32.6,
+        36.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.6,
+        40.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        40.6,
+        44.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        44.6,
+        48.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        48.6,
+        52.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        52.6,
+        56.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        56.6,
+        60.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        60.6,
+        64.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        64.6,
+        68.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        68.6,
+        72.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        72.6,
+        76.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        76.6,
+        80.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        80.6,
+        84.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        84.6,
+        88.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        88.6,
+        92.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        92.6,
+        96.2
+       ],
+       "d": [
+        -3.35,
+        -3.0
+       ],
+       "y": [
+        2.0,
+        2.38
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.6,
+        4.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.6,
+        8.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        8.6,
+        12.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.6,
+        16.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16.6,
+        20.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        20.6,
+        24.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.6,
+        28.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.6,
+        32.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        32.6,
+        36.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.6,
+        40.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        40.6,
+        44.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        44.6,
+        48.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        48.6,
+        52.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        52.6,
+        56.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        56.6,
+        60.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        60.6,
+        64.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        64.6,
+        68.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        68.6,
+        72.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        72.6,
+        76.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        76.6,
+        80.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        80.6,
+        84.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        84.6,
+        88.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        88.6,
+        92.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        92.6,
+        96.2
+       ],
+       "d": [
+        -4.217,
+        -3.867
+       ],
+       "y": [
+        2.35,
+        2.73
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.6,
+        4.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.6,
+        8.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        8.6,
+        12.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.6,
+        16.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16.6,
+        20.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        20.6,
+        24.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.6,
+        28.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.6,
+        32.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        32.6,
+        36.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.6,
+        40.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        40.6,
+        44.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        44.6,
+        48.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        48.6,
+        52.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        52.6,
+        56.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        56.6,
+        60.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        60.6,
+        64.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        64.6,
+        68.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        68.6,
+        72.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        72.6,
+        76.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        76.6,
+        80.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        80.6,
+        84.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        84.6,
+        88.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        88.6,
+        92.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatBlue"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        92.6,
+        96.2
+       ],
+       "d": [
+        -5.083,
+        -4.733
+       ],
+       "y": [
+        2.7,
+        3.08
+       ],
+       "mat": "seatRed"
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         5.0,
+         -0.05,
+         0.6
+        ],
+        [
+         14.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         15.0,
+         -0.05,
+         0.6
+        ],
+        [
+         24.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         25.0,
+         -0.05,
+         0.6
+        ],
+        [
+         34.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         35.0,
+         -0.05,
+         0.6
+        ],
+        [
+         44.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         45.0,
+         -0.05,
+         0.6
+        ],
+        [
+         54.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         55.0,
+         -0.05,
+         0.6
+        ],
+        [
+         64.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         65.0,
+         -0.05,
+         0.6
+        ],
+        [
+         74.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         75.0,
+         -0.05,
+         0.6
+        ],
+        [
+         84.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         85.0,
+         -0.05,
+         0.6
+        ],
+        [
+         94.6,
+         -0.05,
+         0.6
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        1.0
+       ],
+       "post": 2.4
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school3-1977-1999",
+     "school3-panoramas-2010-2025"
+    ]
+   }
+  }
+ },
+ "fences": [
+  {
+   "id": "school3-white-posts-1985",
+   "points": [
+    [
+     547.9,
+     707.9
+    ],
+    [
+     479.3,
+     764.0
+    ]
+   ],
+   "style": "mesh",
+   "height": 1.2,
+   "color": "#d9d9d2",
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Low fence of white concrete posts toward the field (1980 photo 661321)."
+  },
+  {
+   "id": "school3-board-fence-2005",
+   "points": [
+    [
+     547.9,
+     707.9
+    ],
+    [
+     479.3,
+     764.0
+    ]
+   ],
+   "style": "solid-metal",
+   "height": 1.6,
+   "color": "#5d7a55",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Solid green board fence on the court side of the school yard (1999 photos 1616186, 2478479); 2005 continuity."
+  },
+  {
+   "id": "school3-street-bars-2025",
+   "points": [
+    [
+     666.4,
+     751.1
+    ],
+    [
+     597.7,
+     667.2
+    ]
+   ],
+   "style": "picket",
+   "height": 2.0,
+   "color": "#2f5f45",
+   "from": 2025,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 0,
+     "start": 70.8,
+     "end": 73.9
+    },
+    {
+     "segment": 0,
+     "start": 74.6,
+     "end": 78.6
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "school3-panoramas-2010-2025"
+   ],
+   "note": "Vertical-bar fence on Школьная (2012, 2025 panoramas); gate positions from OSM node 5075475016 and the panorama."
+  }
+ ],
+ "paths": [
+  {
+   "id": "school3-field-path-1985",
+   "name": "Тропа через школьное поле",
+   "kind": "footway",
+   "width": 1.5,
+   "points": [
+    [
+     352.0,
+     732.0
+    ],
+    [
+     366.0,
+     746.0
+    ],
+    [
+     409.0,
+     797.0
+    ],
+    [
+     430.0,
+     822.0
+    ],
+    [
+     486.0,
+     775.0
+    ],
+    [
+     512.0,
+     742.0
+    ]
+   ],
+   "periods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-school3-1977-1999"
+     ],
+     "note": "Path from Юбилейная across the school field toward the school (PastVu 1547032 note: the way from мкр Б to мкр В ran across the pitch before the fence); line inferred."
+    }
+   ]
+  },
+  {
+   "id": "school3-stadium-alley",
+   "name": "Аллея между стадионом и лицеем",
+   "kind": "footway",
+   "width": 3.0,
+   "points": [
+    [
+     397.6,
+     814.4
+    ],
+    [
+     478.0,
+     747.0
+    ],
+    [
+     521.0,
+     712.8
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "school3-panoramas-2010-2025"
+     ],
+     "note": "Paved alley outside the stadium fence (Esri imagery, not in OSM); 2005 inferred from the 2000–2003 fence."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "school3-panoramas-2010-2025"
+     ],
+     "note": "Paved alley outside the stadium fence (Esri imagery, not in OSM); 2005 inferred from the 2000–2003 fence."
+    }
+   ]
+  },
+  {
+   "id": "school3-fields-passage",
+   "name": "Проход между полями",
+   "kind": "footway",
+   "width": 2.5,
+   "points": [
+    [
+     430.0,
+     666.0
+    ],
+    [
+     433.0,
+     681.0
+    ],
+    [
+     478.0,
+     742.0
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "school3-panoramas-2010-2025"
+     ],
+     "note": "Public passage from the Юбилейная gate between the two fields (2025 panorama, aerial)."
+    }
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "id": "school3-entrance-spruce--1",
+   "position": [
+    563.42,
+    752.19
+   ],
+   "height": 11,
+   "species": "spruce",
+   "crownRadius": 2.0,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Spruces either side of the entrance (1993 photo 1548035)."
+  },
+  {
+   "id": "school3-entrance-spruce-1",
+   "position": [
+    555.17,
+    742.15
+   ],
+   "height": 11,
+   "species": "spruce",
+   "crownRadius": 2.0,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Spruces either side of the entrance (1993 photo 1548035)."
+  }
+ ],
+ "sports": [
+  {
+   "id": "school3-field-1985",
+   "name": "Футбольное поле школы №3",
+   "points": [
+    [
+     354.1,
+     756.0
+    ],
+    [
+     397.1,
+     806.6
+    ],
+    [
+     475.2,
+     740.2
+    ],
+    [
+     432.2,
+     689.6
+    ]
+   ],
+   "kind": "football",
+   "track": false,
+   "historic": true,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Bare dirt and grass field with steel-pipe goals (1980 photos 661321, 1458494; 1983 «школьный стадион»)."
+  }
+ ],
+ "eraEdits": [
+  {
+   "collection": "fences",
+   "id": "lyceum-campus-wire",
+   "action": "set",
+   "note": "Школьная segment drawn as school3-street-bars-2025.",
+   "fields": {
+    "gaps": [
+     {
+      "segment": 4,
+      "start": 0,
+      "end": 108.5
+     },
+     {
+      "segment": 2,
+      "start": 54.0,
+      "end": 57.2
+     }
+    ]
+   }
+  },
+  {
+   "collection": "sports",
+   "id": "stadium-historic-field",
+   "action": "remove",
+   "note": "The small SE pitch did not exist before about 2005–07; the historic field was the big pitch."
+  },
+  {
+   "collection": "sports",
+   "id": "sport-447227601",
+   "action": "set",
+   "fields": {
+    "from": 2005
+   },
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Artificial turf by 2003 (PastVu 1547032 note)."
+  },
+  {
+   "collection": "fences",
+   "id": "stadium-street-pickets",
+   "action": "set",
+   "fields": {
+    "from": 2005
+   },
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Stadium fence first in the 2000–2003 reconstruction (PastVu 1547032 note)."
+  },
+  {
+   "collection": "fences",
+   "id": "stadium-campus-mesh",
+   "action": "set",
+   "fields": {
+    "from": 2005
+   },
+   "evidence": [
+    "pastvu-school3-1977-1999"
+   ],
+   "note": "Stadium fence first in the 2000–2003 reconstruction (PastVu 1547032 note)."
+  }
+ ]
+}
