@@ -1053,8 +1053,8 @@
       "id": "osm-way-44104629",
       "address": "Центральная улица, 28",
       "year": 1985,
-      "stage": "absent",
-      "reason": "not-completed-by-year",
+      "stage": "construction",
+      "reason": "attributed-completion",
       "evidence": [
         "operator-passport-58757"
       ],
@@ -8802,6 +8802,82 @@
       "reason": "dated-observation",
       "evidence": [
         "three-streets-era-review-2026-12-10"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1-south-annex",
+      "address": "Сиреневый бульвар, 1 · южная пристройка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-central28-1984-2000",
+        "central28-panoramas-2010-2025",
+        "operator-passport-58757"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1-south-annex",
+      "address": "Сиреневый бульвар, 1 · южная пристройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-central28-1984-2000",
+        "central28-panoramas-2010-2025",
+        "operator-passport-58757"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1-south-annex",
+      "address": "Сиреневый бульвар, 1 · южная пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kiosk-central28-1999",
+      "address": "Центральная, 28 · киоск напротив (1990-е)",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-central28-1984-2000",
+        "central28-panoramas-2010-2025",
+        "operator-passport-58757"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kiosk-central28-1999",
+      "address": "Центральная, 28 · киоск напротив (1990-е)",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-central28-1984-2000",
+        "central28-panoramas-2010-2025",
+        "operator-passport-58757"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kiosk-central28-1999",
+      "address": "Центральная, 28 · киоск напротив (1990-е)",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-central28-1984-2000",
+        "central28-panoramas-2010-2025",
+        "operator-passport-58757"
       ],
       "completed": null
     }

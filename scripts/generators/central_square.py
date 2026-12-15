@@ -62,62 +62,22 @@ def sirenevy1():
         {'kind': 'rail', 'edge': 0, 'points': [[10.6, .2, .95], [10.6, 4.45, .95]], 'mat': 'rail', 'heights': [.5, 1.0], 'post': 1.4},
         # South cheek wall of the steps.
         box(0, [26.6, 26.95], [2.2, 4.6], [-.3, 1.05], 'brick', solid=True),
-        # 2025: accessible ramp along the facade with teal rails and a low brick parapet.
+        # Ramp along the facade with a low brick parapet: a railed ramp is already in the 1980–82 photo
+        # (PastVu 1236423); pipe rails are light grey until the 2025 teal repaint.
         {'kind': 'ramp', 'edge': 0, 'axis': 's', 'run': [26.6, 38.0], 'across': [.25, 2.0], 'top': .95, 'filled': True, 'mat': 'stone',
-         'rail': {'mat': 'rail', 'heights': [.5, .9], 'post': 1.6}, 'eras': [2025]},
-        {**box(0, [26.95, 38.0], [2.05, 2.35], [-.3, .5], 'brick', solid=True), 'eras': [2025]},
+         'rail': {'mat': 'rail', 'heights': [.5, .9], 'post': 1.6}},
+        box(0, [26.95, 38.0], [2.05, 2.35], [-.3, .5], 'brick', solid=True),
     ]
     passage = {'from': P(sc, 5.2), 'to': P(sc, -27.0), 'width': 2*half, 'height': 3.72}
     note = ('Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; '
             'position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era '
-            '(assumed original); the side ramp with teal rails only in 2025.')
+            '(PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal.')
     return bid, {
-        'passage': {'value': passage, 'confidence': 'inferred', 'evidence': EV, 'note': note},
-        'eraModel': {'value': {'basis': 'sirenevy1-passage', 'palettes': {'2025': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}}}, 'parts': parts},
-                     'confidence': 'inferred', 'evidence': EV, 'note': note}}
-
-
-def central28():
-    bid = 'osm-way-44104629'; parts = []
-    # Brick lower two storeys on the street (east, edge 0) and south (edges 5-7) faces.
-    for edge, L in ((0, 33.48), (5, 5.0), (6, 3.35), (7, 12.26)):
-        parts.append(box(edge, [0, L], [0, .12], [-.3, 6.05], 'brick'))
-    # Ground-floor shop windows and the clinic door; arched first-floor windows.
-    for a, c in ((1.5, 4.6), (5.6, 8.7), (11.6, 13.8), (17.2, 19.4), (21.5, 24.5), (25.5, 28.5), (29.5, 32.4)):
-        parts.append({'kind': 'pane', 'edge': 0, 's': [a, c], 'y': [.8, 2.9], 'd': .12, 'glass': 'glass', 'frame': 'frame', 'divisions': 2})
-    parts.append({'kind': 'pane', 'edge': 0, 's': [14.4, 16.4], 'y': [.05, 2.55], 'd': .12, 'glass': 'door', 'frame': 'frame', 'divisions': 2})
-    for k in range(8):
-        c = 2.6+k*4.05
-        parts.append({'kind': 'pane', 'edge': 0, 's': [c-1.2, c+1.2], 'y': [3.55, 4.85], 'd': .12, 'glass': 'glass', 'frame': 'frame', 'divisions': 3})
-        parts.append({'kind': 'disc', 'edge': 0, 's': round(c, 2), 'y': 4.85, 'r': 1.2, 'depth': .03, 'd0': .12, 'mat': 'glass', 'rim': 'frame'})
-    # Street canopy: thick brick slab with a light cornice on two stone piers.
-    parts += [box(0, [10.5, 20.5], [.12, 3.3], [3.0, 3.8], 'brick'), box(0, [10.4, 20.6], [.12, 3.42], [3.8, 3.92], 'trim'),
-              box(0, [10.7, 11.3], [2.6, 3.2], [-.3, 3.0], 'stone', solid=True), box(0, [19.7, 20.3], [2.6, 3.2], [-.3, 3.0], 'stone', solid=True)]
-    # Raised terrace north of the canopy behind a brick parapet, steps at its north end.
-    parts += [box(0, [20.6, 31.5], [.12, 3.0], [-.3, .9], 'stone', walk=True),
-              box(0, [20.6, 31.5], [3.0, 3.3], [-.3, 1.75], 'brick', solid=True),
-              box(0, [20.3, 20.6], [.12, 3.3], [-.3, 1.75], 'brick', solid=True),
-              {'kind': 'stairs', 'edge': 0, 'axis': 's', 'run': [34.0, 31.5], 'across': [.3, 3.0], 'top': .9, 'steps': 6, 'mat': 'stone'}]
-    # South end: brick stair tower, landing block, flight down to the east with a brick parapet.
-    parts += [box(7, [.4, 4.4], [.12, 3.6], [-.3, 5.3], 'brick', solid=True), box(7, [.3, 4.5], [.05, 3.7], [5.3, 5.42], 'trim'),
-              box(7, [4.4, 9.4], [1.2, 3.6], [-.3, 2.55], 'brick', walk=True, solid=True),
-              box(7, [4.4, 9.4], [3.3, 3.6], [2.55, 3.45], 'brick', solid=True),
-              {'kind': 'pane', 'edge': 7, 's': [5.8, 7.0], 'y': [0, 2.05], 'd': .12, 'glass': 'door', 'frame': 'metal', 'divisions': 1},
-              box(7, [5.6, 7.2], [.12, .9], [2.1, 2.18], 'metal'),
-              {'kind': 'stairs', 'edge': 7, 'axis': 's', 'run': [15.8, 9.4], 'across': [.15, 3.3], 'top': 2.55, 'steps': 16, 'mat': 'stone'},
-              {'kind': 'beam', 'edge': 7, 'from': [15.8, 3.45, {'ground': .5}], 'to': [9.4, 3.45, 2.95], 'w': .3, 'h': 1.0, 'mat': 'brick'},
-              {'kind': 'rail', 'edge': 7, 'points': [[15.8, 3.45, 'ground'], [9.4, 3.45, 2.55]], 'mat': 'brick', 'heights': [.95], 'post': 3.3, 'solid': True}]
-    # Low brick enclosures, a double brick pier and a brick-edged raised bed in front of the south end.
-    for s, d in (([10.0, 18.0], [5.0, 5.3]), ([10.0, 18.0], [8.2, 8.5]), ([10.0, 10.3], [5.0, 8.5]), ([17.7, 18.0], [5.0, 8.5])):
-        parts.append(box(7, s, d, [-.3, .85], 'brick', solid=True))
-    parts += [box(7, [9.5, 10.3], [8.55, 9.0], [-.3, 2.6], 'brick', solid=True), box(7, [9.4, 10.4], [8.5, 9.05], [2.6, 2.7], 'trim'),
-              box(7, [-3.5, .3], [3.7, 6.6], [-.3, .45], 'brick', solid=True), box(7, [-3.3, .1], [3.9, 6.4], [.45, .47], 'grass')]
-    note = ('Owner: the street entrance and the south stair platform look like this in every era (owner panoramas 2024/2025; '
-            'reference crops 2020/2024/2025). Brick lower storeys, arched first-floor windows, canopy on stone piers, terrace '
-            'and the south stair tower/landing/flight are interpreted volumes; sizes and positions estimated from views.')
-    return bid, {'towerDetail': {'value': {'loggias': {'edgeFromFloor': {'0': 2}}}},
-                 'eraModel': {'value': {'basis': 'central28-brick-base', 'palettes': {'2025': PAL}, 'parts': parts},
-                              'confidence': 'inferred', 'evidence': EV, 'note': note}}
+        'passage': {'value': passage, 'confidence': 'inferred', 'evidence': EV+['pastvu-central28-1984-2000'], 'note': note},
+        'eraModel': {'value': {'basis': 'sirenevy1-passage', 'palettes': {'2025': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}},
+                                         '2005': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}, 'rail': {'finish': 'paint', 'color': '#c9ccc8'}},
+                                         '1985': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}, 'rail': {'finish': 'paint', 'color': '#c9ccc8'}}}, 'parts': parts},
+                     'confidence': 'inferred', 'evidence': EV+['pastvu-central28-1984-2000'], 'note': note}}
 
 
 def landmark(id, kind, position, **k):
@@ -145,7 +105,7 @@ def square():
 
 
 def main():
-    buildings = dict([sirenevy1(), central28()])
+    buildings = dict([sirenevy1()])  # Центральная 28 moved to central28.py (2026-12-15)
     out = {'note': 'Square by Сиреневый бульвар 1/1с1/2 (2025), the passage through Сиреневый 1 and the Центральная 28 entrances (scripts/generators/central_square.py).',
            'landmarks': square(), 'buildings': buildings}
     (ROOT/'data/overrides/central-square.json').write_text(json.dumps(out, ensure_ascii=False, indent=1)+'\n')

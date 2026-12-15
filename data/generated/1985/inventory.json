@@ -216,6 +216,26 @@
     }
   },
   {
+    "id": "osm-way-44104629",
+    "address": "Центральная улица, 28",
+    "stage": "construction",
+    "completed": {
+      "value": 1987,
+      "confidence": "verified",
+      "evidence": [
+        "operator-passport-58757"
+      ],
+      "note": "Reported by the managing operator; year-level chronology, not an exact capture date."
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "operator-passport-58757"
+      ]
+    }
+  },
+  {
     "id": "osm-way-44104630",
     "address": "Сиреневый бульвар, 9",
     "stage": "complete",

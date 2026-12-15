@@ -19,8 +19,8 @@ describe('positive historical building presence',()=>{
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
   // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
-  expect(snapshot(data,1985)).toHaveLength(67);expect(snapshot(data,2005)).toHaveLength(229);
-  expect(snapshot(data,2025)).toHaveLength(265);
+  expect(snapshot(data,1985)).toHaveLength(68);expect(snapshot(data,2005)).toHaveLength(231);
+  expect(snapshot(data,2025)).toHaveLength(266); // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005
  });
  it('does not turn missing dates or a bare era allowlist into historical existence',()=>{
   const b=unknown();
@@ -60,7 +60,9 @@ describe('positive historical building presence',()=>{
    expect(stageAt(get(id),2005),id+' 2005').toBe('complete');
    expect(get(id).presencePeriods!.find(p=>p.year===2005)!.evidence.some(e=>['building-panorama-audit-2026','owner-2005-low-rise-2026','owner-presence-all-eras-2026'].includes(e))).toBe(true);
   }
-  for(const id of [44104622,44104623,44104627,44104628,44104629,44104643])expect(stageAt(get(id),1985)).toBe('absent');
+  for(const id of [44104622,44104623,44104627,44104628,44104643])expect(stageAt(get(id),1985)).toBe('absent');
+  // 2026-12-15: Центральная 28 stands in a 1984–85 PastVu view (completed 1987) → under construction in 1985.
+  expect(stageAt(get(44104629),1985)).toBe('construction');expect(stageAt(get(44104629),2005)).toBe('complete');
   expect(stageAt(get(138973020),2005)).toBe('absent');
  });
 });

@@ -108,7 +108,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:14412,2005:13286,2025:10551});
+  expect(counts).toEqual({1985:14522,2005:13357,2025:10597}); // + woodland around Центральная 28 (2026-12-15)
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

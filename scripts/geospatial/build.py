@@ -164,7 +164,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades','sportivnaya-facades','three-streets-eras','path-passages-2026-12-11']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades','sportivnaya-facades','three-streets-eras','path-passages-2026-12-11','central28']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())
@@ -327,6 +327,7 @@ def main():
         data['environment']['sports']=copy.deepcopy(district.get('sports',[]))
         for key in ['paths','objects','trees']:
             data['environment'][key].extend(copy.deepcopy(district.get(key,[])))
+        data['land'].extend(copy.deepcopy(district.get('land',[])))
     # Owner-uploaded reference photos are private; only hand-authored, dated
     # observations enter the generated world. Keep the original paths intact.
     photo_site = ROOT / 'data/overrides/local-photo-site.json'
