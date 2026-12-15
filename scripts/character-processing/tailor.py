@@ -1,10 +1,52 @@
 """Tailor the existing weighted civilian in metric bind coordinates (+Y is back).
-A single colour attribute keeps the skinned mesh to one draw per pass.
+One material combines vertex colour and cloth UVs in one draw per pass.
 """
-from math import sin, cos, pi, copysign
+from math import atan2, sin, cos, pi, copysign
 from mathutils import Vector
 import bmesh
 import bpy
+
+
+def plaid():
+    # 1.28 m square material chart. The torso and sleeves use separate
+    # regions so that the button stand only appears on the front.
+    image=bpy.data.images.new('Woven flannel',width=512,height=512,alpha=False)
+    pixels=[]
+    def thread(i):
+        # Alternating checks, double pinstripe and a single warm thread.
+        k=abs(i%48-24)
+        if k in (3,4):return (255,218,165)
+        if k==20:return (221,149,92)
+        if k<9:return (33,43,59)
+        if k<12 or k==17:return (93,36,46)
+        return (198,65,46)
+    for j in range(512):
+        for i in range(512):
+            x=i-256
+            a,b=thread(i+8),thread(j+1)
+            t=.6 if (i+j)%4<2 else .4
+            rgb=[u*t+v*(1-t) for u,v in zip(a,b)]
+            if j<265:
+                if abs(x)<=6:rgb=(131,49,41) if abs(x)<6 else (214,136,90)
+                if x*x+(j%32-16)**2<=8:rgb=(244,226,183)
+                # Pocket seams stitched into the left front.
+                if 20<=x<=60 and 143<=j<=187:
+                    if x in (20,60) or j in (143,180,187):rgb=(230,155,105)
+                    elif j>180:rgb=(105,41,38)
+            if i>=305 and j>=256:
+                rgb=(255,255,255)
+                # The rear denim panel. Mirror the stitched pockets.
+                u,v=abs(i-409),j-280
+                if 8<=u<=54 and 13+abs(u-31)*.39<=v<=62:
+                    rgb=(218,224,237)
+                    if u in (9,53) or v in (60,58) or v==int(15+abs(u-31)*.39):
+                        rgb=(255,208,123)
+                    if abs(v-33-abs(u-31)*.42)<.8:rgb=(255,227,167)
+                if u<2 and 5<v<80:rgb=(188,198,214)
+            pixels.extend([v/255 for v in rgb]+[1])
+    image.pixels.foreach_set(pixels)
+    image.pack()
+    return image
 
 
 def tailor(mesh, bottom, height):
@@ -12,6 +54,10 @@ def tailor(mesh, bottom, height):
     bm.from_mesh(mesh.data)
     weights = bm.verts.layers.deform.verify()
     paint = bm.loops.layers.float_color.new('Cloth')
+    for old in list(bm.loops.layers.uv):
+        bm.loops.layers.uv.remove(old)
+    uv=bm.loops.layers.uv.new('Flannel')
+    white=(.90,.875)
     inverse = mesh.matrix_world.inverted()
     offset = Vector((0, 0, bottom))
     scale = height / 1.75
@@ -29,6 +75,7 @@ def tailor(mesh, bottom, height):
         f = bm.faces.new(verts)
         for loop in f.loops:
             loop[paint] = colour(col)
+            loop[uv].uv=white
 
     def shell(rings, bone, col, caps=True):
         prev = None
@@ -83,9 +130,13 @@ def tailor(mesh, bottom, height):
             x*=1+fullness
             y*=1+fullness
         elif 'Pants' in parts and .1<z<.745:
-            fullness=min(1,(.745-z)*10)*(.14+.07*cos(z*61+x*10))
+            fullness=min(1,(.745-z)*10)*(.22+.07*cos(z*61+x*10))
             x+=(x-copysign(.112,x))*fullness
             y+=(y+.011)*fullness
+        elif 'Hair' in parts and z<1.635:
+            if y>-.02:
+                x*=1.05
+                y+=.009
         elif 'Hair' in parts and z>1.635:
             # Break up the original straight hairline with a swept fringe.
             fringe=max(0,min(1,-y/.055))*max(0,1-(z-1.64)*13)
@@ -97,89 +148,102 @@ def tailor(mesh, bottom, height):
         name=names[f.material_index]
         x,y,z=(mesh.matrix_world@f.calc_center_median()-offset)/scale
         if name=='Shirt':
-            col='24596a' if z>1.28 else '203748'
-            if abs(x)>.203:col='24596a'
-            if abs(x)>.66 or z<.961:col='172d3a'
+            col='ffffff'
         elif name=='Pants':
-            col='36495e'
+            col='416890'
         elif name=='Skin':
             col='d49775' if z>1.515 or abs(x)>.73 else 'b87b5c'
-            if .192<abs(x)<.715:col='172d3a'
+            if .192<abs(x)<.715:col='803532'
         elif name=='Eyes':
-            col=('e6dac1' if z<.017 else '30383f') if z<.2 else '2b2423'
-        elif name=='Socks':col='a49a87'
+            col=('f4eddd' if z<.02 else 'eee3c9') if z<.2 else '2b2423'
+        elif name=='Socks':col='d1c9b2'
         else:
             col='422e29'
         # Continuous colour between faces gives the exporter shared vertices.
         for loop in f.loops:
-            h=((mesh.matrix_world@loop.vert.co-offset)/scale).z
+            X,Y,h=(mesh.matrix_world@loop.vert.co-offset)/scale
             shade=1
-            if name=='Shirt':shade=.82+.17*min(1,max(0,(h-.96)*3))
-            if name=='Pants':shade=.78+.22*min(1,max(0,(.845-h)*4))
-            if name=='Hair':shade=.65+max(0,h-1.59)*2.8
-            if name=='Shirt' and abs(x)<.203 and h>1.0:
-                u=max(0,min(1,(h-1.22)/.10))
-                loop[paint]=[a*(1-u)+b*u for a,b in zip(colour('203748',shade),colour('24596a',shade))]
-            else:
-                loop[paint]=colour(col,shade)
+            loop[uv].uv=white
+            if name=='Shirt':
+                # Unwrap in bind space. Put the longitudinal seam at
+                # the back and the sleeve seams under the arms.
+                if abs(x)>.196:
+                    angle=atan2(Y-.021,h-1.367)
+                    centre=atan2(y-.021,z-1.367)
+                    angle+=2*pi*round((centre-angle)/(2*pi))
+                    loop[uv].uv=(abs(X)/1.28,(1+.054*angle)/1.28)
+                else:
+                    angle=atan2(X,.019-Y)
+                    centre=atan2(x,.019-y)
+                    angle+=2*pi*round((centre-angle)/(2*pi))
+                    loop[uv].uv=(.5+.13*angle/1.28,(h-.845)/1.28)
+                shade=.8+.2*min(1,max(0,(h-.92)*4))
+            if name=='Pants':
+                shade=.73+.24*min(1,max(0,(.845-h)*4))+.09*cos(h*21)
+                if y>.022 and z>.62:
+                    loop[uv].uv=((409+X*392)/512,max(267,280+(h-.68)*392)/512)
+                if h<.15:shade=.62
+            if name=='Hair':shade=.68+max(0,h-1.59)*2.65
+            loop[paint]=colour(col,shade)
         f.material_index=0
 
-    # Short stand collar, front zip, contrasting welts and knitted cuffs.
-    loft([(0,.027,1.421,.108,.103),(0,.028,1.459,.099,.098),(0,.032,1.482,.084,.085),
-          (0,.032,1.491,.082,.083)],'Torso',['20394b','204654','dbc297'],.84)
-    seam([(0,-.071,1.458),(0,-.079,1.403),(0,-.085,1.35),(0,-.089,1.29),(0,-.095,1.23),
-          (0,-.097,1.18),(0,-.094,1.12)],'Torso','bdd2c9',.004)
-    seam([(0,-.075,1.452),(0,-.092,1.421)],'Torso','d98a40',.009)
+    # Turn-down collar and folded cuffs.
+    loft([(0,.027,1.41,.108,.103),(0,.028,1.449,.102,.097),(0,.031,1.474,.084,.085)],
+         'Torso',['69242b','a8322a'],.85)
     for sign,side in [(1,'L'),(-1,'R')]:
-        arm='UpperArm.'+side
-        loft([(sign*x,.02,1.373,r,h) for x,r,h in [(.267,.089,.073),(.288,.086,.07),(.298,.085,.069),(.304,.084,.068)]],
-             arm,['ecdbb1','be622e','ecc592'],1.,12,0)
-        loft([(sign*x,.021,1.364,r,r*.86) for x,r in [(.655,.053),(.673,.054),(.685,.052),(.721,.048)]],
-             'LowerArm.'+side,['224854','e5c694','142e3c'],.91,12,0)
+        shell([[(sign*x,y+d,z) for x,y,z in [(.008,-.064,1.448),(.065,-.047,1.465),
+               (.108,-.044,1.419),(.057,-.083,1.367)]] for d in [0,-.006]],'Torso','982e29')
+        loft([(sign*x,.021,1.364,r,r*.86) for x,r in [(.663,.048),(.67,.054),(.711,.049),(.716,.047)]],
+             'LowerArm.'+side,['67232a','922d2b','4a2831'],.91,12,0)
+        # Contrast foxing and a coloured heel counter on the canvas sneakers.
+        foot='Foot.'+side
+        loft([(sign*.122,-.079,z,w,d) for z,w,d in [(.003,.043,.104),(.008,.047,.112),
+              (.019,.047,.112),(.024,.046,.109),(.032,.044,.104)]],
+             foot,['845433','f6edda','b44432','e3dac2'],.68,16)
+        loft([(sign*.118,.017,z,w,.017) for z,w in [(.024,.041),(.058,.034),(.069,.029)]],
+             foot,['a33429','e8d8ae'],.8,10)
         # The shoe already follows the independent foot control.
         for j in range(3):
             y=-.07-.02*j
             seam([(sign*.097,y,.042-.005*j),(sign*.121,y-.005,.052-.006*j),
-                  (sign*.145,y,.042-.005*j)],'Foot.'+side,'e8dec6',.003,(0,1,0))
+                  (sign*.145,y,.042-.005*j)],'Foot.'+side,'39435d',.003,(0,1,0))
         seam([(sign*.019,-.082,1.631),(sign*.036,-.081,1.636),
               (sign*.053,-.073,1.63)],'Head','503431',.0038,(0,0,1))
         loft([(sign*.035,-.079,1.611,.001,.001),(sign*.035,-.079,1.614,.003,.003),
               (sign*.035,-.079,1.617,.001,.001)],'Head','fae9ce',1,6)
     seam([(-.021,-.084,1.54),(0,-.089,1.537),(.021,-.084,1.54)],'Head','843f37',.0028,(0,0,1))
 
-    # Canvas daypack, attached to the upper spine so the full load moves as one
-    # through cycling, banking, running and landing. Rolled seams use six sides.
-    bone='Torso'
-    loft([(0,.172,1.023,.113,.044),(0,.172,1.039,.145,.071),(0,.176,1.088,.151,.078),
-          (0,.183,1.101,.152,.079),(0,.19,1.258,.148,.073),(0,.188,1.354,.135,.063),
-          (0,.184,1.393,.105,.05),(0,.18,1.406,.066,.037)],bone,
-         ['603b2c','7e4831','462f29','b96131','c87039','ce7840','df9151'],.53)
-    loft([(0,.241,1.098,.089,.024),(0,.25,1.113,.113,.035),(0,.25,1.20,.115,.035),
-          (0,.249,1.208,.114,.036),(0,.247,1.222,.103,.031)],bone,
-         ['95482a','c36631','433433','df8c4c'],.52)
-    seam([(-.05,.166,1.39),(-.035,.166,1.431),(.033,.166,1.431),(.05,.166,1.39)],bone,'362e2c',.008,(0,1,0))
-    seam([(-.123,.217,1.37),(-.1,.22,1.389),(-.063,.218,1.405),(0,.218,1.412),
-          (.063,.218,1.405),(.1,.22,1.389),(.123,.217,1.37)],bone,'4d352b',.004,(0,1,0))
-    # Leather lash tab and the two slots on the rear.
-    shell([[(0,y,1.262),(.035,y,1.301),(0,y,1.34),(-.035,y,1.301)] for y in [.255,.268]],bone,'e7b579')
-    for s in [-1,1]:
-        seam([(s*.008,.27,1.291),(s*.008,.27,1.312)],bone,'523832',.003)
-        seam([(s*.069,.281,1.206),(s*.075,.29,1.18)],bone,'e0b981',.005)
-        seam([(s*.087,.171,1.356),(s*.1,.125,1.436),(s*.105,.08,1.461),
-              (s*.109,.029,1.467),(s*.113,-.026,1.452),(s*.121,-.061,1.408),
-              (s*.126,-.08,1.335),(s*.128,-.074,1.275),(s*.134,-.039,1.221),
-              (s*.134,.021,1.173),(s*.144,.144,1.119)],bone,'202932',.022,thickness=.008)
-        seam([(s*.125,-.086,1.35),(s*.129,-.084,1.322)],bone,'a48256',.023,thickness=.005)
+    # Layered chin-length hair. Each overlapping lock stays with the head
+    # even during takeoff, instead of deforming with the spine and collar.
+    for j in range(19):
+        angle=-.31+j*(pi+.62)/18
+        rows=[]
+        end=.031*sin(2.5*j)+.013*cos(4.3*j)+.035*abs(cos(angle))
+        for i,(z,r,w,d) in enumerate([(1.467,.116,.005,.006),(1.504,.109,.016,.017),
+                                       (1.558,.104,.022,.023),(1.618,.115,.023,.024),
+                                       (1.682,.093,.027,.028),(1.723,.058,.022,.026),
+                                       (1.74,.026,.014,.014)]):
+            a=angle+.066*sin(j*3.1+i*.87)-.098*cos(i*.93)+.022*i
+            z+=end*max(0,1-i*.28)
+            r+=.006*sin(j*11+i*1.1)
+            rows.append((r*cos(a)*.85,.022+r*sin(a),z,w,d))
+        loft(rows,'Head',['412921','49302a','52362c','49312a','39231f'][j%5],.95,8)
+    for j in range(5):
+        a=j*.006
+        seam([(-.058+a,-.038,1.709),(-.046+a,-.064,1.699),
+              (.012+a,-.078,1.679-j*.004),(.06+a,-.064+j*.005,1.642-j*.005),
+              (.08+a*.5,-.042+j*.005,1.613-j*.006)],'Head','50312a' if j%2 else '442a23',
+              .013,(0,1,0),.011)
     bm.normal_update()
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     bm.to_mesh(mesh.data)
     bm.free()
     mesh.data.materials.clear()
-    material=bpy.data.materials.new('Civilian canvas and denim')
+    material=bpy.data.materials.new('Checked flannel and denim')
     material.use_nodes=True
     shader=material.node_tree.nodes.get('Principled BSDF')
     shader.inputs['Roughness'].default_value=.86
-    vertex=material.node_tree.nodes.new('ShaderNodeVertexColor')
-    vertex.layer_name='Cloth'
-    material.node_tree.links.new(vertex.outputs['Color'],shader.inputs['Base Color'])
+    cloth=material.node_tree.nodes.new('ShaderNodeTexImage')
+    cloth.image=plaid()
+    material.node_tree.links.new(cloth.outputs['Color'],shader.inputs['Base Color'])
     mesh.data.materials.append(material)

@@ -66,11 +66,12 @@ for action in list(bpy.data.actions):
 bpy.context.scene.frame_set(1)
 output = ROOT / 'public/assets/characters/civilian.glb'
 bpy.ops.export_scene.gltf(filepath=str(output), export_format='GLB',
+    export_vertex_color='NAME', export_vertex_color_name='Cloth', export_all_vertex_colors=False,
     export_animations=True, export_animation_mode='NLA_TRACKS', export_force_sampling=True)
 report = {'source': 'https://poly.pizza/m/HMnuH5geEG', 'license': 'CC0-1.0',
           'clips': selected, 'triangles': sum(len(p.vertices)-2 for p in mesh.data.polygons),
           'height_source': height, 'bones': len(rig.data.bones),
-          'adaptations': ['smooth subdivision', 'one vertex-coloured skin', 'windbreaker, cuffs, denim, trainers and canvas daypack'],
+          'adaptations': ['smooth subdivision', 'one skin with vertex colours and a procedural textile', 'checked flannel shirt, blue jeans, canvas sneakers and layered hair'],
           'limitation': 'Stylized proportions and simplified hands and facial detail.'}
 (ROOT / 'assets/characters/player/runtime-report.json').write_text(json.dumps(report, indent=2))
 print(json.dumps(report))
