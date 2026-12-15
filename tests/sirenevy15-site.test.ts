@@ -5,6 +5,7 @@ import type {Building,Point,WorldData} from '../src/world/types';
 import {installElevation,installTerrainCuts} from '../src/world/elevation';
 import {terrainCutsAt,spacesAt,roadsAt} from '../src/timeline/environment';
 import {siteGeometry,sitePalette,siteSurface} from '../src/buildings/site-model';
+import {spaceGround} from '../src/environment/public-spaces';
 import {stripHeight} from '../src/environment/surfaces';
 import {buildingDatum,buildingProfile} from '../src/buildings/profile';
 import {entranceSurface,entranceColliders} from '../src/buildings/entrance';
@@ -35,6 +36,35 @@ describe('Сиреневый 15 authored house/yard model',()=>{
   const changed=[...g.buffers.keys()].filter(k=>JSON.stringify(sitePalette(model,1985)[k])!==JSON.stringify(sitePalette(model,2025)[k]));
   expect(changed.length).toBeGreaterThan(10);
   expect(siteGeometry(house())!.surfaces.length).toBe(g.surfaces.length);
+ });
+ it('separates dated post-office decoration and inferred glazing from permanent access geometry',()=>{
+  const model=house().siteModel!.value;
+  expect(model.parts.filter(p=>p.id?.startsWith('post-doors-'))).toHaveLength(2);
+  expect(model.parts.filter(p=>p.kind==='column'&&p.mat==='postPillar')).toHaveLength(4);
+  const posts=siteGeometry(house())!.buffers.get('metal')!;
+  for(let i=0;i<posts.n.length;i+=3)expect(Math.hypot(posts.n[i],posts.n[i+1],posts.n[i+2])).toBeCloseTo(1);
+  const glazing=([1985,2005,2025] as const).map(year=>{
+    const b=buildingModelsAt(data,year).find(b=>b.id===id)!;
+    expect(!!sitePalette(model,year).postBoard.legend).toBe(year===2005);
+    return b.towerDetail!.value.loggias!.openShare!;
+  });
+  expect(glazing[0]).toBeGreaterThan(glazing[1]);expect(glazing[1]).toBeGreaterThan(glazing[2]);
+  expect(house().towerDetail!.value.loggias!.openShare).toBe(.15);
+ });
+ it('joins both eastern stair axes to the boulevard and keeps tree trunks out of the paving',()=>{
+  for(const year of [1985,2005,2025] as const){
+   const paths=spacesAt(data,year).filter(s=>s.id.startsWith('sirenevy15-east-'));
+   expect(paths.length).toBe(2);
+   for(const s of paths){
+    const granite=s.id.includes('granite');
+    for(const d of [granite?7.51:5.01,12,18,23])expect(inPolygon(edgePoint(house(),2,granite?22.6:12.5,d),s.points)).toBe(true);
+    for(const t of data.environment!.trees.filter(t=>(t.from??1985)<=year&&(t.to??2025)>=year))expect(inPolygon(t.position,s.points),t.id).toBe(false);
+    if(year===2025){
+      const uv=spaceGround(s)[0].surfaceUV!;
+      expect(uv(...s.points[0])[1]).toBeCloseTo(0);expect(uv(...s.points[3])[1]).toBeCloseTo(1);
+    }
+   }
+  }
  });
  it('keeps the shared paving outlines identical across eras with era finishes',()=>{
   const outline=(year:1985|2005|2025)=>spacesAt(data,year).filter(s=>s.id.startsWith('sirenevy15-')).map(s=>JSON.stringify(s.points));

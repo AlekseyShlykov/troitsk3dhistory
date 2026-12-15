@@ -36,6 +36,11 @@ export function buildingModelsAt(data:WorldData,year:Year){
   const modern=new Map(snapshot(data,BUILDING_MODEL_YEAR).map(b=>[b.id,b]));
   return snapshot(data,year).map(b=>{
     const appearance=modern.get(b.id);
-    return applyPresentation(appearance?{...b,facade:appearance.facade}:b,year);
+    const visual=applyPresentation(appearance?{...b,facade:appearance.facade}:b,year);
+    // Keep the tower footprint and access model. Only the mix of balcony
+    // finishes and frames varies with the date of the observations.
+    const tower=visual.towerDetail,loggias=tower?.value.loggias,period=loggias?.periods?.[year];
+    if(!tower||!loggias||!period)return visual;
+    return {...visual,towerDetail:{...tower,value:{...tower.value,loggias:{...loggias,...period}}}};
   });
 }

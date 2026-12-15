@@ -35,11 +35,12 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   const wood=scene.getMaterialByName('loggia-wood-frames') as StandardMaterial|null??material(scene,'loggia-wood-frames','#7a5638'),fin=m.entryWall,recess=scene.getMaterialByName('loggia-open-recess') as StandardMaterial|null??material(scene,'loggia-open-recess','#4a4f4f');
   const cached=(name:string,finish:string,tint:string)=>{const old=scene.getMaterialByName(name) as StandardMaterial|null;if(old)return old;const mat=wallMaterial(scene,finish,tint);mat.name=name;return mat;};
   const lg=spec.loggias,cladding=lg?.claddingColor?(scene.getMaterialByName('ribbed-gray-loggia-'+lg.claddingColor) as StandardMaterial|null??loggiaCladding(scene,lg.claddingColor)):m.rail;
+  const lining=lg?.periods?cached('tower-inset-mosaic','mosaic','#969691'):fin;
   const accents=(lg?.accentColors??[]).map(tint=>cached('tower-accent-'+tint,'cladding',tint));
 
   // Full-width loggia bands divided into observed bays by white partition fins.
   for(const edge of spec.loggias?.edges??[]){
-    const f=edgeFrame(points,edge,base),bays=spec.loggias!.bays,bay=f.length/bays,front=.62;
+    const f=edgeFrame(points,edge,base),bays=spec.loggias!.bays,bay=f.length/bays,front=lg?.depth??.62,panels=lg?.panels??1;
     for(let floor=spec.loggias!.edgeFromFloor?.[String(edge)]??1;floor<b.floors.value;floor++){
       const y=levels[floor],h=levels[floor+1]-levels[floor];
       add('tower-loggia-slabs',m.trim,f.at(f.length/2,y+.06,front/2+.02),new Vector3(f.length+.05,.14,front+.04),f.yaw);
@@ -47,13 +48,19 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
       // Renovated Central20/22 bands have small green/turquoise panels;
       // locations below are a deterministic interpretation, not a flat-by-flat count.
       for(let j=0;j<accents.length;j++)add('tower-loggia-colour-inserts',accents[j],f.at(f.length*(.16+((floor*3+j*5)%11)/16),y+.6,front+.036),new Vector3(j?.23:.7,.9,.012),f.yaw);
+      for(let j=1;j<bays*panels;j++){
+        add('tower-parapet-joint',m.metal,f.at(j*bay/panels,y+.6,front+.035),new Vector3(j%panels ? .022 : .046,.91,.022),f.yaw);
+      }
       add('tower-loggia-parapet-caps',m.trim,f.at(f.length/2,y+1.08,front),new Vector3(f.length-.1,.05,.1),f.yaw);
       for(let k=0;k<=bays;k++)add('tower-loggia-fins',fin,f.at(Math.min(f.length-.16,Math.max(.16,k*bay)),y+h/2+.07,front/2),new Vector3(.32,h-.14,front),f.yaw);
       for(let k=0;k<bays;k++){
-        const r=random(),mid=(k+.5)*bay,w=bay-.38,gy=y+1.11,gh=h-1.26;
+        // A separate stream per bay preserves the location of existing
+        // open loggias as neighbouring bays acquire glazing over time.
+        const paneRandom=lg?.periods?seeded(hash([b.id,edge,floor,k].join('/'))):random;
+        const r=paneRandom(),mid=(k+.5)*bay,w=bay-.38,gy=y+1.11,gh=h-1.26;
         if(r<(spec.loggias!.openShare??.15)){
           const observed=spec.loggias!.openWindows;
-          add('tower-loggia-recesses',observed?fin:recess,f.at(mid,gy+gh/2,.03),new Vector3(w,gh,.04),f.yaw);
+          add('tower-loggia-recesses',observed?lining:recess,f.at(mid,gy+gh/2,.03),new Vector3(w,gh,.04),f.yaw);
           if(observed){
             for(const [s,pw] of [[mid-w*.24,.8],[mid+w*.14,Math.min(1.7,w*.34)]] as const){
               add('tower-loggia-inner-window-frames',fin,f.at(s,gy+gh*.51,.075),new Vector3(pw+.12,gh*.85,.045),f.yaw);
@@ -66,9 +73,9 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
         const frames=r<(spec.loggias!.openShare??.15)+(spec.loggias!.woodShare??.2)?wood:fin;
         add('tower-loggia-glass',m.balconyGlass,f.at(mid,gy+gh/2,front-.02),new Vector3(w,gh,.035),f.yaw);
         for(const yy of [gy+.03,gy+gh-.03])add('tower-loggia-rails',frames,f.at(mid,yy,front),new Vector3(w,.06,.07),f.yaw);
-        const lights=Math.max(3,Math.round(w/.75)+(random()>.5?1:0));
+        const lights=Math.max(3,Math.round(w/.75)+(paneRandom()>.5?1:0));
         for(let j=0;j<=lights;j++)add('tower-loggia-mullions',frames,f.at(mid-w/2+j*w/lights,gy+gh/2,front),new Vector3(.055,gh,.07),f.yaw);
-        if(random()>.55)add('tower-loggia-transoms',frames,f.at(mid,gy+gh*.72,front),new Vector3(w,.045,.06),f.yaw);
+        if(paneRandom()>.55)add('tower-loggia-transoms',frames,f.at(mid,gy+gh*.72,front),new Vector3(w,.045,.06),f.yaw);
       }
     }
     // Ribbed cladding also closes the band ends against the end walls.

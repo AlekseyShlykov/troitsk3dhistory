@@ -10,6 +10,7 @@
 |---|---|---|---|
 | Площадь у Книжника | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2025) |
 | Сиреневый бульвар у горки | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2025) |
+| Почта, Сиреневый бульвар, 15 | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2025) |
 
 Состав зданий, дороги, площадки, фонари и озеленение зависят от года. Для геометрии домов во всех эпохах используются модели 2025 года. Когда есть сведения о прежней отделке, материалы фасадов меняются. В остальных случаях остаётся современная отделка. Часть деталей восстановлена по соседним годам. Например, панорама 2010 года даёт лишь приблизительное представление о состоянии улицы в 2005-м.
 
@@ -34,9 +35,9 @@
 
 ### Персонаж
 
-У героя ветровка, джинсы, кеды и небольшой рюкзак. На велосипеде педали вращаются при движении, при повороте герой наклоняется вместе с рамой. В полёте направление задаёт камера, а при движении вбок меняется крен. Через круглое окно рядом с лестницей у Книжника можно пролететь с обеих сторон.
+У персонажа волосы до шеи, клетчатая рубашка, джинсы и светлые кроссовки. На велосипеде педали вращаются при движении, при повороте герой наклоняется вместе с рамой. В полёте направление задаёт камера, а при движении вбок меняется крен. Через круглое окно рядом с лестницей у Книжника можно пролететь с обеих сторон.
 
-В основе персонажа лежит [модель Man от Quaternius](https://poly.pizza/m/HMnuH5geEG) под лицензией CC0. Для игры доработаны одежда, лицо и снаряжение. [Сценарий подготовки в Blender](scripts/character-processing/prepare.py) использует локальную [исходную модель](assets/characters/player/man-source.glb).
+В основе персонажа лежит [модель Man от Quaternius](https://poly.pizza/m/HMnuH5geEG) под лицензией CC0. Для игры доработаны одежда, лицо и причёска. [Сценарий подготовки в Blender](scripts/character-processing/prepare.py) использует локальную [исходную модель](assets/characters/player/man-source.glb).
 
 ## Запуск на своём компьютере
 

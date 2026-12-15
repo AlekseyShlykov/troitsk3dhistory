@@ -32,7 +32,9 @@ describe('shared2025 building appearance with independent historical presence',(
    for(const b of models){
     const source=modern.get(b.id);if(!source||presentationAt(b,year))continue;
     expect(b.facade).toEqual(source.facade);
-    expect(towerDetailAt(b,BUILDING_MODEL_YEAR)).toEqual(towerDetailAt(source,2025));
+    const tower=towerDetailAt(source,2025),period=tower?.loggias?.periods?.[year];
+    const expected=period?{...tower,loggias:{...tower!.loggias,...period}}:tower;
+    expect(towerDetailAt(b,BUILDING_MODEL_YEAR)).toEqual(expected);
     for(const entry of b.entrances?.value??[])expect(entranceDesign(b,entry,BUILDING_MODEL_YEAR)).toEqual(entranceDesign(source,entry,2025));
     if(b.lowPanelAsset)expect(lowPanelFor(b,BUILDING_MODEL_YEAR,low)).toBe(low);
    }

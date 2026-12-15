@@ -422,6 +422,7 @@ def main():
         h['from']=h.pop('from_');h.update(to=2025,confidence='inferred',evidence=['osm-versions-2025'],note='OSM barrier=hedge (current mapping); presence before 2025 not established.')
     review=ROOT/'data/overrides/roadside-hedges.json'
     if review.exists():hedges+=json.loads(review.read_text())['hedges']
+    hedges.extend(copy.deepcopy(district.get('hedges',[])))
     data['environment']['hedges']=hedges
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():

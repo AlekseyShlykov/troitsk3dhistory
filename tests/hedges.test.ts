@@ -6,9 +6,14 @@ import {hedgesAt,roadsAt} from '../src/timeline/environment';
 const data=raw as unknown as WorldData;
 const segDist=(p:number[],a:number[],b:number[])=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/((dx*dx+dz*dz)||1)));return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dz*t);};
 describe('roadside hedges from the 2025 panorama review',()=>{
- it('adds attributed 2025-only hedges and shrub rows',()=>{
+ it('keeps modern hedges out of earlier years and dates the two post office shrub rows',()=>{
   const h=hedgesAt(data,2025);expect(h.length).toBeGreaterThan(50);
-  expect(hedgesAt(data,1985)).toHaveLength(0);expect(hedgesAt(data,2005)).toHaveLength(0);
+  expect(hedgesAt(data,1985)).toHaveLength(0);const earlier=hedgesAt(data,2005);
+  expect(earlier).toHaveLength(2);
+  for(const row of earlier){
+    expect(row.kind).toBe('shrubs');expect(row.evidence).toContain('pastvu-1080597');
+    expect(row.confidence).toBe('inferred');expect(row.to).toBe(2005);
+  }
   for(const x of h){expect(['hedge','shrubs']).toContain(x.kind);expect(x.evidence.length).toBeGreaterThan(0);for(const id of x.evidence)expect(data.evidence.some(e=>e.id===id),id).toBe(true);}
  });
  it('keeps hedges off the carriageways and paths',()=>{

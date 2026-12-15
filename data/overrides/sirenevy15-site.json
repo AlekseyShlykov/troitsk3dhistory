@@ -6,6 +6,233 @@
     "value": {
      "basis": "sirenevy15-access-review-2026",
      "palettes": {
+      "1985": {
+       "brick": {
+        "finish": "brick",
+        "color": "#b65e3a"
+       },
+       "brickBank": {
+        "finish": "brick",
+        "color": "#ab5f3d"
+       },
+       "siding": {
+        "finish": "siding",
+        "color": "#e5e4db"
+       },
+       "frieze": {
+        "finish": "frieze",
+        "color": "#cfd0c8"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#647477"
+       },
+       "blinds": {
+        "finish": "glass",
+        "color": "#4d6164"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#e2e2da"
+       },
+       "grille": {
+        "finish": "paint",
+        "color": "#54585a"
+       },
+       "concrete": {
+        "finish": "concrete",
+        "color": "#a4a49c"
+       },
+       "granite": {
+        "finish": "concrete",
+        "color": "#a2a097"
+       },
+       "graniteRed": {
+        "finish": "concrete",
+        "color": "#aaa69c"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6c5237"
+       },
+       "doorGlass": {
+        "finish": "glass",
+        "color": "#41555e"
+       },
+       "soffit": {
+        "finish": "ribs",
+        "color": "#cdcfc8",
+        "tile": 1.25
+       },
+       "fascia": {
+        "finish": "siding",
+        "color": "#e0dfd6"
+       },
+       "metal": {
+        "finish": "paint",
+        "color": "#d1d1c9"
+       },
+       "oxide": {
+        "finish": "paint",
+        "color": "#7a8082"
+       },
+       "grating": {
+        "finish": "grating",
+        "color": "#666a6b"
+       },
+       "cap": {
+        "finish": "concrete",
+        "color": "#b5b4ac"
+       },
+       "bankSign": {
+        "finish": "siding",
+        "color": "#e0dfd6"
+       },
+       "binGrey": {
+        "finish": "paint",
+        "color": "#4d5d50"
+       },
+       "binGreen": {
+        "finish": "paint",
+        "color": "#4d5d50"
+       },
+       "plinth": {
+        "finish": "stone",
+        "color": "#a49a8d"
+       },
+       "drive": {
+        "finish": "concrete",
+        "color": "#656766",
+        "tile": 3
+       },
+       "postPillar": {
+        "finish": "paint",
+        "color": "#dcd8cb"
+       },
+       "postBoard": {
+        "finish": "siding",
+        "color": "#e0dfd6"
+       }
+      },
+      "2005": {
+       "brick": {
+        "finish": "brick",
+        "color": "#b9693f"
+       },
+       "brickBank": {
+        "finish": "brick",
+        "color": "#a65f40"
+       },
+       "siding": {
+        "finish": "siding",
+        "color": "#dad9d0"
+       },
+       "frieze": {
+        "finish": "frieze",
+        "color": "#c6c7c0"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#647477"
+       },
+       "blinds": {
+        "finish": "blinds",
+        "color": "#a3aaa6"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#deded7"
+       },
+       "grille": {
+        "finish": "paint",
+        "color": "#45494a"
+       },
+       "concrete": {
+        "finish": "concrete",
+        "color": "#9b9a92"
+       },
+       "granite": {
+        "finish": "concrete",
+        "color": "#9d9b93"
+       },
+       "graniteRed": {
+        "finish": "concrete",
+        "color": "#a6a298"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#5b4a3a"
+       },
+       "doorGlass": {
+        "finish": "glass",
+        "color": "#41555e"
+       },
+       "soffit": {
+        "finish": "ribs",
+        "color": "#c3c4ba",
+        "tile": 1.25
+       },
+       "fascia": {
+        "finish": "siding",
+        "color": "#d6d5cc"
+       },
+       "metal": {
+        "finish": "paint",
+        "color": "#91afa8"
+       },
+       "oxide": {
+        "finish": "paint",
+        "color": "#64706f"
+       },
+       "grating": {
+        "finish": "grating",
+        "color": "#585b5c"
+       },
+       "cap": {
+        "finish": "concrete",
+        "color": "#b0afa7"
+       },
+       "bankSign": {
+        "finish": "siding",
+        "color": "#d6d5cc"
+       },
+       "binGrey": {
+        "finish": "paint",
+        "color": "#566a5b"
+       },
+       "binGreen": {
+        "finish": "paint",
+        "color": "#4b6550"
+       },
+       "plinth": {
+        "finish": "stone",
+        "color": "#968c82"
+       },
+       "drive": {
+        "finish": "concrete",
+        "color": "#656766",
+        "tile": 3
+       },
+       "postPillar": {
+        "finish": "paint",
+        "color": "#9db8a8"
+       },
+       "postBoard": {
+        "finish": "sign",
+        "color": "#214689",
+        "legend": [
+         [
+          "142190",
+          "ТЕЛЕФОН"
+         ],
+         [
+          "ПОЧТА",
+          "ТЕЛЕГРАФ"
+         ]
+        ],
+        "side": "ИНТЕРНЕТ"
+       }
+      },
       "2025": {
        "brick": {
         "finish": "brick",
@@ -33,7 +260,7 @@
        },
        "frame": {
         "finish": "paint",
-        "color": "#dcdfdb"
+        "color": "#e2e2da"
        },
        "grille": {
         "finish": "paint",
@@ -61,7 +288,8 @@
        },
        "soffit": {
         "finish": "ribs",
-        "color": "#41474a"
+        "color": "#cdcfc8",
+        "tile": 1.25
        },
        "fascia": {
         "finish": "siding",
@@ -103,204 +331,14 @@
         "finish": "concrete",
         "color": "#656766",
         "tile": 3
-       }
-      },
-      "2005": {
-       "brick": {
-        "finish": "brick",
-        "color": "#b9693f"
        },
-       "brickBank": {
-        "finish": "brick",
-        "color": "#a65f40"
+       "postPillar": {
+        "finish": "paint",
+        "color": "#acb8b2"
        },
-       "siding": {
+       "postBoard": {
         "finish": "siding",
-        "color": "#dad9d0"
-       },
-       "frieze": {
-        "finish": "frieze",
-        "color": "#c6c7c0"
-       },
-       "glass": {
-        "finish": "glass",
-        "color": "#475a5d"
-       },
-       "blinds": {
-        "finish": "blinds",
-        "color": "#a3aaa6"
-       },
-       "frame": {
-        "finish": "paint",
-        "color": "#c8cbc4"
-       },
-       "grille": {
-        "finish": "paint",
-        "color": "#45494a"
-       },
-       "concrete": {
-        "finish": "concrete",
-        "color": "#9b9a92"
-       },
-       "granite": {
-        "finish": "concrete",
-        "color": "#9d9b93"
-       },
-       "graniteRed": {
-        "finish": "concrete",
-        "color": "#a6a298"
-       },
-       "door": {
-        "finish": "paint",
-        "color": "#5b4a3a"
-       },
-       "doorGlass": {
-        "finish": "glass",
-        "color": "#536568"
-       },
-       "soffit": {
-        "finish": "ribs",
-        "color": "#c3c2b8"
-       },
-       "fascia": {
-        "finish": "siding",
-        "color": "#d6d5cc"
-       },
-       "metal": {
-        "finish": "paint",
-        "color": "#787d80"
-       },
-       "oxide": {
-        "finish": "paint",
-        "color": "#64706f"
-       },
-       "grating": {
-        "finish": "grating",
-        "color": "#585b5c"
-       },
-       "cap": {
-        "finish": "concrete",
-        "color": "#b0afa7"
-       },
-       "bankSign": {
-        "finish": "siding",
-        "color": "#d6d5cc"
-       },
-       "binGrey": {
-        "finish": "paint",
-        "color": "#566a5b"
-       },
-       "binGreen": {
-        "finish": "paint",
-        "color": "#4b6550"
-       },
-       "plinth": {
-        "finish": "stone",
-        "color": "#968c82"
-       },
-       "drive": {
-        "finish": "concrete",
-        "color": "#656766",
-        "tile": 3
-       }
-      },
-      "1985": {
-       "brick": {
-        "finish": "brick",
-        "color": "#b65e3a"
-       },
-       "brickBank": {
-        "finish": "brick",
-        "color": "#ab5f3d"
-       },
-       "siding": {
-        "finish": "siding",
-        "color": "#e5e4db"
-       },
-       "frieze": {
-        "finish": "frieze",
-        "color": "#cfd0c8"
-       },
-       "glass": {
-        "finish": "glass",
-        "color": "#3e5155"
-       },
-       "blinds": {
-        "finish": "glass",
-        "color": "#4d6164"
-       },
-       "frame": {
-        "finish": "paint",
-        "color": "#bfc2bc"
-       },
-       "grille": {
-        "finish": "paint",
-        "color": "#54585a"
-       },
-       "concrete": {
-        "finish": "concrete",
-        "color": "#a4a49c"
-       },
-       "granite": {
-        "finish": "concrete",
-        "color": "#a2a097"
-       },
-       "graniteRed": {
-        "finish": "concrete",
-        "color": "#aaa69c"
-       },
-       "door": {
-        "finish": "paint",
-        "color": "#6c5237"
-       },
-       "doorGlass": {
-        "finish": "glass",
-        "color": "#4a5b5e"
-       },
-       "soffit": {
-        "finish": "ribs",
-        "color": "#cdccc2"
-       },
-       "fascia": {
-        "finish": "siding",
-        "color": "#e0dfd6"
-       },
-       "metal": {
-        "finish": "paint",
-        "color": "#8a8e8f"
-       },
-       "oxide": {
-        "finish": "paint",
-        "color": "#7a8082"
-       },
-       "grating": {
-        "finish": "grating",
-        "color": "#666a6b"
-       },
-       "cap": {
-        "finish": "concrete",
-        "color": "#b5b4ac"
-       },
-       "bankSign": {
-        "finish": "siding",
-        "color": "#e0dfd6"
-       },
-       "binGrey": {
-        "finish": "paint",
-        "color": "#4d5d50"
-       },
-       "binGreen": {
-        "finish": "paint",
-        "color": "#4d5d50"
-       },
-       "plinth": {
-        "finish": "stone",
-        "color": "#a49a8d"
-       },
-       "drive": {
-        "finish": "concrete",
-        "color": "#656766",
-        "tile": 3
+        "color": "#b8bcbb"
        }
       }
      },
@@ -309,7 +347,7 @@
        "kind": "box",
        "edge": 6,
        "s": [
-        0.0,
+        0,
         6.4
        ],
        "d": [
@@ -327,7 +365,7 @@
        "kind": "box",
        "edge": 6,
        "s": [
-        0.0,
+        0,
         6.4
        ],
        "d": [
@@ -367,7 +405,7 @@
         },
         {
          "y": [
-          1.0,
+          1,
           2.85
          ],
          "glass": "blinds"
@@ -384,7 +422,7 @@
         {
          "y": [
           0.22,
-          1.0
+          1
          ],
          "mat": "siding"
         },
@@ -419,19 +457,19 @@
        "thickness": 0.38,
        "d": [
         0,
-        5.0
+        5
        ],
        "y": [
         -1.3,
         3.25
        ],
        "hole": {
-        "d": 3.55,
-        "y": 0.95,
-        "r": 0.6
+        "d": 3.34,
+        "y": 1.46,
+        "r": 0.71
        },
        "mat": "brick",
-       "trim": "frame",
+       "trim": "brick",
        "id": "original-3"
       },
       {
@@ -477,7 +515,7 @@
        "edge": 6,
        "axis": "d",
        "run": [
-        5.0,
+        5,
         2.3
        ],
        "across": [
@@ -499,7 +537,7 @@
        ],
        "to": [
         12.85,
-        5.0,
+        5,
         {
          "ground": 0.03
         }
@@ -519,7 +557,7 @@
        ],
        "to": [
         13.45,
-        5.0,
+        5,
         {
          "ground": 0.03
         }
@@ -540,7 +578,7 @@
         ],
         [
          15.15,
-         5.0,
+         5,
          "ground"
         ]
        ],
@@ -548,7 +586,7 @@
        "heights": [
         0.9
        ],
-       "post": 1.0,
+       "post": 1,
        "solid": true,
        "id": "original-9"
       },
@@ -728,7 +766,7 @@
         24.6
        ],
        "across": [
-        1.0,
+        1,
         2.3
        ],
        "top": 0.6,
@@ -792,7 +830,7 @@
        ],
        "y": [
         3.97,
-        4.0
+        4
        ],
        "mat": "cap",
        "id": "original-22"
@@ -801,7 +839,7 @@
        "kind": "box",
        "edge": 6,
        "s": [
-        14.0,
+        14,
         14.4
        ],
        "d": [
@@ -859,7 +897,7 @@
        "kind": "box",
        "edge": 6,
        "s": [
-        26.0,
+        26,
         27.1
        ],
        "d": [
@@ -901,7 +939,7 @@
         },
         {
          "y": [
-          1.0,
+          1,
           2.85
          ],
          "glass": "blinds"
@@ -918,7 +956,7 @@
         {
          "y": [
           0.22,
-          1.0
+          1
          ],
          "mat": "siding"
         },
@@ -1005,7 +1043,7 @@
        "edge": 6,
        "points": [
         [
-         2.0,
+         2,
          0.5,
          "ground"
         ],
@@ -1026,60 +1064,55 @@
        "kind": "band",
        "edge": 2,
        "s": [
-        0.0,
-        9.0
+        0,
+        9
        ],
        "count": 3,
        "frame": "frame",
        "grille": "grille",
        "pier": {
         "mat": "siding",
-        "width": 0.32
+        "width": 0.25
        },
        "tiers": [
         {
          "y": [
-          0.95,
-          2.85
+          0.02,
+          0.68
          ],
-         "glass": "blinds"
+         "glass": "glass",
+         "mullions": 2
+        },
+        {
+         "y": [
+          1.21,
+          3.48
+         ],
+         "glass": "blinds",
+         "mullions": 2
         }
        ],
        "bands": [
         {
          "y": [
           -0.8,
-          0.45
+          0.02
          ],
          "mat": "plinth"
         },
         {
          "y": [
-          0.45,
-          0.95
+          0.68,
+          1.21
          ],
          "mat": "siding"
         },
         {
          "y": [
-          2.85,
-          3.05
-         ],
-         "mat": "siding"
-        },
-        {
-         "y": [
-          3.05,
-          3.45
-         ],
-         "mat": "frieze"
-        },
-        {
-         "y": [
-          3.45,
+          3.48,
           3.97
          ],
-         "mat": "siding"
+         "mat": "frieze"
         }
        ],
        "id": "original-32"
@@ -1088,7 +1121,7 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        0.0,
+        0,
         4.5
        ],
        "d": [
@@ -1106,10 +1139,10 @@
        "kind": "band",
        "edge": 2,
        "s": [
-        9.0,
-        16.0
+        9,
+        16
        ],
-       "count": 4,
+       "count": 3,
        "frame": "frame",
        "grille": "grille",
        "pier": {
@@ -1145,40 +1178,38 @@
        "id": "original-34"
       },
       {
-       "kind": "box",
+       "id": "post-doors-0",
+       "kind": "pane",
        "edge": 2,
        "s": [
-        11.6,
-        13.4
+        10.02,
+        12.18
        ],
-       "d": [
-        0.12,
-        0.18
-       ],
+       "d": 0.17,
        "y": [
         1.55,
-        3.65
+        3.68
        ],
-       "mat": "doorGlass",
-       "id": "original-35"
+       "divisions": 2,
+       "frame": "frame",
+       "glass": "doorGlass"
       },
       {
-       "kind": "box",
+       "id": "post-doors-1",
+       "kind": "pane",
        "edge": 2,
        "s": [
-        12.47,
-        12.53
+        12.82,
+        14.98
        ],
-       "d": [
-        0.18,
-        0.21
-       ],
+       "d": 0.17,
        "y": [
         1.55,
-        3.65
+        3.68
        ],
-       "mat": "frame",
-       "id": "original-36"
+       "divisions": 2,
+       "frame": "frame",
+       "glass": "doorGlass"
       },
       {
        "kind": "box",
@@ -1189,7 +1220,7 @@
        ],
        "d": [
         0,
-        2.0
+        2
        ],
        "y": [
         -0.8,
@@ -1204,8 +1235,8 @@
        "edge": 2,
        "axis": "d",
        "run": [
-        5.0,
-        2.0
+        5,
+        2
        ],
        "across": [
         9.5,
@@ -1221,12 +1252,12 @@
        "edge": 2,
        "points": [
         [
-         12.5,
-         2.0,
+         12.33,
+         2,
          1.55
         ],
         [
-         12.5,
+         12.33,
          5.05,
          "ground"
         ]
@@ -1235,7 +1266,7 @@
        "heights": [
         0.9
        ],
-       "post": 0.6,
+       "post": 0.5,
        "id": "original-39"
       },
       {
@@ -1249,7 +1280,7 @@
         ],
         [
          9.62,
-         2.0,
+         2,
          1.55
         ],
         [
@@ -1260,9 +1291,10 @@
        ],
        "mat": "metal",
        "heights": [
+        0.18,
         0.9
        ],
-       "post": 1.0,
+       "post": 0.23,
        "solid": true,
        "id": "original-40"
       },
@@ -1277,7 +1309,7 @@
         ],
         [
          15.38,
-         2.0,
+         2,
          1.55
         ],
         [
@@ -1288,9 +1320,10 @@
        ],
        "mat": "metal",
        "heights": [
+        0.18,
         0.9
        ],
-       "post": 1.0,
+       "post": 0.23,
        "solid": true,
        "id": "original-41"
       },
@@ -1298,12 +1331,12 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        9.0,
-        16.0
+        9,
+        16
        ],
        "d": [
         0,
-        4.0
+        5.35
        ],
        "y": [
         3.78,
@@ -1316,12 +1349,12 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        9.0,
-        16.0
+        9,
+        16
        ],
        "d": [
         0,
-        4.0
+        5.35
        ],
        "y": [
         3.85,
@@ -1334,20 +1367,20 @@
        "kind": "column",
        "edge": 2,
        "s": 9.3,
-       "d": 3.7,
+       "d": 4.56,
        "top": 3.78,
-       "r": 0.13,
-       "mat": "metal",
+       "r": 0.095,
+       "mat": "postPillar",
        "id": "original-44"
       },
       {
        "kind": "column",
        "edge": 2,
        "s": 15.7,
-       "d": 3.7,
+       "d": 4.56,
        "top": 3.78,
-       "r": 0.13,
-       "mat": "metal",
+       "r": 0.095,
+       "mat": "postPillar",
        "id": "original-45"
       },
       {
@@ -1356,8 +1389,8 @@
        "s": 9.3,
        "d": 1.3,
        "top": 3.78,
-       "r": 0.13,
-       "mat": "metal",
+       "r": 0.095,
+       "mat": "postPillar",
        "id": "original-46"
       },
       {
@@ -1366,15 +1399,15 @@
        "s": 15.7,
        "d": 1.3,
        "top": 3.78,
-       "r": 0.13,
-       "mat": "metal",
+       "r": 0.095,
+       "mat": "postPillar",
        "id": "original-47"
       },
       {
        "kind": "band",
        "edge": 2,
        "s": [
-        16.0,
+        16,
         20.4
        ],
        "count": 2,
@@ -1382,52 +1415,47 @@
        "grille": "grille",
        "pier": {
         "mat": "siding",
-        "width": 0.32
+        "width": 0.25
        },
        "tiers": [
         {
          "y": [
-          0.95,
-          2.85
+          0.02,
+          0.68
          ],
-         "glass": "blinds"
+         "glass": "glass",
+         "mullions": 2
+        },
+        {
+         "y": [
+          1.21,
+          3.48
+         ],
+         "glass": "blinds",
+         "mullions": 2
         }
        ],
        "bands": [
         {
          "y": [
           -0.8,
-          0.45
+          0.02
          ],
          "mat": "plinth"
         },
         {
          "y": [
-          0.45,
-          0.95
+          0.68,
+          1.21
          ],
          "mat": "siding"
         },
         {
          "y": [
-          2.85,
-          3.05
-         ],
-         "mat": "siding"
-        },
-        {
-         "y": [
-          3.05,
-          3.45
-         ],
-         "mat": "frieze"
-        },
-        {
-         "y": [
-          3.45,
+          3.48,
           3.97
          ],
-         "mat": "siding"
+         "mat": "frieze"
         }
        ],
        "id": "original-48"
@@ -1513,7 +1541,7 @@
         22.95
        ],
        "y": [
-        2.0,
+        2,
         3.55
        ],
        "d": 1.5,
@@ -1550,7 +1578,7 @@
         6.2
        ],
        "across": [
-        21.0,
+        21,
         24.2
        ],
        "top": 0.6,
@@ -1563,7 +1591,7 @@
        "edge": 2,
        "s": [
         20.4,
-        21.0
+        21
        ],
        "d": [
         1.5,
@@ -1609,9 +1637,9 @@
        ],
        "y": [
         0.95,
-        1.0
+        1.05
        ],
-       "mat": "granite",
+       "mat": "graniteRed",
        "id": "original-58"
       },
       {
@@ -1627,9 +1655,9 @@
        ],
        "y": [
         0.95,
-        1.0
+        1.05
        ],
-       "mat": "granite",
+       "mat": "graniteRed",
        "id": "original-59"
       },
       {
@@ -1644,52 +1672,47 @@
        "grille": "grille",
        "pier": {
         "mat": "siding",
-        "width": 0.32
+        "width": 0.25
        },
        "tiers": [
         {
          "y": [
-          0.95,
-          2.85
+          0.02,
+          0.68
          ],
-         "glass": "blinds"
+         "glass": "glass",
+         "mullions": 2
+        },
+        {
+         "y": [
+          1.21,
+          3.48
+         ],
+         "glass": "blinds",
+         "mullions": 2
         }
        ],
        "bands": [
         {
          "y": [
           -0.8,
-          0.45
+          0.02
          ],
          "mat": "plinth"
         },
         {
          "y": [
-          0.45,
-          0.95
+          0.68,
+          1.21
          ],
          "mat": "siding"
         },
         {
          "y": [
-          2.85,
-          3.05
-         ],
-         "mat": "siding"
-        },
-        {
-         "y": [
-          3.05,
-          3.45
-         ],
-         "mat": "frieze"
-        },
-        {
-         "y": [
-          3.45,
+          3.48,
           3.97
          ],
-         "mat": "siding"
+         "mat": "frieze"
         }
        ],
        "id": "original-60"
@@ -1698,7 +1721,7 @@
        "kind": "band",
        "edge": 1,
        "s": [
-        0.0,
+        0,
         6.2
        ],
        "count": 2,
@@ -1874,7 +1897,7 @@
        ],
        "y": [
         -0.8,
-        1.0
+        1
        ],
        "mat": "brick",
        "id": "original-75"
@@ -1891,7 +1914,7 @@
         0.14
        ],
        "y": [
-        1.0,
+        1,
         3.97
        ],
        "mat": "siding",
@@ -1910,7 +1933,7 @@
        ],
        "y": [
         -0.8,
-        1.0
+        1
        ],
        "mat": "brick",
        "id": "original-77"
@@ -1927,7 +1950,7 @@
         0.14
        ],
        "y": [
-        1.0,
+        1,
         3.97
        ],
        "mat": "siding",
@@ -1946,7 +1969,7 @@
        ],
        "y": [
         -0.8,
-        1.0
+        1
        ],
        "mat": "brick",
        "id": "original-79"
@@ -1963,7 +1986,7 @@
         0.14
        ],
        "y": [
-        1.0,
+        1,
         3.97
        ],
        "mat": "siding",
@@ -1979,7 +2002,7 @@
         2.1
        ],
        "across": [
-        21.0,
+        21,
         24.2
        ],
        "bottom": 0.6,
@@ -1992,7 +2015,7 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        21.0,
+        21,
         24.2
        ],
        "d": [
@@ -2026,7 +2049,7 @@
        "heights": [
         0.9
        ],
-       "post": 1.0
+       "post": 1
       },
       {
        "id": "boulevard-return-upper",
@@ -2034,7 +2057,7 @@
        "edge": 2,
        "axis": "d",
        "run": [
-        2.0,
+        2,
         9.8
        ],
        "across": [
@@ -2079,7 +2102,7 @@
        "axis": "d",
        "run": [
         9.8,
-        2.0
+        2
        ],
        "across": [
         5.9,
@@ -2106,7 +2129,7 @@
        ],
        "d": [
         0.2,
-        2.0
+        2
        ],
        "y": [
         1.4,
@@ -2122,7 +2145,7 @@
        "axis": "s",
        "run": [
         4.8,
-        -13.0
+        -13
        ],
        "across": [
         5.2,
@@ -2202,7 +2225,7 @@
        "kind": "box",
        "edge": 1,
        "s": [
-        7.0,
+        7,
         10.6
        ],
        "d": [
@@ -2343,8 +2366,520 @@
         0.5,
         0.95
        ],
-       "post": 1.0,
+       "post": 1,
        "solid": true
+      },
+      {
+       "id": "bin-lid-24",
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        23.16,
+        24.439999999999998
+       ],
+       "d": [
+        2.65,
+        3.75
+       ],
+       "y": [
+        1.2,
+        1.28
+       ],
+       "mat": "grille",
+       "onGround": true
+      },
+      {
+       "id": "bin-lid-25",
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        24.560000000000002,
+        25.84
+       ],
+       "d": [
+        2.65,
+        3.75
+       ],
+       "y": [
+        1.2,
+        1.28
+       ],
+       "mat": "grille",
+       "onGround": true
+      },
+      {
+       "id": "bin-lid-26",
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        25.96,
+        27.14
+       ],
+       "d": [
+        2.65,
+        3.75
+       ],
+       "y": [
+        1.15,
+        1.23
+       ],
+       "mat": "grille",
+       "onGround": true
+      },
+      {
+       "id": "west-pull-14.08",
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        14.055,
+        14.105
+       ],
+       "d": [
+        0.12,
+        0.18
+       ],
+       "y": [
+        1.41,
+        1.88
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "west-pull-14.32",
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        14.295,
+        14.345
+       ],
+       "d": [
+        0.12,
+        0.18
+       ],
+       "y": [
+        1.41,
+        1.88
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-transom-32",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        9
+       ],
+       "d": [
+        0.06,
+        0.12
+       ],
+       "y": [
+        2.93,
+        2.99
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-transom-48",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        16,
+        20.4
+       ],
+       "d": [
+        0.06,
+        0.12
+       ],
+       "y": [
+        2.93,
+        2.99
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-transom-60",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.8,
+        33.48
+       ],
+       "d": [
+        0.06,
+        0.12
+       ],
+       "y": [
+        2.93,
+        2.99
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-door-head-0",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        10.02,
+        12.18
+       ],
+       "d": [
+        0.21,
+        0.26
+       ],
+       "y": [
+        3.32,
+        3.39
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-kick-0",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        10.02,
+        12.18
+       ],
+       "d": [
+        0.21,
+        0.26
+       ],
+       "y": [
+        1.56,
+        1.76
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-pull-0--0.12",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        10.963000000000001,
+        10.997
+       ],
+       "d": [
+        0.21,
+        0.29
+       ],
+       "y": [
+        2.25,
+        2.6
+       ],
+       "mat": "metal"
+      },
+      {
+       "id": "post-pull-0-0.12",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        11.203,
+        11.236999999999998
+       ],
+       "d": [
+        0.21,
+        0.29
+       ],
+       "y": [
+        2.25,
+        2.6
+       ],
+       "mat": "metal"
+      },
+      {
+       "id": "post-door-head-1",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.82,
+        14.98
+       ],
+       "d": [
+        0.21,
+        0.26
+       ],
+       "y": [
+        3.32,
+        3.39
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-kick-1",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.82,
+        14.98
+       ],
+       "d": [
+        0.21,
+        0.26
+       ],
+       "y": [
+        1.56,
+        1.76
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-pull-1--0.12",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        13.763000000000002,
+        13.797
+       ],
+       "d": [
+        0.21,
+        0.29
+       ],
+       "y": [
+        2.25,
+        2.6
+       ],
+       "mat": "metal"
+      },
+      {
+       "id": "post-pull-1-0.12",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        14.003,
+        14.036999999999999
+       ],
+       "d": [
+        0.21,
+        0.29
+       ],
+       "y": [
+        2.25,
+        2.6
+       ],
+       "mat": "metal"
+      },
+      {
+       "id": "post-central-pier",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        12.18,
+        12.82
+       ],
+       "d": [
+        0.08,
+        0.24
+       ],
+       "y": [
+        1.55,
+        3.68
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-plate-9.58",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        9.28,
+        9.88
+       ],
+       "d": [
+        0.18,
+        0.21
+       ],
+       "y": [
+        2.79,
+        3.23
+       ],
+       "mat": "grille"
+      },
+      {
+       "id": "post-plate-15.42",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        15.12,
+        15.72
+       ],
+       "d": [
+        0.18,
+        0.21
+       ],
+       "y": [
+        2.79,
+        3.23
+       ],
+       "mat": "grille"
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         12.67,
+         2,
+         1.55
+        ],
+        [
+         12.67,
+         5.05,
+         "ground"
+        ]
+       ],
+       "mat": "metal",
+       "heights": [
+        0.9
+       ],
+       "post": 0.5,
+       "id": "post-paired-rail"
+      },
+      {
+       "id": "post-rail-end-2",
+       "kind": "beam",
+       "edge": 2,
+       "from": [
+        12.33,
+        2,
+        2.45
+       ],
+       "to": [
+        12.67,
+        2,
+        2.45
+       ],
+       "w": 0.05,
+       "h": 0.05,
+       "mat": "metal"
+      },
+      {
+       "id": "post-rail-end-5.05",
+       "kind": "beam",
+       "edge": 2,
+       "from": [
+        12.33,
+        5.05,
+        {
+         "ground": 0.9
+        }
+       ],
+       "to": [
+        12.67,
+        5.05,
+        {
+         "ground": 0.9
+        }
+       ],
+       "w": 0.05,
+       "h": 0.05,
+       "mat": "metal"
+      },
+      {
+       "id": "post-fascia",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        9,
+        16
+       ],
+       "d": [
+        5,
+        5.38
+       ],
+       "y": [
+        3.26,
+        3.99
+       ],
+       "mat": "fascia"
+      },
+      {
+       "id": "post-board",
+       "kind": "board",
+       "edge": 2,
+       "s": [
+        9.04,
+        15.96
+       ],
+       "d": 5.385,
+       "y": [
+        3.285,
+        3.965
+       ],
+       "mat": "postBoard"
+      },
+      {
+       "id": "post-light-housing-11.75",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        11.66,
+        11.84
+       ],
+       "d": [
+        1.32,
+        3.78
+       ],
+       "y": [
+        3.72,
+        3.78
+       ],
+       "mat": "grille"
+      },
+      {
+       "id": "post-light-strip-11.75",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        11.695,
+        11.805
+       ],
+       "d": [
+        1.37,
+        3.73
+       ],
+       "y": [
+        3.705,
+        3.73
+       ],
+       "mat": "frame"
+      },
+      {
+       "id": "post-light-housing-13.25",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        13.16,
+        13.34
+       ],
+       "d": [
+        1.32,
+        3.78
+       ],
+       "y": [
+        3.72,
+        3.78
+       ],
+       "mat": "grille"
+      },
+      {
+       "id": "post-light-strip-13.25",
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        13.195,
+        13.305
+       ],
+       "d": [
+        1.37,
+        3.73
+       ],
+       "y": [
+        3.705,
+        3.73
+       ],
+       "mat": "frame"
       }
      ],
      "walls": [
@@ -2418,9 +2953,47 @@
      "sirenevy15-site-geometry-2026",
      "pastvu-1315688",
      "pastvu-1570524",
-     "sirenevy15-access-review-2026"
+     "sirenevy15-access-review-2026",
+     "pastvu-1080597",
+     "sirenevy15-canopy-2025"
     ],
-    "note": "2026-12-08 correction: raised boulevard main porch (~1.55m), separate sunken right-hand basement door, two-run accessible ramp, south5m vehicle ascent and north stair to the upper service tier. Current panoramas inspected first; concealed upper connections and metric dimensions inferred with owner testimony. Same geometry in every era is an owner presentation convention, not a historic completion claim."
+    "note": "2026-12-08 correction: raised boulevard main porch (~1.55m), separate sunken right-hand basement door, two-run accessible ramp, south5m vehicle ascent and north stair to the upper service tier. Current panoramas inspected first; concealed upper connections and metric dimensions inferred with owner testimony. Same geometry in every era is an owner presentation convention, not a historic completion claim. Уточнение 15.12.2026 по снимкам 1985–1986, 1999–2000 и панорамам 2025 года. Ширина пролётов, высоты, степень остекления и сохранность вывески в 2005 году оценочные."
+   },
+   "towerDetail": {
+    "value": {
+     "loggias": {
+      "depth": 1.04,
+      "panels": 4,
+      "claddingColor": "#c4c6bf",
+      "periods": {
+       "1985": {
+        "openShare": 0.88,
+        "woodShare": 0.09,
+        "claddingColor": "#d8dad3"
+       },
+       "2005": {
+        "openShare": 0.44,
+        "woodShare": 0.33,
+        "claddingColor": "#c1c5c5"
+       },
+       "2025": {
+        "openShare": 0.19,
+        "woodShare": 0.18,
+        "claddingColor": "#b9bdbb"
+       }
+      }
+     }
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tower-october4-basis-2026",
+     "seven-towers-panoramas-2025",
+     "blv-617606",
+     "pastvu-1080597",
+     "pastvu-1570524",
+     "sirenevy15-canopy-2025"
+    ],
+    "note": "Рельефные светлые экраны лоджий с узкими стыками. Остекление по периодам оценочное, распределение открытых лоджий и рам по квартирам условное."
    }
   }
  },
@@ -2622,20 +3195,20 @@
    "name": "Восточный подход к бывшему отделению связи",
    "points": [
     [
-     239.73,
-     317.201
+     240.88,
+     317.684
     ],
     [
-     253.976,
-     319.901
+     259.921,
+     321.292
     ],
     [
-     252.784,
-     326.189
+     258.826,
+     327.07
     ],
     [
-     238.538,
-     323.489
+     239.785,
+     323.461
     ]
    ],
    "from": 1985,
@@ -2645,29 +3218,30 @@
    "confidence": "inferred",
    "evidence": [
     "sirenevy15-panoramas-2025",
-    "sirenevy15-site-geometry-2026"
+    "sirenevy15-site-geometry-2026",
+    "pastvu-1315688"
    ],
-   "note": "Approach from the boulevard to the wide east stair; 1985/2000 Pastvu views show the stair, the link to the boulevard is inferred."
+   "note": "Подход от бульвара к лестнице. На панораме 2025 видна серая плитка с красной каймой. Ширина, длина и покрытие прежних лет оценочные."
   },
   {
    "id": "sirenevy15-east-post-approach-2005",
    "name": "Восточный подход к бывшему отделению связи",
    "points": [
     [
-     239.73,
-     317.201
+     240.88,
+     317.684
     ],
     [
-     253.976,
-     319.901
+     259.921,
+     321.292
     ],
     [
-     252.784,
-     326.189
+     258.826,
+     327.07
     ],
     [
-     238.538,
-     323.489
+     239.785,
+     323.461
     ]
    ],
    "from": 2005,
@@ -2677,29 +3251,30 @@
    "confidence": "inferred",
    "evidence": [
     "sirenevy15-panoramas-2025",
-    "sirenevy15-site-geometry-2026"
+    "sirenevy15-site-geometry-2026",
+    "pastvu-1080597"
    ],
-   "note": "Approach from the boulevard to the wide east stair; 1985/2000 Pastvu views show the stair, the link to the boulevard is inferred."
+   "note": "Подход от бульвара к лестнице. На панораме 2025 видна серая плитка с красной каймой. Ширина, длина и покрытие прежних лет оценочные."
   },
   {
    "id": "sirenevy15-east-post-approach-2025",
    "name": "Восточный подход к бывшему отделению связи",
    "points": [
     [
-     239.73,
-     317.201
+     240.88,
+     317.684
     ],
     [
-     253.976,
-     319.901
+     259.921,
+     321.292
     ],
     [
-     252.784,
-     326.189
+     258.826,
+     327.07
     ],
     [
-     238.538,
-     323.489
+     239.785,
+     323.461
     ]
    ],
    "from": 2025,
@@ -2709,29 +3284,31 @@
    "confidence": "inferred",
    "evidence": [
     "sirenevy15-panoramas-2025",
-    "sirenevy15-site-geometry-2026"
+    "sirenevy15-site-geometry-2026",
+    "sirenevy15-canopy-2025"
    ],
-   "note": "Approach from the boulevard to the wide east stair; 1985/2000 Pastvu views show the stair, the link to the boulevard is inferred."
+   "note": "Подход от бульвара к лестнице. На панораме 2025 видна серая плитка с красной каймой. Ширина, длина и покрытие прежних лет оценочные.",
+   "bordered": true
   },
   {
    "id": "sirenevy15-east-granite-approach-1985",
    "name": "Восточный подход к гранитному крыльцу",
    "points": [
     [
-     238.898,
-     328.036
+     241.145,
+     329.337
     ],
     [
-     251.965,
-     330.512
+     257.798,
+     332.493
     ],
     [
-     250.997,
-     335.621
+     257.188,
+     335.716
     ],
     [
-     237.93,
-     333.145
+     240.534,
+     332.56
     ]
    ],
    "from": 1985,
@@ -2741,29 +3318,30 @@
    "confidence": "inferred",
    "evidence": [
     "sirenevy15-panoramas-2025",
-    "sirenevy15-site-geometry-2026"
+    "sirenevy15-site-geometry-2026",
+    "pastvu-1315688"
    ],
-   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred. Corrected basement approach; raised outer landing then descending inner stair (2026-12-08)."
+   "note": "Подход от бульвара к лестнице. На панораме 2025 видна серая плитка с красной каймой. Ширина, длина и покрытие прежних лет оценочные."
   },
   {
    "id": "sirenevy15-east-granite-approach-2005",
    "name": "Восточный подход к гранитному крыльцу",
    "points": [
     [
-     238.898,
-     328.036
+     241.145,
+     329.337
     ],
     [
-     251.965,
-     330.512
+     257.798,
+     332.493
     ],
     [
-     250.997,
-     335.621
+     257.188,
+     335.716
     ],
     [
-     237.93,
-     333.145
+     240.534,
+     332.56
     ]
    ],
    "from": 2005,
@@ -2773,29 +3351,30 @@
    "confidence": "inferred",
    "evidence": [
     "sirenevy15-panoramas-2025",
-    "sirenevy15-site-geometry-2026"
+    "sirenevy15-site-geometry-2026",
+    "pastvu-1080597"
    ],
-   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred. Corrected basement approach; raised outer landing then descending inner stair (2026-12-08)."
+   "note": "Подход от бульвара к лестнице. На панораме 2025 видна серая плитка с красной каймой. Ширина, длина и покрытие прежних лет оценочные."
   },
   {
    "id": "sirenevy15-east-granite-approach-2025",
    "name": "Восточный подход к гранитному крыльцу",
    "points": [
     [
-     238.898,
-     328.036
+     241.145,
+     329.337
     ],
     [
-     251.965,
-     330.512
+     257.798,
+     332.493
     ],
     [
-     250.997,
-     335.621
+     257.188,
+     335.716
     ],
     [
-     237.93,
-     333.145
+     240.534,
+     332.56
     ]
    ],
    "from": 2025,
@@ -2805,9 +3384,11 @@
    "confidence": "inferred",
    "evidence": [
     "sirenevy15-panoramas-2025",
-    "sirenevy15-site-geometry-2026"
+    "sirenevy15-site-geometry-2026",
+    "sirenevy15-canopy-2025"
    ],
-   "note": "Grey pavers with red border in 2025 views; earlier finishes inferred. Corrected basement approach; raised outer landing then descending inner stair (2026-12-08)."
+   "note": "Подход от бульвара к лестнице. На панораме 2025 видна серая плитка с красной каймой. Ширина, длина и покрытие прежних лет оценочные.",
+   "bordered": true
   },
   {
    "id": "sirenevy15-bank-approach-1985",
@@ -3024,6 +3605,389 @@
     "sirenevy15-site-geometry-2026"
    ],
    "note": "Yard asphalt shared by every era under the owner's same-model convention for Сиреневый 15 (2026-12-07). Outline from the 2025 frames and OSM drives; this is a presentation convention, NOT dated evidence that the surface existed in 1985/2005."
+  }
+ ],
+ "trees": [
+  {
+   "id": "s15-tree-2005-0",
+   "position": [
+    248.592,
+    315.013
+   ],
+   "height": 6,
+   "crownRadius": 1.68,
+   "species": "broadleaf",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-1080597"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2005-1",
+   "position": [
+    244.828,
+    326.819
+   ],
+   "height": 5,
+   "crownRadius": 1.4,
+   "species": "broadleaf",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-1080597"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2005-2",
+   "position": [
+    244.403,
+    337.12
+   ],
+   "height": 6,
+   "crownRadius": 1.68,
+   "species": "broadleaf",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-1080597"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-0",
+   "position": [
+    247.889,
+    313.353
+   ],
+   "height": 9,
+   "crownRadius": 2.52,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-1",
+   "position": [
+    243.434,
+    312.692
+   ],
+   "height": 8,
+   "crownRadius": 2.24,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-2",
+   "position": [
+    253.482,
+    314.719
+   ],
+   "height": 12,
+   "crownRadius": 3.36,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-3",
+   "position": [
+    239.915,
+    325.888
+   ],
+   "height": 9,
+   "crownRadius": 2.52,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-4",
+   "position": [
+    245.226,
+    327.403
+   ],
+   "height": 11,
+   "crownRadius": 3.08,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-5",
+   "position": [
+    241.641,
+    335.579
+   ],
+   "height": 10,
+   "crownRadius": 2.8,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-6",
+   "position": [
+    246.978,
+    339.643
+   ],
+   "height": 12,
+   "crownRadius": 3.36,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-7",
+   "position": [
+    210.397,
+    329.925
+   ],
+   "height": 6.8,
+   "crownRadius": 1.9,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-tree-2025-8",
+   "position": [
+    210.423,
+    332.475
+   ],
+   "height": 5.4,
+   "crownRadius": 1.51,
+   "species": "broadleaf",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  }
+ ],
+ "hedges": [
+  {
+   "id": "s15-shrub-2005-0",
+   "points": [
+    [
+     240.759,
+     312.307
+    ],
+    [
+     247.375,
+     313.917
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 1.27,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-1080597"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-shrub-2005-1",
+   "points": [
+    [
+     238.099,
+     324.729
+    ],
+    [
+     242.521,
+     325.567
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 1.48,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-1080597"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-shrub-2025-0",
+   "points": [
+    [
+     240.759,
+     312.307
+    ],
+    [
+     247.375,
+     313.917
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 1.55,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-shrub-2025-1",
+   "points": [
+    [
+     238.034,
+     325.073
+    ],
+    [
+     247.19,
+     326.707
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 1.8,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-shrub-2025-2",
+   "points": [
+    [
+     236.915,
+     333.665
+    ],
+    [
+     246.461,
+     337.001
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 1.25,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-shrub-2025-3",
+   "points": [
+    [
+     212.242,
+     332.005
+    ],
+    [
+     212.052,
+     328.712
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 0.85,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
+  },
+  {
+   "id": "s15-shrub-2025-4",
+   "points": [
+    [
+     209.372,
+     329.426
+    ],
+    [
+     210.199,
+     327.75
+    ]
+   ],
+   "kind": "shrubs",
+   "width": 1.45,
+   "height": 0.68,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy15-canopy-2025",
+    "sirenevy15-panoramas-2025"
+   ],
+   "note": "Озеленение группами по ближайшему снимку. Контур, вид растений и высота оценочные."
   }
  ]
 }

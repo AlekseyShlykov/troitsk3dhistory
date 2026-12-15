@@ -15,7 +15,7 @@ import { wallPieces } from './tower';
 /** Heights are metres above the building datum; 'ground' samples the (cut) terrain. */
 export type SiteY=number|'ground'|{ground:number};
 export type SiteFinishKind='brick'|'siding'|'frieze'|'glass'|'blinds'|'paint'|'concrete'|'stone'|'metal'|'ribs'|'grating'|'sign';
-export interface SiteFinish {finish:SiteFinishKind;color:string;tile?:number}
+export interface SiteFinish {finish:SiteFinishKind;color:string;tile?:number;legend?:string[][];side?:string}
 type Range=[number,number];
 /** All parts use the frame of footprint edge `edge`: s runs from point edge to
  * point edge+1 in metres, d is outward from the wall. */
@@ -28,6 +28,7 @@ export type SitePart=(
  |{kind:'hole-wall';edge:number;at:number;thickness:number;d:Range;y:Range;hole:{d:number;y:number;r:number};mat:string;trim?:string}
  |{kind:'band';edge:number;s:Range;count:number;frame:string;grille?:string;pier:{mat:string;width:number};
    tiers:{y:Range;glass:string;grille?:boolean;mullions?:number}[];bands:{y:Range;mat:string}[]}
+ |{kind:'board';edge:number;s:Range;y:Range;d:number;mat:string}
  |{kind:'pane';edge:number;s:Range;y:Range;d:number;glass:string;frame:string;divisions?:number}
  |{kind:'column';edge:number;s:number;d:number;top:number;r:number;mat:string}) & {id?:string};
 export interface SiteWall {id:string;points:Point[];height:number;thickness:number;piers?:boolean}
@@ -90,7 +91,10 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
     const rect=(s:Range,d:Range):Point[]=>{const s0=Math.min(...s),s1=Math.max(...s),d0=Math.min(...d),d1=Math.max(...d);return [f.xz(s0,d0),f.xz(s1,d0),f.xz(s1,d1),f.xz(s0,d1)];};
     const top=(s:Range,d:Range,h:number[])=>{const s0=Math.min(...s),s1=Math.max(...s),d0=Math.min(...d),d1=Math.max(...d);surfaces.push(strip([f.xz(s0,d0),f.xz(s0,d1),f.xz(s1,d0),f.xz(s1,d1)],h));};
     const beam=(mat:string,a:V,c:V,w:number,h:number)=>{
-      const axis=sub(c,a),side=norm(cross([0,1,0],norm(axis))),up=norm(cross(norm(axis),side));
+      const axis=sub(c,a),direction=norm(axis);
+      // A plumb post has no horizontal projection. Use the façade tangent
+      // here, otherwise the cross product collapses each post to a line.
+      const side=Math.abs(direction[1])>.9999?U:norm(cross([0,1,0],direction)),up=norm(cross(direction,side));
       solid(mat,[a[0]-side[0]*w/2-up[0]*h/2,a[1]-side[1]*w/2-up[1]*h/2,a[2]-side[2]*w/2-up[2]*h/2],scale(side,w),scale(up,h),axis);
     };
     const id=b.id+'-site-'+(part.id??index);
@@ -140,7 +144,7 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
       for(let k=1;k<pts.length;k++){
         const a=pts[k-1],c=pts[k],L=Math.hypot(c[0]-a[0],c[2]-a[2]);
         for(const h of part.heights)beam(part.mat,[a[0],a[1]+h,a[2]],[c[0],c[1]+h,c[2]],.05,.05);
-        for(let t=0;t<=L+1e-6;t+=part.post){const u=Math.min(1,t/L),p:V=[a[0]+(c[0]-a[0])*u,a[1]+(c[1]-a[1])*u,a[2]+(c[2]-a[2])*u];beam(part.mat,[p[0],p[1]-.05,p[2]],[p[0],p[1]+high,p[2]],.05,.05);}
+        for(let t=0;t<L-1e-6;t+=part.post){const u=Math.min(1,t/L),p:V=[a[0]+(c[0]-a[0])*u,a[1]+(c[1]-a[1])*u,a[2]+(c[2]-a[2])*u];beam(part.mat,[p[0],p[1]-.05,p[2]],[p[0],p[1]+high,p[2]],.05,.05);}
         if(part.solid){const ux=(c[0]-a[0])/L,uz=(c[2]-a[2])/L,w=.05;colliders.push({id:id+'-'+k,polygon:[[a[0]-uz*w,a[2]+ux*w],[c[0]-uz*w,c[2]+ux*w],[c[0]+uz*w,c[2]-ux*w],[a[0]+uz*w,a[2]-ux*w]],bottom:Math.min(a[1],c[1])-.3,top:Math.max(a[1],c[1])+high});}
       }
       const last=pts.at(-1)!;beam(part.mat,[last[0],last[1]-.05,last[2]],[last[0],last[1]+high,last[2]],.05,.05);
@@ -178,6 +182,10 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
           if(tier.grille&&part.grille){for(let s=a+.12;s<c-.05;s+=.14)box(part.grille,[s-.012,s+.012],[.11,.13],base+y0+.04,base+y1-.04);for(const y of [y0+.25,y1-.25])box(part.grille,[a+.05,c-.05],[.11,.135],base+y-.015,base+y+.015);}
         }
       }
+    }else if(part.kind==='board'){
+      // One full sign per board, independent of the width in metres.
+      const [a,c]=part.s,[low,high]=part.y,d=part.d;
+      quad(part.mat,[at(a,d,base+low),at(c,d,base+low),at(c,d,base+high),at(a,d,base+high)],N,[0,1,1,1,1,0,0,0]);
     }else if(part.kind==='pane'){
       const [a,c]=part.s,[y0,y1]=part.y,d=part.d,m=part.divisions??1;
       box(part.glass,part.s,[d,d+.04],base+y0,base+y1);
@@ -206,7 +214,7 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
 
 /** Original procedural surfaces in metric tiles. No panorama/archive pixels. */
 export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
-  const m=new StandardMaterial(name,scene),t=new DynamicTexture(name+'-texture',256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(hash(name.replace(/-\d{4}-/,'-')));
+  const m=new StandardMaterial(name,scene),t=new DynamicTexture(name+'-texture',f.legend?{width:1024,height:128}:256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(hash(name.replace(/-\d{4}-/,'-')));
   m.diffuseColor=color('#ffffff');m.specularColor.set(.04,.04,.04);m.backFaceCulling=false;
   const tile=f.tile??({brick:1,siding:1,frieze:.4,glass:2,blinds:1,paint:1,concrete:1,stone:.6,metal:1,ribs:1,grating:.5,sign:1} as const)[f.finish];
   c.fillStyle=f.color;c.fillRect(0,0,256,256);
@@ -236,6 +244,23 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
     for(let x=0;x<256;x+=26){c.fillStyle='rgba(0,0,0,.42)';c.fillRect(x,0,5,256);c.fillStyle='rgba(255,255,255,.16)';c.fillRect(x+6,0,3,256);}
   }else if(f.finish==='grating'){
     c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=3;for(let k=-256;k<256;k+=22){c.beginPath();c.moveTo(k,0);c.lineTo(k+256,256);c.moveTo(k+256,0);c.lineTo(k,256);c.stroke();}
+  }else if(f.finish==='sign'&&f.legend){
+    c.fillStyle=f.color;c.fillRect(0,0,1024,128);
+    c.textAlign='center';c.textBaseline='middle';c.font='bold 46px sans-serif';
+    const width=f.side?672:1024,height=128/f.legend.length;
+    c.lineWidth=3;c.strokeStyle='#ecebe5';c.fillStyle='#fffef5';
+    for(const [j,row] of f.legend.entries()){
+      const cell=width/row.length;
+      for(const [i,word] of row.entries()){
+        c.strokeRect(i*cell,j*height,cell,height);
+        c.fillText(word,(i+.5)*cell,(j+.53)*height,cell-16);
+      }
+    }
+    if(f.side){
+      c.fillStyle='#ead385';c.fillRect(width,0,1024-width,128);
+      c.fillStyle=f.color;c.fillText(f.side,(1024+width)/2,66,1024-width-24);
+    }
+    m.emissiveColor=color('#272727');
   }else if(f.finish==='sign'){
     // Plain coloured fascia: no lettering or logo is reproduced.
     c.fillStyle='rgba(255,255,255,.85)';c.fillRect(0,200,256,10);speck(600,.03);m.emissiveColor=color('#1b1b1b');

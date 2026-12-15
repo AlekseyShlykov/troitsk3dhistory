@@ -1,0 +1,1275 @@
+{
+  "date": "2026-12-15",
+  "baseline": "e556d41",
+  "method": "node scripts/validation/lawns.mjs, production preview. Twelve stationary cameras per year, 500 ms settle, 1200 ms per sample. System load was high in the first 2025 run (load average 23.58 at the tower). A separate 2025 run is included. No FPS guarantee. Only 2025 is paired. Readiness includes launch and shaders. Hardware, viewport and settings below. liveBefore is a second run from the earlier public Pages site just before release, with higher machine load. Only steady views, not launch times, can be compared across hosting environments.",
+  "summary": {
+    "repeat": {
+      "year": 2025,
+      "samples": 12,
+      "meanWallFps": 29.49,
+      "meanDrawCalls": 769.5,
+      "sceneTriangles": 9309960,
+      "prepared": true
+    },
+    "before": {
+      "year": 2025,
+      "samples": 12,
+      "meanWallFps": 36.23,
+      "meanDrawCalls": 801,
+      "sceneTriangles": 9900102,
+      "prepared": true
+    },
+    "after": [
+      {
+        "year": 2025,
+        "samples": 12,
+        "meanWallFps": 27.42,
+        "meanDrawCalls": 769.5,
+        "sceneTriangles": 9309960,
+        "prepared": true
+      },
+      {
+        "year": 2005,
+        "samples": 12,
+        "meanWallFps": 35.12,
+        "meanDrawCalls": 642.33,
+        "sceneTriangles": 9495131,
+        "prepared": true
+      },
+      {
+        "year": 1985,
+        "samples": 12,
+        "meanWallFps": 45.39,
+        "meanDrawCalls": 499.58,
+        "sceneTriangles": 8635889,
+        "prepared": true
+      }
+    ],
+    "liveBefore": {
+      "year": 2025,
+      "samples": 12,
+      "meanWallFps": 24.32,
+      "meanDrawCalls": 801,
+      "sceneTriangles": 9900102,
+      "prepared": true
+    }
+  },
+  "before": {
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "views": [
+      {
+        "name": "walk",
+        "year": 2025,
+        "wallFps": 35.5,
+        "drawCalls": 740,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "cross",
+        "year": 2025,
+        "wallFps": 54.6,
+        "drawCalls": 521,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "apron",
+        "year": 2025,
+        "wallFps": 42.2,
+        "drawCalls": 713,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "turn",
+        "year": 2025,
+        "wallFps": 43,
+        "drawCalls": 773,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "sidewalk",
+        "year": 2025,
+        "wallFps": 32.2,
+        "drawCalls": 972,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "verge",
+        "year": 2025,
+        "wallFps": 33.9,
+        "drawCalls": 963,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "post",
+        "year": 2025,
+        "wallFps": 33.1,
+        "drawCalls": 833,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "residential",
+        "year": 2025,
+        "wallFps": 31.5,
+        "drawCalls": 785,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "basement",
+        "year": 2025,
+        "wallFps": 32.3,
+        "drawCalls": 833,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "north",
+        "year": 2025,
+        "wallFps": 29.8,
+        "drawCalls": 880,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "tower",
+        "year": 2025,
+        "wallFps": 32.2,
+        "drawCalls": 777,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      },
+      {
+        "name": "south",
+        "year": 2025,
+        "wallFps": 34.5,
+        "drawCalls": 822,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 20513
+      }
+    ],
+    "readyMs": 29921,
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  },
+  "after": {
+    "heights": {
+      "1985": {
+        "westLanding": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            215.55294575054702,
+            325.81341026664364
+          ]
+        },
+        "westCourt": {
+          "y": -6.031,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            210.3456441741615,
+            324.8264906688178
+          ]
+        },
+        "eastGranite": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            239.02174384409847,
+            330.6038655913133
+          ]
+        },
+        "eastPost": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            236.48103794765578,
+            319.84260109554975
+          ]
+        },
+        "boulevard": {
+          "y": -5.188,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            242.46053672643296,
+            331.25555839655647
+          ]
+        },
+        "bankLanding": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            234.32406512194734,
+            305.6968271024392
+          ]
+        },
+        "nwStairTop": {
+          "y": -5.276,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            212.4277819090624,
+            340.69169481036295
+          ]
+        },
+        "nwForecourt": {
+          "y": -6.088,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            213.29782940926162,
+            335.56402308262955
+          ]
+        },
+        "rampMid": {
+          "y": -5.356,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            216.41429508552957,
+            318.8520470866964
+          ]
+        }
+      },
+      "2005": {
+        "westLanding": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            215.55294575054702,
+            325.81341026664364
+          ]
+        },
+        "westCourt": {
+          "y": -6.031,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            210.3456441741615,
+            324.8264906688178
+          ]
+        },
+        "eastGranite": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            239.02174384409847,
+            330.6038655913133
+          ]
+        },
+        "eastPost": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            236.48103794765578,
+            319.84260109554975
+          ]
+        },
+        "boulevard": {
+          "y": -5.188,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            242.46053672643296,
+            331.25555839655647
+          ]
+        },
+        "bankLanding": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            234.32406512194734,
+            305.6968271024392
+          ]
+        },
+        "nwStairTop": {
+          "y": -5.276,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            212.4277819090624,
+            340.69169481036295
+          ]
+        },
+        "nwForecourt": {
+          "y": -6.088,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            213.29782940926162,
+            335.56402308262955
+          ]
+        },
+        "rampMid": {
+          "y": -5.356,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            216.41429508552957,
+            318.8520470866964
+          ]
+        }
+      },
+      "2025": {
+        "westLanding": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            215.55294575054702,
+            325.81341026664364
+          ]
+        },
+        "westCourt": {
+          "y": -6.031,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            210.3456441741615,
+            324.8264906688178
+          ]
+        },
+        "eastGranite": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            239.02174384409847,
+            330.6038655913133
+          ]
+        },
+        "eastPost": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            236.48103794765578,
+            319.84260109554975
+          ]
+        },
+        "boulevard": {
+          "y": -5.188,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            242.46053672643296,
+            331.25555839655647
+          ]
+        },
+        "bankLanding": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            234.32406512194734,
+            305.6968271024392
+          ]
+        },
+        "nwStairTop": {
+          "y": -5.276,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            212.4277819090624,
+            340.69169481036295
+          ]
+        },
+        "nwForecourt": {
+          "y": -6.088,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            213.29782940926162,
+            335.56402308262955
+          ]
+        },
+        "rampMid": {
+          "y": -5.356,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            216.41429508552957,
+            318.8520470866964
+          ]
+        }
+      }
+    },
+    "checks": [
+      "2025: house present with its authored site colliders",
+      "2025: porches, ramp and forecourt are reachable",
+      "2025: west landing ~1.3 m above the lowered west court",
+      "2025: outer granite landing ~0.55 m above the boulevard",
+      "2025: main entrance and south service door share the higher tier",
+      "2025: north-west stair rises from the forecourt to the north strip",
+      "2025: side ramp lies between landing and court",
+      "2005: house present with its authored site colliders",
+      "2005: porches, ramp and forecourt are reachable",
+      "2005: west landing ~1.3 m above the lowered west court",
+      "2005: outer granite landing ~0.55 m above the boulevard",
+      "2005: main entrance and south service door share the higher tier",
+      "2005: north-west stair rises from the forecourt to the north strip",
+      "2005: side ramp lies between landing and court",
+      "1985: house present with its authored site colliders",
+      "1985: porches, ramp and forecourt are reachable",
+      "1985: west landing ~1.3 m above the lowered west court",
+      "1985: outer granite landing ~0.55 m above the boulevard",
+      "1985: main entrance and south service door share the higher tier",
+      "1985: north-west stair rises from the forecourt to the north strip",
+      "1985: side ramp lies between landing and court"
+    ],
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "views": [
+      {
+        "name": "walk",
+        "year": 2025,
+        "wallFps": 41.1,
+        "drawCalls": 708,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "cross",
+        "year": 2025,
+        "wallFps": 50.1,
+        "drawCalls": 491,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "apron",
+        "year": 2025,
+        "wallFps": 37.2,
+        "drawCalls": 679,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "turn",
+        "year": 2025,
+        "wallFps": 33.1,
+        "drawCalls": 736,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "sidewalk",
+        "year": 2025,
+        "wallFps": 25.5,
+        "drawCalls": 937,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "verge",
+        "year": 2025,
+        "wallFps": 27.3,
+        "drawCalls": 923,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "post",
+        "year": 2025,
+        "wallFps": 24.9,
+        "drawCalls": 803,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "residential",
+        "year": 2025,
+        "wallFps": 24.6,
+        "drawCalls": 761,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "basement",
+        "year": 2025,
+        "wallFps": 19.3,
+        "drawCalls": 803,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "north",
+        "year": 2025,
+        "wallFps": 11.7,
+        "drawCalls": 846,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "tower",
+        "year": 2025,
+        "wallFps": 9.6,
+        "drawCalls": 745,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "south",
+        "year": 2025,
+        "wallFps": 24.6,
+        "drawCalls": 802,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 9067
+      },
+      {
+        "name": "walk",
+        "year": 2005,
+        "wallFps": 31.5,
+        "drawCalls": 567,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "cross",
+        "year": 2005,
+        "wallFps": 48.7,
+        "drawCalls": 376,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "apron",
+        "year": 2005,
+        "wallFps": 37.3,
+        "drawCalls": 575,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "turn",
+        "year": 2005,
+        "wallFps": 42.1,
+        "drawCalls": 584,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "sidewalk",
+        "year": 2005,
+        "wallFps": 33.3,
+        "drawCalls": 825,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "verge",
+        "year": 2005,
+        "wallFps": 36.4,
+        "drawCalls": 768,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "post",
+        "year": 2005,
+        "wallFps": 32.2,
+        "drawCalls": 635,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "residential",
+        "year": 2005,
+        "wallFps": 31.4,
+        "drawCalls": 671,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "basement",
+        "year": 2005,
+        "wallFps": 30.6,
+        "drawCalls": 635,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "north",
+        "year": 2005,
+        "wallFps": 28.8,
+        "drawCalls": 741,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "tower",
+        "year": 2005,
+        "wallFps": 34.7,
+        "drawCalls": 641,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "south",
+        "year": 2005,
+        "wallFps": 34.4,
+        "drawCalls": 690,
+        "prepared": 1,
+        "triangles": 9495131,
+        "generationMs": 26640
+      },
+      {
+        "name": "walk",
+        "year": 1985,
+        "wallFps": 53.8,
+        "drawCalls": 469,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "cross",
+        "year": 1985,
+        "wallFps": 60.3,
+        "drawCalls": 271,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "apron",
+        "year": 1985,
+        "wallFps": 46.8,
+        "drawCalls": 462,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "turn",
+        "year": 1985,
+        "wallFps": 54.1,
+        "drawCalls": 486,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "sidewalk",
+        "year": 1985,
+        "wallFps": 47.2,
+        "drawCalls": 592,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "verge",
+        "year": 1985,
+        "wallFps": 53,
+        "drawCalls": 571,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "post",
+        "year": 1985,
+        "wallFps": 41.1,
+        "drawCalls": 521,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "residential",
+        "year": 1985,
+        "wallFps": 44.8,
+        "drawCalls": 507,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "basement",
+        "year": 1985,
+        "wallFps": 36.2,
+        "drawCalls": 523,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "north",
+        "year": 1985,
+        "wallFps": 38,
+        "drawCalls": 544,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "tower",
+        "year": 1985,
+        "wallFps": 32.3,
+        "drawCalls": 542,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      },
+      {
+        "name": "south",
+        "year": 1985,
+        "wallFps": 37.1,
+        "drawCalls": 507,
+        "prepared": 1,
+        "triangles": 8635889,
+        "generationMs": 7320
+      }
+    ],
+    "readyMs": 12107,
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  },
+  "repeat": {
+    "heights": {
+      "2025": {
+        "westLanding": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            215.55294575054702,
+            325.81341026664364
+          ]
+        },
+        "westCourt": {
+          "y": -6.031,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            210.3456441741615,
+            324.8264906688178
+          ]
+        },
+        "eastGranite": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            239.02174384409847,
+            330.6038655913133
+          ]
+        },
+        "eastPost": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            236.48103794765578,
+            319.84260109554975
+          ]
+        },
+        "boulevard": {
+          "y": -5.188,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            242.46053672643296,
+            331.25555839655647
+          ]
+        },
+        "bankLanding": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            234.32406512194734,
+            305.6968271024392
+          ]
+        },
+        "nwStairTop": {
+          "y": -5.276,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            212.4277819090624,
+            340.69169481036295
+          ]
+        },
+        "nwForecourt": {
+          "y": -6.088,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            213.29782940926162,
+            335.56402308262955
+          ]
+        },
+        "rampMid": {
+          "y": -5.356,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            216.41429508552957,
+            318.8520470866964
+          ]
+        }
+      }
+    },
+    "checks": [
+      "2025: house present with its authored site colliders",
+      "2025: porches, ramp and forecourt are reachable",
+      "2025: west landing ~1.3 m above the lowered west court",
+      "2025: outer granite landing ~0.55 m above the boulevard",
+      "2025: main entrance and south service door share the higher tier",
+      "2025: north-west stair rises from the forecourt to the north strip",
+      "2025: side ramp lies between landing and court"
+    ],
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "views": [
+      {
+        "name": "walk",
+        "year": 2025,
+        "wallFps": 44.7,
+        "drawCalls": 708,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "cross",
+        "year": 2025,
+        "wallFps": 59.9,
+        "drawCalls": 491,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "apron",
+        "year": 2025,
+        "wallFps": 40.4,
+        "drawCalls": 679,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "turn",
+        "year": 2025,
+        "wallFps": 38.4,
+        "drawCalls": 736,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "sidewalk",
+        "year": 2025,
+        "wallFps": 27.3,
+        "drawCalls": 937,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "verge",
+        "year": 2025,
+        "wallFps": 17.3,
+        "drawCalls": 923,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "post",
+        "year": 2025,
+        "wallFps": 9.2,
+        "drawCalls": 803,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "residential",
+        "year": 2025,
+        "wallFps": 16.4,
+        "drawCalls": 761,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "basement",
+        "year": 2025,
+        "wallFps": 29.8,
+        "drawCalls": 803,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "north",
+        "year": 2025,
+        "wallFps": 11.5,
+        "drawCalls": 846,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "tower",
+        "year": 2025,
+        "wallFps": 24.3,
+        "drawCalls": 745,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      },
+      {
+        "name": "south",
+        "year": 2025,
+        "wallFps": 34.7,
+        "drawCalls": 802,
+        "prepared": 1,
+        "triangles": 9309960,
+        "generationMs": 8892
+      }
+    ],
+    "readyMs": 11590,
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  },
+  "liveBefore": {
+    "heights": {
+      "2025": {
+        "westLanding": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            215.55294575054702,
+            325.81341026664364
+          ]
+        },
+        "westCourt": {
+          "y": -6.031,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            210.3456441741615,
+            324.8264906688178
+          ]
+        },
+        "eastGranite": {
+          "y": -4.726,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            239.02174384409847,
+            330.6038655913133
+          ]
+        },
+        "eastPost": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            236.48103794765578,
+            319.84260109554975
+          ]
+        },
+        "boulevard": {
+          "y": -5.188,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            242.46053672643296,
+            331.25555839655647
+          ]
+        },
+        "bankLanding": {
+          "y": -3.776,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            234.32406512194734,
+            305.6968271024392
+          ]
+        },
+        "nwStairTop": {
+          "y": -5.276,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            212.4277819090624,
+            340.69169481036295
+          ]
+        },
+        "nwForecourt": {
+          "y": -6.088,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            213.29782940926162,
+            335.56402308262955
+          ]
+        },
+        "rampMid": {
+          "y": -5.356,
+          "free": true,
+          "grounded": true,
+          "actual": [
+            216.41429508552957,
+            318.8520470866964
+          ]
+        }
+      }
+    },
+    "checks": [
+      "2025: house present with its authored site colliders",
+      "2025: porches, ramp and forecourt are reachable",
+      "2025: west landing ~1.3 m above the lowered west court",
+      "2025: outer granite landing ~0.55 m above the boulevard",
+      "2025: main entrance and south service door share the higher tier",
+      "2025: north-west stair rises from the forecourt to the north strip",
+      "2025: side ramp lies between landing and court"
+    ],
+    "chrome": "159.0.8154.59",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "ram": 8,
+    "errors": [],
+    "views": [
+      {
+        "name": "walk",
+        "year": 2025,
+        "wallFps": 39.3,
+        "drawCalls": 740,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "cross",
+        "year": 2025,
+        "wallFps": 59.1,
+        "drawCalls": 521,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "apron",
+        "year": 2025,
+        "wallFps": 17.8,
+        "drawCalls": 713,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "turn",
+        "year": 2025,
+        "wallFps": 19,
+        "drawCalls": 773,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "sidewalk",
+        "year": 2025,
+        "wallFps": 12.2,
+        "drawCalls": 972,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "verge",
+        "year": 2025,
+        "wallFps": 24.8,
+        "drawCalls": 963,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "post",
+        "year": 2025,
+        "wallFps": 17.8,
+        "drawCalls": 833,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "residential",
+        "year": 2025,
+        "wallFps": 11.1,
+        "drawCalls": 785,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "basement",
+        "year": 2025,
+        "wallFps": 20.4,
+        "drawCalls": 833,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "north",
+        "year": 2025,
+        "wallFps": 21.8,
+        "drawCalls": 880,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "tower",
+        "year": 2025,
+        "wallFps": 24.4,
+        "drawCalls": 777,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      },
+      {
+        "name": "south",
+        "year": 2025,
+        "wallFps": 24.2,
+        "drawCalls": 822,
+        "prepared": 1,
+        "triangles": 9900102,
+        "generationMs": 14278
+      }
+    ],
+    "readyMs": 19734,
+    "settings": {
+      "sensitivity": 1,
+      "distance": 4.8,
+      "quality": "medium",
+      "renderDistance": 500,
+      "shadows": true,
+      "vegetation": 0.6,
+      "volume": 0.35
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  }
+}
