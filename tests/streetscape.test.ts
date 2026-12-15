@@ -107,7 +107,8 @@ describe('dense, dated forests with open path corridors',()=>{
     expect(houses.some(({b,x0,x1,z0,z1})=>x>=x0&&x<=x1&&z>=z0&&z<=z1&&(inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(x-e.position[0],z-e.position[1])<4)))).toBe(false);
    }
   }
-  expect(counts).toEqual({1985:14406,2005:13262,2025:10501}); //105 restored1985 walks clear their corridors; modern counts unchanged.
+  // Includes surviving photo-based boulevard trees after route clearance.
+  expect(counts).toEqual({1985:14412,2005:13283,2025:10542});
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

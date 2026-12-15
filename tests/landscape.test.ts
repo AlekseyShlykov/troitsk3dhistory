@@ -1,4 +1,5 @@
 import {stageAt} from '../src/timeline/snapshot';
+import boulevard from '../data/overrides/sirenevy-boulevard.json';
 import {describe,it,expect} from 'vitest';
 import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Scene} from '@babylonjs/core/scene';
@@ -54,7 +55,12 @@ describe('positive period-specific landscape evidence',()=>{
     const ids=new Set(data.evidence.map(e=>e.id));
     expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
     for(const tree of data.environment!.trees) {
-      if(tree.id.startsWith('era-2010-proxy-')){
+      if(tree.id.startsWith('sirenevy-blv-')){
+        const group=boulevard.trees.find(g=>tree.evidence?.includes(g.ref))!;
+        expect([tree.from,tree.to]).toEqual([group.from,group.to]);
+        expect(tree.confidence).toBe('inferred');
+        expect(group.points).toContainEqual([...tree.position,tree.height]);
+      }else if(tree.id.startsWith('era-2010-proxy-')){
         expect(tree.from).toBe(2005);expect(tree.to).toBe(2005);
         expect(tree.evidence).toContain('era-panorama-2010-review');expect(tree.confidence).toBe('inferred');
       }else{expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);}

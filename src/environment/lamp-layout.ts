@@ -5,12 +5,12 @@ import {roadsAt,landmarksAt} from '../timeline/environment';
 import {roadClearance} from './generator';
 import {inPolygon} from '../world/math';
 
-export type LampStyle='oval'|'paired'|'reverse'|'slim'|'lantern'|'globe';
+export type LampStyle='oval'|'paired'|'reverse'|'slim'|'lantern'|'globe'|'twin';
 export interface Lamp {id:string;position:Point;yaw:number;style:LampStyle;basis:string}
 export const lampStyle=(style:string,year:Year):LampStyle=>{
   if(style==='avenue')return year===2025?'paired':year===2005?'reverse':'oval';
   if(style==='road')return year===2025?'slim':'oval';
-  if(style==='globe'||style==='paired'||style==='lantern'||style==='oval')return style;
+  if(style==='twin'||style==='globe'||style==='paired'||style==='lantern'||style==='oval')return style;
   throw new Error('Unknown light style '+style);
 };
 
@@ -31,7 +31,7 @@ export function lampLayout(data:WorldData,year:Year,free:(p:Point)=>boolean){
   }
   for(const o of data.environment?.objects??[]){
     if(o.kind!=='lamp'||year<(o.from??0)||year>(o.to??Infinity))continue;
-    place({id:o.id,position:o.position,yaw:o.yaw??0,style:o.id.startsWith('boulevard-')?'globe':'slim',basis:o.evidence?.[0]??'unknown'},4);
+    place({id:o.id,position:o.position,yaw:o.yaw??0,style:o.id.startsWith('boulevard-')?'twin':'slim',basis:o.evidence?.[0]??'unknown'},4);
   }
   for(const p of plan.points)if(p.years.includes(year)){
     place({id:p.id,position:[p.position[0],p.position[1]],yaw:0,style:lampStyle(p.style,year),basis:p.basis},6);
@@ -51,7 +51,8 @@ export function lampLayout(data:WorldData,year:Year,free:(p:Point)=>boolean){
         for(const side of sides){
           const offset=(road.width/2+run.offset)*side;
           const position:Point=[a[0]+ux*(station-at)-uz*offset,a[1]+uz*(station-at)+ux*offset];
-          place({id:`light-${road.id}-${index}-${side}`,style:lampStyle(run.style,year),position,
+          const suffix=run.basis.startsWith('alley-')?run.basis+'-':'';
+          place({id:`light-${road.id}-${suffix}${index}-${side}`,style:lampStyle(run.style,year),position,
             yaw:Math.atan2(uz*side,-ux*side),basis:run.basis},run.style==='globe'?12:9);
         }
       }

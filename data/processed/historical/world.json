@@ -175519,9 +175519,28 @@
           "year": 2025,
           "confidence": "inferred",
           "evidence": [
-            "osm-versions-2025"
+            "osm-versions-2025",
+            "blv-p1",
+            "blv-p2",
+            "blv-p4",
+            "blv-p7",
+            "blv-p8"
           ],
-          "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey."
+          "note": "По панорамам 2025 года. Две дорожки с газоном, красно-светлые полосы и вставки, парные шары. Точный шаг рисунка и опор не измерялся.",
+          "crossSection": {
+            "lift": 0.15,
+            "kerbSides": [
+              "left",
+              "right"
+            ],
+            "kerbWidth": 0.18,
+            "kerbLift": 0.17,
+            "vergeWidth": 1.4,
+            "vergeLift": 0.15,
+            "vergeBlend": 2
+          },
+          "width": 5,
+          "surface": "paving_stones"
         },
         {
           "year": 1985,
@@ -175529,14 +175548,49 @@
           "evidence": [
             "bookshop-architecture-1985",
             "sirenevy-architect-history",
-            "owner-era-ground-grove-2026"
+            "owner-era-ground-grove-2026",
+            "blv-985674",
+            "blv-617606",
+            "owner-path-continuity-2026-12-11"
           ],
-          "width": 6,
-          "note": "Only southern pedestrian ensemble evidenced by1985 architectural publication and original plan. Northern1985 continuity/finish unresolved; not silently completed from2025 geometry. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+          "width": 5,
+          "note": "На снимке 1985–1987 гг. видны обе аллеи. Участок до Октябрьского восстановлен по трассе 2005 года согласно уточнению владельца. Точные сроки благоустройства северного участка неизвестны.",
           "points": [
             [
-              270.32833337845153,
-              250.0
+              207.058,
+              624.146
+            ],
+            [
+              228.897,
+              470.058
+            ],
+            [
+              239.423,
+              413.975
+            ],
+            [
+              248.674,
+              364.66
+            ],
+            [
+              249.942,
+              357.892
+            ],
+            [
+              250.485,
+              354.875
+            ],
+            [
+              256.776,
+              319.954
+            ],
+            [
+              260.884,
+              297.134
+            ],
+            [
+              266.569,
+              268.703
             ],
             [
               271.024,
@@ -175572,7 +175626,7 @@
             ],
             [
               323.418,
-              -15.718000000000004
+              -15.718
             ],
             [
               325.084,
@@ -175590,7 +175644,8 @@
             "vergeWidth": 1.4,
             "vergeLift": 0.15,
             "vergeBlend": 2
-          }
+          },
+          "surface": "concrete"
         },
         {
           "year": 2005,
@@ -175598,10 +175653,16 @@
           "evidence": [
             "troitsk-plan-2002",
             "sirenevy-2005-newspaper",
-            "owner-era-ground-grove-2026"
+            "owner-era-ground-grove-2026",
+            "blv-1079409",
+            "blv-1079399",
+            "blv-1079400",
+            "blv-1566635",
+            "blv-1079396",
+            "sirenevy-architect-history"
           ],
-          "width": 6,
-          "note": "Dated corridor presence; approximate center line follows mapped surviving alignment. Narrow edges, paving and year-specific junction geometry are not surveyed. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+          "width": 5,
+          "note": "Изношенные плиты к 2005 году. Для формы фонарей, газонов и цветников использованы фотографии 1997–2000 годов. Сохранность отдельных деталей к 2005 году предположительна.",
           "crossSection": {
             "lift": 0.15,
             "kerbSides": [
@@ -175613,7 +175674,8 @@
             "vergeWidth": 1.4,
             "vergeLift": 0.15,
             "vergeBlend": 2
-          }
+          },
+          "surface": "concrete"
         }
       ],
       "geometryNote": ""
@@ -188214,9 +188276,14 @@
           "evidence": [
             "osm-versions-2025",
             "curb-garden-panoramas-2025",
-            "owner-curb-ground-2026"
+            "owner-curb-ground-2026",
+            "blv-p1",
+            "blv-p2",
+            "blv-p4",
+            "blv-p7",
+            "blv-p8"
           ],
-          "note": "Mapped in the selected 2025 OSM version; mapping is not a ground survey. Owner-requested consistent raised soil/kerb profile, interpreted from the reviewed street/entrance views. Exact per-way edge, width and metric height not surveyed. No new parallel footway is generated; intersections mask kerbs and soil.",
+          "note": "По панорамам 2025 года. Две дорожки с газоном, красно-светлые полосы и вставки, парные шары. Точный шаг рисунка и опор не измерялся.",
           "crossSection": {
             "lift": 0.15,
             "kerbSides": [
@@ -188228,7 +188295,9 @@
             "vergeWidth": 1.4,
             "vergeLift": 0.15,
             "vergeBlend": 2
-          }
+          },
+          "width": 2.8,
+          "surface": "paving_stones"
         },
         {
           "year": 2005,
@@ -188236,9 +188305,16 @@
           "evidence": [
             "owner-2005-paths-2026",
             "osm-versions-2025",
-            "owner-era-ground-grove-2026"
+            "owner-era-ground-grove-2026",
+            "blv-1079409",
+            "blv-1079399",
+            "blv-1079400",
+            "blv-1566635",
+            "blv-1079396",
+            "sirenevy-2005-newspaper",
+            "sirenevy-architect-history"
           ],
-          "note": "Owner statement: present in 2005 like the 2025 network. Geometry reused from 2025; exact 2005 alignment, width and surface unverified. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+          "note": "Изношенные плиты к 2005 году. Для формы фонарей, газонов и цветников использованы фотографии 1997–2000 годов. Сохранность отдельных деталей к 2005 году предположительна.",
           "points": [
             [
               301.907,
@@ -188285,11 +188361,11 @@
               619.114
             ],
             [
-              209.664,
-              624.981
+              212.4,
+              625
             ]
           ],
-          "width": 1.8,
+          "width": 2.5,
           "surface": "concrete",
           "crossSection": {
             "lift": 0.15,
@@ -188312,9 +188388,12 @@
             "osm-versions-2025",
             "owner-path-continuity-2026-12-11",
             "owner-2005-paths-2026",
-            "owner-era-ground-grove-2026"
+            "owner-era-ground-grove-2026",
+            "blv-985674",
+            "blv-617606",
+            "sirenevy-architect-history"
           ],
-          "note": "Owner clarification2026-12-11:1985 pedestrian network almost matches2005. Geometry/width/surface reused from the2005 interpretation; later nearby houses do not date a path. Exact1985 details unverified. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+          "note": "На снимке 1985–1987 гг. видны обе аллеи. Участок до Октябрьского восстановлен по трассе 2005 года согласно уточнению владельца. Точные сроки благоустройства северного участка неизвестны.",
           "points": [
             [
               301.907,
@@ -188361,11 +188440,11 @@
               619.114
             ],
             [
-              209.664,
-              624.981
+              212.4,
+              625
             ]
           ],
-          "width": 1.8,
+          "width": 2.5,
           "surface": "concrete",
           "crossSection": {
             "lift": 0.15,
@@ -204359,88 +204438,31 @@
           "evidence": [
             "owner-2005-paths-2026",
             "osm-versions-2025",
-            "owner-era-ground-grove-2026"
+            "owner-era-ground-grove-2026",
+            "blv-1079409",
+            "blv-1079399",
+            "blv-1079400",
+            "blv-1566635",
+            "blv-1079396",
+            "sirenevy-2005-newspaper",
+            "sirenevy-architect-history"
           ],
-          "note": "Owner statement: present in 2005 like the 2025 network. Geometry reused from 2025; exact 2005 alignment, width and surface unverified. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+          "note": "Изношенные плиты к 2005 году. Для формы фонарей, газонов и цветников использованы фотографии 1997–2000 годов. Сохранность отдельных деталей к 2005 году предположительна.",
           "points": [
             [
-              206.427,
-              639.82
+              212.4,
+              625
             ],
             [
-              209.09,
-              639.197
-            ],
-            [
-              211.386,
-              637.694
-            ],
-            [
-              212.604,
-              636.235
-            ],
-            [
-              213.671,
-              633.72
-            ],
-            [
-              213.816,
-              630.981
-            ],
-            [
-              212.453,
-              627.43
-            ],
-            [
-              209.664,
-              624.981
-            ],
-            [
-              207.058,
-              624.146
-            ],
-            [
-              203.36,
-              624.525
-            ],
-            [
-              200.975,
-              625.872
-            ],
-            [
-              199.201,
-              627.953
-            ],
-            [
-              198.57,
-              629.311
-            ],
-            [
-              198.116,
-              632.016
-            ],
-            [
-              198.615,
-              634.699
-            ],
-            [
-              199.94,
-              636.992
-            ],
-            [
-              202.028,
-              638.751
+              210.1,
+              639.9
             ],
             [
               204.597,
               639.697
-            ],
-            [
-              206.427,
-              639.82
             ]
           ],
-          "width": 5.0,
+          "width": 2.5,
           "surface": "concrete",
           "crossSection": {
             "lift": 0.15,
@@ -204463,88 +204485,27 @@
             "osm-versions-2025",
             "owner-path-continuity-2026-12-11",
             "owner-2005-paths-2026",
-            "owner-era-ground-grove-2026"
+            "owner-era-ground-grove-2026",
+            "blv-985674",
+            "blv-617606",
+            "sirenevy-architect-history"
           ],
-          "note": "Owner clarification2026-12-11:1985 pedestrian network almost matches2005. Geometry/width/surface reused from the2005 interpretation; later nearby houses do not date a path. Exact1985 details unverified. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+          "note": "На снимке 1985–1987 гг. видны обе аллеи. Участок до Октябрьского восстановлен по трассе 2005 года согласно уточнению владельца. Точные сроки благоустройства северного участка неизвестны.",
           "points": [
             [
-              206.427,
-              639.82
+              212.4,
+              625
             ],
             [
-              209.09,
-              639.197
-            ],
-            [
-              211.386,
-              637.694
-            ],
-            [
-              212.604,
-              636.235
-            ],
-            [
-              213.671,
-              633.72
-            ],
-            [
-              213.816,
-              630.981
-            ],
-            [
-              212.453,
-              627.43
-            ],
-            [
-              209.664,
-              624.981
-            ],
-            [
-              207.058,
-              624.146
-            ],
-            [
-              203.36,
-              624.525
-            ],
-            [
-              200.975,
-              625.872
-            ],
-            [
-              199.201,
-              627.953
-            ],
-            [
-              198.57,
-              629.311
-            ],
-            [
-              198.116,
-              632.016
-            ],
-            [
-              198.615,
-              634.699
-            ],
-            [
-              199.94,
-              636.992
-            ],
-            [
-              202.028,
-              638.751
+              210.1,
+              639.9
             ],
             [
               204.597,
               639.697
-            ],
-            [
-              206.427,
-              639.82
             ]
           ],
-          "width": 5.0,
+          "width": 2.5,
           "surface": "concrete",
           "crossSection": {
             "lift": 0.15,
@@ -274308,6 +274269,1046 @@
           "curb-garden-panoramas-2025"
         ],
         "note": "Approximate small-tree group in the photographed entrance garden; not an individual trunk/species survey. Road/entry/building clearance remains mandatory."
+      },
+      {
+        "id": "sirenevy-blv-617606-0",
+        "position": [
+          278,
+          230
+        ],
+        "height": 3,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-1",
+        "position": [
+          275,
+          243
+        ],
+        "height": 2.7,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-2",
+        "position": [
+          261,
+          270
+        ],
+        "height": 3.8,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-3",
+        "position": [
+          255,
+          298
+        ],
+        "height": 3.5,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-4",
+        "position": [
+          251,
+          321
+        ],
+        "height": 4.2,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-5",
+        "position": [
+          247,
+          341
+        ],
+        "height": 3.7,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-6",
+        "position": [
+          255.8,
+          345
+        ],
+        "height": 3,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-617606-7",
+        "position": [
+          261,
+          362
+        ],
+        "height": 3.3,
+        "species": "birch",
+        "from": 1985,
+        "to": 1985,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-617606"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1940634-0",
+        "position": [
+          290.5,
+          41.8
+        ],
+        "height": 7.3,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1940634"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1940634-1",
+        "position": [
+          296.1,
+          48.6
+        ],
+        "height": 8.2,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1940634"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1940634-2",
+        "position": [
+          300.2,
+          51.7
+        ],
+        "height": 6.1,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1940634"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1940634-3",
+        "position": [
+          303,
+          66
+        ],
+        "height": 6.6,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1940634"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-0",
+        "position": [
+          279,
+          180
+        ],
+        "height": 6,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-1",
+        "position": [
+          284.1,
+          211
+        ],
+        "height": 4.8,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-2",
+        "position": [
+          278,
+          231
+        ],
+        "height": 5.2,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-3",
+        "position": [
+          275.6,
+          243
+        ],
+        "height": 4.2,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-4",
+        "position": [
+          261,
+          270
+        ],
+        "height": 6,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-5",
+        "position": [
+          255,
+          298
+        ],
+        "height": 6.5,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-6",
+        "position": [
+          251,
+          321
+        ],
+        "height": 7.5,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-7",
+        "position": [
+          247,
+          341
+        ],
+        "height": 6.7,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-8",
+        "position": [
+          255.8,
+          345
+        ],
+        "height": 4.5,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1079399-9",
+        "position": [
+          261,
+          362
+        ],
+        "height": 5.3,
+        "species": "birch",
+        "from": 2005,
+        "to": 2005,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1079399"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-0",
+        "position": [
+          212.8,
+          543
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-1",
+        "position": [
+          211,
+          555
+        ],
+        "height": 13,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-2",
+        "position": [
+          205,
+          574
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-3",
+        "position": [
+          204.1,
+          590
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-4",
+        "position": [
+          202,
+          599
+        ],
+        "height": 13,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-5",
+        "position": [
+          200.3,
+          607
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-6",
+        "position": [
+          198,
+          616
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-7",
+        "position": [
+          224,
+          576
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-8",
+        "position": [
+          221.8,
+          588
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-9",
+        "position": [
+          220.2,
+          597
+        ],
+        "height": 13,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-10",
+        "position": [
+          219.9,
+          606
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-1566635-11",
+        "position": [
+          218,
+          612
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2005,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-1566635"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-0",
+        "position": [
+          309.7,
+          106
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-1",
+        "position": [
+          307.8,
+          123
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-2",
+        "position": [
+          306.2,
+          138
+        ],
+        "height": 9,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-3",
+        "position": [
+          307.2,
+          157
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-4",
+        "position": [
+          302,
+          169
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-5",
+        "position": [
+          298,
+          179
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-6",
+        "position": [
+          296,
+          188
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-7",
+        "position": [
+          291.8,
+          204
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-8",
+        "position": [
+          287,
+          226
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-9",
+        "position": [
+          284.2,
+          239
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p1-10",
+        "position": [
+          281.2,
+          252
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p1"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-0",
+        "position": [
+          261,
+          270
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-1",
+        "position": [
+          257.9,
+          284
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-2",
+        "position": [
+          254,
+          302
+        ],
+        "height": 9,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-3",
+        "position": [
+          250.5,
+          320
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-4",
+        "position": [
+          247,
+          338
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-5",
+        "position": [
+          256,
+          343
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-6",
+        "position": [
+          262.8,
+          351
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-7",
+        "position": [
+          261.1,
+          364
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-8",
+        "position": [
+          244.1,
+          360
+        ],
+        "height": 9,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-9",
+        "position": [
+          242.6,
+          372
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-10",
+        "position": [
+          239.8,
+          389
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-11",
+        "position": [
+          237.5,
+          404
+        ],
+        "height": 9,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-12",
+        "position": [
+          234.6,
+          419
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-13",
+        "position": [
+          232,
+          430
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-14",
+        "position": [
+          229,
+          441
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-15",
+        "position": [
+          226,
+          454
+        ],
+        "height": 9,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-16",
+        "position": [
+          224,
+          469
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-17",
+        "position": [
+          221,
+          485
+        ],
+        "height": 10,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-18",
+        "position": [
+          217,
+          509
+        ],
+        "height": 12,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
+      },
+      {
+        "id": "sirenevy-blv-p4-19",
+        "position": [
+          215,
+          525
+        ],
+        "height": 11,
+        "species": "birch",
+        "from": 2025,
+        "to": 2025,
+        "confidence": "inferred",
+        "evidence": [
+          "blv-p4"
+        ],
+        "note": "Группа по снимку. Порода, высота и положение отдельных стволов оценочные."
       }
     ],
     "objects": [
@@ -281775,9 +282776,14 @@
             "evidence": [
               "sirenevy-architect-history",
               "sirenevy-2005-newspaper",
-              "owner-era-ground-grove-2026"
+              "owner-era-ground-grove-2026",
+              "blv-1079409",
+              "blv-1079399",
+              "blv-1079400",
+              "blv-1566635",
+              "blv-1079396"
             ],
-            "note": "Continuous pedestrian corridor; no modern cycleway or globe fountain backdated. Northern1985 continuity unresolved; overlapping OSM section is modern-only. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+            "note": "Изношенные плиты к 2005 году. Для формы фонарей, газонов и цветников использованы фотографии 1997–2000 годов. Сохранность отдельных деталей к 2005 году предположительна.",
             "crossSection": {
               "lift": 0.15,
               "kerbSides": [
@@ -281789,7 +282795,9 @@
               "vergeWidth": 1.4,
               "vergeLift": 0.15,
               "vergeBlend": 2
-            }
+            },
+            "width": 5,
+            "surface": "concrete"
           },
           {
             "year": 1985,
@@ -281800,9 +282808,11 @@
               "owner-path-continuity-2026-12-11",
               "sirenevy-architect-history",
               "sirenevy-2005-newspaper",
-              "owner-era-ground-grove-2026"
+              "owner-era-ground-grove-2026",
+              "blv-985674",
+              "blv-617606"
             ],
-            "note": "Owner clarification2026-12-11:1985 pedestrian network almost matches2005. Geometry/width/surface reused from the2005 interpretation; later nearby houses do not date a path. Exact1985 details unverified. Owner explicitly requests October2 parking in2005, raised kerb/soil profiles in1985/2005 and modern grove paths in every era. Presentation convention, NOT dated evidence or a construction date. Existing historical route alignment/surface/presence stays authoritative outside the listed grove transfers.",
+            "note": "На снимке 1985–1987 гг. видны обе аллеи. Участок до Октябрьского восстановлен по трассе 2005 года согласно уточнению владельца. Точные сроки благоустройства северного участка неизвестны.",
             "points": [
               [
                 185.881,
@@ -281821,7 +282831,7 @@
                 624.146
               ]
             ],
-            "width": 6,
+            "width": 5,
             "surface": "concrete",
             "crossSection": {
               "lift": 0.15,
@@ -284809,15 +285819,17 @@
           289,
           35
         ],
-        "from": 1985,
+        "from": 2005,
         "to": 2025,
         "height": 0.48,
         "confidence": "inferred",
         "evidence": [
           "bookshop-architecture-1985",
-          "expansion-panorama-2025"
+          "expansion-panorama-2025",
+          "blv-985674",
+          "blv-1940634"
         ],
-        "note": "Reference-visible raised planting. Exact2005 survival/plant species unresolved."
+        "note": "В ранней версии отдельный круг с дорожкой. Позже озеленение и кирпичный борт по виду 1998 г. Форма внутри газона в 2005 г. неизвестна."
       },
       {
         "id": "bookshop-planter-2",
@@ -284869,9 +285881,10 @@
         "confidence": "inferred",
         "evidence": [
           "municipal-2007",
-          "expansion-panorama-2025"
+          "expansion-panorama-2025",
+          "blv-p8"
         ],
-        "note": "Globe fountain after2007 reconstruction; dimensions inferred from mapped circular surround and photo references."
+        "note": "Круглая чаша с шаром, струи, концентрические кольца, дуга скамьи по панораме 2025 г."
       },
       {
         "id": "sirenevy-mns-2025",
@@ -284902,9 +285915,11 @@
         "confidence": "inferred",
         "evidence": [
           "boulevard-objects-panoramas-2025",
-          "pastvu-1614593"
+          "pastvu-1614593",
+          "blv-1572062",
+          "blv-p1"
         ],
-        "note": "Brick slide with a green-tiled square tower, pennant and timber chute between Центральная 26 and Сиреневый 11 (2025 panorama; 1997 Pastvu 'Металло-кирпично-деревянная горка'). Orientation/size estimated."
+        "note": "Кирпичные опоры и лестница по фото 1998 г. Зеленоватая облицовка по панораме 2025 г. Год изменения неизвестен."
       },
       {
         "id": "sirenevy6-brick-fort",
@@ -284920,9 +285935,10 @@
         "evidence": [
           "boulevard-objects-panoramas-2025",
           "pastvu-1572062",
-          "owner-castle-review-2026"
+          "owner-castle-review-2026",
+          "blv-1572064"
         ],
-        "note": "2026-12-09 owner2025/2012 panoramas plus current map and attached satellite: broad oval bench square with central flowerbed, three connected curved low white rusticated-block enclosures and one high cone-capped turret; other piers flat red coping. Map traced and snapped in local metres; dimensions/hidden joins inferred.2012 is a disclosed proxy for2005, not a2010 observation.",
+        "note": "В 2005 г. показаны кирпичные дуги по фото 1998 г. Светлая облицовка по современным видам.",
         "rings": [
           {
             "s": -4.231,
@@ -285075,9 +286091,13 @@
         "confidence": "inferred",
         "evidence": [
           "boulevard-objects-panoramas-2025",
-          "pastvu-1546736"
+          "pastvu-1546736",
+          "blv-1546736",
+          "blv-1598002",
+          "blv-2555654",
+          "blv-dial"
         ],
-        "note": "'Солнечные часы' ring sculpture on the square before Детский мир and Сиреневый 5 (2025 panorama label; 1999 Pastvu view). Shape simplified."
+        "note": "Горизонтальный циферблат, гномон и отдельный высокий флюгер. Цвет и форма по видам 1997–1999 и 2025 гг. Состояние на 2005 год интерполировано."
       },
       {
         "id": "sirenevy5-square-bed-0",
@@ -296424,6 +297444,196 @@
       "status": "Reviewed",
       "accessed": "2026-12-14",
       "notes": "Перила над подпорной стенкой, фонари с зелёной стойкой на противоположной стороне площади."
+    },
+    {
+      "id": "blv-617606",
+      "title": "Сиреневый бульвар · 1985–1987",
+      "url": "https://pastvu.com/p/617606",
+      "kind": "PastVu",
+      "notes": "Две дорожки у башни, разделитель и незрелые посадки. Не датирует швы и отделку всего бульвара.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-985674",
+      "title": "Сиреневый бульвар · 1985–1986",
+      "url": "https://pastvu.com/p/985674",
+      "kind": "PastVu",
+      "notes": "Круглая клумба с обходом, продольный газон за стеной с круглым проёмом.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1079396",
+      "title": "Деревянные скульптуры на Сиреневом бульваре · 2000",
+      "url": "https://pastvu.com/p/1079396",
+      "kind": "PastVu",
+      "notes": "Цветник в месте слияния аллей, светлый борт, опоры у леса.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1079399",
+      "title": "Сиреневый бульвар · 2000",
+      "url": "https://pastvu.com/p/1079399",
+      "kind": "PastVu",
+      "notes": "Дорожка у башни, опоры с одним шаром, газон.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1079400",
+      "title": "Школа № 5 и бассейн · 2000",
+      "url": "https://pastvu.com/p/1079400",
+      "kind": "PastVu",
+      "notes": "Разветвление дорожек у школы №5.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1079409",
+      "title": "Сиреневый бульвар · 2000",
+      "url": "https://pastvu.com/p/1079409",
+      "kind": "PastVu",
+      "notes": "Швы плит, белый бордюр и одиночные шары на высоких основаниях.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1546736",
+      "title": "Солнечные часы на Сиреневом бульваре · 1999",
+      "url": "https://pastvu.com/p/1546736",
+      "kind": "PastVu",
+      "notes": "Тёмный низкий барабан со светлым циферблатом, звезда и золотистый треугольный гномон.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1566635",
+      "title": "Сиреневый бульвар · 1998",
+      "url": "https://pastvu.com/p/1566635",
+      "kind": "PastVu",
+      "notes": "Посадки у северного выхода, свободный проход без современного фонтана.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1572062",
+      "title": "Детская площадка на Сиреневом бульваре · 1998",
+      "url": "https://pastvu.com/p/1572062",
+      "kind": "PastVu",
+      "notes": "Кирпичный верх и флажок горки, открытая лестница.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1572064",
+      "title": "Площадка \"Городки\" возле Сиреневого б-ра для культмассовых мероприятий · 1998",
+      "url": "https://pastvu.com/p/1572064",
+      "kind": "PastVu",
+      "notes": "Невысокие открытые кольца красного кирпича и круглые столбы.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1598002",
+      "title": "Солнечные часы и флюгер на Сиреневом бульваре · 1997",
+      "url": "https://pastvu.com/p/1598002",
+      "kind": "PastVu",
+      "notes": "Высокий флюгер отдельно от циферблата, металлические косынки внизу, ступени.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-1940634",
+      "title": "Сиреневый бульвар и \"площадь 41-го км\" Троицка МО · 1998",
+      "url": "https://pastvu.com/p/1940634",
+      "kind": "PastVu",
+      "notes": "Продольное озеленение в кирпичном борту, подросшие деревья.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-2555654",
+      "title": "Флюгер \"Кентавр\" и покосившийся фонарь на Сиреневом бульваре, снятые против солнца · 1998–1999",
+      "url": "https://pastvu.com/p/2555654",
+      "kind": "PastVu",
+      "notes": "Завершение флюгера, светлые плиты и расширенный кверху фонарь.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-p1",
+      "title": "Сиреневый бульвар. Горка · 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=144.000000%2C-8.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296572%2C55.470078&panorama%5Bspan%5D=102.074032%2C60.000000&z=14",
+      "kind": "Яндекс Панорамы",
+      "notes": "Зелёные опоры, газон, вторая дорожка и фонари.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-p2",
+      "title": "Сиреневый бульвар. Детский мир · 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=348.000000%2C-11.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296778%2C55.469524&panorama%5Bspan%5D=102.074032%2C60.000000&z=14",
+      "kind": "Яндекс Панорамы",
+      "notes": "Две полосы из красной и светлой плитки.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-p4",
+      "title": "Сиреневый бульвар. У почты · 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=348.000000%2C-11.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296095%2C55.471485&panorama%5Bspan%5D=102.074032%2C60.000000&z=14",
+      "kind": "Яндекс Панорамы",
+      "notes": "Синий стенд со снимками у края, газон в разделителе.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-p7",
+      "title": "Сиреневый бульвар. Аллея у леса · 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=351.000000%2C-10.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295526%2C55.473310&panorama%5Bspan%5D=102.074032%2C60.000000&z=14",
+      "kind": "Яндекс Панорамы",
+      "notes": "Две аллеи, двойные шары на изогнутых кронштейнах, скамьи, урны.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-p8",
+      "title": "Сиреневый бульвар. Фонтан · 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=340.000000%2C-10.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295382%2C55.474120&panorama%5Bspan%5D=102.074032%2C60.000000&z=14",
+      "kind": "Яндекс Панорамы",
+      "notes": "Круговая укладка, низкое красное основание, скамьи по дуге.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "blv-dial",
+      "title": "Сиреневый бульвар. Солнечные часы · 2025",
+      "url": "https://yandex.com.tr/maps/20674/troitsk/?l=stv%2Csta&ll=37.305561%2C55.484842&panorama%5Bdirection%5D=305.000000%2C-15.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296853%2C55.469342&panorama%5Bspan%5D=102.074032%2C60.000000&z=14",
+      "kind": "Яндекс Панорамы",
+      "notes": "Светлый изогнутый гномон на диске и отдельная площадка флюгера с откосом в полоску.",
+      "license": "Только визуальная сверка. Права остаются у правообладателей. Снимки не распространяются.",
+      "status": "Reviewed",
+      "accessed": "2026-12-14"
     }
   ]
 }

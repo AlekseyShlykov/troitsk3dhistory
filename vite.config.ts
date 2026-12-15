@@ -39,6 +39,7 @@ export const optimizedDependencies = [
   '@babylonjs/core/Meshes/transformNode',
   '@babylonjs/core/Rendering/edgesRenderer',
   '@babylonjs/core/Rendering/outlineRenderer',
+  '@babylonjs/core/Rendering/renderingGroup',
   '@babylonjs/core/scene',
   '@babylonjs/loaders/glTF',
   'earcut'

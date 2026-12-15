@@ -37,7 +37,45 @@ export class MapView {
     this.scale=full||!player?Math.min(w/(b[2]-b[0]+30),h/(b[3]-b[1]+30)):Math.min(w,h)/230;
     this.cx=full||!player?(b[0]+b[2])/2:player[0];this.cz=full||!player?(b[1]+b[3])/2:player[1];
     const at=(p:Point)=>this.project(p);
-    ctx.fillStyle='#1c302b';ctx.fillRect(0,0,w,h);
+    if(!full&&player&&w>0&&h>0){
+      // A local overscan tile moves beneath the arrow. Repaint roads, woods
+      // and buildings only on crossing its margin or changing the snapshot.
+      const key=[w,h,ratio,this.year,this.selected,this.research].join('/');
+      let tile=this.tile;
+      if(!tile||tile.key!==key||tile.buildings!==buildings||
+          Math.abs(tile.x-this.cx)*this.scale>w/2||Math.abs(tile.z-this.cz)*this.scale>h/2){
+        const layer=tile?.layer??document.createElement('canvas');
+        layer.width=2*w;layer.height=2*h;
+        this.base(layer.getContext('2d')!,buildings,ratio,false,p=>{
+          const [x,y]=at(p);return [x+w/2,y+h/2];
+        });
+        tile=this.tile={key,x:this.cx,z:this.cz,layer,buildings};
+      }
+      const left=w/2+(this.cx-tile.x)*this.scale,top=h/2-(this.cz-tile.z)*this.scale;
+      ctx.drawImage(tile.layer,Math.round(left),Math.round(top),w,h,0,0,w,h);
+    }else this.base(ctx,buildings,ratio,full,at);
+    if(player) {
+      const p=at(player);ctx.save();ctx.translate(...p);ctx.rotate(yaw);
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,30*ratio,-Math.PI/2-.4,-Math.PI/2+.4);ctx.closePath();ctx.fillStyle='rgba(240,204,142,.13)';ctx.fill();
+      ctx.beginPath();ctx.moveTo(0,-8*ratio);ctx.lineTo(-5*ratio,5*ratio);ctx.lineTo(0,2*ratio);ctx.lineTo(5*ratio,5*ratio);ctx.closePath();ctx.fillStyle='#efca8d';ctx.fill();ctx.restore();
+    }
+    ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px "PT Sans"`;ctx.textAlign='center';ctx.fillText('С',w-20*ratio,22*ratio);
+    if(full) {
+      ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillStyle='#f2e3c3';ctx.textAlign='center';
+      for(const [title,p] of [['Октябрьский проспект',[115,580]],['Центральная улица',[650,220]],['Сиреневый · пешеходный',[300,420]],['Площадь у Книжника',[305,5]]] as [string,Point][]){const q=at(p);ctx.fillText(title,...q);}
+      ctx.fillStyle='rgba(18,31,28,.88)';ctx.fillRect(10*ratio,8*ratio,178*ratio,70*ratio);
+      [['#7f8d96','Автомобильный проезд'],['#e1cfaa','Пешеходная дорожка'],['#c4a46e','Грунтовая тропинка']].forEach(([color,label],i)=>{
+        ctx.strokeStyle=color;ctx.lineWidth=3*ratio;ctx.setLineDash(i===2?[3*ratio,2*ratio]:[]);ctx.beginPath();ctx.moveTo(18*ratio,(23+i*20)*ratio);ctx.lineTo(40*ratio,(23+i*20)*ratio);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#e2e4d6';ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(label,48*ratio,(26+i*20)*ratio);
+      });
+    }
+    const metres=full?100:25,pixels=metres*this.scale;
+    ctx.strokeStyle='#b5c1b0';ctx.lineWidth=ratio;ctx.beginPath();ctx.moveTo(14*ratio,h-18*ratio);ctx.lineTo(14*ratio+pixels,h-18*ratio);ctx.stroke();
+    ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(metres+' м',14*ratio,h-24*ratio);
+  }
+  private tile?:{layer:HTMLCanvasElement;x:number;z:number;key:string;buildings:Building[]};
+  private base(ctx:CanvasRenderingContext2D,buildings:Building[],ratio:number,full:boolean,at:(p:Point)=>Point){
+    ctx.fillStyle='#1c302b';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);
     if(this.relief&&this.dem) {
       const d=this.dem,p=at([d.x0,d.z0+(d.rows-1)*d.step]);
       ctx.imageSmoothingEnabled=true;ctx.drawImage(this.relief,...p,(d.columns-1)*d.step*this.scale,(d.rows-1)*d.step*this.scale);
@@ -64,24 +102,6 @@ export class MapView {
       ctx.fillStyle=this.selected===building.id?'#f2c475':this.research?confidenceColors[building.completed.confidence]:'#b6baab';ctx.fill();
       if(this.selected===building.id){ctx.strokeStyle='#ffdf9d';ctx.lineWidth=2;ctx.stroke();}
     }
-    if(player) {
-      const p=at(player);ctx.save();ctx.translate(...p);ctx.rotate(yaw);
-      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,30*ratio,-Math.PI/2-.4,-Math.PI/2+.4);ctx.closePath();ctx.fillStyle='rgba(240,204,142,.13)';ctx.fill();
-      ctx.beginPath();ctx.moveTo(0,-8*ratio);ctx.lineTo(-5*ratio,5*ratio);ctx.lineTo(0,2*ratio);ctx.lineTo(5*ratio,5*ratio);ctx.closePath();ctx.fillStyle='#efca8d';ctx.fill();ctx.restore();
-    }
-    ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px "PT Sans"`;ctx.textAlign='center';ctx.fillText('С',w-20*ratio,22*ratio);
-    if(full) {
-      ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillStyle='#f2e3c3';ctx.textAlign='center';
-      for(const [title,p] of [['Октябрьский проспект',[115,580]],['Центральная улица',[650,220]],['Сиреневый · пешеходный',[300,420]],['Площадь у Книжника',[305,5]]] as [string,Point][]){const q=at(p);ctx.fillText(title,...q);}
-      ctx.fillStyle='rgba(18,31,28,.88)';ctx.fillRect(10*ratio,8*ratio,178*ratio,70*ratio);
-      [['#7f8d96','Автомобильный проезд'],['#e1cfaa','Пешеходная дорожка'],['#c4a46e','Грунтовая тропинка']].forEach(([color,label],i)=>{
-        ctx.strokeStyle=color;ctx.lineWidth=3*ratio;ctx.setLineDash(i===2?[3*ratio,2*ratio]:[]);ctx.beginPath();ctx.moveTo(18*ratio,(23+i*20)*ratio);ctx.lineTo(40*ratio,(23+i*20)*ratio);ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle='#e2e4d6';ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(label,48*ratio,(26+i*20)*ratio);
-      });
-    }
-    const metres=full?100:25,pixels=metres*this.scale;
-    ctx.strokeStyle='#b5c1b0';ctx.lineWidth=ratio;ctx.beginPath();ctx.moveTo(14*ratio,h-18*ratio);ctx.lineTo(14*ratio+pixels,h-18*ratio);ctx.stroke();
-    ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(metres+' м',14*ratio,h-24*ratio);
   }
   project(p:Point):Point{return [this.w/2+(p[0]-this.cx)*this.scale,this.h/2-(p[1]-this.cz)*this.scale];}
   hit(clientX:number,clientY:number,buildings:Building[]) {

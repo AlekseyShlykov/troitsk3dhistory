@@ -14,8 +14,8 @@ export function galleryRise(u:number,v:number){
 }
 export const squarePoint=(u:number,v:number):Point=>[x0+c*u+s*v,z0-s*u+c*v];
 export const squareLocal=(x:number,z:number):Point=>[c*(x-x0)-s*(z-z0),s*(x-x0)+c*(z-z0)];
-type Finish='slabs'|'aged'|'grey'|'carpet'|'inlay'|'band'|'stone'|'grass';
-type Part={kind:'box'|'cylinder'|'plane'|'sphere';mat:string;at:number[];size:number[];yaw:number;pitch:number};
+type Finish='slabs'|'aged'|'grey'|'carpet'|'inlay'|'band'|'stone'|'grass'|'alley';
+type Part={kind:'box'|'cylinder'|'plane'|'sphere';mat:string;at:number[];size:number[];yaw:number;pitch:number;profile?:Point[]};
 export interface SquareModel {
   layers:SurfaceLayer<Finish>[];
   decks:GroundStrip[];

@@ -7,7 +7,7 @@ import type {Scene} from '@babylonjs/core/scene';
 import type {World} from '../world/world';
 import {seeded} from '../world/math';
 
-export interface Lighting {night:number;wet:number;day:number;modern:number}
+export interface Lighting {night:number;wet:number;day:number;modern:number;windows:number}
 
 /** Two metres per texel. R is direct lamp falloff, G soft building contact.
  * Shared by every paved surface, with one upload per city rebuild. */
@@ -70,12 +70,27 @@ class SurfaceLighting extends MaterialPluginBase{
 
 /** Per-instance apartment variation uses the stable world-space centre of a
  * pane, avoiding per-frame CPU restyling of thousands of balcony instances. */
-class BalconyLighting extends MaterialPluginBase{
-  constructor(m:StandardMaterial,private light:Lighting){super(m,'BalconyLighting',201,{},true,true);}
-  getClassName(){return 'BalconyLighting';}
-  getUniforms(){return {ubo:[{name:'roomLight',size:1,type:'float'}],fragment:'#ifndef UNIFORMBUFFERS\nuniform float roomLight;\n#endif'};}
-  bindForSubMesh(u:UniformBuffer){u.updateFloat('roomLight',this.light.night);}
+class RoomLighting extends MaterialPluginBase{
+  constructor(m:StandardMaterial,private light:Lighting,private atlas:boolean){super(m,'RoomLighting',201,{},true,true);}
+  getClassName(){return 'RoomLighting';}
+  getUniforms(){return {ubo:[{name:'roomLight',size:2,type:'vec2'}],fragment:'#ifndef UNIFORMBUFFERS\nuniform vec2 roomLight;\n#endif'};}
+  bindForSubMesh(u:UniformBuffer){u.updateFloat2('roomLight',this.light.windows,.87-.28*this.light.day);}
   getCustomCode(stage:string):Record<string,string>|null{
+    if(this.atlas){
+      if(stage==='vertex')return null;
+      // One threshold per 4x4 atlas cell, shared by every pixel of a pane.
+      // The repeat number offsets the permutation on continuous facades.
+      return {CUSTOM_FRAGMENT_BEFORE_FOG:`
+        #ifdef EMISSIVE
+          if(roomLight.x>0.){
+            vec2 cell=floor(vEmissiveUV*4.);
+            float rank=fract((dot(cell,vec2(5.,12.))+.5)/16.);
+            float onFraction=smoothstep(rank-.018,rank+.018,roomLight.x);
+            color.rgb+=texture2D(emissiveSampler,vEmissiveUV).rgb*onFraction*roomLight.y;
+          }
+        #endif
+      `};
+    }
     if(stage==='vertex')return {
       CUSTOM_VERTEX_DEFINITIONS:'varying float room;',
       CUSTOM_VERTEX_MAIN_END:`room=fract(sin(dot(finalWorld[3].xyz,vec3(7.23,1.47,5.21)))*1437.15);`
@@ -84,10 +99,11 @@ class BalconyLighting extends MaterialPluginBase{
       CUSTOM_FRAGMENT_DEFINITIONS:'varying float room;',
       CUSTOM_FRAGMENT_BEFORE_FOG:`
         color.rgb*=.79+room*.44;
-        if(room>.67){
+        float onFraction=smoothstep(1.-room,1.022-room,roomLight.x);
+        if(onFraction>0.){
           vec2 pane=fract(vDiffuseUV);
           float reveal=smoothstep(.03,.13,min(pane.y,1.-pane.y))*smoothstep(.02,.08,min(pane.x,1.-pane.x));
-          color.rgb+=vec3(.99,.69,.36)*roomLight*reveal*(.44+room-.67)*(.6+baseColor.rgb*.45);
+          color.rgb+=vec3(.99,.69,.36)*roomLight.y*onFraction*reveal*(.44+room-.67)*(.6+baseColor.rgb*.45);
         }`
     };
   }
@@ -99,7 +115,8 @@ export function lightSurfaces(world:World,light:Lighting,map:DynamicTexture){
     if(/^(ground-|plaza-|summer-grass|gravel-footpath|road-marking)/.test(n)){
       new SurfaceLighting(mat,light,map,/grass|gravel/.test(n)?.14:/curb|paving|slabs/.test(n)?.58:1);
     }
-    if(n==='balcony-glass'||n.startsWith('panel-balcony-glazing-'))new BalconyLighting(mat,light);
+    if(n==='balcony-glass'||n.startsWith('panel-balcony-glazing-'))new RoomLighting(mat,light,false);
+    else if(mat.emissiveTexture?.name.startsWith('lit-'))new RoomLighting(mat,light,true);
   }
 }
 
@@ -109,7 +126,6 @@ export function apartmentWindows(m:StandardMaterial,seed:number,individual=false
   const c=t.getContext() as CanvasRenderingContext2D,r=seeded(seed);
   c.fillStyle='#000';c.fillRect(0,0,256,256);
   for(let i=0;i<16;i++){
-    if(r()>.36)continue;
     const x=(i%4)*64,y=Math.floor(i/4)*64;
     c.fillStyle=['#ffd08d','#fda256','#ccc9ac'][Math.floor(r()*3)];
     if(individual){

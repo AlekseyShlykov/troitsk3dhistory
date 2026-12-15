@@ -43,6 +43,7 @@ import {renderFences} from '../environment/fences';
 import {sportsGround,trackGround,sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
 import {resolveSurfaces,SurfaceMask,type SurfaceLayer} from '../environment/surface-layout';
+import {boulevardRoutes,boulevardPaving,sirenevyBoulevard} from '../environment/sirenevy-boulevard';
 import {streetGround} from '../environment/street-ground';
 import {GroundIndex} from '../environment/ground-index';
 import {streetLights,type LightSource} from '../environment/street-lights';
@@ -137,8 +138,14 @@ export class World {
     yield {value:.08,message:'Прокладываем дороги и тротуары…'};
     const groundStart=performance.now();
     for(const p of parkingAt(this.data,year))layer(p.id,parkingGround(p),mats.asphalt,20);
-    const streets=streetGround(roadsAt(this.data,year),parkingAt(this.data,year).flatMap(parkingGround));
-    for(const item of streets.layers)layer(item.id,item.quads,mats[item.material],item.priority,item.solid);
+    const squareFinish=bookshopMaterials(this.scene,mats,year);
+    const boulevard=sirenevyBoulevard(year,landmarksAt(this.data,year));
+    for(const item of boulevard.layers)layer(item.id,item.quads,squareFinish.get(item.material),item.priority,item.solid);
+    const streets=streetGround(roadsAt(this.data,year),parkingAt(this.data,year).flatMap(parkingGround),boulevardRoutes);
+    for(const item of streets.layers){
+      const mat=boulevardRoutes.has(item.id)?squareFinish.get(boulevardPaving(item.id,item.quads,year)):mats[item.material];
+      layer(item.id,item.quads,mat,item.priority,item.solid);
+    }
     for(const b of this.buildings)if(stageAt(b,year)!=='construction')for(const [i,entry] of (b.entrances?.value??[]).entries()){
       const quads=entranceAprons(b,entry,BUILDING_MODEL_YEAR).flatMap(q=>streets.carriageways.cut(q));
       if(quads.length)layer(b.id+'-entry-apron-'+i,quads,mats.sidewalk,42,true);
@@ -153,7 +160,6 @@ export class World {
     }
     for(const stop of stopsAt(this.data,year))layer(stop.id+'-platform',stopPlatform(stop),mats.sidewalk,55,true);
     let square:SquareModel|undefined;
-    const squareFinish=bookshopMaterials(this.scene,mats,year);
     for(const space of spacesAt(this.data,year)){
       if(space.id==='bookshop-plaza-'+year){
         square=bookshopSquare(space,year);
@@ -193,6 +199,8 @@ export class World {
     }
     this.groundTimings.meshMs=performance.now()-meshStart;
     const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
+    this.collision.colliders.push(...boulevard.colliders);
+    renderBookshop(this.scene,boulevard,squareFinish,batches,'sirenevy-');
     if(square){
       this.surfaces.push(...square.decks);
       this.collision.colliders.push(...square.colliders);
@@ -259,7 +267,7 @@ export class World {
     for(const landmark of landmarksAt(this.data,year)){
       const footing=landmark.kind==='globe-lamp'?this.groundAt(...landmark.position):undefined;
       renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes,footing);
-      renderPlayObject(this.scene,landmark,batches,this.collision);
+      renderPlayObject(this.scene,landmark,batches,this.collision,year);
     }
     for(const hedge of hedgesAt(this.data,year))renderHedge(this.scene,hedge,batches,this.collision);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
@@ -271,7 +279,7 @@ export class World {
     }
     this.groundIndex=new GroundIndex(this.surfaces);
     yield {value:.84,message:'Добавляем деревья и сады…'};
-    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z),[...sites.values()].flatMap(s=>s.surfaces));
+    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z),[...sites.values()].flatMap(s=>s.surfaces).concat(boulevard.layers.flatMap(l=>l.quads)));
     this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
     yield {value:.94,message:'Расставляем фонари и автомобили…'};
     streetFurniture(this.data,year,batches,mats,this.collision,!this.vehicleAssets,(x,z)=>this.groundAt(x,z));
@@ -335,7 +343,7 @@ export class World {
     for(const mesh of meshes)for(const value of [...mesh.getVerticesData('position')??[],...mesh.getIndices()??[]])shapeHash=Math.imul(shapeHash^Math.round(value*10000),16777619)>>>0;
     return {shapeHash,meshes:meshes.length,materials:[...new Set(meshes.map(m=>m.material?.name))]};
   }
-  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>m.getTotalVertices()>0&&!m.name.includes('network')&&!m.name.startsWith('street-light-')&&!m.name.startsWith('dem-relief')&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
+  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.isBlocked&&m.getTotalVertices()>0&&!m.name.includes('network')&&!m.name.startsWith('street-light-')&&!m.name.startsWith('dem-relief')&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
   private disposeGeometry(){
     for(const mesh of this.meshes)mesh.dispose(false,false);
     for(const mat of this.materials)mat.dispose(false,true);

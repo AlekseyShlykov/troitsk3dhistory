@@ -4,7 +4,7 @@
     "1985": {
       "routes": 478,
       "walkingRoutes": 361,
-      "walkingMetres": 31669.38,
+      "walkingMetres": 32019.34,
       "kinds": {
         "secondary": 23,
         "pedestrian": 3,
@@ -24,7 +24,7 @@
     "2005": {
       "routes": 594,
       "walkingRoutes": 365,
-      "walkingMetres": 32115.5,
+      "walkingMetres": 32085.91,
       "kinds": {
         "secondary": 25,
         "service": 161,
@@ -257,9 +257,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.4472,
-          "within3m": 0.4876,
-          "within6m": 0.5559
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         },
         "2025": {
           "within1m": 1.0,
@@ -1050,7 +1050,7 @@
     {
       "id": "osm-way-552204667",
       "kind": "footway",
-      "metres": 499.29,
+      "metres": 498.331,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1060,7 +1060,7 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.9918,
           "within3m": 1.0,
           "within6m": 1.0
         }
@@ -2095,7 +2095,7 @@
     {
       "id": "osm-way-144315522",
       "kind": "pedestrian",
-      "metres": 49.217,
+      "metres": 20.583,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -2105,7 +2105,7 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.4,
           "within3m": 1.0,
           "within6m": 1.0
         }

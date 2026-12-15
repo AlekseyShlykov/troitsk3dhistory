@@ -5,18 +5,17 @@ import type {HemisphericLight} from '@babylonjs/core/Lights/hemisphericLight';
 import type {DirectionalLight} from '@babylonjs/core/Lights/directionalLight';
 import type {ShadowGenerator} from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
-import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 import type {World} from '../world/world';
-import {advanceHour,daylight,type Climate} from './climate';
+import {advanceHour,daylight,windowActivity,type Climate} from './climate';
 import {createSky} from './sky';
 import {rainStreaks,halos} from './precipitation';
 import {lightSurfaces,streetMap} from './illumination';
 
 export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:HemisphericLight,shadow:ShadowGenerator,climate:Climate){
   const sky=createSky(scene),rain=rainStreaks(scene),atlas=streetMap(scene);
-  const light={night:0,wet:0,day:1,modern:1};
+  const light={night:0,wet:0,day:1,modern:1,windows:0};
   let glow:ReturnType<typeof halos>,lastMeshes:World['meshes']|undefined;
-  let diffuser:StandardMaterial,windows:BaseTexture[]=[];
+  let diffuser:StandardMaterial;
   let elapsed=0,refreshIn=0,angle=-1;
   function refresh(range:number){
     const {day,cloud,rain:wet,dusk,lamps,angle:a,height}=daylight(climate.hour,climate.weather);
@@ -44,7 +43,7 @@ export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:Hemisp
       sun.direction.set(Math.sin(key.angle),-Math.max(.24,Math.abs(key.height)),.46*Math.cos(key.angle)).normalize();
     }
     diffuser.emissiveColor.set(lamps,lamps*(.69+.22*light.modern),lamps*(.34+.35*light.modern));
-    for(const t of windows)t.level=.87*lamps;
+    light.windows=windowActivity(climate.hour);
     if(glow){
       glow.mesh.isVisible=lamps>.001;
       glow.mat.setFloat('intensity',lamps).setFloat('reach',scene.fogEnd)
@@ -62,16 +61,15 @@ export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:Hemisp
       atlas.paint(world);
       lightSurfaces(world,light,atlas.map);
       diffuser=scene.getMaterialByName('lamp-diffuser') as StandardMaterial;
-      windows=scene.textures.filter(t=>t.name.startsWith('lit-'));
     }
     refresh(range);
   }
-  function tick(dt:number,range:number){
+  function tick(dt:number,range:number,clockSeconds=dt){
     elapsed+=dt;
     if(climate.cycle){
-      climate.hour=advanceHour(climate.hour,dt);
-      refreshIn-=dt;
-      if(refreshIn<=0){refresh(range);refreshIn=.12;}
+      climate.hour=advanceHour(climate.hour,clockSeconds);
+      refreshIn-=clockSeconds;
+      if(refreshIn<=0){refresh(range);refreshIn=.085;}
     }
     sky.setFloat('drift',elapsed*.00042);
     if(rain.mesh.isVisible)rain.mat.setFloat('seconds',elapsed).setVector3('eye',scene.activeCamera!.position);

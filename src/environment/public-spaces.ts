@@ -5,7 +5,7 @@ import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {Scene} from '@babylonjs/core/scene';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {Batches} from './batch';
-import type {CollisionWorld} from '../player/collision';
+import type {Collider,CollisionWorld} from '../player/collision';
 import {terrainHeight} from '../world/math';
 import type {Landmark,Point,PublicSpace} from '../world/types';
 import type {GroundStrip} from './surfaces';
@@ -48,9 +48,17 @@ export function stairGround(l:Landmark):GroundStrip[]{
   return out;
 }
 /** Brick screen with a genuinely open circular aperture, rather than a decal. */
+const wallProfile=(l:Landmark)=>({w:l.width??6.4,h:l.height??8.1,r:l.radius??1.95,cy:5.8,depth:.45,n:48});
+export function circleCollider(l:Landmark):Collider{
+  const {w,h,r,cy,depth,n}=wallProfile(l),yaw=l.yaw??0,bottom=terrainHeight(...l.position)+.08;
+  return {id:l.id+'-wall',bottom,top:bottom+h,
+    polygon:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>landmarkPoint(l,u*w/2,v*depth/2)),
+    opening:{center:l.position,axis:[Math.cos(yaw),-Math.sin(yaw)],y:bottom+cy,
+      radius:r*Math.cos(Math.PI/n),halfDepth:depth/2}};
+}
 export function circleWall(scene:Scene,l:Landmark,mat:StandardMaterial){
-  const w=l.width??6.4,h=l.height??8.1,r=l.radius??1.95,cy=5.8,depth=.45;
-  const outer:Point[]=[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]],hole:Point[]=Array.from({length:48},(_,i)=>[Math.cos(i/48*Math.PI*2)*r,cy+Math.sin(i/48*Math.PI*2)*r]);
+  const {w,h,r,cy,depth,n:segments}=wallProfile(l);
+  const outer:Point[]=[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]],hole:Point[]=Array.from({length:segments},(_,i)=>[Math.cos(i/segments*Math.PI*2)*r,cy+Math.sin(i/segments*Math.PI*2)*r]);
   const rings=[outer,hole],all=rings.flat(),flat=all.flat(),tris=earcut(flat,[4]),p:number[]=[],uv:number[]=[],idx:number[]=[];
   const y=terrainHeight(...l.position)+.08;
   for(const d of [-depth/2,depth/2])for(const [s,h] of all){const a=landmarkPoint(l,s,d);p.push(a[0],y+h,a[1]);uv.push(s/2,h/2);}
@@ -67,7 +75,7 @@ export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<str
   const solid=(id:string,points:Point[],height:number)=>collision.colliders.push({id:l.id+'-'+id,polygon:points,bottom:ground,top:ground+height});
   if(l.kind==='circle-stair'){
     meshes.push(circleWall(scene,l,m.entryBrick));
-    solid('wall',[landmarkPoint(l,-3.2,-.225),landmarkPoint(l,3.2,-.225),landmarkPoint(l,3.2,.225),landmarkPoint(l,-3.2,.225)],l.height??8.1);
+    collision.colliders.push(circleCollider(l));
     for(const q of stairGround(l).filter(q=>q.minimumApproachHeight===undefined)){
       const a=q.points[0],b=q.points[3],y=q.heights[0]-ground;
       const p=new Vector3((a[0]+b[0])/2,ground+y/2,(a[1]+b[1])/2);
@@ -135,11 +143,6 @@ export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<str
     const w=l.width??12,h=l.height??1.1,y=l.elevation??3.6;
     box('banner-cloth',m.playBlue,0,y+h/2,0,w,h,.03);
     for(const yy of [y+.06,y+h-.06])box('banner-band',m.trim,0,yy,0,w,.08,.035);
-  }else if(l.kind==='globe-fountain'){
-    const w=l.width??8;
-    batch.add('globe-basin','cylinder',m.trim,at(0,.24,0),new Vector3(w,.48,w));batch.add('globe-water','cylinder',m.water,at(0,.5,0),new Vector3(w-.5,.035,w-.5));
-    batch.add('globe-pedestal','cylinder',m.plinth,at(0,.7,0),new Vector3(2.4,.4,2.4));batch.add('globe-stone','sphere',m.plinth,at(0,1.55,0),new Vector3(1.8,1.8,1.8));
-    solid('basin',Array.from({length:24},(_,i)=>landmarkPoint(l,Math.cos(i/24*Math.PI*2)*w/2,Math.sin(i/24*Math.PI*2)*w/2)),2.5);
   }else if(l.kind==='mns'){
     box('mns-base',m.trim,0,.18,0,2.2,.36,2.2);box('mns-science-stone',m.plinth,0,.9,0,1.3,1.4,1.3);
     for(const s of [-1,1])for(const d of [-1,1])box('mns-frame',m.oxide,s*.9,1.1,d*.9,.08,2,.08);

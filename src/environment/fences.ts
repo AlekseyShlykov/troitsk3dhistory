@@ -1,4 +1,5 @@
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
+import {CreateBoxVertexData} from '@babylonjs/core/Meshes/Builders/boxBuilder';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import {Vector3,Matrix,Quaternion} from '@babylonjs/core/Maths/math.vector';
@@ -127,10 +128,19 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Coll
   // One thin-instance mesh per 150 m cell so off-screen fence runs are culled.
   const cells=new Map<string,Matrix[]>();
   for(const m of po2Matrices){const t=m.getTranslation(),key=Math.floor(t.x/150)+':'+Math.floor(t.z/150);if(!cells.has(key))cells.set(key,[]);cells.get(key)!.push(m);}
-  const material=po2ModelMaterial(scene,fenceAsset);let n=0;
+  const material=po2ModelMaterial(scene,fenceAsset),distant=po2Material(scene,'#c7c5bc');let n=0;
+  // The bottom 0.75 m of the 2.75 m source is buried. The distant slab
+  // preserves its full width, thickness, top and slope at the same anchors.
+  const slab=CreateBoxVertexData({width:1,height:.82,depth:.16});
+  slab.transform(Matrix.Translation(.5,.59,0));
   for(const list of cells.values()){
    const mesh=po2Mesh(scene,fenceAsset,material,'fence-po2-model-'+n++);
    const buf=new Float32Array(list.length*16);list.forEach((m,i)=>m.copyToArray(buf,i*16));mesh.thinInstanceSetBuffer('matrix',buf,16,true);mesh.thinInstanceRefreshBoundingInfo(false);mesh.freezeWorldMatrix();meshes.push(mesh);
+   const far=new Mesh(mesh.name+'-distant',scene);
+   slab.applyToMesh(far);far.material=distant;far.isPickable=false;far.receiveShadows=true;
+   far.thinInstanceSetBuffer('matrix',buf,16,true);far.thinInstanceRefreshBoundingInfo(false);
+   far.freezeWorldMatrix();meshes.push(far);
+   mesh.addLODLevel(150+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);
   }
  }
 

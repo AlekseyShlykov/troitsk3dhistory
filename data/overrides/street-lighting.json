@@ -13,8 +13,10 @@
     {"route":"osm-way-27945833","years":[2005,2025],"style":"road","sides":"left","start":18,"step":34,"offset":1.25,"basis":"jubilee"},
     {"route":"osm-way-1453003169","years":[2005,2025],"style":"road","sides":"left","start":14,"step":34,"offset":1.25,"basis":"jubilee"},
     {"route":"osm-way-1453003090","years":[2025],"style":"road","sides":"left","start":13,"step":34,"offset":1.25,"basis":"jubilee"},
-    {"route":"osm-way-27950188","years":[1985,2005],"style":"lantern","sides":"both","start":19,"step":31,"offset":2.3,"endMargin":94,"basis":"bookshop"},
-    {"route":"osm-way-27950188","years":[2025],"style":"globe","sides":"alternate","start":15,"step":23,"offset":2.7,"endMargin":96,"basis":"boulevard"}
+    {"route":"osm-way-27950188","years":[1985,2005],"style":"lantern","sides":"left","start":16,"step":24,"offset":1.75,"endMargin":562,"basis":"alley-north"},
+    {"route":"osm-way-27950188","years":[1985,2005],"style":"globe","sides":"left","start":111,"step":29,"offset":1.75,"endMargin":169,"basis":"alley-old"},
+    {"route":"osm-way-27950188","years":[1985,2005],"style":"lantern","sides":"both","start":501,"step":26,"offset":1.45,"endMargin":94,"basis":"bookshop"},
+    {"route":"osm-way-27950188","years":[2025],"style":"twin","sides":"left","start":15,"step":23,"offset":1.75,"endMargin":96,"basis":"boulevard"}
   ],
   "points": [
     {"id":"bookshop-stage","years":[2005],"style":"globe","position":[313.54,8.33],"basis":"bookshop-stage"},

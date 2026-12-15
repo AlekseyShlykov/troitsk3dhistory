@@ -24,6 +24,9 @@
               <path class="drops" d="m8 18-1 3m6-3-1 3m6-3-1 3"/>
             </svg><time>10:00</time>
           </button>
+          <button id="clock-run" class="icon-button" aria-label="Запустить время" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4 20 12 7 20Z"/><path class="pause" d="M8 5V19M16 5V19"/></svg>
+          </button>
           <button id="photo-toggle" title="Добавить фотографию (F)">Фото · F</button>
           <button id="audio-toggle" class="icon-button" title="Enable ambience" aria-label="Enable ambience" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 6 6m0-6-6 6"/></svg></button>
           <button id="research-toggle" class="icon-button" title="Research colors (T)" aria-label="Research colors" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg></button>
@@ -51,7 +54,8 @@
       <div class="climate-buttons" role="group" aria-label="Время суток">
         <button data-hour="5">Утро</button><button data-hour="10">День</button><button data-hour="19">Вечер</button><button data-hour="23">Ночь</button>
       </div>
-      <label class="auto-time"><input id="auto-time" type="checkbox"/> Смена суток за 12 минут</label>
+      <div class="auto-time"><button id="auto-time" type="button" aria-pressed="false">Запустить время</button>
+        <span>1 секунда = 10 минут в игре</span></div>
       <div class="climate-buttons" role="group" aria-label="Погода">
         <button data-weather="sunny">Солнечно</button><button data-weather="cloudy">Облачно</button><button data-weather="rain">Дождь</button>
       </div>

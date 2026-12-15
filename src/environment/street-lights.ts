@@ -33,9 +33,16 @@ export function streetLights(scene:Scene,data:WorldData,year:Year,collision:Coll
         }
       }
     }
-    const park=style==='lantern'||style==='globe',height=park?3.75:style==='slim'?6.9:8.1;
+    const park=style==='lantern'||style==='globe'||style==='twin',height=park?3.75:style==='slim'?6.9:8.1;
     tube(frame,[[0,-.08,.15],[0,.36,.15],[0,.47,.105],[0,height,.057]]);
-    if(park){
+    if(style==='twin'){
+      for(const sign of [-1,1]){
+        const u=.72*sign,h=height+.43;
+        tube(frame,[[0,height-.53,.055],[.14*sign,height-.2,.046],[.55*sign,height+.02,.038],[u,height+.25,.04],[u,h,.105]]);
+        tube(lens,[[u,h,0],[u,h+.07,.175],[u,h+.26,.26],[u,h+.45,.175],[u,h+.52,0]],8);
+        sources.push({x:x+dx*u,y:y+h+.26,z:z+dz*u,radius:8});
+      }
+    }else if(park){
       tube(frame,[[0,height-.15,.063],[0,height,.16]]);
       if(style==='lantern'){
         tube(lens,[[0,height,.14],[0,height+.49,.225]],8);

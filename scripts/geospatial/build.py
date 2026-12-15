@@ -370,6 +370,39 @@ def main():
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)
+    if scope:
+        boulevard=json.loads((ROOT/'data/overrides/sirenevy-boulevard.json').read_text())
+        data['evidence'].extend(json.loads((ROOT/'data/processed/evidence/sirenevy-boulevard.json').read_text()))
+        for road in data['roads']+data['environment']['paths']:
+            if road['id'] not in (boulevard['main'],boulevard['side'],boulevard['extension'],boulevard['round']):continue
+            for period in road['periods']:
+                year=str(period['year'])
+                era=boulevard['eras'][year]
+                if road['id']==boulevard['main']:
+                    if year=='1985':
+                        period['points']=copy.deepcopy(next(p for p in road['periods'] if p['year']==2005).get('points',road['points']))
+                    if year=='2025':
+                        period['crossSection']=copy.deepcopy(next(p for p in road['periods'] if p['year']==2005)['crossSection'])
+                if road['id']==boulevard['round']:
+                    if year=='2025':continue
+                    period['points']=copy.deepcopy(boulevard['earlyJunction'])
+                if road['id']==boulevard['side'] and year!='2025':
+                    period['points']=period['points'][:-2]+copy.deepcopy(boulevard['earlyApproach'])
+                narrow=road['id'] in (boulevard['side'],boulevard['round'])
+                period.update(width=boulevard['widths'][year][int(narrow)],
+                              surface='paving_stones' if year=='2025' else 'concrete',confidence='inferred',note=era['note'])
+                period['evidence']=list(dict.fromkeys(period['evidence']+era['evidence']))
+        for group in boulevard['trees']:
+            for i,(x,z,h) in enumerate(group['points']):
+                data['environment']['trees'].append(dict(
+                    id=f"sirenevy-{group['ref']}-{i}",position=[x,z],height=h,species='birch',
+                    **{'from':group['from'],'to':group['to']},confidence='inferred',evidence=[group['ref']],
+                    note='Группа по снимку. Порода, высота и положение отдельных стволов оценочные.'))
+        for item in data['environment']['landmarks']:
+            change=boulevard['landmarks'].get(item['id'])
+            if change:
+                item.update({k:v for k,v in change.items() if k!='refs'})
+                item['evidence'].extend(change['refs'])
     audit_path_continuity(data, ROOT)
     # Roadside hedges: OSM barrier=hedge (current extracts) plus the 2025 panorama review.
     hedges=[]

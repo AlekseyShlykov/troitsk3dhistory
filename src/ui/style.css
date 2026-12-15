@@ -91,7 +91,14 @@
 .climate-buttons button{flex:1;background:#ffffff0b;border:1px solid #ffffff26;border-radius:6px;padding:8px 3px;font-size:15px}
 .climate-buttons button:hover{border-color:var(--gold)}
 .climate-buttons button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.auto-time{display:flex;align-items:center;gap:8px;margin:16px 0 20px}
+.auto-time{display:grid;gap:6px;margin:16px 0 20px;text-align:center;color:#c5d5ca;font-size:14px}
+#auto-time{padding:9px;border-radius:7px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:16px}
+#clock-run{color:var(--gold)}
+#clock-run .play{fill:currentColor}
+#clock-run .pause{stroke-width:3}
+#clock-run[aria-pressed=false] .pause,#clock-run[aria-pressed=true] .play{display:none}
+#auto-time[aria-pressed=true],#clock-run[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+@media(max-width:750px){.tools #clock-run{display:none}}
 #climate-dialog p{margin:18px 0 0;font-size:13px}
 @media(max-width:750px){
   #climate-toggle{min-width:36px;padding:0}

@@ -2,7 +2,24 @@ import { inPolygon, nearestOnSegment } from '../world/math';
 import {SpatialIndex,type Bounds} from '../world/spatial-index';
 import type { Point } from '../world/types';
 
-export interface Collider { id: string; polygon: Point[]; bottom: number; top: number }
+interface RoundOpening {center:Point;axis:Point;y:number;radius:number;halfDepth:number}
+export interface Collider { id: string; polygon: Point[]; bottom: number; top: number; opening?:RoundOpening }
+
+function insideOpening(o:RoundOpening,x:number,z:number,r:number,bottom:number,top:number){
+  const across=(x-o.center[0])*o.axis[0]+(z-o.center[1])*o.axis[1];
+  return Math.hypot(Math.abs(across)+r,Math.max(o.y-bottom,top-o.y))<o.radius;
+}
+
+// The opening is convex. Test the camera at both ends of the portion of
+// its ray within the wall thickness, including when it starts inside.
+function throughOpening(o:RoundOpening,[x,y,z]:[number,number,number],dx:number,dy:number,dz:number,r:number){
+  const start=(z-o.center[1])*o.axis[0]-(x-o.center[0])*o.axis[1];
+  const delta=dz*o.axis[0]-dx*o.axis[1],half=o.halfDepth+r;
+  const fits=(t:number)=>insideOpening(o,x+dx*t,z+dz*t,r,y+dy*t-r,y+dy*t+r);
+  if(Math.abs(delta)<1e-8)return Math.abs(start)<=half&&fits(0)&&fits(1);
+  const a=(-half-start)/delta,b=(half-start)/delta;
+  return fits(Math.max(0,Math.min(a,b)))&&fits(Math.min(1,Math.max(a,b)));
+}
 export class CollisionWorld {
   colliders: Collider[]=[];
   bounds: [number,number,number,number]=[-500,-500,500,500];
@@ -26,6 +43,7 @@ export class CollisionWorld {
     }
     return ![...this.nearby([p[0]-radius,p[1]-radius,p[0]+radius,p[1]+radius])].some(c=>{
       if(c.top<bottom||c.bottom>top)return false;
+      if(c.opening&&insideOpening(c.opening,...p,radius,bottom,top))return false;
       if(inPolygon(p,c.polygon)) return true;
       return c.polygon.some((a,i)=>{
         const q=nearestOnSegment(p,a,c.polygon[(i+1)%c.polygon.length]);
@@ -74,6 +92,7 @@ export class CollisionWorld {
     const length=Math.hypot(dx,dy,dz);
     let nearest=length;
     for(const c of this.nearby([Math.min(start[0],end[0])-radius,Math.min(start[2],end[2])-radius,Math.max(start[0],end[0])+radius,Math.max(start[2],end[2])+radius])) {
+      if(c.opening&&throughOpening(c.opening,start,dx,dy,dz,radius))continue;
       // A flying camera can enter a roof without crossing a footprint edge.
       // Test both horizontal caps as well as the existing vertical walls.
       if(Math.abs(dy)>1e-8)for(const y of [c.bottom-radius,c.top+radius]){

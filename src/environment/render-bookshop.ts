@@ -8,10 +8,26 @@ import type {Scene} from '@babylonjs/core/scene';
 import type {bookshopMaterials} from './bookshop-materials';
 import type {Batches} from './batch';
 import type {SquareModel} from './bookshop-square';
+import type {Point} from '../world/types';
+import earcut from 'earcut';
+
+function relief(profile:Point[],depth:number){
+  const vd=new VertexData(),positions:number[]=[],indices:number[]=[],uvs:number[]=[],normals:number[]=[];
+  const triangles=earcut(profile.flat()),n=profile.length;
+  for(const z of [-depth/2,depth/2])for(const [x,y] of profile){positions.push(x,y,z);uvs.push(x,y);}
+  for(let i=0;i<triangles.length;i+=3){
+    const [a,b,c]=triangles.slice(i,i+3);
+    indices.push(a,b,c,n+c,n+b,n+a);
+  }
+  for(let i=0;i<n;i++){const j=(i+1)%n;indices.push(i,i+n,j,j,i+n,j+n);}
+  VertexData.ComputeNormals(positions,indices,normals);
+  vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;
+  return vd;
+}
 
 /** Static masonry and planks use physical UVs on all six faces. Painted parts
  * share one material and draw call, with individual colours on the vertices. */
-export function renderBookshop(scene:Scene,square:SquareModel,finish:ReturnType<typeof bookshopMaterials>,batches:Batches){
+export function renderBookshop(scene:Scene,square:SquareModel,finish:ReturnType<typeof bookshopMaterials>,batches:Batches,prefix='bookshop-'){
   const groups=new Map<string,VertexData[]>();
   for(const p of square.parts){
     if(p.kind==='plane'){
@@ -21,8 +37,9 @@ export function renderBookshop(scene:Scene,square:SquareModel,finish:ReturnType<
     const [width,height,depth]=p.size;
     const rect=(w:number,h:number)=>new Vector4(0,0,w/2,h/2);
     const front=rect(width,height),side=rect(depth,height),top=rect(width,depth);
-    const vd=p.kind==='sphere'?CreateSphereVertexData({diameterX:width,diameterY:height,diameterZ:depth,segments:1,dedupTopBottomIndices:true}):
-      p.kind==='cylinder'?CreateCylinderVertexData({height,diameter:width,tessellation:7}):
+    const vd=p.profile?relief(p.profile,depth):
+      p.kind==='sphere'?CreateSphereVertexData({diameterX:width,diameterY:height,diameterZ:depth,segments:width>1.5&&p.mat==='slate'?8:1,dedupTopBottomIndices:true}):
+      p.kind==='cylinder'?CreateCylinderVertexData({height,diameter:width,tessellation:width>2?40:8}):
       CreateBoxVertexData({width,height,depth,faceUV:[front,front,side,side,top,top]});
     const tint=finish.tint(p.mat),key=tint?'paint':p.mat;
     if(tint){
@@ -39,7 +56,7 @@ export function renderBookshop(scene:Scene,square:SquareModel,finish:ReturnType<
     groups.get(key)!.push(vd);
   }
   for(const [key,[first,...rest]] of groups){
-    const mesh=new Mesh('bookshop-'+key,scene);
+    const mesh=new Mesh(prefix+key,scene);
     first.merge(rest).applyToMesh(mesh);mesh.material=finish.get(key);
     mesh.isPickable=false;mesh.receiveShadows=true;mesh.freezeWorldMatrix();
     batches.meshes.push(mesh);

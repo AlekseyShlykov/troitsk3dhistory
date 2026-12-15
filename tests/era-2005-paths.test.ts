@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import raw from '../public/data/world.json';
 import spec from '../data/overrides/era-2005-paths.json';
+import boulevard from '../data/overrides/sirenevy-boulevard.json';
 import type {WorldData} from '../src/world/types';
 import {roadsAt} from '../src/timeline/environment';
 
@@ -25,7 +26,11 @@ describe('owner-stated 2005 path network',()=>{
   for(const r of roadsAt(data,2005).filter(r=>spec.include.includes(r.id))){
    const p=r.periods!.find(p=>p.year===2005)!,modern=r.periods!.find(p=>p.year===2025)!;
    expect(p.evidence).toContain('owner-2005-paths-2026');expect(p.confidence).toBe('inferred');
-   expect(r.points).toEqual(modern.points??data.roads.concat(data.environment!.paths??[]).find(x=>x.id===r.id)!.points);
+   const mapped=modern.points??data.roads.concat(data.environment!.paths??[]).find(x=>x.id===r.id)!.points;
+   // Before the fountain the secondary walk continued past the flower beds.
+   if(r.id===boulevard.round)expect(r.points).toEqual(boulevard.earlyJunction);
+   else if(r.id===boulevard.side)expect(r.points).toEqual([...mapped.slice(0,-2),...boulevard.earlyApproach]);
+   else expect(r.points).toEqual(mapped);
    expect(['paving_stones','sett','paved']).not.toContain(r.surface);
   }
  });

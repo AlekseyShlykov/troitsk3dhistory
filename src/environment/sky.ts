@@ -4,6 +4,7 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial';
 import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import { RenderingGroup } from '@babylonjs/core/Rendering/renderingGroup';
 import {seeded} from '../world/math';
 
 /** A small repeatable noise tile replaces six per-fragment cloud functions. */
@@ -48,5 +49,8 @@ export function createSky(scene:Scene) {
   mat.setTexture('noiseMap',noise);mat.disableDepthWrite=true;
   const sky=MeshBuilder.CreateSphere('sky-dome',{diameter:1600,segments:12,sideOrientation:Mesh.BACKSIDE},scene);
   sky.material=mat;sky.infiniteDistance=true;sky.alwaysSelectAsActiveMesh=true;sky.isPickable=false;
+  // Draw clouds last among opaque objects so the depth buffer rejects the
+  // pixels behind buildings and terrain before sampling the noise texture.
+  scene.setRenderingOrder(0,(a,b)=>Number(a.getMesh()===sky)-Number(b.getMesh()===sky)||RenderingGroup.PainterSortCompare(a,b));
   return mat;
 }

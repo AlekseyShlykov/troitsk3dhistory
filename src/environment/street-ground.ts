@@ -48,9 +48,9 @@ function vergeBands(r:Road,side:'left'|'right'){
 export function vergeQuads(r:Road,side:'left'|'right'):GroundStrip[]{const {flat,slope}=vergeBands(r,side);return [...flat,...slope];}
 /** Carriageways own junctions: another way's kerb can bound them but cannot
  * enter them. The same clipped triangles feed rendering and player grounding. */
-export function streetGround(roads:Road[],openings:GroundStrip[]=[]){
+export function streetGround(roads:Road[],openings:GroundStrip[]=[],aligned=new Set<string>()){
  const carriageways=new SurfaceMask(),pavements=new Map<string,GroundStrip[]>();
- for(const r of roads){const s=crossSection(r),q=stripQuads(r.points,r.width,s.lift,0,s.endLift===undefined?undefined:{endLift:s.endLift,length:s.taperLength??2},1,['path','sidewalk'].includes(pavementMaterial(r)));pavements.set(r.id,q);if(isCarriageway(r)||promenade(r))for(const t of q)carriageways.add(t,junctionRank(r));}
+ for(const r of roads){const s=crossSection(r),q=stripQuads(r.points,r.width,s.lift,0,s.endLift===undefined?undefined:{endLift:s.endLift,length:s.taperLength??2},1,aligned.has(r.id)||['path','sidewalk'].includes(pavementMaterial(r)));pavements.set(r.id,q);if(isCarriageway(r)||promenade(r))for(const t of q)carriageways.add(t,junctionRank(r));}
  for(const q of openings)carriageways.add(q);
  const layers:SurfaceLayer<StreetMaterial>[]=[];
  for(const r of roads){

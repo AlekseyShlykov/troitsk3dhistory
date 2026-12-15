@@ -4,7 +4,8 @@ export const weatherTypes=['sunny','cloudy','rain'] as const;
 export type Weather=typeof weatherTypes[number];
 export interface Climate {hour:number;cycle:boolean;weather:Weather}
 export const initialClimate:Climate={hour:10,cycle:false,weather:'sunny'};
-export const advanceHour=(hour:number,dt:number)=>(hour+dt/30)%24;
+export const gameMinutesPerSecond=10;
+export const advanceHour=(hour:number,dt:number)=>(hour+dt*gameMinutesPerSecond/60)%24;
 export function clockText(hour:number){
   const minute=minutesOfDay(hour);
   return [Math.floor(minute/60),minute%60].map(v=>String(v).padStart(2,'0')).join(':');
@@ -21,6 +22,17 @@ export function saveClimate(c:Climate){
   try{localStorage.setItem('troitsk-climate-v1',JSON.stringify(c));}catch{/* Optional preference. */}
 }
 function smooth(x:number){const v=clamp(x,0,1);return v*v*(3-2*v);}
+
+/** Summer household routine, independent of the street-lamp photocycle.
+ * A window has a stable rank. Only thresholds change as residents wake or sleep. */
+const occupancy=[[0,.235],[1,.155],[2,.095],[3,.062],[4,.042],[5.7,.036],
+  [6,.052],[6.5,.136],[7.25,.25],[8,.17],[9,0],[18,0],[20,.125],[22,.40],[23,.332],[24,.235]];
+export function windowActivity(hour:number){
+  const h=((hour%24)+24)%24;
+  const i=occupancy.findIndex(([end])=>end>h);
+  const [start,a]=occupancy[i-1],[end,b]=occupancy[i];
+  return a+(b-a)*smooth((h-start)/(end-start));
+}
 
 /** Artistic summer cycle, not an ephemeris or a historical weather record. */
 export function daylight(hour:number,weather:Weather){

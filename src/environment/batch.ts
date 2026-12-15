@@ -39,7 +39,9 @@ export class Batches {
     // Equal opaque trim with the same primitive and shadow rules can share a
     // batch across houses. Keep different materials even for identical labels.
     const trim=/^(entry-|tower-|loggia-|balcony-|building-|bench-|swing-|utility-)/.test(key);
-    const range=key.startsWith('leaves-')?110:trim&&/rail|mullion|frame|joint|sill|pipe|trim|handle|transom/.test(key)?130:
+    // At 170 m even the wider 75 mm window trim spans less than half
+    // a pixel at 1080p. Retain the actual glazing and structural openings.
+    const range=/^civic-window-(surround|mullion)-/.test(key)?170:key.startsWith('leaves-')?110:trim&&/rail|mullion|frame|joint|sill|pipe|trim|handle|transom/.test(key)?130:
       /^(entry-|bench-|swing-|play-)/.test(key)?205:0;
     const group=(trim&&mat.alpha===1?'trim':key)+':'+kind+':'+mat.uniqueId+':'+receive+':'+range;
     let entry=this.entries.get(group);

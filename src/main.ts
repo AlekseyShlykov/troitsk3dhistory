@@ -44,7 +44,7 @@ import { CommentsPanel } from './comments/panel';
 import { commentPlace, type CommentPlace } from './comments/place';
 import { buildingHTML } from './historical-inspector/inspector';
 import {createAtmosphere} from './environment/atmosphere';
-import {readClimate} from './environment/climate';
+import {readClimate,saveClimate} from './environment/climate';
 import {climateControls} from './ui/climate-controls';
 import {loadReferences} from './research-references';
 import {loadSurfaceTextures} from './environment/materials';
@@ -81,6 +81,21 @@ async function start() {
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'high-performance'},false);
   engine.renderEvenInBackground=false;
   const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
+  // Reject static batches outside the camera before Babylon checks materials,
+  // LOD and transforms. The engine still tests the box of each survivor.
+  // Moving objects and the independent shadow render list keep their own rules.
+  const candidates={data:[] as Scene['meshes'],length:0};
+  scene.getActiveMeshCandidates=()=>{
+    const planes=scene.frustumPlanes;
+    if(scene.skipFrustumClipping||!planes?.length)return {data:scene.meshes,length:scene.meshes.length};
+    let count=0;
+    for(const mesh of scene.meshes){
+      if(!mesh.isWorldMatrixFrozen||mesh.alwaysSelectAsActiveMesh||mesh.getBoundingInfo().boundingSphere.isInFrustum(planes))
+        candidates.data[count++]=mesh;
+    }
+    candidates.data.length=candidates.length=count;
+    return candidates;
+  };
   const instrumentation=new SceneInstrumentation(scene);instrumentation.captureFrameTime=true;instrumentation.captureRenderTime=true;instrumentation.captureActiveMeshesEvaluationTime=true;
 
   scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogColor=new Color3(.77,.83,.79);scene.fogStart=100;scene.fogEnd=480;
@@ -172,7 +187,7 @@ async function start() {
       if(selectedPlace){const b=world.buildings.find(b=>b.id===selectedPlace!.buildingId);inspect(b||undefined,selectedPlace);}
       map.year=year;updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
     } finally {
-      $('#time-transition').classList.remove('traveling');switching=false;
+      $('#time-transition').classList.remove('traveling');switching=false;previous=performance.now();
     }
   }
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
@@ -262,9 +277,10 @@ async function start() {
   $('#reset-position').onclick=()=>{player.teleport(data.meta.spawn);orbit.update(1,player.root.position,[0,0,0],settings,true);toast('Back on Solnechnaya Street.');$<HTMLDialogElement>('#settings-dialog').close();};
   syncForm();orbit.update(1,player.root.position,[0,0,0],settings,true);map.draw(world.buildings,player.position,orbit.yaw);
   let previous=performance.now(),accumulator=0;
+  document.addEventListener('visibilitychange',()=>{previous=performance.now();});
   engine.runRenderLoop(()=>{
     if(disposed)return;
-    const now=performance.now(),dt=Math.min((now-previous)/1000,.2);previous=now;elapsed+=dt;frames++;
+    const now=performance.now(),realDt=(now-previous)/1000,dt=Math.min(realDt,.2);previous=now;elapsed+=dt;frames++;
     const modal=starting||intro.active||editor.open||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
     orbit.applyLook(modal?[0,0,0]:look,settings,player.flight.active);
@@ -275,12 +291,12 @@ async function start() {
     if(look[2]){settings.distance=orbit.desiredDistance;saveSettings(settings);}
     const contactGround=world.heightAt(...player.position,player.root.position.y);
     contact.position.set(player.root.position.x,contactGround+.008,player.root.position.z);contact.visibility=Math.max(0,1-Math.max(0,player.root.position.y-contactGround)/12);
-    const sunAngle=atmosphere.tick(dt,settings.renderDistance);
+    const sunAngle=atmosphere.tick(dt,settings.renderDistance,starting||switching||document.hidden?0:realDt);
+    if(climate.cycle)climateUI.syncClock();
     localShadows.update(player.root.position,sunAngle);
     ambience.update(dt,player.speed,year,climate.weather==='rain',atmosphere.light.day);
     if(now-lastMapUpdate>200){map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);lastMapUpdate=now;}
     if(now-lastUIUpdate>600){
-      if(climate.cycle)climateUI.sync();
       const [lon,lat]=localToGeo(...player.position,data.meta.origin);$('#coordinates').textContent=lat.toFixed(4)+'° N · '+lon.toFixed(4)+'° E';
       updatePlaceLabel();updateRun();
       const nearby=world.nearestBuilding(player.position,70);$('#inspect-nearby').title=(nearby?.name??nearby?.address??'Точка на карте')+' · E';lastUIUpdate=now;
@@ -288,7 +304,7 @@ async function start() {
     scene.render();
   });
   window.addEventListener('resize',()=>engine.resize());
-  window.addEventListener('pagehide',()=>{disposed=true;comments.close();ambience.dispose();radio.dispose();});
+  window.addEventListener('pagehide',()=>{saveClimate(climate);disposed=true;comments.close();ambience.dispose();radio.dispose();});
   const state=()=>({ready:!starting,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
     flying:player.flight.active,flight:{mode:player.flight.mode,blend:player.flight.blend},animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
     radio:{on:radio.on,tracks:radio.tracks.length,current:radio.current},pointerLocked:document.pointerLockElement===canvas,

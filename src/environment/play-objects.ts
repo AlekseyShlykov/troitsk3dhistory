@@ -5,7 +5,7 @@ import type { Batches } from './batch';
 import type { CollisionWorld } from '../player/collision';
 import { material, noiseMaterial } from './materials';
 import { terrainHeight } from '../world/math';
-import type { Landmark, Point } from '../world/types';
+import type { Landmark, Point, Year } from '../world/types';
 import type { GroundStrip } from './surfaces';
 import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture';
 
@@ -23,10 +23,8 @@ function fortStone(scene:Scene){
  t.update(false);m.diffuseTexture=t;return m;
 }
 
-/** Original low-poly versions of three 2025-photographed Sirenevy boulevard objects:
- * the brick slide with a green-tiled tower, the stone 'fortress' play town and the
- * sundial ring. Sizes are estimated from panoramas; no source pixels are used. */
-export const PLAY_KINDS=new Set(['kids-slide','brick-fort','sundial']);
+// The sundial and its separate vane share the painted boulevard mesh.
+export const PLAY_KINDS=new Set(['kids-slide','brick-fort']);
 
 const cache=new Map<Scene,Record<string,StandardMaterial>>();
 function mats(scene:Scene){
@@ -40,9 +38,9 @@ function mats(scene:Scene){
   return m;
 }
 
-export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:CollisionWorld){
+export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:CollisionWorld,year:Year=2025){
   if(!PLAY_KINDS.has(l.kind))return;
-  const m=mats(scene),yaw=l.yaw??0,ground=terrainHeight(...l.position);
+  const base=mats(scene),m=year===2005?{...base,stone:base.brick,tile:base.brick}:base,yaw=l.yaw??0,ground=terrainHeight(...l.position);
   const P=(s:number,d:number):Point=>[l.position[0]+Math.cos(yaw)*s+Math.sin(yaw)*d,l.position[1]-Math.sin(yaw)*s+Math.cos(yaw)*d];
   const at=(s:number,y:number,d:number)=>{const p=P(s,d);return new Vector3(p[0],terrainHeight(...p)*0+ground+y,p[1]);};
   const box=(key:string,mat:StandardMaterial,s:number,y:number,d:number,w:number,h:number,depth:number,extraYaw=0,pitch=0)=>batch.add('play-'+key,'box',mat,at(s,y,d),new Vector3(w,h,depth),yaw+extraYaw,pitch);
@@ -73,14 +71,14 @@ export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:
       for(let k=0;k<segs;k++){
         const a0=r.from+(r.to-r.from)*k/segs,a1=r.from+(r.to-r.from)*(k+1)/segs,am=(a0+a1)/2,seg=2*r.r*Math.sin((a1-a0)/2)+.05;
         const s=r.s+Math.cos(am)*r.r,d=r.d+Math.sin(am)*r.r,tang=-am+Math.PI/2;
-        box('fort-ring-walls',m.stone,s,r.h/2,d,seg,r.h,.45,tang);box('fort-ring-caps',m.cap,s,r.h+.05,d,seg+.02,.1,.55,tang);
+        box('fort-ring-walls',m.stone,s,r.h/2,d,seg,r.h,.45,tang);if(year===2025)box('fort-ring-caps',m.cap,s,r.h+.05,d,seg+.02,.1,.55,tang);
         const p0=P(r.s+Math.cos(a0)*r.r,r.d+Math.sin(a0)*r.r),p1=P(r.s+Math.cos(a1)*r.r,r.d+Math.sin(a1)*r.r),ux=p1[0]-p0[0],uz=p1[1]-p0[1],L=Math.hypot(ux,uz)||1,nx=-uz/L*.22,nz=ux/L*.22;
         collision.colliders.push({id:`${l.id}-ring-${n}-${k}`,polygon:[[p0[0]+nx,p0[1]+nz],[p1[0]+nx,p1[1]+nz],[p1[0]-nx,p1[1]-nz],[p0[0]-nx,p0[1]-nz]],bottom:ground-.2,top:ground+r.h});
       }
     }
     for(const [n,t] of towers.entries()){
       batch.add('play-fort-towers','cylinder',m.stone,at(t.s,t.h/2,t.d),new Vector3(t.r*2,t.h,t.r*2),yaw);
-      const cone=t.cap!=='flat';batch.add('play-fort-tower-caps',cone?'cone':'cylinder',m.cap,at(t.s,t.h+(cone?.3:.06),t.d),new Vector3(t.r*2.1,cone?.6:.12,t.r*2.1),yaw);
+      const cone=year===2025&&t.cap!=='flat';batch.add('play-fort-tower-caps',cone?'cone':'cylinder',m.cap,at(t.s,t.h+(cone?.3:.06),t.d),new Vector3(t.r*2.1,cone?.6:.12,t.r*2.1),yaw);
       solid('tower-'+n,t.s-t.r,t.s+t.r,t.d-t.r,t.d+t.r,t.h);
     }
     for(const [i,b] of (l.benches??[]).entries()){
@@ -90,7 +88,7 @@ export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:
       if(b.back)box('fort-bench-back',m.wood,b.s+Math.sin(b.yaw)*.24,.85,b.d+Math.cos(b.yaw)*.24,2.5,.45,.12,b.yaw);
       const half=1.1,wide=.35,local=[[-half,-wide],[half,-wide],[half,wide],[-half,wide]].map(([s,d])=>P(b.s+Math.cos(b.yaw)*s+Math.sin(b.yaw)*d,b.d-Math.sin(b.yaw)*s+Math.cos(b.yaw)*d));collision.colliders.push({id:l.id+'-bench-'+i,polygon:local,bottom:ground,top:ground+.85});
     }
-    if(l.flowerbed){const f=l.flowerbed;
+    if(year===2025&&l.flowerbed){const f=l.flowerbed;
       batch.add('fort-flowerbed-base','cylinder',m.stone,at(f.s,.17,f.d),new Vector3(f.r*2,.34,f.r*2),yaw);
       batch.add('fort-flowerbed-cap','cylinder',m.cap,at(f.s,.35,f.d),new Vector3(f.r*2.05,.08,f.r*2.05),yaw);
       for(let i=0;i<32;i++){const a=i*2.39996,r=Math.sqrt(i/32)*f.r*.88;batch.add('fort-flowers','sphere',m.flower,at(f.s+Math.cos(a)*r,.43,f.d+Math.sin(a)*r),new Vector3(.25,.16,.25),yaw);}
@@ -98,13 +96,6 @@ export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:
     }
     if(sand){batch.add('play-fort-sand','cylinder',m.sand,at(sand.s,.03,sand.d),new Vector3(sand.r*2,.06,sand.r*2),yaw);
       const segs=28;for(let k=0;k<segs;k++){const a=k/segs*Math.PI*2+Math.PI/segs;box('fort-sand-kerb',m.stone,sand.s+Math.cos(a)*sand.r,.17,sand.d+Math.sin(a)*sand.r,2*sand.r*Math.sin(Math.PI/segs)+.04,.34,.25,-a+Math.PI/2);}}
-  }else if(l.kind==='sundial'){
-    // Granite plinth with a tilted bronze ring and gnomon ('Солнечные часы').
-    box('sundial-plinth',m.plinth,0,.45,0,1.1,.9,1.1);solid('plinth',-.55,.55,-.55,.55,.9);
-    batch.add('play-sundial-ring','torus',m.metal,at(0,2.05,0),new Vector3(2.3,2.3,2.3),yaw,Math.PI/2-.95);
-    batch.add('play-sundial-ring','torus',m.metal,at(0,2.05,0),new Vector3(2.0,2.0,2.0),yaw+Math.PI/2,Math.PI/2);
-    box('sundial-gnomon',m.metal,0,2.05,0,.06,.06,2.6,0,-.95);
-    box('sundial-stem',m.metal,0,1.25,0,.12,.8,.12);
   }
 }
 

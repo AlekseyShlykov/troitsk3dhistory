@@ -68,6 +68,24 @@ function pavers(ctx:Paint,r:Random,design:string){
   }
 }
 
+// Two parallel walks share one atlas. Each one has its own border, so the
+// narrow walk keeps the same brick size as the five metre promenade.
+function alley(ctx:Paint,r:Random){
+  const step=ctx.canvas.width/80;
+  for(const [start,count] of [[0,28],[30,50]])for(let row=0;row<count;row++){
+    const edge=Math.min(row,count-row-1);
+    for(let i=0;i<80;){
+      const gap=Math.abs(i%20-9.5),across=Math.abs(row-(count-1)/2);
+      const square=Math.max(gap,count===50?Math.abs(across-10):across);
+      const colour=edge===1||edge===5?cream:edge>1&&edge<5?'#9e635b':
+        square<1?brick:square<2?cream:'#a59a87';
+      const w=edge<=5?1:i===79||i%20===7||i%20===11||i%20===0&&row%2===0?1:2;
+      tile(ctx,r,i*step,(start+row)*step,w*step,step,colour,1.05);
+      i+=w;
+    }
+  }
+}
+
 function lining(ctx:Paint,r:Random){
   ctx.fillStyle='#827b6b';ctx.fillRect(0,0,512,512);
   for(let j=0;j<13;j++)for(let i=-1;i<13;i++){
@@ -88,6 +106,7 @@ function surface(scene:Scene,id:string){
   const t=new DynamicTexture('bookshop-'+id,size,scene,true),ctx=t.getContext() as Paint,r=seeded(415);
   ctx.fillStyle=id==='slabs'?'#928e83':'#70645b';ctx.fillRect(0,0,size,size);
   if(id==='slabs'||id==='aged')slabs(ctx,r,id==='aged');
+  else if(id==='alley')alley(ctx,r);
   else if(id==='boards'){
     for(let j=0;j<16;j++){
       tile(ctx,r,0,j*32,512,32,r()>.5?'#b28860':'#a7815c',2);
@@ -117,6 +136,8 @@ function surface(scene:Scene,id:string){
 export function bookshopMaterials(scene:Scene,shared:Record<string,StandardMaterial>,year:number){
   const cache=new Map<string,StandardMaterial>();
   const paints:Record<string,string>={stone:'#aba090',cap:'#844e44',slat:'#613a32',steel:'#27635a',
+    blue:'#284c68',paper:'#d0d4c7',shadow:'#433e3e',petal:'#eee8d8',poppy:'#b23c31',lilac:'#875484',
+    darkLeaf:'#41572c',gold:'#bf954f',silver:'#b7bcbe',slate:'#52616c',dial:'#e1d7bc',
     railPaint:year===1985?'#d5d4bd':'#53796a',spray:'#bce3e4',soffit:'#684639',pool:'#568186',leaf0:'#697741'};
   const tint=(key:string)=>paints[key]?color(paints[key]):
     ['metal','plinth','trim','oxide'].includes(key)?shared[key].diffuseColor:undefined;

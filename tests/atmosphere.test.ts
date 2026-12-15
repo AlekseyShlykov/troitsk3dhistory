@@ -8,7 +8,7 @@ import {Batches} from '../src/environment/batch';
 import raw from '../public/data/world.json';
 import plan from '../data/overrides/street-lighting.json';
 import evidence from '../data/processed/evidence/street-lighting.json';
-import {advanceHour,clockText,minutesOfDay,daylight,weatherTypes} from '../src/environment/climate';
+import {advanceHour,clockText,minutesOfDay,daylight,weatherTypes,windowActivity} from '../src/environment/climate';
 import {lampLayout} from '../src/environment/lamp-layout';
 import {roadClearance} from '../src/environment/generator';
 import {roadsAt} from '../src/timeline/environment';
@@ -31,12 +31,21 @@ it('preserves flat entrance canopies when simplifying leafy tree crowns',()=>{
   }finally{scene.dispose();engine.dispose();}
 });
 describe('independent summer clock',()=>{
-  it('wraps midnight and takes twelve minutes for a full cycle',()=>{
-    expect(advanceHour(23,60)).toBeCloseTo(1);
-    expect(advanceHour(7,720)).toBeCloseTo(7);
+  it('advances ten minutes per second and wraps in 144 real seconds',()=>{
+    expect(clockText(advanceHour(23+55/60,1))).toBe('00:05');
+    expect(advanceHour(23,12)).toBeCloseTo(1);
+    expect(advanceHour(7,144)).toBeCloseTo(7);
     expect(clockText(23.5)).toBe('23:30');
     expect(clockText(0)).toBe('00:00');
     for(let i=0;i<1440;i++)expect(minutesOfDay(i/60)).toBe(i);
+  });
+  it('sleeps gradually across midnight and wakes at six independently of street lamps',()=>{
+    for(let i=22*60;i<29*60;i++)expect(windowActivity(i/60)).toBeGreaterThan(windowActivity((i+1)/60));
+    expect(windowActivity(24)).toBe(windowActivity(0));
+    expect(windowActivity(5)).toBeGreaterThan(0);
+    expect(windowActivity(6)).toBeGreaterThan(windowActivity(5.8));
+    expect(windowActivity(7)).toBeGreaterThan(windowActivity(6));
+    expect(windowActivity(12)).toBe(0);
   });
   it('keeps sunrise, lamps and rainfall independent of the historical year',()=>{
     for(const weather of weatherTypes){
