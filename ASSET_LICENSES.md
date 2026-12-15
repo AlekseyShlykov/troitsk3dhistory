@@ -13,6 +13,16 @@ the code license does not replace these terms. Full modifications and source has
 `public/assets/fences/ATTRIBUTION.txt`. Imported by the preceding parallel work,
 preserved during the December 10 integration.
 
+The two original reference downloads in `reports/` are included with their
+embedded Sketchfab credits intact. Neither is fetched by the game.
+
+- [Fence PO-2](https://sketchfab.com/3d-models/fence-po-2-9e2deba226e243ad9079a11e805300d0)
+  by [Pryp](https://sketchfab.com/Pryp), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  `reports/fence_po-2.glb` is byte-identical to `assets/fences/pryp-fence-po2.glb`.
+- [PO-2 Сoncrete Fence](https://sketchfab.com/3d-models/po-2-oncrete-fence-0c90c91809a44284b81147d5aab1cc2b)
+  by [Sozdatel](https://sketchfab.com/sabd48929), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  `reports/po-2_oncrete_fence.glb` is an unmodified alternative reference.
+
 ## Player source
 Quaternius, **Man**, https://poly.pizza/m/HMnuH5geEG, published 2021-08-24.
 Specific asset page explicitly lists **Public Domain (CC0)**; inspected 2026-11-27.
