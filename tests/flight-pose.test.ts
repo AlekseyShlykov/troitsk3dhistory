@@ -18,6 +18,15 @@ describe('flight pose on the supplied civilian rig',()=>{
    const first=nodes.find(n=>n.name===a+'.'+side)!,last=nodes.find(n=>n.name===b+'.'+side)!;first.computeWorldMatrix(true);last.computeWorldMatrix(true);
    expect(last.absolutePosition.subtract(first.absolutePosition).normalize().z).toBeGreaterThan(.98);
   }
+  for(const side of ['L','R']){
+   const heel=nodes.find(n=>n.name==='Foot.'+side+'_end')!,foot=nodes.find(n=>n.name==='Foot.'+side)!;
+   heel.computeWorldMatrix(true);foot.computeWorldMatrix(true);
+   // The end control points back from the toes and now follows the airflow.
+   expect(heel.absolutePosition.subtract(foot.absolutePosition).normalize().z).toBeGreaterThan(.85);
+  }
+  pose.update(1,-.28,0,.8,2);
+  const across=Vector3.TransformNormal(Vector3.Right(),pivot.getWorldMatrix());
+  expect(Math.abs(across.y)).toBeGreaterThan(.2);
   pose.restore();expect(pivot.rotation.x).toBe(0);expect(nodes.map(n=>n.position.asArray())).toEqual(positions);scene.dispose();engine.dispose();
  });
 });

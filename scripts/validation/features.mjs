@@ -35,7 +35,7 @@ try {
   for(let i=0;i<20;i++){await page.waitForTimeout(65);pedalSamples.push((await state()).bike);}
   await page.keyboard.up('w');
   check('Each leg stays on its own side throughout pedalling',pedalSamples.every(b=>['L','R'].every(side=>{const j=b.joints[side];return j.UpperLeg[0]*j.Foot[0]>0&&j.UpperLeg[0]*j.LowerLeg[0]>0&&Math.abs(Math.abs(j.Foot[0])-.17)<.015;})));
-  check('Feet follow opposite physical pedal positions',pedalSamples.every(b=>['L','R'].every(side=>{const f=b.joints[side].Foot,angle=b.phase+(f[0]<0?Math.PI:0);return Math.abs(f[1]-(.39+.16*Math.sin(angle)))<.025&&Math.abs(f[2]-(-.03+.16*Math.cos(angle)))<.025;})));
+  check('Feet follow opposite physical pedal positions',pedalSamples.every(b=>['L','R'].every(side=>{const f=b.joints[side].Foot,angle=b.phase+(f[0]<0?Math.PI:0);return Math.abs(f[1]-.034-(.39+.16*Math.sin(angle)))<.01&&Math.abs(f[2]+.113-(-.03+.16*Math.cos(angle)))<.01&&b.joints[side].HeelAxis[2]<f[2]-.5;})));
   report.measurements.pedalSamples=pedalSamples;
   await page.keyboard.down('d');await page.waitForTimeout(650);await page.keyboard.up('d');const turned=await state();check('A/D rear camera behavior is preserved on the bike',Math.abs(turned.heading-turned.camera.yaw)<.001&&turned.camera.yaw>riding.camera.yaw+.8);
   await page.evaluate(()=>window.__SOLNECHNAYA__.setCamera(1.2,.3,6));await page.screenshot({path:'reports/screenshots/bicycle-rider.png'});

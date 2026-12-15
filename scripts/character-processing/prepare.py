@@ -1,4 +1,4 @@
-"""Blender 4.x: adapt the CC0 Quaternius Man without constructing primitive limbs.
+"""Blender 4.x: adapt the CC0 Quaternius Man with a single skinned vertex-colour mesh.
 blender -b --factory-startup --python scripts/character-processing/prepare.py
 """
 import bpy
@@ -30,21 +30,7 @@ corners = [mesh.matrix_world @ Vector(v) for v in mesh.bound_box]
 bottom = min(v.z for v in corners)
 height = max(v.z for v in corners) - bottom
 slots = {s.name: i for i, s in enumerate(mesh.data.materials)}
-colors = {
- 'Shirt': (0.16, 0.205, 0.18, 1), 'Skin': (0.56, 0.35, 0.23, 1),
- 'Pants': (0.055, 0.09, 0.14, 1), 'Hair': (0.035, 0.025, 0.019, 1),
- 'Eyes': (0.014, 0.012, 0.011, 1), 'Socks': (0.04, 0.044, 0.04, 1)
-}
-for name, color in colors.items():
-    mat = mesh.data.materials[slots[name]]
-    mat.use_nodes = True
-    node = mat.node_tree.nodes.get('Principled BSDF')
-    node.inputs['Base Color'].default_value = color
-    node.inputs['Metallic'].default_value = 0
-    node.inputs['Roughness'].default_value = .87
-    mat.diffuse_color = color
-# Extend the clothing over the original weighted surface. The original skinning,
-# face, hands, shoes, and silhouette remain intact; no visible primitive parts.
+# Extend the clothing over the original weighted surface. Keep the existing weights.
 for face in mesh.data.polygons:
     world = mesh.matrix_world @ face.center
     z = (world.z - bottom) / height
@@ -61,6 +47,10 @@ bpy.context.view_layer.objects.active = mesh
 sub = mesh.modifiers.new('Civilian surface refinement', 'SUBSURF')
 sub.levels = 1
 bpy.ops.object.modifier_apply(modifier=sub.name)
+import sys
+sys.path.insert(0,str(Path(__file__).parent))
+from tailor import tailor
+tailor(mesh,bottom,height)
 rig.data.pose_position = 'POSE'
 selected = []
 for action in list(bpy.data.actions):
@@ -80,7 +70,7 @@ bpy.ops.export_scene.gltf(filepath=str(output), export_format='GLB',
 report = {'source': 'https://poly.pizza/m/HMnuH5geEG', 'license': 'CC0-1.0',
           'clips': selected, 'triangles': sum(len(p.vertices)-2 for p in mesh.data.polygons),
           'height_source': height, 'bones': len(rig.data.bones),
-          'adaptations': ['muted materials', 'long trousers and sweatshirt surface', 'smooth subdivision'],
-          'limitation': 'Stylized human proportions and facial detail; higher fidelity civilian remains future work.'}
+          'adaptations': ['smooth subdivision', 'one vertex-coloured skin', 'windbreaker, cuffs, denim, trainers and canvas daypack'],
+          'limitation': 'Stylized proportions and simplified hands and facial detail.'}
 (ROOT / 'assets/characters/player/runtime-report.json').write_text(json.dumps(report, indent=2))
 print(json.dumps(report))

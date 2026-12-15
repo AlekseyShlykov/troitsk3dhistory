@@ -76,8 +76,23 @@ describe('riding and observed sports geometry',()=>{
     expect(nodes.find(n=>n.name==='Foot.L')!.parent!.name).toBe('Bone');
     const bike=new Bicycle(scene,root,nodes);bike.enabled=true;
     for(let phase=0;phase<32;phase++){
-      bike.phase=phase*Math.PI/16;bike.pose();const debug=bike.debug;
-      for(const side of ['L','R']){const j=debug.joints[side],f=j.Foot!,sign=Math.sign(j.UpperLeg![0]),angle=bike.phase+(sign<0?Math.PI:0);expect(f[0]*sign).toBeGreaterThan(0);expect(Math.abs(f[0]-sign*.17)).toBeLessThan(.01);expect(Math.abs(f[1]-(.39+.16*Math.sin(angle)))).toBeLessThan(.01);expect(Math.abs(f[2]-(-.03+.16*Math.cos(angle)))).toBeLessThan(.01);}
+      bike.phase=phase*Math.PI/16;bike.advance(0);bike.pose();const debug=bike.debug;
+      expect(bike.meshes).toHaveLength(6);
+      for(const side of ['L','R']){
+        const j=debug.joints[side],f=j.Foot!,sign=Math.sign(j.UpperLeg![0]),angle=bike.phase+(sign<0?Math.PI:0);
+        const pedal=bike.meshes.find(m=>m.name==='bicycle-pedal'&&Math.sign(m.position.x)===sign)!;
+        expect(f[0]*sign).toBeGreaterThan(0);
+        expect(Math.abs(f[0]-sign*.17)).toBeLessThan(.01);
+        expect(j.HeelAxis![2]).toBeLessThan(f[2]-.5);
+        // Heel control to the ball of the sneaker, measured on the weighted GLB.
+        expect(f[1]-.022).toBeCloseTo(pedal.position.y+.011,2);
+        expect(f[2]+.113).toBeCloseTo(pedal.position.z,2);
+        expect(pedal.position.y).toBeCloseTo(.39+.16*Math.sin(angle));
+        expect(pedal.position.z).toBeCloseTo(-.03+.16*Math.cos(angle));
+        expect(j.MiddleHand![1]).toBeGreaterThan(1.08);
+        expect(j.Fingers![1]).toBeLessThan(1.08);
+        expect(Math.abs(j.MiddleHand![2]-.45)).toBeLessThan(.018);
+      }
     }
     scene.dispose();engine.dispose();
   });
