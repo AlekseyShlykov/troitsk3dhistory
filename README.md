@@ -4,15 +4,20 @@
 
 [Открыть карту](https://buildtounderstand.dev/troitsk3dhistory/) · [Коллекция фотографий](https://buildtounderstand.dev/troitsk3dhistory/photos.html) · [Как работать с картой с помощью нейросетей](AI.md)
 
-Обычно прогулка начинается в **2025 году**. Выберите другое время на нижней панели, чтобы увидеть тот же квартал в прошлом. Эти ссылки открывают один и тот же ракурс в каждую эпоху.
+Обычно прогулка начинается в **2025 году**. Выберите другое время на нижней панели, чтобы увидеть тот же квартал в прошлом. По ссылкам можно сравнить одно место в разные годы.
 
 | Место | 1985 | 2005 | 2025 |
 |---|---|---|---|
 | Площадь у Книжника | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2025) |
 | Сиреневый бульвар у горки | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2025) |
 | Почта, Сиреневый бульвар, 15 | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2025) |
+| Центральная, 28 | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-1985) | [ЗАГС](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2005) | [Галерея](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2025) |
 
-Состав зданий, дороги, площадки, фонари и озеленение зависят от года. Для геометрии домов во всех эпохах используются модели 2025 года. Когда есть сведения о прежней отделке, материалы фасадов меняются. В остальных случаях остаётся современная отделка. Часть деталей восстановлена по соседним годам. Например, панорама 2010 года даёт лишь приблизительное представление о состоянии улицы в 2005-м.
+**Солнечная улица** · [№ 14 в 1985 году](https://buildtounderstand.dev/troitsk3dhistory/?view=sol14street1985) · [въезд к № 10 в 2005 году](https://buildtounderstand.dev/troitsk3dhistory/?view=sol10drive2005)
+
+В 2025 году можно подойти к дому № 10 [со стороны улицы](https://buildtounderstand.dev/troitsk3dhistory/?view=sol10west2025) и [со двора](https://buildtounderstand.dev/troitsk3dhistory/?view=sol10east2025), осмотреть [Дом быта](https://buildtounderstand.dev/troitsk3dhistory/?view=sol12west2025), [восточный вход № 12](https://buildtounderstand.dev/troitsk3dhistory/?view=sol12east2025) и [палисадник № 14](https://buildtounderstand.dev/troitsk3dhistory/?view=sol14garden2025).
+
+Состав зданий, дороги, площадки, фонари и озеленение зависят от года. Для [Солнечной, 10–14](reports/solnechnaya-yards.md) и [Центральной, 28](reports/central28_eras.md) отдельно восстановлены входы и фасады разных лет. Там, где источников не хватает, используется современная модель. Часть деталей восстановлена по соседним годам. Например, панорама 2010 года даёт лишь приблизительное представление о состоянии улицы в 2005-м.
 
 Узнать, как устроена реконструкция, можно в материалах о [площади](reports/bookshop_square_review.md), [бульваре](reports/sirenevy_boulevard.md) и на [схеме освещения](https://buildtounderstand.dev/troitsk3dhistory/reports/street-lighting.html).
 

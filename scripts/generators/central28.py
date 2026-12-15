@@ -110,11 +110,11 @@ def central28():
         if not (e0-.4 < c < e1+.4):
             parts.append(pane(4, [c-.75, c+.75], [3.95, 5.45], divisions=2))
     # 2025: ramp with steel rails along the facade south of the porch.
-    parts += [{'kind': 'ramp', 'edge': 4, 'axis': 's', 'run': [e1+.05, e1+6.4], 'across': [.4, 1.9], 'top': .45, 'filled': True, 'mat': 'stone',
+    parts += [{'kind': 'ramp', 'edge': 4, 'axis': 's', 'run': [e1, e1+6.4], 'across': [.4, 1.9], 'top': .45, 'filled': True, 'mat': 'stone',
                'rail': {'mat': 'rail', 'heights': [.5, .9], 'post': 1.6}, 'eras': [2025]}]
 
     # --- North end, edge 3 (s from the north-east step westward, d north): porch box and brick stair to a raised door.
-    parts += [box(3, [4.6, 7.3], [.12, 1.7], [-.35, 1.2], 'brick', walk=True, solid=True),
+    parts += [box(3, [4.6, 7.3], [.12, 1.7], [-.35, 1.2], 'brick', walk=True),
               box(3, [4.4, 7.5], [.12, 1.95], [3.3, 3.95], 'brick'), box(3, [4.4, 7.5], [.12, 1.97], [3.95, 4.05], 'trim'),
               pane(3, [5.35, 6.55], [1.2, 3.25], 'door', 'frame', 1),
               {'kind': 'stairs', 'edge': 3, 'axis': 's', 'run': [11.6, 7.3], 'across': [.15, 1.55], 'top': 1.2, 'steps': 8, 'mat': 'stone'},
@@ -123,7 +123,7 @@ def central28():
 
     # --- South end (edges 5–7): brick stair tower, landing and flight; enclosures, double pier, raised bed (1991 and 2024/25 views).
     parts += [box(7, [.4, 4.4], [.12, 3.6], [-.35, 5.3], 'brick', solid=True), box(7, [.3, 4.5], [.05, 3.7], [5.3, 5.42], 'trim'),
-              box(7, [4.4, 9.4], [1.2, 3.6], [-.35, 2.55], 'brick', walk=True, solid=True),
+              box(7, [4.4, 9.4], [1.2, 3.6], [-.35, 2.55], 'brick', walk=True),
               box(7, [4.4, 9.4], [3.3, 3.6], [2.55, 3.45], 'brick', solid=True),
               pane(7, [5.8, 7.0], [0, 2.05], 'door', 'metal', 1), box(7, [5.6, 7.2], [.12, .9], [2.1, 2.18], 'metal'),
               {'kind': 'stairs', 'edge': 7, 'axis': 's', 'run': [15.8, 9.4], 'across': [.15, 3.3], 'top': 2.55, 'steps': 16, 'mat': 'stone'},
@@ -157,7 +157,8 @@ def central28():
                          'confidence': 'inferred', 'evidence': EV_PANO, 'note': 'Pale "marble crumb" aggregate end walls with dark specks and floor grooves (2024/2025 panoramas); same finish assumed since completion.'},
         # Loggias start above the brick base; light ribbed parapets in 2024/25. The 2010 panorama shows more open
         # and timber-framed loggias with greyer parapets, used for 2005.
-        'towerDetail': {'value': {'loggias': {'edgeFromFloor': {'0': 2, '4': 2}, 'claddingColor': '#cfd3d0',
+        # The authored arches and panes replace every generic ground-floor opening.
+        'towerDetail': {'value': {'groundFloors': [], 'plinths': [], 'loggias': {'edgeFromFloor': {'0': 2, '4': 2}, 'claddingColor': '#cfd3d0',
                                               'periods': {'2005': {'openShare': .35, 'woodShare': .45, 'claddingColor': '#b9bcb7'}}}}},
         'siteModel': {'value': {'basis': 'central28-authored-entrances', 'palettes': {'2025': {'brick': PAL_2025['brick']}}, 'parts': []},
                       'confidence': 'inferred', 'evidence': EV,
@@ -226,6 +227,16 @@ def main():
                'points': [[229, -84], [246, -84], [252, -40], [245.5, -6], [233, -8], [226, -60]],
                'confidence': 'inferred', 'evidence': ['pastvu-central28-1984-2000'],
                'note': 'Asphalt forecourt west of Сиреневый 1 in the 1980–82 photograph (PastVu 1236423) before the later service road; outline approximate.'}]
+    # Connect the landing edges to the service lanes. Keep the 1985 site open.
+    for side,points in (
+        ('west', [[196.45,-84.14],[197.83,-90.93],[191.86,-91.58],[190.45,-84.95]]),
+        ('ramp', [[197.47,-90.27],[199.06,-97.98],[202.66,-97.29],[204.11,-96.99],[204.48,-98.84],[197.59,-100.21],[195.68,-90.62]]),
+        ('east', [[222.98,-90.39],[227.06,-89.5],[226.51,-86.85],[245.38,-82.99],
+                  [244.44,-78.38],[225.55,-82.2],[224.95,-79.64],[220.86,-80.49]])):
+        spaces.append({'id': 'central28-'+side+'-access', 'name': 'Центральная, 28 · подход', 'style': 'asphalt',
+                       'approach': True, 'lift': .1, 'points': points, 'from': 2025 if side=='ramp' else 2005,
+                       'to': 2025, 'confidence': 'inferred', 'evidence': EV_PANO,
+                       'note': 'Соединение входа с проездом. Положение и ширина покрытия условны.'})
     out = {'note': 'Центральная 28 and its surroundings by era (scripts/generators/central28.py).', 'buildings': buildings, 'land': land, 'spaces': spaces}
     (ROOT/'data/overrides/central28.json').write_text(json.dumps(out, ensure_ascii=False, indent=1)+'\n')
     print('parts', len(buildings[BID]['eraModel']['value']['parts']))

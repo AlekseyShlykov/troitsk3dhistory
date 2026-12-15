@@ -21,7 +21,7 @@ describe('separate visual interpretation for the three reviewed streets',()=>{
   expect(review.buildings.every(b=>!b.exactAllSideCountsVerified)).toBe(true);
  });
  it('applies thirteen supported2005 models without changing geography/dates/presence or mutating input',()=>{
-  const original=JSON.stringify(data),models=buildingModelsAt(data,2005),periods=models.filter(b=>presentationAt(b,2005));expect(periods).toHaveLength(13);
+  const original=JSON.stringify(data),models=buildingModelsAt(data,2005),periods=models.filter(b=>review.buildings.some(r=>r.id===b.id)&&presentationAt(b,2005));expect(periods).toHaveLength(13);
   for(const b of periods){
    const source=get(b.id),p=presentationAt(b,2005)!;
    expect([2010,2012]).toContain(p.observedYear);expect(p.confidence).toBe('inferred');expect(p.evidence.length).toBeGreaterThan(0);

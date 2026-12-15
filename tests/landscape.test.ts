@@ -60,6 +60,9 @@ describe('positive period-specific landscape evidence',()=>{
         expect([tree.from,tree.to]).toEqual([group.from,group.to]);
         expect(tree.confidence).toBe('inferred');
         expect(group.points).toContainEqual([...tree.position,tree.height]);
+      }else if(tree.id.startsWith('sun-tree-')){
+        expect([tree.from,tree.to]).toEqual([tree.evidence?.includes('sun-10-2010')?2005:2025,2025]);
+        expect(tree.confidence).toBe('inferred');
       }else if(tree.id.startsWith('s15-tree-2005-')){
         expect([tree.from,tree.to]).toEqual([2005,2005]);
         expect(tree.evidence).toContain('pastvu-1080597');expect(tree.confidence).toBe('inferred');

@@ -3,7 +3,7 @@ import {stageAt} from '../timeline/snapshot';
 import {BUILDING_MODEL_YEAR} from '../buildings/presentation';
 import {entranceAprons} from '../buildings/entrance';
 import {landmarksAt,roadsAt,spacesAt,sportsAt,courtsAt,parkingAt} from '../timeline/environment';
-import {parkingGround} from './parking';
+import {parkingGround,parkingKerbs} from './parking';
 import {sportsGround,trackGround} from './sports';
 import {courtSurface,courtRamp,courtApron} from './courts';
 import {stopsAt,stopPlatform} from './stops';
@@ -24,6 +24,10 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
     for(const p of parkingAt(data,year))layer(p.id,parkingGround(p),'asphalt',20);
     for(const item of boulevard.layers)layer(item.id,item.quads,item.material,item.priority);
     const streets=streetGround(roadsAt(data,year),parkingAt(data,year).flatMap(parkingGround),boulevardRoutes);
+    for(const p of parkingAt(data,year))if(p.kerbs){
+      const curb=parkingKerbs(p).flatMap(q=>streets.carriageways.cut(q));
+      layer(p.id+'-edge',curb,'curb',45);
+    }
     for(const item of streets.layers){
       const mat=boulevardRoutes.has(item.id)?boulevardPaving(item.id,item.quads,year):item.material;
       layer(item.id,item.quads,mat,item.priority);
@@ -44,6 +48,10 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
     for(const space of spacesAt(data,year)){
       if(space.id==='bookshop-plaza-'+year&&square){
         for(const item of square.layers)layer(item.id,item.quads,item.material,item.priority);
+        continue;
+      }
+      if(space.approach){
+        layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),'sidewalk',50);
         continue;
       }
       const mat=space.style==='asphalt'?'asphalt':'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,spaceGround(space),mat,40);

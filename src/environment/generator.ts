@@ -15,7 +15,7 @@ import {courtsAt} from './courts';
 import {isPedestrian,type GroundStrip} from './surfaces';
 import type {SurfaceMask} from './surface-layout';
 import {stopsAt} from './stops';
-import {sportsAt,spacesAt} from '../timeline/environment';
+import {sportsAt,spacesAt,parkingAt} from '../timeline/environment';
 
 export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mask?:SurfaceMask,soil=terrainHeight) {
   const {positions,indices,uvs,colors}=terrainArrays(bounds,mask,soil);
@@ -227,7 +227,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const box=(points:Point[],pad=0)=>[Math.min(...points.map(p=>p[0]))-pad,Math.min(...points.map(p=>p[1]))-pad,Math.max(...points.map(p=>p[0]))+pad,Math.max(...points.map(p=>p[1]))+pad];
   const near=(x:number,z:number,b:number[])=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3];
   const land=landAt(data,year),roads=roadsAt(data,year),forestPolygons=land.filter(l=>['forest','wood'].includes(l.kind)),lawns=land.filter(l=>l.kind==='grass');
-  const clearOfRoad=roadClearance(roads),spaces=spacesAt(data,year),stops=stopsAt(data,year),courts=[...courtsAt(data,year),...sportsAt(data,year)];
+  const clearOfRoad=roadClearance(roads),spaces=[...spacesAt(data,year),...parkingAt(data,year)],stops=stopsAt(data,year),courts=[...courtsAt(data,year),...sportsAt(data,year)];
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   const clearTrunk=roadClearance(roads,.65);

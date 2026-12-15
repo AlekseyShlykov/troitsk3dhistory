@@ -20,9 +20,10 @@ export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
   /** Do not transfer a newly observed replacement assembly to earlier eras. */
   modernOnly?:boolean;
+  front?:'glazed'|'civic'|'wing'|'garden';paintedRails?:boolean;
   wallColor?:string;
   /** Explicit observed canopy; replaces the default porch slab. `siding` is the ribbed grey cladding, `posts` adds front columns. */
-  canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;postSides?:number[];postWidth?:number;sign?:{text:string;color:string;textColor:string}[]};
+  canopy?:{width:number;depth:number;thickness:number;height?:number;offset?:number;cladding?:'siding'|'concrete';posts?:boolean;postSides?:number[];postWidth?:number;postDepth?:number;accent?:'lime'|'blue';sign?:{text:string;color:string;textColor:string}[]};
   /** Closed brick vestibule in front of the door; its front face carries the door at `offset` along the facade. */
   vestibule?:{width:number;depth:number;height:number;offset?:number;clerestory?:boolean};
   /** Ramp running along the facade from the landing (`side` ±1), optionally with a brick parapet. */
@@ -125,15 +126,15 @@ export interface TowerDetail {
   loggias?:{edges:number[];bays:number;/** First loggia storey per edge (default 1), e.g. above a brick base. */edgeFromFloor?:Record<string,number>;depth?:number;panels?:number;
     periods?:Partial<Record<Year,{openShare:number;woodShare:number;claddingColor:string}>>;
     openShare?:number;woodShare?:number;claddingColor?:string;accentColors?:string[];openWindows?:boolean};
-  groundFloors?:{edge:number;start:number;end:number;kind:'lattice'|'windows'|'arched-windows'|'service-door';sill:number;height:number;count?:number;width?:number;transom?:number;grilles?:boolean}[];
+  groundFloors?:{edge:number;start:number;end:number;kind:'ribbon'|'lattice'|'windows'|'arched-windows'|'service-door';sill:number;height:number;count?:number;width?:number;transom?:number;grilles?:boolean}[];
   plinths?:{edge:number;start?:number;end?:number;height:number;color:string}[];
   annexes?:{edge:number;start:number;end:number;depth:number;height:number;roofRise:number;overhang?:number;wallColor:string;roofColor:string;muralBase?:boolean}[];
   /** Height is above the original (uncut) ground; walls reach down to any cut. `ledge` adds a low step on the left (+1) or right (-1) of travel. */
   siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
-export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'asphalt';bordered?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
-export interface ParkingArea extends PublicSpace {rows:{start:Point;end:Point;inset:number;count:number}[]}
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'asphalt';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number}[]}
 export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'globe-lamp'|'banner';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;

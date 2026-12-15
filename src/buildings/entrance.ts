@@ -5,10 +5,11 @@ import type { Scene } from '@babylonjs/core/scene';
 import earcut from 'earcut';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from '../environment/batch';
-import { signMaterial,wallMaterial } from '../environment/materials';
+import { material,signMaterial,wallMaterial } from '../environment/materials';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { terrainHeight,nearestOnSegment } from '../world/math';
 import type { Building, Entrance, EntranceDesign, Year,Point } from '../world/types';
+import type {Collider} from '../player/collision';
 import type {GroundStrip} from '../environment/surfaces';
 
 /** A partial site model can author a shopfront while keeping the residential
@@ -90,7 +91,10 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     const delta=b.subtract(a),length=Math.hypot(delta.x,delta.z);
     batch.add(key+'-'+mat.name,'box',mat,a.add(b).scale(.5),new Vector3(w,h,delta.length()),Math.atan2(delta.x,delta.z),-Math.atan2(delta.y,length));
   };
-  const modern=year>=style.observedFrom,doorMat=modern?m.entryGray:m.door;
+  const paint=(name:string,hex:string)=>(scene.getMaterialByName(name) as StandardMaterial|null)??material(scene,name,hex);
+  const garden=style.front==='garden',wing=style.front==='wing',shop=style.front==='civic';
+  const railsMat=style.paintedRails?paint('porch-red-steel','#793e35'):wing||garden?m.entryGray:m.metal;
+  const modern=year>=style.observedFrom,doorMat=garden?paint('porch-chocolate','#554338'):modern?m.entryGray:m.door;
   const customName='entry-painted-wall-'+style.wallColor,existing=scene.getMaterialByName(customName) as StandardMaterial|null;
   const wall=style.wallColor?(existing??wallMaterial(scene,'paint',style.wallColor)):style.kind==='tower-brick'||style.brickwork?m.entryBrick:m.entryWall,landing=style.landingHeight;
   if(style.wallColor)wall.name=customName;
@@ -125,6 +129,42 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     box('entry-door-handles',m.metal,doorWidth*.12-.32,landing+1.08,depth+.16,.035,.33,.06);
     box('entry-intercoms',m.metal,-doorWidth/2-.13,landing+1.38,depth+.1,.11,.22,.05);
   }
+  if(wing){
+    const y=landing+2.42;
+    for(const s of [-1,-.5,0,.5,1])box('entry-transom-frame',m.entryGray,s*(total/2-.17),y,depth+.15,.048,.36,.065);
+    for(const s of [-1,1])box('entry-handles',m.metal,s*.12,landing+1.12,depth+.21,.035,.43,.075);
+    box('entry-call',m.door,-doorWidth/2-.12,landing+1.31,depth+.13,.11,.26,.055);
+  }
+  if(shop||style.front==='glazed'){
+    for(const side of [-1,1]){
+      const w=(total-doorWidth)/2;
+      box('entry-sidelights',m.balconyGlass,side*(doorWidth+w)/2,landing+1.34,depth+.1,w-.11,1.94,.04);
+      box('entry-handles',m.wood,side*.14,landing+1.18,depth+.205,.04,.62,.065);
+    }
+  }
+  if(garden){
+    // Leave the central approach and the right-hand service door clear.
+    for(const side of [-1,1]){
+      box('entry-frame',m.entryWall,side*(doorWidth/2+.065),landing+1.14,depth+.12,.105,2.28,.15);
+      const s=2*side,d=7.6,base=terrainHeight(at(s,0,d).x,at(s,0,d).z)-ground+.14;
+      const pot=(mat:StandardMaterial,r:number,h:number,y:number)=>batch.add('entry-pots','cylinder',mat,at(s,base+y,d),new Vector3(r,h,r),yaw);
+      pot(m.entryWall,.86,.27,.12);pot(m.trim,.95,.1,.28);pot(m.bark,.79,.035,.335);
+      for(let i=0;i<12;i++){
+        const a=i*2.4,r=i<4?.13:.287;
+        const flower=at(s+Math.sin(a)*r,base+.415+.025*Math.sin(i),d+Math.cos(a)*r);
+        batch.add('entry-leaves','sphere',m.bin,flower,new Vector3(.21,.17,.19));
+        batch.add('entry-blooms','sphere',i%3?paint('porch-flowers','#c92d42'):m.entryWall,flower.add(new Vector3(0,.085,0)),new Vector3(.116,.095,.124));
+      }
+    }
+    for(const d of [2.4,3.8])box('entry-bench-feet',m.metal,2.31,.34,d,.44,.47,.065);
+    for(let i=0;i<3;i++){
+      box('entry-bench-seat',m.wood,2.11+i*.15,.565,3.1,.135,.054,1.85);
+      box('entry-bench-back',m.wood,2.55,.72+i*.134,3.1,.05,.112,1.85);
+    }
+    for(const d of [2.4,3.8])box('entry-bench-rails',m.metal,2.59,.78,d,.045,.58,.055);
+    box('entry-recycling',m.bin,-1.37,.535,1.37,.42,.78,.47);
+    box('entry-recycling-slot',m.door,-1.37,.79,1.61,.34,.15,.035);
+  }
   const civic=style.civicCanopy,c=style.canopy;
   if(c) {
     // Observed canopy: concrete slab or ribbed grey cladding, optional sign fascia.
@@ -132,7 +172,17 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     box('entry-canopy-soffits',m.trim,off,y+.04,c.depth/2,c.width,.08,c.depth);
     box('entry-canopy-bodies',clad,off,y+c.thickness/2,c.depth/2,c.width-.06,c.thickness-.04,c.depth-.06);
     box('entry-canopy-caps',m.roof,off,y+c.thickness+.03,c.depth/2,c.width+.08,.06,c.depth+.08);
-    if(c.posts)for(const side of c.postSides??[-1,1]){const w=c.postWidth??.22,mat=c.postWidth?wall:m.entryGray;batch.add('entry-canopy-columns-'+mat.name,c.postWidth?'box':'cylinder',mat,at(off+side*(c.width/2-.45),y/2,c.depth-.45),new Vector3(w,y,w));}
+    if(c.posts)for(const side of c.postSides??[-1,1]){const w=c.postWidth??.22,mat=shop||garden?m.metal:c.postWidth?wall:m.entryGray;batch.add('entry-canopy-columns-'+mat.name,c.postWidth?'box':'cylinder',mat,at(off+side*(c.width/2-.45),y/2,c.postDepth??c.depth-.45),new Vector3(w,y,w),yaw);}
+    if(c.accent==='blue')box('entry-blue-fascia',m.rinkBlue,off,y+c.thickness*.5,c.depth,c.width,.31,.05);
+    if(c.accent==='lime'){
+      box('entry-fascia',m.entryWall,-1.88,y+.53,c.depth,.96,.96,.095);
+      box('entry-fascia-colour',paint('porch-lime','#81b03f'),-1.88,y+.53,c.depth+.06,.84,.83,.03);
+    }
+    if(wing||shop){
+      for(const d of (shop?[2.3,4.7,6.7]:[2.2]))for(const s of [off-1,off+1])
+        batch.add('entry-lights','cylinder',m.light,at(s,y-.026,d),new Vector3(.24,.062,.24));
+      for(let i=1;i<c.thickness/.093;i++)box('entry-louvres',m.entryGray,off,y+i*.093,c.depth-.006,c.width,.026,.046);
+    }
     if(c.sign?.length){
       const segment=c.width/c.sign.length;
       for(const [i,part] of c.sign.entries()){
@@ -189,10 +239,15 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
   const rails=style.railings??(tower?[-1,1].filter(side=>!style.brickCheeks?.includes(side)).map(side=>side*(total/2-.08)):[]);
   if(style.steps>0)for(const s of rails) {
     const end=style.landingDepth+style.steps*style.tread;
-    beam('entry-stair-handrails',m.metal,at(s,landing+.92,style.landingDepth-.3),at(s,.92,end));
-    for(let i=0;i<=style.steps;i+=2) {
-      const d=style.landingDepth+i*style.tread,h=landing*(1-i/style.steps);
-      box('entry-railing-posts',m.metal,s,h+.46,d,.045,.92,.045);
+    for(const rise of style.front?[.52,.92]:[.92]){
+      beam('entry-stair-handrails',railsMat,at(s,landing+rise,style.landingDepth),at(s,rise,end));
+      if(Math.abs(s)>total/2-.2&&(!wing||s>0)&&style.sideRamp?.side!==Math.sign(s))
+        beam('entry-stair-return-rails',railsMat,at(s,landing+rise,depth),at(s,landing+rise,style.landingDepth));
+    }
+    const intervals=Math.ceil(style.steps/2);
+    for(let i=0;i<=intervals;i++) {
+      const d=style.landingDepth+(end-style.landingDepth)*i/intervals,h=landing*(1-i/intervals);
+      box('entry-railing-posts',railsMat,s,h+.46,d,.045,.92,.045);
     }
   }
   if(style.returnRamp){
@@ -233,26 +288,41 @@ export function renderEntrance(scene:Scene,b:Building,entry:Entrance,year:Year,b
     for(const [d,h0,h1] of [[1.6,landing,landing/2],[2.8,0,landing/2]]) {
       beam('entry-ramp-decks',m.metal,point(2,h0-.05,d),point(8,h1-.05,d),1.1,.1);
       for(const side of [-1,1]) {
-        beam('entry-ramp-handrails',m.metal,point(2,h0+.9,d+side*.54),point(8,h1+.9,d+side*.54));
-        for(let i=0;i<=6;i+=2)box('entry-ramp-posts',m.metal,(2+i)*sign,h0+(h1-h0)*i/6+.45,d+side*.54,.04,.9,.04);
+        for(const y of [.5,.9])beam('entry-ramp-handrails',railsMat,point(2,h0+y,d+side*.54),point(8,h1+y,d+side*.54));
+        for(let i=0;i<=6;i+=2)box('entry-ramp-posts',railsMat,(2+i)*sign,(h0+(h1-h0)*i/6+.9)/2,d+side*.54,.04,h0+(h1-h0)*i/6+.9,.04);
       }
     }
     box('entry-ramp-turn',m.metal,8.55*sign,landing/2-.05,2.2,1.1,.1,2.3);
-    box('entry-ramp-link',m.metal,1.8*sign,landing-.05,1.175,.45,.1,1.95);
+    const linkWidth=2-total/2;
+    if(linkWidth>0)box('entry-ramp-link',m.metal,(2-linkWidth/2)*sign,landing-.05,1.175,linkWidth,.1,1.95);
+    if(wing){
+      for(const d of [1.08,3.32]){
+        box('entry-ramp-posts',railsMat,9.06*sign,(landing/2+.9)/2,d,.046,landing/2+.9,.046);
+        for(const y of [.5,.9])beam('entry-ramp-rails',railsMat,point(8,landing/2+y,d),point(9.06,landing/2+y,d));
+      }
+      for(const y of [.5,.9])beam('entry-ramp-rails',railsMat,point(9.06,landing/2+y,1.08),point(9.06,landing/2+y,3.32));
+    }
   }
   if(brick) {
     // The rear porch has a distinctive round opening in its brick wing wall.
     // Original mesh, with a real hole rather than a dark painted circle.
-    const radius=.66,cy=1.7,cd=1.4,side=total/2+.12,segments=32;
+    const length=wing?(style.canopy?.depth??4)-.12:2.9,height=wing?landing+2.5:3;
+    const radius=wing?.84:.66,cy=1.7,cd=length*.55,side=total/2+.12,segments=32;
     const ring=Array.from({length:segments},(_,i)=>[cd+Math.cos(i*Math.PI*2/segments)*radius,cy+Math.sin(i*Math.PI*2/segments)*radius]);
-    const outline=[[0,0],[2.9,0],[2.9,3.0],[0,3.0],...(style.roundOpening?ring:[])];
-    const positions=outline.flatMap(([d,y])=>at(side,y,d).asArray()),indices=earcut(outline.flat(),style.roundOpening?[4]:undefined),normals:number[]=[];
+    const outline=[[0,0],[length,0],[length,height],[0,height],...(style.roundOpening?ring:[])];
+    const faces=earcut(outline.flat(),style.roundOpening?[4]:undefined),indices:number[]=[],positions:number[]=[],uvs:number[]=[],normals:number[]=[];
+    for(const offset of wing?[-.12,.12]:[0]){
+      const start=positions.length/3;
+      for(const [d,y] of outline){positions.push(...at(side+offset,y,d).asArray());uvs.push(d,y);}
+      for(const i of offset>0?[...faces].reverse():faces)indices.push(start+i);
+    }
+    if(wing)box('entry-wing-end',m.entryBrick,side,height/2,length,.24,height,.04);
     const mesh=new Mesh('round-porch-wall-'+b.id+'-'+entry.side,scene),vd=new VertexData();
-    VertexData.ComputeNormals(positions,indices,normals);vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=outline.flatMap(([d,y])=>[d,y]);vd.applyToMesh(mesh);
+    VertexData.ComputeNormals(positions,indices,normals);vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
     mesh.material=m.entryBrick;m.entryBrick.backFaceCulling=false;mesh.isPickable=false;mesh.receiveShadows=true;batch.meshes.push(mesh);
     for(let i=0;style.roundOpening&&i<segments;i++) {
       const a=i*Math.PI*2/segments,b=(i+1)*Math.PI*2/segments;
-      beam('entry-round-white-trim',m.entryWall,at(side+.015,cy+Math.sin(a)*(radius+.045),cd+Math.cos(a)*(radius+.045)),at(side+.015,cy+Math.sin(b)*(radius+.045),cd+Math.cos(b)*(radius+.045)),.13,.10);
+      beam('entry-round-white-trim',m.entryWall,at(side,cy+Math.sin(a)*(radius+.045),cd+Math.cos(a)*(radius+.045)),at(side,cy+Math.sin(b)*(radius+.045),cd+Math.cos(b)*(radius+.045)),wing?.275:.13,.10);
     }
   }
   // Approach aprons are drawn once by the shared ground layout.
@@ -270,8 +340,17 @@ export function serviceWall(b:Building,entry:Entrance,year:Year){
 /** Solid observed entrance volumes (closed vestibules, canopy columns). */
 export function entranceColliders(b:Building,entry:Entrance,year:Year){
   if(siteReplacesEntrance(b,entry))return [];
-  const design=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,bottom=terrainHeight(x,z),out:{polygon:Point[];bottom:number;top:number}[]=[];
+  const design=entranceDesign(b,entry,year),[nx,nz]=entry.normal,[x,z]=entry.position,bottom=terrainHeight(x,z),out:Omit<Collider,'id'>[]=[];
   const rect=(s0:number,s1:number,d0:number,d1:number):Point[]=>[[s0,d0],[s1,d0],[s1,d1],[s0,d1]].map(([s,d])=>[x+nz*s+nx*d,z-nx*s+nz*d]);
+  if(design.front==='garden'){
+    for(const s of [-2,2])out.push({polygon:rect(s-.4,s+.4,7.2,8),bottom,top:bottom+.6});
+    out.push({polygon:rect(2,2.6,2.17,4.03),bottom,top:bottom+1.17});
+  }
+  if(design.front==='wing'){
+    const length=(design.canopy?.depth??4)-.12,s=design.width/2+.12,d=length*.55;
+    const opening=design.roundOpening?{center:[x+nz*s+nx*d,z-nx*s+nz*d] as Point,axis:entry.normal,y:bottom+1.7,radius:.84,halfDepth:.12}:undefined;
+    out.push({polygon:rect(s-.12,s+.12,0,length),bottom,top:bottom+design.landingHeight+2.5,opening});
+  }
   const v=design.vestibule;
   if(v){const off=v.offset??0;out.push({polygon:rect(off-v.width/2,off+v.width/2,.05,v.depth),bottom,top:bottom+design.landingHeight+v.height});}
   const r=design.returnRamp;
@@ -284,6 +363,6 @@ export function entranceColliders(b:Building,entry:Entrance,year:Year){
     line(design.width/2,r.inner+r.width/2+r.gap/2,r.innerEnd,r.innerEnd);
   }
   const c=design.canopy;
-  if(c?.posts){const off=c.offset??0,y=c.height??design.landingHeight+2.5,w=(c.postWidth??.26)/2;for(const side of c.postSides??[-1,1]){const s=off+side*(c.width/2-.45),d=c.depth-.45;out.push({polygon:rect(s-w,s+w,d-w,d+w),bottom,top:bottom+y});}}
+  if(c?.posts){const off=c.offset??0,y=c.height??design.landingHeight+2.5,w=(c.postWidth??.26)/2;for(const side of c.postSides??[-1,1]){const s=off+side*(c.width/2-.45),d=c.postDepth??c.depth-.45;out.push({polygon:rect(s-w,s+w,d-w,d+w),bottom,top:bottom+y});}}
   return out;
 }

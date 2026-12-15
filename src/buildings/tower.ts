@@ -100,7 +100,27 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
     // must sit beyond that surface, otherwise the new commercial arches vanish.
     const offset=(spec.plinths??[]).some(p=>p.edge===g.edge&&g.sill<p.height)?.15:0;
     const f={...rawFrame,at:(s:number,y:number,d:number)=>rawFrame.at(s,y,d+offset)},s0=g.start*f.length,s1=g.end*f.length,y0=g.sill,y1=g.sill+g.height;
-    if(g.kind==='lattice'){
+    if(g.kind==='ribbon'){
+      // Two continuous glazed rows divided by a ribbed spandrel. Openings
+      // stop at the entrance cheeks, including off-centre residential doors.
+      const span=s1-s0,mid=(s0+s1)/2,count=Math.max(2,Math.round(span/1.26)),step=span/count;
+      const panel=(name:string,mat:StandardMaterial,s:number,y:number,d:number,w:number,h:number,t:number)=>
+        add('tower-ground-window-'+name,mat,f.at(s,y,d),new Vector3(w,h,t),f.yaw);
+      panel('base',m.metal,mid,.22,.02,span,.54,.06);
+      panel('spandrel',cladding,mid,1.435,.065,span,.46,.12);
+      panel('head',cladding,mid,(levels[1]+y1)/2,.06,span,levels[1]-y1,.12);
+      for(const [low,high] of [[.46,1.21],[y0,y1]]){
+        panel('glass',m.balconyGlass,mid,(low+high)/2,.049,span,high-low,.045);
+        for(const y of [low,high])panel('sill',fin,mid,y,.129,span,.078,.115);
+        for(let i=0;i<=count;i++)panel('mullions',fin,s0+i*step,(low+high)/2,.105,i%3?.056:.105,high-low,.085);
+      }
+      panel('transom',fin,mid,y1-.46,.115,span,.056,.075);
+      for(let i=0;i<count;i++){
+        const s=s0+(i+.5)*step;
+        if((i+g.edge+n)%5===0)panel('blind',cladding,s,y0+.73,.08,step-.12,1.34,.012);
+        if(i%3===0)panel('mullions',fin,s,.835,.10,.045,.69,.07);
+      }
+    } else if(g.kind==='lattice'){
       lattice??=latticeGlazing(scene);
       meshes.push(quad(scene,'tower-lattice-shopfront-'+b.id+'-'+n,f,s0,s1,y0,y1,.05,lattice,2.4));
       for(const y of [y0,y1])add('tower-shopfront-frames',m.entryWall,f.at((s0+s1)/2,y,.07),new Vector3(s1-s0,.09,.08),f.yaw);

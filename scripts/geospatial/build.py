@@ -14,6 +14,7 @@ from panel_houses import apply_panel_houses
 from historical_access import apply_historical_access
 from era_2005_paths import apply_era_2005_paths
 from street_ground import apply_street_ground
+from solnechnaya_yards import apply_solnechnaya_yards
 from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_forest_2005, apply_forest_1985_sites
 from path_continuity import apply_path_alignment, audit_path_continuity
 from chronology import apply_building_chronology
@@ -404,7 +405,6 @@ def main():
             if change:
                 item.update({k:v for k,v in change.items() if k!='refs'})
                 item['evidence'].extend(change['refs'])
-    audit_path_continuity(data, ROOT)
     # Roadside hedges: OSM barrier=hedge (current extracts) plus the 2025 panorama review.
     hedges=[]
     seen=set()
@@ -425,6 +425,8 @@ def main():
     if review.exists():hedges+=json.loads(review.read_text())['hedges']
     hedges.extend(copy.deepcopy(district.get('hedges',[])))
     data['environment']['hedges']=hedges
+    if scope:apply_solnechnaya_yards(data, ROOT)
+    audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():
         spec=json.loads(paint.read_text());data['environment']['roadMarkings']=spec['markings'];data['environment']['crossings']=spec['crossings']
