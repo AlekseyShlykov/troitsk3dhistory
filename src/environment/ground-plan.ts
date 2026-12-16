@@ -32,8 +32,9 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       const mat=boulevardRoutes.has(item.id)?boulevardPaving(item.id,item.quads,year):item.material;
       layer(item.id,item.quads,mat,item.priority);
     }
+    const joinWalk=(quads:GroundStrip[])=>quads.flatMap(q=>streets.approaches.cut(q)).map(q=>streets.approaches.grade(q));
     for(const b of buildings)if(stageAt(b,year)!=='construction')for(const [i,entry] of (b.entrances?.value??[]).entries()){
-      const quads=entranceAprons(b,entry,BUILDING_MODEL_YEAR).flatMap(q=>streets.carriageways.cut(q));
+      const quads=joinWalk(entranceAprons(b,entry,BUILDING_MODEL_YEAR));
       if(quads.length)layer(b.id+'-entry-apron-'+i,quads,'sidewalk',42);
     }
     for(const court of courtsAt(data,year)){
@@ -51,7 +52,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
         continue;
       }
       if(space.approach){
-        layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),'sidewalk',50);
+        layer(space.id,joinWalk(spaceGround(space)),'sidewalk',50);
         continue;
       }
       // A forecourt or link walk may be drawn up to a drive, but the carriageway

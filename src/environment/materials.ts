@@ -46,14 +46,25 @@ export function grassMaterial(scene:Scene) {
   const source=groundSurfaces.get('grass');if(source)c.drawImage(source,0,0,1024,1024);else {c.fillStyle='#727c50';c.fillRect(0,0,1024,1024);}
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.update(false);m.diffuseTexture=t;return m;
 }
-export function groundMaterial(scene:Scene,kind:'asphalt'|'path'|'paving'|'curb'|'cycleway'|'sidewalk') {
-  if(kind==='path'){
-    const m=noiseMaterial(scene,'gravel-footpath','#ad9875',1,522),t=m.diffuseTexture as DynamicTexture;
+export function groundMaterial(scene:Scene,kind:'asphalt'|'ruts'|'path'|'paving'|'curb'|'cycleway'|'sidewalk') {
+  if(kind==='path'||kind==='ruts'){
+    const m=noiseMaterial(scene,kind==='path'?'gravel-footpath':'dirt-wheel-tracks','#ad9875',1,522),t=m.diffuseTexture as DynamicTexture;
     const c=t.getContext() as CanvasRenderingContext2D,r=seeded(826);
     // A compacted tread fades to loose aggregate and earth at both shoulders.
     const band=c.createLinearGradient(0,0,0,256);
     for(const [at,color] of [[0,'#696038'],[.12,'#8e7754'],[.36,'#b59f7f'],[.66,'#bba785'],[.9,'#937f5f'],[1,'#696038']] as const)band.addColorStop(at,color);
     c.fillStyle=band;c.fillRect(0,0,256,256);
+    if(kind==='ruts'){
+      // Longitudinal wheel tracks in one repeating texture, no extra mesh.
+      const earth=c.createLinearGradient(0,0,0,256);
+      for(const [v,col] of [[0,'#68633f'],[.16,'#948059'],[.29,'#c1a17d'],[.33,'#b1916e'],[.48,'#897543'],[.5,'#827c48'],
+        [.55,'#8e7647'],[.67,'#b89873'],[.71,'#c8a980'],[.83,'#92805d'],[1,'#68633f']] as const)earth.addColorStop(v,col);
+      c.fillStyle=earth;c.fillRect(0,0,256,256);
+      for(let j=0;j<320;j++){
+        c.fillStyle=r()<.5?'rgba(75,64,43,.12)':'rgba(242,213,163,.16)';
+        c.fillRect(r()*256,(r()<.5?63:169)+r()*23,5+25*r(),.5+r());
+      }
+    }
     for(let i=0;i<6800;i++){
       const v=r(),k=1+Math.abs(v-.5)*3;
       c.fillStyle=r()<.5?'rgba(75,63,38,.22)':'rgba(242,222,183,.22)';

@@ -125,7 +125,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
       for(const level of profile.levels.slice(1))batches.add('blank-gable-panel-joints','box',mats.plinth,new Vector3((a[0]+p[0])/2+nx*.012,base+level,(a[1]+p[1])/2+nz*.012),new Vector3(length,.022,.026),yaw);
       continue;
     }
-    if(length<13)continue;
+    if(length<13||b.eraModel&&b.siteModel?.value.basis==='authored-entrances')continue;
     if(tower?.loggias?.edges.includes(index)||year>=(b.panelDetail?.value.from??Infinity)&&b.panelDetail!.value.facades.some(f=>f.edge===index))continue;
     if(appearance&&!appearance.balconyEdges.includes(index))continue;
     // Towers have full-width loggia bands. Their silhouette must differ from
@@ -194,6 +194,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
 
 function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:Batches,m:Record<string,StandardMaterial>,meshes:Mesh[],year:Year) {
   const spec=b.lowRise!.value,points=b.footprint,c=center(points),a=points[0],p=points[1],length=Math.hypot(p[0]-a[0],p[1]-a[1]),yaw=Math.atan2(p[0]-a[0],p[1]-a[1])+Math.PI/2;
+  if(spec.kind==='utility'&&b.eraModel)return;
   const roof=material(scene,'low-roof-'+b.id,spec.roofColor);
   if(spec.kind==='shop'&&year>=(spec.observedFrom??2025)) {
     // Low commercial volumes replace the erroneous five-storey fallback.
@@ -234,7 +235,23 @@ function lowRiseDetails(scene:Scene,b:Building,base:number,height:number,batch:B
     }
   } else if(spec.kind==='garage') {
     const lengths=points.map((a,i)=>Math.hypot(points[(i+1)%points.length][0]-a[0],points[(i+1)%points.length][1]-a[1]));
-    for(let i=0;i<points.length;i++){if(lengths[i]<Math.max(...lengths)*.7)continue;const a=points[i],b=points[(i+1)%points.length],n=Math.max(1,Math.round(lengths[i]/3.2)),yaw=Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2;for(let j=0;j<n;j++){const f=(j+.5)/n;batch.add('garage-row-doors','box',m.entryGray,new Vector3(a[0]+(b[0]-a[0])*f,base+1.15,a[1]+(b[1]-a[1])*f),new Vector3(lengths[i]/n-.18,2.15,.09),yaw);}}
+    const longest=Math.max(...lengths);
+    for(let i=0;i<points.length;i++){
+      if(lengths[i]<longest*.7)continue;
+      const a=points[i],end=points[(i+1)%points.length],dx=end[0]-a[0],dz=end[1]-a[1];
+      const n=Math.max(1,Math.round(lengths[i]/3.2)),yaw=Math.atan2(dx,dz)+Math.PI/2;
+      const [nx,nz]=outwardNormal(points,i);
+      const at=(t:number,d:number,h:number)=>new Vector3(a[0]+dx*t+nx*d,base+h,a[1]+dz*t+nz*d);
+      if(spec.pairedDoors)batch.add('garage-coping','box',m.metal,at(.5,.12,height),new Vector3(lengths[i],.14,.32),yaw);
+      for(let j=0;j<n;j++){
+        const f=(j+.5)/n,variant=spec.pairedDoors?(j*7+i+b.osmId)%11:0;
+        const door=variant===1?m.entryBrick:variant===2?m.metal:variant>=7?m.entryWall:m.entryGray;
+        batch.add('garage-row-doors-'+door.name,'box',door,at(f,0,1.15),new Vector3(lengths[i]/n-.18,2.15,.09),yaw);
+        if(!spec.pairedDoors)continue;
+        batch.add('garage-seam','box',m.metal,at(f,.058,1.15),new Vector3(.033,2.15,.036),yaw);
+        batch.add('garage-bolt','box',m.metal,at(f,.086,1.04),new Vector3(.26,.06,.045),yaw);
+      }
+    }
   } else if(spec.kind==='ventilation') {
     batch.add('ventilation-cap','box',roof,new Vector3(...[c[0],base+height,c[1]]),new Vector3(length+.3,.12,5.8),yaw);
     for(const side of [-1,1]) {

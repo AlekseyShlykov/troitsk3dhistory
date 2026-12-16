@@ -295,7 +295,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
 
 export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,proceduralCars=true,ground=terrainHeight) {
   const routes=roadsAt(data,year),clearPole=roadClearance(routes,.3),clearBench=roadClearance(routes,.9),clearCar=roadClearance(routes.filter(isPedestrian),2.6);
-  const street=roadsAt(data,year).filter(r=>r.name===data.meta.streetName&&r.points.length>4);
+  const street=roadsAt(data,year).filter(r=>!r.trafficIsland&&r.name===data.meta.streetName&&r.points.length>4);
   const random=seeded(179),taken:Point[]=[];
   for(const road of street) {
     let carried=0;

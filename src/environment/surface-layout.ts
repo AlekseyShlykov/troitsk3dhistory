@@ -71,6 +71,30 @@ export function splitSurfaceAtLine(q:GroundStrip,a:Point,b:Point):GroundStrip[]{
 export class SurfaceMask {
  private cell=12;private buckets=new Map<string,{p:Point[];b:number[];priority:number;q:GroundStrip}[]>();
  add(q:GroundStrip,priority=Infinity){if(!convex(q)){for(const tri of triangles(q))this.add(tri,priority);return;}const p=ring(q),b=q.bounds,item={p,b,priority,q};this.each(b,key=>{if(!this.buckets.has(key))this.buckets.set(key,[]);this.buckets.get(key)!.push(item);});}
+ /** Grade a clipped approach into the nearest edge of a drive, including
+  * newly created vertices at oblique crossings. Both rendering and collision
+  * use the same height. A bucket query keeps the work local to junctions. */
+ grade(q:GroundStrip,run=1.45):GroundStrip{
+  const heights=q.points.map(([x,z],k)=>{
+   let best=run*run,h=q.heights[k];
+   this.each([x-run,z-run,x+run,z+run],key=>{
+    for(const {p,b,q:road} of this.buckets.get(key)??[]){
+     if(x<b[0]-run||x>b[2]+run||z<b[1]-run||z>b[3]+run)continue;
+     for(let i=0;i<p.length;i++){
+      const a=p[i],c=p[(i+1)%p.length],u=c[0]-a[0],v=c[1]-a[1];
+      const t=Math.max(0,Math.min(1,((x-a[0])*u+(z-a[1])*v)/(u*u+v*v||1)));
+      const px=a[0]+t*u,pz=a[1]+t*v,d=(px-x)**2+(pz-z)**2;
+      if(d>=best)continue;
+      const y=stripHeight(road,px,pz);
+      if(y!==null){best=d;h=y;}
+     }
+    }
+   });
+   const t=Math.sqrt(best)/run;
+   return h+(q.heights[k]-h)*t;
+  });
+  return {...q,heights};
+ }
  /** When turf is higher than the neighbouring path, close its exposed
   * cross section. Clipping creates T-junctions, so match overlapping
   * intervals on the same line, not just identical pairs of vertices. */

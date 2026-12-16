@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {designed} from './helpers/connectors';
 import raw from '../public/data/world.json';
 import spec from '../data/overrides/era-2005-paths.json';
+import {junction} from '../data/overrides/district-review.json';
 import boulevard from '../data/overrides/sirenevy-boulevard.json';
 import type {WorldData} from '../src/world/types';
 import {roadsAt} from '../src/timeline/environment';
@@ -12,10 +13,11 @@ describe('owner-stated 2005 path network',()=>{
   const ids=(year:1985|2005|2025)=>new Set(roadsAt(data,year).map(r=>r.id));
   const y2005=ids(2005),y2025=ids(2025);
   expect([...y2025].filter(id=>y2005.has(id)).length/y2025.size).toBeGreaterThan(.85);
-  for(const id of spec.include)expect(y2005.has(id),id).toBe(true);
+  for(const id of spec.include)expect(y2005.has(id),id).toBe(!junction.modernOnly.includes(Number(id.split('-').at(-1))));
   // Owner-stated 1985 backfill (2026-12-08) is separate; the historical 1985 set is unchanged.
   const backfill=(r:{periods?:{year:number;evidence:string[]}[]})=>r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-1985-paths-2026');
-  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105')).toHaveLength(79); // +school field path, School 5 approach (dated photos) and the owner forest link (2026-12-15); +Kindergarten 3 east gate walk and Kindergarten 6 drive, loop and wicket path (photos 1975–1987, 2026-12-16)
+  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105')).toHaveLength(78); // removed the modern split at the southern junction
+  // +school field path, School 5 approach (dated photos) and the owner forest link (2026-12-15); +Kindergarten 3 east gate walk and Kindergarten 6 drive, loop and wicket path (photos 1975–1987, 2026-12-16)
   expect(roadsAt(data,1985).filter(r=>r.id.startsWith('street-review-'))).toHaveLength(4);
  });
  it('keeps explicit exclusions and never backdates cycleways',()=>{
@@ -29,7 +31,8 @@ describe('owner-stated 2005 path network',()=>{
    expect(p.evidence).toContain('owner-2005-paths-2026');expect(p.confidence).toBe('inferred');
    const mapped=modern.points?designed(r,2025):data.roads.concat(data.environment!.paths??[]).find(x=>x.id===r.id)!.points;
    // Before the fountain the secondary walk continued past the flower beds.
-   if(r.id===boulevard.round)expect(designed(r,2005)).toEqual(boulevard.earlyJunction);
+   if([...junction.arms,junction.east].some(key=>r.id==='osm-way-'+key))expect(p.evidence).toContain('d16-1613573');
+   else if(r.id===boulevard.round)expect(designed(r,2005)).toEqual(boulevard.earlyJunction);
    else if(r.id===boulevard.side)expect(designed(r,2005)).toEqual([...mapped.slice(0,-2),...boulevard.earlyApproach]);
    // Before Kvant (2007) only the stub to the autobase gate existed (market review 2026-12-15).
    else if(r.id==='osm-way-521736544')expect(designed(r,2005)).toEqual([[401.2,979.3],[412,970.4],[417,969]]);

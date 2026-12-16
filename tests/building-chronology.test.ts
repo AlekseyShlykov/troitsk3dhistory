@@ -19,7 +19,8 @@ describe('positive historical building presence',()=>{
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
   // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
-  expect(snapshot(data,1985)).toHaveLength(111);expect(snapshot(data,2005)).toHaveLength(276);
+  // Six temporary garages, plus the 1985 hospital frame or the 2005 post and sculpture.
+  expect(snapshot(data,1985)).toHaveLength(118);expect(snapshot(data,2005)).toHaveLength(284);
   expect(snapshot(data,2025)).toHaveLength(316); // 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
   // 2026-12-16 kindergartens and pool: Сиреневый 4/9 and Юбилейная 1 verandas, annexes, links, halls; pool, 11А/11Б kiosk and huts.
   // // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005;
@@ -48,7 +49,7 @@ describe('positive historical building presence',()=>{
  });
  it('keeps supported civic buildings and removes unconfirmed contemporary volumes from old scenes',()=>{
   expect(get(47450739).completed.value).toBe(1995);
-  expect(stageAt(get(47450739),1985)).toBe('absent');expect(stageAt(get(47450739),2005)).toBe('complete');
+  expect(stageAt(get(47450739),1985)).toBe('construction');expect(stageAt(get(47450739),2005)).toBe('complete');
   for(const id of [41902202,41902204,44104678])for(const year of [1985,2005])expect(stageAt(get(id),year)).toBe('complete');
   expect(stageAt(get(144276426),1985)).toBe('absent');expect(stageAt(get(144276426),2005)).toBe('complete');
   expect(stageAt(get(258625152),1985)).toBe('complete');expect(stageAt(get(258625152),2005)).toBe('complete');

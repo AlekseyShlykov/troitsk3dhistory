@@ -1360,9 +1360,13 @@
       "evidence": []
     },
     "presence": {
-      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
-      "confidence": "unknown",
-      "evidence": []
+      "value": "В 2010 году на участке лес. Магазин упоминается в 2021 году. Точная дата ввода неизвестна.",
+      "confidence": "inferred",
+      "evidence": [
+        "d16-sol13e",
+        "building-panorama-audit-2026",
+        "d16-market"
+      ]
     }
   },
   {

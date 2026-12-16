@@ -128,7 +128,10 @@ export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[]){
   const palette=eraPalette(model,year);
   for(const [key,g] of geometry.buffers){
     const finish=palette[key] as SiteFinish|undefined;if(!finish)throw new Error(`Era palette lacks ${key} for ${b.id} ${year}`);
-    const name=`era-${b.id}-${year}-${key}`,mat=scene.getMaterialByName(name) as StandardMaterial|null??finishMaterial(scene,name,finish);
+    // Identical finishes can share a canvas and GPU texture across the whole
+    // scene. Include the complete recipe so dated signs and tints stay distinct.
+    const name='era-finish-'+JSON.stringify(finish);
+    const mat=scene.getMaterialByName(name) as StandardMaterial|null??finishMaterial(scene,name,finish);
     const mesh=new Mesh(`era-${b.id}-${key}`,scene),vd=new VertexData();
     vd.positions=g.p;vd.normals=g.n;vd.uvs=g.uv;vd.indices=g.i;vd.applyToMesh(mesh);
     mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=['concrete','stone','grating'].includes(finish.finish);mesh.metadata={buildingId:b.id,eraModel:model.basis};mesh.freezeWorldMatrix();meshes.push(mesh);

@@ -55,7 +55,11 @@ describe('positive period-specific landscape evidence',()=>{
     const ids=new Set(data.evidence.map(e=>e.id));
     expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
     for(const tree of data.environment!.trees) {
-      if(tree.id.startsWith('sirenevy-blv-')){
+      if(tree.id.startsWith('d16-')){
+        expect(tree.confidence).toBe('inferred');
+        if(tree.id.startsWith('d16-birch-'))expect([tree.from,tree.to]).toEqual([1985,2005]);
+        else expect(tree.to).toBe(2025);
+      }else if(tree.id.startsWith('sirenevy-blv-')){
         const group=boulevard.trees.find(g=>tree.evidence?.includes(g.ref))!;
         expect([tree.from,tree.to]).toEqual([group.from,group.to]);
         expect(tree.confidence).toBe('inferred');
@@ -99,7 +103,7 @@ describe('positive period-specific landscape evidence',()=>{
     const kindergarten=snapshot(data,1985).filter(b=>/^reference-kg\d-/.test(b.id));
     expect(kindergarten.length).toBe(27);
     for(const b of kindergarten)expect(b.presencePeriods!.find(p=>p.year===1985)!.evidence.some(id=>/^pastvu-kg\d-/.test(id)),b.id).toBe(true);
-    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')&&!/^reference-kg\d-/.test(b.id)).map(b=>b.id).sort()).toEqual(['reference-boiler-pump-house','reference-boiler-stacks','reference-school1-garages','reference-school1-shed','reference-tp-502']);
+    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')&&!/^reference-kg\d-/.test(b.id)).map(b=>b.id).sort()).toEqual(['reference-boiler-pump-house','reference-boiler-stacks',...Array.from({length:6},(_,i)=>'reference-metal-'+i),'reference-school1-garages','reference-school1-shed','reference-tp-502']);
     // 2005: pavilion seen in a 2010 panorama, ventilation structure by the owner's low-rise rule.
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;

@@ -62,3 +62,36 @@ export function constructionFrame(scene:Scene,b:Building,year:Year,batches:Batch
  return {meshes:[mesh],walls:[mesh],base,height:profile.bodyHeight};
 }
 
+/** Static lattice crane. Reuse thin-instance batches for the diagonal braces. */
+export function towerCrane(id:string,crane:{position:Point;height:number;yaw:number},batch:Batches,m:Record<string,StandardMaterial>){
+ const {position:[x,z],height:h,yaw}=crane,base=terrainHeight(x,z);
+ const at=(s:number,y:number,d:number)=>new Vector3(x+s*Math.cos(yaw)+d*Math.sin(yaw),base+y,z-s*Math.sin(yaw)+d*Math.cos(yaw));
+ const block=(mat:StandardMaterial,s:number,y:number,d:number,w:number,t:number,l:number)=>
+  batch.add('crane-'+mat.name,'box',mat,at(s,y,d),new Vector3(w,t,l),yaw);
+ const beam=(a:Vector3,b:Vector3,size=.1,mat=m.playYellow)=>{
+  const v=b.subtract(a);
+  batch.add('crane-'+mat.name,'box',mat,a.add(b).scale(.5),new Vector3(size,size,v.length()),Math.atan2(v.x,v.z),-Math.atan2(v.y,Math.hypot(v.x,v.z)));
+ };
+ block(m.trim,0,.47,0,3.8,1.08,3.8);
+ for(const side of [-.8,.8]){
+  for(const d of [-.8,.8])block(m.playYellow,side,h/2,d,.17,h,.17);
+  for(let i=0;i<12;i++){
+   const k=i%2?.8:-.8,y=i*h/12,top=(i+1)*h/12;
+   beam(at(side,y,k),at(side,top,-k));beam(at(k,y,side),at(-k,top,side));
+  }
+  block(m.playYellow,side,h,9,.14,.14,34);
+  for(let j=-8;j<26;j+=2){
+   beam(at(side,h,j),at(0,h+1.5,j+1));
+   beam(at(0,h+1.5,j+1),at(side,h,j+2));
+  }
+  beam(at(side,h,0),at(0,h+6,0),.14);
+ }
+ block(m.playYellow,0,h+1.5,9,.14,.14,34);
+ block(m.trim,0,h-.6,-6.8,2.4,1.2,2.4);
+ block(m.balconyGlass,1.25,h-1,1.25,1.4,2,1.85);
+ for(const end of [-7,20])beam(at(0,h+6,0),at(0,h+1.55,end),.06,m.metal);
+ block(m.metal,0,h-2.7,15,.05,5.4,.05);
+ block(m.oxide,0,h-5.6,15,.34,.45,.32);
+ const polygon:Point[]=[[-1.9,-1.9],[1.9,-1.9],[1.9,1.9],[-1.9,1.9]].map(([u,v])=>{const p=at(u,0,v);return [p.x,p.z];});
+ return {id,polygon,bottom:base-.1,top:base+h};
+}

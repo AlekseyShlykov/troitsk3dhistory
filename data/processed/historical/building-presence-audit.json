@@ -1649,11 +1649,10 @@
       "id": "osm-way-47450739",
       "address": "Октябрьский проспект, 3",
       "year": 1985,
-      "stage": "absent",
-      "reason": "not-completed-by-year",
+      "stage": "construction",
+      "reason": "dated-state",
       "evidence": [
-        "hospital-commissioning-testimony",
-        "hospital-commissioning-directory"
+        "d16-1315690"
       ],
       "completed": 1995
     },
@@ -2476,8 +2475,12 @@
       "address": "Солнечная улица, 13",
       "year": 1985,
       "stage": "absent",
-      "reason": "historical-presence-unconfirmed",
-      "evidence": [],
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-sol13e",
+        "building-panorama-audit-2026",
+        "d16-market"
+      ],
       "completed": null
     },
     {
@@ -2485,8 +2488,12 @@
       "address": "Солнечная улица, 13",
       "year": 2005,
       "stage": "absent",
-      "reason": "historical-presence-unconfirmed",
-      "evidence": [],
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-sol13e",
+        "building-panorama-audit-2026",
+        "d16-market"
+      ],
       "completed": null
     },
     {
@@ -10907,6 +10914,366 @@
       "reason": "outside-observed-periods",
       "evidence": [
         "sirenevy1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-0",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-0",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-0",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-1",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-1",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-1",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-2",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-2",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-2",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-3",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-3",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-3",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-4",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-4",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-4",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-5",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-5",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-metal-5",
+      "address": "Старый проезд у леса · металлический гараж",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-garage",
+        "d16-road",
+        "d16-chern",
+        "d16-chermid"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-gai",
+      "address": "Пост у развилки",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-1613573",
+        "d16-1593100",
+        "d16-1593102",
+        "troitsk-plan-2002",
+        "d16-topo",
+        "d16-2008",
+        "d16-2009",
+        "d16-2017"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-gai",
+      "address": "Пост у развилки",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-1613573",
+        "d16-1593100",
+        "d16-1593102",
+        "troitsk-plan-2002",
+        "d16-topo",
+        "d16-2008",
+        "d16-2009",
+        "d16-2017"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-gai",
+      "address": "Пост у развилки",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-1613573",
+        "d16-1593100",
+        "d16-1593102",
+        "troitsk-plan-2002",
+        "d16-topo",
+        "d16-2008",
+        "d16-2009",
+        "d16-2017"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-welcome",
+      "address": "Деревянная фигура на островке",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-1613573",
+        "d16-1593100",
+        "d16-1593102",
+        "troitsk-plan-2002",
+        "d16-topo",
+        "d16-2008",
+        "d16-2009",
+        "d16-2017"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-welcome",
+      "address": "Деревянная фигура на островке",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "d16-1613573",
+        "d16-1593100",
+        "d16-1593102",
+        "troitsk-plan-2002",
+        "d16-topo",
+        "d16-2008",
+        "d16-2009",
+        "d16-2017"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-welcome",
+      "address": "Деревянная фигура на островке",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "d16-1613573",
+        "d16-1593100",
+        "d16-1593102",
+        "troitsk-plan-2002",
+        "d16-topo",
+        "d16-2008",
+        "d16-2009",
+        "d16-2017"
       ],
       "completed": null
     }

@@ -39,7 +39,7 @@ export function paintGeometry(data:WorldData,year:Year,ground:(x:number,z:number
   }
   const crossings=crossingsAt(data,year);
   for(const m of markingsAt(data,year)){
-    const road=routes.get(m.route);if(!road)continue;
+    const road=routes.get(m.route);if(!road||road.trafficIsland)continue;
     let distance=0;
     for(let i=0;i+1<road.points.length;i++){
       const a=road.points[i],b=road.points[i+1],length=Math.hypot(b[0]-a[0],b[1]-a[1]);

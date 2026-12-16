@@ -46,6 +46,24 @@ export function stripQuads(points:Point[],width:number,lift:number,offset=0,term
       (progress[i-1]+(x-x0)*ux+(z-z0)*uz)/4,
       .5+((z-z0)*ux-(x-x0)*uz-offset)/width
     ]:undefined;
+    // Fill the outside of a sharp turn with concentric arcs. Inside
+    // corners overlap and are clipped by resolveSurfaces. Use equal
+    // angular stations for the adjacent kerb and the road beneath it.
+    if(sharp[i-1]){
+      const a=clean[i-2],b=clean[i-1],theta=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      const delta=Math.atan2(Math.cos(theta)*uz-Math.sin(theta)*ux,Math.cos(theta)*ux+Math.sin(theta)*uz);
+      const side=-Math.sign(delta),outer=offset+side*width/2,inner=side*Math.max(0,side*offset-width/2);
+      if(side*outer>0){
+        const steps=Math.ceil(Math.abs(delta)/(Math.PI/12)),h=heightAt(progress[i-1]);
+        const arc=(j:number,r:number):Point=>[x0-r*Math.sin(theta+delta*j/steps),z0+r*Math.cos(theta+delta*j/steps)];
+        for(let j=0;j<steps;j++){
+          const points=[arc(j,inner),arc(j,outer),arc(j+1,inner),arc(j+1,outer)];
+          if(!inner)[points[1],points[2],points[3]]=[points[1],points[3],points[3]];
+          const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]);
+          result.push({points,surfaceUV,heights:points.map(p=>terrainHeight(...p)+h),bounds:[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)]});
+        }
+      }
+    }
     for(let j=0;j<count;j++) {
       const q=[at(j/count,0),at(j/count,1),at((j+1)/count,0),at((j+1)/count,1)];
       const h0=heightAt(progress[i-1]+(progress[i]-progress[i-1])*j/count),h1=heightAt(progress[i-1]+(progress[i]-progress[i-1])*(j+1)/count);

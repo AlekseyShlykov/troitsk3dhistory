@@ -15,9 +15,12 @@ describe('roadside hedges from the 2025 panorama review',()=>{
   // + three administration hedges seen in 2010/2012 panoramas and still standing in 2025 (review 2026-12-16).
   const admin=earlier.filter(row=>row.id.startsWith('whitehouse-hedge-'));expect(admin).toHaveLength(3);
   for(const row of admin){expect(row.to).toBe(2025);expect(row.evidence).toContain('whitehouse-panoramas-2010-2025');}
-  expect(earlier.filter(row=>!post.includes(row)&&!admin.includes(row)).map(row=>row.id).sort()).toEqual(['bath-front-shrubs-2005-0','bath-front-shrubs-2005-1','market-lawn-hedge-2005-0','market-lawn-hedge-2005-1']);
+  const hospital=earlier.filter(row=>row.id.startsWith('d16-ran-'));
+  expect(hospital).toHaveLength(3);
+  for(const row of hospital){expect(row.to).toBe(2025);expect(row.evidence).toContain('d16-2603971');}
+  expect(earlier.filter(row=>!post.includes(row)&&!admin.includes(row)&&!hospital.includes(row)).map(row=>row.id).sort()).toEqual(['bath-front-shrubs-2005-0','bath-front-shrubs-2005-1','market-lawn-hedge-2005-0','market-lawn-hedge-2005-1']);
   for(const row of post)expect(row.kind).toBe('shrubs');
-  for(const row of earlier){expect(row.confidence).toBe('inferred');if(!admin.includes(row))expect(row.to).toBe(2005);}
+  for(const row of earlier){expect(row.confidence).toBe('inferred');if(!admin.includes(row)&&!hospital.includes(row))expect(row.to).toBe(2005);}
   for(const x of h){expect(['hedge','shrubs']).toContain(x.kind);expect(x.evidence.length).toBeGreaterThan(0);for(const id of x.evidence)expect(data.evidence.some(e=>e.id===id),id).toBe(true);}
  });
  it('keeps hedges off the carriageways and paths',()=>{

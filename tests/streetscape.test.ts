@@ -85,7 +85,7 @@ describe('observed roads, sidewalks and raised edges',()=>{
   expect(modern.some(r=>isPedestrian(r)&&crossSection(r).lift>=.14)).toBe(true);
   expect(isUnpaved({...modern[0],kind:'footway',surface:'dirt'})).toBe(true);
   // Only the 1985 grove benches of School 1 are dated earlier, by 1985 photographs.
-  for(const p of data.environment!.objects){if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else if(p.id.startsWith('polyclinic5-')){expect(p.evidence!.some(e=>/^(pastvu-polyclinic5|polyclinic5-panoramas)/.test(e))).toBe(true);if((p.from??2025)<2025)expect(p.evidence).toContain('pastvu-polyclinic5-1974-2000');expect(p.from).toBeLessThanOrEqual(p.to!);}else if(/^(kg\d|pool17|s11[ab])-/.test(p.id)){/* Kindergarten, pool and Сиреневый 11 grounds (2026-12-16): photo- or panorama-dated. */expect(p.evidence!.some(e=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
+  for(const p of data.environment!.objects){if(p.id.startsWith('d16-play-')){expect(p.evidence).toContain('d16-s6');expect(p.from).toBe(['d16-play-2','d16-play-4'].includes(p.id)?2005:2025);}else if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else if(p.id.startsWith('polyclinic5-')){expect(p.evidence!.some(e=>/^(pastvu-polyclinic5|polyclinic5-panoramas)/.test(e))).toBe(true);if((p.from??2025)<2025)expect(p.evidence).toContain('pastvu-polyclinic5-1974-2000');expect(p.from).toBeLessThanOrEqual(p.to!);}else if(/^(kg\d|pool17|s11[ab])-/.test(p.id)){/* Kindergarten, pool and Сиреневый 11 grounds (2026-12-16): photo- or panorama-dated. */expect(p.evidence!.some(e=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
  });
 });
 
@@ -110,7 +110,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:14492,2005:13512,2025:10798}); // 2026-12-16 Сиреневый 1: 1985 birches east of «Продукты», spruces by era along Дом учёных. 2026-12-16 kindergarten, pool and Сиреневый 11 plots: photo-dated yard trees. 2026-12-16 civic/boiler grounds clear trunks from building and yard footprints. Woodland at Центральная 28 and reviewed gardens on Солнечная.
+  expect(counts).toEqual({1985:14270,2005:13598,2025:10884}); // Hospital frame and revised yards. 2026-12-16 Сиреневый 1: 1985 birches east of «Продукты», spruces by era along Дом учёных. 2026-12-16 kindergarten, pool and Сиреневый 11 plots: photo-dated yard trees. 2026-12-16 civic/boiler grounds clear trunks from building and yard footprints. Woodland at Центральная 28 and reviewed gardens on Солнечная.
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

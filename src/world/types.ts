@@ -16,7 +16,7 @@ export interface CrossSection {
   /** Inferred soil grading outside an attributed kerb, clipped by all paving. */
   vergeWidth?:number;vergeLift?:number;vergeBlend?:number;
 }
-export interface RoadPeriod extends PeriodEvidence {width?:number;points?:Point[];surface?:string;crossSection?:CrossSection;accessFor?:string}
+export interface RoadPeriod extends PeriodEvidence {trafficIsland?:boolean;width?:number;points?:Point[];surface?:string;crossSection?:CrossSection;accessFor?:string}
 export interface EntranceDesign {kind:'panel-vestibule'|'tower-stair'|'tower-ramp'|'tower-brick'|'generic';observedFrom:number;width:number;depth:number;doorWidth:number;landingHeight:number;landingDepth:number;steps:number;tread:number;roundOpening?:boolean;rampSide?:number;civicCanopy?:boolean;brickwork?:boolean;straightRamp?:{length:number;width:number};serviceDoor?:{side:number;offset:number;width:number;height:number;wingDepth:number;wingHeight:number};
   /** Do not transfer a newly observed replacement assembly to earlier eras. */
   modernOnly?:boolean;
@@ -75,7 +75,7 @@ export interface Building {
   presencePeriods?:PeriodEvidence[];
   facadeWindows?:Attribute<{from:number;edge:number;columns:{fraction:number;width:number;height:number;offsets:number[];skipGroundLow?:boolean}[]}[]>;
   wallFinishes?:Attribute<{from:number;edges:number[];finish:'aggregate'|'paint'|'brick'|'metal'|'mosaic'|'cladding'|'stucco';color:string;windowColumns?:number[];windowWidth?:number;windowHeight?:number;brickBase?:number;brickLower?:number;baseColor?:string}[]>;
-  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
+  lowRise?:Attribute<{kind:'pavilion'|'ventilation'|'utility'|'garage'|'shop';wallColor:string;roofColor:string;roofHeight:number;pairedDoors?:boolean;utilityType?:'heating'|'transformer';observedFrom?:number;doorEdge?:number;roofForm?:'gable'|'shed';shopStyle?:'pizza'|'flat'}>;
   civic?:Attribute<CivicSpec>;
   towerDetail?:Attribute<TowerDetail>;
   panelDetail?:Attribute<PanelDetail>;
@@ -83,7 +83,7 @@ export interface Building {
   /** Explicitly fitted five-floor residential analogue; not a civic-building asset. */
   lowPanelAsset?:Attribute<{id:'input-render-low-panel';from:2025;sections:number;corners:[number,number,number,number];stairFractions:number[];tint:string}>;
   /** Dated full-height frame; slab/column metrics are separately inferred. */
-  constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number}>;
+  constructionFrame?:Attribute<{from:number;to:number;slabThickness:number;columnWidth:number;baySpacing:number;cranes?:{position:Point;height:number;yaw:number}[]}>;
   churchAppearance?:Attribute<{from:number;roofColor:string;domeColor:string;crossColor:string}>;
   /** Address-specific authored house/yard model. Geometry is identical in every
    * present era; only per-era palettes (finishes/colours) change. */
@@ -139,7 +139,7 @@ export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'sq
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
   rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number;cap?:'flat'|'cone'}[];sand?:{s:number;d:number;r:number};benches?:{s:number;d:number;yaw:number;back:boolean}[];flowerbed?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
-export interface Road { id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
+export interface Road { trafficIsland?:boolean;id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
 export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
   id: string; title: string; url: string; kind: string; license: string;

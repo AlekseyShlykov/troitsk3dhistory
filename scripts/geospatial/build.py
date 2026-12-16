@@ -19,6 +19,7 @@ from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_
 from path_continuity import apply_path_alignment, audit_path_continuity
 from path_connectors import apply_path_connectors
 from era_edits import apply_era_edits
+from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -352,6 +353,7 @@ def main():
             data['environment'][key].extend(copy.deepcopy(authored.get(key, [])))
     # Building corrections first, so the presence audit and inventories never list a removed phantom.
     apply_era_edits(data, [e for e in district.get('eraEdits',[]) if e['collection']=='buildings'])
+    if scope:apply_district_buildings(data, ROOT)
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
     reviewed_surfaces=ROOT/'data/overrides/era-surface-review.json'
@@ -434,6 +436,7 @@ def main():
     apply_era_edits(data, [e for e in district.get('eraEdits',[]) if e['collection']!='buildings'])
     if scope:apply_solnechnaya_yards(data, ROOT)
     apply_path_connectors(data, ROOT)
+    if scope:apply_district_routes(data, ROOT)
     audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():

@@ -28,7 +28,7 @@ import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt,hockeyCourt} from '../environment/courts';
 import { buildingProfile,collisionFootprint } from '../buildings/profile';
 import {civicVolumeColliders} from '../buildings/civic-profile';
-import {constructionFrame,frameAt} from '../buildings/construction';
+import {constructionFrame,frameAt,towerCrane} from '../buildings/construction';
 import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
 import { towerColliders,towerDetailAt } from '../buildings/tower';
 import { renderSiteModel,siteGeometry } from '../buildings/site-model';
@@ -99,7 +99,7 @@ export class World {
       grass:grassMaterial(this.scene),
       pitch:noiseMaterial(this.scene,'stadium-turf','#448750',1),track:noiseMaterial(this.scene,'stadium-track','#ac6750',1),
       asphalt:groundMaterial(this.scene,'asphalt'),
-      path:groundMaterial(this.scene,'path'),
+      path:groundMaterial(this.scene,'path'),ruts:groundMaterial(this.scene,'ruts'),
       sidewalk:groundMaterial(this.scene,'sidewalk'),
       paving:groundMaterial(this.scene,'paving'),cycleway:groundMaterial(this.scene,'cycleway'),
       curb:groundMaterial(this.scene,'curb'),trim:material(this.scene,'concrete-trim','#ceccbe'),
@@ -200,6 +200,9 @@ export class World {
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
       const fullFrame=stage==='construction'&&frameAt(b,year);
+      if(fullFrame)for(const [i,crane] of (fullFrame.cranes??[]).entries()){
+        this.collision.colliders.push(towerCrane(b.id+'-crane-'+i,crane,batches,mats));
+      }
       if(stage==='construction'&&!fullFrame)height=Math.max(2,height*.35);
       if(b.kind==='church') {
         church(this.scene,b,mats.church,mats.roof,this.meshes,modelYear);height=b.height.value;
