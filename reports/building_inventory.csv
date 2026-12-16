@@ -1,5 +1,5 @@
 id,address,floors,completed,confidence,background,evidence,modelHeightMetres,floorToFloorMetres,heightConfidence
-osm-way-39621940,"Юбилейная улица, 5",5,,unknown,False,,19.25,3.73;3.73;3.73;3.73;3.73,inferred
+osm-way-39621940,"Юбилейная улица, 5 · взрослая поликлиника",4,1976,inferred,False,pastvu-polyclinic5-1974-2000,15.0,3.3;3.3;3.3;3.3,inferred
 osm-way-40478076,"Центральная улица, 18",12,1974,verified,False,operator-passport-58762,36.17,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-41902198,"Сиреневый бульвар, 11",16,1985,verified,False,operator-passport-58766,45.77,2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7;2.7,inferred
 osm-way-41902200,"Сиреневый бульвар, 7",2,"{'earliest': 1986, 'latest': 1987}",inferred,False,detskiymir-architecture-1988,8.4,3.9000000000000004;3.9000000000000004,inferred
@@ -58,7 +58,7 @@ osm-way-137804988,"Октябрьский проспект, 4А",1,,unknown,Fals
 osm-way-138246207,"Сиреневый бульвар, 6",9,1981,verified,False,operator-passport-58768,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-138966440,"Физическая улица, 9",1,,unknown,False,,3.95,,procedural
 osm-way-138966478,"Физическая улица, 3",4,,unknown,True,,17,,inferred
-osm-way-144271762,"Сиреневый бульвар, 8",1,,unknown,False,,5.8,5.2,inferred
+osm-way-144271762,"Сиреневый бульвар, 8",2,1983,inferred,False,pastvu-sirenevy8-1980-2000,4.9,2.3;2.3,inferred
 osm-way-144327014,Троицктеплоэнерго,1,,unknown,False,,5.75,,inferred
 osm-way-144329567,Unidentified building,1,,unknown,False,,3.5,2.9,procedural
 osm-way-144329569,Unidentified building,1,,unknown,False,,4.0,3.4,procedural
@@ -91,7 +91,7 @@ osm-way-503217694,"Троицкий бульвар, 4",6,2014,verified,True,aks-
 osm-way-503217696,"Троицкий бульвар, 6",6,2014,verified,True,aks-passports-2026,18.200000000000003,,procedural
 osm-way-503217698,"Троицкий бульвар, 2",3,,unknown,True,,10.15,,inferred
 osm-way-503221002,"Солнечная улица, 1 · каменный храм",2,2017,verified,False,church;church-review-2022,30,,inferred
-osm-way-522080889,Unidentified building,1,,unknown,False,,3.4,2.8,procedural
+osm-way-522080889,"Юбилейная улица, 5 · флюорография",1,,unknown,False,,3.4,2.8,procedural
 osm-way-522931669,"Сиреневый бульвар, 1с1",3,,unknown,False,,10.2,3.2;3.2;3.2,inferred
 osm-way-688136384,Unidentified building,2,,unknown,True,,6.95,,inferred
 osm-way-692563185,"Центральная улица, с26П",1,,unknown,False,,3.3,2.6999999999999997,procedural
@@ -112,7 +112,7 @@ osm-way-1253353043,"улица Академика Черенкова, 6с2",2,,u
 osm-way-1265837301,"Октябрьский проспект, 1",2,,unknown,False,,6.95,,inferred
 osm-way-1283272815,"улица Академика Черенкова, 8",5,,unknown,False,,15.35,,procedural
 osm-relation-2611805,"Октябрьский проспект, 6",3,1981,inferred,False,pastvu-school5-1978-2000,11.5,3.5;3.5;3.5,inferred
-osm-way-27950159,"Юбилейная улица, 3",4,,unknown,False,,14.72,3.53;3.53;3.53;3.53,inferred
+osm-way-27950159,"Юбилейная улица, 3",4,,unknown,False,pastvu-whitehouse-1975-2000,14.35,3.3;3.3;3.3;3.3,inferred
 osm-way-44104641,Октябрьский проспект,1,,unknown,True,,3.3,2.6999999999999997,procedural
 osm-way-44104658,"Октябрьский проспект, 7",17,2001,inferred,False,osm,49.550000000000004,,procedural
 osm-way-44104666,"Центральная улица, 14",9,1971,verified,False,operator-passport-58755,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
@@ -120,7 +120,7 @@ osm-way-44104667,"Юбилейная улица, 1",2,,unknown,False,,7.05,3.225
 osm-way-44104670,"Центральная улица, 16",9,1972,verified,False,operator-passport-58754,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-44104671,"Центральная улица, 14А",9,1971,verified,False,operator-passport-58756,26.47,2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8;2.8,inferred
 osm-way-44104680,"Калужское шоссе, 14с2",3,,unknown,False,,11.4,3.6;3.6;3.6,inferred
-osm-way-46597334,"Октябрьский проспект, 5",4,,unknown,False,,14.2,3.3;3.3;3.3;3.3,inferred
+osm-way-46597334,"Октябрьский проспект, 5 · детская поликлиника",4,,unknown,False,pastvu-kidclinic5-1998-2000;kidclinic5-panoramas-2010-2025,15.2,3.3;3.3;3.3;3.3,inferred
 osm-way-138973020,"Октябрьский проспект, 12",3,2008,verified,False,glinki-building-history,12.0,3.8000000000000003;3.8000000000000003;3.8000000000000003,inferred
 osm-way-144481259,"Октябрьский проспект, 3Б",17,2004,verified,False,operator-october-144481259,51.65,2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9;2.9,inferred
 osm-way-426138916,"Октябрьский проспект, 9Б",2,,unknown,False,,7.5,3.45;3.45,inferred
@@ -148,7 +148,7 @@ osm-way-44104678,"Школьная улица, 10 · бывшая школа №
 osm-way-47943446,"Октябрьский проспект, 16",1,"{'earliest': 1989, 'latest': 1997}",inferred,False,pastvu-market-1984-2000,3.3,2.7,inferred
 osm-way-144276426,"Октябрьский проспект, 14",1,,unknown,False,,3.2,2.6,inferred
 osm-way-144324767,Unidentified building,1,,unknown,False,,3.3,2.7,inferred
-osm-way-520614847,Unidentified building,5,,unknown,False,,15.35,,procedural
+osm-way-520614847,"Лесная улица, 8а · котельная",1,,unknown,False,,9.0,8.4,inferred
 osm-way-521743963,Unidentified building,1,,unknown,False,,3.6,3.0,inferred
 osm-way-44104681,"Спортивная улица, 3",11,2025,inferred,False,sportivnaya-renovation,34.2,3.1;3.05;3.05;3.05;3.05;3.05;3.05;3.05;3.05;3.05;3.05,inferred
 osm-way-44104635,"Школьная улица, 8",5,1969,inferred,False,osm,15.35,,procedural
@@ -216,8 +216,8 @@ osm-way-514869149,Unidentified building,1,,unknown,False,,4.0,,inferred
 osm-way-515854325,Unidentified building,1,,unknown,False,,4.0,,inferred
 osm-way-517920523,Unidentified building,1,,unknown,False,,4.0,,inferred
 osm-way-517920524,"улица Пушковых, 10",1,,unknown,False,,4.0,,inferred
-osm-way-520614845,Unidentified building,3,,unknown,False,,10.8,,inferred
-osm-way-520614846,Unidentified building,1,,unknown,False,,4.0,,inferred
+osm-way-520614845,"Лесная улица, 8а · котельная",2,1967,inferred,False,troitskteploenergo-programme-2010,9.5,4.6;4.6,inferred
+osm-way-520614846,"Лесная улица, 8а · котельная",1,,unknown,False,,6.5,6.2,inferred
 osm-way-520811701,"Спортивная улица, 13А",1,,unknown,False,,2.65,2.25,inferred
 osm-way-520811711,Unidentified building,1,,unknown,False,,4.0,,inferred
 osm-way-522514873,Unidentified building,1,,unknown,False,,4.0,,inferred
@@ -278,3 +278,13 @@ reference-autobase-shed-1,Октябрьский проспект · автоб�
 reference-school1-shed,"Школьная, 10 · хозпостройка школы №1",1,,unknown,False,,3.4,,inferred
 reference-school1-garages,"Школьная, 10 · гаражи школы №1",1,,unknown,False,,2.6,,inferred
 reference-stadium-stand,Стадион у школ №1 и №3 · трибуна,1,"{'earliest': 2000, 'latest': 2003}",inferred,False,pastvu-school3-1977-1999,0.6,0.1,inferred
+reference-kidclinic5-hut,"Октябрьский, 5 · хозпостройка",1,,unknown,False,,3.0,,inferred
+reference-kidclinic5-shed,"Октябрьский, 5 · навес",1,,unknown,False,,2.8,,inferred
+reference-kidclinic5-container,"Октябрьский, 5 · контейнер",1,,unknown,False,,2.5,,inferred
+reference-kidclinic5-corner-hut,"Октябрьский, 5 · будка у торца",1,,unknown,False,,2.6,,inferred
+reference-druzhba-arch,Сквер Дружбы · арка,1,,unknown,False,,0.3,,inferred
+reference-boiler-west-block,"Лесная, 8а · пристройка котельной",1,,unknown,False,,10.0,,inferred
+reference-boiler-pump-house,"Лесная, 8а · мазутная насосная",1,,unknown,False,,4.0,,inferred
+reference-boiler-gatehouse,"Лесная, 8а · проходная у западных ворот",1,,unknown,False,,2.8,,inferred
+reference-boiler-shed-row,"Лесная, 8а · сараи у забора",1,,unknown,False,,2.8,,inferred
+reference-boiler-stacks,"Лесная улица, 8а · дымовые трубы котельной",1,,unknown,False,,0.6,,inferred

@@ -85,7 +85,7 @@ describe('observed roads, sidewalks and raised edges',()=>{
   expect(modern.some(r=>isPedestrian(r)&&crossSection(r).lift>=.14)).toBe(true);
   expect(isUnpaved({...modern[0],kind:'footway',surface:'dirt'})).toBe(true);
   // Only the 1985 grove benches of School 1 are dated earlier, by 1985 photographs.
-  for(const p of data.environment!.objects){if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
+  for(const p of data.environment!.objects){if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else if(p.id.startsWith('polyclinic5-')){expect(p.evidence!.some(e=>/^(pastvu-polyclinic5|polyclinic5-panoramas)/.test(e))).toBe(true);if((p.from??2025)<2025)expect(p.evidence).toContain('pastvu-polyclinic5-1974-2000');expect(p.from).toBeLessThanOrEqual(p.to!);}else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
  });
 });
 
@@ -110,7 +110,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:14526,2005:13404,2025:10668}); // Woodland at Центральная 28 and reviewed gardens on Солнечная.
+  expect(counts).toEqual({1985:14384,2005:13428,2025:10695}); // 2026-12-16 civic/boiler grounds clear trunks from building and yard footprints. Woodland at Центральная 28 and reviewed gardens on Солнечная.
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

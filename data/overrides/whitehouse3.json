@@ -1,0 +1,5380 @@
+{
+ "note": "«Белый дом» and Сквер Дружбы by era (scripts/generators/whitehouse3.py).",
+ "buildings": {
+  "osm-way-27950159": {
+   "name": "Администрация города Троицка («Белый дом»)",
+   "address": "Юбилейная улица, 3",
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000"
+    ],
+    "note": "Unknown; standing by 1977, probably early to mid 1970s."
+   },
+   "presence": {
+    "value": "Исполком (горисполком) by the 1977–88 photo captions, «Белый дом» in 1986–87; city administration and Дума from the 1990s. Standing by 1977 (PastVu 663307); build year unknown, probably early to mid 1970s. Re-clad in tiles between the 2012 and 2015 panoramas.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-whitehouse-1975-2000"
+     ],
+     "note": "Six dated photographs 1977–1988 show the building."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-whitehouse-1975-2000",
+      "whitehouse-panoramas-2010-2025"
+     ],
+     "note": "PastVu 1995–2000 and the 2010/2012 panoramas (owner rule: 2010 stands for 2005)."
+    }
+   ],
+   "floors": {
+    "value": 4,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Four storeys over a low semi-basement plinth."
+   },
+   "height": {
+    "value": 14.4,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Eave about 14.4 m; ridge about 1.8 m higher. Estimated from tiles and storeys."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      3.3,
+      3.3,
+      3.3,
+      3.3
+     ],
+     "plinth": 0.9,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Lime render / white paint until the 2012–15 tile recladding."
+   },
+   "appearance": {
+    "value": {
+     "from": 1985,
+     "facadeColor": "#d6d0c3",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 0.9,
+     "plinthColor": "#5e6366"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#d6d0c3",
+     "bayWidth": 2.9
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "paint",
+      "color": "#d6d0c3"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "stucco",
+      "color": "#e8e7e0"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "stucco",
+      "color": "#e4e2d9"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Newest first. Render #e4e2d9 (1985), white #e8e7e0 (1998–2012), tiles #d6d0c3 (2015–2025)."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Openings authored in the era model: 5 + bay + 5 + bay + 5 on the long sides, single–triple–single on the ends."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Doors, porches and canopies are part of the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "whitehouse-1975-2025",
+     "note": "Shallow gable roof, two NW stair bays with canopies, SE granite porch (1998–99) and NE end details by era.",
+     "palettes": {
+      "1985": {
+       "bay": {
+        "finish": "paint",
+        "color": "#e4e2d9"
+       },
+       "gableNE": {
+        "finish": "brick",
+        "color": "#b07c5e"
+       },
+       "gableSW": {
+        "finish": "paint",
+        "color": "#e4e2d9"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#6e6e68"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#55595b"
+       },
+       "roofBox": {
+        "finish": "paint",
+        "color": "#d9d7ce"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3d474b"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#e3e0d6"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#5b4636"
+       },
+       "stone": {
+        "finish": "concrete",
+        "color": "#a6a29a"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#dcdad2"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#6f7375"
+       },
+       "pole": {
+        "finish": "metal",
+        "color": "#c9cbcc"
+       },
+       "flagRed": {
+        "finish": "paint",
+        "color": "#c32630"
+       }
+      },
+      "2005": {
+       "bay": {
+        "finish": "paint",
+        "color": "#e8e7e0"
+       },
+       "gableNE": {
+        "finish": "paint",
+        "color": "#e8e7e0"
+       },
+       "gableSW": {
+        "finish": "paint",
+        "color": "#e8e7e0"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#5c6163"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#8d9294"
+       },
+       "roofBox": {
+        "finish": "paint",
+        "color": "#d9d7ce"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3d474b"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f4f4f1"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#4c585c"
+       },
+       "stone": {
+        "finish": "concrete",
+        "color": "#a6a29a"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#dcdad2"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#6f7375"
+       },
+       "pole": {
+        "finish": "metal",
+        "color": "#c9cbcc"
+       },
+       "flagRed": {
+        "finish": "paint",
+        "color": "#c32630"
+       },
+       "metalCover": {
+        "finish": "metal",
+        "color": "#7e8486"
+       },
+       "granite": {
+        "finish": "stone",
+        "color": "#8b8a87"
+       },
+       "canopyWhite": {
+        "finish": "paint",
+        "color": "#f0efea"
+       },
+       "vestibule": {
+        "finish": "glass",
+        "color": "#5f7179"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#c3c6c7"
+       },
+       "flagBlue": {
+        "finish": "paint",
+        "color": "#2756a8"
+       },
+       "flagWhite": {
+        "finish": "paint",
+        "color": "#f4f4f2"
+       }
+      },
+      "2025": {
+       "bay": {
+        "finish": "paint",
+        "color": "#d6d0c3"
+       },
+       "gableNE": {
+        "finish": "paint",
+        "color": "#d6d0c3"
+       },
+       "gableSW": {
+        "finish": "paint",
+        "color": "#d6d0c3"
+       },
+       "plinth": {
+        "finish": "stone",
+        "color": "#5e6366"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#8d9294"
+       },
+       "roofBox": {
+        "finish": "paint",
+        "color": "#d9d7ce"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3d474b"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f4f4f1"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#4c585c"
+       },
+       "stone": {
+        "finish": "concrete",
+        "color": "#a6a29a"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#dcdad2"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#6f7375"
+       },
+       "pole": {
+        "finish": "metal",
+        "color": "#c9cbcc"
+       },
+       "flagRed": {
+        "finish": "paint",
+        "color": "#c32630"
+       },
+       "metalCover": {
+        "finish": "metal",
+        "color": "#7e8486"
+       },
+       "granite": {
+        "finish": "stone",
+        "color": "#8b8a87"
+       },
+       "canopyWhite": {
+        "finish": "paint",
+        "color": "#f0efea"
+       },
+       "vestibule": {
+        "finish": "glass",
+        "color": "#5f7179"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#c3c6c7"
+       },
+       "flagBlue": {
+        "finish": "paint",
+        "color": "#2756a8"
+       },
+       "flagWhite": {
+        "finish": "paint",
+        "color": "#f4f4f2"
+       },
+       "metalCanopy": {
+        "finish": "metal",
+        "color": "#8a8f92"
+       },
+       "flagMoscow": {
+        "finish": "paint",
+        "color": "#b5262d"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        26.63,
+        28.27
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        29.53,
+        31.17
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        23.73,
+        25.37
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        32.43,
+        34.07
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        20.83,
+        22.47
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        38.83,
+        40.47
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.43,
+        16.07
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        41.73,
+        43.37
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.53,
+        13.17
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        44.63,
+        46.27
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.63,
+        10.27
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        47.53,
+        49.17
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.73,
+        7.37
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        50.43,
+        52.07
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.83,
+        4.47
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        16.7,
+        20.2
+       ],
+       "d": [
+        0,
+        0.25
+       ],
+       "y": [
+        0,
+        14.4
+       ],
+       "mat": "bay"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.65,
+        19.25
+       ],
+       "y": [
+        0.2,
+        2.45
+       ],
+       "d": 0.33,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        17.25,
+        19.65
+       ],
+       "d": [
+        0.25,
+        1.3
+       ],
+       "y": [
+        0,
+        0.15
+       ],
+       "mat": "stone",
+       "walk": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        16.85,
+        20.05
+       ],
+       "d": [
+        0.25,
+        1.6
+       ],
+       "y": [
+        2.7,
+        2.88
+       ],
+       "mat": "canopy",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        16.65,
+        20.25
+       ],
+       "d": [
+        0.25,
+        1.75
+       ],
+       "y": [
+        3.0,
+        3.12
+       ],
+       "mat": "metalCanopy",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 20.1,
+       "d": 1.6,
+       "top": 3.0,
+       "r": 0.06,
+       "mat": "post",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 17.0,
+       "d": 1.45,
+       "top": 2.7,
+       "r": 0.05,
+       "mat": "post",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 19.9,
+       "d": 1.45,
+       "top": 2.7,
+       "r": 0.05,
+       "mat": "post",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.7,
+        19.2
+       ],
+       "y": [
+        3.15,
+        5.05
+       ],
+       "d": 0.33,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.7,
+        19.2
+       ],
+       "y": [
+        6.45,
+        8.35
+       ],
+       "d": 0.33,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        17.7,
+        19.2
+       ],
+       "y": [
+        9.75,
+        11.65
+       ],
+       "d": 0.33,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        16.95,
+        19.95
+       ],
+       "d": [
+        -5.0,
+        -1.5
+       ],
+       "y": [
+        14.1,
+        16.4
+       ],
+       "mat": "roofBox"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        34.7,
+        38.2
+       ],
+       "d": [
+        0,
+        0.25
+       ],
+       "y": [
+        0,
+        14.4
+       ],
+       "mat": "bay"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        35.65,
+        37.25
+       ],
+       "y": [
+        0.2,
+        2.45
+       ],
+       "d": 0.33,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        35.25,
+        37.65
+       ],
+       "d": [
+        0.25,
+        1.3
+       ],
+       "y": [
+        0,
+        0.15
+       ],
+       "mat": "stone",
+       "walk": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        34.85,
+        38.05
+       ],
+       "d": [
+        0.25,
+        1.6
+       ],
+       "y": [
+        2.7,
+        2.88
+       ],
+       "mat": "canopy",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        34.65,
+        38.25
+       ],
+       "d": [
+        0.25,
+        1.75
+       ],
+       "y": [
+        3.0,
+        3.12
+       ],
+       "mat": "metalCanopy",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 38.1,
+       "d": 1.6,
+       "top": 3.0,
+       "r": 0.06,
+       "mat": "post",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 35.0,
+       "d": 1.45,
+       "top": 2.7,
+       "r": 0.05,
+       "mat": "post",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 37.9,
+       "d": 1.45,
+       "top": 2.7,
+       "r": 0.05,
+       "mat": "post",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        35.7,
+        37.2
+       ],
+       "y": [
+        3.15,
+        5.05
+       ],
+       "d": 0.33,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        35.7,
+        37.2
+       ],
+       "y": [
+        6.45,
+        8.35
+       ],
+       "d": 0.33,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        35.7,
+        37.2
+       ],
+       "y": [
+        9.75,
+        11.65
+       ],
+       "d": 0.33,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        34.95,
+        37.95
+       ],
+       "d": [
+        -5.0,
+        -1.5
+       ],
+       "y": [
+        14.1,
+        16.4
+       ],
+       "mat": "roofBox"
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        5.1,
+        6.7
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        8.4,
+        10.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.05,
+        3.55
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        11.85,
+        13.35
+       ],
+       "y": [
+        11.7,
+        13.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.35,
+        9.05
+       ],
+       "y": [
+        1.8,
+        3.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        7.0,
+        8.4
+       ],
+       "y": [
+        0.2,
+        2.45
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        6.3,
+        9.1
+       ],
+       "d": [
+        0,
+        1.4
+       ],
+       "y": [
+        2.7,
+        2.88
+       ],
+       "mat": "canopy",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        7.0,
+        8.4
+       ],
+       "y": [
+        0.2,
+        2.45
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        6.3,
+        9.1
+       ],
+       "d": [
+        0,
+        1.4
+       ],
+       "y": [
+        2.7,
+        2.88
+       ],
+       "mat": "canopy",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        6.0,
+        9.4
+       ],
+       "d": [
+        0,
+        1.45
+       ],
+       "y": [
+        2.85,
+        2.97
+       ],
+       "mat": "metalCanopy",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.5,
+        9.5
+       ],
+       "d": [
+        0,
+        1.5
+       ],
+       "y": [
+        0,
+        1.0
+       ],
+       "mat": "metalCover",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "beam",
+       "edge": 3,
+       "from": [
+        3.5,
+        1.5,
+        1.0
+       ],
+       "to": [
+        9.5,
+        1.5,
+        1.0
+       ],
+       "w": 0.08,
+       "h": 0.08,
+       "mat": "metalCover",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "beam",
+       "edge": 3,
+       "from": [
+        2.2,
+        0,
+        4.0
+       ],
+       "to": [
+        2.2,
+        1.9,
+        5.3
+       ],
+       "w": 0.05,
+       "h": 0.05,
+       "mat": "pole",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        2.18,
+        2.22
+       ],
+       "d": [
+        0.35,
+        1.7
+       ],
+       "y": [
+        4.3,
+        4.6
+       ],
+       "mat": "flagRed",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        2.18,
+        2.22
+       ],
+       "d": [
+        0.35,
+        1.7
+       ],
+       "y": [
+        4.6,
+        4.9
+       ],
+       "mat": "flagBlue",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        2.18,
+        2.22
+       ],
+       "d": [
+        0.35,
+        1.7
+       ],
+       "y": [
+        4.9,
+        5.2
+       ],
+       "mat": "flagWhite",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "beam",
+       "edge": 3,
+       "from": [
+        3.6,
+        0,
+        4.0
+       ],
+       "to": [
+        3.6,
+        1.9,
+        5.3
+       ],
+       "w": 0.05,
+       "h": 0.05,
+       "mat": "pole",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.58,
+        3.62
+       ],
+       "d": [
+        0.35,
+        1.7
+       ],
+       "y": [
+        4.3,
+        5.2
+       ],
+       "mat": "flagMoscow",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        37.7,
+        42.2
+       ],
+       "d": [
+        0,
+        3.2
+       ],
+       "y": [
+        0,
+        1.2
+       ],
+       "mat": "granite",
+       "walk": true,
+       "solid": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "stairs",
+       "edge": 2,
+       "axis": "d",
+       "run": [
+        5.3,
+        3.2
+       ],
+       "across": [
+        37.7,
+        42.2
+       ],
+       "top": 1.2,
+       "steps": 7,
+       "mat": "granite",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        36.95,
+        42.95
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        3.3,
+        3.5
+       ],
+       "mat": "canopyWhite",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 2,
+       "s": 37.35,
+       "d": 2.7,
+       "top": 3.3,
+       "r": 0.2,
+       "mat": "canopyWhite",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 2,
+       "s": 42.55,
+       "d": 2.7,
+       "top": 3.3,
+       "r": 0.2,
+       "mat": "canopyWhite",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        38.2,
+        41.7
+       ],
+       "d": [
+        0,
+        1.6
+       ],
+       "y": [
+        1.2,
+        3.3
+       ],
+       "mat": "vestibule",
+       "solid": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        38.95,
+        40.95
+       ],
+       "y": [
+        0.2,
+        2.5
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        37.95,
+        41.95
+       ],
+       "d": [
+        0,
+        1.8
+       ],
+       "y": [
+        2.8,
+        2.98
+       ],
+       "mat": "canopy",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         37.9,
+         5.5,
+         {
+          "ground": 0
+         }
+        ],
+        [
+         37.9,
+         3.2,
+         1.2
+        ],
+        [
+         37.9,
+         1.7,
+         1.2
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.9
+       ],
+       "post": 1.2,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         42.0,
+         5.5,
+         {
+          "ground": 0
+         }
+        ],
+        [
+         42.0,
+         3.2,
+         1.2
+        ],
+        [
+         42.0,
+         1.7,
+         1.2
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.9
+       ],
+       "post": 1.2,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 2,
+       "points": [
+        [
+         39.95,
+         5.5,
+         {
+          "ground": 0
+         }
+        ],
+        [
+         39.95,
+         3.2,
+         1.2
+        ],
+        [
+         39.95,
+         1.7,
+         1.2
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.9
+       ],
+       "post": 1.2,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        54.904
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        15.405
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        54.9
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        15.399
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "gable",
+       "edge": 0,
+       "s": [
+        0,
+        54.904
+       ],
+       "d": [
+        -15.4,
+        0
+       ],
+       "y": 14.4,
+       "rise": 1.8,
+       "overhang": 0.35,
+       "mat": "roof"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 3,
+       "outline": [
+        [
+         0,
+         14.4
+        ],
+        [
+         15.399,
+         14.4
+        ],
+        [
+         7.7,
+         16.2
+        ]
+       ],
+       "d": [
+        -0.3,
+        0
+       ],
+       "mat": "gableNE"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 1,
+       "outline": [
+        [
+         0,
+         14.4
+        ],
+        [
+         15.405,
+         14.4
+        ],
+        [
+         7.702,
+         16.2
+        ]
+       ],
+       "d": [
+        -0.3,
+        0
+       ],
+       "mat": "gableSW"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 22.01,
+       "d": -7.67,
+       "top": 20.7,
+       "r": 0.05,
+       "mat": "pole"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        22.08,
+        23.58
+       ],
+       "d": [
+        -7.69,
+        -7.65
+       ],
+       "y": [
+        19.6,
+        20.6
+       ],
+       "mat": "flagRed",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        22.08,
+        23.58
+       ],
+       "d": [
+        -7.69,
+        -7.65
+       ],
+       "y": [
+        19.6,
+        19.933
+       ],
+       "mat": "flagRed",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        22.08,
+        23.58
+       ],
+       "d": [
+        -7.69,
+        -7.65
+       ],
+       "y": [
+        19.933,
+        20.267
+       ],
+       "mat": "flagBlue",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        22.08,
+        23.58
+       ],
+       "d": [
+        -7.69,
+        -7.65
+       ],
+       "y": [
+        20.267,
+        20.6
+       ],
+       "mat": "flagWhite",
+       "eras": [
+        2005,
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-whitehouse-1975-2000",
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1986,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-whitehouse-1975-2000",
+      "whitehouse-panoramas-2010-2025"
+     ],
+     "note": "Render and white paint before the 2012–15 recladding (PastVu 1977–2000, panoramas 2010/2012).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "stucco",
+         "color": "#e4e2d9"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+       ],
+       "note": "Render and white paint before the 2012–15 recladding (PastVu 1977–2000, panoramas 2010/2012)."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#e4e2d9",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.9,
+        "plinthColor": "#6e6e68"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+       ]
+      },
+      "architecture": {
+       "value": {
+        "facadeColor": "#e4e2d9",
+        "bayWidth": 2.9
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+       ]
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 2010,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-whitehouse-1975-2000",
+      "whitehouse-panoramas-2010-2025"
+     ],
+     "note": "Render and white paint before the 2012–15 recladding (PastVu 1977–2000, panoramas 2010/2012).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "stucco",
+         "color": "#e8e7e0"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+       ],
+       "note": "Render and white paint before the 2012–15 recladding (PastVu 1977–2000, panoramas 2010/2012)."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#e8e7e0",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.9,
+        "plinthColor": "#5c6163"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+       ]
+      },
+      "architecture": {
+       "value": {
+        "facadeColor": "#e8e7e0",
+        "bayWidth": 2.9
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "reference-druzhba-arch": {
+   "id": "reference-druzhba-arch",
+   "osmId": 0,
+   "address": "Сквер Дружбы · арка",
+   "footprint": [
+    [
+     533.18,
+     522.48
+    ],
+    [
+     532.5,
+     522.34
+    ],
+    [
+     532.36,
+     523.03
+    ],
+    [
+     533.05,
+     523.17
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.3,
+    "confidence": "inferred",
+    "evidence": [
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Arch monument on Сквер Дружбы (2010–2025 panoramas, position triangulated ±3 m); probably «Дружба без границ» (unverified)."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Arch monument on Сквер Дружбы (2010–2025 panoramas, position triangulated ±3 m); probably «Дружба без границ» (unverified).",
+    "confidence": "unknown",
+    "evidence": [
+     "whitehouse-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "whitehouse-panoramas-2010-2025"
+     ],
+     "note": "Arch monument on Сквер Дружбы (2010–2025 panoramas, position triangulated ±3 m); probably «Дружба без границ» (unverified)."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#cfcfc8",
+     "roofColor": "#bdbdb6",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "whitehouse-panoramas-2010-2025"
+    ],
+    "note": "Arch monument on Сквер Дружбы (2010–2025 panoramas, position triangulated ±3 m); probably «Дружба без границ» (unverified)."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "druzhba-arch",
+     "note": "Arch monument on Сквер Дружбы (2010–2025 panoramas, position triangulated ±3 m); probably «Дружба без границ» (unverified).",
+     "palettes": {
+      "2025": {
+       "arch": {
+        "finish": "paint",
+        "color": "#f1f1ec"
+       },
+       "mosaic": {
+        "finish": "paint",
+        "color": "#2f63b0"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        -2.751,
+        0.0
+       ],
+       "to": [
+        0.35,
+        -2.271,
+        1.98
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        -2.271,
+        1.98
+       ],
+       "to": [
+        0.35,
+        -1.791,
+        3.52
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        -1.791,
+        3.52
+       ],
+       "to": [
+        0.35,
+        -1.311,
+        4.62
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        -1.311,
+        4.62
+       ],
+       "to": [
+        0.35,
+        -0.831,
+        5.28
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        -0.831,
+        5.28
+       ],
+       "to": [
+        0.35,
+        -0.351,
+        5.5
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        -0.351,
+        5.5
+       ],
+       "to": [
+        0.35,
+        0.129,
+        5.28
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        0.129,
+        5.28
+       ],
+       "to": [
+        0.35,
+        0.609,
+        4.62
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        0.609,
+        4.62
+       ],
+       "to": [
+        0.35,
+        1.089,
+        3.52
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        1.089,
+        3.52
+       ],
+       "to": [
+        0.35,
+        1.569,
+        1.98
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        0.35,
+        1.569,
+        1.98
+       ],
+       "to": [
+        0.35,
+        2.049,
+        0.0
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "arch"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0.29,
+        0.41
+       ],
+       "d": [
+        -1.851,
+        1.149
+       ],
+       "y": [
+        2.6,
+        4.1
+       ],
+       "mat": "mosaic"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0.15,
+        0.55
+       ],
+       "d": [
+        -0.551,
+        -0.151
+       ],
+       "y": [
+        5.45,
+        5.85
+       ],
+       "mat": "arch"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "whitehouse-panoramas-2010-2025"
+    ]
+   }
+  }
+ },
+ "spaces": [
+  {
+   "id": "druzhba-square-pavers",
+   "name": "Сквер Дружбы · мощение",
+   "style": "grey-pavers",
+   "lift": 0.04,
+   "from": 2005,
+   "to": 2025,
+   "points": [
+    [
+     556.8,
+     525.5
+    ],
+    [
+     556.3,
+     528.68
+    ],
+    [
+     554.83,
+     531.55
+    ],
+    [
+     552.55,
+     533.83
+    ],
+    [
+     549.68,
+     535.3
+    ],
+    [
+     546.5,
+     535.8
+    ],
+    [
+     543.32,
+     535.3
+    ],
+    [
+     540.45,
+     533.83
+    ],
+    [
+     538.17,
+     531.55
+    ],
+    [
+     536.7,
+     528.68
+    ],
+    [
+     536.2,
+     525.5
+    ],
+    [
+     536.7,
+     522.32
+    ],
+    [
+     538.17,
+     519.45
+    ],
+    [
+     540.45,
+     517.17
+    ],
+    [
+     543.32,
+     515.7
+    ],
+    [
+     546.5,
+     515.2
+    ],
+    [
+     549.68,
+     515.7
+    ],
+    [
+     552.55,
+     517.17
+    ],
+    [
+     554.83,
+     519.45
+    ],
+    [
+     556.3,
+     522.32
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Paver plaza inside the ring path (2010–2025 panoramas); 1985 was lawn with slab paths."
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "druzhba-flowerbed",
+   "kind": "planter",
+   "points": [
+    [
+     550.5,
+     525.5
+    ],
+    [
+     550.1,
+     527.24
+    ],
+    [
+     548.99,
+     528.63
+    ],
+    [
+     547.39,
+     529.4
+    ],
+    [
+     545.61,
+     529.4
+    ],
+    [
+     544.01,
+     528.63
+    ],
+    [
+     542.9,
+     527.24
+    ],
+    [
+     542.5,
+     525.5
+    ],
+    [
+     542.9,
+     523.76
+    ],
+    [
+     544.01,
+     522.37
+    ],
+    [
+     545.61,
+     521.6
+    ],
+    [
+     547.39,
+     521.6
+    ],
+    [
+     548.99,
+     522.37
+    ],
+    [
+     550.1,
+     523.76
+    ]
+   ],
+   "position": [
+    550.5,
+    525.5
+   ],
+   "height": 0.45,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Round flower bed about 8 m across in the centre of the square (2010–2025 panoramas)."
+  }
+ ],
+ "objects": [
+  {
+   "id": "druzhba-bench-0",
+   "kind": "bench",
+   "position": [
+    557.67,
+    531.95
+   ],
+   "yaw": 1.047,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Benches with timber seats on concrete blocks round the ring (2015–2025 panoramas)."
+  },
+  {
+   "id": "druzhba-bench-1",
+   "kind": "bench",
+   "position": [
+    546.5,
+    538.4
+   ],
+   "yaw": 0.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Benches with timber seats on concrete blocks round the ring (2015–2025 panoramas)."
+  },
+  {
+   "id": "druzhba-bench-2",
+   "kind": "bench",
+   "position": [
+    535.33,
+    531.95
+   ],
+   "yaw": -1.047,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Benches with timber seats on concrete blocks round the ring (2015–2025 panoramas)."
+  },
+  {
+   "id": "druzhba-bench-3",
+   "kind": "bench",
+   "position": [
+    535.33,
+    519.05
+   ],
+   "yaw": -2.094,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Benches with timber seats on concrete blocks round the ring (2015–2025 panoramas)."
+  },
+  {
+   "id": "druzhba-bench-4",
+   "kind": "bench",
+   "position": [
+    546.5,
+    512.6
+   ],
+   "yaw": -3.142,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Benches with timber seats on concrete blocks round the ring (2015–2025 panoramas)."
+  },
+  {
+   "id": "druzhba-bench-5",
+   "kind": "bench",
+   "position": [
+    557.67,
+    519.05
+   ],
+   "yaw": -4.189,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Benches with timber seats on concrete blocks round the ring (2015–2025 panoramas)."
+  }
+ ],
+ "hedges": [
+  {
+   "id": "whitehouse-hedge-0",
+   "points": [
+    [
+     579.8,
+     510.1
+    ],
+    [
+     570.5,
+     498.9
+    ]
+   ],
+   "kind": "hedge",
+   "width": 1.0,
+   "height": 1.3,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Clipped hedge about 2 m off the NW facade, broken at the stair bays (1995–2000 photo, 2010/2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-hedge-1",
+   "points": [
+    [
+     567.0,
+     494.7
+    ],
+    [
+     560.0,
+     486.2
+    ]
+   ],
+   "kind": "hedge",
+   "width": 1.0,
+   "height": 1.3,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Clipped hedge about 2 m off the NW facade, broken at the stair bays (1995–2000 photo, 2010/2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-hedge-2",
+   "points": [
+    [
+     556.5,
+     481.9
+    ],
+    [
+     547.3,
+     470.8
+    ]
+   ],
+   "kind": "hedge",
+   "width": 1.0,
+   "height": 1.3,
+   "from": 2005,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Clipped hedge about 2 m off the NW facade, broken at the stair bays (1995–2000 photo, 2010/2025 panoramas)."
+  }
+ ],
+ "trees": [
+  {
+   "id": "whitehouse-thuja-young-0",
+   "position": [
+    563.29,
+    458.36
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-0",
+   "position": [
+    563.29,
+    458.36
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-0",
+   "position": [
+    563.29,
+    458.36
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-1",
+   "position": [
+    565.73,
+    461.32
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-1",
+   "position": [
+    565.73,
+    461.32
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-1",
+   "position": [
+    565.73,
+    461.32
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-2",
+   "position": [
+    568.18,
+    464.29
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-2",
+   "position": [
+    568.18,
+    464.29
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-2",
+   "position": [
+    568.18,
+    464.29
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-3",
+   "position": [
+    570.62,
+    467.25
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-3",
+   "position": [
+    570.62,
+    467.25
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-3",
+   "position": [
+    570.62,
+    467.25
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-4",
+   "position": [
+    573.06,
+    470.21
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-4",
+   "position": [
+    573.06,
+    470.21
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-4",
+   "position": [
+    573.06,
+    470.21
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-5",
+   "position": [
+    575.51,
+    473.17
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-5",
+   "position": [
+    575.51,
+    473.17
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-5",
+   "position": [
+    575.51,
+    473.17
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-6",
+   "position": [
+    577.95,
+    476.14
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-6",
+   "position": [
+    577.95,
+    476.14
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-6",
+   "position": [
+    577.95,
+    476.14
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-7",
+   "position": [
+    580.39,
+    479.1
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-7",
+   "position": [
+    580.39,
+    479.1
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-7",
+   "position": [
+    580.39,
+    479.1
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-8",
+   "position": [
+    582.84,
+    482.06
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-8",
+   "position": [
+    582.84,
+    482.06
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-8",
+   "position": [
+    582.84,
+    482.06
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-9",
+   "position": [
+    590.16,
+    490.95
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-9",
+   "position": [
+    590.16,
+    490.95
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-9",
+   "position": [
+    590.16,
+    490.95
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-10",
+   "position": [
+    592.61,
+    493.91
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-10",
+   "position": [
+    592.61,
+    493.91
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-10",
+   "position": [
+    592.61,
+    493.91
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-thuja-young-11",
+   "position": [
+    595.05,
+    496.88
+   ],
+   "height": 2.5,
+   "species": "spruce",
+   "crownRadius": 0.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Young columnar conifers along the SE facade (1975–85 photo)."
+  },
+  {
+   "id": "whitehouse-thuja-11",
+   "position": [
+    595.05,
+    496.88
+   ],
+   "height": 6.5,
+   "species": "spruce",
+   "crownRadius": 0.9,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000"
+   ],
+   "note": "Columnar thujas about 6–7 m by the entrance (1998 photos)."
+  },
+  {
+   "id": "whitehouse-thuja-tall-11",
+   "position": [
+    595.05,
+    496.88
+   ],
+   "height": 12.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Thuja row 10–13 m hiding the SE facade (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-spruce-0",
+   "position": [
+    533.0,
+    449.0
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Spruces SW of the building (inferred from the 2025 size)."
+  },
+  {
+   "id": "whitehouse-spruce-tall-0",
+   "position": [
+    533.0,
+    449.0
+   ],
+   "height": 20.0,
+   "species": "spruce",
+   "crownRadius": 3.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Mature Norway spruces SW of the building (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-spruce-1",
+   "position": [
+    539.0,
+    446.0
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Spruces SW of the building (inferred from the 2025 size)."
+  },
+  {
+   "id": "whitehouse-spruce-tall-1",
+   "position": [
+    539.0,
+    446.0
+   ],
+   "height": 20.0,
+   "species": "spruce",
+   "crownRadius": 3.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Mature Norway spruces SW of the building (2025 panoramas)."
+  },
+  {
+   "id": "whitehouse-spruce-2",
+   "position": [
+    545.0,
+    441.0
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Spruces SW of the building (inferred from the 2025 size)."
+  },
+  {
+   "id": "whitehouse-spruce-tall-2",
+   "position": [
+    545.0,
+    441.0
+   ],
+   "height": 20.0,
+   "species": "spruce",
+   "crownRadius": 3.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Mature Norway spruces SW of the building (2025 panoramas)."
+  }
+ ],
+ "parkingAreas": [
+  {
+   "id": "whitehouse-parking",
+   "name": "Парковка у администрации",
+   "style": "asphalt",
+   "from": 2005,
+   "to": 2025,
+   "lift": 0.035,
+   "points": [
+    [
+     571.93,
+     513.97
+    ],
+    [
+     546.48,
+     483.11
+    ],
+    [
+     542.62,
+     486.29
+    ],
+    [
+     568.07,
+     517.15
+    ]
+   ],
+   "kerbs": [],
+   "rows": [
+    {
+     "start": [
+      571.14,
+      513.33
+     ],
+     "end": [
+      546.96,
+      484.01
+     ],
+     "inset": 0,
+     "count": 15
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-whitehouse-1975-2000",
+    "whitehouse-panoramas-2010-2025"
+   ],
+   "note": "Angled bays along the NW kerb of the service road (1998 photos, 2010–2025 panoramas, aerial)."
+  }
+ ]
+}

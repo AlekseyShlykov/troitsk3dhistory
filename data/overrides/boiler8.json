@@ -1,0 +1,2602 @@
+{
+ "note": "City boiler plant at Лесная 8а by era (scripts/generators/boiler8.py).",
+ "buildings": {
+  "osm-way-520614845": {
+   "name": "Котельная · главный корпус",
+   "address": "Лесная улица, 8а · котельная",
+   "kind": "industrial",
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Tall industrial storeys; about 9.5 m, NW block about 12.8 m."
+   },
+   "height": {
+    "value": 9.5,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      4.6,
+      4.6
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Main boiler house of the plant (ДКВР and ПТВМ boilers); red brick below, white upper blocks, ribbon windows; present 1985–2025 (1988–89 and 1998–2000 photos)."
+   },
+   "presence": {
+    "value": "Main boiler house of the plant (ДКВР and ПТВМ boilers); red brick below, white upper blocks, ribbon windows; present 1985–2025 (1988–89 and 1998–2000 photos).",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Main boiler house of the plant (ДКВР and ПТВМ boilers); red brick below, white upper blocks, ribbon windows; present 1985–2025 (1988–89 and 1998–2000 photos)."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Main boiler house of the plant (ДКВР and ПТВМ boilers); red brick below, white upper blocks, ribbon windows; present 1985–2025 (1988–89 and 1998–2000 photos)."
+    }
+   ],
+   "completed": {
+    "value": 1967,
+    "confidence": "inferred",
+    "evidence": [
+     "troitskteploenergo-programme-2010"
+    ],
+    "note": "Boiler plant commissioned 1967 (30th anniversary 16.10.1997, PastVu 1647938); later extensions to 1985."
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#e4e2da",
+     "bayWidth": 6.0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "paint",
+      "color": "#e4e2da",
+      "brickBase": 4.6,
+      "baseColor": "#9a4a36"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Main boiler house of the plant (ДКВР and ПТВМ boilers); red brick below, white upper blocks, ribbon windows; present 1985–2025 (1988–89 and 1998–2000 photos)."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Ribbon windows authored in the era model."
+   },
+   "civic": null,
+   "eraModel": {
+    "value": {
+     "basis": "boiler-house-1967-2025",
+     "note": "Red-brick boiler house with white upper blocks, ribbon windows and yellow gas pipes (1998–2021 views).",
+     "palettes": {
+      "2025": {
+       "white": {
+        "finish": "paint",
+        "color": "#e4e2da"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#8f9294"
+       },
+       "brick": {
+        "finish": "brick",
+        "color": "#9a4a36"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#4a5557"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#9b3a30"
+       },
+       "gasPipe": {
+        "finish": "paint",
+        "color": "#e3c02a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        25.563
+       ],
+       "d": [
+        -14.0,
+        0
+       ],
+       "y": [
+        9.5,
+        12.8
+       ],
+       "mat": "white",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -0.1,
+        25.663
+       ],
+       "d": [
+        -14.1,
+        0.1
+       ],
+       "y": [
+        12.8,
+        13.0
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        18.5,
+        23.5
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        0,
+        13.6
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.5,
+        16.5
+       ],
+       "y": [
+        7.0,
+        11.5
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 8
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        4,
+        13.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        16,
+        25.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        28,
+        37.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        40,
+        49.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        52,
+        61.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "beam",
+       "edge": 1,
+       "from": [
+        1.0,
+        0.35,
+        6.0
+       ],
+       "to": [
+        63.11571536682722,
+        0.35,
+        6.0
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "gasPipe",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        4,
+        13.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        16,
+        25.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        28,
+        37.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        40,
+        49.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        52,
+        61.0
+       ],
+       "y": [
+        5.4,
+        7.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6
+      },
+      {
+       "kind": "beam",
+       "edge": 3,
+       "from": [
+        1.0,
+        0.35,
+        6.0
+       ],
+       "to": [
+        63.350300838457585,
+        0.35,
+        6.0
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "gasPipe",
+       "eras": [
+        2005,
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   }
+  },
+  "osm-way-520614846": {
+   "name": "Котельная · корпус у ворот",
+   "address": "Лесная улица, 8а · котельная",
+   "kind": "industrial",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986."
+   },
+   "height": {
+    "value": 6.5,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      6.2
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986."
+   },
+   "presence": {
+    "value": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986."
+    }
+   ],
+   "architecture": {
+    "value": {
+     "facadeColor": "#e7e5de",
+     "bayWidth": 6.0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 1985,
+      "edges": [
+       0
+      ],
+      "finish": "brick",
+      "color": "#a2513b"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "finish": "paint",
+      "color": "#e7e5de"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Windows authored in the era model."
+   },
+   "pitchedRoof": {
+    "value": {
+     "from": 1985,
+     "rise": 1.2,
+     "overhang": 0.4,
+     "color": "#8a8a86",
+     "corners": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Low-pitch grey corrugated roof; the blue roof belongs to Лесная 4А."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "boiler-gate-hall",
+     "note": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986.",
+     "palettes": {
+      "2025": {
+       "glass": {
+        "finish": "glass",
+        "color": "#4a5557"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#efefea"
+       },
+       "gasPipe": {
+        "finish": "paint",
+        "color": "#e3c02a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        4,
+        8.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12,
+        16.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        20,
+        24.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        28,
+        32.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        36,
+        40.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        44,
+        48.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        52,
+        56.0
+       ],
+       "y": [
+        2.2,
+        5.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "beam",
+       "edge": 1,
+       "from": [
+        1.0,
+        0.35,
+        6.0
+       ],
+       "to": [
+        62.0,
+        0.35,
+        6.0
+       ],
+       "w": 0.22,
+       "h": 0.22,
+       "mat": "gasPipe",
+       "eras": [
+        2005,
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   }
+  },
+  "osm-way-520614847": {
+   "name": "Котельная · цех",
+   "address": "Лесная улица, 8а · котельная",
+   "kind": "industrial",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block."
+   },
+   "height": {
+    "value": 9.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      8.4
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0.3,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block."
+   },
+   "presence": {
+    "value": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block."
+    }
+   ],
+   "architecture": {
+    "value": {
+     "facadeColor": "#e6e4dc",
+     "bayWidth": 6.0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "paint",
+      "color": "#e6e4dc"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Ribbon windows authored in the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "boiler-hall",
+     "note": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block.",
+     "palettes": {
+      "2025": {
+       "glass": {
+        "finish": "glass",
+        "color": "#4a5557"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#9b3a30"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        3,
+        10.0
+       ],
+       "y": [
+        5.0,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12,
+        19.0
+       ],
+       "y": [
+        5.0,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        21,
+        28.0
+       ],
+       "y": [
+        5.0,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        3,
+        10.0
+       ],
+       "y": [
+        5.0,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        12,
+        19.0
+       ],
+       "y": [
+        5.0,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        21,
+        28.0
+       ],
+       "y": [
+        5.0,
+        7.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   }
+  },
+  "reference-boiler-west-block": {
+   "id": "reference-boiler-west-block",
+   "osmId": 0,
+   "address": "Лесная, 8а · пристройка котельной",
+   "footprint": [
+    [
+     495.0,
+     946.0
+    ],
+    [
+     504.0,
+     958.5
+    ],
+    [
+     513.5,
+     951.0
+    ],
+    [
+     505.0,
+     938.0
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 10.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Dark-roof block on the west corner of the boiler house (2025 aerials); earlier eras unknown."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Dark-roof block on the west corner of the boiler house (2025 aerials); earlier eras unknown.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2025
+   ],
+   "presencePeriods": [],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a4a36",
+     "roofColor": "#3e3f3d",
+     "roofHeight": 0.2
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Dark-roof block on the west corner of the boiler house (2025 aerials); earlier eras unknown."
+   }
+  },
+  "reference-boiler-pump-house": {
+   "id": "reference-boiler-pump-house",
+   "osmId": 0,
+   "address": "Лесная, 8а · мазутная насосная",
+   "footprint": [
+    [
+     488.0,
+     831.0
+    ],
+    [
+     501.0,
+     831.0
+    ],
+    [
+     501.0,
+     844.0
+    ],
+    [
+     488.0,
+     844.0
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Small red-brick fuel-oil pump house by the tanks (1998 photo; position from the aerial). 1985 is carried back with the fuel-oil tanks of the 1976–85 stage; no 1985 photo of it."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Small red-brick fuel-oil pump house by the tanks (1998 photo; position from the aerial). 1985 is carried back with the fuel-oil tanks of the 1976–85 stage; no 1985 photo of it.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Small red-brick fuel-oil pump house by the tanks (1998 photo; position from the aerial). 1985 is carried back with the fuel-oil tanks of the 1976–85 stage; no 1985 photo of it."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Small red-brick fuel-oil pump house by the tanks (1998 photo; position from the aerial). 1985 is carried back with the fuel-oil tanks of the 1976–85 stage; no 1985 photo of it."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a4a36",
+     "roofColor": "#55524d",
+     "roofHeight": 0.2
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Small red-brick fuel-oil pump house by the tanks (1998 photo; position from the aerial). 1985 is carried back with the fuel-oil tanks of the 1976–85 stage; no 1985 photo of it."
+   }
+  },
+  "reference-boiler-gatehouse": {
+   "id": "reference-boiler-gatehouse",
+   "osmId": 0,
+   "address": "Лесная, 8а · проходная у западных ворот",
+   "footprint": [
+    [
+     440.0,
+     889.0
+    ],
+    [
+     447.0,
+     889.0
+    ],
+    [
+     447.0,
+     896.0
+    ],
+    [
+     440.0,
+     896.0
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 2.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Small gatehouse with a red roof at the west gate (aerial)."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Small gatehouse with a red roof at the west gate (aerial).",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2025
+   ],
+   "presencePeriods": [],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#d9d4c6",
+     "roofColor": "#9c3b2e",
+     "roofHeight": 0.2
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Small gatehouse with a red roof at the west gate (aerial)."
+   }
+  },
+  "reference-boiler-shed-row": {
+   "id": "reference-boiler-shed-row",
+   "osmId": 0,
+   "address": "Лесная, 8а · сараи у забора",
+   "footprint": [
+    [
+     533.0,
+     837.0
+    ],
+    [
+     542.0,
+     837.0
+    ],
+    [
+     542.0,
+     858.0
+    ],
+    [
+     533.0,
+     858.0
+    ]
+   ],
+   "kind": "garage",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 2.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Long narrow shed row on the SE fence (aerial)."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Long narrow shed row on the SE fence (aerial).",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2025
+   ],
+   "presencePeriods": [],
+   "lowRise": {
+    "value": {
+     "kind": "garage",
+     "wallColor": "#6d6f6c",
+     "roofColor": "#4a4b49",
+     "roofHeight": 0.2
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Long narrow shed row on the SE fence (aerial)."
+   }
+  },
+  "reference-boiler-stacks": {
+   "id": "reference-boiler-stacks",
+   "osmId": 0,
+   "address": "Лесная улица, 8а · дымовые трубы котельной",
+   "footprint": [
+    [
+     522.6,
+     918.6
+    ],
+    [
+     533.4,
+     918.6
+    ],
+    [
+     533.4,
+     929.4
+    ],
+    [
+     522.6,
+     929.4
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.6,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Main chimney of the city boiler plant (OSM way 40478059): about 108 m (panorama angle measurements, ±6 m), base about 7.5 m, top about 5 m, five platforms; unpainted until about 1988, red/white bands later (7 bands from the 2010 panoramas; 2005 follows the owner rule 2010 → 2005). Second brick stack about 50 m at (545, 917). Height undocumented."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Main chimney of the city boiler plant (OSM way 40478059): about 108 m (panorama angle measurements, ±6 m), base about 7.5 m, top about 5 m, five platforms; unpainted until about 1988, red/white bands later (7 bands from the 2010 panoramas; 2005 follows the owner rule 2010 → 2005). Second brick stack about 50 m at (545, 917). Height undocumented.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Main chimney of the city boiler plant (OSM way 40478059): about 108 m (panorama angle measurements, ±6 m), base about 7.5 m, top about 5 m, five platforms; unpainted until about 1988, red/white bands later (7 bands from the 2010 panoramas; 2005 follows the owner rule 2010 → 2005). Second brick stack about 50 m at (545, 917). Height undocumented."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-boiler-1977-2000",
+      "boiler-panoramas-2010-2025"
+     ],
+     "note": "Main chimney of the city boiler plant (OSM way 40478059): about 108 m (panorama angle measurements, ±6 m), base about 7.5 m, top about 5 m, five platforms; unpainted until about 1988, red/white bands later (7 bands from the 2010 panoramas; 2005 follows the owner rule 2010 → 2005). Second brick stack about 50 m at (545, 917). Height undocumented."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9d9a92",
+     "roofColor": "#8f8c85",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ],
+    "note": "Main chimney of the city boiler plant (OSM way 40478059): about 108 m (panorama angle measurements, ±6 m), base about 7.5 m, top about 5 m, five platforms; unpainted until about 1988, red/white bands later (7 bands from the 2010 panoramas; 2005 follows the owner rule 2010 → 2005). Second brick stack about 50 m at (545, 917). Height undocumented."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "boiler-plant-stacks-1967-2025",
+     "note": "Main stack about 108 m (unpainted 1985, 7 red/white bands 2005–2025), 50 m brick stack, tanks, basins and pipe racks.",
+     "palettes": {
+      "1985": {
+       "shaft85": {
+        "finish": "concrete",
+        "color": "#8a7f78"
+       },
+       "brick2": {
+        "finish": "brick",
+        "color": "#8c4a38"
+       },
+       "grating": {
+        "finish": "grating",
+        "color": "#5f6466"
+       },
+       "railing": {
+        "finish": "metal",
+        "color": "#4f5456"
+       },
+       "silver": {
+        "finish": "metal",
+        "color": "#c8ccd0"
+       },
+       "oilWall": {
+        "finish": "metal",
+        "color": "#b9b8b2"
+       },
+       "oilRoof": {
+        "finish": "metal",
+        "color": "#8d8e8a"
+       },
+       "concrete": {
+        "finish": "concrete",
+        "color": "#9d9a92"
+       },
+       "pipe": {
+        "finish": "metal",
+        "color": "#b8bcbf"
+       },
+       "steel": {
+        "finish": "metal",
+        "color": "#5b6063"
+       }
+      },
+      "2005": {
+       "shaft85": {
+        "finish": "concrete",
+        "color": "#8a7f78"
+       },
+       "brick2": {
+        "finish": "brick",
+        "color": "#8c4a38"
+       },
+       "grating": {
+        "finish": "grating",
+        "color": "#5f6466"
+       },
+       "railing": {
+        "finish": "metal",
+        "color": "#4f5456"
+       },
+       "silver": {
+        "finish": "metal",
+        "color": "#c8ccd0"
+       },
+       "oilWall": {
+        "finish": "metal",
+        "color": "#b9b8b2"
+       },
+       "oilRoof": {
+        "finish": "metal",
+        "color": "#8d8e8a"
+       },
+       "concrete": {
+        "finish": "concrete",
+        "color": "#9d9a92"
+       },
+       "pipe": {
+        "finish": "metal",
+        "color": "#b8bcbf"
+       },
+       "steel": {
+        "finish": "metal",
+        "color": "#5b6063"
+       },
+       "red": {
+        "finish": "paint",
+        "color": "#c8202c"
+       },
+       "white": {
+        "finish": "paint",
+        "color": "#f0f0ea"
+       }
+      },
+      "2025": {
+       "shaft85": {
+        "finish": "concrete",
+        "color": "#8a7f78"
+       },
+       "brick2": {
+        "finish": "brick",
+        "color": "#8c4a38"
+       },
+       "grating": {
+        "finish": "grating",
+        "color": "#5f6466"
+       },
+       "railing": {
+        "finish": "metal",
+        "color": "#4f5456"
+       },
+       "silver": {
+        "finish": "metal",
+        "color": "#c8ccd0"
+       },
+       "oilWall": {
+        "finish": "metal",
+        "color": "#b9b8b2"
+       },
+       "oilRoof": {
+        "finish": "metal",
+        "color": "#7a4a36"
+       },
+       "concrete": {
+        "finish": "concrete",
+        "color": "#9d9a92"
+       },
+       "pipe": {
+        "finish": "metal",
+        "color": "#b8bcbf"
+       },
+       "steel": {
+        "finish": "metal",
+        "color": "#5b6063"
+       },
+       "red": {
+        "finish": "paint",
+        "color": "#c0603e"
+       },
+       "white": {
+        "finish": "paint",
+        "color": "#d9d5cc"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        0,
+        108.0
+       ],
+       "r": [
+        3.75,
+        2.5
+       ],
+       "mat": "shaft85",
+       "eras": [
+        1985
+       ],
+       "cap": "open",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        92.57,
+        108.0
+       ],
+       "r": [
+        2.679,
+        2.5
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "cap": "open",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        77.14,
+        92.57
+       ],
+       "r": [
+        2.857,
+        2.679
+       ],
+       "mat": "white",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        61.71,
+        77.14
+       ],
+       "r": [
+        3.036,
+        2.857
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        46.29,
+        61.71
+       ],
+       "r": [
+        3.214,
+        3.036
+       ],
+       "mat": "white",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        30.86,
+        46.29
+       ],
+       "r": [
+        3.393,
+        3.214
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        15.43,
+        30.86
+       ],
+       "r": [
+        3.571,
+        3.393
+       ],
+       "mat": "white",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        0.0,
+        15.43
+       ],
+       "r": [
+        3.75,
+        3.571
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        40,
+        40.25
+       ],
+       "r": [
+        4.487,
+        4.487
+       ],
+       "mat": "grating",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        41.0,
+        41.1
+       ],
+       "r": [
+        4.487,
+        4.487
+       ],
+       "mat": "railing",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        56,
+        56.25
+       ],
+       "r": [
+        4.302,
+        4.302
+       ],
+       "mat": "grating",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        57.0,
+        57.1
+       ],
+       "r": [
+        4.302,
+        4.302
+       ],
+       "mat": "railing",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        71,
+        71.25
+       ],
+       "r": [
+        4.128,
+        4.128
+       ],
+       "mat": "grating",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        72.0,
+        72.1
+       ],
+       "r": [
+        4.128,
+        4.128
+       ],
+       "mat": "railing",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        86,
+        86.25
+       ],
+       "r": [
+        3.955,
+        3.955
+       ],
+       "mat": "grating",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        87.0,
+        87.1
+       ],
+       "r": [
+        3.955,
+        3.955
+       ],
+       "mat": "railing",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        102,
+        102.25
+       ],
+       "r": [
+        3.769,
+        3.769
+       ],
+       "mat": "grating",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 5.4,
+       "d": -5.4,
+       "y": [
+        103.0,
+        103.1
+       ],
+       "r": [
+        3.769,
+        3.769
+       ],
+       "mat": "railing",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 8.71,
+       "d": -4.37,
+       "y": [
+        102.25,
+        107.5
+       ],
+       "r": [
+        0.09,
+        0.07
+       ],
+       "mat": "railing",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 2.84,
+       "d": -3.06,
+       "y": [
+        102.25,
+        107.5
+       ],
+       "r": [
+        0.09,
+        0.07
+       ],
+       "mat": "railing",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 4.33,
+       "d": -8.7,
+       "y": [
+        102.25,
+        107.5
+       ],
+       "r": [
+        0.09,
+        0.07
+       ],
+       "mat": "railing",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 22.4,
+       "d": 1.6,
+       "y": [
+        0,
+        50.0
+       ],
+       "r": [
+        1.8,
+        1.45
+       ],
+       "mat": "brick2",
+       "eras": [
+        1985
+       ],
+       "cap": "open",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 22.4,
+       "d": 1.6,
+       "y": [
+        40.0,
+        50.0
+       ],
+       "r": [
+        1.52,
+        1.45
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "cap": "open",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 22.4,
+       "d": 1.6,
+       "y": [
+        30.0,
+        40.0
+       ],
+       "r": [
+        1.59,
+        1.52
+       ],
+       "mat": "white",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 22.4,
+       "d": 1.6,
+       "y": [
+        20.0,
+        30.0
+       ],
+       "r": [
+        1.66,
+        1.59
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 22.4,
+       "d": 1.6,
+       "y": [
+        10.0,
+        20.0
+       ],
+       "r": [
+        1.73,
+        1.66
+       ],
+       "mat": "white",
+       "eras": [
+        2005,
+        2025
+       ],
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 22.4,
+       "d": 1.6,
+       "y": [
+        0.0,
+        10.0
+       ],
+       "r": [
+        1.8,
+        1.73
+       ],
+       "mat": "red",
+       "eras": [
+        2005,
+        2025
+       ],
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -16.6,
+       "d": -3.4,
+       "y": [
+        0,
+        10.0
+       ],
+       "r": [
+        5.0,
+        5.0
+       ],
+       "mat": "silver",
+       "cap": "flat",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -16.6,
+       "d": -3.4,
+       "y": [
+        10.0,
+        10.8
+       ],
+       "r": [
+        5.0,
+        3.0
+       ],
+       "mat": "silver",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -25.6,
+       "d": 9.6,
+       "y": [
+        0,
+        10.0
+       ],
+       "r": [
+        5.0,
+        5.0
+       ],
+       "mat": "silver",
+       "cap": "flat",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -25.6,
+       "d": 9.6,
+       "y": [
+        10.0,
+        10.8
+       ],
+       "r": [
+        5.0,
+        3.0
+       ],
+       "mat": "silver",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -77.6,
+       "d": 73.6,
+       "y": [
+        0,
+        11.5
+       ],
+       "r": [
+        6.9,
+        6.9
+       ],
+       "mat": "oilWall",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -77.6,
+       "d": 73.6,
+       "y": [
+        11.5,
+        12.3
+       ],
+       "r": [
+        6.9,
+        1.0
+       ],
+       "mat": "oilRoof",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -61.6,
+       "d": 85.6,
+       "y": [
+        0,
+        11.5
+       ],
+       "r": [
+        6.9,
+        6.9
+       ],
+       "mat": "oilWall",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -61.6,
+       "d": 85.6,
+       "y": [
+        11.5,
+        12.3
+       ],
+       "r": [
+        6.9,
+        1.0
+       ],
+       "mat": "oilRoof",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -46.6,
+       "d": 97.6,
+       "y": [
+        0,
+        11.5
+       ],
+       "r": [
+        6.9,
+        6.9
+       ],
+       "mat": "oilWall",
+       "solid": true,
+       "segments": 28
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -46.6,
+       "d": 97.6,
+       "y": [
+        11.5,
+        12.3
+       ],
+       "r": [
+        6.9,
+        1.0
+       ],
+       "mat": "oilRoof",
+       "cap": "flat",
+       "segments": 28
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -34.1,
+        -25.1
+       ],
+       "d": [
+        -16.9,
+        -6.9
+       ],
+       "y": [
+        0,
+        1.3
+       ],
+       "mat": "concrete",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -42.1,
+        -34.1
+       ],
+       "d": [
+        -10.9,
+        -2.9
+       ],
+       "y": [
+        0,
+        1.3
+       ],
+       "mat": "concrete",
+       "solid": true
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        -20.95,
+        90.6,
+        3.5
+       ],
+       "to": [
+        14.05,
+        38.6,
+        3.5
+       ],
+       "w": 0.45,
+       "h": 0.45,
+       "mat": "pipe"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        -20.25,
+        90.6,
+        3.5
+       ],
+       "to": [
+        14.75,
+        38.6,
+        3.5
+       ],
+       "w": 0.45,
+       "h": 0.45,
+       "mat": "pipe"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": -20.6,
+       "d": 90.6,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": -15.6,
+       "d": 83.171,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": -10.6,
+       "d": 75.743,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": -5.6,
+       "d": 68.314,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": -0.6,
+       "d": 60.886,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 4.4,
+       "d": 53.457,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 9.4,
+       "d": 46.029,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 14.4,
+       "d": 38.6,
+       "top": 3.25,
+       "r": 0.12,
+       "mat": "steel"
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        52.05,
+        23.6,
+        4.5
+       ],
+       "to": [
+        67.05,
+        25.6,
+        4.5
+       ],
+       "w": 0.45,
+       "h": 0.45,
+       "mat": "pipe",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "beam",
+       "edge": 0,
+       "from": [
+        52.75,
+        23.6,
+        4.5
+       ],
+       "to": [
+        67.75,
+        25.6,
+        4.5
+       ],
+       "w": 0.45,
+       "h": 0.45,
+       "mat": "pipe",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 52.4,
+       "d": 23.6,
+       "top": 4.25,
+       "r": 0.12,
+       "mat": "steel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "column",
+       "edge": 0,
+       "s": 67.4,
+       "d": 25.6,
+       "top": 4.25,
+       "r": 0.12,
+       "mat": "steel",
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-boiler-1977-2000",
+     "boiler-panoramas-2010-2025"
+    ]
+   }
+  }
+ },
+ "eraEdits": [
+  {
+   "collection": "fences",
+   "id": "po2-fence-47028373",
+   "action": "set",
+   "fields": {
+    "gaps": [
+     {
+      "segment": 2,
+      "start": 40.5,
+      "end": 54.0
+     },
+     {
+      "segment": 4,
+      "start": 66.22,
+      "end": 72.62
+     }
+    ]
+   },
+   "note": "Лесная gate widened to cover the observed green gate at about (579, 881) and the OSM driveway crossing.",
+   "evidence": [
+    "boiler-panoramas-2010-2025"
+   ]
+  }
+ ]
+}

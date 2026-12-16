@@ -13,9 +13,10 @@ const data=raw as unknown as WorldData,get=(id:string)=>data.buildings.find(b=>b
 
 describe('2026-12-08 panorama building audit',()=>{
  it('applies audited storey counts with consistent profiles',()=>{
-  const floors={'osm-way-39621940':5,'osm-way-144327014':1,'osm-way-694519272':1,'osm-way-27950159':4,'osm-way-1265837301':2,'osm-way-144329570':1};
+  // Polyclinic: four storeys per the 2026-12-16 photo review (PastVu 1998, panoramas 2010–2025), not five.
+  const floors={'osm-way-39621940':4,'osm-way-144327014':1,'osm-way-694519272':1,'osm-way-27950159':4,'osm-way-1265837301':2,'osm-way-144329570':1};
   for(const [id,n] of Object.entries(floors)){
-   const b=get(id);expect(b.floors.value,id).toBe(n);expect(b.floors.evidence).toContain('building-panorama-audit-2026');
+   const b=get(id);expect(b.floors.value,id).toBe(n);expect(b.floors.evidence.some(e=>e==='building-panorama-audit-2026'||/-panoramas-20\d\d-2025$/.test(e)),id).toBe(true);
    expect(buildingProfile(b).levels.length).toBe(n+1);
   }
  });

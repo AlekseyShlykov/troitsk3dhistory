@@ -1,0 +1,2538 @@
+{
+ "note": "Сиреневый бульвар 8 by era (scripts/generators/sirenevy8.py).",
+ "buildings": {
+  "osm-way-144271762": {
+   "name": "Торговый дом на Сиреневом",
+   "address": "Сиреневый бульвар, 8",
+   "completed": {
+    "value": 1983,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000"
+    ],
+    "note": "About 1980–83 from dated photos; «1983» also in a CIAN listing snippet (unverified)."
+   },
+   "presence": {
+    "value": "Brick services and shop block, about 1980–83: brick east side in 1980–81 (PastVu 663981), north block and south wing in 1981–82 (2264522), «ПАРИКМАХЕР…» parapet letters in 1984 (1246335). «Овощной магазин» and «Кафе на Сиреневом» in 1998; pharmacy, «Гастроном», «Авоська» in 2012; shops and pickup points in 2025. «Дом быта» only from an OSM mapper.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy8-1980-2000"
+     ],
+     "note": "Dated photos 1980–84 (663981, 2264522, 1246335)."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy8-1980-2000",
+      "sirenevy8-panoramas-2012-2025"
+     ],
+     "note": "PastVu 1998–2000 and the 2012 panoramas."
+    }
+   ],
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ],
+    "note": "Two storeys over the main block; one-storey wings. The wing roof is the body height; the main block is an era-model volume."
+   },
+   "height": {
+    "value": 4.9,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ],
+    "note": "Wings about 4.9–5.0 m; main block parapet about 8.0 m, towers about 9 m. Estimated from the 2025 south view."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      2.3,
+      2.3
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ],
+    "note": "Body = the one-storey wing roof (4.9 m); the two-storey main block and towers are era-model volumes."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ]
+   },
+   "civic": null,
+   "appearance": {
+    "value": {
+     "from": 1985,
+     "facadeColor": "#b4623f",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ]
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#b4623f",
+     "bayWidth": 4.6
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "finish": "brick",
+      "color": "#b4623f"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ],
+    "note": "Red facing brick in every era; NE annex re-faced in new brick by 2024."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ],
+    "note": "Openings authored in the era model."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ],
+    "note": "Porches and doors are part of the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy8-1983-2025",
+     "note": "Two-storey main block over a north arcade, round stair towers, west porch, wings, signs by era; 2024 NE annex.",
+     "palettes": {
+      "1985": {
+       "brick": {
+        "finish": "brick",
+        "color": "#b4623f"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#5a5c5e"
+       },
+       "cornice": {
+        "finish": "brick",
+        "color": "#a65a3b"
+       },
+       "pillar": {
+        "finish": "brick",
+        "color": "#b4623f"
+       },
+       "paving": {
+        "finish": "concrete",
+        "color": "#a8a49c"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3a4548"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#d9d4c6"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6b4a35"
+       },
+       "steelDoor": {
+        "finish": "metal",
+        "color": "#8b9092"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#c9c6bd"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#6c6a64"
+       },
+       "signBarber": {
+        "finish": "sign",
+        "color": "#b4623f",
+        "legend": [
+         [
+          "ПАРИКМАХЕРСКАЯ"
+         ]
+        ],
+        "tile": 9.0,
+        "flipU": true,
+        "ink": "#efe8d8",
+        "plain": true
+       }
+      },
+      "2005": {
+       "brick": {
+        "finish": "brick",
+        "color": "#b4623f"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#5a5c5e"
+       },
+       "cornice": {
+        "finish": "brick",
+        "color": "#a65a3b"
+       },
+       "pillar": {
+        "finish": "brick",
+        "color": "#b4623f"
+       },
+       "paving": {
+        "finish": "concrete",
+        "color": "#a8a49c"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3a4548"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#d9d4c6"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6b4a35"
+       },
+       "steelDoor": {
+        "finish": "metal",
+        "color": "#8b9092"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#c9c6bd"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#6c6a64"
+       },
+       "signBarber": {
+        "finish": "sign",
+        "color": "#b4623f",
+        "legend": [
+         [
+          "ПАРИКМАХЕРСКАЯ"
+         ]
+        ],
+        "tile": 9.0,
+        "flipU": true,
+        "ink": "#efe8d8",
+        "plain": true
+       },
+       "signPharm": {
+        "finish": "sign",
+        "color": "#2f7a3e",
+        "legend": [
+         [
+          "36,6 АПТЕКА"
+         ]
+        ],
+        "tile": 6.0,
+        "flipU": true,
+        "ink": "#f4f2ea"
+       },
+       "signVeg": {
+        "finish": "sign",
+        "color": "#f1efe6",
+        "legend": [
+         [
+          "ОВОЩИ-ФРУКТЫ"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#2e6a35"
+       },
+       "signCafe": {
+        "finish": "sign",
+        "color": "#f1efe6",
+        "legend": [
+         [
+          "КАФЕ"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#9a2a22"
+       },
+       "signGastronom": {
+        "finish": "sign",
+        "color": "#1f4f8a",
+        "legend": [
+         [
+          "ГАСТРОНОМ"
+         ]
+        ],
+        "tile": 6.0,
+        "flipU": true,
+        "ink": "#f4f2ea"
+       },
+       "signAvoska": {
+        "finish": "sign",
+        "color": "#f0d23c",
+        "legend": [
+         [
+          "АВОСЬКА"
+         ]
+        ],
+        "tile": 5.2,
+        "flipU": true,
+        "ink": "#b3262a"
+       }
+      },
+      "2025": {
+       "brick": {
+        "finish": "brick",
+        "color": "#b4623f"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#5a5c5e"
+       },
+       "cornice": {
+        "finish": "brick",
+        "color": "#a65a3b"
+       },
+       "pillar": {
+        "finish": "paint",
+        "color": "#eeeeea"
+       },
+       "paving": {
+        "finish": "stone",
+        "color": "#9a978f"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3a4548"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f4f4f1"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#4c585c"
+       },
+       "steelDoor": {
+        "finish": "metal",
+        "color": "#8b9092"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#c9c6bd"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#6c6a64"
+       },
+       "signBarber": {
+        "finish": "sign",
+        "color": "#b4623f",
+        "legend": [
+         [
+          "ПАРИКМАХЕРСКАЯ"
+         ]
+        ],
+        "tile": 9.0,
+        "flipU": true,
+        "ink": "#efe8d8",
+        "plain": true
+       },
+       "deck": {
+        "finish": "siding",
+        "color": "#4a3a30"
+       },
+       "pinkPaint": {
+        "finish": "paint",
+        "color": "#d9a3a8"
+       },
+       "annexBrick": {
+        "finish": "brick",
+        "color": "#b04a30"
+       },
+       "annexRoof": {
+        "finish": "metal",
+        "color": "#9aa0a6"
+       },
+       "signOzon": {
+        "finish": "sign",
+        "color": "#0b5cff",
+        "legend": [
+         [
+          "OZON"
+         ]
+        ],
+        "tile": 5.0,
+        "flipU": true,
+        "ink": "#ffffff"
+       },
+       "signYm": {
+        "finish": "sign",
+        "color": "#ffd21e",
+        "legend": [
+         [
+          "Я.МАРКЕТ"
+         ]
+        ],
+        "tile": 5.0,
+        "flipU": true,
+        "ink": "#222222"
+       },
+       "signDress": {
+        "finish": "sign",
+        "color": "#f2f0ea",
+        "legend": [
+         [
+          "ОДЕВАЙС"
+         ]
+        ],
+        "tile": 5.0,
+        "flipU": true,
+        "ink": "#7a2e6e"
+       },
+       "signShoes": {
+        "finish": "sign",
+        "color": "#f2f0ea",
+        "legend": [
+         [
+          "ОДЕЖДА ОБУВЬ"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#2b2b2b"
+       },
+       "signMeat": {
+        "finish": "sign",
+        "color": "#f2f0ea",
+        "legend": [
+         [
+          "МЯСО-РЫБА"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#9a2a22"
+       },
+       "signKids": {
+        "finish": "sign",
+        "color": "#f6f3ea",
+        "legend": [
+         [
+          "ДЕТСКИЕ ТОВАРЫ"
+         ]
+        ],
+        "tile": 6.4,
+        "flipU": true,
+        "ink": "#2f63b0"
+       },
+       "signCafe25": {
+        "finish": "sign",
+        "color": "#3b2a22",
+        "legend": [
+         [
+          "КОФЕЙНЯ · КОНДИТЕРСКАЯ"
+         ]
+        ],
+        "tile": 8.0,
+        "flipU": true,
+        "ink": "#f2e6d0"
+       },
+       "signErm": {
+        "finish": "sign",
+        "color": "#c8102e",
+        "legend": [
+         [
+          "ЕРМОЛИНО"
+         ]
+        ],
+        "tile": 5.2,
+        "flipU": true,
+        "ink": "#ffffff"
+       },
+       "signErm2": {
+        "finish": "sign",
+        "color": "#c8102e",
+        "legend": [
+         [
+          "ЕРМОЛИНО"
+         ]
+        ],
+        "tile": 4.0,
+        "flipU": true,
+        "ink": "#ffffff"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        28.031
+       ],
+       "d": [
+        -22.6,
+        2.4
+       ],
+       "y": [
+        3.6,
+        8.0
+       ],
+       "mat": "brick",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -0.1,
+        28.131
+       ],
+       "d": [
+        -22.7,
+        2.5
+       ],
+       "y": [
+        8.0,
+        8.15
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        28.031
+       ],
+       "d": [
+        2.35,
+        2.52
+       ],
+       "y": [
+        7.45,
+        7.7
+       ],
+       "mat": "cornice"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0.0,
+        0.7
+       ],
+       "d": [
+        1.7,
+        2.4
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "pillar",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5.65,
+        6.35
+       ],
+       "d": [
+        1.7,
+        2.4
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "pillar",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        11.65,
+        12.35
+       ],
+       "d": [
+        1.7,
+        2.4
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "pillar",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        17.65,
+        18.35
+       ],
+       "d": [
+        1.7,
+        2.4
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "pillar",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        23.65,
+        24.35
+       ],
+       "d": [
+        1.7,
+        2.4
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "pillar",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        27.331,
+        28.031
+       ],
+       "d": [
+        1.7,
+        2.4
+       ],
+       "y": [
+        0,
+        3.6
+       ],
+       "mat": "pillar",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        28.031
+       ],
+       "d": [
+        0,
+        2.4
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "paving",
+       "walk": true
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.8,
+        5.6
+       ],
+       "y": [
+        0.45,
+        3.2
+       ],
+       "d": 0.06,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.4,
+        11.6
+       ],
+       "y": [
+        0.45,
+        3.2
+       ],
+       "d": 0.06,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        12.4,
+        17.6
+       ],
+       "y": [
+        0.45,
+        3.2
+       ],
+       "d": 0.06,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        18.4,
+        23.6
+       ],
+       "y": [
+        0.45,
+        3.2
+       ],
+       "d": 0.06,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        24.4,
+        27.231
+       ],
+       "y": [
+        0.45,
+        3.2
+       ],
+       "d": 0.06,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        14.0
+       ],
+       "d": [
+        2.4,
+        5.0
+       ],
+       "y": [
+        0,
+        0.4
+       ],
+       "mat": "deck",
+       "walk": true,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.7,
+        3.3
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 2.48,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.3,
+        7.9
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 2.48,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        10.9,
+        12.5
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 2.48,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        15.5,
+        17.1
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 2.48,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        20.1,
+        21.7
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 2.48,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        24.7,
+        26.3
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 2.48,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        -18.3,
+        -16.7
+       ],
+       "y": [
+        5.0,
+        6.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        -13.8,
+        -12.2
+       ],
+       "y": [
+        5.0,
+        6.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        -9.3,
+        -7.7
+       ],
+       "y": [
+        5.0,
+        6.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        -4.8,
+        -3.2
+       ],
+       "y": [
+        5.0,
+        6.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        -0.3,
+        1.3
+       ],
+       "y": [
+        5.0,
+        6.4
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        -13.0,
+        -7.0
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        6.6,
+        7.35
+       ],
+       "mat": "signPharm",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        -18.0,
+        -13.0
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        6.75,
+        7.375
+       ],
+       "mat": "signOzon",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        -12.0,
+        -7.0
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        6.75,
+        7.375
+       ],
+       "mat": "signYm",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        -5.7,
+        -0.7
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        6.75,
+        7.375
+       ],
+       "mat": "signDress",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0.5,
+        9.0
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "paving",
+       "walk": true,
+       "solid": true
+      },
+      {
+       "kind": "stairs",
+       "edge": 13,
+       "axis": "d",
+       "run": [
+        3.9,
+        3.0
+       ],
+       "across": [
+        1.0,
+        8.5
+       ],
+       "top": 0.45,
+       "steps": 3,
+       "mat": "paving"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0,
+        9.0
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        3.6,
+        3.9
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "column",
+       "edge": 13,
+       "s": 0.6,
+       "d": 2.6,
+       "top": 3.6,
+       "r": 0.3,
+       "mat": "brick"
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        1.8,
+        4.0
+       ],
+       "y": [
+        0.45,
+        2.7
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        5.2,
+        7.4
+       ],
+       "y": [
+        0.45,
+        2.7
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        8.6,
+        9.0
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        0.45,
+        1.4
+       ],
+       "mat": "brick"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        1.5,
+        4.3
+       ],
+       "d": [
+        0.04,
+        0.08
+       ],
+       "y": [
+        2.85,
+        3.2
+       ],
+       "mat": "signVeg",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        4.9,
+        7.7
+       ],
+       "d": [
+        0.04,
+        0.08
+       ],
+       "y": [
+        2.85,
+        3.2
+       ],
+       "mat": "signCafe",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        1.5,
+        4.3
+       ],
+       "d": [
+        0.04,
+        0.08
+       ],
+       "y": [
+        2.85,
+        3.2
+       ],
+       "mat": "signShoes",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        4.9,
+        7.7
+       ],
+       "d": [
+        0.04,
+        0.08
+       ],
+       "y": [
+        2.85,
+        3.2
+       ],
+       "mat": "signMeat",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        1.3,
+        7.7
+       ],
+       "d": [
+        0.04,
+        0.08
+       ],
+       "y": [
+        4.4,
+        5.2
+       ],
+       "mat": "signKids",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        19.0,
+        19.9
+       ],
+       "y": [
+        4.3,
+        7.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        10.25,
+        11.75
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        13.75,
+        15.25
+       ],
+       "y": [
+        4.8,
+        6.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -0.03,
+       "d": -9.76,
+       "y": [
+        0,
+        9.0
+       ],
+       "r": [
+        3.0,
+        3.0
+       ],
+       "mat": "brick",
+       "cap": "flat",
+       "solid": true
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -0.03,
+       "d": -9.76,
+       "y": [
+        9.0,
+        9.15
+       ],
+       "r": [
+        3.12,
+        3.12
+       ],
+       "mat": "coping",
+       "cap": "flat"
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": -0.03,
+       "d": -9.76,
+       "y": [
+        0,
+        2.0
+       ],
+       "r": [
+        3.03,
+        3.03
+       ],
+       "mat": "pinkPaint",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 26.91,
+       "d": -0.78,
+       "y": [
+        0,
+        9.0
+       ],
+       "r": [
+        2.7,
+        2.7
+       ],
+       "mat": "brick",
+       "cap": "flat",
+       "solid": true
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 26.91,
+       "d": -0.78,
+       "y": [
+        9.0,
+        9.15
+       ],
+       "r": [
+        2.8200000000000003,
+        2.8200000000000003
+       ],
+       "mat": "coping",
+       "cap": "flat"
+      },
+      {
+       "kind": "stack",
+       "edge": 0,
+       "s": 26.91,
+       "d": -0.78,
+       "y": [
+        0,
+        2.0
+       ],
+       "r": [
+        2.73,
+        2.73
+       ],
+       "mat": "pinkPaint",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        4.0,
+        10.0
+       ],
+       "d": [
+        2.42,
+        2.46
+       ],
+       "y": [
+        3.65,
+        4.4
+       ],
+       "mat": "signGastronom",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        1.0,
+        9.0
+       ],
+       "d": [
+        2.42,
+        2.46
+       ],
+       "y": [
+        3.62,
+        4.62
+       ],
+       "mat": "signCafe25",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        21.0,
+        25.0
+       ],
+       "d": [
+        2.42,
+        2.46
+       ],
+       "y": [
+        3.7,
+        4.2
+       ],
+       "mat": "signErm2",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        14.5,
+        23.5
+       ],
+       "d": [
+        2.16,
+        2.2
+       ],
+       "y": [
+        8.15,
+        9.275
+       ],
+       "mat": "signBarber",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        1.2,
+        2.6
+       ],
+       "y": [
+        1.2,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        3.6,
+        5.0
+       ],
+       "y": [
+        1.2,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        6.4,
+        7.8
+       ],
+       "y": [
+        0.3,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        6.0,
+        8.2
+       ],
+       "d": [
+        0,
+        1.6
+       ],
+       "y": [
+        2.75,
+        2.9
+       ],
+       "mat": "canopy"
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        1.0,
+        6.2
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        3.3,
+        3.95
+       ],
+       "mat": "signAvoska",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        1.0,
+        6.2
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        3.3,
+        3.95
+       ],
+       "mat": "signErm",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        2.4,
+        3.6
+       ],
+       "y": [
+        1.2,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        17.2,
+        19.2
+       ],
+       "y": [
+        0,
+        2.5
+       ],
+       "d": 0.1,
+       "glass": "steelDoor",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        19.6,
+        21.4
+       ],
+       "y": [
+        0,
+        2.5
+       ],
+       "d": 0.1,
+       "glass": "steelDoor",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        16.0
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        4.9
+       ],
+       "mat": "annexBrick",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        13.036
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        4.9
+       ],
+       "mat": "annexBrick",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "hip",
+       "edge": 3,
+       "s": [
+        0,
+        16.0
+       ],
+       "d": [
+        -12.4,
+        0
+       ],
+       "y": 4.9,
+       "rise": 1.3,
+       "overhang": 0.6,
+       "mat": "annexRoof",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "disc",
+       "edge": 3,
+       "s": 14.6,
+       "y": 2.6,
+       "r": 0.45,
+       "depth": 0.08,
+       "d0": 0.04,
+       "mat": "glass",
+       "rim": "frame",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        9.0,
+        11.5
+       ],
+       "y": [
+        0.3,
+        2.5
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.0,
+        5.5
+       ],
+       "y": [
+        1.0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        7.5,
+        11.0
+       ],
+       "y": [
+        1.0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 4,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        3.0,
+        9.0
+       ],
+       "y": [
+        3.2,
+        4.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 5,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        28.031
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        2.984
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        13.036
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        25.64
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        7.221
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        7.057
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        9.403
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0,
+        7.181
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 8,
+       "s": [
+        0,
+        9.712
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        6.705
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        0,
+        8.404
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 11,
+       "s": [
+        0,
+        6.444
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        0,
+        6.335
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0,
+        22.802
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "plinth"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy8-1980-2000",
+     "sirenevy8-panoramas-2012-2025"
+    ]
+   }
+  }
+ },
+ "spaces": [
+  {
+   "id": "sirenevy8-south-apron-1985",
+   "name": "Сиреневый, 8 · южная площадка",
+   "style": "asphalt",
+   "lift": 0.03,
+   "from": 1985,
+   "to": 1985,
+   "points": [
+    [
+     266.0,
+     318.0
+    ],
+    [
+     276.0,
+     309.0
+    ],
+    [
+     318.0,
+     317.0
+    ],
+    [
+     316.0,
+     326.0
+    ],
+    [
+     300.4,
+     326.5
+    ],
+    [
+     291.2,
+     324.6
+    ],
+    [
+     281.5,
+     323.2
+    ],
+    [
+     273.3,
+     321.6
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy8-1980-2000"
+   ],
+   "note": "Service apron south of the wings (position from later views)."
+  },
+  {
+   "id": "sirenevy8-loading-apron",
+   "name": "Сиреневый, 8 · разгрузка",
+   "style": "asphalt",
+   "lift": 0.03,
+   "from": 1985,
+   "to": 2025,
+   "points": [
+    [
+     306.6,
+     334.9
+    ],
+    [
+     313.0,
+     336.0
+    ],
+    [
+     311.0,
+     360.0
+    ],
+    [
+     301.7,
+     360.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy8-1980-2000",
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "East loading apron by the service road (aerial, 2021–2025 panoramas)."
+  },
+  {
+   "id": "sirenevy8-west-approach",
+   "name": "Сиреневый, 8 · подход с бульвара",
+   "style": "slabs",
+   "lift": 0.03,
+   "from": 1985,
+   "to": 2005,
+   "points": [
+    [
+     251.0,
+     330.0
+    ],
+    [
+     262.6,
+     329.6
+    ],
+    [
+     261.6,
+     335.8
+    ],
+    [
+     251.0,
+     336.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy8-1980-2000",
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Paved link from the boulevard alley to the west porch (1998 photo)."
+  },
+  {
+   "id": "sirenevy8-west-approach-2025",
+   "name": "Сиреневый, 8 · подход с бульвара",
+   "style": "grey-pavers",
+   "lift": 0.04,
+   "from": 2025,
+   "to": 2025,
+   "points": [
+    [
+     251.0,
+     330.0
+    ],
+    [
+     262.6,
+     329.6
+    ],
+    [
+     261.6,
+     335.8
+    ],
+    [
+     251.0,
+     336.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Paver link from the boulevard to the west porch (2021–2025 panoramas)."
+  }
+ ],
+ "parkingAreas": [
+  {
+   "id": "sirenevy8-south-parking",
+   "name": "Парковка у Сиреневого, 8",
+   "style": "asphalt",
+   "from": 2005,
+   "to": 2025,
+   "lift": 0.035,
+   "points": [
+    [
+     266.0,
+     318.0
+    ],
+    [
+     276.0,
+     309.0
+    ],
+    [
+     318.0,
+     317.0
+    ],
+    [
+     316.0,
+     326.0
+    ],
+    [
+     300.4,
+     326.5
+    ],
+    [
+     291.2,
+     324.6
+    ],
+    [
+     281.5,
+     323.2
+    ],
+    [
+     273.3,
+     321.6
+    ]
+   ],
+   "kerbs": [],
+   "rows": [],
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Asphalt apron with nose-in parking south of the wings (2012, 2021, 2025 panoramas)."
+  }
+ ],
+ "fences": [
+  {
+   "id": "sirenevy8-east-chainlink-1985",
+   "points": [
+    [
+     306.5,
+     327.0
+    ],
+    [
+     313.0,
+     328.0
+    ],
+    [
+     311.5,
+     356.0
+    ]
+   ],
+   "style": "chain-link",
+   "height": 2.0,
+   "color": "#8a8f8c",
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy8-1980-2000"
+   ],
+   "note": "Chain-link fence with grey posts round the east yard (1984 photo 1246335)."
+  },
+  {
+   "id": "sirenevy8-loading-gate-2005",
+   "points": [
+    [
+     281.5,
+     323.6
+    ],
+    [
+     290.9,
+     325.4
+    ]
+   ],
+   "style": "solid-metal",
+   "height": 2.4,
+   "color": "#9c2f2a",
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Red steel gate across the loading recess (2012 panorama)."
+  },
+  {
+   "id": "sirenevy8-loading-enclosure-2025",
+   "points": [
+    [
+     281.5,
+     323.6
+    ],
+    [
+     290.9,
+     325.4
+    ]
+   ],
+   "style": "solid-metal",
+   "height": 2.9,
+   "color": "#5f4f4e",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Brown profiled-steel enclosure with gate and wicket (2021–2025 panoramas)."
+  }
+ ],
+ "trees": [
+  {
+   "id": "sirenevy8-porch-tree",
+   "position": [
+    262.5,
+    322.5
+   ],
+   "height": 7.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Lime/elm by the porch, about 7 m in 2012."
+  },
+  {
+   "id": "sirenevy8-porch-tree-big",
+   "position": [
+    262.5,
+    322.5
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 3.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Lime/elm by the porch, about 11 m in 2025."
+  },
+  {
+   "id": "sirenevy8-loading-tree",
+   "position": [
+    310.0,
+    338.5
+   ],
+   "height": 12.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf in front of the loading doors (2024–25 panoramas)."
+  },
+  {
+   "id": "sirenevy8-annex-tree",
+   "position": [
+    304.5,
+    363.0
+   ],
+   "height": 6.5,
+   "species": "broadleaf",
+   "crownRadius": 2.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Small broadleaf at the NE annex (2025 panorama)."
+  },
+  {
+   "id": "sirenevy8-nw-sapling",
+   "position": [
+    257.5,
+    353.0
+   ],
+   "height": 4.0,
+   "species": "broadleaf",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Young tree at the NW corner (2021/2025 panoramas)."
+  },
+  {
+   "id": "sirenevy8-nw-group-0",
+   "position": [
+    250.5,
+    363.5
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf group on the NW lawn (2012 panorama)."
+  },
+  {
+   "id": "sirenevy8-nw-group-big-0",
+   "position": [
+    250.5,
+    363.5
+   ],
+   "height": 11.5,
+   "species": "broadleaf",
+   "crownRadius": 3.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf group on the NW lawn, 10–12 m (2025 panoramas)."
+  },
+  {
+   "id": "sirenevy8-nw-group-1",
+   "position": [
+    254.5,
+    368.5
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf group on the NW lawn (2012 panorama)."
+  },
+  {
+   "id": "sirenevy8-nw-group-big-1",
+   "position": [
+    254.5,
+    368.5
+   ],
+   "height": 11.5,
+   "species": "broadleaf",
+   "crownRadius": 3.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf group on the NW lawn, 10–12 m (2025 panoramas)."
+  },
+  {
+   "id": "sirenevy8-nw-group-2",
+   "position": [
+    256.5,
+    362.5
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf group on the NW lawn (2012 panorama)."
+  },
+  {
+   "id": "sirenevy8-nw-group-big-2",
+   "position": [
+    256.5,
+    362.5
+   ],
+   "height": 11.5,
+   "species": "broadleaf",
+   "crownRadius": 3.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Broadleaf group on the NW lawn, 10–12 m (2025 panoramas)."
+  }
+ ],
+ "objects": [
+  {
+   "id": "sirenevy8-troitsk-stand",
+   "kind": "sign-board",
+   "position": [
+    254.0,
+    326.0
+   ],
+   "yaw": 1.38,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy8-panoramas-2012-2025"
+   ],
+   "note": "Tall «Троицк» information stand on the boulevard (2025 panorama)."
+  }
+ ]
+}

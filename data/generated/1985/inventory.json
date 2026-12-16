@@ -1,5 +1,26 @@
 [
   {
+    "id": "osm-way-39621940",
+    "address": "Юбилейная улица, 5 · взрослая поликлиника",
+    "stage": "complete",
+    "completed": {
+      "value": 1976,
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-polyclinic5-1974-2000"
+      ],
+      "note": "About 1975–77: construction photo dated 1974–75; operating by 1985. Exact year unknown."
+    },
+    "presence": {
+      "value": "Adult polyclinic: under construction 1974–75 (PastVu 786684), working by 1985 (664912), «Взрослая поликлиника» with a trauma point in 1998 (1572069). Re-clad between the 2012 and 2015 panoramas; moved to Октябрьский 5а on 24.08.2026. The NE block build date is unknown and carried back as inferred.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-polyclinic5-1974-2000",
+        "polyclinic5-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-40478076",
     "address": "Центральная улица, 18",
     "stage": "complete",
@@ -518,6 +539,27 @@
     }
   },
   {
+    "id": "osm-way-144271762",
+    "address": "Сиреневый бульвар, 8",
+    "stage": "complete",
+    "completed": {
+      "value": 1983,
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-sirenevy8-1980-2000"
+      ],
+      "note": "About 1980–83 from dated photos; «1983» also in a CIAN listing snippet (unverified)."
+    },
+    "presence": {
+      "value": "Brick services and shop block, about 1980–83: brick east side in 1980–81 (PastVu 663981), north block and south wing in 1981–82 (2264522), «ПАРИКМАХЕР…» parapet letters in 1984 (1246335). «Овощной магазин» and «Кафе на Сиреневом» in 1998; pharmacy, «Гастроном», «Авоська» in 2012; shops and pickup points in 2025. «Дом быта» only from an OSM mapper.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-sirenevy8-1980-2000",
+        "sirenevy8-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-relation-2611805",
     "address": "Октябрьский проспект, 6",
     "stage": "complete",
@@ -537,6 +579,27 @@
         "school5-panoramas-2010-2025"
       ],
       "note": "Visible in 2025 public reference; metric dimensions and placement inferred, not surveyed. Hidden details simplified."
+    }
+  },
+  {
+    "id": "osm-way-27950159",
+    "address": "Юбилейная улица, 3",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-whitehouse-1975-2000"
+      ],
+      "note": "Unknown; standing by 1977, probably early to mid 1970s."
+    },
+    "presence": {
+      "value": "Исполком (горисполком) by the 1977–88 photo captions, «Белый дом» in 1986–87; city administration and Дума from the 1990s. Standing by 1977 (PastVu 663307); build year unknown, probably early to mid 1970s. Re-clad in tiles between the 2012 and 2015 panoramas.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
+      ]
     }
   },
   {
@@ -596,6 +659,28 @@
       "confidence": "inferred",
       "evidence": [
         "operator-passport-58756"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-46597334",
+    "address": "Октябрьский проспект, 5 · детская поликлиника",
+    "stage": "construction",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kidclinic5-1998-2000",
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "note": "Unknown; between 1985 and 1998, likely 1986–88 (МСЧ‑158 1988)."
+    },
+    "presence": {
+      "value": "Construction ground without superstructure on the 3 Oct 1984 satellite scene; «Детская поликлиника» captioned in 1998–99 (PastVu 1080650). МСЧ‑158 listed a children's polyclinic in 1988. Brick on the 2010/2012 panoramas, ventilated cladding from 2015. Build year unknown.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-kidclinic5-1998-2000",
+        "kidclinic5-panoramas-2010-2025"
       ]
     }
   },
@@ -808,6 +893,24 @@
         "school1-panoramas-2010-2025"
       ],
       "note": "OSM address12/namePushkov conflicts with current Yandex address10 and 2021 municipal licensing record Shkolnaya10. Current institution tenant is not asserted; original tags preserved."
+    }
+  },
+  {
+    "id": "osm-way-520614847",
+    "address": "Лесная улица, 8а · котельная",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "White single-storey industrial hall with ribbon windows (1988 and 1998 photos); two flat-roof spans (aerial). Not a five-storey block.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ]
     }
   },
   {
@@ -1314,6 +1417,45 @@
     }
   },
   {
+    "id": "osm-way-520614845",
+    "address": "Лесная улица, 8а · котельная",
+    "stage": "complete",
+    "completed": {
+      "value": 1967,
+      "confidence": "inferred",
+      "evidence": [
+        "troitskteploenergo-programme-2010"
+      ],
+      "note": "Boiler plant commissioned 1967 (30th anniversary 16.10.1997, PastVu 1647938); later extensions to 1985."
+    },
+    "presence": {
+      "value": "Main boiler house of the plant (ДКВР and ПТВМ boilers); red brick below, white upper blocks, ribbon windows; present 1985–2025 (1988–89 and 1998–2000 photos).",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-520614846",
+    "address": "Лесная улица, 8а · котельная",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Boiler-plant hall: white-painted brick, eave about 6.5 m, low grey roof, yellow gas pipe at 6 m, red-brick NE end (2021/2025 panoramas); a low white hall here in 1986.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
     "id": "reference-tp-502",
     "address": "ТП №502 у хоккейной коробки (Центральная, 30А)",
     "stage": "complete",
@@ -1405,6 +1547,42 @@
       "evidence": [
         "pastvu-school1-1965-2000",
         "school1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-boiler-pump-house",
+    "address": "Лесная, 8а · мазутная насосная",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Small red-brick fuel-oil pump house by the tanks (1998 photo; position from the aerial). 1985 is carried back with the fuel-oil tanks of the 1976–85 stage; no 1985 photo of it.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-boiler-stacks",
+    "address": "Лесная улица, 8а · дымовые трубы котельной",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Main chimney of the city boiler plant (OSM way 40478059): about 108 m (panorama angle measurements, ±6 m), base about 7.5 m, top about 5 m, five platforms; unpainted until about 1988, red/white bands later (7 bands from the 2010 panoramas; 2005 follows the owner rule 2010 → 2005). Second brick stack about 50 m at (545, 917). Height undocumented.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ]
     }
   }

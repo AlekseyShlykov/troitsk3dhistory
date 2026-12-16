@@ -73,6 +73,10 @@ describe('positive period-specific landscape evidence',()=>{
         // School and market grounds reviewed 2026-12-15: dated by photographs or panoramas.
         expect(tree.evidence!.some(id=>/^(pastvu-(market|school)|market-panoramas|school\d-panoramas)/.test(id)),tree.id).toBe(true);
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
+      }else if(/^(polyclinic5|kidclinic5|whitehouse|sirenevy8|druzhba)-/.test(tree.id)){
+        // Civic grounds reviewed 2026-12-16 (polyclinic, children's clinic, administration, Сиреневый 8).
+        expect(tree.evidence!.some(id=>/^(pastvu-(polyclinic5|kidclinic5|whitehouse|sirenevy8|boiler)|(polyclinic5|kidclinic5|whitehouse|sirenevy8|boiler)-panoramas)/.test(id)),tree.id).toBe(true);
+        expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
       }else{expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);}
       expect(tree.evidence!.length).toBeGreaterThan(0);
       for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);
@@ -81,7 +85,7 @@ describe('positive period-specific landscape evidence',()=>{
     }
     // TP 502 is shown in every era by owner statement; other manual references stay out of 1985.
     // School 1 outbuildings are dated by 1985 photographs (review 2026-12-15).
-    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')).map(b=>b.id).sort()).toEqual(['reference-school1-garages','reference-school1-shed','reference-tp-502']);
+    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')).map(b=>b.id).sort()).toEqual(['reference-boiler-pump-house','reference-boiler-stacks','reference-school1-garages','reference-school1-shed','reference-tp-502']);
     // 2005: pavilion seen in a 2010 panorama, ventilation structure by the owner's low-rise rule.
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;

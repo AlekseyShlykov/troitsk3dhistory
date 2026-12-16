@@ -128,3 +128,49 @@ def parking_rows(points, edge=0, inset=2.5, slot=2.6):
     a, b = points[edge], points[(edge+1) % len(points)]
     n = max(1, int(math.dist(a, b)/slot)-1)
     return [{'start': a, 'end': b, 'inset': inset, 'count': n}]
+
+
+def _cross(p, q, a, b):
+    """Parameter t along p→q where it crosses a→b, or None."""
+    rx, rz, sx, sz = q[0]-p[0], q[1]-p[1], b[0]-a[0], b[1]-a[1]
+    den = rx*sz-rz*sx
+    if abs(den) < 1e-9:
+        return None
+    t = ((a[0]-p[0])*sz-(a[1]-p[1])*sx)/den
+    u = ((a[0]-p[0])*rz-(a[1]-p[1])*rx)/den
+    return t if 0 <= t <= 1 and 0 <= u <= 1 else None
+
+
+def crossing_gaps(points, roads, years, width=2.4, skip=()):
+    """Gaps wherever a fence polyline crosses a road or path drawn in any of `years`."""
+    gaps = []
+    for i, (p, q) in enumerate(zip(points, points[1:])):
+        L = math.dist(p, q)
+        for r in roads:
+            if r['id'] in skip or not any(pr.get('year') in years for pr in r.get('periods', [])):
+                continue
+            pts = r['points']
+            for a, b in zip(pts, pts[1:]):
+                t = _cross(p, q, a, b)
+                if t is not None:
+                    w = max(width, r.get('width', 0)+1.0) if r.get('kind') != 'footway' else width
+                    gaps.append({'segment': i, 'start': round(max(0, t*L-w/2), 2), 'end': round(min(L, t*L+w/2), 2)})
+    return gaps
+
+
+def era_presentations(finishes, evidence, note, years=(1985, 2005), extra=None, observed=None):
+    """presentationPeriods carrying the wall finishes of each earlier era.
+
+    Non-civic bodies are built with the 2025 model year, so the historic wall
+    colours only reach the renderer through a presentation period. `observed`
+    maps each era to the capture year of the reference photographs."""
+    out = []
+    for y in years:
+        fin = [f for f in finishes if f['from'] <= y]
+        if not fin:
+            continue
+        top = max(f['from'] for f in fin)
+        model = {'wallFinishes': attr([dict(f, **{'from': 1985}) for f in fin if f['from'] == top], evidence, note)}
+        model.update((extra or {}).get(y, {}))
+        out.append({'year': y, 'observedYear': (observed or {}).get(y, y), 'confidence': 'inferred', 'evidence': list(evidence), 'note': note, 'model': model})
+    return out

@@ -3,36 +3,36 @@
   "rows": [
     {
       "id": "osm-way-39621940",
-      "address": "Юбилейная улица, 5",
+      "address": "Юбилейная улица, 5 · взрослая поликлиника",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-polyclinic5-1974-2000"
       ],
-      "completed": null
+      "completed": 1976
     },
     {
       "id": "osm-way-39621940",
-      "address": "Юбилейная улица, 5",
+      "address": "Юбилейная улица, 5 · взрослая поликлиника",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "building-panorama-audit-2026"
+        "pastvu-polyclinic5-1974-2000"
       ],
-      "completed": null
+      "completed": 1976
     },
     {
       "id": "osm-way-39621940",
-      "address": "Юбилейная улица, 5",
+      "address": "Юбилейная улица, 5 · взрослая поликлиника",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-polyclinic5-1974-2000"
       ],
-      "completed": null
+      "completed": 1976
     },
     {
       "id": "osm-way-40478076",
@@ -1958,12 +1958,12 @@
       "id": "osm-way-144271762",
       "address": "Сиреневый бульвар, 8",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-sirenevy8-1980-2000"
       ],
-      "completed": null
+      "completed": 1983
     },
     {
       "id": "osm-way-144271762",
@@ -1972,20 +1972,21 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "building-panorama-audit-2026"
+        "pastvu-sirenevy8-1980-2000",
+        "sirenevy8-panoramas-2012-2025"
       ],
-      "completed": null
+      "completed": 1983
     },
     {
       "id": "osm-way-144271762",
       "address": "Сиреневый бульвар, 8",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-sirenevy8-1980-2000"
       ],
-      "completed": null
+      "completed": 1983
     },
     {
       "id": "osm-way-144327014",
@@ -3014,18 +3015,19 @@
     },
     {
       "id": "osm-way-522080889",
-      "address": "Unidentified building",
+      "address": "Юбилейная улица, 5 · флюорография",
       "year": 1985,
       "stage": "absent",
       "reason": "outside-observed-periods",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-polyclinic5-1974-2000",
+        "polyclinic5-panoramas-2010-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-522080889",
-      "address": "Unidentified building",
+      "address": "Юбилейная улица, 5 · флюорография",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
@@ -3036,7 +3038,7 @@
     },
     {
       "id": "osm-way-522080889",
-      "address": "Unidentified building",
+      "address": "Юбилейная улица, 5 · флюорография",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -3672,10 +3674,10 @@
       "id": "osm-way-27950159",
       "address": "Юбилейная улица, 3",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-whitehouse-1975-2000"
       ],
       "completed": null
     },
@@ -3686,7 +3688,8 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "building-panorama-audit-2026"
+        "pastvu-whitehouse-1975-2000",
+        "whitehouse-panoramas-2010-2025"
       ],
       "completed": null
     },
@@ -3934,29 +3937,30 @@
     },
     {
       "id": "osm-way-46597334",
-      "address": "Октябрьский проспект, 5",
+      "address": "Октябрьский проспект, 5 · детская поликлиника",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "construction",
+      "reason": "dated-state",
       "evidence": [
-        "osm-versions-2025"
+        "usgs-1984-troitsk-etomesto"
       ],
       "completed": null
     },
     {
       "id": "osm-way-46597334",
-      "address": "Октябрьский проспект, 5",
+      "address": "Октябрьский проспект, 5 · детская поликлиника",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "building-panorama-audit-2026"
+        "pastvu-kidclinic5-1998-2000",
+        "kidclinic5-panoramas-2010-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-46597334",
-      "address": "Октябрьский проспект, 5",
+      "address": "Октябрьский проспект, 5 · детская поликлиника",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -4868,29 +4872,31 @@
     },
     {
       "id": "osm-way-520614847",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-520614847",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 2005,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-520614847",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -7153,62 +7159,66 @@
     },
     {
       "id": "osm-way-520614845",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ],
-      "completed": null
+      "completed": 1967
     },
     {
       "id": "osm-way-520614845",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "pushkovykh-panorama-audit-2026"
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ],
-      "completed": null
+      "completed": 1967
     },
     {
       "id": "osm-way-520614845",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "troitskteploenergo-programme-2010"
       ],
-      "completed": null
+      "completed": 1967
     },
     {
       "id": "osm-way-520614846",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-520614846",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "pushkovykh-panorama-audit-2026"
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-520614846",
-      "address": "Unidentified building",
+      "address": "Лесная улица, 8а · котельная",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -9236,6 +9246,346 @@
         "earliest": 2000,
         "latest": 2003
       }
+    },
+    {
+      "id": "reference-kidclinic5-hut",
+      "address": "Октябрьский, 5 · хозпостройка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-hut",
+      "address": "Октябрьский, 5 · хозпостройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-hut",
+      "address": "Октябрьский, 5 · хозпостройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-shed",
+      "address": "Октябрьский, 5 · навес",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-shed",
+      "address": "Октябрьский, 5 · навес",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-shed",
+      "address": "Октябрьский, 5 · навес",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-container",
+      "address": "Октябрьский, 5 · контейнер",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-container",
+      "address": "Октябрьский, 5 · контейнер",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-container",
+      "address": "Октябрьский, 5 · контейнер",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-corner-hut",
+      "address": "Октябрьский, 5 · будка у торца",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-corner-hut",
+      "address": "Октябрьский, 5 · будка у торца",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "kidclinic5-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kidclinic5-corner-hut",
+      "address": "Октябрьский, 5 · будка у торца",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-druzhba-arch",
+      "address": "Сквер Дружбы · арка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "whitehouse-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-druzhba-arch",
+      "address": "Сквер Дружбы · арка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "whitehouse-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-druzhba-arch",
+      "address": "Сквер Дружбы · арка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-west-block",
+      "address": "Лесная, 8а · пристройка котельной",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-west-block",
+      "address": "Лесная, 8а · пристройка котельной",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-west-block",
+      "address": "Лесная, 8а · пристройка котельной",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-pump-house",
+      "address": "Лесная, 8а · мазутная насосная",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-pump-house",
+      "address": "Лесная, 8а · мазутная насосная",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-pump-house",
+      "address": "Лесная, 8а · мазутная насосная",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-gatehouse",
+      "address": "Лесная, 8а · проходная у западных ворот",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-gatehouse",
+      "address": "Лесная, 8а · проходная у западных ворот",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-gatehouse",
+      "address": "Лесная, 8а · проходная у западных ворот",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-shed-row",
+      "address": "Лесная, 8а · сараи у забора",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-shed-row",
+      "address": "Лесная, 8а · сараи у забора",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-shed-row",
+      "address": "Лесная, 8а · сараи у забора",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-stacks",
+      "address": "Лесная улица, 8а · дымовые трубы котельной",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-stacks",
+      "address": "Лесная улица, 8а · дымовые трубы котельной",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-boiler-1977-2000",
+        "boiler-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-boiler-stacks",
+      "address": "Лесная улица, 8а · дымовые трубы котельной",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
     }
   ]
 }

@@ -13,8 +13,8 @@ const data=raw as unknown as WorldData,walking=new Set(['footway','path','pedest
 describe('owner-requested1985/2005 path continuity',()=>{
  it('retains the2005 pedestrian network in1985 except four future tower door approaches',()=>{
   const old=roadsAt(data,1985),middle=roadsAt(data,2005),ids=new Set(old.map(r=>r.id));
-  expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual(['observed-entry-44104622-1','observed-entry-44104622-2','observed-entry-44104623-1','observed-entry-44104623-2','osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','school3-stadium-alley']);// + market walks (no market before ~1989) and the post-2000 stadium alley
-  expect(audit.added1985).toHaveLength(105);expect(old.filter(r=>walking.has(r.kind))).toHaveLength(361);expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(368);expect(roadsAt(data,2025)).toHaveLength(647);// +3/+4 owner-review walks 2026-12-15
+  expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual(['observed-entry-44104622-1','observed-entry-44104622-2','observed-entry-44104623-1','observed-entry-44104623-2','osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','osm-way-691704719','osm-way-691704721','school3-stadium-alley']);// + two children's clinic walks over its 1984–85 construction site (2026-12-16)// + market walks (no market before ~1989) and the post-2000 stadium alley
+  expect(audit.added1985).toHaveLength(103);// −2 clinic walks over the 1984–85 site (2026-12-16)expect(old.filter(r=>walking.has(r.kind))).toHaveLength(361);expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(368);expect(roadsAt(data,2025)).toHaveLength(647);// +3/+4 owner-review walks 2026-12-15
  });
  it('inherits actual2005 geometry and attribution while keeping modern cycleways separate',()=>{
   const middle=new Map(roadsAt(data,2005).map(r=>[r.id,r]));

@@ -2,15 +2,15 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 481,
-      "walkingRoutes": 361,
-      "walkingMetres": 33535.32,
+      "routes": 482,
+      "walkingRoutes": 359,
+      "walkingMetres": 33303.93,
       "kinds": {
         "secondary": 23,
+        "service": 72,
         "pedestrian": 3,
         "tertiary": 5,
-        "service": 69,
-        "footway": 340,
+        "footway": 338,
         "path": 14,
         "bridleway": 2,
         "residential": 6,
@@ -153,8 +153,6 @@
     "osm-way-689863437",
     "osm-way-689863439",
     "osm-way-689863440",
-    "osm-way-691704719",
-    "osm-way-691704721",
     "osm-way-691939290",
     "osm-way-691939295",
     "osm-way-691939296",
@@ -171,6 +169,44 @@
     "school5-avenue-approach"
   ],
   "withheld1985": [
+    {
+      "id": "osm-way-691704719",
+      "kind": "footway",
+      "metres": 43.873,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0455,
+          "within3m": 0.0909,
+          "within6m": 0.1364
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-691704721",
+      "kind": "footway",
+      "metres": 125.6,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
     {
       "id": "osm-way-1123917266",
       "kind": "footway",
@@ -2514,13 +2550,13 @@
       "id": "osm-way-691704719",
       "kind": "footway",
       "metres": 43.873,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.0455,
+          "within3m": 0.0909,
+          "within6m": 0.1364
         },
         "2025": {
           "within1m": 1.0,
@@ -2533,13 +2569,13 @@
       "id": "osm-way-691704721",
       "kind": "footway",
       "metres": 125.6,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
         },
         "2025": {
           "within1m": 1.0,

@@ -19,8 +19,9 @@ describe('positive historical building presence',()=>{
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
   // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
-  expect(snapshot(data,1985)).toHaveLength(71);expect(snapshot(data,2005)).toHaveLength(241);
-  expect(snapshot(data,2025)).toHaveLength(270); // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005;
+  expect(snapshot(data,1985)).toHaveLength(80);expect(snapshot(data,2005)).toHaveLength(248);
+  expect(snapshot(data,2025)).toHaveLength(280); // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005;
+  // 2026-12-16: polyclinic, administration, Сиреневый 8, children's clinic (site 1985), boiler halls/stacks; clinic yard huts, arch, plant sheds 2025.
   // 2026-12-15: School 3 in 1985/2005, School 1 outbuildings, market kiosks, autobase sheds 2005, stadium stand 2005/2025
  });
  it('does not turn missing dates or a bare era allowlist into historical existence',()=>{

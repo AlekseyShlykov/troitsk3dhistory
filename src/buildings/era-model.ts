@@ -15,6 +15,10 @@ export type EraPart=(SitePart|
   /** Extruded ornamental silhouette in the facade's (s,y) plane. */
   {kind:'profile-wall';edge:number;outline:[number,number][];d:Range;mat:string;solid?:boolean}|
   {kind:'disc';edge:number;s:number;y:number;r:number;depth:number;d0?:number;mat:string;rim?:string}|
+  /** Round tapered shaft (chimney, tank): rings of radius r[0] at y[0] and r[1] at y[1]. */
+  {kind:'stack';edge:number;s:number;d:number;y:Range;r:Range;mat:string;cap?:'flat'|'open';segments?:number;solid?:boolean}|
+  /** Two-pitch roof with its ridge along s (gable ends at s[0] and s[1]). */
+  {kind:'gable';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
   {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
   {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[]};
 export interface EraModel extends Omit<SiteModel,'parts'> {parts:EraPart[]}
@@ -66,6 +70,22 @@ export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
         tri(part.mat,at(part.s,z1,part.y),at(s1,z1,y1),at(s0,z1,y0),[.5,.5,.5+(s1-part.s)/part.r/2,.5+(y1-part.y)/part.r/2,.5+(s0-part.s)/part.r/2,.5+(y0-part.y)/part.r/2]);
         const rim=part.rim??part.mat;tri(rim,at(s0,z0,y0),at(s1,z0,y1),at(s1,z1,y1));tri(rim,at(s0,z0,y0),at(s1,z1,y1),at(s0,z1,y0));
       }
+    }else if(part.kind==='stack'){
+      const n=part.segments??24,[y0,y1]=part.y,[r0,r1]=part.r,c0=at(part.s,part.d,0),ring=(r:number,y:number)=>Array.from({length:n+1},(_,k)=>{const t=k/n*Math.PI*2;return [c0[0]+Math.cos(t)*r,datum+y,c0[2]+Math.sin(t)*r];});
+      const lo=ring(r0,y0),hi=ring(r1,y1),C=2*Math.PI*Math.max(r0,r1);
+      for(let k=0;k<n;k++){const u0=k/n*C,u1=(k+1)/n*C;
+        tri(part.mat,lo[k],hi[k+1],lo[k+1],[u0,y0,u1,y1,u1,y0]);tri(part.mat,lo[k],hi[k],hi[k+1],[u0,y0,u0,y1,u1,y1]);}
+      if(part.cap==='flat'){const top=[c0[0],datum+y1,c0[2]];for(let k=0;k<n;k++)tri(part.mat,top,hi[k+1],hi[k]);}
+      if(part.cap==='open'){const inner=ring(r1*.82,y1),pit=ring(r1*.82,y1-1.5);
+        for(let k=0;k<n;k++){tri(part.mat,hi[k],inner[k+1],hi[k+1]);tri(part.mat,hi[k],inner[k],inner[k+1]);
+          tri(part.mat,inner[k],pit[k+1],inner[k+1]);tri(part.mat,inner[k],pit[k],pit[k+1]);}}
+      if(part.solid){const r=Math.max(r0,r1),m=12;g.colliders.push({id:`${b.id}-era-stack-${part.s}-${part.d}-${y0}`,polygon:Array.from({length:m},(_,k)=>[c0[0]+Math.cos(k/m*Math.PI*2)*r,c0[2]+Math.sin(k/m*Math.PI*2)*r]),bottom:datum+y0,top:datum+y1});}
+    }else if(part.kind==='gable'){
+      const o=part.overhang,[s0,s1]=[Math.min(...part.s)-o,Math.max(...part.s)+o],[d0,d1]=[Math.min(...part.d)-o,Math.max(...part.d)+o],dm=(d0+d1)/2,top=part.y+part.rise;
+      const A=at(s0,d0,part.y),B=at(s1,d0,part.y),C=at(s1,d1,part.y),D=at(s0,d1,part.y),R0=at(s0,dm,top),R1=at(s1,dm,top);
+      const both=(a:number[],b:number[],c:number[])=>{const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);if(up>=0){tri(part.mat,a,b,c);tri(part.mat,a,c,b);}else{tri(part.mat,a,c,b);tri(part.mat,a,b,c);}};
+      both(A,B,R1);both(A,R1,R0);both(D,R0,R1);both(D,R1,C);
+      if(part.solid)g.colliders.push({id:`${b.id}-era-gable-${part.edge}-${part.s[0]}`,polygon:[A,B,C,D].map(p=>[p[0],p[2]]),bottom:datum+part.y,top:datum+top});
     }else if(part.kind==='hip'){
       // Hipped lantern roof: four sloping planes to a short ridge.
       const [s0,s1]=[Math.min(...part.s)-part.overhang,Math.max(...part.s)+part.overhang],[d0,d1]=[Math.min(...part.d)-part.overhang,Math.max(...part.d)+part.overhang];
