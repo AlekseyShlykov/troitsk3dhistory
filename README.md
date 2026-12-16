@@ -15,11 +15,13 @@
 
 **Солнечная улица** · [№ 14 в 1985 году](https://buildtounderstand.dev/troitsk3dhistory/?view=sol14street1985) · [въезд к № 10 в 2005 году](https://buildtounderstand.dev/troitsk3dhistory/?view=sol10drive2005)
 
+**Дворы Солнечной** · [№ 2](https://buildtounderstand.dev/troitsk3dhistory/?view=sun2yard) · [№ 4](https://buildtounderstand.dev/troitsk3dhistory/?view=sun4yard) · [№ 6](https://buildtounderstand.dev/troitsk3dhistory/?view=sun6yard) · [№ 8](https://buildtounderstand.dev/troitsk3dhistory/?view=sun8yard) · [№ 14](https://buildtounderstand.dev/troitsk3dhistory/?view=sun14yard)
+
 В 2025 году можно подойти к дому № 10 [со стороны улицы](https://buildtounderstand.dev/troitsk3dhistory/?view=sol10west2025) и [со двора](https://buildtounderstand.dev/troitsk3dhistory/?view=sol10east2025), осмотреть [Дом быта](https://buildtounderstand.dev/troitsk3dhistory/?view=sol12west2025), [восточный вход № 12](https://buildtounderstand.dev/troitsk3dhistory/?view=sol12east2025) и [палисадник № 14](https://buildtounderstand.dev/troitsk3dhistory/?view=sol14garden2025).
 
 Состав зданий, дороги, площадки, фонари и озеленение зависят от года. Для [Солнечной, 10–14](reports/solnechnaya-yards.md) и [Центральной, 28](reports/central28_eras.md) отдельно восстановлены входы и фасады разных лет. Там, где источников не хватает, используется современная модель. Часть деталей восстановлена по соседним годам. Например, панорама 2010 года даёт лишь приблизительное представление о состоянии улицы в 2005-м.
 
-Узнать, как устроена реконструкция, можно в материалах о [площади](reports/bookshop_square_review.md), [бульваре](reports/sirenevy_boulevard.md) и на [схеме освещения](https://buildtounderstand.dev/troitsk3dhistory/reports/street-lighting.html).
+Узнать, как устроена реконструкция, можно в материалах о [дворах Солнечной](reports/sun-courts-2026-12-17.md), [южной развилке и соседних домах](reports/district_review_2026-12-16.md), [площади](reports/bookshop_square_review.md), [бульваре](reports/sirenevy_boulevard.md) и на [схеме освещения](https://buildtounderstand.dev/troitsk3dhistory/reports/street-lighting.html).
 
 ## Управление
 

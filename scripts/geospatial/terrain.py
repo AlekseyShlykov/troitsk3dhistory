@@ -41,6 +41,9 @@ def condition(source, buildings, config):
         if b['id'] not in config['buildingPadIds']:continue
         ring=b['footprint'];cx=sum(p[0] for p in ring)/len(ring);cz=sum(p[1] for p in ring)/len(ring)
         target=statistics.median([sample(source,smooth,*p) for p in ring]+[sample(source,smooth,cx,cz)])
+        # Inferred offsets are applied before feathering. Adjacent aprons
+        # share the existing continuous blend with the unmodified DEM.
+        target += config.get('padAdjustments', {}).get(b['id'], 0)
         pads.append(dict(id=b['id'],ring=ring,height=target,bounds=[min(p[0] for p in ring),min(p[1] for p in ring),max(p[0] for p in ring),max(p[1] for p in ring)]))
     step=config['runtimeStep'];columns=round((cols-1)*source['step']/step)+1;rows_out=round((rows-1)*source['step']/step)+1
     apron=config['apronMetres'];blend=config['blendMetres'];out=[]
@@ -53,9 +56,43 @@ def condition(source, buildings, config):
                 if x<a-blend or x>c+blend or z<b-blend or z>d+blend:continue
                 dist=distance(x,z,p['ring'])
                 if dist>=blend:continue
-                t=max(0,(dist-apron)/(blend-apron));w=(1-t*t*(3-2*t))**2
+                flat=config.get('padAprons',{}).get(p['id'],apron)
+                t=max(0,(dist-flat)/(blend-flat));w=(1-t*t*(3-2*t))**2
                 w=w/max(1e-9,1-w);total+=w*p['height'];weight+=w
             out.append(round(total/weight,3))
+    if config.get('maxNeighbourSlope'):
+        # Relax only steep neighbouring cells near the reviewed façades.
+        # Share the excess equally so the slope does not move to the next
+        # grid cell. Never change the raw crop or distant terrain.
+        cells=set()
+        reach=config['slopeRadius']
+        for pad in pads:
+            if pad['id'] not in config['padAdjustments']:
+                continue
+            x0,z0,x1,z1=pad['bounds']
+            for j in range(1,rows_out-1):
+                z=source['z0']+j*step
+                if not z0-reach<=z<=z1+reach:
+                    continue
+                for i in range(1,columns-1):
+                    x=source['x0']+i*step
+                    if x0-reach<=x<=x1+reach and distance(x,z,pad['ring'])<=reach:
+                        cells.add(j*columns+i)
+        edges=[(a,b) for a in sorted(cells) for b in (a+1,a+columns) if b in cells]
+        limit=step*config['maxNeighbourSlope']
+        for _ in range(32):
+            changed=False
+            for a,b in edges:
+                delta=out[b]-out[a]
+                if abs(delta)>limit+1e-5:
+                    excess=math.copysign((abs(delta)-limit)/2,delta)
+                    out[a]+=excess
+                    out[b]-=excess
+                    changed=True
+            if not changed:
+                break
+        for a in cells:
+            out[a]=round(out[a],3)
     result={**source,'columns':columns,'rows':rows_out,'step':step,'heights':out,'min':min(out),'max':max(out)}
     result['reference']=round(sample(result,out,0,0),3)
     result['conditioning']=dict(**config,verticalScale=1,horizontalScale=1,confidence='inferred',sourceCropSha256=hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest(),

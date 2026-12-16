@@ -60,8 +60,8 @@ describe('Солнечная, 10, 12 и 14',()=>{
   for(const year of [1985,2005] as const)expect(entranceDesign(at(14,year)!).serviceDoor).toBeUndefined();
  });
  it('оставляет проходы между дорожками, зеленью и парковочными карманами',()=>{
-  const parking=parkingAt(data,2025).filter(p=>p.id.startsWith('sun-'));
-  expect(parking).toHaveLength(5);
+  const parking=parkingAt(data,2025).filter(p=>p.id.startsWith('sun-')||p.id.startsWith('yards-14-'));
+  expect(parking).toHaveLength(6);
   for(const p of parking){
    expect(parkingKerbs(p).length).toBeGreaterThan(0);
    for(const t of data.environment!.trees)if(t.to===2025)expect(inPolygon(t.position,p.points),p.id+' '+t.id).toBe(false);

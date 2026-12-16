@@ -12,7 +12,7 @@ export interface PeriodEvidence {year:Year;confidence:Confidence;evidence:string
 export interface CrossSection {
   lift?:number;kerbSides?:('left'|'right')[];kerbWidth?:number;kerbLift?:number;
   /** Short, inferred flush transition where a raised approach meets a drive. */
-  endLift?:number;endKerbLift?:number;taperLength?:number;
+  endLift?:number;endKerbLift?:number;taperLength?:number;flare?:number;
   /** Inferred soil grading outside an attributed kerb, clipped by all paving. */
   vergeWidth?:number;vergeLift?:number;vergeBlend?:number;
 }
@@ -134,7 +134,7 @@ export interface TowerDetail {
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
 export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
-export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number}[]}
+export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number;parallel?:boolean}[]}
 export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
@@ -153,7 +153,7 @@ export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-li
 export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'solid'|'double'|'none';edges:boolean;confidence:Confidence;evidence:string[];note:string}
 export interface Crossing {id:string;position:Point;yaw:number;length:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
-export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';dense?:boolean;rail?:boolean;width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface WorldData {
   meta: { name: string; streetName:string; origin: { lat: number; lon: number }; bounds: [number, number, number, number];
     spawn: Point; heading: number; osmSnapshot: string; seed: number; limitations: string[];playableAreas?:Point[][];vegetationBounds?:[number,number,number,number] };

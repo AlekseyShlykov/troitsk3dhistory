@@ -9,7 +9,7 @@ export function crossSection(r:Road) {
 }
 /** Shared mesh/grounding quads. Mitres are calculated before densifying, so
  * neighbouring sections meet without rounded gaps. Widths and lifts are metres. */
-export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number},spacing=1,alignTexture=false):GroundStrip[] {
+export function stripQuads(points:Point[],width:number,lift:number,offset=0,terminal?:{endLift:number;length:number;flare?:number},spacing=1,alignTexture=false):GroundStrip[] {
   const clean=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1])>1e-5);
   if(clean.length<2)return [];
   const progress=[0];for(let i=1;i<clean.length;i++)progress.push(progress.at(-1)!+Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1]));
@@ -38,7 +38,16 @@ export function stripQuads(points:Point[],width:number,lift:number,offset=0,term
   for(let i=1;i<edges.length;i++) {
     const count=Math.max(1,Math.ceil(Math.hypot(clean[i][0]-clean[i-1][0],clean[i][1]-clean[i-1][1])/spacing));
     const e0=sharp[i-1]?segmentEdge(i-1,i-1,i):edges[i-1],e1=sharp[i]?segmentEdge(i,i-1,i):edges[i];
-    const at=(t:number,s:number):Point=>[e0[s][0]*(1-t)+e1[s][0]*t,e0[s][1]*(1-t)+e1[s][1]*t];
+    const at=(t:number,s:number):Point=>{
+      const x=e0[s][0]*(1-t)+e1[s][0]*t,z=e0[s][1]*(1-t)+e1[s][1]*t;
+      if(!terminal?.flare||terminal.length<=0)return [x,z];
+      // The last two metres are inside the carriageway. Curve the walk
+      // and both edges of each kerb together up to the clipping line.
+      const remaining=total-progress[i-1]-t*len;
+      const f=Math.min(1,Math.max(0,(terminal.length-remaining)/Math.max(.1,terminal.length-2)));
+      const shift=(Math.sign(offset)||2*s-1)*terminal.flare*f*f;
+      return [x-uz*shift,z+ux*shift];
+    };
     // Keep the original route station through junction clipping. In particular
     // a cut triangle must not restart a concrete joint on either exposed rim.
     const [x0,z0]=clean[i-1],len=progress[i]-progress[i-1],ux=(clean[i][0]-x0)/len,uz=(clean[i][1]-z0)/len;

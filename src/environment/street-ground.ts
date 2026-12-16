@@ -16,7 +16,7 @@ export function pavementMaterial(r:Road):StreetMaterial {
  * enter them. The same clipped triangles feed rendering and player grounding. */
 export function streetGround(roads:Road[],openings:GroundStrip[]=[],aligned=new Set<string>()){
  const carriageways=new SurfaceMask(),walks=new SurfaceMask(),pavements=new Map<string,GroundStrip[]>();
- for(const r of roads){const s=crossSection(r),q=stripQuads(r.points,r.width,s.lift,0,s.endLift===undefined?undefined:{endLift:s.endLift,length:s.taperLength??2},1,aligned.has(r.id)||['path','ruts','sidewalk'].includes(pavementMaterial(r)));pavements.set(r.id,q);}
+ for(const r of roads){const s=crossSection(r),q=stripQuads(r.points,r.width,s.lift,0,s.endLift===undefined?undefined:{endLift:s.endLift,length:s.taperLength??2,flare:s.flare},1,aligned.has(r.id)||['path','ruts','sidewalk'].includes(pavementMaterial(r)));pavements.set(r.id,q);}
  joinEnds(roads.filter(isCarriageway),pavements);
  for(const r of roads)for(const t of pavements.get(r.id)!){
   if(isCarriageway(r)||promenade(r))carriageways.add(t,junctionRank(r));
@@ -29,7 +29,7 @@ export function streetGround(roads:Road[],openings:GroundStrip[]=[],aligned=new 
   const quads=(isCarriageway(r)||promenade(r))?pavements.get(r.id)!.flatMap(q=>carriageways.cut(q,junctionRank(r))):clip(pavements.get(r.id)!).map(q=>carriageways.grade(q));
   layers.push({id:r.id,quads,material:pavementMaterial(r),priority:promenade(r)?51:s.lift>.08?50:isPedestrian(r)?30:isUnpaved(r)?10:20+junctionRank(r)/1000,solid:true});
   for(const side of s.kerbSides??[]){
-   const curb=stripQuads(r.points,s.kerbWidth,s.kerbLift,(side==='left'?1:-1)*(r.width/2+s.kerbWidth/2),s.endLift===undefined?undefined:{endLift:s.endKerbLift??s.endLift,length:s.taperLength??2},1,true);
+   const curb=stripQuads(r.points,s.kerbWidth,s.kerbLift,(side==='left'?1:-1)*(r.width/2+s.kerbWidth/2),s.endLift===undefined?undefined:{endLift:s.endKerbLift??s.endLift,length:s.taperLength??2,flare:s.flare},1,true);
    layers.push({id:r.id+'-curb-'+side,quads:clip(curb).flatMap(q=>isCarriageway(r)?walks.cut(q):promenade(r)?[q]:[carriageways.grade(q)]),material:'curb',priority:45,solid:true});
 
   }

@@ -19,6 +19,7 @@ from network_backfill import apply_extension_kerbs, apply_era_1985_paths, apply_
 from path_continuity import apply_path_alignment, audit_path_continuity
 from path_connectors import apply_path_connectors
 from era_edits import apply_era_edits
+from sun_courts import apply_sun_courts
 from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
@@ -437,6 +438,7 @@ def main():
     if scope:apply_solnechnaya_yards(data, ROOT)
     apply_path_connectors(data, ROOT)
     if scope:apply_district_routes(data, ROOT)
+    grading = apply_sun_courts(data, ROOT) if scope else {}
     audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():
@@ -454,7 +456,7 @@ def main():
     (ROOT/'public/data/photographs.json').write_text(photos.read_text())
     terrain = ROOT/'data/processed/geography'/('elevation-fabdem.json' if CONFIG.get('elevationSource')=='fabdem' else 'elevation.json')
     from terrain import condition
-    processed=condition(json.loads(terrain.read_text()),buildings,CONFIG['terrainProcessing'])
+    processed=condition(json.loads(terrain.read_text()),buildings,{**CONFIG['terrainProcessing'], **grading})
     (ROOT/'public/data/elevation.json').write_text(json.dumps(processed,separators=(',',':')))
     (ROOT / 'data/processed/historical/world.json').write_text(json.dumps(data, ensure_ascii=False, indent=2))
     (ROOT / 'data/processed/geography/local.geojson').write_text(json.dumps(geo, ensure_ascii=False))

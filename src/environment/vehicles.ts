@@ -53,7 +53,11 @@ export function fleetLayout(data:WorldData,buildings:Building[],year:Year,collid
   if(Math.hypot(x-data.meta.spawn[0],z-data.meta.spawn[1])<10||blocked.blocked(polygon))return;
   vehicles.push({id,model:m.id,texture:m.texture,position,yaw,polygon:vehiclePolygon(position,yaw,dim[0],dim[2]),dimensions:dim,...extra});blocked.add(polygon);
  };
- for(const p of parkingAt(data,year))for(const slot of parkingSlots(p))if(hash(slot.id)%100<75)accept('vehicle-'+slot.id,slot.position,slot.yaw,{parking:p.id});
+ const lots=parkingAt(data,year);
+ for(const p of lots)for(const slot of parkingSlots(p))if(hash(slot.id)%100<75)accept('vehicle-'+slot.id,slot.position,slot.yaw,{parking:p.id});
+ // Keep the entire mouth of each parking bay clear of the second
+ // pass that places cars along unmarked streets.
+ for(const p of lots)blocked.add(p.points);
  const streets=routes.filter(r=>['secondary','secondary_link','tertiary','residential','service'].includes(r.kind)&&!['dirt','ground','unpaved'].includes(r.surface??'')&&r.width>=3.7),junctions=streets.flatMap(r=>[r.points[0],r.points.at(-1)!]);
  const candidates:{id:string;position:Point;yaw:number;road:string;rank:number}[]=[];
  for(const r of streets)for(let i=1;i<r.points.length;i++){

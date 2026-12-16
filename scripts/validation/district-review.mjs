@@ -3,7 +3,8 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import assert from 'node:assert/strict';
 const url=process.env.QA_URL??'http://127.0.0.1:4216/';
-const dir='.local/d16/'+(process.env.QA_NAME??'qa');
+const courts=process.argv.includes('--courts');
+const dir=(courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const report={checks:[],chrome:browser.version(),viewport:{width:1440,height:900},cpu:os.cpus()[0].model,ram:os.totalmem()/2**30,errors:[],views:[]};
@@ -20,7 +21,13 @@ try{
 
 
  // Coordinate, heading, distance, camera height, aim height and optional year.
- const views=[
+ const views=courts?[
+  ['sun2',114,-226,-2.36,22,6,1],['sun4',71,-172,-2.41,19,3.8,1],
+  ['sun6',32,-91,-1.69,23,8,1],['sun8',23,1,-1.76,19,4,1],
+  ['sun14',-43,170,1.35,22,6,1],['grade',25,-43,-2.45,22,5,1],
+  ['ramp',132,-239,-2.42,12,2.1,.85,2025],['lane',-46,170,2.94,15,2,1.25,2025],
+  ['corner',43,-140,-1.47,20,28,0,2025],['curb',75.4,-165.8,-2.3,6,1.6,.15,2025]
+ ]:[
   ['circle',118,-313,2.1,62,81,0],['junction',109,-309,2.22,26,3.8,1.3],
   ['sol13',-99,176,-1.8,34,6.3,4],['garages',-199,139,-2.14,20,4,1.7],
   ['ran',-12,500,-1.2,68,22,6],['ran-entry',-8,501,-1.46,14,2.4,2.6,2005],
@@ -37,6 +44,25 @@ try{
    check('shop '+year,ids.includes('osm-way-503207700')===(year===2025));
    check('hospital '+year,ids.includes('osm-way-47450739'));
    check('garage '+year,ids.includes('reference-metal-0')===(year!==2025));
+   if(courts){
+     const result=await page.evaluate(y=>{
+       const a=window.__SOLNECHNAYA__,w=a.data;
+       const entries=[...w.roads,...w.environment.paths].filter(r=>/^(south-entry-441046(17|25)|observed-entry-(11696765[01]|44104608))-/.test(r.id));
+       const profiles=entries.map(r=>{
+         const period=r.periods.find(p=>p.year===y);
+         const [,start,end]=period.points;
+         const n=Math.ceil(Math.hypot(end[0]-start[0],end[1]-start[1])*10);
+         const samples=Array.from({length:n+1},(_,i)=>a.groundAt(...start.map((x,j)=>x+(end[j]-x)*i/n)));
+         const jumps=samples.slice(1).map((v,i)=>Math.abs(v-samples[i]));
+         return {id:r.id,maxJump:Math.max(...jumps),atDrive:Math.max(...jumps.slice(-37))};
+       });
+       return {year:y,profiles,parked:a.vehicles().filter(v=>v.parking?.startsWith('yards-')).length};
+     },year);
+     (report.courts??=[]).push(result);
+     check('all doors '+year,result.profiles.length===17&&result.profiles.every(p=>Number.isFinite(p.maxJump)));
+     if(year===2025)check('cars in bays',result.parked>0);
+     console.log('Approaches',year,result.parked,Math.max(...result.profiles.map(p=>p.atDrive)));
+   }
    for(const [name,x,z,yaw,distance,height,target] of views.filter(v=>(!v[7]||v[7]===year)&&(!process.env.QA_FILTER||new RegExp(process.env.QA_FILTER).test(v[0])))){
     const handle=await page.evaluateHandle(([x,z,yaw,distance,height,target])=>{
       const a=window.__SOLNECHNAYA__,s=a.scene;
