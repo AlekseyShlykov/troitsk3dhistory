@@ -2,15 +2,15 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 482,
-      "walkingRoutes": 359,
-      "walkingMetres": 33303.93,
+      "routes": 485,
+      "walkingRoutes": 362,
+      "walkingMetres": 33467.62,
       "kinds": {
         "secondary": 23,
         "service": 72,
         "pedestrian": 3,
         "tertiary": 5,
-        "footway": 338,
+        "footway": 341,
         "path": 14,
         "bridleway": 2,
         "residential": 6,
@@ -22,15 +22,15 @@
       }
     },
     "2005": {
-      "routes": 597,
-      "walkingRoutes": 368,
-      "walkingMetres": 32711.8,
+      "routes": 604,
+      "walkingRoutes": 372,
+      "walkingMetres": 32898.46,
       "kinds": {
         "secondary": 25,
-        "service": 161,
+        "service": 164,
         "pedestrian": 3,
         "tertiary": 6,
-        "footway": 347,
+        "footway": 351,
         "path": 14,
         "bridleway": 2,
         "residential": 15,
@@ -42,15 +42,15 @@
       }
     },
     "2025": {
-      "routes": 647,
-      "walkingRoutes": 391,
-      "walkingMetres": 34999.96,
+      "routes": 657,
+      "walkingRoutes": 398,
+      "walkingMetres": 35297.03,
       "kinds": {
         "secondary": 27,
-        "service": 180,
+        "service": 183,
         "pedestrian": 4,
         "tertiary": 6,
-        "footway": 368,
+        "footway": 375,
         "cycleway": 6,
         "path": 15,
         "bridleway": 2,
@@ -65,6 +65,9 @@
   },
   "added1985": [
     "historic-sirenevy-north",
+    "kg1-g3-walk",
+    "kg1-loop",
+    "kg9-east-gate-walk",
     "observed-12-west-walk",
     "observed-north12-play-access",
     "osm-way-1122007520",
@@ -351,6 +354,44 @@
           "within1m": 0.012,
           "within3m": 0.0361,
           "within6m": 0.0723
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "pool17-gate-walk",
+      "kind": "footway",
+      "metres": 17.265,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "s11a-entry-walk",
+      "kind": "footway",
+      "metres": 16.805,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2222,
+          "within3m": 0.5556,
+          "within6m": 0.7778
         },
         "2025": {
           "within1m": 1.0,
@@ -1751,7 +1792,7 @@
     {
       "id": "osm-way-1139282791",
       "kind": "footway",
-      "metres": 230.215,
+      "metres": 250.287,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -7155,6 +7196,82 @@
           "within1m": 0.012,
           "within3m": 0.0361,
           "within6m": 0.0723
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "pool17-gate-walk",
+      "kind": "footway",
+      "metres": 17.265,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kg9-east-gate-walk",
+      "kind": "footway",
+      "metres": 22.513,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "s11a-entry-walk",
+      "kind": "footway",
+      "metres": 16.805,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2222,
+          "within3m": 0.5556,
+          "within6m": 0.7778
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kg1-loop",
+      "kind": "footway",
+      "metres": 110.002,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         },
         "2025": {
           "within1m": 1.0,

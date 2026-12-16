@@ -1,0 +1,3466 @@
+{
+ "note": "Сиреневый 11А, the ice-cream kiosk and 11Б by era (scripts/generators/sirenevy11.py).",
+ "buildings": {
+  "osm-way-47463138": {
+   "name": "Павильон: аптека и магазин",
+   "address": "Сиреневый бульвар, 11А",
+   "civic": null,
+   "lowRise": null,
+   "footprint": [
+    [
+     257.3,
+     247.0
+    ],
+    [
+     260.1,
+     233.0
+    ],
+    [
+     241.4,
+     229.3
+    ],
+    [
+     238.6,
+     243.3
+    ]
+   ],
+   "geometryNote": "Outline from Esri z18 / Google z20 checked against 2025 panorama bearings (±1.5 m); the OSM outline sits about 3 m east, 4 m south and is 17.4 m deep instead of 14.3 m.",
+   "completed": {
+    "value": 1998,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000"
+    ],
+    "note": "About 1997–98: new in the 1998 calendar and the April 1999 newspaper photo."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Salmon facing brick, red-brown base course."
+   },
+   "presence": {
+    "value": "Shop/pharmacy pavilion built about 1997–98 (PastVu 1940633 calendar printed 1998; 1086400 published 23.04.1999). Absent in 1985 (woodland and meadow in PastVu 617606, 664987, 1453694, 1528921). Tenants: «ПЕЛИКАН продукты» 1998–99, «Аптека Диалог» 2012, «Аптека Здоров.ру» and «Суши Сет» 2021–2025; roof re-covered about 2021–24 (inferred).",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy11a-1982-2000",
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "PastVu 1998–2000 and the 2012 panoramas (owner rule: 2010–2012 stand for 2005)."
+    }
+   ],
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "One storey."
+   },
+   "height": {
+    "value": 3.3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Eaves about 3.3 m; hip apexes about 5.7 m, gable about 5.2 m (panorama angles, ±1 m)."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      2.75
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "appearance": {
+    "value": {
+     "from": 2005,
+     "facadeColor": "#c38c6c",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 0.45,
+     "plinthColor": "#a04236"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#c38c6c",
+     "bayWidth": 1.6
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#c38c6c"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#c9967a"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Newest first. Colours estimated from photographs."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Openings authored in the era model."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Entrance vestibule on the east front is part of the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy11a-1998-2025",
+     "note": "One-storey pavilion: two hipped glass corner blocks, a gabled entrance vestibule and a low hipped wing. The 2005 sign follows the 2012 panorama («Аптека Диалог»); in 1998–99 it was «ПЕЛИКАН продукты».",
+     "palettes": {
+      "2005": {
+       "base": {
+        "finish": "brick",
+        "color": "#9c3b32"
+       },
+       "wallV": {
+        "finish": "brick",
+        "color": "#c9967a"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#7d2a2c"
+       },
+       "wingRoof": {
+        "finish": "metal",
+        "color": "#bcb0a4"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4b50"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f2f1ec"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#4a575b"
+       },
+       "step": {
+        "finish": "stone",
+        "color": "#a8988a"
+       },
+       "ac": {
+        "finish": "metal",
+        "color": "#e5e5e0"
+       },
+       "signOld": {
+        "finish": "sign",
+        "color": "#2d7a3e",
+        "legend": [
+         [
+          "АПТЕКА ДИАЛОГ"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#ffffff"
+       }
+      },
+      "2025": {
+       "base": {
+        "finish": "brick",
+        "color": "#a04236"
+       },
+       "wallV": {
+        "finish": "brick",
+        "color": "#c38c6c"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#b9463a"
+       },
+       "wingRoof": {
+        "finish": "metal",
+        "color": "#b9463a"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4b50"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f2f1ec"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#4a575b"
+       },
+       "step": {
+        "finish": "stone",
+        "color": "#8f8d88"
+       },
+       "ac": {
+        "finish": "metal",
+        "color": "#e5e5e0"
+       },
+       "signOld": {
+        "finish": "sign",
+        "color": "#2d7a3e",
+        "legend": [
+         [
+          "АПТЕКА ДИАЛОГ"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#ffffff"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#3b3d3c"
+       },
+       "sushi": {
+        "finish": "sign",
+        "color": "#d72f2a",
+        "legend": [
+         [
+          "СУШИ СЕТ"
+         ]
+        ],
+        "tile": 3.0,
+        "flipU": true,
+        "ink": "#f5d23a"
+       },
+       "signNew": {
+        "finish": "sign",
+        "color": "#1f8a4c",
+        "legend": [
+         [
+          "АПТЕКА ЗДОРОВ.ру"
+         ]
+        ],
+        "tile": 2.8,
+        "flipU": true,
+        "ink": "#ffffff"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        14.277
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        19.063
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        14.277
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        19.063
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.35,
+        1.85
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.95,
+        3.45
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        3.55,
+        5.05
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        9.127,
+        10.627
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        10.727,
+        12.227
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        12.327,
+        13.827
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        13.863,
+        15.363
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        0.3,
+        1.8
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        15.463,
+        16.963
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        1.9,
+        3.4
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        17.063,
+        18.563
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        3.5,
+        5.0
+       ],
+       "y": [
+        0.7,
+        2.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5.5,
+        8.777
+       ],
+       "d": [
+        0,
+        1.2
+       ],
+       "y": [
+        0,
+        3.3
+       ],
+       "mat": "wallV",
+       "solid": true
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.0,
+        8.277
+       ],
+       "y": [
+        0.35,
+        2.5
+       ],
+       "d": 1.3,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "gable",
+       "edge": 1,
+       "s": [
+        -1.2,
+        5.5
+       ],
+       "d": [
+        -8.777254638059798,
+        -5.5
+       ],
+       "y": 3.3,
+       "rise": 1.9,
+       "overhang": 0.25,
+       "mat": "roof"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5.739,
+        8.539
+       ],
+       "d": [
+        1.41,
+        1.45
+       ],
+       "y": [
+        3.45,
+        3.8
+       ],
+       "mat": "signOld",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5.739,
+        8.539
+       ],
+       "d": [
+        1.41,
+        1.45
+       ],
+       "y": [
+        3.45,
+        3.8
+       ],
+       "mat": "signNew",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        4.9,
+        9.377
+       ],
+       "d": [
+        1.2,
+        2.6
+       ],
+       "y": [
+        0,
+        0.3
+       ],
+       "mat": "step",
+       "solid": true,
+       "walk": true
+      },
+      {
+       "kind": "stairs",
+       "edge": 0,
+       "axis": "d",
+       "run": [
+        3.2,
+        2.6
+       ],
+       "across": [
+        4.9,
+        9.377254638059798
+       ],
+       "top": 0.3,
+       "steps": 2,
+       "mat": "step",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 0,
+       "points": [
+        [
+         5.0,
+         2.6,
+         0.3
+        ],
+        [
+         5.0,
+         1.3,
+         0.3
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.9
+       ],
+       "post": 1.0,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 0,
+       "points": [
+        [
+         9.277254638059798,
+         2.6,
+         0.3
+        ],
+        [
+         9.277254638059798,
+         1.3,
+         0.3
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.9
+       ],
+       "post": 1.0,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "hip",
+       "edge": 0,
+       "s": [
+        0,
+        5.5
+       ],
+       "d": [
+        -5.5,
+        0
+       ],
+       "y": 3.3,
+       "rise": 2.4,
+       "overhang": 0.4,
+       "mat": "roof"
+      },
+      {
+       "kind": "hip",
+       "edge": 0,
+       "s": [
+        8.777254638059798,
+        14.277254638059798
+       ],
+       "d": [
+        -5.5,
+        0
+       ],
+       "y": 3.3,
+       "rise": 2.4,
+       "overhang": 0.4,
+       "mat": "roof"
+      },
+      {
+       "kind": "hip",
+       "edge": 1,
+       "s": [
+        5.5,
+        19.06252868850302
+       ],
+       "d": [
+        -14.277254638059798,
+        0
+       ],
+       "y": 3.3,
+       "rise": 1.0,
+       "overhang": 0.4,
+       "mat": "wingRoof"
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.55,
+        9.45
+       ],
+       "y": [
+        1.0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.05,
+        12.95
+       ],
+       "y": [
+        1.0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.55,
+        16.45
+       ],
+       "y": [
+        1.0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        7.0,
+        7.9
+       ],
+       "y": [
+        1.0,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        5.5,
+        7.1
+       ],
+       "y": [
+        1.1,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        8.6,
+        9.4
+       ],
+       "y": [
+        0.9,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        10.4,
+        11.2
+       ],
+       "y": [
+        0.9,
+        2.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        8.6,
+        11.6
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        2.35,
+        3.15
+       ],
+       "mat": "sushi",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        7.463,
+        10.463
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        2.35,
+        3.15
+       ],
+       "mat": "sushi",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        2.6,
+        3.4
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        2.2,
+        2.75
+       ],
+       "mat": "ac",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        4.2,
+        5.0
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        2.2,
+        2.75
+       ],
+       "mat": "ac",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        12.1,
+        12.9
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        2.4,
+        2.95
+       ],
+       "mat": "ac",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        13.6,
+        14.4
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        2.4,
+        2.95
+       ],
+       "mat": "ac",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        9.5,
+        10.3
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        2.2,
+        2.75
+       ],
+       "mat": "ac",
+       "eras": [
+        2005
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy11a-1982-2000",
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "presentationPeriods": [
+    {
+     "year": 2005,
+     "observedYear": 2012,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy11a-1982-2000",
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Fresh salmon brick and burgundy roof (PastVu 1998–2000, panorama 2012).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "brick",
+         "color": "#c9967a"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy11a-1982-2000",
+        "sirenevy11-panoramas-2012-2025"
+       ],
+       "note": "Fresh salmon brick and burgundy roof (PastVu 1998–2000, panorama 2012)."
+      },
+      "appearance": {
+       "value": {
+        "from": 2005,
+        "facadeColor": "#c9967a",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.45,
+        "plinthColor": "#9c3b32"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy11a-1982-2000",
+        "sirenevy11-panoramas-2012-2025"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "osm-way-144327014": {
+   "name": "Троицктеплоэнерго · бойлерная",
+   "address": "Сиреневый бульвар, 11Б",
+   "footprint": [
+    [
+     191.5,
+     220.0
+    ],
+    [
+     194.4,
+     206.5
+    ],
+    [
+     216.4,
+     211.2
+    ],
+    [
+     213.5,
+     225.0
+    ]
+   ],
+   "civic": null,
+   "lowRise": null,
+   "geometryNote": "Outline from the aerials and a 6.5 m panorama distance (±1.5 m); the OSM outline sits about 5 m north and is about 20% larger.",
+   "presence": {
+    "value": "«Троицктеплоэнерго» / «Бойлерная» at Сиреневый бульвар 11Б (Yandex geocode and org cards). Seen only on the 2024–2025 panoramas; OSM traced it from imagery in 2012. Earlier dates unknown; the 2005 presence keeps the owner low-rise rule.",
+    "confidence": "inferred",
+    "evidence": [
+     "yandex-geocode-sirenevy11b",
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Orange brick over a grey sand-lime brick base band."
+   },
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Tall one-storey hall; the west office part has two storeys."
+   },
+   "height": {
+    "value": 7.0,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "About 7 m (panorama angles, ±1 m); the west section is about 6.3 m."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      6.45
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "appearance": {
+    "value": {
+     "from": 2005,
+     "facadeColor": "#b87539",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 2.3,
+     "plinthColor": "#8a8a86"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#b87539",
+     "bayWidth": 2.25
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#b87539"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Brick colour from the 2024–2025 panoramas."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Openings authored in the era model."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Gates, doors and the external stair are part of the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy11b-substation",
+     "note": "Brick boiler substation: tall hall with two steel gates and a transom ribbon, a two-storey west office section with an external stair (2024–2025 panoramas).",
+     "palettes": {
+      "2005": {
+       "base": {
+        "finish": "brick",
+        "color": "#8a8a86"
+       },
+       "cap": {
+        "finish": "metal",
+        "color": "#8f9294"
+       },
+       "pier": {
+        "finish": "brick",
+        "color": "#b87539"
+       },
+       "gate": {
+        "finish": "metal",
+        "color": "#73433a"
+       },
+       "gateFrame": {
+        "finish": "metal",
+        "color": "#5e3530"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4a4d"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#e8e6e0"
+       },
+       "door": {
+        "finish": "metal",
+        "color": "#73433a"
+       },
+       "ac": {
+        "finish": "metal",
+        "color": "#e5e5e0"
+       },
+       "plate": {
+        "finish": "paint",
+        "color": "#2f5fa8"
+       },
+       "grille": {
+        "finish": "grating",
+        "color": "#3b3d3c"
+       },
+       "steel": {
+        "finish": "metal",
+        "color": "#5b5f5e"
+       },
+       "redRail": {
+        "finish": "metal",
+        "color": "#b3262a"
+       }
+      },
+      "2025": {
+       "base": {
+        "finish": "brick",
+        "color": "#8a8a86"
+       },
+       "cap": {
+        "finish": "metal",
+        "color": "#8f9294"
+       },
+       "pier": {
+        "finish": "brick",
+        "color": "#b87539"
+       },
+       "gate": {
+        "finish": "metal",
+        "color": "#73433a"
+       },
+       "gateFrame": {
+        "finish": "metal",
+        "color": "#5e3530"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4a4d"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#e8e6e0"
+       },
+       "door": {
+        "finish": "metal",
+        "color": "#73433a"
+       },
+       "ac": {
+        "finish": "metal",
+        "color": "#e5e5e0"
+       },
+       "plate": {
+        "finish": "paint",
+        "color": "#2f5fa8"
+       },
+       "grille": {
+        "finish": "grating",
+        "color": "#3b3d3c"
+       },
+       "steel": {
+        "finish": "metal",
+        "color": "#5b5f5e"
+       },
+       "redRail": {
+        "finish": "metal",
+        "color": "#b3262a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        13.808
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        13.808
+       ],
+       "d": [
+        -0.05,
+        0.1
+       ],
+       "y": [
+        6.95,
+        7.08
+       ],
+       "mat": "cap"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.496
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.496
+       ],
+       "d": [
+        -0.05,
+        0.1
+       ],
+       "y": [
+        6.95,
+        7.08
+       ],
+       "mat": "cap"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        14.101
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        14.101
+       ],
+       "d": [
+        -0.05,
+        0.1
+       ],
+       "y": [
+        6.95,
+        7.08
+       ],
+       "mat": "cap"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        22.561
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        22.561
+       ],
+       "d": [
+        -0.05,
+        0.1
+       ],
+       "y": [
+        6.95,
+        7.08
+       ],
+       "mat": "cap"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        8.7,
+        9.3
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        10.95,
+        11.55
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        13.2,
+        13.8
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        15.45,
+        16.05
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        17.7,
+        18.3
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        19.95,
+        20.55
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        22.2,
+        22.8
+       ],
+       "d": [
+        0,
+        0.07
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "pier"
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        11.2,
+        13.8
+       ],
+       "y": [
+        0,
+        2.2
+       ],
+       "d": 0.12,
+       "glass": "gate",
+       "frame": "gateFrame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        17.2,
+        19.8
+       ],
+       "y": [
+        0,
+        2.2
+       ],
+       "d": 0.12,
+       "glass": "gate",
+       "frame": "gateFrame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        9.4,
+        10.4
+       ],
+       "y": [
+        2.35,
+        2.8
+       ],
+       "d": 0.08,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        14.0,
+        15.0
+       ],
+       "y": [
+        2.35,
+        2.8
+       ],
+       "d": 0.08,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.4,
+        16.4
+       ],
+       "y": [
+        2.35,
+        2.8
+       ],
+       "d": 0.08,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        20.0,
+        21.0
+       ],
+       "y": [
+        2.35,
+        2.8
+       ],
+       "d": 0.08,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.0,
+        3.4
+       ],
+       "y": [
+        0.9,
+        2.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        5.2,
+        6.2
+       ],
+       "y": [
+        0,
+        2.1
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "gateFrame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.0,
+        3.4
+       ],
+       "y": [
+        3.6,
+        4.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        6.8,
+        7.6
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        3.8,
+        4.35
+       ],
+       "mat": "ac"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        7.8,
+        8.3
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.6,
+        2.9
+       ],
+       "mat": "plate"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        3.4,
+        4.6
+       ],
+       "y": [
+        3.6,
+        4.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.4,
+        7.6
+       ],
+       "y": [
+        3.6,
+        4.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.4,
+        7.6
+       ],
+       "y": [
+        0.9,
+        2.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        6.3,
+        7.7
+       ],
+       "d": [
+        0.05,
+        0.1
+       ],
+       "y": [
+        0.9,
+        2.0
+       ],
+       "mat": "grille"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        9.5,
+        10.5
+       ],
+       "y": [
+        0,
+        2.1
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "gateFrame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.6,
+        2.6
+       ],
+       "y": [
+        3.4,
+        5.5
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "gateFrame",
+       "divisions": 1
+      },
+      {
+       "kind": "stairs",
+       "edge": 0,
+       "axis": "s",
+       "run": [
+        3.0,
+        10.0
+       ],
+       "across": [
+        0.3,
+        1.4
+       ],
+       "top": 3.4,
+       "steps": 12,
+       "mat": "steel"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        1.2,
+        3.0
+       ],
+       "d": [
+        0.3,
+        1.4
+       ],
+       "y": [
+        3.28,
+        3.4
+       ],
+       "mat": "steel",
+       "walk": true,
+       "solid": true
+      },
+      {
+       "kind": "rail",
+       "edge": 0,
+       "points": [
+        [
+         10.0,
+         1.4,
+         {
+          "ground": 0
+         }
+        ],
+        [
+         3.0,
+         1.4,
+         3.4
+        ],
+        [
+         1.2,
+         1.4,
+         3.4
+        ]
+       ],
+       "mat": "redRail",
+       "heights": [
+        1.0
+       ],
+       "post": 1.5
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.0,
+        2.0
+       ],
+       "y": [
+        4.5,
+        5.3
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.2,
+        0.9
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.6,
+        2.9
+       ],
+       "mat": "plate"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   }
+  },
+  "reference-s11-kiosk": {
+   "id": "reference-s11-kiosk",
+   "osmId": 0,
+   "address": "Сиреневый бульвар · киоск «Мороженое»",
+   "footprint": [
+    [
+     233.25,
+     252.75
+    ],
+    [
+     236.75,
+     252.75
+    ],
+    [
+     236.75,
+     255.25
+    ],
+    [
+     233.25,
+     255.25
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "height": {
+    "value": 2.8,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Ice-cream kiosk west of 11А (OSM node 6521449037 sits on the phantom outline 694519272, about 11 m east). Blue-and-white «МОРОЖЕНОЕ» kiosk with a small pyramidal roof in 2012 (position ±3 m), grey flat-roofed kiosk with a red logo in 2025."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "presence": {
+    "value": "Ice-cream kiosk west of 11А (OSM node 6521449037 sits on the phantom outline 694519272, about 11 m east). Blue-and-white «МОРОЖЕНОЕ» kiosk with a small pyramidal roof in 2012 (position ±3 m), grey flat-roofed kiosk with a red logo in 2025.",
+    "confidence": "unknown",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Ice-cream kiosk west of 11А (OSM node 6521449037 sits on the phantom outline 694519272, about 11 m east). Blue-and-white «МОРОЖЕНОЕ» kiosk with a small pyramidal roof in 2012 (position ±3 m), grey flat-roofed kiosk with a red logo in 2025."
+    }
+   ],
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "metal",
+      "color": "#a9adb0"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "paint",
+      "color": "#e9eef5"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Ice-cream kiosk west of 11А (OSM node 6521449037 sits on the phantom outline 694519272, about 11 m east). Blue-and-white «МОРОЖЕНОЕ» kiosk with a small pyramidal roof in 2012 (position ±3 m), grey flat-roofed kiosk with a red logo in 2025."
+   },
+   "appearance": {
+    "value": {
+     "from": 2005,
+     "facadeColor": "#a9adb0",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 0.2,
+     "plinthColor": "#6f6c68"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "presentationPeriods": [
+    {
+     "year": 2005,
+     "observedYear": 2012,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Blue-and-white kiosk (2012 panorama).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "paint",
+         "color": "#e9eef5"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "sirenevy11-panoramas-2012-2025"
+       ],
+       "note": "Blue-and-white kiosk (2012 panorama)."
+      }
+     }
+    }
+   ],
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy11-kiosk",
+     "note": "Ice-cream kiosk west of 11А (OSM node 6521449037 sits on the phantom outline 694519272, about 11 m east). Blue-and-white «МОРОЖЕНОЕ» kiosk with a small pyramidal roof in 2012 (position ±3 m), grey flat-roofed kiosk with a red logo in 2025.",
+     "palettes": {
+      "2005": {
+       "roof": {
+        "finish": "metal",
+        "color": "#2f63b0"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4b50"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f2f2ee"
+       },
+       "signOld": {
+        "finish": "sign",
+        "color": "#f2f2ee",
+        "legend": [
+         [
+          "МОРОЖЕНОЕ"
+         ]
+        ],
+        "tile": 2.6,
+        "flipU": true,
+        "ink": "#2f63b0"
+       }
+      },
+      "2025": {
+       "roof": {
+        "finish": "metal",
+        "color": "#8d9196"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4b50"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f2f2ee"
+       },
+       "signOld": {
+        "finish": "sign",
+        "color": "#f2f2ee",
+        "legend": [
+         [
+          "МОРОЖЕНОЕ"
+         ]
+        ],
+        "tile": 2.6,
+        "flipU": true,
+        "ink": "#2f63b0"
+       },
+       "logo": {
+        "finish": "paint",
+        "color": "#d72f2a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "hip",
+       "edge": 0,
+       "s": [
+        0,
+        3.5
+       ],
+       "d": [
+        -2.5,
+        0
+       ],
+       "y": 2.5,
+       "rise": 0.7,
+       "overhang": 0.25,
+       "mat": "roof",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -0.5,
+        4.0
+       ],
+       "d": [
+        -3.0,
+        0.3
+       ],
+       "y": [
+        2.5,
+        2.8
+       ],
+       "mat": "roof",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0.45,
+        3.05
+       ],
+       "d": [
+        0.02,
+        0.06
+       ],
+       "y": [
+        1.85,
+        2.175
+       ],
+       "mat": "signOld",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        1.4,
+        2.1
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        1.9,
+        2.4
+       ],
+       "mat": "logo",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        0.4,
+        2.9
+       ],
+       "y": [
+        0.9,
+        1.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   }
+  },
+  "reference-s11b-utility": {
+   "id": "reference-s11b-utility",
+   "osmId": 0,
+   "address": "Сиреневый бульвар, 11Б · хозяйственный корпус",
+   "footprint": [
+    [
+     175.0,
+     210.0
+    ],
+    [
+     191.5,
+     213.5
+    ],
+    [
+     190.0,
+     220.5
+    ],
+    [
+     173.5,
+     217.0
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "height": {
+    "value": 3.5,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Low brick utility building west of 11Б (2024 panoramas and the Google roof): orange brick on a grey base, concrete top band with perforated blocks, corrugated asbestos roof edge, blank sign panel and a metal door. Not in OSM; earlier eras unknown."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "presence": {
+    "value": "Low brick utility building west of 11Б (2024 panoramas and the Google roof): orange brick on a grey base, concrete top band with perforated blocks, corrugated asbestos roof edge, blank sign panel and a metal door. Not in OSM; earlier eras unknown.",
+    "confidence": "unknown",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2025
+   ],
+   "presencePeriods": [],
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#b87539"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ],
+    "note": "Low brick utility building west of 11Б (2024 panoramas and the Google roof): orange brick on a grey base, concrete top band with perforated blocks, corrugated asbestos roof edge, blank sign panel and a metal door. Not in OSM; earlier eras unknown."
+   },
+   "appearance": {
+    "value": {
+     "from": 2025,
+     "facadeColor": "#b87539",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 0.6,
+     "plinthColor": "#8a8a86"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy11b-utility",
+     "note": "Low brick utility building west of 11Б (2024 panoramas and the Google roof): orange brick on a grey base, concrete top band with perforated blocks, corrugated asbestos roof edge, blank sign panel and a metal door. Not in OSM; earlier eras unknown.",
+     "palettes": {
+      "2025": {
+       "base": {
+        "finish": "brick",
+        "color": "#8a8a86"
+       },
+       "band": {
+        "finish": "grating",
+        "color": "#b9b6ae"
+       },
+       "door": {
+        "finish": "metal",
+        "color": "#6d6f6c"
+       },
+       "frame": {
+        "finish": "metal",
+        "color": "#5c5f5c"
+       },
+       "glass": {
+        "finish": "metal",
+        "color": "#6d6f6c"
+       },
+       "panel": {
+        "finish": "metal",
+        "color": "#9a9c9a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        16.867
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.6
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        7.159
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.6
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        16.867
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.6
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        7.159
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.6
+       ],
+       "mat": "base"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        16.867
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        2.8,
+        3.5
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        7.159
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        2.8,
+        3.5
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        16.867
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        2.8,
+        3.5
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        7.159
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        2.8,
+        3.5
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        11.0,
+        12.1
+       ],
+       "y": [
+        0,
+        2.1
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        3.0,
+        8.0
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        1.3,
+        2.3
+       ],
+       "mat": "panel"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy11-panoramas-2012-2025"
+    ]
+   }
+  }
+ },
+ "trees": [
+  {
+   "id": "s11a-grove-1985-0",
+   "position": [
+    256.37,
+    239.8
+   ],
+   "height": 17.555663717910647,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-1",
+   "position": [
+    241.19,
+    238.63
+   ],
+   "height": 17.650115538854152,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-2",
+   "position": [
+    243.72,
+    259.7
+   ],
+   "height": 15.840302688069642,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-3",
+   "position": [
+    255.69,
+    232.48
+   ],
+   "height": 15.717667430173606,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-4",
+   "position": [
+    235.28,
+    239.96
+   ],
+   "height": 16.29830940440297,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-5",
+   "position": [
+    246.39,
+    249.4
+   ],
+   "height": 15.58432941371575,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-6",
+   "position": [
+    243.72,
+    233.29
+   ],
+   "height": 16.84124958794564,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-7",
+   "position": [
+    236.13,
+    250.39
+   ],
+   "height": 17.465237719472498,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-8",
+   "position": [
+    246.36,
+    242.91
+   ],
+   "height": 17.920283443294466,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-9",
+   "position": [
+    238.04,
+    226.67
+   ],
+   "height": 15.85477334400639,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-10",
+   "position": [
+    236.0,
+    257.59
+   ],
+   "height": 17.394018916413188,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-11",
+   "position": [
+    250.95,
+    225.76
+   ],
+   "height": 17.537532810587436,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-grove-1985-12",
+   "position": [
+    245.51,
+    224.99
+   ],
+   "height": 15.232229115441442,
+   "species": "birch",
+   "crownRadius": 3.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Birch grove on the site of the later pavilion (PastVu 617606, 664987, 1528921); positions illustrative."
+  },
+  {
+   "id": "s11a-sapling-1985-0",
+   "position": [
+    262.45,
+    211.44
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 0.9,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Planted saplings on the meadow by the boulevard path (PastVu 1453694, 1528921)."
+  },
+  {
+   "id": "s11a-sapling-1985-1",
+   "position": [
+    258.83,
+    220.77
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 0.9,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Planted saplings on the meadow by the boulevard path (PastVu 1453694, 1528921)."
+  },
+  {
+   "id": "s11a-sapling-1985-2",
+   "position": [
+    262.22,
+    241.58
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 0.9,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Planted saplings on the meadow by the boulevard path (PastVu 1453694, 1528921)."
+  },
+  {
+   "id": "s11a-sapling-1985-3",
+   "position": [
+    263.11,
+    232.79
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 0.9,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Planted saplings on the meadow by the boulevard path (PastVu 1453694, 1528921)."
+  },
+  {
+   "id": "s11a-sapling-1985-4",
+   "position": [
+    258.61,
+    247.66
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 0.9,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000"
+   ],
+   "note": "Planted saplings on the meadow by the boulevard path (PastVu 1453694, 1528921)."
+  },
+  {
+   "id": "s11a-spruce-0",
+   "position": [
+    239.0,
+    225.5
+   ],
+   "height": 13.0,
+   "species": "spruce",
+   "crownRadius": 2.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Norway spruces by the SW corner (2021–2025 panoramas)."
+  },
+  {
+   "id": "s11a-spruce-1",
+   "position": [
+    237.5,
+    231.0
+   ],
+   "height": 13.0,
+   "species": "spruce",
+   "crownRadius": 2.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Norway spruces by the SW corner (2021–2025 panoramas)."
+  },
+  {
+   "id": "s11a-broadleaf-0",
+   "position": [
+    228.0,
+    248.0
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 3.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Birch, maple and linden mass west of the pavilion (2021–2025 panoramas)."
+  },
+  {
+   "id": "s11a-broadleaf-2005-0",
+   "position": [
+    228.0,
+    248.0
+   ],
+   "height": 9.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "The same group, younger (2012 panorama)."
+  },
+  {
+   "id": "s11a-broadleaf-1",
+   "position": [
+    229.5,
+    258.5
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 3.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Birch, maple and linden mass west of the pavilion (2021–2025 panoramas)."
+  },
+  {
+   "id": "s11a-broadleaf-2005-1",
+   "position": [
+    229.5,
+    258.5
+   ],
+   "height": 9.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "The same group, younger (2012 panorama)."
+  },
+  {
+   "id": "s11a-broadleaf-2",
+   "position": [
+    240.5,
+    264.5
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 3.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Birch, maple and linden mass west of the pavilion (2021–2025 panoramas)."
+  },
+  {
+   "id": "s11a-broadleaf-2005-2",
+   "position": [
+    240.5,
+    264.5
+   ],
+   "height": 9.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "The same group, younger (2012 panorama)."
+  },
+  {
+   "id": "s11a-broadleaf-3",
+   "position": [
+    226.0,
+    262.0
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 3.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Birch, maple and linden mass west of the pavilion (2021–2025 panoramas)."
+  },
+  {
+   "id": "s11a-broadleaf-2005-3",
+   "position": [
+    226.0,
+    262.0
+   ],
+   "height": 9.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "The same group, younger (2012 panorama)."
+  },
+  {
+   "id": "s11a-chestnut-0",
+   "position": [
+    270.0,
+    207.0
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Horse-chestnuts on the boulevard SE of the pavilion (2024 panorama)."
+  },
+  {
+   "id": "s11a-chestnut-1",
+   "position": [
+    273.5,
+    213.0
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Horse-chestnuts on the boulevard SE of the pavilion (2024 panorama)."
+  }
+ ],
+ "paths": [
+  {
+   "id": "s11a-entry-walk",
+   "name": "Сиреневый 11А · вход",
+   "kind": "footway",
+   "width": 2.4,
+   "surface": "paving_stones",
+   "points": [
+    [
+     262.0,
+     240.2
+    ],
+    [
+     278.8,
+     240.6
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy11a-1982-2000",
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Paved entry walk from the boulevard to the pavilion vestibule (1998–2000 photos, 2012–2025 panoramas)."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy11a-1982-2000",
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Paved entry walk from the boulevard to the pavilion vestibule (1998–2000 photos, 2012–2025 panoramas)."
+    }
+   ]
+  },
+  {
+   "id": "s11a-south-walk",
+   "name": "Сиреневый 11А · вдоль южного фасада",
+   "kind": "footway",
+   "width": 1.8,
+   "surface": "paving_stones",
+   "points": [
+    [
+     262.0,
+     240.2
+    ],
+    [
+     261.9,
+     231.4
+    ],
+    [
+     241.0,
+     227.6
+    ],
+    [
+     233.6,
+     224.0
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Paver sidewalk along the south facade to the west parking (2021–2025 panoramas)."
+    }
+   ]
+  },
+  {
+   "id": "s11a-north-path",
+   "name": "Сиреневый 11А · северная дорожка",
+   "kind": "footway",
+   "width": 1.6,
+   "surface": "paving_stones",
+   "points": [
+    [
+     262.0,
+     240.2
+    ],
+    [
+     261.5,
+     250.5
+    ],
+    [
+     254.0,
+     251.0
+    ],
+    [
+     243.0,
+     260.0
+    ],
+    [
+     240.0,
+     263.3
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy11-panoramas-2012-2025"
+     ],
+     "note": "Diagonal paver path across the north lawn (2021–2025 panoramas)."
+    }
+   ]
+  }
+ ],
+ "fences": [
+  {
+   "id": "s11a-lawn-railing",
+   "points": [
+    [
+     263.0,
+     226.5
+    ],
+    [
+     263.0,
+     238.8
+    ],
+    [
+     263.0,
+     241.8
+    ],
+    [
+     262.8,
+     249.5
+    ]
+   ],
+   "style": "picket",
+   "height": 0.6,
+   "color": "#2a2b2b",
+   "from": 2005,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 1,
+     "start": 0,
+     "end": 3.0
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy11a-1982-2000",
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Low black railing on a white kerb round the east lawn, open at the entry walk (PastVu 1086400, 2021–2025 panoramas)."
+  }
+ ],
+ "objects": [
+  {
+   "id": "s11b-lamp",
+   "kind": "lamp",
+   "position": [
+    180.0,
+    206.0
+   ],
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Cobra-head street lamp by the substation drive (2024–2025 panoramas)."
+  }
+ ],
+ "hedges": [
+  {
+   "id": "s11a-hedge-south",
+   "kind": "shrubs",
+   "width": 1.3,
+   "height": 1.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "roadside-hedge-panoramas-2025"
+   ],
+   "note": "Shrub row seen on the right in the 2025 panorama looking along the route; offset/length estimated. Split at the 11А entry walk (kindergarten/pavilion review 2026-12-16).",
+   "points": [
+    [
+     268.83,
+     236.63
+    ],
+    [
+     269.65,
+     232.58
+    ],
+    [
+     270.46,
+     228.53
+    ],
+    [
+     271.27,
+     224.49
+    ],
+    [
+     271.88,
+     221.45
+    ]
+   ]
+  }
+ ],
+ "spaces": [
+  {
+   "id": "s11b-yard",
+   "name": "Сиреневый 11Б · асфальтированный двор",
+   "style": "asphalt",
+   "lift": 0.03,
+   "from": 2025,
+   "to": 2025,
+   "points": [
+    [
+     193.8,
+     206.0
+    ],
+    [
+     216.0,
+     210.6
+    ],
+    [
+     223.0,
+     207.0
+    ],
+    [
+     224.5,
+     203.5
+    ],
+    [
+     196.0,
+     199.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy11-panoramas-2012-2025"
+   ],
+   "note": "Asphalt yard south and east of the substation (2024–2025 panoramas)."
+  }
+ ],
+ "eraEdits": [
+  {
+   "collection": "buildings",
+   "id": "osm-way-694519272",
+   "action": "remove",
+   "note": "Phantom outline: OSM 2019 trace of the ice-cream kiosk node; the kiosk stands about 11 m west (reference-s11-kiosk)."
+  },
+  {
+   "collection": "hedges",
+   "id": "hedge-osm-way-27950188-380-right-0",
+   "action": "set",
+   "fields": {
+    "points": [
+     [
+      265.45,
+      253.46
+     ],
+     [
+      266.34,
+      249.05
+     ],
+     [
+      267.21,
+      244.72
+     ]
+    ]
+   },
+   "note": "Opened at the 11А entry walk; the southern part continues as s11a-hedge-south."
+  },
+  {
+   "collection": "paths",
+   "id": "s11a-entry-walk",
+   "action": "dropYears",
+   "years": [
+    1985
+   ],
+   "note": "No pavilion before about 1998; the 1985 continuity copy is withdrawn."
+  }
+ ]
+}

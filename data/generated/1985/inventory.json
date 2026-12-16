@@ -266,9 +266,30 @@
       "evidence": []
     },
     "presence": {
-      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "value": "Kindergarten №3 «Светлячок» (since 2018 Гимназия им. Пушкова, дошкольное отделение №3). Standing in PastVu 660332 (1980–1990); buff brick in 1999–2000; colour-mosaic ventilated facade on the 2024–2025 panoramas. Build year unknown (about 1975–80, inferred).",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104631",
+    "address": "Сиреневый бульвар, 9 · зал",
+    "stage": "complete",
+    "completed": {
+      "value": null,
       "confidence": "unknown",
       "evidence": []
+    },
+    "presence": {
+      "value": "Tall one-storey hall block of the kindergarten (sports/music hall; the «одноэтажное крыло» of the 2018 repair news), joined by a one-storey link. Seen in PastVu 1078861 (1999) and the 2024 panoramas with the «Сиреневый 9» plate.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
     }
   },
   {
@@ -338,13 +359,39 @@
     "completed": {
       "value": null,
       "confidence": "unknown",
-      "evidence": []
+      "evidence": [
+        "pastvu-kg4-1976-1997"
+      ],
+      "note": "Complete by 1979–80 (PastVu 1247351, 664993); year unknown. «Открыт с 1981» in one snippet is unverified."
     },
     "presence": {
-      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "value": "Детский сад №2 «Рябинка» (ведомственный комбинат ТРИНИТИ, later ГОРОНО); since 2018 «Гимназия им. Н.В. Пушкова, дошкольное отделение № 2». Complete with fence and planted yard on PastVu 664993 (1976–79) and 1247351 (1979–80).",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025",
+        "registry-kg4-ryabinka"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-44104645",
+    "address": "Сиреневый бульвар, 4 · зал",
+    "stage": "complete",
+    "completed": {
+      "value": null,
       "confidence": "unknown",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-kg4-1976-1997"
+      ],
+      "note": "Built with the main body (by 1979–80)."
+    },
+    "presence": {
+      "value": "North hall block of the kindergarten, visible with a ribbed roof on PastVu 664993 (1976–79); joined to the main body by a low link.",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
       ]
     }
   },
@@ -620,6 +667,28 @@
       "evidence": [
         "operator-passport-58755"
       ]
+    }
+  },
+  {
+    "id": "osm-way-44104667",
+    "address": "Юбилейная улица, 1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998"
+      ],
+      "note": "Unknown; standing by 1975 (PastVu 2516330). Neighbours date from 1967–71."
+    },
+    "presence": {
+      "value": "Детский сад №6 (OSM old_name «№37», unverified); merged into «Успех» in 2015. Standing by 1975 (PastVu 2516330) and photographed inside its fence in 1985–87 (1318440–1318445, 1591348–1591350). Buff brick until the 2015–18 re-cladding (Yandex 2015-06 brick, 2018-08 panels).",
+      "confidence": "inferred",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
     }
   },
   {
@@ -1583,6 +1652,490 @@
       "evidence": [
         "pastvu-boiler-1977-2000",
         "boiler-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-w",
+    "address": "Сиреневый бульвар, 9 · западная пристройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey западная пристройка of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-sw",
+    "address": "Сиреневый бульвар, 9 · юго-западная пристройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey юго-западная пристройка of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-s",
+    "address": "Сиреневый бульвар, 9 · южная остеклённая пристройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey южная остеклённая пристройка of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-e",
+    "address": "Сиреневый бульвар, 9 · восточный вход",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey восточный вход of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-nw",
+    "address": "Сиреневый бульвар, 9 · северо-западная пристройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey северо-западная пристройка of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-ne",
+    "address": "Сиреневый бульвар, 9 · северо-восточная пристройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey северо-восточная пристройка of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-link",
+    "address": "Сиреневый бульвар, 9 · переход к залу",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "One-storey переход к залу of Детский сад №3 (2024 panoramas and aerial; the glazed E head is seen in PastVu 1078861, 1999). Original with the building (inferred); outline ±1.5 m.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-0",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-1",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-2",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-3",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-4",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-5",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg9-veranda-6",
+    "address": "Сиреневый бульвар, 9 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group shade veranda (roof position from the aerial; 2024 panoramas show blue-walled shelters with coloured roofs, PastVu 1078863 (1999) brick back walls and light-grey asbestos pitched roofs). 1985 inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg1-shed",
+    "address": "Юбилейная улица, 1 · сарай",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg1-veranda-0",
+    "address": "Юбилейная улица, 1 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg1-veranda-1",
+    "address": "Юбилейная улица, 1 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg1-veranda-2",
+    "address": "Юбилейная улица, 1 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg1-veranda-3",
+    "address": "Юбилейная улица, 1 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg1-veranda-4",
+    "address": "Юбилейная улица, 1 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-veranda-0",
+    "address": "Сиреневый бульвар, 4 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Attached one-storey group veranda at an arm end: flat roof with a deep white fascia, thin posts and a low parapet in 1976–86 (PastVu 664993, 1315693); brown timber with yellow posts by 1996–2012; grey metal canopy with coloured posts in 2024.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-veranda-3",
+    "address": "Сиреневый бульвар, 4 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Attached one-storey group veranda at an arm end: flat roof with a deep white fascia, thin posts and a low parapet in 1976–86 (PastVu 664993, 1315693); brown timber with yellow posts by 1996–2012; grey metal canopy with coloured posts in 2024.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-veranda-7",
+    "address": "Сиреневый бульвар, 4 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Attached one-storey group veranda at an arm end: flat roof with a deep white fascia, thin posts and a low parapet in 1976–86 (PastVu 664993, 1315693); brown timber with yellow posts by 1996–2012; grey metal canopy with coloured posts in 2024.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-veranda-10",
+    "address": "Сиреневый бульвар, 4 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Attached one-storey group veranda at an arm end: flat roof with a deep white fascia, thin posts and a low parapet in 1976–86 (PastVu 664993, 1315693); brown timber with yellow posts by 1996–2012; grey metal canopy with coloured posts in 2024.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-veranda-13",
+    "address": "Сиреневый бульвар, 4 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Attached one-storey group veranda at an arm end: flat roof with a deep white fascia, thin posts and a low parapet in 1976–86 (PastVu 664993, 1315693); brown timber with yellow posts by 1996–2012; grey metal canopy with coloured posts in 2024.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-veranda-16",
+    "address": "Сиреневый бульвар, 4 · веранда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Attached one-storey group veranda at an arm end: flat roof with a deep white fascia, thin posts and a low parapet in 1976–86 (PastVu 664993, 1315693); brown timber with yellow posts by 1996–2012; grey metal canopy with coloured posts in 2024.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-kg4-link",
+    "address": "Сиреневый бульвар, 4 · переход",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Low one-storey link between the main body and the hall block (aerial; inferred to date from construction).",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
       ]
     }
   }

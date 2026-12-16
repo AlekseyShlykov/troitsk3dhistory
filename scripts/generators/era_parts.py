@@ -174,3 +174,27 @@ def era_presentations(finishes, evidence, note, years=(1985, 2005), extra=None, 
         model.update((extra or {}).get(y, {}))
         out.append({'year': y, 'observedYear': (observed or {}).get(y, y), 'confidence': 'inferred', 'evidence': list(evidence), 'note': note, 'model': model})
     return out
+
+
+def veranda(rid, address, fp, palettes, note, evidence, observed, roof='gable', wall=2.3, stripes=None):
+    """Open group veranda of a kindergarten: back wall on edge 0, half side walls, front posts,
+    a low floor and a gable or flat roof. The host body is a 0.3 m utility plinth.
+    `palettes` maps era -> {back, side, post, floor, roof[, stripeN]}; `stripes` paints the
+    back wall in N vertical colour strips (keys stripe0..stripeN-1) for the eras listed."""
+    F = Frame(fp)
+    L0, L1 = F.length(0), F.length(1)
+    parts = [box(0, [0, L0], [-.25, 0], [0, wall], 'back', solid=True),
+             box(1, [0, L1*.6], [-.2, 0], [0, wall], 'side', solid=True), box(3, [L1*.4, L1], [-.2, 0], [0, wall], 'side', solid=True),
+             box(2, [.1, .3], [-.3, -.1], [0, wall], 'post'), box(2, [L0-.3, L0-.1], [-.3, -.1], [0, wall], 'post'),
+             box(2, [.2, L0-.2], [-L1+.4, -.2], [0, .12], 'floor', walk=True)]
+    if stripes:
+        n, eras = stripes
+        for k in range(n):
+            parts.append(box(0, [L0*k/n, L0*(k+1)/n], [.0, .04], [0, wall], 'stripe%d' % k, eras))
+    if roof == 'gable':
+        parts.append({'kind': 'gable', 'edge': 0, 's': [0, L0], 'd': [-L1, 0], 'y': wall, 'rise': .55, 'overhang': .3, 'mat': 'roof'})
+    else:
+        parts.append(box(0, [-.3, L0+.3], [-L1-.3, .3], [wall, wall+.15], 'roof'))
+    return reference_building(rid, address, fp, 'utility', 1, .3, observed, note, evidence, {
+        'lowRise': attr({'kind': 'utility', 'wallColor': '#9a978f', 'roofColor': '#9a978f', 'roofHeight': .05}, evidence, note),
+        'eraModel': attr({'basis': 'kindergarten-veranda', 'note': note, 'palettes': palettes, 'parts': parts}, evidence)})

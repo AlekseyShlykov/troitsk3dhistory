@@ -25,7 +25,9 @@ describe('modern frontage and fences',()=>{
   // school/market reviews of 2026-12-15, each carrying its photo evidence.
   const reviewed=['pastvu-school1-1965-2000','pastvu-school3-1977-1999','school5-panoramas-2010-2025','pastvu-market-1984-2000','market-panoramas-2010-2025',
    // 2026-12-16 civic review: 1984 satellite site hoarding, 1980s photographs and 2010–2012 panoramas.
-   'usgs-1984-troitsk-etomesto','pastvu-sirenevy8-1980-2000','sirenevy8-panoramas-2012-2025','kidclinic5-panoramas-2010-2025'];
+   'usgs-1984-troitsk-etomesto','pastvu-sirenevy8-1980-2000','sirenevy8-panoramas-2012-2025','kidclinic5-panoramas-2010-2025',
+   // 2026-12-16 kindergarten and Сиреневый 11 review: 1975–2000 photographs and 2010–2012 panoramas.
+   'pastvu-kg1-1975-1998','kg1-panoramas-2010-2025','pastvu-kg4-1976-1997','kg4-panoramas-2012-2025','pastvu-kg9-1980-2000','pastvu-sirenevy11a-1982-2000','sirenevy11-panoramas-2012-2025'];
   for(const y of [1985,2005] as const)for(const f of fencesAt(data,y).filter(f=>f.style!=='po2'&&!f.id.startsWith('school-fence-')))expect(f.evidence.some(e=>reviewed.includes(e)),f.id).toBe(true);
   expect(sportsAt(data,1985).map(s=>[s.id,s.historic])).toEqual([['school3-field-1985',true]]);
   expect(sportsAt(data,2005).map(s=>s.id).sort()).toEqual(['school5-gravel-field-2005','sport-447227601']);

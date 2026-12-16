@@ -14,7 +14,7 @@ const low=JSON.parse(readFileSync('public/assets/buildings/low-panel/five-floors
 describe('shared2025 building appearance with independent historical presence',()=>{
  it('preserves dated inventories, footprints, completion stages and source attributes',()=>{
   const original=JSON.stringify(data);
-  for(const [year,count] of [[1985,80],[2005,248],[2025,280]] as const){
+  for(const [year,count] of [[1985,110],[2005,275],[2025,315]] as const){
    const historic=snapshot(data,year),models=buildingModelsAt(data,year);
    expect(models).toHaveLength(count);expect(models.map(b=>b.id)).toEqual(historic.map(b=>b.id));
    for(const [i,b] of models.entries()){

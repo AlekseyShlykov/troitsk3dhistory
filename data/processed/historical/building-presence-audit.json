@@ -1089,7 +1089,7 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-presence-all-eras-2026"
+        "pastvu-kg9-1980-2000"
       ],
       "completed": null
     },
@@ -1100,7 +1100,7 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-presence-all-eras-2026"
+        "pastvu-kg9-1980-2000"
       ],
       "completed": null
     },
@@ -1117,27 +1117,29 @@
     },
     {
       "id": "osm-way-44104631",
-      "address": "Unidentified building",
+      "address": "Сиреневый бульвар, 9 · зал",
       "year": 1985,
-      "stage": "absent",
-      "reason": "historical-presence-unconfirmed",
-      "evidence": [],
-      "completed": null
-    },
-    {
-      "id": "osm-way-44104631",
-      "address": "Unidentified building",
-      "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-2005-low-rise-2026"
+        "pastvu-kg9-1980-2000"
       ],
       "completed": null
     },
     {
       "id": "osm-way-44104631",
-      "address": "Unidentified building",
+      "address": "Сиреневый бульвар, 9 · зал",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "osm-way-44104631",
+      "address": "Сиреневый бульвар, 9 · зал",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -1285,7 +1287,7 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-presence-all-eras-2026"
+        "pastvu-kg4-1976-1997"
       ],
       "completed": null
     },
@@ -1296,7 +1298,8 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-presence-all-eras-2026"
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
       ],
       "completed": null
     },
@@ -1313,29 +1316,30 @@
     },
     {
       "id": "osm-way-44104645",
-      "address": "Unidentified building",
+      "address": "Сиреневый бульвар, 4 · зал",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-kg4-1976-1997"
       ],
       "completed": null
     },
     {
       "id": "osm-way-44104645",
-      "address": "Unidentified building",
+      "address": "Сиреневый бульвар, 4 · зал",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-2005-low-rise-2026"
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
       ],
       "completed": null
     },
     {
       "id": "osm-way-44104645",
-      "address": "Unidentified building",
+      "address": "Сиреневый бульвар, 4 · зал",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -1680,9 +1684,12 @@
       "address": "Сиреневый бульвар, 11А",
       "year": 1985,
       "stage": "absent",
-      "reason": "historical-presence-unconfirmed",
-      "evidence": [],
-      "completed": null
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-sirenevy11a-1982-2000",
+        "sirenevy11-panoramas-2012-2025"
+      ],
+      "completed": 1998
     },
     {
       "id": "osm-way-47463138",
@@ -1691,20 +1698,21 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-2005-low-rise-2026"
+        "pastvu-sirenevy11a-1982-2000",
+        "sirenevy11-panoramas-2012-2025"
       ],
-      "completed": null
+      "completed": 1998
     },
     {
       "id": "osm-way-47463138",
       "address": "Сиреневый бульвар, 11А",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-sirenevy11a-1982-2000"
       ],
-      "completed": null
+      "completed": 1998
     },
     {
       "id": "osm-way-84301838",
@@ -1990,7 +1998,7 @@
     },
     {
       "id": "osm-way-144327014",
-      "address": "Троицктеплоэнерго",
+      "address": "Сиреневый бульвар, 11Б",
       "year": 1985,
       "stage": "absent",
       "reason": "historical-presence-unconfirmed",
@@ -1999,7 +2007,7 @@
     },
     {
       "id": "osm-way-144327014",
-      "address": "Троицктеплоэнерго",
+      "address": "Сиреневый бульвар, 11Б",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
@@ -2010,7 +2018,7 @@
     },
     {
       "id": "osm-way-144327014",
-      "address": "Троицктеплоэнерго",
+      "address": "Сиреневый бульвар, 11Б",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -3174,37 +3182,6 @@
       "completed": null
     },
     {
-      "id": "osm-way-694519272",
-      "address": "Unidentified building",
-      "year": 1985,
-      "stage": "absent",
-      "reason": "historical-presence-unconfirmed",
-      "evidence": [],
-      "completed": null
-    },
-    {
-      "id": "osm-way-694519272",
-      "address": "Unidentified building",
-      "year": 2005,
-      "stage": "complete",
-      "reason": "dated-observation",
-      "evidence": [
-        "building-panorama-audit-2026"
-      ],
-      "completed": null
-    },
-    {
-      "id": "osm-way-694519272",
-      "address": "Unidentified building",
-      "year": 2025,
-      "stage": "complete",
-      "reason": "contemporary-baseline",
-      "evidence": [
-        "osm-versions-2025"
-      ],
-      "completed": null
-    },
-    {
       "id": "osm-way-696951549",
       "address": "Unidentified building",
       "year": 1985,
@@ -3807,10 +3784,10 @@
       "id": "osm-way-44104667",
       "address": "Юбилейная улица, 1",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "yubileynaya-osm-2025"
+        "pastvu-kg1-1975-1998"
       ],
       "completed": null
     },
@@ -3821,7 +3798,8 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "building-panorama-audit-2026"
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
       ],
       "completed": null
     },
@@ -4301,36 +4279,38 @@
     },
     {
       "id": "osm-relation-2611806",
-      "address": "Сиреневый бульвар, 17",
+      "address": "Сиреневый бульвар, 17 · бассейн",
       "year": 1985,
       "stage": "absent",
       "reason": "outside-observed-periods",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-pool17-1998-2000",
+        "pool17-panoramas-2012-2025"
       ],
-      "completed": null
+      "completed": 1989
     },
     {
       "id": "osm-relation-2611806",
-      "address": "Сиреневый бульвар, 17",
+      "address": "Сиреневый бульвар, 17 · бассейн",
       "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-2005-low-rise-2026"
+        "pastvu-pool17-1998-2000",
+        "pool17-panoramas-2012-2025"
       ],
-      "completed": null
+      "completed": 1989
     },
     {
       "id": "osm-relation-2611806",
-      "address": "Сиреневый бульвар, 17",
+      "address": "Сиреневый бульвар, 17 · бассейн",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "mchs-declaration-pool17-2025"
       ],
-      "completed": null
+      "completed": 1989
     },
     {
       "id": "osm-relation-9604729",
@@ -9579,6 +9559,1277 @@
     {
       "id": "reference-boiler-stacks",
       "address": "Лесная улица, 8а · дымовые трубы котельной",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-w",
+      "address": "Сиреневый бульвар, 9 · западная пристройка",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-w",
+      "address": "Сиреневый бульвар, 9 · западная пристройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-w",
+      "address": "Сиреневый бульвар, 9 · западная пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-sw",
+      "address": "Сиреневый бульвар, 9 · юго-западная пристройка",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-sw",
+      "address": "Сиреневый бульвар, 9 · юго-западная пристройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-sw",
+      "address": "Сиреневый бульвар, 9 · юго-западная пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-s",
+      "address": "Сиреневый бульвар, 9 · южная остеклённая пристройка",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-s",
+      "address": "Сиреневый бульвар, 9 · южная остеклённая пристройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-s",
+      "address": "Сиреневый бульвар, 9 · южная остеклённая пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-e",
+      "address": "Сиреневый бульвар, 9 · восточный вход",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-e",
+      "address": "Сиреневый бульвар, 9 · восточный вход",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-e",
+      "address": "Сиреневый бульвар, 9 · восточный вход",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-nw",
+      "address": "Сиреневый бульвар, 9 · северо-западная пристройка",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-nw",
+      "address": "Сиреневый бульвар, 9 · северо-западная пристройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-nw",
+      "address": "Сиреневый бульвар, 9 · северо-западная пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-ne",
+      "address": "Сиреневый бульвар, 9 · северо-восточная пристройка",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-ne",
+      "address": "Сиреневый бульвар, 9 · северо-восточная пристройка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-ne",
+      "address": "Сиреневый бульвар, 9 · северо-восточная пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-link",
+      "address": "Сиреневый бульвар, 9 · переход к залу",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-link",
+      "address": "Сиреневый бульвар, 9 · переход к залу",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-link",
+      "address": "Сиреневый бульвар, 9 · переход к залу",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-tech",
+      "address": "Сиреневый бульвар, 9 · техблок",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-tech",
+      "address": "Сиреневый бульвар, 9 · техблок",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-tech",
+      "address": "Сиреневый бульвар, 9 · техблок",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-0",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-0",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-0",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-1",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-1",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-1",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-2",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-2",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-2",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-3",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-3",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-3",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-4",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-4",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-4",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-5",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-5",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-5",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-6",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-6",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg9-1980-2000",
+        "kg9-panoramas-2024-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg9-veranda-6",
+      "address": "Сиреневый бульвар, 9 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-s11-kiosk",
+      "address": "Сиреневый бульвар · киоск «Мороженое»",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sirenevy11-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-s11-kiosk",
+      "address": "Сиреневый бульвар · киоск «Мороженое»",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "sirenevy11-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-s11-kiosk",
+      "address": "Сиреневый бульвар · киоск «Мороженое»",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-s11b-utility",
+      "address": "Сиреневый бульвар, 11Б · хозяйственный корпус",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sirenevy11-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-s11b-utility",
+      "address": "Сиреневый бульвар, 11Б · хозяйственный корпус",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sirenevy11-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-s11b-utility",
+      "address": "Сиреневый бульвар, 11Б · хозяйственный корпус",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-shed",
+      "address": "Юбилейная улица, 1 · сарай",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-shed",
+      "address": "Юбилейная улица, 1 · сарай",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-shed",
+      "address": "Юбилейная улица, 1 · сарай",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "pastvu-kg1-1975-1998"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-0",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-0",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-0",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-1",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-1",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-1",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-2",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-2",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-2",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-3",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-3",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-3",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-4",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-4",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg1-veranda-4",
+      "address": "Юбилейная улица, 1 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-0",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-0",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-0",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-3",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-3",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-3",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-7",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-7",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-7",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-10",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-10",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-10",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-13",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-13",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-13",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-16",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-16",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-16",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-link",
+      "address": "Сиреневый бульвар, 4 · переход",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-link",
+      "address": "Сиреневый бульвар, 4 · переход",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-kg4-1976-1997",
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-link",
+      "address": "Сиреневый бульвар, 4 · переход",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-teal",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-teal",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-teal",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-orange",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-orange",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-veranda-orange",
+      "address": "Сиреневый бульвар, 4 · веранда",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-0",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-0",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-0",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-1",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-1",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-1",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-2",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-2",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-2",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-3",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-3",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-pavilion-3",
+      "address": "Сиреневый бульвар, 4 · теневой навес",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-shed",
+      "address": "Сиреневый бульвар, 4 · сарай",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-shed",
+      "address": "Сиреневый бульвар, 4 · сарай",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "kg4-panoramas-2012-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-kg4-shed",
+      "address": "Сиреневый бульвар, 4 · сарай",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",

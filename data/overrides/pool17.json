@@ -1,0 +1,2776 @@
+{
+ "note": "Swimming pool at Сиреневый бульвар 17 by era (scripts/generators/pool17.py).",
+ "buildings": {
+  "osm-relation-2611806": {
+   "name": "Бассейн (ДЮСШ)",
+   "address": "Сиреневый бульвар, 17 · бассейн",
+   "civic": null,
+   "completed": {
+    "value": 1989,
+    "confidence": "inferred",
+    "evidence": [
+     "mchs-declaration-pool17-2025"
+    ],
+    "note": "Commissioning 01.01.1989 per the 2025 MCHS declaration (probably a year-only date)."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ],
+    "note": "Brick until 2012 or later; ventilated terracotta panels by 2021."
+   },
+   "presence": {
+    "value": "Swimming pool of School №5 / sports school (MCHS declaration: «бассейн», commissioned 1989). Brick in PastVu 1998–2000 and the 2012 panorama; terracotta ventilated panels on 2021–2025 panoramas (re-clad 2012–2021, year unknown). No 1985 photograph; absent in 1985.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ]
+   },
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-pool17-1998-2000",
+      "pool17-panoramas-2012-2025"
+     ],
+     "note": "PastVu 1998–2000 and the 2012 panorama (owner rule: 2010–2012 stand for 2005)."
+    }
+   ],
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ],
+    "note": "Two levels behind a continuous parapet."
+   },
+   "height": {
+    "value": 7.6,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ],
+    "note": "Parapet about 7.6 m; tower about 1–2 m higher. Estimated from views."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      3.4,
+      3.6
+     ],
+     "plinth": 0.35,
+     "roofSlab": 0.25,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ]
+   },
+   "appearance": {
+    "value": {
+     "from": 2005,
+     "facadeColor": "#a4503e",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [
+      0,
+      5
+     ],
+     "plinthHeight": 0.35,
+     "plinthColor": "#6f6c68"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "finish": "siding",
+      "color": "#a4503e"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "finish": "brick",
+      "color": "#874a3d"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ],
+    "note": "Newest first. Colours estimated from photographs."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ],
+    "note": "Openings authored in the era model."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ],
+    "note": "Doors and the canopy are part of the era model."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "pool17-1989-2025",
+     "note": "Flat two-level pool building: brick with four wide window bands until 2012, terracotta ventilated panels with re-divided bays, pylons and a «17» plate by 2021.",
+     "palettes": {
+      "2005": {
+       "band": {
+        "finish": "paint",
+        "color": "#dcdad3"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#9c9a94"
+       },
+       "fascia": {
+        "finish": "metal",
+        "color": "#8b8f8e"
+       },
+       "recess": {
+        "finish": "paint",
+        "color": "#3a3633"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "slab": {
+        "finish": "concrete",
+        "color": "#9f9d97"
+       },
+       "pipe": {
+        "finish": "metal",
+        "color": "#b8bcbd"
+       },
+       "strip": {
+        "finish": "paint",
+        "color": "#e8e6df"
+       },
+       "tower": {
+        "finish": "brick",
+        "color": "#874a3d"
+       },
+       "coping": {
+        "finish": "concrete",
+        "color": "#8f8c86"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4b50"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#ecebe6"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#5a3a2a"
+       }
+      },
+      "2025": {
+       "band": {
+        "finish": "paint",
+        "color": "#dcdad3"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#9c9a94"
+       },
+       "fascia": {
+        "finish": "metal",
+        "color": "#8b8f8e"
+       },
+       "recess": {
+        "finish": "paint",
+        "color": "#3a3633"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "slab": {
+        "finish": "stone",
+        "color": "#8f8d88"
+       },
+       "pipe": {
+        "finish": "metal",
+        "color": "#b8bcbd"
+       },
+       "strip": {
+        "finish": "paint",
+        "color": "#e1ddd5"
+       },
+       "tower": {
+        "finish": "siding",
+        "color": "#a4503e"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#a85543"
+       },
+       "glass": {
+        "finish": "glass",
+        "color": "#3f4b50"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#c9cdcf"
+       },
+       "door": {
+        "finish": "glass",
+        "color": "#4b585c"
+       },
+       "pylon": {
+        "finish": "siding",
+        "color": "#a4503e"
+       },
+       "spandrel": {
+        "finish": "ribs",
+        "color": "#a7abad"
+       },
+       "plate": {
+        "finish": "paint",
+        "color": "#2f5fa8"
+       },
+       "accentLight": {
+        "finish": "siding",
+        "color": "#c98063"
+       },
+       "accentDark": {
+        "finish": "siding",
+        "color": "#8a3d31"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.0,
+        7.5
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.8,
+        4.0
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.5,
+        6.7
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.3,
+        13.8
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        9.1,
+        10.3
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.8,
+        13.0
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.6,
+        20.1
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        15.4,
+        16.6
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        18.1,
+        19.3
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        20.9,
+        26.4
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 6,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        21.7,
+        22.9
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        24.4,
+        25.6
+       ],
+       "y": [
+        1.2,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        1.0,
+        27.4
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0.35,
+        3.3
+       ],
+       "mat": "band",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.2,
+        3.3
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        1.2,
+        3.3
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.45,
+        3.05
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        4.5,
+        6.6
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        4.5,
+        6.6
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        4.75,
+        6.35
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        7.8,
+        9.9
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        7.8,
+        9.9
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        8.05,
+        9.65
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.1,
+        13.2
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        11.1,
+        13.2
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        11.35,
+        12.95
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.4,
+        16.5
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        14.4,
+        16.5
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        14.65,
+        16.25
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        17.7,
+        19.8
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        17.7,
+        19.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        17.95,
+        19.55
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        21.0,
+        23.1
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        21.0,
+        23.1
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        21.25,
+        22.85
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        24.3,
+        26.4
+       ],
+       "y": [
+        3.6,
+        6.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        24.3,
+        26.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.9,
+        3.55
+       ],
+       "mat": "spandrel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        24.6,
+        26.1
+       ],
+       "y": [
+        0.35,
+        2.5
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        5.6,
+        15.6
+       ],
+       "d": [
+        0,
+        2.5
+       ],
+       "y": [
+        3.0,
+        3.25
+       ],
+       "mat": "canopy",
+       "solid": false
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        5.6,
+        15.6
+       ],
+       "d": [
+        2.35,
+        2.55
+       ],
+       "y": [
+        2.75,
+        3.3
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        6.4,
+        14.8
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0.35,
+        2.9
+       ],
+       "mat": "recess"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        5.9,
+        6.1
+       ],
+       "d": [
+        2.2,
+        2.4
+       ],
+       "y": [
+        0,
+        3.0
+       ],
+       "mat": "post",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        15.1,
+        15.3
+       ],
+       "d": [
+        2.2,
+        2.4
+       ],
+       "y": [
+        0,
+        3.0
+       ],
+       "mat": "post",
+       "solid": true
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        8.4,
+        10.4
+       ],
+       "y": [
+        0.35,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        11.2,
+        13.2
+       ],
+       "y": [
+        0.35,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        5.6,
+        15.6
+       ],
+       "d": [
+        0,
+        2.5
+       ],
+       "y": [
+        0,
+        0.35
+       ],
+       "mat": "slab",
+       "walk": true,
+       "solid": true
+      },
+      {
+       "kind": "stack",
+       "edge": 3,
+       "s": 11.0,
+       "d": 0.45,
+       "y": [
+        0,
+        8.1
+       ],
+       "r": [
+        0.25,
+        0.25
+       ],
+       "mat": "pipe",
+       "cap": "open",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        20.8,
+        23.5
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0.35,
+        7.4
+       ],
+       "mat": "strip"
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        21.4,
+        22.9
+       ],
+       "y": [
+        0.35,
+        2.5
+       ],
+       "d": 0.12,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        21.2,
+        23.1
+       ],
+       "y": [
+        3.4,
+        4.9
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        21.2,
+        23.1
+       ],
+       "y": [
+        5.3,
+        6.8
+       ],
+       "d": 0.12,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        23.9,
+        29.3
+       ],
+       "d": [
+        -0.2,
+        1.2
+       ],
+       "y": [
+        0,
+        8.4
+       ],
+       "mat": "tower",
+       "solid": true,
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        23.9,
+        29.3
+       ],
+       "d": [
+        -0.2,
+        1.2
+       ],
+       "y": [
+        0,
+        9.4
+       ],
+       "mat": "tower",
+       "solid": true,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        27.0,
+        29.3
+       ],
+       "d": [
+        1.2,
+        1.5
+       ],
+       "y": [
+        0,
+        8.4
+       ],
+       "mat": "tower",
+       "solid": true,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        25.6,
+        26.6
+       ],
+       "d": [
+        1.2,
+        1.25
+       ],
+       "y": [
+        2.2,
+        2.8
+       ],
+       "mat": "plate",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        3.0
+       ],
+       "d": [
+        -0.3,
+        0.7
+       ],
+       "y": [
+        0,
+        9.2
+       ],
+       "mat": "pylon",
+       "solid": true,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        17.4,
+        18.6
+       ],
+       "y": [
+        1.0,
+        2.2
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        4.2,
+        5.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        10.2,
+        11.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        16.2,
+        17.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        22.2,
+        23.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        5.2,
+        6.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.2,
+        13.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.2,
+        20.8
+       ],
+       "y": [
+        4.2,
+        5.8
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        4.849
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.55,
+        7.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        26.064
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.55,
+        7.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        30.602
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.55,
+        7.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        33.13
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.55,
+        7.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        30.627
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.55,
+        7.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        2.216
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.55,
+        7.7
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        4.45,
+        5.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.5,
+        2.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        4.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.7,
+        3.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        4.45,
+        5.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.7,
+        3.25
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        4.45,
+        5.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.3,
+        3.85
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        4.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        4.45,
+        5.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        15.8,
+        17.0
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.5,
+        2.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        17.05,
+        18.25
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.5,
+        2.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        19.55,
+        20.6
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.1,
+        2.65
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        15.8,
+        17.0
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.7,
+        3.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        17.05,
+        18.25
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.9,
+        4.45
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        18.3,
+        19.5
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.9,
+        4.45
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        17.05,
+        18.25
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.5,
+        5.05
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        19.55,
+        20.6
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.5,
+        5.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        19.55,
+        20.6
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.1,
+        5.65
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        15.8,
+        17.0
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        19.55,
+        20.6
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        17.05,
+        18.25
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        6.3,
+        6.85
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        30.85,
+        32.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.5,
+        2.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        30.85,
+        32.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.1,
+        2.65
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        32.1,
+        32.93
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.7,
+        3.25
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        29.6,
+        30.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.3,
+        3.85
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        32.1,
+        32.93
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.3,
+        3.85
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        29.6,
+        30.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.5,
+        5.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        30.85,
+        32.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.5,
+        5.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        29.6,
+        30.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.1,
+        5.65
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        30.85,
+        32.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.1,
+        5.65
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        29.6,
+        30.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        30.85,
+        32.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        32.1,
+        32.93
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.7,
+        6.25
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        32.1,
+        32.93
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        6.3,
+        6.85
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        27.6,
+        28.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.5,
+        2.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.85,
+        30.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.5,
+        2.05
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        27.6,
+        28.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.1,
+        2.65
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.85,
+        30.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.7,
+        3.25
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        27.6,
+        28.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.9,
+        4.45
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        28.85,
+        30.05
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.9,
+        4.45
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        27.6,
+        28.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        4.5,
+        5.05
+       ],
+       "mat": "accentDark",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        27.6,
+        28.8
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        5.1,
+        5.65
+       ],
+       "mat": "accentLight",
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-pool17-1998-2000",
+     "pool17-panoramas-2012-2025"
+    ]
+   },
+   "presentationPeriods": [
+    {
+     "year": 2005,
+     "observedYear": 2012,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-pool17-1998-2000",
+      "pool17-panoramas-2012-2025"
+     ],
+     "note": "Red-brown brick before the re-cladding (PastVu 1998–2000, panorama 2012).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+         ],
+         "finish": "brick",
+         "color": "#874a3d"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-pool17-1998-2000",
+        "pool17-panoramas-2012-2025"
+       ],
+       "note": "Red-brown brick before the re-cladding (PastVu 1998–2000, panorama 2012)."
+      },
+      "appearance": {
+       "value": {
+        "from": 2005,
+        "facadeColor": "#874a3d",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [
+         0,
+         5
+        ],
+        "plinthHeight": 0.35,
+        "plinthColor": "#6f6c68"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-pool17-1998-2000",
+        "pool17-panoramas-2012-2025"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "trees": [
+  {
+   "id": "pool17-lilac-0",
+   "position": [
+    226.6,
+    451.0
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 1.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Lilac bushes in bloom (2024 panorama)."
+  },
+  {
+   "id": "pool17-lilac-1",
+   "position": [
+    227.4,
+    455.5
+   ],
+   "height": 3.0,
+   "species": "broadleaf",
+   "crownRadius": 1.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Lilac bushes in bloom (2024 panorama)."
+  },
+  {
+   "id": "pool17-small-0",
+   "position": [
+    219.5,
+    441.0
+   ],
+   "height": 3.8,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Small ornamental trees between the drive and the fence (2021–2025 panoramas)."
+  },
+  {
+   "id": "pool17-small-1",
+   "position": [
+    221.5,
+    447.0
+   ],
+   "height": 3.8,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Small ornamental trees between the drive and the fence (2021–2025 panoramas)."
+  },
+  {
+   "id": "pool17-small-2",
+   "position": [
+    223.5,
+    452.5
+   ],
+   "height": 3.8,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Small ornamental trees between the drive and the fence (2021–2025 panoramas)."
+  },
+  {
+   "id": "pool17-birch-s",
+   "position": [
+    195.0,
+    410.0
+   ],
+   "height": 18.0,
+   "species": "birch",
+   "crownRadius": 3.6,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-pool17-1998-2000"
+   ],
+   "note": "Tall birch by the S corner (PastVu 1079400, 2000)."
+  },
+  {
+   "id": "pool17-young-0",
+   "position": [
+    198.0,
+    414.0
+   ],
+   "height": 6.0,
+   "species": "birch",
+   "crownRadius": 1.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-pool17-1998-2000"
+   ],
+   "note": "Young trees in front of the SE face (PastVu 1079402, 2000)."
+  },
+  {
+   "id": "pool17-young-1",
+   "position": [
+    203.0,
+    421.0
+   ],
+   "height": 6.0,
+   "species": "birch",
+   "crownRadius": 1.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-pool17-1998-2000"
+   ],
+   "note": "Young trees in front of the SE face (PastVu 1079402, 2000)."
+  }
+ ],
+ "objects": [
+  {
+   "id": "pool17-wire-pole",
+   "kind": "lamp",
+   "position": [
+    214.0,
+    444.0
+   ],
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Pole carrying the overhead cable to the building (2021–2025 panoramas); drawn as a lamp post."
+  },
+  {
+   "id": "pool17-gate-board",
+   "kind": "sign-board",
+   "position": [
+    222.6,
+    468.6
+   ],
+   "yaw": 2.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ],
+   "note": "Information stand at the gate (2021–2025 panoramas)."
+  },
+  {
+   "id": "pool17-star-lamp-0",
+   "kind": "lamp",
+   "position": [
+    212.0,
+    430.0
+   ],
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-pool17-1998-2000"
+   ],
+   "note": "School lamps with four-pointed star lanterns on the inner path (PastVu 1572068, 1998); positions approximate."
+  },
+  {
+   "id": "pool17-star-lamp-1",
+   "kind": "lamp",
+   "position": [
+    204.0,
+    419.0
+   ],
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-pool17-1998-2000"
+   ],
+   "note": "School lamps with four-pointed star lanterns on the inner path (PastVu 1572068, 1998); positions approximate."
+  }
+ ],
+ "paths": [
+  {
+   "id": "pool17-drive",
+   "name": "Бассейн · подъезд",
+   "kind": "service",
+   "width": 4.0,
+   "surface": "asphalt",
+   "points": [
+    [
+     207.0,
+     472.0
+    ],
+    [
+     200.0,
+     467.0
+    ],
+    [
+     208.0,
+     461.0
+    ],
+    [
+     214.0,
+     453.0
+    ],
+    [
+     217.0,
+     446.0
+    ],
+    [
+     218.0,
+     436.0
+    ],
+    [
+     218.0,
+     425.0
+    ],
+    [
+     216.0,
+     412.0
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pool17-panoramas-2012-2025"
+     ],
+     "note": "Asphalt drive along the NE face and round the E corner (2012 and 2021–2025 panoramas)."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "pool17-panoramas-2012-2025"
+     ],
+     "note": "Asphalt drive along the NE face and round the E corner (2012 and 2021–2025 panoramas)."
+    }
+   ]
+  },
+  {
+   "id": "pool17-gate-walk",
+   "name": "Бассейн · от калитки",
+   "kind": "footway",
+   "width": 2.2,
+   "surface": "asphalt",
+   "points": [
+    [
+     224.2,
+     470.5
+    ],
+    [
+     207.0,
+     472.0
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pool17-panoramas-2012-2025"
+     ],
+     "note": "Gate in the boulevard fence to the drive (2012, 2021–2025 panoramas)."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "pool17-panoramas-2012-2025"
+     ],
+     "note": "Gate in the boulevard fence to the drive (2012, 2021–2025 panoramas)."
+    }
+   ]
+  }
+ ],
+ "eraEdits": [
+  {
+   "collection": "paths",
+   "id": "pool17-gate-walk",
+   "action": "dropYears",
+   "years": [
+    1985
+   ],
+   "note": "No pool before 1989; the 1985 continuity copy of the gate walk is withdrawn."
+  },
+  {
+   "collection": "trees",
+   "id": "sirenevy-blv-p4-12",
+   "action": "set",
+   "fields": {
+    "species": "broadleaf",
+    "height": 13.0,
+    "crownRadius": 3.4
+   },
+   "note": "Linden, not birch: whitewashed trunks 2012, yellow autumn crowns 2021 (pool17 review 2026-12-16).",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ]
+  },
+  {
+   "collection": "trees",
+   "id": "sirenevy-blv-p4-13",
+   "action": "set",
+   "fields": {
+    "species": "broadleaf",
+    "height": 13.0,
+    "crownRadius": 3.4
+   },
+   "note": "Linden, not birch: whitewashed trunks 2012, yellow autumn crowns 2021 (pool17 review 2026-12-16).",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ]
+  },
+  {
+   "collection": "trees",
+   "id": "sirenevy-blv-p4-14",
+   "action": "set",
+   "fields": {
+    "species": "broadleaf",
+    "height": 14.0,
+    "crownRadius": 3.4
+   },
+   "note": "Linden, not birch: whitewashed trunks 2012, yellow autumn crowns 2021 (pool17 review 2026-12-16).",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ]
+  },
+  {
+   "collection": "trees",
+   "id": "sirenevy-blv-p4-15",
+   "action": "set",
+   "fields": {
+    "species": "broadleaf",
+    "height": 12.0,
+    "crownRadius": 3.4
+   },
+   "note": "Linden, not birch: whitewashed trunks 2012, yellow autumn crowns 2021 (pool17 review 2026-12-16).",
+   "evidence": [
+    "pool17-panoramas-2012-2025"
+   ]
+  }
+ ]
+}

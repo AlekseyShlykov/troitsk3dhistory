@@ -1,0 +1,9223 @@
+{
+ "note": "Детский сад №6 at Юбилейная улица 1 by era (scripts/generators/kindergarten1.py).",
+ "buildings": {
+  "osm-way-44104667": {
+   "name": "Детский сад №6",
+   "address": "Юбилейная улица, 1",
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ],
+    "note": "Unknown; standing by 1975 (PastVu 2516330). Neighbours date from 1967–71."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Buff brick until 2015–18; ventilated cassettes and wood-look panels after."
+   },
+   "presence": {
+    "value": "Детский сад №6 (OSM old_name «№37», unverified); merged into «Успех» in 2015. Standing by 1975 (PastVu 2516330) and photographed inside its fence in 1985–87 (1318440–1318445, 1591348–1591350). Buff brick until the 2015–18 re-cladding (Yandex 2015-06 brick, 2018-08 panels).",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998"
+     ],
+     "note": "PastVu 2516330 (1975) and 1318440–1318445 (1985) inside the plot."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "PastVu 1641425 (1998) and the 2010 panoramas."
+    }
+   ],
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Two storeys."
+   },
+   "height": {
+    "value": 7.45,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "About 7.3–7.6 m to the parapet (estimated)."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      3.3,
+      3.3
+     ],
+     "plinth": 0.5,
+     "roofSlab": 0.25,
+     "technicalHeight": 0.1
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "appearance": {
+    "value": {
+     "from": 1985,
+     "facadeColor": "#e2e3df",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 0.5,
+     "plinthColor": "#8a8c8a"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#e2e3df",
+     "bayWidth": 3.3
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       9,
+       10,
+       11,
+       12,
+       13,
+       19,
+       20,
+       21,
+       22,
+       23
+      ],
+      "finish": "siding",
+      "color": "#e2e3df"
+     },
+     {
+      "from": 2025,
+      "edges": [
+       6,
+       7,
+       8,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "finish": "siding",
+      "color": "#c8b490"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ],
+      "finish": "brick",
+      "color": "#c9a372"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Newest first. Only e9, e13, e7 and e15 are observed in 2025; hidden faces follow them (inferred)."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Openings authored in the era model."
+   },
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "The observed entrance (e9 by v9) is part of the era model; other doors unknown."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten1-1975-2025",
+     "note": "Two-storey zigzag kindergarten: buff brick with concrete entrance stairs until 2015–18; white cassettes, beige wood-look panels and red portals after.",
+     "palettes": {
+      "1985": {
+       "glass": {
+        "finish": "glass",
+        "color": "#5f6e70"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#d8d2c0"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6a4a32"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#9a968c"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#9a9b98"
+       },
+       "stair": {
+        "finish": "concrete",
+        "color": "#a3a098"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#9a9b98"
+       }
+      },
+      "2005": {
+       "glass": {
+        "finish": "glass",
+        "color": "#5f6e70"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#ece8dc"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6a4a32"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#9a968c"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#9a9b98"
+       },
+       "stair": {
+        "finish": "concrete",
+        "color": "#a3a098"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#9a9b98"
+       }
+      },
+      "2025": {
+       "glass": {
+        "finish": "glass",
+        "color": "#5f6e70"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f4f4f1"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6a4a32"
+       },
+       "plinth": {
+        "finish": "stone",
+        "color": "#8a8c8a"
+       },
+       "coping": {
+        "finish": "metal",
+        "color": "#d5d7d6"
+       },
+       "stair": {
+        "finish": "concrete",
+        "color": "#a3a098"
+       },
+       "canopy": {
+        "finish": "concrete",
+        "color": "#9a9b98"
+       },
+       "portal": {
+        "finish": "paint",
+        "color": "#b3262a"
+       },
+       "greyDoor": {
+        "finish": "metal",
+        "color": "#7d8284"
+       },
+       "plate": {
+        "finish": "paint",
+        "color": "#2f5fa8"
+       },
+       "vestGlass": {
+        "finish": "glass",
+        "color": "#5c7480"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.946,
+        3.546
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.946,
+        3.546
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        1.946,
+        3.546
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.638,
+        7.238
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.638,
+        7.238
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        5.638,
+        7.238
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        9.184
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        9.184
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        1.841,
+        3.441
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        1.841,
+        3.441
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        1.841,
+        3.441
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        5.322,
+        6.922
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        5.322,
+        6.922
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        5.322,
+        6.922
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.803,
+        10.403
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.803,
+        10.403
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        8.803,
+        10.403
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.285,
+        13.885
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.285,
+        13.885
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        12.285,
+        13.885
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.766,
+        17.366
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.766,
+        17.366
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        15.766,
+        17.366
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.247,
+        20.847
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.247,
+        20.847
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        19.247,
+        20.847
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.688
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.688
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.943,
+        3.543
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.943,
+        3.543
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.943,
+        3.543
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.628,
+        7.228
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.628,
+        7.228
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        5.628,
+        7.228
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        9.171
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        9.171
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.129,
+        3.729
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.129,
+        3.729
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        2.129,
+        3.729
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.186,
+        7.786
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.186,
+        7.786
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        6.186,
+        7.786
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        10.244,
+        11.844
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        10.244,
+        11.844
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        10.244,
+        11.844
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        14.301,
+        15.901
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        14.301,
+        15.901
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 3,
+       "s": [
+        14.301,
+        15.901
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        18.03
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        18.03
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        2.023,
+        3.623
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        2.023,
+        3.623
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        2.023,
+        3.623
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        5.869,
+        7.469
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        5.869,
+        7.469
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        5.869,
+        7.469
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        9.493
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        9.493
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 5,
+       "s": [
+        2.033,
+        3.633
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 5,
+       "s": [
+        2.033,
+        3.633
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 5,
+       "s": [
+        2.033,
+        3.633
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 5,
+       "s": [
+        5.9,
+        7.5
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 5,
+       "s": [
+        5.9,
+        7.5
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 5,
+       "s": [
+        5.9,
+        7.5
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        9.533
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        9.533
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        2.114,
+        3.714
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        2.114,
+        3.714
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        2.114,
+        3.714
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        6.141,
+        7.741
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        6.141,
+        7.741
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        6.141,
+        7.741
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        10.169,
+        11.769
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        10.169,
+        11.769
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        10.169,
+        11.769
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        14.196,
+        15.796
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        14.196,
+        15.796
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 6,
+       "s": [
+        14.196,
+        15.796
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        17.91
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0,
+        17.91
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        1.892,
+        3.492
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        1.892,
+        3.492
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        1.892,
+        3.492
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        5.475,
+        7.075
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        5.475,
+        7.075
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 7,
+       "s": [
+        5.475,
+        7.075
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0,
+        8.966
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        0,
+        8.966
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 8,
+       "s": [
+        2.019,
+        3.619
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 8,
+       "s": [
+        2.019,
+        3.619
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 8,
+       "s": [
+        2.019,
+        3.619
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 8,
+       "s": [
+        5.857,
+        7.457
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 8,
+       "s": [
+        5.857,
+        7.457
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 8,
+       "s": [
+        5.857,
+        7.457
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 8,
+       "s": [
+        0,
+        9.477
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 8,
+       "s": [
+        0,
+        9.477
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        5.074,
+        6.674
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        5.074,
+        6.674
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        5.074,
+        6.674
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        8.391,
+        9.991
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        8.391,
+        9.991
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        8.391,
+        9.991
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        11.707,
+        13.307
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        11.707,
+        13.307
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        11.707,
+        13.307
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        15.023,
+        16.623
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        15.023,
+        16.623
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        15.023,
+        16.623
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        18.381
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        18.381
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        1.96,
+        3.56
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        1.96,
+        3.56
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        1.96,
+        3.56
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        5.679,
+        7.279
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        5.679,
+        7.279
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 10,
+       "s": [
+        5.679,
+        7.279
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        0,
+        9.239
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 10,
+       "s": [
+        0,
+        9.239
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        1.907,
+        3.507
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        1.907,
+        3.507
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        1.907,
+        3.507
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        5.521,
+        7.121
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        5.521,
+        7.121
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 11,
+       "s": [
+        5.521,
+        7.121
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 11,
+       "s": [
+        0,
+        9.029
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 11,
+       "s": [
+        0,
+        9.029
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        1.956,
+        3.556
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        1.956,
+        3.556
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        1.956,
+        3.556
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        5.669,
+        7.269
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        5.669,
+        7.269
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 12,
+       "s": [
+        5.669,
+        7.269
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        0,
+        9.226
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 12,
+       "s": [
+        0,
+        9.226
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        1.775,
+        3.375
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        1.775,
+        3.375
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        1.775,
+        3.375
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        5.126,
+        6.726
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        5.126,
+        6.726
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        5.126,
+        6.726
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        8.477,
+        10.077
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        8.477,
+        10.077
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        8.477,
+        10.077
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        11.828,
+        13.428
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        11.828,
+        13.428
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        11.828,
+        13.428
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        15.179,
+        16.779
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        15.179,
+        16.779
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        15.179,
+        16.779
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        18.53,
+        20.13
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        18.53,
+        20.13
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 13,
+       "s": [
+        18.53,
+        20.13
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0,
+        21.905
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 13,
+       "s": [
+        0,
+        21.905
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        1.997,
+        3.597
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        1.997,
+        3.597
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        1.997,
+        3.597
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        5.792,
+        7.392
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        5.792,
+        7.392
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 14,
+       "s": [
+        5.792,
+        7.392
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        0,
+        9.389
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 14,
+       "s": [
+        0,
+        9.389
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        1.758,
+        3.358
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        1.758,
+        3.358
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        1.758,
+        3.358
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        5.074,
+        6.674
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        5.074,
+        6.674
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        5.074,
+        6.674
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        8.39,
+        9.99
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        8.39,
+        9.99
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        8.39,
+        9.99
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        11.706,
+        13.306
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        11.706,
+        13.306
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        11.706,
+        13.306
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        15.022,
+        16.622
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        15.022,
+        16.622
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 15,
+       "s": [
+        15.022,
+        16.622
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 15,
+       "s": [
+        0,
+        18.381
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 15,
+       "s": [
+        0,
+        18.381
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 16,
+       "s": [
+        1.96,
+        3.56
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 16,
+       "s": [
+        1.96,
+        3.56
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 16,
+       "s": [
+        1.96,
+        3.56
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 16,
+       "s": [
+        5.679,
+        7.279
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 16,
+       "s": [
+        5.679,
+        7.279
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 16,
+       "s": [
+        5.679,
+        7.279
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 16,
+       "s": [
+        0,
+        9.239
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 16,
+       "s": [
+        0,
+        9.239
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 17,
+       "s": [
+        1.91,
+        3.51
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 17,
+       "s": [
+        1.91,
+        3.51
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 17,
+       "s": [
+        1.91,
+        3.51
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 17,
+       "s": [
+        5.53,
+        7.13
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 17,
+       "s": [
+        5.53,
+        7.13
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 17,
+       "s": [
+        5.53,
+        7.13
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 17,
+       "s": [
+        0,
+        9.04
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 17,
+       "s": [
+        0,
+        9.04
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        2.124,
+        3.724
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        2.124,
+        3.724
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        2.124,
+        3.724
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        6.172,
+        7.772
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        6.172,
+        7.772
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        6.172,
+        7.772
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        10.22,
+        11.82
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        10.22,
+        11.82
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        10.22,
+        11.82
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        14.269,
+        15.869
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        14.269,
+        15.869
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 18,
+       "s": [
+        14.269,
+        15.869
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 18,
+       "s": [
+        0,
+        17.993
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 18,
+       "s": [
+        0,
+        17.993
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 19,
+       "s": [
+        2.107,
+        3.707
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 19,
+       "s": [
+        2.107,
+        3.707
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 19,
+       "s": [
+        2.107,
+        3.707
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 19,
+       "s": [
+        6.121,
+        7.721
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 19,
+       "s": [
+        6.121,
+        7.721
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 19,
+       "s": [
+        6.121,
+        7.721
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 19,
+       "s": [
+        0,
+        9.828
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 19,
+       "s": [
+        0,
+        9.828
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 20,
+       "s": [
+        1.973,
+        3.573
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 20,
+       "s": [
+        1.973,
+        3.573
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 20,
+       "s": [
+        1.973,
+        3.573
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 20,
+       "s": [
+        5.719,
+        7.319
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 20,
+       "s": [
+        5.719,
+        7.319
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 20,
+       "s": [
+        5.719,
+        7.319
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 20,
+       "s": [
+        0,
+        9.292
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 20,
+       "s": [
+        0,
+        9.292
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        2.129,
+        3.729
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        2.129,
+        3.729
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        2.129,
+        3.729
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        6.186,
+        7.786
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        6.186,
+        7.786
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        6.186,
+        7.786
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        10.243,
+        11.843
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        10.243,
+        11.843
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        10.243,
+        11.843
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        14.301,
+        15.901
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        14.301,
+        15.901
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 21,
+       "s": [
+        14.301,
+        15.901
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 21,
+       "s": [
+        0,
+        18.03
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 21,
+       "s": [
+        0,
+        18.03
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 22,
+       "s": [
+        2.022,
+        3.622
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 22,
+       "s": [
+        2.022,
+        3.622
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 22,
+       "s": [
+        2.022,
+        3.622
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 22,
+       "s": [
+        5.866,
+        7.466
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 22,
+       "s": [
+        5.866,
+        7.466
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 22,
+       "s": [
+        5.866,
+        7.466
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 22,
+       "s": [
+        0,
+        9.488
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 22,
+       "s": [
+        0,
+        9.488
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "pane",
+       "edge": 23,
+       "s": [
+        2.013,
+        3.613
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 23,
+       "s": [
+        2.013,
+        3.613
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 23,
+       "s": [
+        2.013,
+        3.613
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 23,
+       "s": [
+        5.84,
+        7.44
+       ],
+       "y": [
+        1.25,
+        2.95
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 23,
+       "s": [
+        5.84,
+        7.44
+       ],
+       "y": [
+        1.1,
+        3.0
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 23,
+       "s": [
+        5.84,
+        7.44
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "box",
+       "edge": 23,
+       "s": [
+        0,
+        9.454
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 23,
+       "s": [
+        0,
+        9.454
+       ],
+       "d": [
+        -0.05,
+        0.08
+       ],
+       "y": [
+        7.4,
+        7.55
+       ],
+       "mat": "coping"
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        0,
+        5.0
+       ],
+       "d": [
+        0,
+        0.12
+       ],
+       "y": [
+        0,
+        7.45
+       ],
+       "mat": "portal",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        2.5,
+        4.0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "d": 0.2,
+       "glass": "greyDoor",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        1.2,
+        2.4
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.2,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        2.9,
+        4.1
+       ],
+       "y": [
+        4.55,
+        6.1
+       ],
+       "d": 0.2,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 9,
+       "s": [
+        2.4,
+        4.1
+       ],
+       "y": [
+        0.6,
+        2.9
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 2,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        1.75,
+        4.75
+       ],
+       "d": [
+        0,
+        1.5
+       ],
+       "y": [
+        0,
+        0.8
+       ],
+       "mat": "stair",
+       "walk": true,
+       "solid": true,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "stairs",
+       "edge": 9,
+       "axis": "d",
+       "run": [
+        3.0,
+        1.5
+       ],
+       "across": [
+        1.75,
+        4.75
+       ],
+       "top": 0.8,
+       "steps": 5,
+       "mat": "stair",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 9,
+       "s": [
+        1.6,
+        4.9
+       ],
+       "d": [
+        0,
+        1.6
+       ],
+       "y": [
+        2.9,
+        3.1
+       ],
+       "mat": "canopy",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 15,
+       "s": [
+        0,
+        4.5
+       ],
+       "d": [
+        0,
+        0.12
+       ],
+       "y": [
+        0,
+        7.45
+       ],
+       "mat": "portal",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        6.6,
+        7.6
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        3.0,
+        3.35
+       ],
+       "mat": "plate",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        1.2,
+        5.6
+       ],
+       "d": [
+        0,
+        2.0
+       ],
+       "y": [
+        0,
+        2.9
+       ],
+       "mat": "vestGlass",
+       "solid": true,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 7,
+       "s": [
+        1.0,
+        5.8
+       ],
+       "d": [
+        -0.1,
+        2.2
+       ],
+       "y": [
+        2.9,
+        3.1
+       ],
+       "mat": "portal",
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Buff brick before the 2015–18 re-cladding (PastVu 1975–1998, panoramas 2010/2015).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+         ],
+         "finish": "brick",
+         "color": "#c9a372"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+       ],
+       "note": "Buff brick before the 2015–18 re-cladding (PastVu 1975–1998, panoramas 2010/2015)."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#c9a372",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.5,
+        "plinthColor": "#9a968c"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+       ]
+      },
+      "architecture": {
+       "value": {
+        "facadeColor": "#c9a372",
+        "bayWidth": 3.3
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+       ]
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 2010,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Buff brick before the 2015–18 re-cladding (PastVu 1975–1998, panoramas 2010/2015).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+         ],
+         "finish": "brick",
+         "color": "#c9a372"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+       ],
+       "note": "Buff brick before the 2015–18 re-cladding (PastVu 1975–1998, panoramas 2010/2015)."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#c9a372",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.5,
+        "plinthColor": "#9a968c"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+       ]
+      },
+      "architecture": {
+       "value": {
+        "facadeColor": "#c9a372",
+        "bayWidth": 3.3
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998",
+        "kg1-panoramas-2010-2025"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "reference-kg1-shed": {
+   "id": "reference-kg1-shed",
+   "osmId": 0,
+   "address": "Юбилейная улица, 1 · сарай",
+   "footprint": [
+    [
+     585.0,
+     435.0
+    ],
+    [
+     589.0,
+     435.0
+    ],
+    [
+     589.0,
+     441.0
+    ],
+    [
+     585.0,
+     441.0
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ]
+   },
+   "height": {
+    "value": 2.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ],
+    "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ]
+   },
+   "presence": {
+    "value": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998"
+     ],
+     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998"
+     ],
+     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+    }
+   ],
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#d8d4c8"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ],
+    "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998"
+     ],
+     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "brick",
+         "color": "#d8d4c8"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998"
+       ],
+       "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 1998,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998"
+     ],
+     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "brick",
+         "color": "#d8d4c8"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-kg1-1975-1998"
+       ],
+       "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+      }
+     }
+    }
+   ],
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten1-shed",
+     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+     "palettes": {
+      "1985": {
+       "roof": {
+        "finish": "concrete",
+        "color": "#8f8d88"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6b5a48"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#5c5246"
+       },
+       "glass": {
+        "finish": "paint",
+        "color": "#6b5a48"
+       },
+       "boards": {
+        "finish": "paint",
+        "color": "#7a6a55"
+       }
+      },
+      "2005": {
+       "roof": {
+        "finish": "concrete",
+        "color": "#8f8d88"
+       },
+       "door": {
+        "finish": "paint",
+        "color": "#6b5a48"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#5c5246"
+       },
+       "glass": {
+        "finish": "paint",
+        "color": "#6b5a48"
+       },
+       "boards": {
+        "finish": "paint",
+        "color": "#7a6a55"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -0.3,
+        4.3
+       ],
+       "d": [
+        -6.3,
+        0.4
+       ],
+       "y": [
+        2.6,
+        2.8
+       ],
+       "mat": "roof"
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        1.5,
+        2.5
+       ],
+       "y": [
+        0,
+        2.1
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        2.9,
+        3.7
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        1.0,
+        1.7
+       ],
+       "mat": "boards"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998"
+    ]
+   }
+  },
+  "reference-kg1-veranda-0": {
+   "id": "reference-kg1-veranda-0",
+   "osmId": 0,
+   "address": "Юбилейная улица, 1 · веранда",
+   "footprint": [
+    [
+     647,
+     440
+    ],
+    [
+     655,
+     440
+    ],
+    [
+     655,
+     448
+    ],
+    [
+     647,
+     448
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a978f",
+     "roofColor": "#9a978f",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten-veranda",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "palettes": {
+      "1985": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2005": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2025": {
+       "back": {
+        "finish": "paint",
+        "color": "#f2f2ee"
+       },
+       "side": {
+        "finish": "paint",
+        "color": "#f2f2ee"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#e8e6df"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#f4f4f1"
+       },
+       "stripe0": {
+        "finish": "paint",
+        "color": "#e8462a"
+       },
+       "stripe1": {
+        "finish": "paint",
+        "color": "#f39a1e"
+       },
+       "stripe2": {
+        "finish": "paint",
+        "color": "#f5d23a"
+       },
+       "stripe3": {
+        "finish": "paint",
+        "color": "#3cb44a"
+       },
+       "stripe4": {
+        "finish": "paint",
+        "color": "#2f6fd0"
+       },
+       "stripe5": {
+        "finish": "paint",
+        "color": "#8e44ad"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        8.0
+       ],
+       "d": [
+        -0.25,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "back",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        4.8
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        8.0
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.1,
+        0.3
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        7.7,
+        7.9
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.2,
+        7.8
+       ],
+       "d": [
+        -7.6,
+        -0.2
+       ],
+       "y": [
+        0,
+        0.12
+       ],
+       "mat": "floor",
+       "walk": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0.0,
+        1.333
+       ],
+       "d": [
+        0.0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "stripe0",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        1.333,
+        2.667
+       ],
+       "d": [
+        0.0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "stripe1",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        2.667,
+        4.0
+       ],
+       "d": [
+        0.0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "stripe2",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        4.0,
+        5.333
+       ],
+       "d": [
+        0.0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "stripe3",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        5.333,
+        6.667
+       ],
+       "d": [
+        0.0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "stripe4",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        6.667,
+        8.0
+       ],
+       "d": [
+        0.0,
+        0.04
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "stripe5",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -0.3,
+        8.3
+       ],
+       "d": [
+        -8.3,
+        0.3
+       ],
+       "y": [
+        2.3,
+        2.45
+       ],
+       "mat": "roof"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   }
+  },
+  "reference-kg1-veranda-1": {
+   "id": "reference-kg1-veranda-1",
+   "osmId": 0,
+   "address": "Юбилейная улица, 1 · веранда",
+   "footprint": [
+    [
+     668,
+     412
+    ],
+    [
+     678,
+     412
+    ],
+    [
+     678,
+     420
+    ],
+    [
+     668,
+     420
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a978f",
+     "roofColor": "#9a978f",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten-veranda",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "palettes": {
+      "1985": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2005": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2025": {
+       "back": {
+        "finish": "paint",
+        "color": "#3d7cc9"
+       },
+       "side": {
+        "finish": "paint",
+        "color": "#3d7cc9"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#e8e6df"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#f5d23a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        10.0
+       ],
+       "d": [
+        -0.25,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "back",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        4.8
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        8.0
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.1,
+        0.3
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        9.7,
+        9.9
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.2,
+        9.8
+       ],
+       "d": [
+        -7.6,
+        -0.2
+       ],
+       "y": [
+        0,
+        0.12
+       ],
+       "mat": "floor",
+       "walk": true
+      },
+      {
+       "kind": "gable",
+       "edge": 0,
+       "s": [
+        0,
+        10.0
+       ],
+       "d": [
+        -8.0,
+        0
+       ],
+       "y": 2.3,
+       "rise": 0.55,
+       "overhang": 0.3,
+       "mat": "roof"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   }
+  },
+  "reference-kg1-veranda-2": {
+   "id": "reference-kg1-veranda-2",
+   "osmId": 0,
+   "address": "Юбилейная улица, 1 · веранда",
+   "footprint": [
+    [
+     588,
+     398
+    ],
+    [
+     600,
+     398
+    ],
+    [
+     600,
+     406
+    ],
+    [
+     588,
+     406
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a978f",
+     "roofColor": "#9a978f",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten-veranda",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "palettes": {
+      "1985": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2005": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2025": {
+       "back": {
+        "finish": "paint",
+        "color": "#3cb44a"
+       },
+       "side": {
+        "finish": "paint",
+        "color": "#3cb44a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#e8e6df"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#2f5a3a"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        12.0
+       ],
+       "d": [
+        -0.25,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "back",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        4.8
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        8.0
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.1,
+        0.3
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        11.7,
+        11.9
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.2,
+        11.8
+       ],
+       "d": [
+        -7.6,
+        -0.2
+       ],
+       "y": [
+        0,
+        0.12
+       ],
+       "mat": "floor",
+       "walk": true
+      },
+      {
+       "kind": "gable",
+       "edge": 0,
+       "s": [
+        0,
+        12.0
+       ],
+       "d": [
+        -8.0,
+        0
+       ],
+       "y": 2.3,
+       "rise": 0.55,
+       "overhang": 0.3,
+       "mat": "roof"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   }
+  },
+  "reference-kg1-veranda-3": {
+   "id": "reference-kg1-veranda-3",
+   "osmId": 0,
+   "address": "Юбилейная улица, 1 · веранда",
+   "footprint": [
+    [
+     612,
+     460
+    ],
+    [
+     622,
+     460
+    ],
+    [
+     622,
+     468
+    ],
+    [
+     612,
+     468
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a978f",
+     "roofColor": "#9a978f",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten-veranda",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "palettes": {
+      "1985": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2005": {
+       "back": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "side": {
+        "finish": "siding",
+        "color": "#8a6a4a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2025": {
+       "back": {
+        "finish": "paint",
+        "color": "#e08bb0"
+       },
+       "side": {
+        "finish": "paint",
+        "color": "#e08bb0"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#e8e6df"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#5a5d60"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        10.0
+       ],
+       "d": [
+        -0.25,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "back",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        4.8
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        8.0
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.1,
+        0.3
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        9.7,
+        9.9
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.2,
+        9.8
+       ],
+       "d": [
+        -7.6,
+        -0.2
+       ],
+       "y": [
+        0,
+        0.12
+       ],
+       "mat": "floor",
+       "walk": true
+      },
+      {
+       "kind": "gable",
+       "edge": 0,
+       "s": [
+        0,
+        10.0
+       ],
+       "d": [
+        -8.0,
+        0
+       ],
+       "y": 2.3,
+       "rise": 0.55,
+       "overhang": 0.3,
+       "mat": "roof"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   }
+  },
+  "reference-kg1-veranda-4": {
+   "id": "reference-kg1-veranda-4",
+   "osmId": 0,
+   "address": "Юбилейная улица, 1 · веранда",
+   "footprint": [
+    [
+     655,
+     340
+    ],
+    [
+     665,
+     340
+    ],
+    [
+     665,
+     348
+    ],
+    [
+     655,
+     348
+    ]
+   ],
+   "kind": "utility",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 0.3,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "utility",
+     "wallColor": "#9a978f",
+     "roofColor": "#9a978f",
+     "roofHeight": 0.05
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ],
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "kindergarten-veranda",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "palettes": {
+      "1985": {
+       "back": {
+        "finish": "brick",
+        "color": "#c9a372"
+       },
+       "side": {
+        "finish": "brick",
+        "color": "#c9a372"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2005": {
+       "back": {
+        "finish": "brick",
+        "color": "#c9a372"
+       },
+       "side": {
+        "finish": "brick",
+        "color": "#c9a372"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#5d605f"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#8d8f8c"
+       }
+      },
+      "2025": {
+       "back": {
+        "finish": "paint",
+        "color": "#f5d23a"
+       },
+       "side": {
+        "finish": "paint",
+        "color": "#f5d23a"
+       },
+       "post": {
+        "finish": "metal",
+        "color": "#e8e6df"
+       },
+       "floor": {
+        "finish": "concrete",
+        "color": "#9a978f"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#8d8f8c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        10.0
+       ],
+       "d": [
+        -0.25,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "back",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        4.8
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        3.2,
+        8.0
+       ],
+       "d": [
+        -0.2,
+        0
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "side",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.1,
+        0.3
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        9.7,
+        9.9
+       ],
+       "d": [
+        -0.3,
+        -0.1
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "post"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0.2,
+        9.8
+       ],
+       "d": [
+        -7.6,
+        -0.2
+       ],
+       "y": [
+        0,
+        0.12
+       ],
+       "mat": "floor",
+       "walk": true
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        -0.3,
+        10.3
+       ],
+       "d": [
+        -8.3,
+        0.3
+       ],
+       "y": [
+        2.3,
+        2.45
+       ],
+       "mat": "roof"
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-kg1-1975-1998",
+     "kg1-panoramas-2010-2025"
+    ]
+   }
+  }
+ },
+ "fences": [
+  {
+   "id": "kg1-fence-1985",
+   "points": [
+    [
+     625.294,
+     479.921
+    ],
+    [
+     728.03,
+     393.103
+    ],
+    [
+     664.726,
+     322.693
+    ],
+    [
+     566.899,
+     413.752
+    ],
+    [
+     625.294,
+     479.921
+    ]
+   ],
+   "style": "chain-link",
+   "height": 1.3,
+   "color": "#d9d6cc",
+   "from": 1985,
+   "to": 1985,
+   "gaps": [
+    {
+     "segment": 0,
+     "start": 0.55,
+     "end": 5.05
+    },
+    {
+     "segment": 0,
+     "start": 84.05,
+     "end": 85.35
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998"
+   ],
+   "note": "White round concrete posts with chain-link in steel frames about 1.2–1.4 m (PastVu 1318443, 1591348–1591350); wicket G3 from Юбилейная open in 1985."
+  },
+  {
+   "id": "kg1-fence-2025",
+   "points": [
+    [
+     625.294,
+     479.921
+    ],
+    [
+     728.03,
+     393.103
+    ],
+    [
+     664.726,
+     322.693
+    ],
+    [
+     566.899,
+     413.752
+    ],
+    [
+     625.294,
+     479.921
+    ]
+   ],
+   "style": "picket",
+   "height": 1.6,
+   "color": "#2f4a3a",
+   "from": 2025,
+   "to": 2025,
+   "gaps": [
+    {
+     "segment": 0,
+     "start": 0.55,
+     "end": 5.05
+    },
+    {
+     "segment": 0,
+     "start": 50.0,
+     "end": 51.6
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Dark-green bar panels with a diamond ornament (2018–2025 panoramas); vehicle gate «ДЕТИ» by the N corner and a pedestrian double gate to the red door."
+  }
+ ],
+ "paths": [
+  {
+   "id": "kg1-drive",
+   "name": "Детский сад №6 · проезд",
+   "kind": "service",
+   "width": 4.0,
+   "points": [
+    [
+     631.31,
+     482.7
+    ],
+    [
+     624.85,
+     475.06
+    ],
+    [
+     612.5,
+     462.0
+    ],
+    [
+     600.0,
+     446.0
+    ],
+    [
+     595.5,
+     426.0
+    ],
+    [
+     603.0,
+     406.0
+    ]
+   ],
+   "periods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial)."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial)."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial)."
+    }
+   ]
+  },
+  {
+   "id": "kg1-loop",
+   "name": "Детский сад №6 · дорожка вдоль ограды",
+   "kind": "footway",
+   "width": 2.5,
+   "points": [
+    [
+     627.85,
+     470.56
+    ],
+    [
+     644.66,
+     456.36
+    ],
+    [
+     660.54,
+     442.93
+    ],
+    [
+     675.21,
+     430.54
+    ],
+    [
+     686.44,
+     421.05
+    ],
+    [
+     698.12,
+     411.17
+    ],
+    [
+     711.87,
+     399.56
+    ]
+   ],
+   "periods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Asphalt loop path about 5 m inside the NE fence (PastVu 1318441, 2010 and 2025 panoramas)."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Asphalt loop path about 5 m inside the NE fence (PastVu 1318441, 2010 and 2025 panoramas)."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998",
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Asphalt loop path about 5 m inside the NE fence (PastVu 1318441, 2010 and 2025 panoramas)."
+    }
+   ]
+  },
+  {
+   "id": "kg1-g2-walk",
+   "name": "Детский сад №6 · к красной двери",
+   "kind": "footway",
+   "width": 1.8,
+   "points": [
+    [
+     667.32,
+     450.95
+    ],
+    [
+     660.54,
+     442.93
+    ],
+    [
+     641.6,
+     426.4
+    ]
+   ],
+   "periods": [
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "kg1-panoramas-2010-2025"
+     ],
+     "note": "Tiled path from the pedestrian gate to the red-portal door (2018–2025 panoramas)."
+    }
+   ]
+  },
+  {
+   "id": "kg1-g3-walk",
+   "name": "Детский сад №6 · калитка с Юбилейной",
+   "kind": "footway",
+   "width": 1.6,
+   "points": [
+    [
+     693.54,
+     429.45
+    ],
+    [
+     686.44,
+     421.05
+    ]
+   ],
+   "periods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-kg1-1975-1998"
+     ],
+     "note": "Asphalt approach to the 1985 wicket (PastVu 1318443); later closed and turfed."
+    }
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "id": "kg1-ne-row-0-1985",
+   "position": [
+    633.17,
+    470.65
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-0-2005",
+   "position": [
+    633.17,
+    470.65
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-0-2025",
+   "position": [
+    633.17,
+    470.65
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-1-1985",
+   "position": [
+    640.04,
+    464.84
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-1-2005",
+   "position": [
+    640.04,
+    464.84
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-1-2025",
+   "position": [
+    640.04,
+    464.84
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-2-1985",
+   "position": [
+    646.92,
+    459.03
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-2-2005",
+   "position": [
+    646.92,
+    459.03
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-2-2025",
+   "position": [
+    646.92,
+    459.03
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-3-1985",
+   "position": [
+    653.79,
+    453.22
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-3-2005",
+   "position": [
+    653.79,
+    453.22
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-3-2025",
+   "position": [
+    653.79,
+    453.22
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-4-1985",
+   "position": [
+    667.54,
+    441.6
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-4-2005",
+   "position": [
+    667.54,
+    441.6
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-4-2025",
+   "position": [
+    667.54,
+    441.6
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-5-1985",
+   "position": [
+    674.41,
+    435.79
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-5-2005",
+   "position": [
+    674.41,
+    435.79
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-5-2025",
+   "position": [
+    674.41,
+    435.79
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-6-1985",
+   "position": [
+    681.29,
+    429.98
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-6-2005",
+   "position": [
+    681.29,
+    429.98
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-6-2025",
+   "position": [
+    681.29,
+    429.98
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-7-1985",
+   "position": [
+    695.04,
+    418.37
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-7-2005",
+   "position": [
+    695.04,
+    418.37
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-7-2025",
+   "position": [
+    695.04,
+    418.37
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-8-1985",
+   "position": [
+    701.91,
+    412.56
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-8-2005",
+   "position": [
+    701.91,
+    412.56
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-8-2025",
+   "position": [
+    701.91,
+    412.56
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-9-1985",
+   "position": [
+    708.78,
+    406.75
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-9-2005",
+   "position": [
+    708.78,
+    406.75
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-9-2025",
+   "position": [
+    708.78,
+    406.75
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-10-1985",
+   "position": [
+    715.66,
+    400.94
+   ],
+   "height": 8.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-10-2005",
+   "position": [
+    715.66,
+    400.94
+   ],
+   "height": 15.0,
+   "species": "broadleaf",
+   "crownRadius": 3.4,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-ne-row-10-2025",
+   "position": [
+    715.66,
+    400.94
+   ],
+   "height": 19.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway maple / lime row inside the NE fence (PastVu 1318441 young trees 6–9 m; 2010–2025 panoramas)."
+  },
+  {
+   "id": "kg1-se-spruce-0-1985",
+   "position": [
+    716.88,
+    389.68
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-0-2005",
+   "position": [
+    716.88,
+    389.68
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-0-2025",
+   "position": [
+    716.88,
+    389.68
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-1-1985",
+   "position": [
+    712.87,
+    385.22
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-1-2005",
+   "position": [
+    712.87,
+    385.22
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-1-2025",
+   "position": [
+    712.87,
+    385.22
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-2-1985",
+   "position": [
+    708.86,
+    380.75
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-2-2005",
+   "position": [
+    708.86,
+    380.75
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-2-2025",
+   "position": [
+    708.86,
+    380.75
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-3-1985",
+   "position": [
+    704.85,
+    376.29
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-3-2005",
+   "position": [
+    704.85,
+    376.29
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-3-2025",
+   "position": [
+    704.85,
+    376.29
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-4-1985",
+   "position": [
+    700.84,
+    371.83
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-4-2005",
+   "position": [
+    700.84,
+    371.83
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-4-2025",
+   "position": [
+    700.84,
+    371.83
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-5-1985",
+   "position": [
+    696.82,
+    367.37
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-5-2005",
+   "position": [
+    696.82,
+    367.37
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-5-2025",
+   "position": [
+    696.82,
+    367.37
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-6-1985",
+   "position": [
+    692.81,
+    362.91
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-6-2005",
+   "position": [
+    692.81,
+    362.91
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-6-2025",
+   "position": [
+    692.81,
+    362.91
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-7-1985",
+   "position": [
+    688.8,
+    358.45
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-7-2005",
+   "position": [
+    688.8,
+    358.45
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-7-2025",
+   "position": [
+    688.8,
+    358.45
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-8-1985",
+   "position": [
+    684.79,
+    353.98
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-8-2005",
+   "position": [
+    684.79,
+    353.98
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-8-2025",
+   "position": [
+    684.79,
+    353.98
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-9-1985",
+   "position": [
+    680.78,
+    349.52
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-9-2005",
+   "position": [
+    680.78,
+    349.52
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-9-2025",
+   "position": [
+    680.78,
+    349.52
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-10-1985",
+   "position": [
+    676.77,
+    345.06
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-10-2005",
+   "position": [
+    676.77,
+    345.06
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-10-2025",
+   "position": [
+    676.77,
+    345.06
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-11-1985",
+   "position": [
+    672.76,
+    340.6
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-11-2005",
+   "position": [
+    672.76,
+    340.6
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-11-2025",
+   "position": [
+    672.76,
+    340.6
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-12-1985",
+   "position": [
+    668.74,
+    336.14
+   ],
+   "height": 5.0,
+   "species": "spruce",
+   "crownRadius": 1.4,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-12-2005",
+   "position": [
+    668.74,
+    336.14
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-se-spruce-12-2025",
+   "position": [
+    668.74,
+    336.14
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Norway spruce row inside the fence along Центральная (PastVu 1571793 young spruces 1985; 2010 12–15 m; 2025 18–20 m)."
+  },
+  {
+   "id": "kg1-w-0",
+   "position": [
+    582.0,
+    418.0
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Spruces and birches on the W side (2024–2025 panoramas from the west)."
+  },
+  {
+   "id": "kg1-w-0-2005",
+   "position": [
+    582.0,
+    418.0
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "The same W trees, younger (2010 panorama)."
+  },
+  {
+   "id": "kg1-w-1",
+   "position": [
+    590.0,
+    426.0
+   ],
+   "height": 19.0,
+   "species": "birch",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Spruces and birches on the W side (2024–2025 panoramas from the west)."
+  },
+  {
+   "id": "kg1-w-1-2005",
+   "position": [
+    590.0,
+    426.0
+   ],
+   "height": 14.0,
+   "species": "birch",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "The same W trees, younger (2010 panorama)."
+  },
+  {
+   "id": "kg1-w-2",
+   "position": [
+    579.5,
+    431.0
+   ],
+   "height": 19.0,
+   "species": "spruce",
+   "crownRadius": 3.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Spruces and birches on the W side (2024–2025 panoramas from the west)."
+  },
+  {
+   "id": "kg1-w-2-2005",
+   "position": [
+    579.5,
+    431.0
+   ],
+   "height": 14.0,
+   "species": "spruce",
+   "crownRadius": 2.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "The same W trees, younger (2010 panorama)."
+  },
+  {
+   "id": "kg1-willow",
+   "position": [
+    628.0,
+    444.0
+   ],
+   "height": 13.0,
+   "species": "broadleaf",
+   "crownRadius": 4.0,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Weeping willow near the N cross (2021–2025 panoramas)."
+  },
+  {
+   "id": "kg1-young-spruce",
+   "position": [
+    676.0,
+    425.5
+   ],
+   "height": 4.5,
+   "species": "spruce",
+   "crownRadius": 1.3,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Young spruce on the E lawn (2024)."
+  }
+ ],
+ "spaces": [
+  {
+   "id": "kg1-sports-2025",
+   "name": "Детский сад №6 · спортплощадка",
+   "style": "red-paving",
+   "lift": 0.04,
+   "from": 2025,
+   "to": 2025,
+   "points": [
+    [
+     688.0,
+     396.0
+    ],
+    [
+     700.0,
+     386.5
+    ],
+    [
+     708.0,
+     396.0
+    ],
+    [
+     696.0,
+     405.5
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Red-brown rubber sports surface in the E corner (2018–2025 panoramas; position ±3 m)."
+  },
+  {
+   "id": "kg1-service-yard",
+   "name": "Детский сад №6 · хозяйственный двор",
+   "style": "asphalt",
+   "lift": 0.03,
+   "from": 1985,
+   "to": 2025,
+   "points": [
+    [
+     598.0,
+     396.0
+    ],
+    [
+     610.0,
+     396.0
+    ],
+    [
+     612.0,
+     408.0
+    ],
+    [
+     600.0,
+     410.0
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Light asphalt service yard west of the building (aerial; 1985 drive in PastVu 1318441)."
+  }
+ ],
+ "objects": [
+  {
+   "id": "kg1-garden-lantern",
+   "kind": "lamp",
+   "position": [
+    643.5,
+    428.8
+   ],
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ],
+   "note": "Three-globe garden lantern by the red door (2021–2025 panoramas)."
+  }
+ ],
+ "eraEdits": [
+  {
+   "collection": "fences",
+   "id": "school-fence-osm-way-44104667-0",
+   "action": "set",
+   "fields": {
+    "to": 2005,
+    "color": "#2f9a3a",
+    "height": 1.6,
+    "gaps": [
+     {
+      "segment": 0,
+      "start": 0.55,
+      "end": 5.05
+     }
+    ]
+   },
+   "note": "Limited to the 2005 era: bright-green braced bar panels about 1.6 m (2010 and 2015 panoramas), vehicle gate by the N corner.",
+   "evidence": [
+    "kg1-panoramas-2010-2025"
+   ]
+  }
+ ]
+}

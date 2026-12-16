@@ -16,13 +16,14 @@ describe('separate visual interpretation for the three reviewed streets',()=>{
   const views=review.buildings.flatMap(b=>b.views);
   expect(review.buildings).toHaveLength(40);expect(views).toHaveLength(194);
   expect(new Set(views.map(v=>v.oid)).size).toBe(127);
+  // Kindergarten 6 sheds and verandas (reference-kg1-*) come from the 2026-12-16 kindergarten photo review.
   // The polyclinic X-ray cabin got its address in the separate 2026-12-16 civic photo review.
-  for(const b of data.buildings.filter(b=>/^(Юбилейная улица|Спортивная улица|улица Пушковых),/.test(b.address)&&b.id!=='osm-way-522080889'))expect(review.buildings.some(r=>r.id===b.id),b.id).toBe(true);
+  for(const b of data.buildings.filter(b=>/^(Юбилейная улица|Спортивная улица|улица Пушковых),/.test(b.address)&&b.id!=='osm-way-522080889'&&!b.id.startsWith('reference-kg1-')))expect(review.buildings.some(r=>r.id===b.id),b.id).toBe(true);
   for(const v of views){expect(new Date(v.captured*1000).getUTCFullYear()).toBe(v.year);expect(v.url).toContain(v.oid);expect(v.era===2005?[2010,2012].includes(v.year):[2024,2025].includes(v.year)).toBe(true);}
   expect(review.buildings.every(b=>!b.exactAllSideCountsVerified)).toBe(true);
  });
  it('applies thirteen supported2005 models without changing geography/dates/presence or mutating input',()=>{
-  const original=JSON.stringify(data),models=buildingModelsAt(data,2005),periods=models.filter(b=>review.buildings.some(r=>r.id===b.id)&&presentationAt(b,2005));expect(periods).toHaveLength(14); // +polyclinic brick period (2026-12-16 review)
+  const original=JSON.stringify(data),models=buildingModelsAt(data,2005),periods=models.filter(b=>review.buildings.some(r=>r.id===b.id)&&presentationAt(b,2005));expect(periods).toHaveLength(15); // +polyclinic brick period and Kindergarten 6 brick period (2026-12-16 reviews)
   for(const b of periods){
    const source=get(b.id),p=presentationAt(b,2005)!;
    expect([2010,2012]).toContain(p.observedYear);expect(p.confidence).toBe('inferred');expect(p.evidence.length).toBeGreaterThan(0);

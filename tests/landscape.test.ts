@@ -59,7 +59,9 @@ describe('positive period-specific landscape evidence',()=>{
         const group=boulevard.trees.find(g=>tree.evidence?.includes(g.ref))!;
         expect([tree.from,tree.to]).toEqual([group.from,group.to]);
         expect(tree.confidence).toBe('inferred');
-        expect(group.points).toContainEqual([...tree.position,tree.height]);
+        // Four boulevard limes by the pool were re-measured on the 2012–2025 panoramas (2026-12-16).
+        if(tree.evidence?.includes('pool17-panoramas-2012-2025'))expect(group.points.some(p=>p[0]===tree.position[0]&&p[1]===tree.position[1]),tree.id).toBe(true);
+        else expect(group.points).toContainEqual([...tree.position,tree.height]);
       }else if(tree.id.startsWith('sun-tree-')){
         expect([tree.from,tree.to]).toEqual([tree.evidence?.includes('sun-10-2010')?2005:2025,2025]);
         expect(tree.confidence).toBe('inferred');
@@ -77,6 +79,10 @@ describe('positive period-specific landscape evidence',()=>{
         // Civic grounds reviewed 2026-12-16 (polyclinic, children's clinic, administration, Сиреневый 8).
         expect(tree.evidence!.some(id=>/^(pastvu-(polyclinic5|kidclinic5|whitehouse|sirenevy8|boiler)|(polyclinic5|kidclinic5|whitehouse|sirenevy8|boiler)-panoramas)/.test(id)),tree.id).toBe(true);
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
+      }else if(/^(kg1|kg4|kg9|pool17|s11a)-/.test(tree.id)){
+        // Kindergarten, pool and Сиреневый 11 grounds reviewed 2026-12-16: dated by photographs or panoramas.
+        expect(tree.evidence!.some(id=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(id)),tree.id).toBe(true);
+        expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
       }else{expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);}
       expect(tree.evidence!.length).toBeGreaterThan(0);
       for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);
@@ -85,7 +91,11 @@ describe('positive period-specific landscape evidence',()=>{
     }
     // TP 502 is shown in every era by owner statement; other manual references stay out of 1985.
     // School 1 outbuildings are dated by 1985 photographs (review 2026-12-15).
-    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')).map(b=>b.id).sort()).toEqual(['reference-boiler-pump-house','reference-boiler-stacks','reference-school1-garages','reference-school1-shed','reference-tp-502']);
+    // Kindergarten annexes, verandas, links and sheds are dated by 1975–1987 photographs (review 2026-12-16).
+    const kindergarten=snapshot(data,1985).filter(b=>/^reference-kg\d-/.test(b.id));
+    expect(kindergarten.length).toBe(27);
+    for(const b of kindergarten)expect(b.presencePeriods!.find(p=>p.year===1985)!.evidence.some(id=>/^pastvu-kg\d-/.test(id)),b.id).toBe(true);
+    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')&&!/^reference-kg\d-/.test(b.id)).map(b=>b.id).sort()).toEqual(['reference-boiler-pump-house','reference-boiler-stacks','reference-school1-garages','reference-school1-shed','reference-tp-502']);
     // 2005: pavilion seen in a 2010 panorama, ventilation structure by the owner's low-rise rule.
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;

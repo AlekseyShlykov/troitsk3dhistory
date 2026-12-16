@@ -17,12 +17,17 @@ describe('PO-2 fences around institutes and the boiler house (owner 2026-12-09)'
   expect(data.roads.filter(r=>r.name==='Калужское шоссе').some(r=>r.points.some(p=>p[1]>900))).toBe(true);
  });
 });
+// Fences whose 2025 colour was later checked against panoramas (2026-12-16 kindergarten review).
+const PHOTO_COLORS:Record<string,string>={'school-fence-osm-way-44104644-0':'#2f6e4a'};
 describe('metal bar fences around schools and kindergartens (owner 2026-12-09)',()=>{
  it('fences every school and kindergarten site with the School 1 look',()=>{
   const school=fencesAt(data,2025).filter(f=>f.id.startsWith('school-fence-'));
   expect(school.length).toBeGreaterThanOrEqual(8);
-  for(const f of school){expect(f.style).toBe('picket');expect(f.height).toBe(1.8);expect(f.color).toBe('#4e7057');expect(f.evidence).toContain('owner-school-fences-2026');}
-  for(const id of ['osm-way-44104630','osm-way-144276675'])expect(school.some(f=>f.id.startsWith('school-fence-'+id)),id).toBe(true);
+  for(const f of school){expect(f.style).toBe('picket');expect(f.height).toBe(1.8);expect(f.color).toBe(PHOTO_COLORS[f.id]??'#4e7057');expect(f.evidence).toContain('owner-school-fences-2026');}
+  expect(school.some(f=>f.id.startsWith('school-fence-osm-way-144276675'))).toBe(true);
+  // Kindergarten 3 (44104630): the owner fence stays for 2005; 2025 follows the teal rod fence of the panoramas (2026-12-16).
+  expect(fencesAt(data,2005).some(f=>f.id.startsWith('school-fence-osm-way-44104630'))).toBe(true);
+  expect(fencesAt(data,2025).find(f=>f.id==='kg9-rod-fence-2025')?.color).toBe('#2e7d64');
   // School 5: owner fence kept for 1985; 2005/2025 follow the panoramas (review 2026-12-15).
   expect(fencesAt(data,1985).some(f=>f.id.startsWith('school-fence-osm-relation-2611805'))).toBe(true);
   expect(fencesAt(data,2005).find(f=>f.id==='school5-rod-fence-2005')?.color).toBe('#2b2e2c');

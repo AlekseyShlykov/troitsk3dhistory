@@ -167,7 +167,7 @@ def main():
     overrides = json.loads((ROOT / 'data/overrides/buildings.json').read_text())['buildings']
     extension_overrides=ROOT/'data/overrides/expansion.json'
     district=json.loads(extension_overrides.read_text()) if extension_overrides.exists() else {}
-    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades','sportivnaya-facades','three-streets-eras','path-passages-2026-12-11','central28','owner-review-2026-12-15','bathhouse','market16','school1','gymnasium5','school3','polyclinic5','kidclinic5','whitehouse3','sirenevy8','boiler8']:
+    for override_name in ['yubileynaya','entrances','pastvu','passports','context','entrance-markers','solnechnaya-series','solnechnaya-models','tower-adaptations','low-panel-models','tower-panorama-seven','era-building-finishes','sirenevy15-site','detskiy-mir','era-2005-buildings','owner-presence-2026-12-08','boulevard-objects-2026-12-08','pushkovykh-models','registry-dates-2026-12-08','central-square','sirenevy10-site','extension-facade-review-2026-12-09','pushkovykh-facades','sportivnaya-facades','three-streets-eras','path-passages-2026-12-11','central28','owner-review-2026-12-15','bathhouse','market16','school1','gymnasium5','school3','polyclinic5','kidclinic5','whitehouse3','sirenevy8','boiler8','pool17','kindergarten9','sirenevy11','kindergarten1','kindergarten4']:
       frontage_file=ROOT/('data/overrides/'+override_name+'.json')
       if not frontage_file.exists():continue
       frontage=json.loads(frontage_file.read_text())
@@ -350,6 +350,8 @@ def main():
                     path[key] = copy.deepcopy(patch[key])
         for key in ('paths', 'objects', 'trees'):
             data['environment'][key].extend(copy.deepcopy(authored.get(key, [])))
+    # Building corrections first, so the presence audit and inventories never list a removed phantom.
+    apply_era_edits(data, [e for e in district.get('eraEdits',[]) if e['collection']=='buildings'])
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
     reviewed_surfaces=ROOT/'data/overrides/era-surface-review.json'
@@ -429,7 +431,7 @@ def main():
     data['environment']['hedges']=hedges
     data['environment']['parkingAreas'].extend(copy.deepcopy(district.get('parkingAreas',[])))
     data['environment'].setdefault('busStops',[]).extend(copy.deepcopy(district.get('busStops',[])))
-    apply_era_edits(data, district.get('eraEdits',[]))
+    apply_era_edits(data, [e for e in district.get('eraEdits',[]) if e['collection']!='buildings'])
     if scope:apply_solnechnaya_yards(data, ROOT)
     apply_path_connectors(data, ROOT)
     audit_path_continuity(data, ROOT)

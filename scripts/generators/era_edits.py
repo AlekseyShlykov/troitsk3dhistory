@@ -2,14 +2,18 @@
 
 Overrides may list `eraEdits`:
   {"collection": "roads"|"fences"|"landmarks"|"objects"|"trees"|"spaces"|..., "id": str,
-   "action": "remove"|"dropYears"|"periodPoints"|"set", "fields": {..}, "years": [..], "points": [..], "note": str, "evidence": [..]}
-`roads` lives at the top level; every other collection under `environment`.
+   "action": "remove"|"dropYears"|"periodPoints"|"copyPeriod"|"set", "fields": {..}, "years": [..], "points": [..], "note": str, "evidence": [..]}
+`roads` and `buildings` live at the top level; every other collection under `environment`.
+Removing a building is reserved for records proven not to exist (e.g. a phantom OSM outline).
 An edit whose target is missing fails the build, so stale corrections surface.
 """
+import copy
 
 
 def _items(data, collection):
-    return data['roads'] if collection == 'roads' else data['environment'][collection]
+    if collection in ('roads', 'buildings'):
+        return data[collection]
+    return data['environment'][collection]
 
 
 def apply_era_edits(data, edits):
@@ -34,6 +38,16 @@ def apply_era_edits(data, edits):
                     p['points'] = [list(q) for q in edit['points']]
                     p['note'] = (p.get('note', '') + ' ' + edit.get('note', '')).strip()
                     p['evidence'] = sorted(set(p.get('evidence', [])) | set(edit.get('evidence', [])))
+        elif action == 'copyPeriod':
+            # Re-add a year that an earlier automatic pass withheld, cloned from a reviewed period (`from`).
+            source = next(p for p in item['periods'] if p['year'] == edit['from'])
+            for year in edit['years']:
+                if any(p['year'] == year for p in item['periods']):
+                    raise ValueError('eraEdits copyPeriod year exists: %s %s' % (edit['id'], year))
+                clone = copy.deepcopy(source)
+                clone.update(year=year, confidence='inferred', note=edit.get('note', ''),
+                             evidence=sorted(set(source.get('evidence', [])) | set(edit.get('evidence', []))))
+                item['periods'].append(clone)
         elif action == 'set':
             item.update(edit['fields'])
             if edit.get('note'):
