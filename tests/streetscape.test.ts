@@ -110,7 +110,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:14479,2005:13509,2025:10794}); // 2026-12-16 kindergarten, pool and Сиреневый 11 plots: photo-dated yard trees. 2026-12-16 civic/boiler grounds clear trunks from building and yard footprints. Woodland at Центральная 28 and reviewed gardens on Солнечная.
+  expect(counts).toEqual({1985:14492,2005:13512,2025:10798}); // 2026-12-16 Сиреневый 1: 1985 birches east of «Продукты», spruces by era along Дом учёных. 2026-12-16 kindergarten, pool and Сиреневый 11 plots: photo-dated yard trees. 2026-12-16 civic/boiler grounds clear trunks from building and yard footprints. Woodland at Центральная 28 and reviewed gardens on Солнечная.
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

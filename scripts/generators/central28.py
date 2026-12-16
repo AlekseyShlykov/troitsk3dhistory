@@ -194,17 +194,23 @@ def reference_building(id, address, footprint, kind, floors, height, observed, n
 def main():
     u = (0.975, 0.221)  # long axis of Сиреневый 1 / the drive, east-ish
     annex = [[249.5, -74.4], [262.9, -77.0], [263.7, -80.3], [266.8, -79.6], [268.9, -88.9], [253.6, -92.3]]
-    annex_note = ('Two-storey orange-brick building wrapping the south-west corner of Сиреневый 1 (flat roof with a red edge): '
-                  'seen in the 2010 and 2018 panoramas from Центральная and on current aerial imagery; not mapped in OSM. '
-                  'In 1991 (PastVu 682846) the place was a brick-walled yard with gates. Outline traced approximately from imagery.')
+    annex_note = ('Сиреневый бульвар, 1В: two storeys, brown-brick piers and parapet with yellow brick panels, rounded north-west corner '
+                  '(Yandex geocoder; June 2015 and 2018–2025 panoramas from Центральная; current imagery); not mapped in OSM. '
+                  'Absent in the May 2010 panorama (a shed and an HVAC rack behind the yard wall); in 1991 (PastVu 682846) a brick-walled '
+                  'yard with gates, drawn in sirenevy1_complex.py. Outline traced approximately from imagery.')
     kiosk_note = ('Kiosk with siding walls and a brown metal roof across the drive south-east of Центральная 28 (PastVu 2507825, June 1999); '
                   'position estimated from the photo. Its place is later taken by Сиреневый 1Б.')
     buildings = {
         BID: central28(),
         'reference-sirenevy1-south-annex': reference_building(
-            'reference-sirenevy1-south-annex', 'Сиреневый бульвар, 1 · южная пристройка', annex, 'commercial', 2, 7.4, [2005, 2025], annex_note,
-            {'civic': attr({'kind': 'centre', 'from': 2005, 'glazedEdges': []}, EV_PANO),
-             'wallFinishes': attr([{'from': 2005, 'edges': list(range(6)), 'finish': 'brick', 'color': '#c9874f'}], EV_PANO),
+            'reference-sirenevy1-south-annex', 'Сиреневый бульвар, 1В', annex, 'commercial', 2, 7.4, [2025], annex_note,
+            {'civic': attr({'kind': 'centre', 'from': 2025, 'glazedEdges': [], 'frameColor': '#5b3a2c', 'bayWidth': 3.0,
+                            'rows': [{'center': 1.7, 'height': 1.9}, {'center': 5.0, 'height': 1.6}]}, EV_PANO),
+             'wallFinishes': attr([{'from': 2025, 'edges': list(range(6)), 'finish': 'brick', 'color': '#dca055'}], EV_PANO),
+             'eraModel': attr({'basis': 'sirenevy1v', 'note': 'Brown-brick parapet band and corner piers over yellow panels (2015–2025 panoramas).',
+                               'palettes': {'2025': {'brown': {'finish': 'brick', 'color': '#7a4632'}}},
+                               'parts': [{'kind': 'box', 'edge': e, 's': [0, round(math.dist(annex[e], annex[(e+1) % 6]), 2)], 'd': [0, .06], 'y': [6.5, 7.6], 'mat': 'brown'} for e in range(6)]
+                               + [{'kind': 'box', 'edge': e, 's': [0, .9], 'd': [0, .08], 'y': [0, 7.6], 'mat': 'brown'} for e in range(6)]}, EV_PANO),
              'verticalProfile': attr({'floorHeights': [3.4, 3.4], 'plinth': .35, 'roofSlab': .25, 'technicalHeight': 0}, EV_PANO)}),
         'reference-kiosk-central28-1999': reference_building(
             'reference-kiosk-central28-1999', 'Центральная, 28 · киоск напротив (1990-е)', rect((248.6, -104.0), u, 3.1, 1.7), 'kiosk', 1, 3.1, [2005], kiosk_note,

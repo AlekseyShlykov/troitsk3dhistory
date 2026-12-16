@@ -9,7 +9,7 @@
     "evidence": [
      "pastvu-school5-1978-2000"
     ],
-    "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
+    "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link over an open through-passage, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
    },
    "started": {
     "value": 1978,
@@ -20,7 +20,7 @@
     "note": "Construction photos 1978–80 (PastVu 1085534, 2264523)."
    },
    "presence": {
-    "value": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown).",
+    "value": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link over an open through-passage, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown).",
     "confidence": "inferred",
     "evidence": [
      "pastvu-school5-1978-2000",
@@ -34,7 +34,7 @@
      "pastvu-school5-1978-2000",
      "school5-panoramas-2010-2025"
     ],
-    "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
+    "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link over an open through-passage, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
    },
    "facade": {
     "value": "panel",
@@ -459,7 +459,26 @@
      "pastvu-school5-1978-2000",
      "school5-panoramas-2010-2025"
     ],
-    "note": "Three-storey wings over a two-storey body; the gallery link keeps two storeys with an open ground floor."
+    "note": "Three-storey wings over a two-storey body; the gallery link keeps two storeys over an open through-passage."
+   },
+   "passage": {
+    "value": {
+     "from": [
+      124.81,
+      426.84
+     ],
+     "to": [
+      129.22,
+      433.22
+     ],
+     "width": 17.4,
+     "height": 3.35
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-school5-1978-2000"
+    ],
+    "note": "Open through-passage under the link gallery: forecourt and courtyard trees seen through the bays in 1981, 1984, 1991 and 1999–2000 (PastVu 1170708, 1284553, 682844, 1547665). No ground photo after 2000; kept open for 2025 without verification."
    },
    "entrances": {
     "value": [],
@@ -473,7 +492,7 @@
    "eraModel": {
     "value": {
      "basis": "school5-1981-2025",
-     "note": "Spandrels, entrance canopy, gallery colonnade, observatory dome, stair towers.",
+     "note": "Spandrels, entrance canopy, open gallery passage with piers, terrace and courtyard ramp, observatory dome, stair towers.",
      "palettes": {
       "1985": {
        "spandrel": {
@@ -515,6 +534,22 @@
        "column": {
         "finish": "paint",
         "color": "#ecebe6"
+       },
+       "paving": {
+        "finish": "concrete",
+        "color": "#b4b1a8"
+       },
+       "asphalt": {
+        "finish": "concrete",
+        "color": "#5f605d"
+       },
+       "parapet": {
+        "finish": "brick",
+        "color": "#8f4434"
+       },
+       "rail": {
+        "finish": "paint",
+        "color": "#e9e9e4"
        }
       },
       "2005": {
@@ -557,6 +592,22 @@
        "column": {
         "finish": "paint",
         "color": "#ecebe6"
+       },
+       "paving": {
+        "finish": "concrete",
+        "color": "#b4b1a8"
+       },
+       "asphalt": {
+        "finish": "concrete",
+        "color": "#5f605d"
+       },
+       "parapet": {
+        "finish": "brick",
+        "color": "#9a4a36"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#9a9d9b"
        },
        "brick": {
         "finish": "brick",
@@ -607,6 +658,22 @@
        "column": {
         "finish": "paint",
         "color": "#ecebe6"
+       },
+       "paving": {
+        "finish": "concrete",
+        "color": "#b4b1a8"
+       },
+       "asphalt": {
+        "finish": "concrete",
+        "color": "#5f605d"
+       },
+       "parapet": {
+        "finish": "brick",
+        "color": "#9a4a36"
+       },
+       "rail": {
+        "finish": "metal",
+        "color": "#9a9d9b"
        },
        "brick": {
         "finish": "brick",
@@ -2027,23 +2094,6 @@
        "kind": "box",
        "edge": 24,
        "s": [
-        0.3,
-        17.853
-       ],
-       "d": [
-        0,
-        0.03
-       ],
-       "y": [
-        0,
-        3.2
-       ],
-       "mat": "recess"
-      },
-      {
-       "kind": "box",
-       "edge": 24,
-       "s": [
         0,
         18.153
        ],
@@ -2052,8 +2102,8 @@
         0.06
        ],
        "y": [
-        3.25,
-        4.15
+        3.35,
+        4.6
        ],
        "mat": "brickBand"
       },
@@ -2069,105 +2119,8 @@
         0.06
        ],
        "y": [
-        6.55,
+        6.1,
         7.5
-       ],
-       "mat": "brickBand"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 0.6,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 3.425,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 6.251,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 9.076,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 11.902,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 14.727,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "column",
-       "edge": 24,
-       "s": 17.553,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
-      },
-      {
-       "kind": "box",
-       "edge": 30,
-       "s": [
-        0.3,
-        17.88
-       ],
-       "d": [
-        0,
-        0.03
-       ],
-       "y": [
-        0,
-        3.2
-       ],
-       "mat": "recess"
-      },
-      {
-       "kind": "box",
-       "edge": 30,
-       "s": [
-        0,
-        18.18
-       ],
-       "d": [
-        0,
-        0.06
-       ],
-       "y": [
-        3.25,
-        4.15
        ],
        "mat": "brickBand"
       },
@@ -2183,73 +2136,336 @@
         0.06
        ],
        "y": [
-        6.55,
+        3.35,
+        4.6
+       ],
+       "mat": "brickBand"
+      },
+      {
+       "kind": "box",
+       "edge": 30,
+       "s": [
+        0,
+        18.18
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.1,
         7.5
        ],
        "mat": "brickBand"
       },
       {
-       "kind": "column",
-       "edge": 30,
-       "s": 0.6,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "kind": "box",
+       "edge": 24,
+       "s": [
+        2.375,
+        2.825
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
       },
       {
-       "kind": "column",
-       "edge": 30,
-       "s": 3.43,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "kind": "box",
+       "edge": 24,
+       "s": [
+        6.975,
+        7.425
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
       },
       {
-       "kind": "column",
-       "edge": 30,
-       "s": 6.26,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "kind": "box",
+       "edge": 24,
+       "s": [
+        11.675,
+        12.125
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
       },
       {
-       "kind": "column",
-       "edge": 30,
-       "s": 9.09,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "kind": "box",
+       "edge": 24,
+       "s": [
+        16.275,
+        16.725
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
       },
       {
-       "kind": "column",
+       "kind": "box",
        "edge": 30,
-       "s": 11.92,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "s": [
+        1.475,
+        1.925
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
       },
       {
-       "kind": "column",
+       "kind": "box",
        "edge": 30,
-       "s": 14.75,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "s": [
+        6.075,
+        6.525
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
       },
       {
-       "kind": "column",
+       "kind": "box",
        "edge": 30,
-       "s": 17.58,
-       "d": 0.9,
-       "top": 3.25,
-       "r": 0.2,
-       "mat": "column"
+       "s": [
+        10.675,
+        11.125
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 30,
+       "s": [
+        15.275,
+        15.725
+       ],
+       "d": [
+        -0.5,
+        -0.05
+       ],
+       "y": [
+        0.45,
+        3.35
+       ],
+       "mat": "column",
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 30,
+       "s": [
+        0.39,
+        17.79
+       ],
+       "d": [
+        -4.96,
+        1.5
+       ],
+       "y": [
+        0,
+        0.45
+       ],
+       "mat": "paving",
+       "walk": true
+      },
+      {
+       "kind": "stairs",
+       "edge": 30,
+       "axis": "d",
+       "run": [
+        -5.98,
+        -4.96
+       ],
+       "across": [
+        0.39,
+        17.79
+       ],
+       "top": 0.45,
+       "steps": 3,
+       "mat": "paving"
+      },
+      {
+       "kind": "ramp",
+       "edge": 30,
+       "axis": "d",
+       "run": [
+        1.5,
+        10.5
+       ],
+       "across": [
+        12.6,
+        15.4
+       ],
+       "top": 0.45,
+       "bottom": 0,
+       "filled": true,
+       "mat": "asphalt"
+      },
+      {
+       "kind": "ramp",
+       "edge": 30,
+       "axis": "d",
+       "run": [
+        1.5,
+        10.5
+       ],
+       "across": [
+        12.22,
+        12.6
+       ],
+       "top": 0.9,
+       "bottom": 0.45,
+       "filled": true,
+       "mat": "parapet"
+      },
+      {
+       "kind": "ramp",
+       "edge": 30,
+       "axis": "d",
+       "run": [
+        1.5,
+        10.5
+       ],
+       "across": [
+        15.4,
+        15.78
+       ],
+       "top": 0.9,
+       "bottom": 0.45,
+       "filled": true,
+       "mat": "parapet"
+      },
+      {
+       "kind": "rail",
+       "edge": 30,
+       "points": [
+        [
+         12.41,
+         1.5,
+         0.95
+        ],
+        [
+         12.41,
+         10.5,
+         0.5
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.45
+       ],
+       "post": 2.2,
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 30,
+       "s": [
+        0.39,
+        12.22
+       ],
+       "d": [
+        1.5,
+        1.88
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "parapet",
+       "solid": true
+      },
+      {
+       "kind": "rail",
+       "edge": 30,
+       "points": [
+        [
+         0.38978261566248484,
+         1.69,
+         0.5
+        ],
+        [
+         12.219999999999999,
+         1.69,
+         0.5
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.95
+       ],
+       "post": 2.2,
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 30,
+       "s": [
+        15.78,
+        17.79
+       ],
+       "d": [
+        1.5,
+        1.88
+       ],
+       "y": [
+        0,
+        0.9
+       ],
+       "mat": "parapet",
+       "solid": true
       },
       {
        "kind": "box",

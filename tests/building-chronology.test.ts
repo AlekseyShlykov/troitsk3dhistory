@@ -19,8 +19,9 @@ describe('positive historical building presence',()=>{
    expect(snapshot(data,year).map(b=>b.id).sort()).toEqual(inventory.map(b=>b.id).sort());
   // 2026-12-08: Детский мир construction stage in 1985; 2010/2012 panorama audit and owner low-rise rule in 2005.
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
-  expect(snapshot(data,1985)).toHaveLength(110);expect(snapshot(data,2005)).toHaveLength(275);
-  expect(snapshot(data,2025)).toHaveLength(315); // 2026-12-16 kindergartens and pool: Сиреневый 4/9 and Юбилейная 1 verandas, annexes, links, halls; pool, 11А/11Б kiosk and huts.
+  expect(snapshot(data,1985)).toHaveLength(111);expect(snapshot(data,2005)).toHaveLength(276);
+  expect(snapshot(data,2025)).toHaveLength(316); // 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
+  // 2026-12-16 kindergartens and pool: Сиреневый 4/9 and Юбилейная 1 verandas, annexes, links, halls; pool, 11А/11Б kiosk and huts.
   // // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005;
   // 2026-12-16: polyclinic, administration, Сиреневый 8, children's clinic (site 1985), boiler halls/stacks; clinic yard huts, arch, plant sheds 2025.
   // 2026-12-15: School 3 in 1985/2005, School 1 outbuildings, market kiosks, autobase sheds 2005, stadium stand 2005/2025
@@ -50,7 +51,7 @@ describe('positive historical building presence',()=>{
   expect(stageAt(get(47450739),1985)).toBe('absent');expect(stageAt(get(47450739),2005)).toBe('complete');
   for(const id of [41902202,41902204,44104678])for(const year of [1985,2005])expect(stageAt(get(id),year)).toBe('complete');
   expect(stageAt(get(144276426),1985)).toBe('absent');expect(stageAt(get(144276426),2005)).toBe('complete');
-  expect(stageAt(get(258625152),1985)).toBe('absent');expect(stageAt(get(258625152),2005)).toBe('complete');
+  expect(stageAt(get(258625152),1985)).toBe('complete');expect(stageAt(get(258625152),2005)).toBe('complete');
   // Undated contemporary volumes stay out of 1985. In 2005 they appear only with a 2010/2012
   // panorama observation or the owner's low-rise statement, never from an invented date.
   for(const id of [44104601,44104626,503207700,1139282793,1139282794,161888574,161888576]){

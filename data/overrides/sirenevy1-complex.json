@@ -1,0 +1,2859 @@
+{
+ "note": "Сиреневый бульвар 1 / 1с1 / 1В / 1Б by era (scripts/generators/sirenevy1_complex.py).",
+ "buildings": {
+  "osm-way-258625152": {
+   "address": "Сиреневый бульвар, 1",
+   "name": "«Продукты» / торговый корпус Сиреневого бульвара, 1",
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy1-1977-2000",
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "metal",
+      "color": "#e3d48f"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "stucco",
+      "color": "#d9b26a"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#d9c99f"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy1-1977-2000",
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Colours from 1984–99 photos (buff brick), the 2010 panorama (ochre render) and 2019–25 panoramas (pale-yellow panels)."
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1986,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy1-1977-2000",
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Buff brick 1984–99; ochre render with red fins in the May 2010 panorama (standing for 2005).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "brick",
+         "color": "#d9c99f"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Buff brick 1984–99; ochre render with red fins in the May 2010 panorama (standing for 2005)."
+      },
+      "floors": {
+       "value": 1,
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ],
+       "note": "One-storey self-service food shop «ПРОДУКТЫ»: buff brick, flat roof with mushroom vents, full-height shop windows and a light sign band toward the square (PastVu 605064 1984, 786933 1986, 1460880 1988, 625839 1989). Still one storey as ТЦ «Экотехнополис» in 1997–99 (1594034, 1558104, 1555353). Height about 4.8 m, estimated."
+      },
+      "height": {
+       "value": 4.8,
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ],
+       "note": "One-storey self-service food shop «ПРОДУКТЫ»: buff brick, flat roof with mushroom vents, full-height shop windows and a light sign band toward the square (PastVu 605064 1984, 786933 1986, 1460880 1988, 625839 1989). Still one storey as ТЦ «Экотехнополис» in 1997–99 (1594034, 1558104, 1555353). Height about 4.8 m, estimated."
+      },
+      "facade": {
+       "value": "brick",
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ]
+      },
+      "verticalProfile": {
+       "value": {
+        "floorHeights": [
+         4.2
+        ],
+        "plinth": 0.35,
+        "roofSlab": 0.25,
+        "technicalHeight": 0
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ],
+       "note": "One-storey self-service food shop «ПРОДУКТЫ»: buff brick, flat roof with mushroom vents, full-height shop windows and a light sign band toward the square (PastVu 605064 1984, 786933 1986, 1460880 1988, 625839 1989). Still one storey as ТЦ «Экотехнополис» in 1997–99 (1594034, 1558104, 1555353). Height about 4.8 m, estimated."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#d9c99f",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": []
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ]
+      },
+      "civic": {
+       "value": {
+        "kind": "centre",
+        "from": 1985,
+        "glazedEdges": [],
+        "frameColor": "#cfd0cb",
+        "blankEdges": [
+         3
+        ],
+        "rows": [
+         {
+          "center": 1.75,
+          "height": 2.7
+         }
+        ],
+        "faces": [
+         {
+          "edge": 0,
+          "bays": 7,
+          "windowWidth": 3.6
+         },
+         {
+          "edge": 1,
+          "bays": 9,
+          "windowWidth": 3.5
+         },
+         {
+          "edge": 2,
+          "bays": 4,
+          "windowWidth": 2.4,
+          "rows": [
+           {
+            "center": 1.6,
+            "height": 1.4
+           }
+          ]
+         }
+        ]
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ],
+       "note": "One-storey self-service food shop «ПРОДУКТЫ»: buff brick, flat roof with mushroom vents, full-height shop windows and a light sign band toward the square (PastVu 605064 1984, 786933 1986, 1460880 1988, 625839 1989). Still one storey as ТЦ «Экотехнополис» in 1997–99 (1594034, 1558104, 1555353). Height about 4.8 m, estimated."
+      },
+      "eraModel": {
+       "value": {
+        "basis": "sirenevy1-produkty-1985",
+        "note": "One-storey self-service food shop «ПРОДУКТЫ»: buff brick, flat roof with mushroom vents, full-height shop windows and a light sign band toward the square (PastVu 605064 1984, 786933 1986, 1460880 1988, 625839 1989). Still one storey as ТЦ «Экотехнополис» in 1997–99 (1594034, 1558104, 1555353). Height about 4.8 m, estimated.",
+        "palettes": {
+         "1985": {
+          "sign": {
+           "finish": "sign",
+           "color": "#e4e6e2",
+           "legend": [
+            [
+             "ПРОДУКТЫ"
+            ]
+           ],
+           "tile": 14.0,
+           "flipU": true,
+           "ink": "#2c3f86"
+          },
+          "vent": {
+           "finish": "metal",
+           "color": "#8b8d8a"
+          },
+          "band": {
+           "finish": "paint",
+           "color": "#dedfdb"
+          }
+         }
+        },
+        "parts": [
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           0.3,
+           32.228
+          ],
+          "d": [
+           0,
+           0.12
+          ],
+          "y": [
+           3.55,
+           4.75
+          ],
+          "mat": "band"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           9.264,
+           23.264
+          ],
+          "d": [
+           0.14,
+           0.18
+          ],
+          "y": [
+           3.5,
+           5.25
+          ],
+          "mat": "sign"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           5.65,
+           6.35
+          ],
+          "d": [
+           -9.35,
+           -8.65
+          ],
+          "y": [
+           4.8,
+           5.3
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           5.65,
+           6.35
+          ],
+          "d": [
+           -26.35,
+           -25.65
+          ],
+          "y": [
+           4.8,
+           5.3
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           15.65,
+           16.35
+          ],
+          "d": [
+           -9.35,
+           -8.65
+          ],
+          "y": [
+           4.8,
+           5.3
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           15.65,
+           16.35
+          ],
+          "d": [
+           -26.35,
+           -25.65
+          ],
+          "y": [
+           4.8,
+           5.3
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           25.65,
+           26.35
+          ],
+          "d": [
+           -9.35,
+           -8.65
+          ],
+          "y": [
+           4.8,
+           5.3
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           25.65,
+           26.35
+          ],
+          "d": [
+           -26.35,
+           -25.65
+          ],
+          "y": [
+           4.8,
+           5.3
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           5.45,
+           6.55
+          ],
+          "d": [
+           -9.55,
+           -8.45
+          ],
+          "y": [
+           5.3,
+           5.45
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           5.45,
+           6.55
+          ],
+          "d": [
+           -26.55,
+           -25.45
+          ],
+          "y": [
+           5.3,
+           5.45
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           15.45,
+           16.55
+          ],
+          "d": [
+           -9.55,
+           -8.45
+          ],
+          "y": [
+           5.3,
+           5.45
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           15.45,
+           16.55
+          ],
+          "d": [
+           -26.55,
+           -25.45
+          ],
+          "y": [
+           5.3,
+           5.45
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           25.45,
+           26.55
+          ],
+          "d": [
+           -9.55,
+           -8.45
+          ],
+          "y": [
+           5.3,
+           5.45
+          ],
+          "mat": "vent"
+         },
+         {
+          "kind": "box",
+          "edge": 0,
+          "s": [
+           25.45,
+           26.55
+          ],
+          "d": [
+           -26.55,
+           -25.45
+          ],
+          "y": [
+           5.3,
+           5.45
+          ],
+          "mat": "vent"
+         }
+        ]
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000"
+       ],
+       "note": "One-storey self-service food shop «ПРОДУКТЫ»: buff brick, flat roof with mushroom vents, full-height shop windows and a light sign band toward the square (PastVu 605064 1984, 786933 1986, 1460880 1988, 625839 1989). Still one storey as ТЦ «Экотехнополис» in 1997–99 (1594034, 1558104, 1555353). Height about 4.8 m, estimated."
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 2010,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy1-1977-2000",
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Buff brick 1984–99; ochre render with red fins in the May 2010 panorama (standing for 2005).",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "stucco",
+         "color": "#d9b26a"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Buff brick 1984–99; ochre render with red fins in the May 2010 panorama (standing for 2005)."
+      },
+      "civic": {
+       "value": {
+        "from": 1985,
+        "glazedEdges": [],
+        "kind": "vaulted-mall",
+        "lowerHeight": 7.1,
+        "frameColor": "#b8452f",
+        "blankEdges": [
+         2
+        ],
+        "faces": [
+         {
+          "edge": 1,
+          "bays": 10,
+          "windowWidth": 1.7,
+          "rows": [
+           {
+            "center": 5.0,
+            "height": 1.5
+           }
+          ]
+         },
+         {
+          "edge": 3,
+          "bays": 10,
+          "windowWidth": 1.7,
+          "rows": [
+           {
+            "center": 5.0,
+            "height": 1.5
+           }
+          ]
+         },
+         {
+          "edge": 0,
+          "bays": 8,
+          "windowWidth": 2.4,
+          "rows": [
+           {
+            "center": 2.0,
+            "height": 2.4
+           },
+           {
+            "center": 5.0,
+            "height": 1.5
+           }
+          ]
+         }
+        ]
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Ochre render, red frames and fins in the May 2010 panorama (standing for 2005); no curved glazed bow before the 2019–25 views."
+      }
+     }
+    }
+   ],
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy1-mall-2005-2025",
+     "note": "Red fins (2010) and pale piers along the east front; green trim band from 2010.",
+     "palettes": {
+      "2005": {
+       "fin": {
+        "finish": "paint",
+        "color": "#b8452f"
+       },
+       "pier": {
+        "finish": "stucco",
+        "color": "#e2c98a"
+       },
+       "trim": {
+        "finish": "paint",
+        "color": "#4d7a4c"
+       }
+      },
+      "2025": {
+       "pier": {
+        "finish": "metal",
+        "color": "#e3d48f"
+       },
+       "trim": {
+        "finish": "paint",
+        "color": "#3f8a4c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        2.82,
+        3.18
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        2.4,
+        3.6
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        8.248,
+        8.608
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        7.828,
+        9.028
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        13.677,
+        14.037
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        13.257,
+        14.457
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        19.105,
+        19.465
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        18.685,
+        19.885
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        24.533,
+        24.893
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        24.113,
+        25.313
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        29.961,
+        30.321
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        29.541,
+        30.741
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        35.39,
+        35.75
+       ],
+       "d": [
+        0,
+        0.55
+       ],
+       "y": [
+        3.2,
+        9.2
+       ],
+       "mat": "fin",
+       "eras": [
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        34.97,
+        36.17
+       ],
+       "d": [
+        0,
+        0.7
+       ],
+       "y": [
+        0,
+        3.2
+       ],
+       "mat": "pier",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        38.57
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        7.1,
+        7.5
+       ],
+       "mat": "trim",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        32.528
+       ],
+       "d": [
+        0,
+        0.3
+       ],
+       "y": [
+        7.1,
+        7.5
+       ],
+       "mat": "trim",
+       "eras": [
+        2005,
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   }
+  },
+  "osm-way-41902202": {
+   "name": "Дом учёных (до 2007) · Сиреневый бульвар, 1",
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "finish": "brick",
+      "color": "#c9964f"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "finish": "brick",
+      "color": "#cfa46a"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "finish": "brick",
+      "color": "#d6c08c"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy1-1977-2000",
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Buff-yellow silicate brick with white deep window frames: paler in 1977–91 photos (PastVu 665546, 1236423, 1460880), warmer in 2012 and 2019–25 panoramas. Shade estimated."
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1988,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy1-1977-2000",
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Buff-yellow silicate brick with white deep window frames: paler in 1977–91 photos (PastVu 665546, 1236423, 1460880), warmer in 2012 and 2019–25 panoramas. Shade estimated.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+         ],
+         "finish": "brick",
+         "color": "#d6c08c"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Buff-yellow silicate brick with white deep window frames: paler in 1977–91 photos (PastVu 665546, 1236423, 1460880), warmer in 2012 and 2019–25 panoramas. Shade estimated."
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 2012,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy1-1977-2000",
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Buff-yellow silicate brick with white deep window frames: paler in 1977–91 photos (PastVu 665546, 1236423, 1460880), warmer in 2012 and 2019–25 panoramas. Shade estimated.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+         ],
+         "finish": "brick",
+         "color": "#cfa46a"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Buff-yellow silicate brick with white deep window frames: paler in 1977–91 photos (PastVu 665546, 1236423, 1460880), warmer in 2012 and 2019–25 panoramas. Shade estimated."
+      }
+     }
+    }
+   ],
+   "appearance": {
+    "value": {
+     "from": 1985,
+     "facadeColor": "#d6c08c",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy1-1977-2000",
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Buff-yellow silicate brick with white deep window frames: paler in 1977–91 photos (PastVu 665546, 1236423, 1460880), warmer in 2012 and 2019–25 panoramas. Shade estimated."
+   }
+  },
+  "osm-way-41902204": {
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#b28a60"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#cdb07a"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#e2cf98"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-sirenevy1-1977-2000",
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Cream-yellow brick in 1982 (PastVu 665515); 2005/2025 as in the 2012 and 2019–25 panoramas."
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1982,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy1-1977-2000",
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Cream-yellow brick in 1982 (PastVu 665515); 2005/2025 as in the 2012 and 2019–25 panoramas.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "brick",
+         "color": "#e2cf98"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Cream-yellow brick in 1982 (PastVu 665515); 2005/2025 as in the 2012 and 2019–25 panoramas."
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 2012,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-sirenevy1-1977-2000",
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Cream-yellow brick in 1982 (PastVu 665515); 2005/2025 as in the 2012 and 2019–25 panoramas.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "finish": "brick",
+         "color": "#cdb07a"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Cream-yellow brick in 1982 (PastVu 665515); 2005/2025 as in the 2012 and 2019–25 panoramas."
+      }
+     }
+    }
+   ],
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy1-north-terrace",
+     "note": "East front toward the square: terrace about 0.8 m high behind a grey-brick retaining wall with a central flight of steps and a pipe railing (2012 and 2019–25 panoramas). Not seen in the 1980s photographs; length and position estimated.",
+     "palettes": {
+      "2005": {
+       "paving": {
+        "finish": "concrete",
+        "color": "#b7b2a7"
+       },
+       "retaining": {
+        "finish": "brick",
+        "color": "#8f8c86"
+       },
+       "rail": {
+        "finish": "paint",
+        "color": "#7d807c"
+       }
+      },
+      "2025": {
+       "paving": {
+        "finish": "concrete",
+        "color": "#b7b2a7"
+       },
+       "retaining": {
+        "finish": "brick",
+        "color": "#8f8c86"
+       },
+       "rail": {
+        "finish": "paint",
+        "color": "#2f7d78"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        3.0,
+        46.36
+       ],
+       "d": [
+        0,
+        3.0
+       ],
+       "y": [
+        0,
+        0.8
+       ],
+       "mat": "paving",
+       "walk": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        3.0,
+        22.0
+       ],
+       "d": [
+        3.0,
+        3.35
+       ],
+       "y": [
+        -0.2,
+        0.95
+       ],
+       "mat": "retaining",
+       "solid": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        26.0,
+        46.36
+       ],
+       "d": [
+        3.0,
+        3.35
+       ],
+       "y": [
+        -0.2,
+        0.95
+       ],
+       "mat": "retaining",
+       "solid": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        2.65,
+        3.0
+       ],
+       "d": [
+        0,
+        3.35
+       ],
+       "y": [
+        -0.2,
+        0.95
+       ],
+       "mat": "retaining",
+       "solid": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        46.36,
+        46.71
+       ],
+       "d": [
+        0,
+        3.35
+       ],
+       "y": [
+        -0.2,
+        0.95
+       ],
+       "mat": "retaining",
+       "solid": true,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "stairs",
+       "edge": 1,
+       "axis": "d",
+       "run": [
+        4.6,
+        3.0
+       ],
+       "across": [
+        22.0,
+        26.0
+       ],
+       "top": 0.8,
+       "steps": 5,
+       "mat": "paving",
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 1,
+       "points": [
+        [
+         3.2,
+         3.15,
+         0.95
+        ],
+        [
+         21.8,
+         3.15,
+         0.95
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.85
+       ],
+       "post": 2.0,
+       "eras": [
+        2005,
+        2025
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 1,
+       "points": [
+        [
+         26.2,
+         3.15,
+         0.95
+        ],
+        [
+         46.16022983131258,
+         3.15,
+         0.95
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.85
+       ],
+       "post": 2.0,
+       "eras": [
+        2005,
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "East front toward the square: terrace about 0.8 m high behind a grey-brick retaining wall with a central flight of steps and a pipe railing (2012 and 2019–25 panoramas). Not seen in the 1980s photographs; length and position estimated."
+   }
+  },
+  "osm-way-522931669": {
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      "finish": "brick",
+      "color": "#d4a057"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      "finish": "brick",
+      "color": "#d9a75a"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Yellow facing brick with a brown band, rounded south-east corner (2012, 2019–25 panoramas). External brown steel stair on the west front seen 2019–25."
+   },
+   "presentationPeriods": [
+    {
+     "year": 2005,
+     "observedYear": 2012,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Yellow facing brick with a brown band, rounded south-east corner (2012, 2019–25 panoramas). External brown steel stair on the west front seen 2019–25.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+         ],
+         "finish": "brick",
+         "color": "#d9a75a"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "sirenevy1-panoramas-2010-2025"
+       ],
+       "note": "Yellow facing brick with a brown band, rounded south-east corner (2012, 2019–25 panoramas). External brown steel stair on the west front seen 2019–25."
+      }
+     }
+    }
+   ],
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy1c1-stair",
+     "note": "Yellow facing brick with a brown band, rounded south-east corner (2012, 2019–25 panoramas). External brown steel stair on the west front seen 2019–25.",
+     "palettes": {
+      "2025": {
+       "steel": {
+        "finish": "metal",
+        "color": "#5b3a2c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "stairs",
+       "edge": 0,
+       "axis": "s",
+       "run": [
+        1.0,
+        7.4
+       ],
+       "across": [
+        0.2,
+        1.5
+       ],
+       "top": 3.6,
+       "steps": 18,
+       "mat": "steel",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        7.4,
+        10.4
+       ],
+       "d": [
+        0.2,
+        1.5
+       ],
+       "y": [
+        3.45,
+        3.6
+       ],
+       "mat": "steel",
+       "walk": true,
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 0,
+       "points": [
+        [
+         1.0,
+         1.45,
+         0
+        ],
+        [
+         7.4,
+         1.45,
+         3.6
+        ],
+        [
+         10.4,
+         1.45,
+         3.6
+        ],
+        [
+         10.4,
+         0.2,
+         3.6
+        ]
+       ],
+       "mat": "steel",
+       "heights": [
+        0.95
+       ],
+       "post": 1.6,
+       "eras": [
+        2025
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Yellow facing brick with a brown band, rounded south-east corner (2012, 2019–25 panoramas). External brown steel stair on the west front seen 2019–25."
+   }
+  },
+  "osm-way-1067987564": {
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "floors": {
+    "value": 3,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "height": {
+    "value": 11.0,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      3.5,
+      3.3,
+      3.3
+     ],
+     "plinth": 0.3,
+     "roofSlab": 0.3,
+     "technicalHeight": 0.3
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#e0a656"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "appearance": {
+    "value": {
+     "from": 2025,
+     "facadeColor": "#e0a656",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": []
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "civic": {
+    "value": {
+     "kind": "centre",
+     "from": 2025,
+     "glazedEdges": [],
+     "frameColor": "#6b4a35",
+     "bayWidth": 2.8,
+     "rows": [
+      {
+       "center": 1.8,
+       "height": 2.0
+      },
+      {
+       "center": 5.1,
+       "height": 1.6
+      },
+      {
+       "center": 8.4,
+       "height": 1.6
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy1b",
+     "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby).",
+     "palettes": {
+      "2025": {
+       "band": {
+        "finish": "brick",
+        "color": "#7a4632"
+       },
+       "steel": {
+        "finish": "metal",
+        "color": "#4b4f4c"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        11.662
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.55,
+        3.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        11.662
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        6.85,
+        7.15
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        11.662
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        10.1,
+        11.0
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.093
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.55,
+        3.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.093
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        6.85,
+        7.15
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        22.093
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        10.1,
+        11.0
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        11.661
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.55,
+        3.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        11.661
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        6.85,
+        7.15
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        11.661
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        10.1,
+        11.0
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        22.092
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        3.55,
+        3.85
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        22.092
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        6.85,
+        7.15
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        22.092
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        10.1,
+        11.0
+       ],
+       "mat": "band"
+      },
+      {
+       "kind": "stairs",
+       "edge": 1,
+       "axis": "s",
+       "run": [
+        2.0,
+        9.0
+       ],
+       "across": [
+        0.2,
+        1.4
+       ],
+       "top": 3.8,
+       "steps": 19,
+       "mat": "steel"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        9.0,
+        11.5
+       ],
+       "d": [
+        0.2,
+        1.4
+       ],
+       "y": [
+        3.65,
+        3.8
+       ],
+       "mat": "steel",
+       "walk": true
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Сиреневый 1Б: three storeys of yellow facing brick with brown bands, rounded corner and overhanging roof, external steel stair (2015–2025 panoramas). Absent in May 2010 (a small red-roofed pavilion stood nearby)."
+   }
+  },
+  "reference-sirenevy1-south-hall": {
+   "id": "reference-sirenevy1-south-hall",
+   "osmId": 0,
+   "address": "Сиреневый бульвар, 1 · южный корпус",
+   "footprint": [
+    [
+     285.52,
+     -70.54
+    ],
+    [
+     300.1,
+     -68.0
+    ],
+    [
+     301.68,
+     -77.06
+    ],
+    [
+     287.1,
+     -79.6
+    ]
+   ],
+   "kind": "commercial",
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 7.6,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown.",
+    "confidence": "unknown",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown."
+    }
+   ],
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#c47a4a"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown."
+   },
+   "civic": {
+    "value": {
+     "kind": "centre",
+     "from": 2005,
+     "glazedEdges": [],
+     "frameColor": "#e9e8e2",
+     "bayWidth": 3.0,
+     "rows": [
+      {
+       "center": 1.7,
+       "height": 1.9
+      },
+      {
+       "center": 5.0,
+       "height": 1.6
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown."
+   },
+   "pitchedRoof": {
+    "value": {
+     "from": 2005,
+     "rise": 2.2,
+     "overhang": 0.4,
+     "color": "#9c3b2e"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown."
+   }
+  },
+  "reference-sirenevy1b-pavilion-2010": {
+   "id": "reference-sirenevy1b-pavilion-2010",
+   "osmId": 0,
+   "address": "Сиреневый бульвар, 1Б · павильон (до 1Б)",
+   "footprint": [
+    [
+     265.61,
+     -113.95
+    ],
+    [
+     267.41,
+     -120.71
+    ],
+    [
+     262.39,
+     -122.05
+    ],
+    [
+     260.59,
+     -115.29
+    ]
+   ],
+   "kind": "kiosk",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "height": {
+    "value": 3.2,
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "One-storey pavilion with a red pitched roof on the later site of Сиреневый 1Б (May 2010 panorama, standing for 2005). Outline approximate; the building was replaced by 1Б by June 2015."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": []
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "presence": {
+    "value": "One-storey pavilion with a red pitched roof on the later site of Сиреневый 1Б (May 2010 panorama, standing for 2005). Outline approximate; the building was replaced by 1Б by June 2015.",
+    "confidence": "unknown",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ]
+   },
+   "states": [],
+   "tags": {},
+   "background": false,
+   "observedPeriods": [
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "sirenevy1-panoramas-2010-2025"
+     ],
+     "note": "One-storey pavilion with a red pitched roof on the later site of Сиреневый 1Б (May 2010 panorama, standing for 2005). Outline approximate; the building was replaced by 1Б by June 2015."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#d8d3c4",
+     "roofColor": "#a8362b",
+     "roofHeight": 0.9
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sirenevy1-panoramas-2010-2025"
+    ],
+    "note": "One-storey pavilion with a red pitched roof on the later site of Сиреневый 1Б (May 2010 panorama, standing for 2005). Outline approximate; the building was replaced by 1Б by June 2015."
+   }
+  }
+ },
+ "parkingAreas": [
+  {
+   "id": "sirenevy1-east-parking",
+   "name": "Парковка у торгового корпуса Сиреневого бульвара, 1",
+   "points": [
+    [
+     311.5,
+     -27.5
+    ],
+    [
+     328.6,
+     -21.5
+    ],
+    [
+     331.0,
+     -11.0
+    ],
+    [
+     352.0,
+     -13.5
+    ],
+    [
+     360.0,
+     -43.0
+    ],
+    [
+     337.5,
+     -81.0
+    ],
+    [
+     322.0,
+     -85.0
+    ],
+    [
+     318.5,
+     -64.5
+    ]
+   ],
+   "rows": [
+    {
+     "start": [
+      314.5,
+      -31.0
+     ],
+     "end": [
+      319.5,
+      -61.0
+     ],
+     "inset": 2.5,
+     "count": 11
+    },
+    {
+     "start": [
+      333.0,
+      -30.0
+     ],
+     "end": [
+      340.5,
+      -70.0
+     ],
+     "inset": 2.5,
+     "count": 15
+    },
+    {
+     "start": [
+      350.0,
+      -20.0
+     ],
+     "end": [
+      355.5,
+      -42.0
+     ],
+     "inset": -2.6,
+     "count": 8
+    },
+    {
+     "start": [
+      332.0,
+      -17.0
+     ],
+     "end": [
+      350.0,
+      -19.5
+     ],
+     "inset": 2.5,
+     "count": 6
+    }
+   ],
+   "from": 2005,
+   "to": 2025,
+   "style": "asphalt",
+   "lift": 0.035,
+   "confidence": "inferred",
+   "evidence": [
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Surface car park east of the shop with red-and-white kerbs (May 2010 and 2012–2025 panoramas, current imagery). Outline traced from imagery, about ±3 m. In the 1986 photo (PastVu 786933) grass and young trees stood here."
+  }
+ ],
+ "fences": [
+  {
+   "id": "sirenevy1-service-yard-wall",
+   "points": [
+    [
+     249.5,
+     -74.4
+    ],
+    [
+     253.6,
+     -92.3
+    ],
+    [
+     268.9,
+     -88.9
+    ],
+    [
+     266.8,
+     -79.6
+    ]
+   ],
+   "style": "concrete",
+   "height": 2.3,
+   "color": "#cdbb94",
+   "from": 1985,
+   "to": 2005,
+   "gaps": [
+    {
+     "segment": 0,
+     "start": 7.0,
+     "end": 11.5
+    }
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Brick-walled service yard on the later site of Сиреневый 1В (PastVu 682846, 1991; May 2010 panorama). Wall line follows the later building outline; 1985 shown from the 1991 photo."
+  },
+  {
+   "id": "sirenevy1-service-yard-gate",
+   "points": [
+    [
+     251.06,
+     -81.22
+    ],
+    [
+     252.07,
+     -85.61
+    ]
+   ],
+   "style": "solid-metal",
+   "height": 2.2,
+   "color": "#8d918f",
+   "from": 1985,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Grey steel yard gates (PastVu 682846, 1991). Position along the wall estimated."
+  }
+ ],
+ "trees": [
+  {
+   "id": "sirenevy1-west-spruce-1985-0",
+   "position": [
+    248.92,
+    -39.89
+   ],
+   "height": 3.5,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-1985-1",
+   "position": [
+    250.68,
+    -47.7
+   ],
+   "height": 3.5,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-1985-2",
+   "position": [
+    252.44,
+    -55.5
+   ],
+   "height": 3.5,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-1985-3",
+   "position": [
+    254.2,
+    -63.31
+   ],
+   "height": 3.5,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2005-0",
+   "position": [
+    248.92,
+    -39.89
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2005-1",
+   "position": [
+    250.68,
+    -47.7
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2005-2",
+   "position": [
+    252.44,
+    -55.5
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2005-3",
+   "position": [
+    254.2,
+    -63.31
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.8,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2025-0",
+   "position": [
+    248.92,
+    -39.89
+   ],
+   "height": 15.0,
+   "species": "spruce",
+   "crownRadius": 2.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2025-1",
+   "position": [
+    250.68,
+    -47.7
+   ],
+   "height": 15.0,
+   "species": "spruce",
+   "crownRadius": 2.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2025-2",
+   "position": [
+    252.44,
+    -55.5
+   ],
+   "height": 15.0,
+   "species": "spruce",
+   "crownRadius": 2.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-west-spruce-2025-3",
+   "position": [
+    254.2,
+    -63.31
+   ],
+   "height": 15.0,
+   "species": "spruce",
+   "crownRadius": 2.4,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000",
+    "sirenevy1-panoramas-2010-2025"
+   ],
+   "note": "Spruces along the west terrace: young in 1980–88 photos (PastVu 1236423), mature in 2019–25 panoramas. Positions approximate."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-0",
+   "position": [
+    338.56,
+    -68.0
+   ],
+   "height": 7.5,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-1",
+   "position": [
+    329.31,
+    -71.82
+   ],
+   "height": 8.2,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-2",
+   "position": [
+    338.29,
+    -38.49
+   ],
+   "height": 7.6,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-3",
+   "position": [
+    342.48,
+    -60.5
+   ],
+   "height": 9.0,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-4",
+   "position": [
+    325.8,
+    -68.6
+   ],
+   "height": 7.9,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-5",
+   "position": [
+    330.91,
+    -55.12
+   ],
+   "height": 6.0,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-6",
+   "position": [
+    327.58,
+    -24.21
+   ],
+   "height": 7.0,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-7",
+   "position": [
+    324.87,
+    -28.56
+   ],
+   "height": 7.2,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-8",
+   "position": [
+    330.49,
+    -26.9
+   ],
+   "height": 8.9,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-9",
+   "position": [
+    328.41,
+    -69.15
+   ],
+   "height": 9.4,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-10",
+   "position": [
+    350.32,
+    -51.11
+   ],
+   "height": 9.1,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-11",
+   "position": [
+    355.85,
+    -24.46
+   ],
+   "height": 9.8,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-12",
+   "position": [
+    355.11,
+    -42.67
+   ],
+   "height": 7.4,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  },
+  {
+   "id": "sirenevy1-east-birch-1985-13",
+   "position": [
+    337.05,
+    -55.48
+   ],
+   "height": 9.1,
+   "species": "birch",
+   "crownRadius": 1.6,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-sirenevy1-1977-2000"
+   ],
+   "note": "Young birches on grass east of the shop (PastVu 786933, 1986). Count and positions are illustrative (seeded)."
+  }
+ ]
+}

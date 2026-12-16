@@ -193,7 +193,7 @@
      "expansion-panorama-2025",
      "pastvu-central28-1984-2000"
     ],
-    "note": "Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era (PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal."
+    "note": "Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era (PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal. In 1985 the terrace walls are faced with light stone slabs (1236423, 1460880), later red brick. 1985 east arcade: PastVu 1460880, 1338212."
    },
    "eraModel": {
     "value": {
@@ -285,8 +285,8 @@
       },
       "1985": {
        "brick": {
-        "finish": "brick",
-        "color": "#a24f37"
+        "finish": "stone",
+        "color": "#b9b6ac"
        },
        "yellowBrick": {
         "finish": "brick",
@@ -323,6 +323,22 @@
        "grass": {
         "finish": "paint",
         "color": "#557a3c"
+       },
+       "column": {
+        "finish": "paint",
+        "color": "#ecebe4"
+       },
+       "slab": {
+        "finish": "concrete",
+        "color": "#dcd8cc"
+       },
+       "recess": {
+        "finish": "paint",
+        "color": "#d9d3c3"
+       },
+       "board": {
+        "finish": "paint",
+        "color": "#4f6f8f"
        }
       }
      },
@@ -499,6 +515,297 @@
        ],
        "mat": "brick",
        "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        1.0,
+        1.4
+       ],
+       "d": [
+        2.5,
+        2.9
+       ],
+       "y": [
+        0,
+        3.4
+       ],
+       "mat": "column",
+       "eras": [
+        1985
+       ],
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        8.8,
+        9.2
+       ],
+       "d": [
+        2.5,
+        2.9
+       ],
+       "y": [
+        0,
+        3.4
+       ],
+       "mat": "column",
+       "eras": [
+        1985
+       ],
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        12.4,
+        12.799999999999999
+       ],
+       "d": [
+        2.5,
+        2.9
+       ],
+       "y": [
+        0,
+        3.4
+       ],
+       "mat": "column",
+       "eras": [
+        1985
+       ],
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        16.0,
+        16.4
+       ],
+       "d": [
+        2.5,
+        2.9
+       ],
+       "y": [
+        0,
+        3.4
+       ],
+       "mat": "column",
+       "eras": [
+        1985
+       ],
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        19.400000000000002,
+        19.8
+       ],
+       "d": [
+        2.5,
+        2.9
+       ],
+       "y": [
+        0,
+        3.4
+       ],
+       "mat": "column",
+       "eras": [
+        1985
+       ],
+       "solid": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0.2,
+        20.0
+       ],
+       "d": [
+        0,
+        2.95
+       ],
+       "y": [
+        3.4,
+        3.78
+       ],
+       "mat": "slab",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0.2,
+        20.0
+       ],
+       "d": [
+        0,
+        2.95
+       ],
+       "y": [
+        0,
+        0.06
+       ],
+       "mat": "stone",
+       "eras": [
+        1985
+       ],
+       "walk": true
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        0.2,
+        3.4
+       ],
+       "d": [
+        0,
+        0.03
+       ],
+       "y": [
+        0.06,
+        3.4
+       ],
+       "mat": "recess",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        8.2,
+        20.0
+       ],
+       "d": [
+        0,
+        0.03
+       ],
+       "y": [
+        0.06,
+        3.4
+       ],
+       "mat": "recess",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        9.8,
+        10.9
+       ],
+       "d": [
+        0.03,
+        0.07
+       ],
+       "y": [
+        1.0,
+        2.1
+       ],
+       "mat": "board",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        11.3,
+        12.4
+       ],
+       "d": [
+        0.03,
+        0.07
+       ],
+       "y": [
+        1.0,
+        2.1
+       ],
+       "mat": "board",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        13.6,
+        14.7
+       ],
+       "d": [
+        0.03,
+        0.07
+       ],
+       "y": [
+        1.0,
+        2.1
+       ],
+       "mat": "board",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 6,
+       "s": [
+        15.1,
+        16.2
+       ],
+       "d": [
+        0.03,
+        0.07
+       ],
+       "y": [
+        1.0,
+        2.1
+       ],
+       "mat": "board",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "rail",
+       "edge": 6,
+       "points": [
+        [
+         9.3,
+         3.2,
+         0
+        ],
+        [
+         19.9,
+         3.2,
+         0
+        ]
+       ],
+       "mat": "rail",
+       "heights": [
+        0.5,
+        0.95
+       ],
+       "post": 1.8,
+       "eras": [
+        1985
+       ]
       }
      ]
     },
@@ -508,7 +815,7 @@
      "expansion-panorama-2025",
      "pastvu-central28-1984-2000"
     ],
-    "note": "Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era (PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal."
+    "note": "Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era (PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal. In 1985 the terrace walls are faced with light stone slabs (1236423, 1460880), later red brick. 1985 east arcade: PastVu 1460880, 1338212."
    }
   }
  }

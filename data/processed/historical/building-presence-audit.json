@@ -149,7 +149,8 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "bookshop-architecture-1985"
+        "bookshop-architecture-1985",
+        "pastvu-sirenevy1-1977-2000"
       ],
       "completed": null
     },
@@ -160,7 +161,8 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "bookshop-architecture-1985"
+        "bookshop-architecture-1985",
+        "pastvu-sirenevy1-1977-2000"
       ],
       "completed": null
     },
@@ -2403,27 +2405,31 @@
     },
     {
       "id": "osm-way-258625152",
-      "address": "Сиреневый бульвар, 1А",
+      "address": "Сиреневый бульвар, 1",
       "year": 1985,
-      "stage": "absent",
-      "reason": "historical-presence-unconfirmed",
-      "evidence": [],
-      "completed": null
-    },
-    {
-      "id": "osm-way-258625152",
-      "address": "Сиреневый бульвар, 1А",
-      "year": 2005,
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "pastvu-hall-1996"
+        "pastvu-sirenevy1-1977-2000"
       ],
       "completed": null
     },
     {
       "id": "osm-way-258625152",
-      "address": "Сиреневый бульвар, 1А",
+      "address": "Сиреневый бульвар, 1",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "pastvu-hall-1996",
+        "pastvu-sirenevy1-1977-2000",
+        "sirenevy1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "osm-way-258625152",
+      "address": "Сиреневый бульвар, 1",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -8808,7 +8814,7 @@
     },
     {
       "id": "reference-sirenevy1-south-annex",
-      "address": "Сиреневый бульвар, 1 · южная пристройка",
+      "address": "Сиреневый бульвар, 1В",
       "year": 1985,
       "stage": "absent",
       "reason": "outside-observed-periods",
@@ -8821,10 +8827,10 @@
     },
     {
       "id": "reference-sirenevy1-south-annex",
-      "address": "Сиреневый бульвар, 1 · южная пристройка",
+      "address": "Сиреневый бульвар, 1В",
       "year": 2005,
-      "stage": "complete",
-      "reason": "dated-observation",
+      "stage": "absent",
+      "reason": "outside-observed-periods",
       "evidence": [
         "pastvu-central28-1984-2000",
         "central28-panoramas-2010-2025",
@@ -8834,7 +8840,7 @@
     },
     {
       "id": "reference-sirenevy1-south-annex",
-      "address": "Сиреневый бульвар, 1 · южная пристройка",
+      "address": "Сиреневый бульвар, 1В",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -10835,6 +10841,72 @@
       "reason": "contemporary-baseline",
       "evidence": [
         "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1-south-hall",
+      "address": "Сиреневый бульвар, 1 · южный корпус",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sirenevy1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1-south-hall",
+      "address": "Сиреневый бульвар, 1 · южный корпус",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "sirenevy1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1-south-hall",
+      "address": "Сиреневый бульвар, 1 · южный корпус",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1b-pavilion-2010",
+      "address": "Сиреневый бульвар, 1Б · павильон (до 1Б)",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sirenevy1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1b-pavilion-2010",
+      "address": "Сиреневый бульвар, 1Б · павильон (до 1Б)",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "sirenevy1-panoramas-2010-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "reference-sirenevy1b-pavilion-2010",
+      "address": "Сиреневый бульвар, 1Б · павильон (до 1Б)",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sirenevy1-panoramas-2010-2025"
       ],
       "completed": null
     }

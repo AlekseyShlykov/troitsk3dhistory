@@ -138,7 +138,7 @@ export function bookshopMaterials(scene:Scene,shared:Record<string,StandardMater
   const paints:Record<string,string>={stone:'#aba090',cap:'#844e44',slat:'#613a32',steel:'#27635a',
     blue:'#284c68',paper:'#d0d4c7',shadow:'#433e3e',petal:'#eee8d8',poppy:'#b23c31',lilac:'#875484',
     darkLeaf:'#41572c',gold:'#bf954f',silver:'#b7bcbe',slate:'#52616c',dial:'#e1d7bc',
-    railPaint:year===1985?'#d5d4bd':'#53796a',spray:'#bce3e4',soffit:'#684639',pool:'#568186',leaf0:'#697741'};
+    railPaint:year===1985?'#d5d4bd':'#53796a',spray:'#bce3e4',soffit:'#684639',pool:'#3f8f93',leaf0:'#697741',greenCoping:'#4f7a4a',soil:'#4a3a2e'};
   const tint=(key:string)=>paints[key]?color(paints[key]):
     ['metal','plinth','trim','oxide'].includes(key)?shared[key].diffuseColor:undefined;
   const get=(key:string):StandardMaterial=>{

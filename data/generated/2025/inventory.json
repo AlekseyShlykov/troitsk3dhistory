@@ -1317,7 +1317,7 @@
   },
   {
     "id": "osm-way-258625152",
-    "address": "Сиреневый бульвар, 1А",
+    "address": "Сиреневый бульвар, 1",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -1992,10 +1992,10 @@
       "evidence": [
         "pastvu-school5-1978-2000"
       ],
-      "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
+      "note": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link over an open through-passage, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown)."
     },
     "presence": {
-      "value": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown).",
+      "value": "Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link over an open through-passage, south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown).",
       "confidence": "inferred",
       "evidence": [
         "pastvu-school5-1978-2000",
@@ -4812,7 +4812,7 @@
   },
   {
     "id": "reference-sirenevy1-south-annex",
-    "address": "Сиреневый бульвар, 1 · южная пристройка",
+    "address": "Сиреневый бульвар, 1В",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -4820,7 +4820,7 @@
       "evidence": []
     },
     "presence": {
-      "value": "Two-storey orange-brick building wrapping the south-west corner of Сиреневый 1 (flat roof with a red edge): seen in the 2010 and 2018 panoramas from Центральная and on current aerial imagery; not mapped in OSM. In 1991 (PastVu 682846) the place was a brick-walled yard with gates. Outline traced approximately from imagery.",
+      "value": "Сиреневый бульвар, 1В: two storeys, brown-brick piers and parapet with yellow brick panels, rounded north-west corner (Yandex geocoder; June 2015 and 2018–2025 panoramas from Центральная; current imagery); not mapped in OSM. Absent in the May 2010 panorama (a shed and an HVAC rack behind the yard wall); in 1991 (PastVu 682846) a brick-walled yard with gates, drawn in sirenevy1_complex.py. Outline traced approximately from imagery.",
       "confidence": "unknown",
       "evidence": [
         "pastvu-central28-1984-2000",
@@ -5715,6 +5715,23 @@
       "confidence": "unknown",
       "evidence": [
         "kg4-panoramas-2012-2025"
+      ]
+    }
+  },
+  {
+    "id": "reference-sirenevy1-south-hall",
+    "address": "Сиреневый бульвар, 1 · южный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Two-storey orange-brick hall with a gabled roof and a red porch roof south-east of Дом учёных, in front of the shop (May 2010 and June 2015 panoramas; red roof on current imagery). Not in OSM; outline approximate. 1985 state unknown: not shown.",
+      "confidence": "unknown",
+      "evidence": [
+        "sirenevy1-panoramas-2010-2025"
       ]
     }
   }

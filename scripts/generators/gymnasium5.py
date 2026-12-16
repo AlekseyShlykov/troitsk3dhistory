@@ -44,6 +44,50 @@ def local_box(F, e, uv, y, mat, eras=None, pad=.05):
     return box(e, s, d, y, mat, eras)
 
 
+GALLERY_FLOOR = .45      # terrace under the gallery, three steps above the forecourt
+GALLERY_TOP = 3.35       # soffit: about 2.9 m clear above the terrace
+GALLERY_WIDTH = 17.4     # open span between the west wing and the sports hall (gallery is 18.2 m)
+
+
+def gallery_passage(F):
+    """Open ground floor of the link gallery (edges 24 forecourt side, 30 courtyard side)."""
+    a, b = F.at(24, F.length(24)/2, 2.0), F.at(30, F.length(30)/2, 2.0)
+    return {'from': a, 'to': b, 'width': GALLERY_WIDTH, 'height': GALLERY_TOP}
+
+
+def gallery(F):
+    """Link gallery: two rows of square white piers under an open passage, red-brick bands and a
+    ribbon window above; raised terrace with steps to the forecourt and, on the courtyard side, a
+    ramp down between brick parapets (PastVu 682844 1991, 2232577 «Эстакада» 1999, 1547665)."""
+    n24, n30 = F.length(24), F.length(30)
+    s0, s1 = (n30-GALLERY_WIDTH)/2, (n30+GALLERY_WIDTH)/2
+    deep = 3.76                       # gallery depth: edge 24 lies at d = -3.76 in edge 30's frame
+    fl, top = GALLERY_FLOOR, GALLERY_TOP
+    parts = []
+    for e, n in ((24, n24), (30, n30)):
+        parts += [box(e, [0, n], [0, .06], [top, 4.6], 'brickBand'), box(e, [0, n], [0, .06], [6.1, 7.5], 'brickBand')]
+    # Square piers (about 0.45 m) under each face, about 4.6 m apart (estimated from 1547665 / 682844).
+    for e, ss in ((24, (2.6, 7.2, 11.9, 16.5)), (30, (1.7, 6.3, 10.9, 15.5))):
+        for s in ss:
+            parts.append(box(e, [s-.225, s+.225], [-.5, -.05], [fl, top], 'column', solid=True))
+    # Terrace slab through the passage plus a 1.2 m apron on the forecourt side and 1.5 m on the courtyard side.
+    parts.append(box(30, [s0, s1], [-deep-1.2, 1.5], [0, fl], 'paving', walk=True))
+    parts.append({'kind': 'stairs', 'edge': 30, 'axis': 'd', 'run': [round(-deep-1.2-3*.34, 3), round(-deep-1.2, 3)], 'across': [round(s0, 3), round(s1, 3)],
+                  'top': fl, 'steps': 3, 'mat': 'paving'})
+    # Courtyard ramp («эстакада»): asphalt deck about 2.8 m clear between red-brick parapets with
+    # concrete copings, running NE beside the sports hall; pipe railing on the NW parapet only.
+    r0, r1, c0, c1 = 1.5, 10.5, 12.6, 15.4
+    parts.append({'kind': 'ramp', 'edge': 30, 'axis': 'd', 'run': [r0, r1], 'across': [c0, c1], 'top': fl, 'bottom': 0, 'filled': True, 'mat': 'asphalt'})
+    for a, b in ((c0-.38, c0), (c1, c1+.38)):
+        parts.append({'kind': 'ramp', 'edge': 30, 'axis': 'd', 'run': [r0, r1], 'across': [round(a, 3), round(b, 3)], 'top': fl+.45, 'bottom': .45, 'filled': True, 'mat': 'parapet'})
+    parts.append({'kind': 'rail', 'edge': 30, 'points': [[c0-.19, r0, fl+.5], [c0-.19, r1, .5]], 'mat': 'rail', 'heights': [.45], 'post': 2.2, 'solid': True})
+    # Platform edge: brick retaining wall with a pipe railing toward the yard (NW part), low sitting parapet by the hall (SE part).
+    parts.append(box(30, [s0, c0-.38], [1.5, 1.88], [0, fl+.05], 'parapet', solid=True))
+    parts.append({'kind': 'rail', 'edge': 30, 'points': [[s0, 1.69, fl+.05], [c0-.38, 1.69, fl+.05]], 'mat': 'rail', 'heights': [.95], 'post': 2.2, 'solid': True})
+    parts.append(box(30, [c1+.38, s1], [1.5, 1.88], [0, fl+.45], 'parapet', solid=True))
+    return parts
+
+
 def model(F):
     parts = []
     n27 = F.length(27)
@@ -75,13 +119,7 @@ def model(F):
     # Observatory on the NE end of the west wing: brick drum and a silver ribbed dome (approximated as a ribbed cupola).
     parts += [local_box(F, 28, (436.4, 440.7, 154.2, 158.6), [11.5, 13.2], 'brick', [2005, 2025], pad=0),
               {'kind': 'hip', 'edge': 28, 's': [round(167.2-158.6, 3), round(167.2-154.2, 3)], 'd': [-4.4, -.1], 'y': 13.2, 'rise': 2.3, 'overhang': .1, 'mat': 'dome', 'eras': [2005, 2025]}]
-    # Link gallery: open colonnade on round white columns below, ribbon windows between red-brick bands above.
-    for e in (24, 30):
-        n = F.length(e)
-        parts += [box(e, [.3, n-.3], [0, .03], [0, 3.2], 'recess'), box(e, [0, n], [0, .06], [3.25, 4.15], 'brickBand'), box(e, [0, n], [0, .06], [6.55, 7.5], 'brickBand')]
-        k = int(n/3.0)
-        for j in range(k+1):
-            parts.append(column(e, .6+j*(n-1.2)/k, .9, 3.25, .2, 'column'))
+    parts += gallery(F)
     # 2025: re-clad south block (beige cassettes) and the terracotta SW stair tower.
     parts.append(local_box(F, 16, (384.6, 400.7, 101.2, 122.4), [LOWER, 12.05], 'beige', [2025]))
     parts.append(local_box(F, 11, (376.0, 382.5, 102.9, 112.4), [LOWER, 14.5], 'terracotta', [2025], pad=0))
@@ -89,19 +127,22 @@ def model(F):
              'concrete': {'finish': 'concrete', 'color': '#c9c6bd'}, 'metal': {'finish': 'metal', 'color': '#8d908d'},
              'recess': {'finish': 'paint', 'color': '#6f6a60'}, 'door': {'finish': 'glass', 'color': '#3a4342'},
              'frame': {'finish': 'paint', 'color': '#7a5a3c'}, 'glass': {'finish': 'glass', 'color': '#4a5658'},
-             'brickBand': {'finish': 'brick', 'color': '#7a3a2e'}, 'column': {'finish': 'paint', 'color': '#ecebe6'}}
+             'brickBand': {'finish': 'brick', 'color': '#7a3a2e'}, 'column': {'finish': 'paint', 'color': '#ecebe6'},
+             'paving': {'finish': 'concrete', 'color': '#b4b1a8'}, 'asphalt': {'finish': 'concrete', 'color': '#5f605d'},
+             'parapet': {'finish': 'brick', 'color': '#8f4434'}, 'rail': {'finish': 'paint', 'color': '#e9e9e4'}}
     pal05 = {**pal85, 'spandrel': {'finish': 'paint', 'color': '#a0443c'}, 'recess': {'finish': 'paint', 'color': '#d6b45c'},
-             'brick': {'finish': 'brick', 'color': '#b0603f'}, 'dome': {'finish': 'ribs', 'color': '#c4c7c6'}}
+             'brick': {'finish': 'brick', 'color': '#b0603f'}, 'dome': {'finish': 'ribs', 'color': '#c4c7c6'},
+             'parapet': {'finish': 'brick', 'color': '#9a4a36'}, 'rail': {'finish': 'metal', 'color': '#9a9d9b'}}
     pal25 = {**pal05, 'spandrel': {'finish': 'paint', 'color': '#c0533f'}, 'recess': {'finish': 'paint', 'color': '#8a8479'},
              'frame': {'finish': 'paint', 'color': '#f0f0ec'}, 'beige': {'finish': 'paint', 'color': '#cfc6ae'},
              'terracotta': {'finish': 'brick', 'color': '#c4553f'}, 'stone': {'finish': 'stone', 'color': '#8e8c86'}}
-    return {'basis': 'school5-1981-2025', 'note': 'Spandrels, entrance canopy, gallery colonnade, observatory dome, stair towers.',
+    return {'basis': 'school5-1981-2025', 'note': 'Spandrels, entrance canopy, open gallery passage with piers, terrace and courtyard ramp, observatory dome, stair towers.',
             'palettes': {'1985': pal85, '2005': pal05, '2025': pal25}, 'parts': parts}
 
 
 def building(F):
     note = ('Средняя школа №5: under construction 1978–80 (PastVu 1085534), opened 1 Sep 1981 (inferred: aggregator and dated «1 сентября» photos), '
-            'gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link with an open colonnade, '
+            'gymnasium from the late 1990s. West wing three storeys (~11.5 m) to the avenue, two-storey gallery link over an open through-passage, '
             'south block three storeys (~12 m); east blocks keep the earlier simplified height (their use and height are unknown).')
     wings = [{'points': [F.fp[26], F.fp[27], F.fp[28], F.fp[29]], 'height': 11.5, 'levels': 3,
               'facade': {'rows': [{'center': 1.95, 'height': 1.8}], 'faces': [{'edge': 1, 'bays': 21, 'windowWidth': 2.0}, {'edge': 3, 'bays': 21, 'windowWidth': 2.0},
@@ -128,7 +169,9 @@ def building(F):
                        'faces': [{'edge': 27, 'bays': 21, 'windowWidth': 2.0}, {'edge': 25, 'bays': 16, 'windowWidth': 2.0},
                                  {'edge': 24, 'bays': 6, 'windowWidth': 2.6, 'rows': [{'center': 5.35, 'height': 1.5}]},
                                  {'edge': 30, 'bays': 6, 'windowWidth': 2.6, 'rows': [{'center': 5.35, 'height': 1.5}]}],
-                       'wings': wings}, EV, 'Three-storey wings over a two-storey body; the gallery link keeps two storeys with an open ground floor.'),
+                       'wings': wings}, EV, 'Three-storey wings over a two-storey body; the gallery link keeps two storeys over an open through-passage.'),
+        'passage': attr(gallery_passage(F), EV_PV, 'Open through-passage under the link gallery: forecourt and courtyard trees seen through the bays in 1981, 1984, 1991 '
+                        'and 1999–2000 (PastVu 1170708, 1284553, 682844, 1547665). No ground photo after 2000; kept open for 2025 without verification.'),
         'entrances': attr([], EV, 'The main entrance on the avenue facade is part of the era model; courtyard doors are not modelled individually.'),
         'eraModel': attr(model(F), EV),
     }

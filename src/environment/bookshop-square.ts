@@ -202,31 +202,35 @@ export function bookshopSquare(space:PublicSpace,year:Year):SquareModel {
       solid('stage-edge-'+k,r,height);
   }
 
+  // The fountain (photo review 2026-12-16): one 8.2 x 6.4 m raised pool from
+  // 2007 with a crown of jets, dry seating tiers to the west (not a water
+  // cascade); a flowerbed in the same place around 2000; the sunken rubble
+  // basin of the 1980s, not shown working.
   const [a,b,d,e]=plan.pool,u=(a+d)/2,v=(b+e)/2;
-  solid('basin',plan.pool,modern?1.26:.5);
   if(modern){
-    // Wide, shallow stone cascade, with the low jet basin on the promenade end.
-    const end=d-6;
-    part('pool',(end+d)/2,v,.315,d-end-.36,e-b-.46,.04);
-    for(const z of [b+.14,e-.14]){
-      part(brick,(d+end)/2,z,.2,d-end,.28,.42);
-      part(cap,(d+end)/2,z,.44,d-end+.04,.37,.09);
+    const rim=.45;
+    solid('basin',plan.pool,rim);
+    part('pool',u,v,rim-.17,d-a-.7,e-b-.7,.04);
+    for(const z of [b+.19,e-.19]){part('facing',u,z,rim/2-.04,d-a,.38,rim-.08);part('cap',u,z,rim-.04,d-a+.04,.42,.08);}
+    for(const x of [a+.19,d-.19]){part('facing',x,v,rim/2-.04,.38,e-b-.76,rim-.08);part('cap',x,v,rim-.04,.42,e-b-.76,.08);}
+    // Low apron step along the south and east sides.
+    part('cap',u+.45,b-.45,.09,d-a+.9,.9,.18);part('cap',d+.45,v,.09,.9,e-b,.18);
+    // Crown of jets arching inward to about 2.2 m (2012 and 2024 views).
+    const [cx,cz]=[u,v];
+    for(let k=0;k<16;k++){
+      const t=k*Math.PI/8,r=1.6,x=cx+r*Math.cos(t),z=cz+r*Math.sin(t);
+      part('spray',x-.45*Math.cos(t),z-.45*Math.sin(t),rim+.85,.05,.05,1.75,'box',-t,.5);
     }
-    part(brick,d-.14,v,.2,.28,e-b,.42);
-    part(cap,d-.14,v,.44,.37,e-b,.09);
-    for(let i=0;i<4;i++){
-      const width=(end-a)/4,x=end-width*(i+.5),h=.48+i*.195;
-      part(brick,x,v,h/2,width,e-b,h);
-      part(cap,x,v,h,width+.04,e-b+.06,.08);
-      part('pool',x,v,h+.05,width,e-b-1.1,.035);
-      part('pool',x+width/2+.04,v,h-.037,.05,e-b-1.1,.21);
-      for(const z of [b+.28,e-.28])part(cap,x,z,h+.09,width,.5,.12);
+    part('spray',cx,cz,rim+1.1,.07,.07,2.2,'cylinder');
+    part('spray',cx,cz,rim-.12,1.4,1.4,.02,'cylinder');
+    // Dry seating tiers west of the pool, rising away from the water.
+    const top=a-1.1,tiers=4,run=1.3;
+    for(let i=0;i<tiers;i++){
+      const x1=top-i*run,x0=x1-run,h=.4+i*.3;
+      part(brick,(x0+x1)/2,v,h/2,run,e-b+1.6,h);
+      part(cap,(x0+x1)/2,v,h,run+.04,e-b+1.66,.08);
     }
-    for(const x of [d-1.35,d-3,d-4.65])for(const z of [-2,0,2]){
-      const h=x===d-3&&z===0?1.42:.79;
-      part('spray',x,z,.33+h/2,.055,.055,h,'cylinder');
-      part('spray',x,z,.343,.56,.56,.014,'cylinder');
-    }
+    solid('grandstand',[top-tiers*run,b-.8,top,e+.8],.4+(tiers-1)*.3);
     function bench(id:string,x:number,z:number,length:number,angle=0){
       const along=Math.cos(angle),across=Math.sin(angle);
       for(const k of [-1,1])part('stone',x+k*along*(length/2-.105),z-k*across*(length/2-.105),.24,.21,.65,.48,'box',angle);
@@ -240,9 +244,23 @@ export function bookshopSquare(space:PublicSpace,year:Year):SquareModel {
     part('stone',10.63,3.9,.36,.61,.61,.72);
     part('metal',10.63,3.9,.723,.46,.46,.02);
     solid('bin',[10.32,3.59,10.94,4.21],.72);
+  }else if(year===2005){
+    // Raised flowerbed with a red-brick parapet and green coping (PastVu 2560438, 2000).
+    const [a0,b0,d0,e0]=[u-3.75,v-2.75,u+3.75,v+2.75];
+    solid('flowerbed',[a0,b0,d0,e0],.45);
+    for(const z of [b0+.19,e0-.19]){part('redBrick',u,z,.2,d0-a0,.38,.4);part('greenCoping',u,z,.43,d0-a0+.04,.32,.06);}
+    for(const x of [a0+.19,d0-.19]){part('redBrick',x,v,.2,.38,e0-b0-.76,.4);part('greenCoping',x,v,.43,.32,e0-b0-.76,.06);}
+    part('soil',u,v,.36,d0-a0-.76,e0-b0-.76,.04);
+    const r=seeded(2005);
+    for(let i=0;i<46;i++){
+      const x=a0+.6+r()*(d0-a0-1.2),z=b0+.6+r()*(e0-b0-1.2);
+      part(i%3===0?'poppy':i%3===1?'lilac':'darkLeaf',x,z,.43,.42,.42,.3,'sphere');
+    }
   }else{
     // A broad light stone lip and inward sloping rubble lining are visible
     // in the early photographs. The old basin's operation is not evidenced.
+    const [a,b,d,e]=[u-3.75,v-2.75,u+3.75,v+2.75];
+    solid('basin',[a,b,d,e],.5);
     part('rubble',u,v,.047,d-a-.6,e-b-.6,.075);
     for(const k of [-1,1]){
       const z=v+k*((e-b)/2-.21),x=u+k*((d-a)/2-.21);

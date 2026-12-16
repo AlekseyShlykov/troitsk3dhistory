@@ -68,15 +68,28 @@ def sirenevy1():
          'rail': {'mat': 'rail', 'heights': [.5, .9], 'post': 1.6}},
         box(0, [26.95, 38.0], [2.05, 2.35], [-.3, .5], 'brick', solid=True),
     ]
+    # 1985: open ground-floor arcade on the east front (edge 6, s from the shop junction northward): white square
+    # columns, a soffit at first-floor level, a light back wall with doors and notice boards, rails toward the square
+    # (PastVu 1460880, 1988; 1338212, 2000). The bay in front of the through-passage (s 3.6–8.0) stays open.
+    # Shopfronts close it by 2012, so 2005/2025 show the plain front (2010 panorama stands for 2005).
+    a = [1985]
+    parts += [box(6, [s-.2, s+.2], [2.5, 2.9], [0, 3.4], 'column', eras=a, solid=True) for s in (1.2, 9.0, 12.6, 16.2, 19.6)]
+    parts += [box(6, [.2, 20.0], [0, 2.95], [3.4, 3.78], 'slab', eras=a), box(6, [.2, 20.0], [0, 2.95], [0, .06], 'stone', eras=a, walk=True),
+              box(6, [.2, 3.4], [0, .03], [.06, 3.4], 'recess', eras=a), box(6, [8.2, 20.0], [0, .03], [.06, 3.4], 'recess', eras=a)]
+    parts += [box(6, [s, s+1.1], [.03, .07], [1.0, 2.1], 'board', eras=a) for s in (9.8, 11.3, 13.6, 15.1)]
+    parts += [{'kind': 'rail', 'edge': 6, 'points': [[9.3, 3.2, 0], [19.9, 3.2, 0]], 'mat': 'rail', 'heights': [.5, .95], 'post': 1.8, 'eras': a}]
     passage = {'from': P(sc, 5.2), 'to': P(sc, -27.0), 'width': 2*half, 'height': 3.72}
     note = ('Through-passage of Сиреневый бульвар 1 between the street by Центральная 28 and the square (owner panoramas 2024/2025; '
             'position from 2025 view bearings, width/levels estimated). Steps, landing and kiosk platform shown in every era '
-            '(PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal.')
+            '(PastVu 1236423, 1980–82, and 2327127, 1991, show the raised terrace, steps and a railed ramp); rails light grey pipe before the 2025 teal. '
+            'In 1985 the terrace walls are faced with light stone slabs (1236423, 1460880), later red brick. 1985 east arcade: PastVu 1460880, 1338212.')
     return bid, {
         'passage': {'value': passage, 'confidence': 'inferred', 'evidence': EV+['pastvu-central28-1984-2000'], 'note': note},
         'eraModel': {'value': {'basis': 'sirenevy1-passage', 'palettes': {'2025': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}},
                                          '2005': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}, 'rail': {'finish': 'paint', 'color': '#c9ccc8'}},
-                                         '1985': {**PAL, 'brick': {'finish': 'brick', 'color': '#a24f37'}, 'rail': {'finish': 'paint', 'color': '#c9ccc8'}}}, 'parts': parts},
+                                         '1985': {**PAL, 'brick': {'finish': 'stone', 'color': '#b9b6ac'}, 'rail': {'finish': 'paint', 'color': '#c9ccc8'},
+                                                  'column': {'finish': 'paint', 'color': '#ecebe4'}, 'slab': {'finish': 'concrete', 'color': '#dcd8cc'},
+                                                  'recess': {'finish': 'paint', 'color': '#d9d3c3'}, 'board': {'finish': 'paint', 'color': '#4f6f8f'}}}, 'parts': parts},
                      'confidence': 'inferred', 'evidence': EV+['pastvu-central28-1984-2000'], 'note': note}}
 
 

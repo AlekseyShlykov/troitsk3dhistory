@@ -83,6 +83,10 @@ describe('positive period-specific landscape evidence',()=>{
         // Kindergarten, pool and Сиреневый 11 grounds reviewed 2026-12-16: dated by photographs or panoramas.
         expect(tree.evidence!.some(id=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(id)),tree.id).toBe(true);
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
+      }else if(/^sirenevy1-/.test(tree.id)){
+        // Сиреневый 1 grounds reviewed 2026-12-16: dated by 1977–2000 photographs or 2010–2025 panoramas.
+        expect(tree.evidence!.some(id=>/^(pastvu-sirenevy1-|sirenevy1-panoramas)/.test(id)),tree.id).toBe(true);
+        expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
       }else{expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);}
       expect(tree.evidence!.length).toBeGreaterThan(0);
       for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);

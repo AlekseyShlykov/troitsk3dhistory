@@ -2805,7 +2805,7 @@
   "reference-sirenevy1-south-annex": {
    "id": "reference-sirenevy1-south-annex",
    "osmId": 0,
-   "address": "Сиреневый бульвар, 1 · южная пристройка",
+   "address": "Сиреневый бульвар, 1В",
    "footprint": [
     [
      249.5,
@@ -2846,7 +2846,7 @@
     "evidence": [
      "central28-panoramas-2010-2025"
     ],
-    "note": "Two-storey orange-brick building wrapping the south-west corner of Сиреневый 1 (flat roof with a red edge): seen in the 2010 and 2018 panoramas from Центральная and on current aerial imagery; not mapped in OSM. In 1991 (PastVu 682846) the place was a brick-walled yard with gates. Outline traced approximately from imagery."
+    "note": "Сиреневый бульвар, 1В: two storeys, brown-brick piers and parapet with yellow brick panels, rounded north-west corner (Yandex geocoder; June 2015 and 2018–2025 panoramas from Центральная; current imagery); not mapped in OSM. Absent in the May 2010 panorama (a shed and an HVAC rack behind the yard wall); in 1991 (PastVu 682846) a brick-walled yard with gates, drawn in sirenevy1_complex.py. Outline traced approximately from imagery."
    },
    "completed": {
     "value": null,
@@ -2876,7 +2876,7 @@
     ]
    },
    "presence": {
-    "value": "Two-storey orange-brick building wrapping the south-west corner of Сиреневый 1 (flat roof with a red edge): seen in the 2010 and 2018 panoramas from Центральная and on current aerial imagery; not mapped in OSM. In 1991 (PastVu 682846) the place was a brick-walled yard with gates. Outline traced approximately from imagery.",
+    "value": "Сиреневый бульвар, 1В: two storeys, brown-brick piers and parapet with yellow brick panels, rounded north-west corner (Yandex geocoder; June 2015 and 2018–2025 panoramas from Центральная; current imagery); not mapped in OSM. Absent in the May 2010 panorama (a shed and an HVAC rack behind the yard wall); in 1991 (PastVu 682846) a brick-walled yard with gates, drawn in sirenevy1_complex.py. Outline traced approximately from imagery.",
     "confidence": "unknown",
     "evidence": [
      "pastvu-central28-1984-2000",
@@ -2888,26 +2888,26 @@
    "tags": {},
    "background": false,
    "observedPeriods": [
-    2005,
     2025
    ],
-   "presencePeriods": [
-    {
-     "year": 2005,
-     "confidence": "inferred",
-     "evidence": [
-      "pastvu-central28-1984-2000",
-      "central28-panoramas-2010-2025",
-      "operator-passport-58757"
-     ],
-     "note": "Two-storey orange-brick building wrapping the south-west corner of Сиреневый 1 (flat roof with a red edge): seen in the 2010 and 2018 panoramas from Центральная and on current aerial imagery; not mapped in OSM. In 1991 (PastVu 682846) the place was a brick-walled yard with gates. Outline traced approximately from imagery."
-    }
-   ],
+   "presencePeriods": [],
    "civic": {
     "value": {
      "kind": "centre",
-     "from": 2005,
-     "glazedEdges": []
+     "from": 2025,
+     "glazedEdges": [],
+     "frameColor": "#5b3a2c",
+     "bayWidth": 3.0,
+     "rows": [
+      {
+       "center": 1.7,
+       "height": 1.9
+      },
+      {
+       "center": 5.0,
+       "height": 1.6
+      }
+     ]
     },
     "confidence": "inferred",
     "evidence": [
@@ -2917,7 +2917,7 @@
    "wallFinishes": {
     "value": [
      {
-      "from": 2005,
+      "from": 2025,
       "edges": [
        0,
        1,
@@ -2927,9 +2927,233 @@
        5
       ],
       "finish": "brick",
-      "color": "#c9874f"
+      "color": "#dca055"
      }
     ],
+    "confidence": "inferred",
+    "evidence": [
+     "central28-panoramas-2010-2025"
+    ]
+   },
+   "eraModel": {
+    "value": {
+     "basis": "sirenevy1v",
+     "note": "Brown-brick parapet band and corner piers over yellow panels (2015–2025 panoramas).",
+     "palettes": {
+      "2025": {
+       "brown": {
+        "finish": "brick",
+        "color": "#7a4632"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        13.65
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.5,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        3.4
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.5,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        3.18
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.5,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        9.53
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.5,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        15.67
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.5,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        18.36
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        6.5,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        0.9
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        0.9
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        0.9
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        0.9
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        0.9
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        7.6
+       ],
+       "mat": "brown"
+      },
+      {
+       "kind": "box",
+       "edge": 5,
+       "s": [
+        0,
+        0.9
+       ],
+       "d": [
+        0,
+        0.08
+       ],
+       "y": [
+        0,
+        7.6
+       ],
+       "mat": "brown"
+      }
+     ]
+    },
     "confidence": "inferred",
     "evidence": [
      "central28-panoramas-2010-2025"
