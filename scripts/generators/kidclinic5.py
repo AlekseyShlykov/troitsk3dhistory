@@ -92,6 +92,9 @@ def model(F):
              'frame': {'finish': 'paint', 'color': '#f4f4f1'}, 'stone': {'finish': 'stone', 'color': '#8f8c86'},
              'vestibule': {'finish': 'glass', 'color': '#5d6f78'}, 'rail': {'finish': 'metal', 'color': '#c3c6c7'},
              'signNew': legend('#d4b483', 'ДЕТСКАЯ ПОЛИКЛИНИКА', 12.0, ink='#c0262c', plain=True)}
+    # Read from the pavement, following the outward normal of edge 3.
+    for palette, key in ((pal, 'signOld'), (pal25, 'signNew')):
+        palette[key]['flipU'] = not F.ccw
     return {'basis': 'kidclinic5-1980s-2025', 'note': 'Brick clinic with a ground-floor colonnade canopy; 2012–15 recladding with striped ground floor, dark cornice, vestibule and ramp.',
             'palettes': {'1985': pal, '2005': pal, '2025': pal25}, 'parts': p}
 

@@ -1,0 +1,105 @@
+"""Deterministic local planting, after the dated street and site corrections."""
+import json
+import math
+import random
+
+from network_backfill import _Grid, _inside, _poly_dist, _seg_dist
+from walks_1985 import active, buildings, join_paths, write_audit
+
+
+class Clearances:
+    def __init__(self, data, roads):
+        env = data['environment']
+        self.areas = data['meta']['playableAreas']
+        self.sites = _Grid([(3.8, fp) for _, fp in buildings(data)] + [
+            (8 if s.get('track') else 1.8, s['points'])
+            for k in ('spaces','parkingAreas','courts','sports','landmarks')
+            for s in active(env[k]) if s.get('points')])
+        self.lines = _Grid([(r['width']/2, [a,b]) for r in roads.values()
+                            for a,b in zip(r['points'],r['points'][1:])] +
+                           [(0, [a,b]) for f in active(env['fences'])
+                            for a,b in zip(f['points'],f['points'][1:])])
+        self.fixed = _Grid([(radius, [s['position']])
+                            for k,radius in [('busStops',7),('objects',2),('landmarks',6)]
+                            for s in active(env[k]) if s.get('position')] +
+                           [(5.5,[p['position']]) for b in data['buildings']
+                            for p in (b.get('entrances') or {}).get('value',[]) if p.get('position')])
+        self.cells = {}
+        for tree in active(env['trees']):
+            self.occupy(tree['position'])
+
+    def occupy(self, p):
+        self.cells.setdefault((p[0]//6,p[1]//6),[]).append(p)
+
+    def clear(self, p, shrub=False):
+        if not any(_inside(p, ring) for ring in self.areas):
+            return False
+        for i in range(-1,2):
+            for j in range(-1,2):
+                if any(math.dist(p,q) < (1.15 if shrub else 4.25)
+                       for q in self.cells.get((p[0]//6+i,p[1]//6+j),())):
+                    return False
+        return (all(_seg_dist(p,a,b) >= half+1.55 for half,(a,b) in self.lines.near(p,14))
+                and all(math.dist(p,q) >= radius for radius,(q,) in self.fixed.near(p,8))
+                and all(_poly_dist(p,fp) >= margin for margin,fp in self.sites.near(p,8)))
+
+
+def plant(data, roads, plan):
+    env = data['environment']
+    limits = Clearances(data, roads)
+    for zone in plan['zones']:
+        name = 'g85-'+zone['id']
+        dated = {'from':1985, 'to':1985, 'confidence':'inferred',
+                 'evidence':zone['refs'], 'note':'Примерное размещение по группе, без привязки отдельных стволов.'}
+
+        def tree(key, point, species, size, rng):
+            p = [round(v,2) for v in point]
+            if not limits.clear(p):
+                return False
+            limits.occupy(p)
+            h = round(size*rng.uniform(.78,1.22),2)
+            kind = rng.choice(plan['mix'][species])
+            radius = round(min(3.9,h*rng.uniform(.15,.23)) * (.76 if kind=='spruce' else 1),2)
+            env['trees'].append(dict(id=key,position=p,height=h,species=kind,crownRadius=radius,**dated))
+            return True
+
+        for i,(x,z,rx,rz,count,species,height) in enumerate(zone.get('groves',[])):
+            key = f'{name}-g{i}'
+            rng = random.Random(key)
+            n = 0
+            for _ in range(count*8):
+                angle, r = rng.random()*math.tau, math.sqrt(rng.random())
+                p = [x+rx*r*math.cos(angle),z+rz*r*math.sin(angle)]
+                if tree(f'{key}-{n}',p,species,height,rng):
+                    n += 1
+                    if n == count:
+                        break
+        for i,(x,z,x1,z1,step,species,height,jitter) in enumerate(zone.get('rows',[])):
+            key = f'{name}-r{i}'
+            rng = random.Random(key)
+            n = max(1,round(math.hypot(x1-x,z1-z)/step))
+            for j in range(n+1):
+                p = [v+(w-v)*j/n+rng.uniform(-jitter,jitter) for v,w in ((x,x1),(z,z1))]
+                tree(f'{key}-{j}',p,species,height,rng)
+        # Sample the entire row, splitting it at walks, doors and existing trunks.
+        # The longest distance from a sample to any point of the line is 25 cm.
+        for i,(x,z,x1,z1,height,dense) in enumerate(zone.get('shrubs',[])):
+            n = max(1,math.ceil(math.hypot(x1-x,z1-z)*2))
+            run = []
+            for j in range(n+2):
+                p = [round(v+(w-v)*j/n,2) for v,w in ((x,x1),(z,z1))]
+                if j<=n and limits.clear(p,shrub=True):
+                    run.append(p)
+                else:
+                    if len(run)>=9:
+                        env['hedges'].append(dict(id=f'{name}-s{i}-{j}',points=[run[0],run[-1]],
+                            kind='shrubs',height=height,width=1.35,dense=bool(dense),**dated))
+                    run = []
+
+
+def apply_1985(data, root):
+    data['evidence'].extend(json.loads((root/'data/processed/evidence/greenery-1985-2026-12-17.json').read_text()))
+    review = json.loads((root/'data/overrides/walks-1985.json').read_text())
+    roads = join_paths(data, review)
+    write_audit(data, roads, review, root)
+    plant(data, roads, json.loads((root/'data/overrides/greenery-1985.json').read_text()))

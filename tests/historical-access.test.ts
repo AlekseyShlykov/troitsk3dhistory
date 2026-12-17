@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {designed} from './helpers/connectors';
+import walks from '../data/overrides/walks-1985.json';
 import raw from '../public/data/world.json';
 import audit from '../data/processed/historical/access-audit.json';
 import {roadsAt} from '../src/timeline/environment';
@@ -25,7 +26,16 @@ describe('historical courtyard access with explicit uncertainty',()=>{
     expect(p.accessFor).toBe(b.id);expect(p.confidence).toBe('inferred');
     expect(p.evidence).toContain('owner-historical-access-2026');
     const modern=roadsAt(data,2025).find(r=>r.id===row.id)!;
-    const base=designed(modern,2025);expect(designed(r,year).slice(0,base.length)).toEqual(base);
+    const revised=walks.alignments[row.id as keyof typeof walks.alignments];
+    if(year===1985 && revised){
+     expect(r.points).toEqual(revised.points);
+     if(row.role==='entrance'){
+      expect(b.footprint).toContainEqual(r.points[0]);
+      expect(r.points).toHaveLength(2);
+     }
+    }else{
+     const base=designed(modern,2025);expect(designed(r,year).slice(0,base.length)).toEqual(base);
+    }
    }
   }
   for(const id of ['44104622','44104623']){

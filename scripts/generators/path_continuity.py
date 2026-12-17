@@ -33,6 +33,9 @@ def audit_path_continuity(data,root):
     summary={str(y):dict(routes=len(selected[y]),walkingRoutes=len(paths[y]),walkingMetres=round(sum(length(r,y) for r in paths[y]),2),kinds=dict(Counter(r['kind'] for r in selected[y]))) for y in selected}
     oldids={r['id'] for r in paths[1985]};baseids=set(baseline['baselineWalkingIds']['1985']);spec=json.loads((root/'data/overrides/era-1985-paths.json').read_text());exclusions={r['id']:r['reason'] for r in spec['exclude']}
     grids={y:_Grid([(r['id'],line(r,y)) for r in paths[y]+([r for r in selected[y] if r['kind']=='cycleway'] if y==2025 else [])]) for y in (1985,2025)}
+    review=root/'data/overrides/walks-1985.json'
+    if review.exists():
+        exclusions.update(json.loads(review.read_text())['withhold'])
     coverage=[]
     for r in paths[2005]:
         samples=_samples(line(r,2005),2);targets={}

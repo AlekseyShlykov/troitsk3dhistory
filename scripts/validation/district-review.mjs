@@ -5,9 +5,11 @@ import assert from 'node:assert/strict';
 const url=process.env.QA_URL??'http://127.0.0.1:4216/';
 const courts=process.argv.includes('--courts');
 const central=process.argv.includes('--central');
-const dir=(central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
+const green=process.argv.includes('--green');
+const dir=(green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
 await mkdir(dir,{recursive:true});
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,
+ args:['--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
 const report={checks:[],chrome:browser.version(),viewport:{width:1440,height:900},cpu:os.cpus()[0].model,ram:os.totalmem()/2**30,errors:[],views:[]};
 try{
  const check=(name,ok)=>{assert.ok(ok,name);report.checks.push(name)};
@@ -16,13 +18,21 @@ try{
  page.on('pageerror',e=>report.errors.push(e.message));
  page.on('console',m=>{if(/WebGL: INVALID|GL_INVALID|shader error/i.test(m.text()))report.errors.push(m.text())});
  await page.goto(url);
- await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().ready);
+ await page.waitForFunction(()=>window.__SOLNECHNAYA__?.state().ready,undefined,{polling:250});
  const init=await page.evaluate(()=>{const a=window.__SOLNECHNAYA__;a.dismissIntro();return {readyMs:Math.round(performance.now()),settings:a.state().settings,renderer:a.diagnostics().renderer}});
  Object.assign(report,init);
 
 
  // Coordinate, heading, distance, camera height, aim height and optional year.
- const views=central?[
+ const views=green?[
+  ['clinic',143,706,-.981,18,3.8,3.8,2005],['clinic',143,706,-.981,18,3.8,3.8,2025],
+  ['sol',43,-62,-.31,26,4,2,1985],['october',57,474,.6,28,5,2,1985],
+  ['grove',144,4,.78,34,11,2,1985],['boulevard',271,247,2.95,30,4,2,1985],
+  ['central',583,206,.69,28,4,2,1985],['school',618,660,.7,24,4,2,1985],
+  ['gates',693,429,-2.44,12,4,1,1985],['nursery',662,425,2.24,52,55,1,1985],
+  ['sports',822,661,2.3,25,4,2,1985],['institute',858,401,1.3,31,9,1,1985],
+  ['pioneer',889,880,-.86,23,4,1.8,1985],['forest',480,25,.61,60,78,3,1985],
+ ]:central?[
   ['stairs',219,-108,-1.89,13,3.8,1.3],['play',203,-136,-.6,22,10,1],
   ['yard',201,-127,2.4,29,44,0,2025],['thirty',177,-202,2.35,22,8,2],
   ['market',430,62,.42,17,3.6,2.2],['grocery',431,73,-.84,16,3,2,1985],['twentySix',361,92,-2.36,26,6,6],

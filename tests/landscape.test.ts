@@ -55,7 +55,10 @@ describe('positive period-specific landscape evidence',()=>{
     const ids=new Set(data.evidence.map(e=>e.id));
     expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
     for(const tree of data.environment!.trees) {
-      if(tree.id.startsWith('c17-')){
+      if(tree.id.startsWith('g85-')){
+        expect([tree.from,tree.to,tree.confidence]).toEqual([1985,1985,'inferred']);
+        expect(tree.evidence?.some(id=>id.startsWith('g85-')||id==='landsat-1985')).toBe(true);
+      }else if(tree.id.startsWith('c17-')){
         expect(tree.from).toBe(tree.to);
         expect(tree.evidence?.some(id=>id.startsWith('c17-'))).toBe(true);
         expect(tree.confidence).toBe('inferred');

@@ -84,8 +84,9 @@ describe('Центральная и Сиреневый бульвар',()=>{
       }
     }
   });
-  it('reads shop lettering left to right on both footprint windings',()=>{
-    for(const [osm,key,y,flip] of [[144329570,'grocery',1985,false],[702237241,'market',2005,false],
+  it('reads shop and children’s clinic lettering left to right on both footprint windings',()=>{
+    for(const [osm,key,y,flip] of [[46597334,'signOld',2005,false],[46597334,'signNew',2025,false],
+      [144329570,'grocery',1985,false],[702237241,'market',2005,false],
       [702237241,'magnet',2025,false],[44104627,'baytik',2005,false],[44104669,'shop',1985,true]] as const){
       const b=models(y).find(b=>b.osmId===osm)!;
       expect(eraPalette(eraModelOf(b)!,y)[key].flipU).toBe(flip);

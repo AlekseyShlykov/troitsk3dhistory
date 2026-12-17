@@ -21,6 +21,7 @@ from path_connectors import apply_path_connectors
 from era_edits import apply_era_edits
 from sun_courts import apply_sun_courts
 from central_courts import apply_central_courts, apply_central_presence
+from greenery_1985 import apply_1985
 from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
@@ -442,6 +443,7 @@ def main():
     if scope:apply_district_routes(data, ROOT)
     grading = apply_sun_courts(data, ROOT) if scope else {}
     if scope:apply_central_courts(data, central, grading, CONFIG["terrainProcessing"])
+    if scope:apply_1985(data, ROOT)
     audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():

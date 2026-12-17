@@ -2,15 +2,15 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 478,
-      "walkingRoutes": 362,
-      "walkingMetres": 33593.06,
+      "routes": 475,
+      "walkingRoutes": 359,
+      "walkingMetres": 33267.11,
       "kinds": {
         "secondary": 15,
         "service": 74,
         "pedestrian": 3,
         "tertiary": 4,
-        "footway": 341,
+        "footway": 338,
         "path": 14,
         "bridleway": 2,
         "residential": 6,
@@ -135,11 +135,9 @@
     "osm-way-520612916",
     "osm-way-520811714",
     "osm-way-521736539",
-    "osm-way-521743966",
     "osm-way-521778920",
     "osm-way-521778921",
     "osm-way-522514869",
-    "osm-way-522514871",
     "osm-way-522514877",
     "osm-way-522514878",
     "osm-way-522514885",
@@ -172,6 +170,25 @@
     "school5-avenue-approach"
   ],
   "withheld1985": [
+    {
+      "id": "osm-way-694519275",
+      "kind": "footway",
+      "metres": 19.06,
+      "present1985": false,
+      "reason1985": "Короткий отросток к северу от Сиреневого, 6 сворачивал обратно в ту же точку. Адресат в 1985 году не найден. Отсутствие не доказано.",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2222,
+          "within3m": 0.4444,
+          "within6m": 0.6667
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
     {
       "id": "osm-way-691704719",
       "kind": "footway",
@@ -259,6 +276,44 @@
           "within1m": 0.0444,
           "within3m": 0.0889,
           "within6m": 0.1333
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-521743966",
+      "kind": "footway",
+      "metres": 21.984,
+      "present1985": false,
+      "reason1985": "Короткий отросток за глухой секцией ограды котельной сворачивал обратно в ту же точку. Адресат в 1985 году не найден. Отсутствие не доказано.",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0909,
+          "within3m": 0.1818,
+          "within6m": 0.2727
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-522514871",
+      "kind": "footway",
+      "metres": 6.424,
+      "present1985": false,
+      "reason1985": "Короткий отросток на обочине Центральной сворачивал обратно в ту же точку. Адресат в 1985 году не найден. Отсутствие не доказано.",
+      "coverage": {
+        "1985": {
+          "within1m": 0.3333,
+          "within3m": 0.3333,
+          "within6m": 0.6667
         },
         "2025": {
           "within1m": 1.0,
@@ -1018,7 +1073,7 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
+          "within1m": 0.8,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -1246,9 +1301,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.5152,
+          "within3m": 0.5455,
+          "within6m": 0.6364
         },
         "2025": {
           "within1m": 1.0,
@@ -1265,9 +1320,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.5455,
+          "within3m": 0.5909,
+          "within6m": 0.7273
         },
         "2025": {
           "within1m": 0.9545,
@@ -1436,7 +1491,7 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
+          "within1m": 0.9231,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -1489,13 +1544,13 @@
       "id": "osm-way-694519275",
       "kind": "footway",
       "metres": 19.06,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "Короткий отросток к северу от Сиреневого, 6 сворачивал обратно в ту же точку. Адресат в 1985 году не найден. Отсутствие не доказано.",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.2222,
+          "within3m": 0.4444,
+          "within6m": 0.6667
         },
         "2025": {
           "within1m": 1.0,
@@ -1683,9 +1738,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.5,
+          "within3m": 0.5357,
+          "within6m": 0.6429
         },
         "2025": {
           "within1m": 1.0,
@@ -1721,9 +1776,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.4773,
+          "within3m": 0.5227,
+          "within6m": 0.5909
         },
         "2025": {
           "within1m": 1.0,
@@ -2120,9 +2175,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.9,
+          "within3m": 0.9333,
+          "within6m": 0.9667
         },
         "2025": {
           "within1m": 1.0,
@@ -2709,9 +2764,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.3462,
+          "within3m": 0.3846,
+          "within6m": 0.5
         },
         "2025": {
           "within1m": 0.9231,
@@ -2880,9 +2935,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.3333,
-          "within3m": 0.5,
-          "within6m": 0.6667
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         },
         "2025": {
           "within1m": 0.5,
@@ -3089,9 +3144,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.3,
+          "within3m": 0.5,
+          "within6m": 0.7
         },
         "2025": {
           "within1m": 1.0,
@@ -3830,8 +3885,8 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.8571,
+          "within3m": 0.9286,
           "within6m": 1.0
         },
         "2025": {
@@ -4438,8 +4493,8 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.7778,
+          "within3m": 0.8889,
           "within6m": 1.0
         },
         "2025": {
@@ -4799,8 +4854,8 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
+          "within1m": 0.3333,
+          "within3m": 0.6667,
           "within6m": 1.0
         },
         "2025": {
@@ -4818,7 +4873,7 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
+          "within1m": 0.5,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -5346,13 +5401,13 @@
       "id": "osm-way-521743966",
       "kind": "footway",
       "metres": 21.984,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "Короткий отросток за глухой секцией ограды котельной сворачивал обратно в ту же точку. Адресат в 1985 году не найден. Отсутствие не доказано.",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.0909,
+          "within3m": 0.1818,
+          "within6m": 0.2727
         },
         "2025": {
           "within1m": 1.0,
@@ -5384,13 +5439,13 @@
       "id": "osm-way-522514871",
       "kind": "footway",
       "metres": 6.424,
-      "present1985": true,
-      "reason1985": "present",
+      "present1985": false,
+      "reason1985": "Короткий отросток на обочине Центральной сворачивал обратно в ту же точку. Адресат в 1985 году не найден. Отсутствие не доказано.",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.3333,
+          "within3m": 0.3333,
+          "within6m": 0.6667
         },
         "2025": {
           "within1m": 1.0,
@@ -7098,9 +7153,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.807,
+          "within3m": 0.8596,
+          "within6m": 0.9474
         },
         "2025": {
           "within1m": 1.0,
@@ -7269,7 +7324,7 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
+          "within1m": 0.8868,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -7326,9 +7381,9 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.8421,
+          "within3m": 0.8947,
+          "within6m": 0.9474
         },
         "2025": {
           "within1m": 1.0,

@@ -6,6 +6,10 @@
 
 Обычно прогулка начинается в **2025 году**. Выберите другое время на нижней панели, чтобы увидеть тот же квартал в прошлом. По ссылкам можно сравнить одно место в разные годы.
 
+**Прогулка по Троицку 1985 года** · [Спортивная](https://buildtounderstand.dev/troitsk3dhistory/?view=sport85) · [Юбилейная у детсада](https://buildtounderstand.dev/troitsk3dhistory/?view=gate85) · [Школа № 1](https://buildtounderstand.dev/troitsk3dhistory/?view=school85) · [Берёзы на Центральной](https://buildtounderstand.dev/troitsk3dhistory/?view=birch85) · [Арка Сиреневого, 6](https://buildtounderstand.dev/troitsk3dhistory/?view=sir85)
+
+В [отчёте об озеленении и дорожках](reports/greenery-1985.md) собраны ссылки на архивные фотографии и объяснено, какие детали удалось установить по снимкам, а какие восстановлены приблизительно.
+
 | Место | 1985 | 2005 | 2025 |
 |---|---|---|---|
 | Площадь у Книжника | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2025) |

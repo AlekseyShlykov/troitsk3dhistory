@@ -8,7 +8,14 @@ const segDist=(p:number[],a:number[],b:number[])=>{const dx=b[0]-a[0],dz=b[1]-a[
 describe('roadside hedges from the 2025 panorama review',()=>{
  it('keeps modern hedges out of earlier years and dates the two post office shrub rows',()=>{
   const h=hedgesAt(data,2025);expect(h.length).toBeGreaterThan(50);
-  expect(hedgesAt(data,1985)).toHaveLength(0);const earlier=hedgesAt(data,2005);
+  const shrubs=hedgesAt(data,1985);
+  expect(shrubs.length).toBeGreaterThan(100);
+  for(const s of shrubs){
+   expect(s.id).toMatch(/^g85-/);
+   expect([s.from,s.to,s.kind,s.confidence]).toEqual([1985,1985,'shrubs','inferred']);
+   expect(s.evidence.every(id=>data.evidence.some(e=>e.id===id))).toBe(true);
+  }
+  const earlier=hedgesAt(data,2005);
   // Two post office shrub rows plus the 2010-panorama rows at the bath and the market (owner review 2026-12-15).
   const post=earlier.filter(row=>row.evidence.includes('pastvu-1080597'));
   expect(post).toHaveLength(2);

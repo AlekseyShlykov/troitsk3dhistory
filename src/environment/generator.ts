@@ -6,7 +6,7 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from './batch';
-import { inLand, inPolygon, nearestOnSegment, seeded, terrainHeight } from '../world/math';
+import { hash, inLand, inPolygon, nearestOnSegment, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, Road, WorldData, Year } from '../world/types';
 import type { CollisionWorld } from '../player/collision';
 import { elevation, terrainCutBounds } from '../world/elevation';
@@ -286,8 +286,31 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     }
     const [x,z]=tree.position,y=ground(x,z),h=tree.height*age;
     const spruce=tree.species==='spruce',radius=tree.crownRadius??h*.22;
-    batches.add('observed-trunks-'+(tree.species??'birch'),'cylinder',tree.species==='birch'?mats.birch:mats.bark,new Vector3(x,y+h*.4,z),new Vector3(spruce?.34:.27,h*.8,spruce?.34:.27));
-    if(spruce)for(let layer=0;layer<4;layer++)batches.add('observed-conifers','cone',mats.leaf0,new Vector3(x,y+h*(.45+layer*.145),z),new Vector3(radius*(2-layer*.36),h*.5,radius*(2-layer*.36)));
+    const natural=tree.id.startsWith('g85-');
+    const diameter=natural?Math.max(.065,Math.min(.38,h*.022)):spruce?.34:.27;
+    batches.add('observed-trunks-'+(tree.species??'birch'),'cylinder',tree.species==='birch'?mats.birch:mats.bark,new Vector3(x,y+h*.4,z),new Vector3(diameter,h*.8,diameter));
+    if(natural){
+      // Reuse forest batches, including the 110 m cut-off for fine leaves.
+      // A separate seed leaves the existing woodland's rejection sequence intact.
+      const rand=seeded(hash(tree.id)),rotation=rand()*Math.PI*2;
+      if(spruce){
+        for(let i=0;i<4;i++){
+          const d=radius*(2.15-i*.4);
+          batches.add('observed-conifers','cone',mats.leaf0,new Vector3(x,y+h*(.38+i*.149),z),new Vector3(d,h*.35,d),rotation+i);
+        }
+      }else{
+        const birch=tree.species==='birch',variant=birch?2:rand()<.6?1:0;
+        const width=radius*(birch?1.18:1.42);
+        for(let i=0;i<4;i++){
+          const angle=rotation+i*2.094,off=i===0?0:radius*(.47+rand()*.21);
+          const cy=y+h*(i===0?.81:.57+rand()*.15);
+          const center=new Vector3(x+off*Math.cos(angle),cy,z+off*Math.sin(angle));
+          const size=width*(.94+rand()*.22);
+          batches.add('canopy-'+variant,'sphere',mats['leaf'+variant],center,new Vector3(size,h*(birch?.42:.37),size*.94),angle);
+          batches.add('leaves-'+variant,'plane',mats['spray'+variant],center,new Vector3(size*1.52,h*.56,1),angle+.55,(rand()-.5)*.8);
+        }
+      }
+    }else if(spruce)for(let layer=0;layer<4;layer++)batches.add('observed-conifers','cone',mats.leaf0,new Vector3(x,y+h*(.45+layer*.145),z),new Vector3(radius*(2-layer*.36),h*.5,radius*(2-layer*.36)));
     else for(let layer=0;layer<5;layer++) {
       const angle=layer*2.4,rad=layer===0?0:radius*.5;
       batches.add('observed-canopy-'+(tree.species??'birch'),'sphere',mats.leaf1,new Vector3(x+Math.cos(angle)*rad,y+h*(.69+layer%2*.12),z+Math.sin(angle)*rad),new Vector3(radius*1.6,h*.38,radius*1.6));

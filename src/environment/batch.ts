@@ -45,7 +45,9 @@ export class Batches {
     // a pixel at 1080p. Retain the actual glazing and structural openings.
     const range=/^civic-window-(surround|mullion)-/.test(key)?170:key.startsWith('leaves-')?110:trim&&/rail|mullion|frame|joint|sill|pipe|trim|handle|transom/.test(key)?130:
       /^(entry-|bench-|swing-|play-)/.test(key)?205:0;
-    const group=(trim&&mat.alpha===1?'trim':key)+':'+kind+':'+mat.uniqueId+':'+receive+':'+range;
+    // Spruce and deciduous trunks share bark. Birch keeps its own material.
+    const label=key.startsWith('observed-trunks-')?'observed-trunks':trim&&mat.alpha===1?'trim':key;
+    const group=label+':'+kind+':'+mat.uniqueId+':'+receive+':'+range;
     let entry=this.entries.get(group);
     if(!entry) {
       const crown=kind==='sphere'&&/^(observed-)?canopy-/.test(key);
@@ -79,10 +81,24 @@ export class Batches {
   }
   finish(){
     for(const {mesh,matrices,range} of this.entries.values()) {
-      const cell=range?120:96;
+      // Sparse rows used to allocate a draw call per species on nearly empty
+      // tiles. Group them over a wider area. Keep fine culling in dense forest
+      // and the original distance cut-off for transparent leaf detail.
+      const sparse=/^(observed-(trunks|canopy|conifers)|canopy-shrub-clumps)/.test(mesh.name);
+      const cell=range?120:sparse?240:96;
       const groups=new Map<string,number[]>();
+      const populations=new Map<string,number>();
+      const tileAt=(i:number,size:number)=>Math.floor(matrices[i+12]/size)+':'+Math.floor(matrices[i+14]/size);
+      if(/^(tree-trunks-|canopy-\d)/.test(mesh.name)){
+        for(let i=0;i<matrices.length;i+=16){
+          const key=tileAt(i,192);
+          populations.set(key,(populations.get(key)??0)+1);
+        }
+      }
       if(matrices.length/16>128)for(let i=0;i<matrices.length;i+=16){
-        const key=Math.floor(matrices[i+12]/cell)+':'+Math.floor(matrices[i+14]/cell);let values=groups.get(key);if(!values)groups.set(key,values=[]);for(let j=0;j<16;j++)values.push(matrices[i+j]);
+        const district=populations.size?tileAt(i,192):'';
+        const key=district && populations.get(district)!<=160?'wide-'+district:tileAt(i,cell);
+        let values=groups.get(key);if(!values)groups.set(key,values=[]);for(let j=0;j<16;j++)values.push(matrices[i+j]);
       }else groups.set('',matrices);
       // Copy only the prototype's vertex channels. Mesh.clone also walks
       // the scene to clone dependencies and shares geometry until detached.
