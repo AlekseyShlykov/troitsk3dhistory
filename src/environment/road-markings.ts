@@ -3,6 +3,7 @@ import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {roadsAt} from '../timeline/environment';
 import type {Point,WorldData,Year} from '../world/types';
+import {stopPoint,stopsAt} from './stops';
 import {parkingAt} from './parking';
 import {nearestOnSegment} from '../world/math';
 import {isPedestrian} from './surfaces';
@@ -78,9 +79,21 @@ export function paintGeometry(data:WorldData,year:Year,ground:(x:number,z:number
       stripe(c.position[0]-uz*offset-ux*1.5,c.position[1]+ux*offset-uz*1.5,ux,uz,3,.44,k%2===1);
     }
   }
+  // The zigzag sits inside the carriageway, measured from the front of the platform.
+  for(const stop of stopsAt(data,year)){
+    if(!stop.yellowBay)continue;
+    const edge=(stop.platformOffset??.5)+stop.platformDepth/2;
+    let a=stopPoint(stop,-8,edge+.55);
+    for(let i=1;i<=8;i++){
+      const b=stopPoint(stop,-8+i*2,edge+(i%2?2.45:.55));
+      const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+      stripe(...a,dx/length,dz/length,length,.13,true);
+      a=b;
+    }
+  }
   for(const p of parkingAt(data,year))for(const row of p.rows){
     const dx=row.end[0]-row.start[0],dz=row.end[1]-row.start[1],len=Math.hypot(dx,dz);
-    if(!len||row.count<1)continue;
+    if(!len||!row.inset||row.count<1)continue;
     const ux=-dz/len*Math.sign(row.inset),uz=dx/len*Math.sign(row.inset);
     for(let i=0;i<=row.count;i++)stripe(row.start[0]+dx*i/row.count+ux*.175,row.start[1]+dz*i/row.count+uz*.175,ux,uz,4.35,.075);
   }

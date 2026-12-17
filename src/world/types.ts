@@ -68,7 +68,7 @@ export interface Building {
   entrances?:Attribute<Entrance[]>;
   stairwells?:Attribute<number>;
   entranceDesign?:Attribute<EntranceDesign>;
-  appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[];balconyColumns?:{edge:number;fractions:number[];width?:number;shapes?:('rectangular'|'slope-left'|'slope-right')[]}[];plinthColor?:string;plinthHeight?:number}>;
+  appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;glazedShare?:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[];balconyColumns?:{edge:number;fractions:number[];width?:number;shapes?:('rectangular'|'slope-left'|'slope-right')[]}[];plinthColor?:string;plinthHeight?:number}>;
   verticalProfile?:Attribute<{floorHeights:number[];clearHeight?:number;plinth:number;roofSlab:number;technicalHeight:number}>;
   observedPeriods?:Year[];
   /** Dated positive observations, independent of an exact construction year. */
@@ -124,7 +124,7 @@ export interface TowerDetail {
   from:number;
   basis?:'october4';
   loggias?:{edges:number[];bays:number;/** First loggia storey per edge (default 1), e.g. above a brick base. */edgeFromFloor?:Record<string,number>;depth?:number;panels?:number;
-    periods?:Partial<Record<Year,{openShare:number;woodShare:number;claddingColor:string}>>;
+    periods?:Partial<Record<Year,{openShare:number;woodShare:number;claddingColor:string;accentColors?:string[]}>>;
     openShare?:number;woodShare?:number;claddingColor?:string;accentColors?:string[];openWindows?:boolean};
   groundFloors?:{edge:number;start:number;end:number;kind:'ribbon'|'lattice'|'windows'|'arched-windows'|'service-door';sill:number;height:number;count?:number;width?:number;transom?:number;grilles?:boolean}[];
   plinths?:{edge:number;start?:number;end?:number;height:number;color:string}[];
@@ -133,9 +133,9 @@ export interface TowerDetail {
   siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
-export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'rubber';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number;parallel?:boolean}[]}
-export interface Landmark {id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner';
+export interface Landmark {flowers?:boolean;treeHeight?:number;id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
   rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number;cap?:'flat'|'cone'}[];sand?:{s:number;d:number;r:number};benches?:{s:number;d:number;yaw:number;back:boolean}[];flowerbed?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
@@ -146,6 +146,7 @@ export interface Evidence {
   status: string; notes: string; accessed: string;
 }
 export interface BusStop {
+  shelter?:'pole'|'metal'|'glass';yellowBay?:boolean;
   id:string;name:string;position:Point;platformPoint:Point;yaw:number;width:number;depth:number;height:number;
   platformWidth:number;platformDepth:number;platformOffset?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string;
 }

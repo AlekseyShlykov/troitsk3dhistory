@@ -108,6 +108,25 @@ export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<str
       batch.add('plaza-gray-brick-planter','box',m.plinth,new Vector3((a[0]+b[0])/2,y+h/2,(a[1]+b[1])/2),new Vector3(len,h,.3),Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2);
       batch.add('plaza-red-planter-cap','box',m.entryBrick,new Vector3((a[0]+b[0])/2,y+h,(a[1]+b[1])/2),new Vector3(len+.1,.08,.4),Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2);
     }
+    if(l.treeHeight){
+      const size=l.treeHeight;
+      batch.add('bed-trunks','cylinder',m.bark,at(0,h+size*.35,0),new Vector3(.31,size*.72,.31));
+      for(let i=0;i<5;i++){
+        const a=i*2.4,r=i?size*.15:0;
+        batch.add('canopy-bed','sphere',m.leaf1,at(r*Math.sin(a),h+size*(i ? .69 : .84),r*Math.cos(a)),new Vector3(size*.38,size*.42,size*.38));
+      }
+    }
+    if(l.flowers){
+      const [a,b,,d]=l.points;
+      const n=Math.max(3,Math.floor(Math.hypot(b[0]-a[0],b[1]-a[1])/.48));
+      for(let i=0;i<n;i++)for(const t of [.34,.66]){
+        const u=(i+1)/(n+1),x=a[0]+u*(b[0]-a[0])+t*(d[0]-a[0]),z=a[1]+u*(b[1]-a[1])+t*(d[1]-a[1]);
+        const y=terrainHeight(x,z)+h;
+        batch.add('bed-foliage','sphere',m.leaf1,new Vector3(x,y+.075,z),new Vector3(.58,.34,.49));
+        const flower=i%3?m.playRed:m.playYellow;
+        batch.add('bed-flowers-'+flower.name,'sphere',flower,new Vector3(x,y+.24,z),new Vector3(.19,.12,.19));
+      }
+    }
     solid('bed',l.points,h);
   }else if(l.kind==='square-fountain'){
     const w=l.width??7,d=l.depth??10;

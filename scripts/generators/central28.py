@@ -129,10 +129,8 @@ def central28():
               {'kind': 'stairs', 'edge': 7, 'axis': 's', 'run': [15.8, 9.4], 'across': [.15, 3.3], 'top': 2.55, 'steps': 16, 'mat': 'stone'},
               {'kind': 'beam', 'edge': 7, 'from': [15.8, 3.45, {'ground': .5}], 'to': [9.4, 3.45, 2.95], 'w': .3, 'h': 1.0, 'mat': 'brick'},
               {'kind': 'rail', 'edge': 7, 'points': [[15.8, 3.45, 'ground'], [9.4, 3.45, 2.55]], 'mat': 'brick', 'heights': [.95], 'post': 3.3, 'solid': True}]
-    for s, d in (([10.0, 18.0], [5.0, 5.3]), ([10.0, 18.0], [8.2, 8.5]), ([10.0, 10.3], [5.0, 8.5]), ([17.7, 18.0], [5.0, 8.5])):
-        parts += [box(7, s, d, [-.35, .95], 'brick', solid=True), box(7, [s[0]-.03, s[1]+.03], [d[0]-.03, d[1]+.03], [.95, 1.02], 'trim')]
-    parts += [box(7, [9.5, 10.3], [8.55, 9.0], [-.35, 2.6], 'brick', solid=True), box(7, [9.4, 10.4], [8.5, 9.05], [2.6, 2.7], 'trim'),
-              box(7, [-3.5, .3], [3.7, 6.6], [-.35, .45], 'brick', solid=True), box(7, [-3.3, .1], [3.9, 6.4], [.45, .47], 'grass')]
+    # Lower stair and terrace are built by central_courts.zags after collection.
+    parts += [box(7, [-3.5, .3], [3.7, 6.6], [-.35, .45], 'brick', solid=True), box(7, [-3.3, .1], [3.9, 6.4], [.45, .47], 'grass')]
 
     # --- 2025 only: shop/clinic signage bands, terrace with parapet and steps north of the gallery (2025 owner panoramas).
     for a, b in ((1.4, 8.8), (21.6, 32.4)):

@@ -4,7 +4,8 @@ import os from 'node:os';
 import assert from 'node:assert/strict';
 const url=process.env.QA_URL??'http://127.0.0.1:4216/';
 const courts=process.argv.includes('--courts');
-const dir=(courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
+const central=process.argv.includes('--central');
+const dir=(central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const report={checks:[],chrome:browser.version(),viewport:{width:1440,height:900},cpu:os.cpus()[0].model,ram:os.totalmem()/2**30,errors:[],views:[]};
@@ -21,7 +22,18 @@ try{
 
 
  // Coordinate, heading, distance, camera height, aim height and optional year.
- const views=courts?[
+ const views=central?[
+  ['stairs',219,-108,-1.89,13,3.8,1.3],['play',203,-136,-.6,22,10,1],
+  ['yard',201,-127,2.4,29,44,0,2025],['thirty',177,-202,2.35,22,8,2],
+  ['market',430,62,.42,17,3.6,2.2],['grocery',431,73,-.84,16,3,2,1985],['twentySix',361,92,-2.36,26,6,6],
+  ['eighteen',465,117,2.21,24,7,3,2025],['towers',489,201,-1.2,38,10,8],
+  ['service',480,191,2.3,14,4,1,2025],['east',571,278,.04,38,11,2],
+  ['fourteen',592,298,1.57,17,4.4,2,2025],['annex',558,365,-1.5,15,5,3,2025],
+  ['house3',202,21,-1.33,21,6,2,2025],['baytik',252,101,-1.33,19,4,2,2005],
+  ['ramp5',235,98,1.44,15,4,1,2025],['bed',268,175,-1.15,15,4.4,1],
+  ['stops',608,247,-.3,22,5,1.3],['grove',204,-249,2.55,26,6,1,2025],
+  ['school',946,648,-.23,18,4,1,2025],['romashka',746,422,-.86,22,5,2]
+ ]:courts?[
   ['sun2',114,-226,-2.36,22,6,1],['sun4',71,-172,-2.41,19,3.8,1],
   ['sun6',32,-91,-1.69,23,8,1],['sun8',23,1,-1.76,19,4,1],
   ['sun14',-43,170,1.35,22,6,1],['grade',25,-43,-2.45,22,5,1],
@@ -44,6 +56,12 @@ try{
    check('shop '+year,ids.includes('osm-way-503207700')===(year===2025));
    check('hospital '+year,ids.includes('osm-way-47450739'));
    check('garage '+year,ids.includes('reference-metal-0')===(year!==2025));
+   if(central){
+     check('grocery '+year,ids.includes('osm-way-144329570'));
+     check('towers '+year,ids.includes('osm-way-44104627')===(year!==1985));
+     const stops=await page.evaluate(y=>window.__SOLNECHNAYA__.data.environment.busStops.filter(s=>s.id.startsWith('c17-')&&s.from<=y&&s.to>=y).length,year);
+     check('Central stops '+year,stops===({1985:2,2005:4,2025:7})[year]);
+   }
    if(courts){
      const result=await page.evaluate(y=>{
        const a=window.__SOLNECHNAYA__,w=a.data;

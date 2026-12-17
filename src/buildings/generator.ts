@@ -151,7 +151,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
       for(let floor=1;floor<b.floors.value;floor++) {
         const y=base+profile.levels[floor]+.12;
         batches.add('balcony-slabs','box',mats.trim,new Vector3(x,y,z),new Vector3(bw,.12,balconyDepth),yaw);
-        const glazed=year>1985&&random()<(year===2005?.45:.75);
+        const glazed=year>1985&&random()<(appearance?.glazedShare??(year===2005?.45:.75));
         const edge=balconyDepth/2-.03;
         batches.add(glazed?'balcony-glazed':'balcony-rails','box',glazed?mats.balconyGlass:mats.rail,new Vector3(x+nx*edge,y+(glazed?.85:.48),z+nz*edge),new Vector3(bw-.1,glazed?1.58:.88,.08),yaw);
         for(const side of [-1,1])batches.add('balcony-cheeks','box',mats.trim,new Vector3(x+dx*side*(bw/2-.05),y+.48,z+dz*side*(bw/2-.05)),new Vector3(.1,.85,balconyDepth),yaw);

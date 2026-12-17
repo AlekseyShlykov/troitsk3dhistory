@@ -629,6 +629,23 @@
     }
   },
   {
+    "id": "osm-way-144329570",
+    "address": "Центральная улица, 24",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-258625152",
     "address": "Сиреневый бульвар, 1",
     "stage": "complete",
@@ -893,6 +910,24 @@
         "operator-passport-58856"
       ],
       "note": "Current OSM outline reused as a historical approximation. Modern finishes, paths and fences keep their own dates."
+    }
+  },
+  {
+    "id": "osm-way-44104669",
+    "address": "Центральная улица, 12",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Added in the modern frontage review only. Historic absence is not asserted; mapped start_date is retained independently, not used to backdate this detail.",
+      "confidence": "inferred",
+      "evidence": [
+        "yubileynaya-osm-2025"
+      ],
+      "note": "Older versions remain outside this research pass."
     }
   },
   {

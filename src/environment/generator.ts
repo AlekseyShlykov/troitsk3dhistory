@@ -279,6 +279,11 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     // Photo-derived positions have metre-level uncertainty too. Preserve the
     // evidence coordinate, but withhold any trunk that would occupy a route.
     if(!clearTrunk(tree.position)||!clearSite(tree.position)||!clearBuilding(tree.position))continue;
+    if(tree.id.startsWith('c17-')){
+      const [x,z]=tree.position;
+      if(spaceBounds.some(({s,b})=>near(x,z,b)&&inPolygon(tree.position,s.points))||
+        stops.some(s=>Math.hypot(s.position[0]-x,s.position[1]-z)<4.2))continue;
+    }
     const [x,z]=tree.position,y=ground(x,z),h=tree.height*age;
     const spruce=tree.species==='spruce',radius=tree.crownRadius??h*.22;
     batches.add('observed-trunks-'+(tree.species??'birch'),'cylinder',tree.species==='birch'?mats.birch:mats.bark,new Vector3(x,y+h*.4,z),new Vector3(spruce?.34:.27,h*.8,spruce?.34:.27));
@@ -432,19 +437,27 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
     box('photo-gym-board',m.light,3.1,3.15,.18,1.2,.8,.06);
     b.add('photo-gym-hoop','torus',m.playRed,at(3.1,2.72,.55),new Vector3(.48,.48,.48),yaw,Math.PI/2);
   } else if(o.kind==='play-complex'){
+    const posts=o.color==='forest'?m.playGreen:m.playBlue;
+    const cap=o.color==='orange'?m.playOrange:o.color==='forest'?m.playGreen:m.playTeal;
     // Multi-tower complex: blue panel walls, red climbing wall, teal mushroom roofs, slides.
     const towers:[number,number,number][]=[[-W*.32,-D*.2,1.2],[0,D*.15,1.5],[W*.3,-D*.15,1.2],[W*.05,-D*.35,.9]];
     for(const [a,w,h] of towers){
-      for(const da of [-.6,.6])for(const dw of [-.6,.6])post(m.playBlue,a+da,w+dw,h+1.6,.09);
-      box('decks',m.playYellow,a,h,w,1.3,.1,1.3);roof(m.playTeal,a,h+1.6,w,1.0,.55);
-      for(const dw of [-.62,.62])box('panels',m.playBlue,a,h+.45,w+dw,1.2,.7,.06);
+      for(const da of [-.6,.6])for(const dw of [-.6,.6])post(posts,a+da,w+dw,h+1.6,.09);
+      box('decks',m.playYellow,a,h,w,1.3,.1,1.3);roof(cap,a,h+1.6,w,1.0,.55);
+      for(const dw of [-.62,.62])box('panels',posts,a,h+.45,w+dw,1.2,.7,.06);
     }
     box('bridges',m.playOrange,-W*.16,1.25,-D*.02,W*.3,.08,.9);box('bridges',m.playOrange,W*.15,1.3,0,W*.28,.08,.9);
-    for(const dw of [-.45,.45]){box('bridge-rails',m.playBlue,-W*.16,1.7,-D*.02+dw,W*.3,.05,.05);box('bridge-rails',m.playBlue,W*.15,1.75,dw,W*.28,.05,.05);}
+    for(const dw of [-.45,.45]){box('bridge-rails',posts,-W*.16,1.7,-D*.02+dw,W*.3,.05,.05);box('bridge-rails',posts,W*.15,1.75,dw,W*.28,.05,.05);}
     box('climb-walls',m.playRed,-W*.08,.85,D*.42,1.5,1.7,.12,-.35);
     for(let k=0;k<5;k++)b.add('play-holds-'+m.playYellow.name,'sphere',m.playYellow,at(-W*.08-.5+k*.25,.4+k*.28,D*.42-.05-k*.08),new Vector3(.12,.1,.1));
-    box('slides',m.playRed,W*.3+1.6,.7,-D*.15,.7,.08,2.9,0);b.add('play-slides-tilted-'+m.playRed.name,'box',m.playRed,at(W*.3+1.75,.68,-D*.15),new Vector3(2.9,.08,.7),yaw+Math.PI/2,.42);
-    b.add('play-slides-tilted-'+m.playYellow.name,'box',m.playYellow,at(-W*.32-1.65,.65,-D*.2),new Vector3(2.7,.08,.7),yaw-Math.PI/2,.42);
+    // Local Z is the long axis of a pitched box. Tilt both chutes down away from the deck.
+    for(const dir of [-1,1]){
+      const chute=dir<0||o.color==='forest'?m.playYellow:m.playRed;
+      const x0=dir<0?-W*.32:W*.3,z0=dir<0?-D*.2:-D*.15;
+      const end=x0+dir*1.9;
+      b.add('play-chutes-'+chute.name,'box',chute,at(end,.65,z0),new Vector3(.78,.08,2.85),yaw+dir*Math.PI/2,.397);
+      for(const side of [-1,1])b.add('play-chute-edges-'+chute.name,'box',chute,at(end,.75,z0+side*.37),new Vector3(.07,.22,2.85),yaw+dir*Math.PI/2,.397);
+    }
     for(let k=0;k<5;k++)box('steps',m.playOrange,W*.05,.18+k*.18,-D*.35-.9-k*.22,.8,.06,.25);
   } else if(o.kind==='play-tower'){
     const h=1.3,mat=o.color==='orange'?m.playOrange:m.playYellow;

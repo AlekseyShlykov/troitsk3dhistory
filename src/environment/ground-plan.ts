@@ -57,7 +57,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       }
       // A forecourt or link walk may be drawn up to a drive, but the carriageway
       // owns the overlap: no raised paving slab may lie on top of a road.
-      const mat=space.style==='asphalt'?'asphalt':'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),mat,40);
+      const mat=space.style==='rubber'?'playRubber':space.style==='sand'?'path':space.style==='asphalt'?'asphalt':'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),mat,40);
     }
     // Raised beds contain earth/grass; paving must not continue through them.
     for(const landmark of landmarksAt(data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),'grass',60);

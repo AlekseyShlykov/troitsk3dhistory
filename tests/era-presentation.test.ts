@@ -18,7 +18,7 @@ describe('shared model geometry and independent period finishes',()=>{
    expect(buildingFinishAt(old,2005).wallColor).toMatch(/^#[a-f0-9]{6}$/);
    expect(buildingFinishAt(old,2005).observation?.observedYear).toBe(2010);
    expect(buildingFinishAt(modern,2025).wallColor).toBeUndefined();
-   expect(buildingFinishAt(old,1985).fallback).toBe(true);
+   expect(buildingFinishAt(old,1985).fallback).toBe(id!=='osm-way-44104616');
   }
   const b=buildingModelsAt(data,2005).find(b=>b.id==='osm-way-44104617')!;
   expect(buildingFinishAt(b,2005).materialYear).toBe(2025);
