@@ -259,11 +259,15 @@ def apply_forest_1985_sites(data, root, cell=8.0, buffer=30.0, near_road=70.0):
             sites.append(fp)
     if not sites:
         return 0
+    # Октябрьский review 2026-12-18: NE stretch forest set back from the axis;
+    # east side of the market/autobase stretch was open ground in 1984.
+    review = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())['forest1985']
     routes = []
     for r in data['roads']+data['environment']['paths']:
         for p in r.get('periods') or []:
             if p['year'] == 1985:
-                routes.append((r['width']/2+(5 if r in data['roads'] else 2.5), p.get('points') or r['points']))
+                width = p.get('width', r['width'])
+                routes.append((max(width/2+(5 if r in data['roads'] else 2.5), review['axisClear'].get(r['id'], 0)), p.get('points') or r['points']))
     wood85 = [l for l in data['land'] if l['kind'] in ('wood', 'forest') and any(p['year'] == 1985 for p in l.get('periods') or [])]
     xs = [p[0] for fp in sites for p in fp]; zs = [p[1] for fp in sites for p in fp]
     x0, x1, z0, z1 = min(xs)-buffer, max(xs)+buffer, min(zs)-buffer, max(zs)+buffer
@@ -279,7 +283,8 @@ def apply_forest_1985_sites(data, root, cell=8.0, buffer=30.0, near_road=70.0):
             ok = (any(dist_poly(p, fp) < buffer for fp in near(site_boxes, p, buffer))
                   and not any(dist_poly(p, fp) < 12 for fp in near(old_boxes, p, 12))
                   and not any(seg(p, a, b) < w for w, line in routes for a, b in zip(line, line[1:]) if abs(a[0]-x) < 400 and abs(a[1]-z) < 400)
-                  and not any(inside(p, l['points']) and not any(inside(p, h) for h in l.get('holes') or []) for l in wood85))
+                  and not any(inside(p, l['points']) and not any(inside(p, h) for h in l.get('holes') or []) for l in wood85)
+                  and not any(inside(p, poly) for poly in review['open']))
             if ok and run is None:
                 run = x-cell/2
             if not ok and run is not None:

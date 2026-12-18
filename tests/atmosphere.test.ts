@@ -74,7 +74,7 @@ describe('lamp reconstruction',()=>{
     expect(list.every(p=>clear(p.position))).toBe(true);
     expect(list.some(p=>p.style==='paired')).toBe(year===2025);
     expect(list.some(p=>p.style==='lantern')).toBe(year!==2025);
-    expect(list.some(p=>p.style==='reverse')).toBe(year===2005);
+    expect(list.some(p=>p.style==='reverse')).toBe(year!==2025); // 1985 twin-armed avenue poles (PastVu 1984)
     expect(list).toEqual(lampLayout(data,year,()=>true));
     expect(lampLayout(data,year,()=>false)).toEqual([]);
   });

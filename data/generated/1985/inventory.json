@@ -661,6 +661,21 @@
     }
   },
   {
+    "id": "osm-way-1223026889",
+    "address": "Октябрьский проспект, 8А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "unknown",
+      "evidence": []
+    }
+  },
+  {
     "id": "osm-relation-2611805",
     "address": "Октябрьский проспект, 6",
     "stage": "complete",
@@ -1541,6 +1556,23 @@
     }
   },
   {
+    "id": "osm-way-144276677",
+    "address": "Капитальные гаражи",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
+      "confidence": "unknown",
+      "evidence": [
+        "osm-versions-2025"
+      ]
+    }
+  },
+  {
     "id": "osm-way-144315524",
     "address": "улица Пушковых, 5",
     "stage": "complete",
@@ -1653,6 +1685,40 @@
         "sportivnaya-osm-history-2026"
       ],
       "note": ""
+    }
+  },
+  {
+    "id": "reference-autobase-shed-0",
+    "address": "Октябрьский проспект · автобаза (до 2006)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ]
+    }
+  },
+  {
+    "id": "reference-autobase-shed-1",
+    "address": "Октябрьский проспект · автобаза (до 2006)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Autobase yard with long flat-roofed garage sheds and a concrete panel fence: PastVu 1078313 (1988–89) and the 2000 caption that Kvant was built on the autobase site in 2006–07. Layout is an approximation; 1985 is not asserted.",
+      "confidence": "unknown",
+      "evidence": [
+        "pastvu-market-1984-2000"
+      ]
     }
   },
   {

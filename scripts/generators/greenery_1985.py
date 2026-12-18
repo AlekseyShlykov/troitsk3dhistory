@@ -4,14 +4,16 @@ import math
 import random
 
 from network_backfill import _Grid, _inside, _poly_dist, _seg_dist
-from walks_1985 import active, buildings, join_paths, write_audit
+from walks_1985 import active as _active, buildings, join_paths, network, write_audit
 
 
 class Clearances:
-    def __init__(self, data, roads):
+    def __init__(self, data, roads, year=1985):
         env = data['environment']
+        def active(items):
+            return _active(items, year)
         self.areas = data['meta']['playableAreas']
-        self.sites = _Grid([(3.8, fp) for _, fp in buildings(data)] + [
+        self.sites = _Grid([(3.8, fp) for _, fp in buildings(data, year)] + [
             (8 if s.get('track') else 1.8, s['points'])
             for k in ('spaces','parkingAreas','courts','sports','landmarks')
             for s in active(env[k]) if s.get('points')])
@@ -44,13 +46,14 @@ class Clearances:
                 and all(_poly_dist(p,fp) >= margin for margin,fp in self.sites.near(p,8)))
 
 
-def plant(data, roads, plan):
+def plant(data, roads, plan, year=1985, prefix='g85-'):
     env = data['environment']
-    limits = Clearances(data, roads)
+    limits = Clearances(data, roads, year)
     for zone in plan['zones']:
-        name = 'g85-'+zone['id']
-        dated = {'from':1985, 'to':1985, 'confidence':'inferred',
-                 'evidence':zone['refs'], 'note':'Примерное размещение по группе, без привязки отдельных стволов.'}
+        name = prefix+zone['id']
+        dated = {'from':zone.get('from',year), 'to':zone.get('to',year), 'confidence':'inferred',
+                 'evidence':zone['refs'], 'note':zone.get('plantNote',
+                 'Примерное размещение по группе, без привязки отдельных стволов.')}
 
         def tree(key, point, species, size, rng):
             p = [round(v,2) for v in point]
@@ -83,7 +86,7 @@ def plant(data, roads, plan):
                 tree(f'{key}-{j}',p,species,height,rng)
         # Sample the entire row, splitting it at walks, doors and existing trunks.
         # The longest distance from a sample to any point of the line is 25 cm.
-        for i,(x,z,x1,z1,height,dense) in enumerate(zone.get('shrubs',[])):
+        for i,(x,z,x1,z1,height,dense,*kind) in enumerate(zone.get('shrubs',[])):
             n = max(1,math.ceil(math.hypot(x1-x,z1-z)*2))
             run = []
             for j in range(n+2):
@@ -93,7 +96,7 @@ def plant(data, roads, plan):
                 else:
                     if len(run)>=9:
                         env['hedges'].append(dict(id=f'{name}-s{i}-{j}',points=[run[0],run[-1]],
-                            kind='shrubs',height=height,width=1.35,dense=bool(dense),**dated))
+                            kind=kind[0] if kind else 'shrubs',height=height,width=1.35,dense=bool(dense),**dated))
                     run = []
 
 
@@ -102,4 +105,21 @@ def apply_1985(data, root):
     review = json.loads((root/'data/overrides/walks-1985.json').read_text())
     roads = join_paths(data, review)
     write_audit(data, roads, review, root)
-    plant(data, roads, json.loads((root/'data/overrides/greenery-1985.json').read_text()))
+    plan = json.loads((root/'data/overrides/greenery-1985.json').read_text())
+    # Октябрьский проспект review 2026-12-18 (same planting rules).
+    plan['zones'] += json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())['greenery1985']
+    plant(data, roads, plan)
+
+
+def apply_2005(data, root):
+    """Owner request 2026-12-18: 2005 trees and shrubs missing from the
+    streets in play, from dated photographs, plans and imagery."""
+    evidence = root/'data/processed/evidence/greenery-2005-2026-12-18.json'
+    path = root/'data/overrides/greenery-2005.json'
+    plan = json.loads(path.read_text()) if path.exists() else {'mix': {}, 'zones': []}
+    if evidence.exists():
+        data['evidence'].extend(json.loads(evidence.read_text()))
+    hedge = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())['hedge2005']
+    plan['zones'].append(dict(id=hedge['id'], refs=hedge['refs'], note=hedge['note'],
+                              shrubs=[row+['hedge'] for row in hedge['shrubs']]))
+    plant(data, network(data, 2005), plan, 2005, 'g05-')

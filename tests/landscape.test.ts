@@ -57,7 +57,7 @@ describe('positive period-specific landscape evidence',()=>{
     for(const tree of data.environment!.trees) {
       if(tree.id.startsWith('g85-')){
         expect([tree.from,tree.to,tree.confidence]).toEqual([1985,1985,'inferred']);
-        expect(tree.evidence?.some(id=>id.startsWith('g85-')||id==='landsat-1985')).toBe(true);
+        expect(tree.evidence?.some(id=>id.startsWith('g85-')||id.startsWith('okt-pastvu-')||id==='landsat-1985')).toBe(true);
       }else if(tree.id.startsWith('c17-')){
         expect(tree.from).toBe(tree.to);
         expect(tree.evidence?.some(id=>id.startsWith('c17-'))).toBe(true);
@@ -114,7 +114,8 @@ describe('positive period-specific landscape evidence',()=>{
     const kindergarten=snapshot(data,1985).filter(b=>/^reference-kg\d-/.test(b.id));
     expect(kindergarten.length).toBe(27);
     for(const b of kindergarten)expect(b.presencePeriods!.find(p=>p.year===1985)!.evidence.some(id=>/^pastvu-kg\d-/.test(id)),b.id).toBe(true);
-    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')&&!/^reference-kg\d-/.test(b.id)).map(b=>b.id).sort()).toEqual(['reference-boiler-pump-house','reference-boiler-stacks',...Array.from({length:6},(_,i)=>'reference-metal-'+i),'reference-school1-garages','reference-school1-shed','reference-tp-502']);
+    expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')&&!/^reference-kg\d-/.test(b.id)).map(b=>b.id).sort()).toEqual(['reference-autobase-shed-0','reference-autobase-shed-1', // PastVu 721133 (Nov 1984)
+      'reference-boiler-pump-house','reference-boiler-stacks',...Array.from({length:6},(_,i)=>'reference-metal-'+i),'reference-school1-garages','reference-school1-shed','reference-tp-502']);
     // 2005: pavilion seen in a 2010 panorama, ventilation structure by the owner's low-rise rule.
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;

@@ -10,7 +10,7 @@ export interface Lamp {id:string;position:Point;yaw:number;style:LampStyle;basis
 export const lampStyle=(style:string,year:Year):LampStyle=>{
   if(style==='avenue')return year===2025?'paired':year===2005?'reverse':'oval';
   if(style==='road')return year===2025?'slim':'oval';
-  if(style==='twin'||style==='globe'||style==='paired'||style==='lantern'||style==='oval')return style;
+  if(style==='twin'||style==='globe'||style==='paired'||style==='lantern'||style==='oval'||style==='reverse')return style;
   throw new Error('Unknown light style '+style);
 };
 

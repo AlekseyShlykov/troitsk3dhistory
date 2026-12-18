@@ -8,20 +8,20 @@ from chronology import stage_at, state_at
 from network_backfill import PEDESTRIAN_KINDS, _Grid, _inside, _period, _poly_dist, _seg_dist
 
 
-def active(items):
-    return [s for s in items if s.get('from', 1985) <= 1985 <= s.get('to', 2025)]
+def active(items, year=1985):
+    return [s for s in items if s.get('from', 1985) <= year <= s.get('to', 2025)]
 
 
-def buildings(data):
+def buildings(data, year=1985):
     for b in data['buildings']:
-        if stage_at(b, 1985) != 'absent':
-            yield b['id'], (state_at(b, 1985) or {}).get('geometry', b['footprint'])
+        if stage_at(b, year) != 'absent':
+            yield b['id'], (state_at(b, year) or {}).get('geometry', b['footprint'])
 
 
-def network(data):
+def network(data, year=1985):
     env = data['environment']
-    return {r['id']: {**r, **_period(r, 1985)} for r in data['roads'] + env['paths']
-            if r['id'] not in env['removed_ids'] and _period(r, 1985)}
+    return {r['id']: {**r, **_period(r, year)} for r in data['roads'] + env['paths']
+            if r['id'] not in env['removed_ids'] and _period(r, year)}
 
 
 def join_paths(data, review):

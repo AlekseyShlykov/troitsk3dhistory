@@ -21,9 +21,10 @@ from path_connectors import apply_path_connectors
 from era_edits import apply_era_edits
 from sun_courts import apply_sun_courts
 from central_courts import apply_central_courts, apply_central_presence
-from greenery_1985 import apply_1985
+from greenery_1985 import apply_1985, apply_2005
 from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
+from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
 
@@ -358,6 +359,7 @@ def main():
     apply_era_edits(data, [e for e in district.get('eraEdits',[]) if e['collection']=='buildings'])
     if scope:apply_district_buildings(data, ROOT)
     if scope:central = apply_central_presence(data, ROOT)
+    if scope:apply_oktyabrsky_buildings(data, ROOT)
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
     reviewed_surfaces=ROOT/'data/overrides/era-surface-review.json'
@@ -377,6 +379,7 @@ def main():
     # Owner-stated 2005 network: applied last, after every dated/historical patch.
     apply_era_2005_paths(data, ROOT)
     apply_path_alignment(data, ROOT)
+    if scope:apply_oktyabrsky_avenue(data, ROOT)
     apply_extension_kerbs(data, ROOT)
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
@@ -443,7 +446,8 @@ def main():
     if scope:apply_district_routes(data, ROOT)
     grading = apply_sun_courts(data, ROOT) if scope else {}
     if scope:apply_central_courts(data, central, grading, CONFIG["terrainProcessing"])
-    if scope:apply_1985(data, ROOT)
+    if scope:apply_oktyabrsky_environment(data, ROOT)
+    if scope:apply_1985(data, ROOT);apply_2005(data, ROOT)
     audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():
