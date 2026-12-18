@@ -359,7 +359,9 @@ def apply_district_routes(data, root):
             p['confidence'] = 'inferred'
             p['note'] = ('Развилка без кольца. Более ранняя форма выезда условна.' if y==1985 else
                          'Левый поворот на Центральную и отдельный выезд к шоссе. Перенос схемы 2008–2009 на 2005 год.')
-            p['width'] = 9 if r is sun or r is central else 7
+            # One two-lane width for every carriageway meeting at the fork,
+            # matching the 6.5 m estimate of Солнечная and Центральная.
+            p['width'] = junction['historicWidth']
             if r is exit_lane:
                 p['points'] = curve+outbound[1:]
                 p['width'] = 5.2
@@ -370,6 +372,15 @@ def apply_district_routes(data, root):
                     p['width'] = 5.6
             else:
                 p['points'] = [r['points'][0]]+([curve[0]] if r is west else [])+[center]
+    # The streets leaving the fork keep that width before the 2017
+    # rebuild instead of the modern 9/13 m carried back from OSM.
+    for i in junction['historicWidthStreets']:
+        for p in way(i)['periods']:
+            if p['year']==2025:
+                continue
+            p['width'] = junction['historicWidth']
+            p['confidence'] = 'inferred'
+            p['note'] = junction['historicWidthNote']
     # Only the modern circle has one-way splitters. Do not copy their
     # double centrelines or furnish a traffic island with street benches.
     for i in junction['modernOnly']+junction['arms'][:2]+[junction['east']]:

@@ -112,7 +112,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:17408,2005:13837,2025:11131}); // Посадки 1985 года после проверки габаритов и прореживания леса.
+  expect(counts).toEqual({1985:17412,2005:13837,2025:11131}); // Посадки 1985 года после проверки габаритов и прореживания леса.
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{
