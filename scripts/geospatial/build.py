@@ -21,10 +21,10 @@ from path_connectors import apply_path_connectors
 from era_edits import apply_era_edits
 from sun_courts import apply_sun_courts
 from central_courts import apply_central_courts, apply_central_presence
-from greenery_1985 import apply_1985, apply_2005
+from greenery_1985 import apply_1985, apply_2005, apply_2025
 from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
-from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_environment
+from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_network2005, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
 
@@ -125,7 +125,7 @@ def main():
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
     expansion=CONFIG.get('expansion')
     scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
-    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json']:
+    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json']:
         extension=ROOT/'data/raw/osm'/name
         if expansion and extension.exists():
             extra=json.loads(extension.read_text())['elements']
@@ -133,7 +133,7 @@ def main():
                 # Southern extract supplies fences/paths; new buildings in this
                 # request are limited to the north frontage, not the institute.
                 extra=[e for e in extra if 'building' not in e.get('tags',{}) or not e.get('geometry') or sum(p['lat'] for p in e['geometry'])/len(e['geometry'])>=55.4715]
-            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json'):
+            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json'):
                 # The bbox extract also catches the large eastern forest and the
                 # industrial zone; keep landuse/natural areas whose centre lies in scope.
                 def inside(q,poly):
@@ -382,6 +382,7 @@ def main():
     if scope:apply_oktyabrsky_avenue(data, ROOT)
     apply_extension_kerbs(data, ROOT)
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
+    if scope:apply_oktyabrsky_network2005(data, ROOT)
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)
@@ -447,7 +448,7 @@ def main():
     grading = apply_sun_courts(data, ROOT) if scope else {}
     if scope:apply_central_courts(data, central, grading, CONFIG["terrainProcessing"])
     if scope:apply_oktyabrsky_environment(data, ROOT)
-    if scope:apply_1985(data, ROOT);apply_2005(data, ROOT)
+    if scope:apply_1985(data, ROOT);apply_2005(data, ROOT);apply_2025(data, ROOT)
     audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():

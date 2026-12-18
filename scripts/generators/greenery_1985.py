@@ -26,6 +26,10 @@ class Clearances:
                             for s in active(env[k]) if s.get('position')] +
                            [(5.5,[p['position']]) for b in data['buildings']
                             for p in (b.get('entrances') or {}).get('value',[]) if p.get('position')])
+        # 2005/2025 woodland is already filled procedurally; the 1985 plan
+        # predates this check and keeps its reviewed counts.
+        self.woods = [] if year == 1985 else [l for l in data['land'] if l['kind'] in ('wood', 'forest')
+                                              and any(p['year'] == year for p in l.get('periods') or [])]
         self.cells = {}
         for tree in active(env['trees']):
             self.occupy(tree['position'])
@@ -35,6 +39,8 @@ class Clearances:
 
     def clear(self, p, shrub=False):
         if not any(_inside(p, ring) for ring in self.areas):
+            return False
+        if not shrub and any(_inside(p, l['points']) and not any(_inside(p, h) for h in l.get('holes') or []) for l in self.woods):
             return False
         for i in range(-1,2):
             for j in range(-1,2):
@@ -119,7 +125,21 @@ def apply_2005(data, root):
     plan = json.loads(path.read_text()) if path.exists() else {'mix': {}, 'zones': []}
     if evidence.exists():
         data['evidence'].extend(json.loads(evidence.read_text()))
+    # Woodland edges seen on the 2005/2011 imagery but absent from the 2005 land layer.
+    for wood in plan.get('woodland', []):
+        data['land'].append(dict(id=wood['id'], kind=wood['kind'], points=wood['points'],
+                                 periods=[dict(year=2005, confidence='inferred', evidence=wood['refs'], note=wood['note'])]))
     hedge = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())['hedge2005']
+    spec = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())
     plan['zones'].append(dict(id=hedge['id'], refs=hedge['refs'], note=hedge['note'],
                               shrubs=[row+['hedge'] for row in hedge['shrubs']]))
+    plan['zones'] += spec['greenery2005']
+    plan['mix'] = plan.get('mix') or json.loads((root/'data/overrides/greenery-1985.json').read_text())['mix']
     plant(data, network(data, 2005), plan, 2005, 'g05-')
+
+
+def apply_2025(data, root):
+    """Октябрьский NE stretch 2026-12-18: modern hedges and tree rows."""
+    spec = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())
+    plan = dict(mix=json.loads((root/'data/overrides/greenery-1985.json').read_text())['mix'], zones=spec['greenery2025'])
+    plant(data, network(data, 2025), plan, 2025, 'g25-')

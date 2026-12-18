@@ -6,6 +6,7 @@ import paths from '../data/overrides/walks-1985.json';
 import survey from '../reports/walks-1985.json';
 import audit from '../reports/path-continuity-audit.json';
 import corrections from '../data/overrides/path-continuity-2026-12-11.json';
+import oktyabrsky from '../data/overrides/oktyabrsky-2026-12-18.json';
 import {fencesAt,roadsAt} from '../src/timeline/environment';
 import {snapshot} from '../src/timeline/snapshot';
 import {fenceColliders} from '../src/environment/fences';
@@ -20,7 +21,9 @@ describe('owner-requested1985/2005 path continuity',()=>{
   const later=[
    'observed-entry-44104622-1','observed-entry-44104622-2','observed-entry-44104623-1','observed-entry-44104623-2',
    'osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','osm-way-691704719','osm-way-691704721',
-   'pool17-gate-walk','s11a-entry-walk','school3-stadium-alley',...Object.keys(paths.withhold)
+   'pool17-gate-walk','s11a-entry-walk','school3-stadium-alley',...Object.keys(paths.withhold),
+   // Courtyards of Октябрьский 19–31 (1996–2003) and the ТРИНИТИ/АТС grounds: forest or unproven in 1985 (2026-12-18).
+   ...middle.filter(r=>walking.has(r.kind)&&oktyabrsky.network2005.ways.includes(r.id)).map(r=>r.id)
   ];
   expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual(later.sort());
   expect(audit.added1985).toHaveLength(104);
@@ -30,8 +33,8 @@ describe('owner-requested1985/2005 path continuity',()=>{
   expect(survey.walkingOnlyComponents).toEqual([]);
   expect(survey.endpoints['kg1-g3-walk']).toEqual(['route:osm-way-27945833','route:kg1-loop']);
   expect(survey.endpoints['osm-way-691939293']).toEqual(['route:osm-way-144338116','route:osm-way-144338109']);
-  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(372);
-  expect(roadsAt(data,2025)).toHaveLength(657);
+  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(383); // +11 Октябрьский NE courtyard walks (2026-12-18)
+  expect(roadsAt(data,2025)).toHaveLength(746); // +89 Октябрьский NE routes (2026-12-18)
  });
  it('checks the full 1985 walk network against fences, buildings and open passages',()=>{
   const fences=new CollisionWorld(),houses=new CollisionWorld();
@@ -66,7 +69,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
    expect(r.width).toBe(middle.get(r.id)!.width);expect(p.confidence).toBe('inferred');
   }
   expect(roadsAt(data,1985).some(r=>r.kind==='cycleway')).toBe(false);expect(roadsAt(data,2005).some(r=>r.kind==='cycleway')).toBe(false);
-  expect(roadsAt(data,2025).filter(r=>r.kind==='cycleway')).toHaveLength(6);
+  expect(roadsAt(data,2025).filter(r=>r.kind==='cycleway')).toHaveLength(7); // + Октябрьский NE (2026-12-18)
  });
  it('places both corrected lines through the same actual ground openings as runtime collision in all eras',()=>{
   for(const c of corrections.routeCorrections){const b=data.buildings.find(b=>b.id===c.referenceBuilding)!,collision=new CollisionWorld();

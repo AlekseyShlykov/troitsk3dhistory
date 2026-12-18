@@ -15,7 +15,10 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from client import Collector, ROOT, USER_AGENT
-import rasterio
+try:
+    import rasterio
+except ImportError:  # Pillow reads the same single-band float32 GeoTIFF tile.
+    rasterio=None
 
 URL='https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/N50E030-N60E040_FABDEM_V1-2.zip'
 
@@ -67,6 +70,9 @@ def main():
         x0,z0,x1,z1=crop;step=original['step']
         original={**original,'x0':x0,'z0':z0,'columns':round((x1-x0)/step)+1,'rows':round((z1-z0)/step)+1}
     origin=original['origin'];r=6378137*math.pi/180
+    if rasterio is None:
+        _without_rasterio(tile,original,origin,r)
+        return
     with rasterio.open(tile) as ds:
         # Bound the window by the configured crop; the former fixed window
         # stopped before the Kaluzhskoe extension. Keep two source pixels for
@@ -91,6 +97,40 @@ def main():
             'note':'Forest/building height biases removed by provider; ~30 m original data, not a cadastral ground survey. Crop/resampling by Solnechnaya project. CC BY-NC-SA 4.0; see dataset source and asset register.'}
         (ROOT/'data/processed/geography/elevation-fabdem.json').write_text(json.dumps(result,separators=(',',':')))
         print({k:v for k,v in result.items() if k not in ['heights','note']},flush=True)
+
+
+def _write(tile,original,origin,sample,x0,z0,x1,z1):
+    heights=[round(sample(original['x0']+i*original['step'],original['z0']+j*original['step']),3) for j in range(original['rows']) for i in range(original['columns'])]
+    result={**original,'source':'terrain-fabdem','url':URL,'sha256':hashlib.sha256(tile.read_bytes()).hexdigest(),
+        'name':'FABDEM','license':'CC-BY-NC-SA-4.0','verticalDatum':'EGM2008 orthometric metres',
+        'acquisition':'Copernicus GLO-30 (2011–2015), published FABDEM V1-2 January 2023; static terrain across all periods',
+        'reference':round(sample(0,0),3),'heights':heights,'min':min(heights),'max':max(heights),
+        'cropBoundsMetres':[x0,z0,x1,z1],
+        'note':'Forest/building height biases removed by provider; ~30 m original data, not a cadastral ground survey. Crop/resampling by Solnechnaya project. CC BY-NC-SA 4.0; see dataset source and asset register.'}
+    (ROOT/'data/processed/geography/elevation-fabdem.json').write_text(json.dumps(result,separators=(',',':')))
+    print({k:v for k,v in result.items() if k not in ['heights','note']},flush=True)
+
+
+def _without_rasterio(tile,original,origin,r):
+    """Same bilinear pixel-centre sampling as the rasterio path, using the
+    tile's GeoTIFF tie point and pixel scale tags (north-up 1-degree tile)."""
+    from PIL import Image
+    import numpy
+    with Image.open(tile) as im:
+        tie=im.tag_v2[33922];scale=im.tag_v2[33550];keys=im.tag_v2.get(34735,());a=numpy.array(im)
+    lon_origin,lat_origin=tie[3],tie[4];sx,sy=scale[0],scale[1]
+    # GTRasterTypeGeoKey (1025) = 2 means PixelIsPoint: the tie point is a
+    # pixel centre, which rasterio handles by shifting the transform half a pixel.
+    entries={keys[k]:keys[k+3] for k in range(4,len(keys),4)}
+    shift=0 if entries.get(1025)==2 else .5
+    x0,z0=original['x0'],original['z0'];x1=x0+(original['columns']-1)*original['step'];z1=z0+(original['rows']-1)*original['step']
+    def sample(x,z):
+        lon=origin['lon']+x/(r*math.cos(math.radians(origin['lat'])));lat=origin['lat']+z/r
+        u=(lon-lon_origin)/sx-shift;v=(lat_origin-lat)/sy-shift;i,j=math.floor(u),math.floor(v);u-=i;v-=j
+        values=[float(a[j,i]),float(a[j,i+1]),float(a[j+1,i]),float(a[j+1,i+1])]
+        if any(not math.isfinite(h) or h<-1000 for h in values):raise RuntimeError('FABDEM nodata')
+        return (values[0]*(1-u)+values[1]*u)*(1-v)+(values[2]*(1-u)+values[3]*u)*v
+    _write(tile,original,origin,sample,x0,z0,x1,z1)
 
 
 if __name__=='__main__':main()

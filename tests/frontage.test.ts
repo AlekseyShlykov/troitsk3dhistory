@@ -23,7 +23,7 @@ describe('modern frontage and fences',()=>{
  it('limits new campus fences, sports and researched frontage to modern evidence',()=>{
   // Earlier fences other than PO-2 (owner statement 2026-12-09) come only from the dated
   // school/market reviews of 2026-12-15, each carrying its photo evidence.
-  const reviewed=['okt-pastvu-1984','okt-pastvu-1985-86',
+  const reviewed=['okt-pastvu-1984','okt-pastvu-1985-86','okt-ne-1984','okt-ne-2000', // Октябрьский review 2026-12-18
    'pastvu-school1-1965-2000','pastvu-school3-1977-1999','school5-panoramas-2010-2025','pastvu-market-1984-2000','market-panoramas-2010-2025',
    // 2026-12-16 civic review: 1984 satellite site hoarding, 1980s photographs and 2010–2012 panoramas.
    'usgs-1984-troitsk-etomesto','pastvu-sirenevy8-1980-2000','sirenevy8-panoramas-2012-2025','kidclinic5-panoramas-2010-2025',

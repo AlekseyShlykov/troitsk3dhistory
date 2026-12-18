@@ -21,8 +21,8 @@ describe('positive historical building presence',()=>{
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
   // Six temporary garages, plus the 1985 hospital frame or the 2005 post and sculpture.
   // Two contemporary sites stand in for the photographed Продукты and Ромашка stores.
-  expect(snapshot(data,1985)).toHaveLength(124);expect(snapshot(data,2005)).toHaveLength(284);
-  expect(snapshot(data,2025)).toHaveLength(316); // 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
+  expect(snapshot(data,1985)).toHaveLength(131);expect(snapshot(data,2005)).toHaveLength(301);
+  expect(snapshot(data,2025)).toHaveLength(341); // +25 Октябрьский NE (2026-12-18). 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
   // 2026-12-16 kindergartens and pool: Сиреневый 4/9 and Юбилейная 1 verandas, annexes, links, halls; pool, 11А/11Б kiosk and huts.
   // // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005;
   // 2026-12-16: polyclinic, administration, Сиреневый 8, children's clinic (site 1985), boiler halls/stacks; clinic yard huts, arch, plant sheds 2025.

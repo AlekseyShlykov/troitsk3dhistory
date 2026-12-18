@@ -7,6 +7,7 @@ are inferred; nothing here is a survey.
 """
 import copy
 import json
+import math
 
 
 def _spec(root):
@@ -25,11 +26,18 @@ def apply_oktyabrsky_buildings(data, root):
     for id, patch in spec['buildings'].items():
         b = by_id[id]
         note = patch.get('note') or patch['presence1985']['note']
-        evidence = patch.get('presence1985', {}).get('evidence') or ['okt-pastvu-2000']
-        if 'presence1985' in patch:
-            b['presencePeriods'] = [p for p in b.get('presencePeriods', []) if p['year'] != 1985] + [copy.deepcopy(patch['presence1985'])]
-            if 'observedPeriods' in b and 1985 not in b['observedPeriods']:
-                b['observedPeriods'] = sorted(b['observedPeriods'] + [1985])
+        evidence = (patch.get('presence1985') or patch.get('presence2005') or {}).get('evidence') or ['okt-pastvu-2000']
+        for year in (1985, 2005):
+            if 'presence%d' % year in patch:
+                b['presencePeriods'] = [p for p in b.get('presencePeriods', []) if p['year'] != year] + [copy.deepcopy(patch['presence%d' % year])]
+                if 'observedPeriods' in b and year not in b['observedPeriods']:
+                    b['observedPeriods'] = sorted(b['observedPeriods'] + [year])
+        if patch.get('construction2005'):
+            ev = ['okt-ne-2005-aerial']
+            b['states'] = [s for s in b['states'] if s['from'] != 2005] + [dict({'from': 2005, 'to': 2005}, stage='construction', confidence='inferred', evidence=ev,
+                note='Коробка под крышей на аэрофото 2005-10-09; сдан в 2006 году. Стадия выведена.')]
+            b['constructionFrame'] = _attr({'from': 2005, 'to': 2005, 'slabThickness': 0.22, 'columnWidth': 0.42, 'baySpacing': 3.6}, ev,
+                'Стройка показана каркасом во всю высоту; кирпичные стены и леса не моделируются.')
         if 'floors' in patch:
             b['floors'] = _attr(patch['floors'], evidence, note)
             b['height'] = _attr(patch['height'], evidence, note+' Высота оценена.')
@@ -64,6 +72,22 @@ def apply_oktyabrsky_buildings(data, root):
             b['towerDetail']['note'] += ' ' + note
         if 'pitchedRoof' in patch:
             b['pitchedRoof'] = _attr(patch['pitchedRoof'], ['okt-pastvu-2000'], note)
+    wood = spec['wood1985']
+    data['land'].append(dict(id='okt-ne-wood-1985', kind='wood', points=wood['points'],
+                             periods=[dict(year=1985, confidence='inferred', evidence=['okt-ne-1984'], note=wood['note'])]))
+    garages = spec['ravineGarages']
+    template = by_id['reference-autobase-shed-0']
+    for i, footprint in enumerate(garages['rows']):
+        b = copy.deepcopy(template)
+        ev = ['okt-ne-1984', 'okt-ne-2005-aerial']
+        b.update(id='reference-okt-ravine-garages-%d' % i, address='ГСК «на овраге» · металлические гаражи', footprint=footprint,
+                 floors=_attr(1, ev, garages['note']), height=_attr(2.5, ev, garages['note']),
+                 facade=_attr('utility', ev, garages['note']), observedPeriods=[1985, 2005],
+                 presencePeriods=[dict(year=1985, confidence='verified', evidence=['okt-ne-1984'], note=garages['note']),
+                                  dict(year=2005, confidence='inferred', evidence=['okt-ne-2005-aerial'], note=garages['note'])],
+                 lowRise=_attr({'kind': 'garage', 'wallColor': '#85888a', 'roofColor': '#6e6860', 'roofHeight': 0.5, 'roofForm': 'gable'}, ev, garages['note']),
+                 presence=_attr('Видны на аэрофото 1984 и 2005 годов и на снимке февраля 1985 года; к 2025 году снесены.', ev, garages['note']))
+        data['buildings'].append(b)
 
 
 def apply_oktyabrsky_avenue(data, root):
@@ -79,6 +103,30 @@ def apply_oktyabrsky_avenue(data, root):
                 road['periods'].append(period)
             period.update(width=avenue['width'], confidence='inferred', note=avenue['note'][str(year)],
                           evidence=list(dict.fromkeys(period.get('evidence', []) + avenue['evidence'][str(year)])))
+    spec = _spec(root)
+    side = spec['sadovaya']
+    road = routes[side['way']]
+    for year in (1985, 2005):
+        road['periods'] = [p for p in road['periods'] if p['year'] != year] + [dict(year=year, width=side['width'], confidence='inferred',
+                                                                                     evidence=side['evidence'][str(year)], note=side['note'])]
+    exit = spec['northExit']
+    road = routes[exit['way']]
+    for year in (1985, 2005):
+        road['periods'] = [p for p in road['periods'] if p['year'] != year] + [dict(year=year, width=exit['width'], confidence='inferred',
+                                                                                     evidence=exit['evidence'][str(year)], note=exit['note'])]
+
+
+def apply_oktyabrsky_network2005(data, root):
+    """After apply_era_1985_paths: these courtyards were forest or field in 1985,
+    so the owner's 1985 = 2005 walking rule must not copy them back."""
+    spec = _spec(root)
+    paths = {r['id']: r for r in data['roads'] + data['environment']['paths']}
+    plaza = spec['plaza2005']
+    net = spec['network2005']
+    for id, evidence, note in [(plaza['way'], plaza['evidence'], plaza['note'])] + [(id, net['evidence'], net['note']) for id in net['ways']]:
+        r = paths[id]
+        assert r['kind'] != 'cycleway', id
+        r['periods'] = [p for p in r['periods'] if p['year'] != 2005] + [dict(year=2005, confidence='inferred', evidence=evidence, note=note)]
 
 
 def apply_oktyabrsky_environment(data, root):
@@ -93,3 +141,21 @@ def apply_oktyabrsky_environment(data, root):
                     confidence='inferred', evidence=['okt-pastvu-2000'],
                     note=row['note']+' Положение перенесено с современной остановки.')
         env['busStops'].append(stop)
+    roads = {r['id']: r for r in data['roads']}
+    for row in spec['stopsNe']:
+        pts = roads[row['road']]['points']
+        best = min(((math.dist(row['near'], a) + math.dist(row['near'], b), a, b) for a, b in zip(pts, pts[1:])))
+        _, a, b = best
+        L = math.dist(a, b); ux, uz = (b[0]-a[0])/L, (b[1]-a[1])/L
+        t = max(0, min(L, (row['near'][0]-a[0])*ux + (row['near'][1]-a[1])*uz))
+        axis = (a[0]+ux*t, a[1]+uz*t)
+        normals = [(-uz, ux), (uz, -ux)]
+        want = {'west': (-1, 0), 'east': (1, 0), 'north': (0, 1), 'south': (0, -1)}[row['side']]
+        nx, nz = max(normals, key=lambda n: n[0]*want[0]+n[1]*want[1])
+        for year, shelter in ((2005, 'metal'), (2025, 'glass')):
+            pos = [round(axis[0]+nx*8.2, 2), round(axis[1]+nz*8.2, 2)]
+            env['busStops'].append(dict(id='%s-%d' % (row['id'], year), name=row['name'], position=pos,
+                platformPoint=[round(axis[0]+nx*5.6, 2), round(axis[1]+nz*5.6, 2)], yaw=round(math.atan2(-nx, -nz), 4),
+                width=4.6, depth=1.7, height=2.5, platformWidth=7, platformDepth=3.6, platformOffset=0.6, shelter=shelter,
+                **{'from': year, 'to': year}, confidence='inferred', evidence=['okt-ne-2025'] if year == 2025 else ['okt-ne-2000', 'okt-ne-2005-aerial'],
+                note=spec['stopsNeNote']))

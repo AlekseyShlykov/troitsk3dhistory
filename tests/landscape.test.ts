@@ -57,7 +57,12 @@ describe('positive period-specific landscape evidence',()=>{
     for(const tree of data.environment!.trees) {
       if(tree.id.startsWith('g85-')){
         expect([tree.from,tree.to,tree.confidence]).toEqual([1985,1985,'inferred']);
-        expect(tree.evidence?.some(id=>id.startsWith('g85-')||id.startsWith('okt-pastvu-')||id==='landsat-1985')).toBe(true);
+        expect(tree.evidence?.some(id=>id.startsWith('g85-')||id.startsWith('okt-pastvu-')||id.startsWith('okt-ne-')||id==='landsat-1985')).toBe(true);
+      }else if(tree.id.startsWith('g05-')||tree.id.startsWith('g25-')){
+        // 2005 greenery pass and the Октябрьский NE review (2026-12-18): one era per planted tree.
+        const year=tree.id.startsWith('g05-')?2005:2025;
+        expect([tree.from,tree.to,tree.confidence]).toEqual([year,year,'inferred']);
+        expect(tree.evidence?.some(id=>id.startsWith('g05-')||id.startsWith('okt-ne-')),tree.id).toBe(true);
       }else if(tree.id.startsWith('c17-')){
         expect(tree.from).toBe(tree.to);
         expect(tree.evidence?.some(id=>id.startsWith('c17-'))).toBe(true);
@@ -115,7 +120,9 @@ describe('positive period-specific landscape evidence',()=>{
     expect(kindergarten.length).toBe(27);
     for(const b of kindergarten)expect(b.presencePeriods!.find(p=>p.year===1985)!.evidence.some(id=>/^pastvu-kg\d-/.test(id)),b.id).toBe(true);
     expect(snapshot(data,1985).filter(b=>b.id.startsWith('reference-')&&!/^reference-kg\d-/.test(b.id)).map(b=>b.id).sort()).toEqual(['reference-autobase-shed-0','reference-autobase-shed-1', // PastVu 721133 (Nov 1984)
-      'reference-boiler-pump-house','reference-boiler-stacks',...Array.from({length:6},(_,i)=>'reference-metal-'+i),'reference-school1-garages','reference-school1-shed','reference-tp-502']);
+      'reference-boiler-pump-house','reference-boiler-stacks',...Array.from({length:6},(_,i)=>'reference-metal-'+i),
+      'reference-okt-ravine-garages-0','reference-okt-ravine-garages-1', // ГСК на овраге, aerial 1984 and PastVu 1981–88
+      'reference-school1-garages','reference-school1-shed','reference-tp-502']);
     // 2005: pavilion seen in a 2010 panorama, ventilation structure by the owner's low-rise rule.
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;
@@ -126,7 +133,7 @@ describe('positive period-specific landscape evidence',()=>{
     const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
     expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
     expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
-    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15'].includes(id))))).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id))))).toBe(true);
   });
   it('keeps the years different and preserves unknown historical footpath coverage',()=>{
     expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);

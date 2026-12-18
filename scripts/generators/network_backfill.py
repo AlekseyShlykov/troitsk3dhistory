@@ -106,11 +106,12 @@ def _ground_solids(building,year):
 
 
 def apply_extension_kerbs(data, root):
-    ext = set()
-    for name in ('pushkovykh-2025.json', 'kaluzhskoe-2025.json'):
+    ext = {}
+    for name, source in (('pushkovykh-2025.json', 'pushkovykh-panorama-audit-2026'), ('kaluzhskoe-2025.json', 'pushkovykh-panorama-audit-2026'),
+                         ('oktyabrsky-ne-2025.json', 'okt-ne-2025')):
         f = root/'data/raw/osm'/name
         if f.exists():
-            ext |= {'osm-way-%d' % e['id'] for e in json.loads(f.read_text())['elements'] if e['type'] == 'way'}
+            ext.update({'osm-way-%d' % e['id']: source for e in json.loads(f.read_text())['elements'] if e['type'] == 'way'})
     count = 0
     for r in data['roads']+data['environment']['paths']:
         if r['id'].split('-scope-')[0] not in ext or r['kind'] in ('path', 'steps', 'cycleway', 'track', 'bridleway'):
@@ -122,7 +123,7 @@ def apply_extension_kerbs(data, root):
             continue
         pedestrian = r['kind'] in ('footway', 'pedestrian')
         modern['crossSection'] = copy.deepcopy(DEFAULT_PEDESTRIAN if pedestrian else DEFAULT_ROAD)
-        modern['evidence'] = list(dict.fromkeys(modern['evidence']+['pushkovykh-panorama-audit-2026']))
+        modern['evidence'] = list(dict.fromkeys(modern['evidence']+[ext[r['id'].split('-scope-')[0]]]))
         modern['note'] = (modern.get('note', '')+' Kerbed/raised-verge profile as on the rest of the map; 2025 panoramas show kerbs on the paved streets of the extension. Dimensions are the shared convention, not a survey.').strip()
         count += 1
     return count

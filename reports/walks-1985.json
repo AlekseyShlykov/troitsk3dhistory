@@ -1,10 +1,11 @@
 {
   "year": 1985,
   "summary": {
-    "route": 595,
-    "boundary": 19,
+    "route": 596,
+    "boundary": 17,
     "site": 100,
     "loop": 3,
+    "forest-edge": 1,
     "stair": 1
   },
   "walkingOnlyComponents": [],
@@ -1003,11 +1004,11 @@
     ],
     "osm-way-521736539": [
       "route:osm-way-968854949",
-      "boundary"
+      "forest-edge:okt-ne-1984"
     ],
     "osm-way-521736546": [
       "route:osm-way-968854949",
-      "boundary"
+      "route:osm-way-521736539"
     ],
     "osm-way-521743957": [
       "site:osm-way-44104635",

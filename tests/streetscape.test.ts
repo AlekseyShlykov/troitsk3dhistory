@@ -22,8 +22,8 @@ installElevation(dem);
 describe('observed roads, sidewalks and raised edges',()=>{
  it('keeps shelter fronts open, backs solid and platforms grounded in the observed era',()=>{
   expect(stopsAt(data,1985).map(s=>s.shelter)).toEqual(['pole','pole']);
-  expect(stopsAt(data,2005).map(s=>s.shelter)).toEqual(Array(6).fill('metal')); // +2 Октябрьский (PastVu 2000)
-  expect(stopsAt(data,2025)).toHaveLength(13);
+  expect(stopsAt(data,2005).map(s=>s.shelter)).toEqual(Array(10).fill('metal')); // +2 Октябрьский (PastVu 2000); +4 Октябрьский NE (PastVu 1998–2000, 2026-12-18)
+  expect(stopsAt(data,2025)).toHaveLength(17); // +4 Октябрьский NE (2026-12-18)
   for(const stop of stopsAt(data,2025)){
    const collision=new CollisionWorld(),fake={add:()=>{}} as unknown as Batches;
    collision.bounds=data.meta.bounds;// the default ±500 m box excludes the northern stops
@@ -112,7 +112,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:16918,2005:13837,2025:11131}); // Посадки 1985 года после проверки габаритов и прореживания леса.
+  expect(counts).toEqual({1985:21454,2005:19666,2025:11239}); // Посадки 1985 года после проверки габаритов и прореживания леса; +лес северо-восточного участка Октябрьского (2026-12-18).
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{
