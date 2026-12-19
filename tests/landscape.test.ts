@@ -55,14 +55,15 @@ describe('positive period-specific landscape evidence',()=>{
     const ids=new Set(data.evidence.map(e=>e.id));
     expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
     for(const tree of data.environment!.trees) {
+      // sp-/pk-/sh-/ls-/pi-: five-street photo review 2026-12-19 (planted through the same zones).
       if(tree.id.startsWith('g85-')){
         expect([tree.from,tree.to,tree.confidence]).toEqual([1985,1985,'inferred']);
-        expect(tree.evidence?.some(id=>id.startsWith('g85-')||id.startsWith('okt-pastvu-')||id.startsWith('okt-ne-')||id==='landsat-1985')).toBe(true);
+        expect(tree.evidence?.some(id=>id.startsWith('g85-')||/^(sp|pk|sh|ls|pi)-/.test(id)||id.startsWith('okt-pastvu-')||id.startsWith('okt-ne-')||id==='landsat-1985')).toBe(true);
       }else if(tree.id.startsWith('g05-')||tree.id.startsWith('g25-')){
         // 2005 greenery pass and the Октябрьский NE review (2026-12-18): one era per planted tree.
         const year=tree.id.startsWith('g05-')?2005:2025;
         expect([tree.from,tree.to,tree.confidence]).toEqual([year,year,'inferred']);
-        expect(tree.evidence?.some(id=>id.startsWith('g05-')||id.startsWith('okt-ne-')),tree.id).toBe(true);
+        expect(tree.evidence?.some(id=>id.startsWith('g05-')||/^(sp|pk|sh|ls|pi)-/.test(id)||id.startsWith('okt-ne-')),tree.id).toBe(true);
       }else if(tree.id.startsWith('c17-')){
         expect(tree.from).toBe(tree.to);
         expect(tree.evidence?.some(id=>id.startsWith('c17-'))).toBe(true);

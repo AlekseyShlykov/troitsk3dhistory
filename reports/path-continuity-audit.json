@@ -2,35 +2,35 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 481,
-      "walkingRoutes": 359,
-      "walkingMetres": 33285.28,
+      "routes": 500,
+      "walkingRoutes": 365,
+      "walkingMetres": 33718.61,
       "kinds": {
         "secondary": 22,
-        "service": 73,
+        "service": 78,
         "pedestrian": 3,
         "tertiary": 4,
-        "footway": 338,
+        "footway": 344,
         "path": 14,
         "bridleway": 2,
-        "residential": 6,
+        "residential": 11,
         "trunk": 11,
         "track": 2,
         "secondary_link": 1,
-        "living_street": 3,
+        "living_street": 6,
         "unclassified": 2
       }
     },
     "2005": {
-      "routes": 649,
-      "walkingRoutes": 383,
-      "walkingMetres": 33872.46,
+      "routes": 657,
+      "walkingRoutes": 389,
+      "walkingMetres": 34322.97,
       "kinds": {
         "secondary": 22,
-        "service": 200,
+        "service": 202,
         "pedestrian": 3,
         "tertiary": 6,
-        "footway": 359,
+        "footway": 365,
         "path": 17,
         "bridleway": 2,
         "residential": 16,
@@ -42,15 +42,15 @@
       }
     },
     "2025": {
-      "routes": 746,
-      "walkingRoutes": 430,
-      "walkingMetres": 37861.67,
+      "routes": 753,
+      "walkingRoutes": 437,
+      "walkingMetres": 38319.33,
       "kinds": {
         "secondary": 33,
         "service": 230,
         "pedestrian": 4,
         "tertiary": 7,
-        "footway": 403,
+        "footway": 410,
         "cycleway": 7,
         "path": 18,
         "bridleway": 2,
@@ -167,7 +167,13 @@
     "osm-way-968854949",
     "owner-forest-link-west",
     "school3-field-path-1985",
-    "school5-avenue-approach"
+    "school5-avenue-approach",
+    "st-pionerskaya-path-2",
+    "st-pionerskaya-path-3",
+    "st-pushkovykh-path-0",
+    "st-shkolnaya-path-3",
+    "st-sportivnaya-path-2",
+    "st-sportivnaya-path-3"
   ],
   "withheld1985": [
     {
@@ -656,6 +662,63 @@
           "within1m": 0.2222,
           "within3m": 0.5556,
           "within6m": 0.7778
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "st-lesnaya-path-2",
+      "kind": "footway",
+      "metres": 29.077,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "st-pushkovykh-path-2",
+      "kind": "footway",
+      "metres": 73.533,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0286,
+          "within3m": 0.0286,
+          "within6m": 0.0857
+        },
+        "2025": {
+          "within1m": 0.0286,
+          "within3m": 0.0286,
+          "within6m": 0.0857
+        }
+      }
+    },
+    {
+      "id": "st-shkolnaya-path-0",
+      "kind": "footway",
+      "metres": 67.66,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1212,
+          "within3m": 0.2121,
+          "within6m": 0.3636
         },
         "2025": {
           "within1m": 1.0,
@@ -7750,6 +7813,120 @@
           "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "st-lesnaya-path-2",
+      "kind": "footway",
+      "metres": 29.077,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "st-pushkovykh-path-0",
+      "kind": "footway",
+      "metres": 157.41,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "st-pushkovykh-path-2",
+      "kind": "footway",
+      "metres": 73.533,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0286,
+          "within3m": 0.0286,
+          "within6m": 0.0857
+        },
+        "2025": {
+          "within1m": 0.0286,
+          "within3m": 0.0286,
+          "within6m": 0.0857
+        }
+      }
+    },
+    {
+      "id": "st-shkolnaya-path-0",
+      "kind": "footway",
+      "metres": 67.66,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1212,
+          "within3m": 0.2121,
+          "within6m": 0.3636
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "st-sportivnaya-path-2",
+      "kind": "footway",
+      "metres": 62.235,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "st-sportivnaya-path-3",
+      "kind": "footway",
+      "metres": 60.597,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0333,
+          "within6m": 0.0333
         }
       }
     },

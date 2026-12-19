@@ -25,7 +25,8 @@ O = (37.2921, 55.4686)
 R = 6378137*math.pi/180
 C = R*math.cos(math.radians(O[1]))
 OSM = ['map.osm', 'expansion-current.osm', 'pushkovykh-current.osm', 'kaluzhskoe-current.osm']
-SKIP = {'osm-way-44104678', 'osm-way-44104634'}  # School 1 and lyceum: observed fences already modelled
+SKIP = {'osm-way-44104678', 'osm-way-44104634',  # School 1 and lyceum: observed fences already modelled
+        'osm-way-137447155'}  # Спортивная 11: no fence in 1998–2025 views; the nearby OSM fence 1328159688 is the 2024 renovation-site hoarding
 EXTRA = {'osm-way-138114952'}  # Pionerskaya 4 children's art school
 
 

@@ -18,11 +18,16 @@ describe('PO-2 fences around institutes and the boiler house (owner 2026-12-09)'
  });
 });
 // Fences whose 2025 colour was later checked against panoramas (2026-12-16 kindergarten review).
-const PHOTO_COLORS:Record<string,string>={'school-fence-osm-way-44104644-0':'#2f6e4a'};
+// Five-street review 2026-12-19: Лесная 2 kindergarten (bright green rods, ls-ya25-*) and the Пушковых/Пионерская
+// kindergarten (grey rods) are panorama colours.
+const PHOTO_COLORS:Record<string,string>={'school-fence-osm-way-44104644-0':'#2f6e4a',
+ 'school-fence-osm-way-144276675-0-2025':'#3e9b47','school-fence-osm-way-144315524-0-2025':'#5a5d5e'};
 describe('metal bar fences around schools and kindergartens (owner 2026-12-09)',()=>{
  it('fences every school and kindergarten site with the School 1 look',()=>{
   const school=fencesAt(data,2025).filter(f=>f.id.startsWith('school-fence-'));
-  expect(school.length).toBeGreaterThanOrEqual(8);
+  // 6 since 2026-12-19: Спортивная 11 (КТЦ) never had a fence and the ДШИ (Пионерская 8) has none on the
+  // 1998–2025 photographs, so those two owner fences were withdrawn.
+  expect(school.length).toBeGreaterThanOrEqual(6);
   for(const f of school){expect(f.style).toBe('picket');expect(f.height).toBe(1.8);expect(f.color).toBe(PHOTO_COLORS[f.id]??'#4e7057');expect(f.evidence).toContain('owner-school-fences-2026');}
   expect(school.some(f=>f.id.startsWith('school-fence-osm-way-144276675'))).toBe(true);
   // Kindergarten 3 (44104630): the owner fence stays for 2005; 2025 follows the teal rod fence of the panoramas (2026-12-16).

@@ -14,7 +14,10 @@ installElevation(dem as never);
 const data=raw as unknown as WorldData,get=(id:string)=>data.buildings.find(b=>b.id===id)!;
 describe('Sportivnaya facade review',()=>{
  it('accounts for every modeled street address and records the unlocated former1 explicitly',()=>{
-  expect(review.buildings.filter(b=>b.modeled).map(b=>b.id).sort()).toEqual(data.buildings.filter(b=>b.address.startsWith('Спортивная улица,')).map(b=>b.id).sort());
+  // The five-street review of 2026-12-19 located the former №1 (history-sportivnaya-1-1-447, from 1985 photographs and
+  // the 1984 USGS image) and the 1949 wooden museum; they are outside this 2026 facade review.
+  const later=new Set(['history-sportivnaya-1-1-447','history-sportivnaya-museum-1949']);
+  expect(review.buildings.filter(b=>b.modeled).map(b=>b.id).sort()).toEqual(data.buildings.filter(b=>b.address.startsWith('Спортивная улица,')&&!later.has(b.id)).map(b=>b.id).sort());
   expect(Object.keys(models.buildings)).toHaveLength(9);
   expect(review.buildings.find(b=>b.id==='unlocated-history-sportivnaya-1')).toMatchObject({modeled:false,changed:false,status:'unavailable'});
   const views=review.buildings.flatMap(b=>b.views);
@@ -31,7 +34,7 @@ describe('Sportivnaya facade review',()=>{
    expect(stageAt(get(`history-sportivnaya-${number}-1-515`),year)).toBe(year===2025?'absent':'complete');
   }
   expect(get('osm-way-520811701').completed.value).toBeNull();
-  expect([1985,2005,2025].map(year=>data.buildings.filter(b=>stageAt(b,year as 1985|2005|2025)!=='absent').length)).toEqual([131,301,341]); // +2026-12-16 kindergarten verandas, annexes and halls, pool and Сиреневый 11 structures; +2026-12-18 Октябрьский NE (АТС, Дом быта, ТРИНИТИ, garages; houses 19–31)
+  expect([1985,2005,2025].map(year=>data.buildings.filter(b=>stageAt(b,year as 1985|2005|2025)!=='absent').length)).toEqual([141,302,342]); // +2026-12-19 five-street review: 10 houses dated to 1985 by photographs, Школьная 1 shell, former Спортивная 1, 6Б only from 2025; +2026-12-16 kindergarten verandas, annexes and halls, pool and Сиреневый 11 structures; +2026-12-18 Октябрьский NE (АТС, Дом быта, ТРИНИТИ, garages; houses 19–31)
  });
  it('preserves licensed panel geometry bindings and independently sourced entrance coordinates',()=>{
   for(const id of ['osm-way-44104661','osm-way-44104674'] as const){

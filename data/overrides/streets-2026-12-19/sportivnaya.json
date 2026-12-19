@@ -1,0 +1,1273 @@
+{
+ "id": "st-sportivnaya",
+ "street": "Спортивная улица",
+ "note": "Разбор 18–19 декабря 2026 года; положения ±5–15 м, по аэрофото ±15–20 м.",
+ "buildings": [
+  {
+   "id": "history-sportivnaya-3-1-515",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "open balconies with panel/steel parapets (inferred)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist",
+      "sp-wb-2023-02"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "mixed open/glazed (inferred; no own view found)"
+     }
+    }
+   }
+  },
+  {
+   "id": "history-sportivnaya-5-1-515",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist",
+      "sp-wb-2023-02"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-44104681",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-news-complete-2025",
+      "sp-y25-861-625"
+     ],
+     "look": {
+      "wall": "#d9c3a3",
+      "wallMaterial": "ventilated facade: beige stone-look tile fields + dark grey brick-tile bands, red-orange accent panels",
+      "base": "#5a4a42",
+      "floors": 11,
+      "roof": "flat",
+      "balconies": "recessed loggias in vertical glazed strips, light grey vent grilles",
+      "entrances": "level (step-free) lobbies, dark-framed glazed doors",
+      "shopfront": "dark brown brick ground floor with full-height glazed commercial units"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-44104660",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-795-504",
+      "sp-y25-812-523",
+      "sp-y25-790-619"
+     ],
+     "look": {
+      "wall": "#d9c3a3",
+      "wallMaterial": "ventilated facade: beige stone-look tile fields + dark grey brick-tile bands, red-orange accent panels",
+      "base": "#5a4a42",
+      "floors": 11,
+      "roof": "flat",
+      "balconies": "recessed loggias in vertical glazed strips, light grey vent grilles",
+      "entrances": "level (step-free) lobbies, dark-framed glazed doors",
+      "shopfront": "dark brown brick ground floor with full-height glazed commercial units",
+      "other": "L-plan; blank east end with large beige/dark colour fields, 'P' sign and address plate at the east end"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-44104661",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-1464796"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "open, panel parapets (inferred)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-728-623"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "most glazed with beige/green/white siding",
+      "entrances": "flat concrete canopy, steel door, yellow gas pipe along facade"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-44104674",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-697-651"
+     ],
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-83914108",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-662500",
+      "sp-pv-1571794"
+     ],
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "open steel balconies"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-863-616",
+      "sp-y12-803-673"
+     ],
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly open, some glazed (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-861-625",
+      "sp-y21-846-637",
+      "sp-news-move-2025"
+     ],
+     "look": {
+      "wall": "#cdbb98",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly glazed, beige/brown siding",
+      "other": "residents relocated to new 3/5 June-July 2025; demolition expected later (after the 2025 era)"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-83914104",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-662500",
+      "sp-pv-1571794"
+     ],
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "open steel balconies"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-863-616",
+      "sp-y12-803-673"
+     ],
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly open, some glazed (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-861-625",
+      "sp-y21-846-637",
+      "sp-news-move-2025"
+     ],
+     "look": {
+      "wall": "#cdbb98",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly glazed, beige/brown siding",
+      "other": "residents relocated to new 3/5 June-July 2025; demolition expected later (after the 2025 era)"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-137447155",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-1464796",
+      "sp-pv-1571792",
+      "sp-pv-2503886"
+     ],
+     "look": {
+      "wall": "#e8d9cf",
+      "wallMaterial": "render, painted light (exact hue unknown)",
+      "base": "#8a8a86",
+      "floors": 1,
+      "roof": "hipped, grey",
+      "entrances": "steel canopy on brackets over a wooden double door, concrete steps",
+      "other": "children's music school (ДМШ) - inferred: music school moved out of the wooden house when the museum opened there in 1978; building with hip roof visible in 1964-68"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-pv-1560883",
+      "sp-pv-2503886",
+      "sp-y12-803-673"
+     ],
+     "look": {
+      "wall": "#e9c9cf",
+      "wallMaterial": "render, pink paint peeling to grey (2000); by 2012 re-clad in cream horizontal siding",
+      "base": "#8a8a86",
+      "floors": 1,
+      "roof": "hipped, grey-blue metal (2012)",
+      "entrances": "metal canopy on brackets, wooden door, concrete steps",
+      "other": "music school (2000)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y24-792-616",
+      "sp-y25-790-619"
+     ],
+     "look": {
+      "wall": "#e6c4c4",
+      "wallMaterial": "horizontal siding, pink",
+      "roof": "hipped, mauve-brown metal tile",
+      "entrances": "framed gable canopy"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-137447157",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-903707"
+     ],
+     "look": {
+      "wall": "#d8d0bc",
+      "wallMaterial": "light silicate brick",
+      "floors": 2,
+      "roof": "flat",
+      "shopfront": "tall dark-framed glazed entrance/windows of the post office on the ground floor",
+      "other": "post office (caption of 903707)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-781-704",
+      "sp-y12-803-673"
+     ],
+     "look": {
+      "wall": "#d8d0bc",
+      "wallMaterial": "pale buff brick",
+      "floors": 2,
+      "roof": "flat",
+      "shopfront": "glazed ground floor with white frames; upper windows barred"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-779-701"
+     ],
+     "look": {
+      "wall": "#7a5a48",
+      "wallMaterial": "brown brick",
+      "floors": 2,
+      "shopfront": "three groups of large shop windows, dark frames"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-520811701",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "sp-y25-779-701"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "history-sportivnaya-1-1-447",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport1-hist",
+      "sp-pv-780411",
+      "sp-pv-662500"
+     ],
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-863-616",
+      "sp-y12-832-646"
+     ],
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick"
+     }
+    }
+   }
+  }
+ ],
+ "newBuildings": [
+  {
+   "id": "history-sportivnaya-1-1-447",
+   "osmId": null,
+   "address": "Спортивная улица, 1 (кирпичный дом 1963 года, снесён)",
+   "footprint": [
+    [
+     818.2,
+     622.0
+    ],
+    [
+     825.9,
+     630.4
+    ],
+    [
+     865.3,
+     594.2
+    ],
+    [
+     857.7,
+     585.8
+    ]
+   ],
+   "kind": "apartments",
+   "floors": {
+    "value": 4,
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года."
+   },
+   "height": {
+    "value": 11.6,
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": "1-447С-7 (brick)",
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года."
+   },
+   "facade": {
+    "value": "brick",
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года."
+   },
+   "presence": {
+    "value": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года.",
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": "Положение подъездов не установлено."
+   },
+   "observedPeriods": [
+    1985,
+    2005
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "sp-osm-sport1-hist",
+      "sp-pv-780411",
+      "sp-pv-662500",
+      "sp-y12-863-616",
+      "sp-y12-832-646"
+     ],
+     "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "sp-osm-sport1-hist",
+      "sp-pv-780411",
+      "sp-pv-662500",
+      "sp-y12-863-616",
+      "sp-y12-832-646"
+     ],
+     "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года."
+    }
+   ],
+   "pitchedRoof": {
+    "value": {
+     "from": 1963,
+     "rise": 1.6,
+     "overhang": 0.35,
+     "color": "#6e6f70"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sp-osm-sport1-hist",
+     "sp-pv-780411",
+     "sp-pv-662500",
+     "sp-y12-863-616",
+     "sp-y12-832-646"
+    ],
+    "note": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года."
+   }
+  },
+  {
+   "id": "history-sportivnaya-museum-1949",
+   "osmId": null,
+   "address": "Троицкий народный музей (деревянный дом, снесён)",
+   "footprint": [
+    [
+     758.64,
+     700.05
+    ],
+    [
+     772.01,
+     688.01
+    ],
+    [
+     777.36,
+     693.95
+    ],
+    [
+     763.99,
+     705.99
+    ]
+   ],
+   "kind": "museum",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены."
+   },
+   "height": {
+    "value": 5.0,
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": 1949,
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Дом 1947/49 года по подписям PastVu; точный год не установлен."
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": "деревянный дом",
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены."
+   },
+   "facade": {
+    "value": "utility",
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены."
+   },
+   "presence": {
+    "value": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены.",
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "entrances": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Положение подъездов не установлено."
+   },
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "verified",
+     "evidence": [
+      "sp-pv-903707",
+      "sp-pv-1265541",
+      "sp-pv-1682448",
+      "sp-pv-1311943",
+      "sp-pv-844482",
+      "sp-pv-1779713"
+     ],
+     "note": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены."
+    }
+   ],
+   "lowRise": {
+    "value": {
+     "kind": "pavilion",
+     "wallColor": "#5b86b5",
+     "roofColor": "#8f9190",
+     "roofHeight": 2.0,
+     "roofForm": "gable"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "sp-pv-903707",
+     "sp-pv-1265541",
+     "sp-pv-1682448",
+     "sp-pv-1311943",
+     "sp-pv-844482",
+     "sp-pv-1779713"
+    ],
+    "note": "Деревянный «финский домик» 1947/49 года, с 1978 года — Троицкий народный музей; к 2012 году снесён. Положение по трём направлениям съёмки, ±10 м; размеры 18 × 8 м оценены."
+   }
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "width": 3.5,
+   "points": [
+    [
+     795,
+     611
+    ],
+    [
+     815,
+     594
+    ],
+    [
+     760,
+     531
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "yard driveway between old 3 and old 5 (continuation of 137960421); removed with the renovation"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "width": 3.5,
+   "points": [
+    [
+     783,
+     621
+    ],
+    [
+     728,
+     561
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "OSM 137960418, between Спортивная 7 and old 5; in 2025 its line is the hoarding line and now a parking strip"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "width": 1.8,
+   "points": [
+    [
+     848.6,
+     568.3
+    ],
+    [
+     815.1,
+     593.9
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "OSM 144335100"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "width": 1.8,
+   "points": [
+    [
+     879,
+     604
+    ],
+    [
+     863,
+     586
+    ],
+    [
+     849,
+     568
+    ],
+    [
+     843,
+     562
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "OSM 144310876 along old 1 SE end to Ц10 yard"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     827,
+     655
+    ],
+    [
+     791,
+     615
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "game 41817313 lacks 1985; mapped already in 2009",
+   "road": "osm-way-41817313"
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     783,
+     694
+    ],
+    [
+     776,
+     686
+    ],
+    [
+     793,
+     671
+    ],
+    [
+     801,
+     679
+    ]
+   ],
+   "spaces": 8,
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-parking"
+   ],
+   "note": "in 1985 this was part of the asphalt square in front of the post office (no marked bays)"
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     845,
+     561
+    ],
+    [
+     837,
+     551
+    ],
+    [
+     826,
+     538
+    ],
+    [
+     816,
+     546
+    ],
+    [
+     835,
+     569
+    ]
+   ],
+   "spaces": 10,
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-parking",
+    "sp-y25-812-523"
+   ],
+   "note": "Ц10 yard street-side parking"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     812,
+     612
+    ],
+    [
+     832,
+     636
+    ],
+    [
+     850,
+     620
+    ],
+    [
+     836,
+     598
+    ],
+    [
+     820,
+     598
+    ]
+   ],
+   "spaces": 25,
+   "status": "inferred",
+   "evidence": [
+    "sp-y25-790-619",
+    "sp-y25-861-625"
+   ],
+   "note": "new asphalt lot with marked bays between Спортивная 11 and new 3 (former Спортивная 1 site)"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     745,
+     558
+    ],
+    [
+     783,
+     601
+    ],
+    [
+     779,
+     605
+    ],
+    [
+     741,
+     562
+    ]
+   ],
+   "spaces": 12,
+   "status": "inferred",
+   "evidence": [
+    "sp-y25-790-619"
+   ],
+   "note": "parking strip along NW face of new 5 (line of old driveway 137960418); 'Зона P' sign"
+  }
+ ],
+ "fences": [],
+ "playgrounds": [
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    795,
+    514
+   ],
+   "size": [
+    22,
+    14
+   ],
+   "surface": "rubber",
+   "items": [
+    {
+     "kind": "play-swing",
+     "position": [
+      795,
+      512
+     ]
+    },
+    {
+     "kind": "outdoor-gym",
+     "position": [
+      797,
+      520
+     ]
+    },
+    {
+     "kind": "play-complex",
+     "position": [
+      785,
+      510
+     ]
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-y25-795-504",
+    "sp-y25-812-523",
+    "sp-news-complete-2025"
+   ],
+   "note": "also an arched-roof mesh bike/stroller shelter at ~[807,531] (container-style object)"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "center": [
+    768,
+    708
+   ],
+   "size": [
+    16,
+    10
+   ],
+   "surface": "ground",
+   "items": [],
+   "status": "inferred",
+   "evidence": [
+    "sp-pv-1682448",
+    "sp-pv-1311943",
+    "sp-pv-1423498",
+    "sp-pv-844482"
+   ],
+   "note": "museum sculpture yard - lawn with ~8-12 carved figures 1-2 m tall, earth path"
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "center": [
+    765,
+    684
+   ],
+   "size": [
+    14,
+    10
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-swing",
+     "position": [
+      762,
+      683
+     ]
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    "sp-pv-1559427",
+    "sp-pv-1265243",
+    "sp-pv-1559429"
+   ],
+   "note": "sandy playground S of the museum with a yellow/red/green metal slide"
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [],
+   "rows": [],
+   "shrubs": [
+    [
+     895,
+     583,
+     780,
+     686,
+     1.2,
+     0,
+     "shrubs"
+    ]
+   ],
+   "singles": [],
+   "note": "1977 photo: rows of young street trees both sides; 1985 sidewalk with low loose shrubs. Existing g85 rows heights 10-13 m are probably too tall for 20-year-old street trees; 7-9 m suggested."
+  },
+  "2005": {
+   "groves": [
+    [
+     817,
+     600,
+     30,
+     25,
+     14,
+     "wood",
+     16
+    ],
+    [
+     790,
+     560,
+     25,
+     30,
+     12,
+     "wood",
+     16
+    ],
+    [
+     840,
+     560,
+     15,
+     15,
+     8,
+     "wood",
+     14
+    ]
+   ],
+   "rows": [],
+   "shrubs": [],
+   "singles": [],
+   "note": "2012 proxy: mature maples (Acer platanoides, ash-leaved maple), ash, horse chestnut, birches, a larch and spruce around old 1/3/5 and along Спортивная; heavy canopy over the street"
+  },
+  "2025": {
+   "groves": [
+    [
+     830,
+     555,
+     18,
+     15,
+     14,
+     "wood",
+     14
+    ],
+    [
+     800,
+     670,
+     30,
+     25,
+     10,
+     "lime",
+     17
+    ],
+    [
+     740,
+     620,
+     30,
+     25,
+     12,
+     "yard",
+     17
+    ],
+    [
+     870,
+     640,
+     25,
+     20,
+     8,
+     "birchwood",
+     17
+    ]
+   ],
+   "rows": [
+    [
+     812,
+     612,
+     850,
+     640,
+     8,
+     "yard",
+     4,
+     1.5
+    ]
+   ],
+   "shrubs": [],
+   "singles": [],
+   "note": "Mature trees remain everywhere outside the former site; on the site only young saplings (3-5 m) and lawns. world.json has only 20 individual 2025 trees in x690-910/z490-720 vs 151 (2005) and 217 (1985) - check whether another 2025 greenery system covers it."
+  }
+ },
+ "greeneryRefs": {
+  "1985": [
+   "sp-pv-662500",
+   "sp-pv-903707",
+   "sp-pv-1682448",
+   "sp-pv-1779713",
+   "sp-pv-1571794",
+   "sp-pv-1571792"
+  ],
+  "2005": [
+   "sp-osm-parking",
+   "sp-y12-781-704",
+   "sp-y12-803-673",
+   "sp-y12-863-616",
+   "sp-y12-832-646",
+   "sp-pv-847536"
+  ],
+  "2025": [
+   "sp-news-complete-2025",
+   "sp-news-move-2025",
+   "sp-y25-795-504",
+   "sp-y25-812-523",
+   "sp-y25-790-619",
+   "sp-y25-728-623"
+  ]
+ },
+ "fenceEdits": [],
+ "clearings": []
+}

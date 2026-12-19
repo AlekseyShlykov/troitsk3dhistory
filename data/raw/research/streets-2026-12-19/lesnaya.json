@@ -1,0 +1,1639 @@
+{
+ "street": "Лесная улица",
+ "buildings": [
+  {
+   "id": "osm-way-44104692",
+   "address": "Лесная улица, 1",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#cbbfa8",
+      "wallMaterial": "brick (light, unpainted)",
+      "base": "#a99d8a",
+      "floors": 4,
+      "roof": "hipped/gable low pitch, light-grey sheet, brick vent stacks",
+      "balconies": "open slabs, vertical metal bar railings",
+      "entrances": "3 on NW (street) side; flat concrete canopy slab, door at grade",
+      "shopfront": "none",
+      "other": "colour from 1999 colour photo; 1984–86 photos are B/W"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-pv-915231",
+      "ls-pv-2499243",
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#b9ad98",
+      "wallMaterial": "brick, weathered",
+      "base": "#a39886",
+      "floors": 4,
+      "roof": "low-pitch, grey sheet, brick stacks",
+      "balconies": "mixed: open metal railings, glazed wooden/white frames; some fronts painted green/blue",
+      "entrances": "small concrete canopy, metal door",
+      "shopfront": "none"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-pv-2499243",
+      "ls-ya12-l1",
+      "ls-ya12-n"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8c7a0",
+      "wallMaterial": "brick, cleaned",
+      "base": "#7f8c96",
+      "floors": 4,
+      "roof": "low-pitch, grey, brick stacks",
+      "balconies": "mostly glazed, white frames, cream-yellow sheet fronts #d9c27c",
+      "entrances": "grey metal door, small metal canopy, asphalt loop path, bench + bin",
+      "shopfront": "none",
+      "other": "white painted window surrounds"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-l1",
+      "ls-ya25-n"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "No roof form recorded; must be pitched (low hip/gable, grey sheet, brick stacks) in all eras, not flat.",
+    "2025: add white window surrounds and painted grey-blue plinth; balcony fronts cream-yellow.",
+    "2005: wall darker/weathered #b9ad98, no trims, mixed balconies."
+   ]
+  },
+  {
+   "id": "osm-way-44104686",
+   "address": "Лесная улица, 3",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#cbbfa8",
+      "wallMaterial": "brick",
+      "base": "#a99d8a",
+      "floors": 4,
+      "roof": "pitched, grey sheet",
+      "balconies": "open, bar railings",
+      "entrances": "3 on NW side, flat concrete canopies",
+      "shopfront": "none"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-mingkh-l3",
+      "ls-pv-2070208",
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#bcae96",
+      "wallMaterial": "brick",
+      "base": "#a39886",
+      "floors": 4,
+      "roof": "pitched, brown-grey metal with roof vents",
+      "balconies": "mixed open/glazed",
+      "entrances": "3, small canopies",
+      "shopfront": "none"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya12-x",
+      "ls-ya12-l3"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d4c4a6",
+      "wallMaterial": "brick",
+      "base": "#8f8f8a",
+      "floors": 4,
+      "roof": "pitched",
+      "balconies": "mostly glazed",
+      "entrances": "3 on NW side",
+      "shopfront": "none",
+      "other": "mostly hidden by roadside trees"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-l3"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Pitched roof in all eras.",
+    "2005 wall darker (#bcae96)."
+   ]
+  },
+  {
+   "id": "osm-way-44104688",
+   "address": "Лесная улица, 5",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#cbbfa8",
+      "wallMaterial": "light brick, dark joints",
+      "base": "#a99d8a",
+      "floors": 4,
+      "roof": "pitched",
+      "balconies": "open, vertical bar railings, one with sheet front",
+      "entrances": "on NW (street) side: flat concrete canopy slab on brackets, door at grade, no porch",
+      "shopfront": "none",
+      "other": "lilac-type shrubs and wooden bench at entrance"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-pv-915231",
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#b7a593",
+      "wallMaterial": "brick, weathered",
+      "base": "#9e9282",
+      "floors": 4,
+      "roof": "pitched",
+      "balconies": "open railings + some glazed",
+      "entrances": "3 on NW side",
+      "shopfront": "none"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya12-l45"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d6c6a2",
+      "wallMaterial": "brick",
+      "base": "#8f8f8a",
+      "floors": 4,
+      "roof": "pitched",
+      "balconies": "mostly glazed",
+      "entrances": "small canopy, green bench, bin",
+      "shopfront": "none",
+      "other": "no painted window surrounds (unlike Лесная 1)"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-l5"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Pitched roof in all eras; 2005 darker wall."
+   ]
+  },
+  {
+   "id": "osm-way-144276675",
+   "address": "Лесная улица, 2 (детсад №5 «Теремок», до реконструкции №46)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "unknown",
+      "wallMaterial": "unknown (1968 kindergarten)",
+      "floors": 2,
+      "roof": "unknown (flat or low)",
+      "other": "1984 aerial: two parallel NW–SE blocks (~45×15 m each) linked, centred ~(720,990), inside dense woodland; reconstruction into the red-brick complex c.1985–89 — the building may already have been a construction site in 1985"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-usgs-1984",
+      "ls-ds5-snippet",
+      "ls-vestnik-2026"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#8a3f2e",
+      "wallMaterial": "red brick; one wing orange-buff brick #c98a5a",
+      "base": "#7a3a2c",
+      "floors": 2,
+      "roof": "steep metal gables, silver/light grey (1996–2000), blue-grey by 2012; triangular dormers with blue glazing",
+      "balconies": "timber lattice galleries, external steel stairs",
+      "entrances": "glazed winter garden, glazed link bridge",
+      "shopfront": "none",
+      "other": "gazebos with red roofs, wooden play items"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-pv-933921",
+      "ls-pv-901271",
+      "ls-pv-1547044",
+      "ls-pv-1559433",
+      "ls-ya12-l1"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#eef0ee",
+      "wallMaterial": "render with yellow panels",
+      "floors": 2,
+      "roof": "light grey metal gables",
+      "other": "renovated 2017 (reopened 2 Oct 2017 per troitskinform snippet)"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-kg",
+      "ls-troitskinform-2017"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985: shown absent — the 1968 kindergarten (№46) stood here (aerial); show an older 2-block building (form/colour unknown) or a construction state; do not show the red-brick complex in 1985.",
+    "2005 roof colour silver/light grey (blue-grey by 2012).",
+    "Fence missing in 1985 (type unknown)."
+   ]
+  },
+  {
+   "id": "osm-way-138205282",
+   "address": "Лесная улица, 4",
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "look": {
+      "other": "1984 aerial shows structures on this block; identity/form not established"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#b8734f",
+      "wallMaterial": "red-buff brick",
+      "base": "#8d5a44",
+      "floors": 1,
+      "roof": "hipped, blue metal tile #2b4fae, small gable dormer clad in grey siding",
+      "balconies": "none",
+      "entrances": "white PVC glazed porch with arched canopy, tiled path",
+      "shopfront": "none",
+      "other": "window grilles; clipped hedge in front; corner lawn with low dark-green railing"
+     },
+     "status": "verified (2012 proxy)",
+     "evidence": [
+      "ls-ya12-x",
+      "ls-ya12-l45",
+      "ls-ya12-w"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c8692c",
+      "wallMaterial": "orange wood-look siding upper floor over dark grey panels #5e6064",
+      "base": "#5e6064",
+      "floors": 2,
+      "roof": "flat, dark grey parapet",
+      "entrances": "side steel stair/ramp with small canopy",
+      "shopfront": "none"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-l5",
+      "ls-ya18-l4"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "2005: currently 2 storeys with 2025 look; should be 1 storey brick with blue hipped roof (rebuilt 2012–2018)."
+   ]
+  },
+  {
+   "id": "osm-way-144276894",
+   "address": "Лесная улица, 4А («Диана»)",
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "look": {
+      "other": "1984 aerial: large building (~45 m) at this footprint; identity unknown"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d9c6a0",
+      "wallMaterial": "light-buff brick",
+      "floors": 3,
+      "other": "only partly visible behind an oak; ≥3 storeys, vertical window strips"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-ya12-w"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#dba64e",
+      "wallMaterial": "yellow clinker brick, brown brick pilasters/bands #7a4a30",
+      "floors": 4,
+      "roof": "flat",
+      "entrances": "brown timber pergola canopy; dry-cleaner «Диана» on ground floor",
+      "shopfront": "ground-floor offices with signs"
+     },
+     "status": "inferred",
+     "evidence": [
+      "ls-ya25-4a",
+      "ls-ya25-w"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Floors 2 → about 4 in 2025 (≥3 in 2012); colour yellow clinker with brown pilasters."
+   ]
+  },
+  {
+   "id": "osm-way-138205284",
+   "address": "Лесная улица, 4Б («Дом предпринимателя»)",
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "look": {},
+     "status": "inferred",
+     "evidence": [
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "look": {},
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {},
+     "status": "inferred",
+     "evidence": []
+    }
+   },
+   "gameDiffs": [
+    "Not checked closely in this pass; keep game values."
+   ]
+  },
+  {
+   "id": "osm-way-138205283",
+   "address": "Лесная улица, 6 («Троицкая электросеть»)",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {},
+     "status": "inferred",
+     "evidence": [
+      "ls-pv-1817338"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c8dccf",
+      "wallMaterial": "render (pale mint in 2012; cream when new in 1998)",
+      "floors": 2,
+      "roof": "flat",
+      "entrances": "white frames"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-pv-1817338",
+      "ls-ya12-l45",
+      "ls-ya12-w"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#eceee9",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "flat"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-w"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "2005 colour pale mint #c8dccf (2012) or cream #efe3c0 (1998), not white."
+   ]
+  },
+  {
+   "id": "osm-way-520614845",
+   "address": "Лесная улица, 8а (котельная)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {},
+     "status": "inferred",
+     "evidence": [
+      "ls-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "other": "banded chimneys seen 2012"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya12-w"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "other": "banded chimneys, concrete perimeter fence behind trees south of 4А"
+     },
+     "status": "verified",
+     "evidence": [
+      "ls-ya25-w",
+      "ls-ya25-4a"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Brief check only: no contradiction with the existing boiler review."
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     692,
+     896
+    ],
+    [
+     723,
+     933
+    ],
+    [
+     802,
+     1027
+    ],
+    [
+     813,
+     1040
+    ]
+   ],
+   "width": 4.5,
+   "status": "1985 inferred (1984 aerial shows a lane between houses and kindergarten); 2005/2025 verified",
+   "evidence": [
+    "ls-usgs-1984",
+    "ls-ya12-l3",
+    "ls-ya25-l3"
+   ],
+   "note": "Game road osm-way-521048820 + 520796549 have only 2005/2025 periods; add 1985. 2012: ~5 m, concrete curbs, speed hump, no markings. 2025: resurfaced, dashed parking lines, yellow-white zebra at (692,896)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     710,
+     768
+    ],
+    [
+     645,
+     827
+    ],
+    [
+     608,
+     862
+    ],
+    [
+     585,
+     884
+    ]
+   ],
+   "width": 5,
+   "status": "1985 verified on aerial (clear road strip); surface inferred",
+   "evidence": [
+    "ls-usgs-1984",
+    "ls-ya25-w"
+   ],
+   "note": "osm-way-27950939: add 1985 period."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     707,
+     903
+    ],
+    [
+     742,
+     945
+    ],
+    [
+     787,
+     999
+    ],
+    [
+     807,
+     1023
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "ls-ya12-x",
+    "ls-ya25-l3"
+   ],
+   "note": "Sidewalk on house side, separated from road by 4–5 m lawn with tree row (already in game for all eras)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "ground",
+   "points": [
+    [
+     692,
+     896
+    ],
+    [
+     660,
+     925
+    ],
+    [
+     636,
+     944
+    ],
+    [
+     608,
+     938
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified on 1984 aerial as a pale curved path",
+   "evidence": [
+    "ls-usgs-1984"
+   ],
+   "note": "Matches game path osm-way-968854945; 1985 surface probably earth, not asphalt."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "paving_stones",
+   "points": [
+    [
+     657,
+     872
+    ],
+    [
+     652,
+     866
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified 2012",
+   "evidence": [
+    "ls-ya12-l45"
+   ],
+   "note": "Tiled entrance path to Лесная 4 porch (2012)."
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     739.7,
+     958.9
+    ],
+    [
+     794.7,
+     1023.9
+    ],
+    [
+     790.5,
+     1027.4
+    ],
+    [
+     735.5,
+     962.4
+    ]
+   ],
+   "spaces": 20,
+   "status": "verified (2025 panorama); extent ±10 m",
+   "evidence": [
+    "ls-ya25-n"
+   ],
+   "note": "Perpendicular marked bays along the kindergarten fence, west side of the north end. Absent 2012."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     709.7,
+     921.9
+    ],
+    [
+     742.7,
+     961.9
+    ],
+    [
+     740.9,
+     963.4
+    ],
+    [
+     707.9,
+     923.4
+    ]
+   ],
+   "spaces": 8,
+   "status": "verified type, extent inferred",
+   "evidence": [
+    "ls-ya25-l3"
+   ],
+   "note": "Parallel parking on the west curb with dashed line."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     662.3,
+     856.1
+    ],
+    [
+     690.3,
+     890.1
+    ],
+    [
+     692.1,
+     888.6
+    ],
+    [
+     664.1,
+     854.6
+    ]
+   ],
+   "spaces": 6,
+   "status": "verified type, extent inferred",
+   "evidence": [
+    "ls-ya25-x"
+   ],
+   "note": "Parallel parking on east curb by the playground/Лесная 5."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     645,
+     850
+    ],
+    [
+     668,
+     877
+    ],
+    [
+     660,
+     884
+    ],
+    [
+     637,
+     857
+    ]
+   ],
+   "spaces": 10,
+   "status": "inferred",
+   "evidence": [
+    "ls-ya25-w",
+    "ls-ya25-l5"
+   ],
+   "note": "Asphalt lot in front of Лесная 4 (between road and building); replaced the 2012 hedge/lawn."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     597,
+     868
+    ],
+    [
+     625,
+     843
+    ],
+    [
+     631,
+     850
+    ],
+    [
+     603,
+     875
+    ]
+   ],
+   "spaces": 10,
+   "status": "inferred",
+   "evidence": [
+    "ls-ya25-w"
+   ],
+   "note": "Angled parking in front of 4А along the west leg; ambulance vehicles."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "points": [
+    [
+     805,
+     1000
+    ],
+    [
+     815,
+     1012
+    ],
+    [
+     808,
+     1018
+    ],
+    [
+     798,
+     1006
+    ]
+   ],
+   "spaces": 4,
+   "status": "inferred (2012 proxy)",
+   "evidence": [
+    "ls-ya12-n"
+   ],
+   "note": "Informal asphalt patch at Лесная 1 north end; elsewhere cars on curbs, no marked bays."
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 1.6,
+   "color": "#2e3a33",
+   "points": [
+    [
+     707,
+     930
+    ],
+    [
+     792,
+     1033
+    ]
+   ],
+   "status": "verified (2012)",
+   "evidence": [
+    "ls-ya12-l1",
+    "ls-ya12-x"
+   ],
+   "note": "Kindergarten street fence was black/dark-green bars on a low concrete curb in 2012; 1996 it was white posts + red bar panels (#a8322c) with a red gate (ls-pv-901271). Game colour #4e7057 fits neither."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.8,
+   "color": "#3e9b47",
+   "points": [
+    [
+     707,
+     930
+    ],
+    [
+     792,
+     1033
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "ls-ya25-l3",
+    "ls-ya25-n",
+    "ls-ya25-x"
+   ],
+   "note": "Bright green bar fence; same line as school-fence-osm-way-144276675-0."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 0.9,
+   "color": "#3e8a45",
+   "points": [
+    [
+     698,
+     868
+    ],
+    [
+     728,
+     868
+    ],
+    [
+     728,
+     894
+    ],
+    [
+     698,
+     894
+    ],
+    [
+     698,
+     868
+    ]
+   ],
+   "status": "verified type, outline from OSM 508983265",
+   "evidence": [
+    "ls-ya25-x"
+   ],
+   "note": "Low fence around rubber playground."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 0.6,
+   "color": "#2f5a3a",
+   "points": [
+    [
+     650,
+     846
+    ],
+    [
+     668,
+     866
+    ],
+    [
+     676,
+     876
+    ]
+   ],
+   "status": "verified (2012)",
+   "evidence": [
+    "ls-ya12-x",
+    "ls-ya12-w"
+   ],
+   "note": "Low dark-green railing around the corner lawn at Лесная 4, white-painted curb."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#1f2326",
+   "points": [
+    [
+     628,
+     872
+    ],
+    [
+     640,
+     862
+    ]
+   ],
+   "status": "verified type, position ±15 m",
+   "evidence": [
+    "ls-ya12-w"
+   ],
+   "note": "Black sheet fence + gate between Лесная 4 and 4А."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 0.5,
+   "color": "#3f7a45",
+   "points": [
+    [
+     705,
+     880
+    ],
+    [
+     725,
+     900
+    ]
+   ],
+   "status": "verified type, position ±10 m",
+   "evidence": [
+    "ls-ya12-x"
+   ],
+   "note": "Low hoop/pipe railings around yard lawns and playground."
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    1985
+   ],
+   "center": [
+    713,
+    885
+   ],
+   "size": [
+    22,
+    20
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-sandbox-brick",
+     "position": [
+      711,
+      890
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      716,
+      880
+     ]
+    },
+    {
+     "kind": "play-climber",
+     "position": [
+      722,
+      884
+     ]
+    },
+    {
+     "kind": "bench",
+     "position": [
+      706,
+      885
+     ],
+     "note": "tree-stump seats"
+    }
+   ],
+   "status": "items verified (photo), position inferred ±15 m",
+   "evidence": [
+    "ls-pv-2070208"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "center": [
+    713,
+    882
+   ],
+   "size": [
+    26,
+    24
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-tower",
+     "position": [
+      712,
+      885
+     ],
+     "note": "metal slide red/blue"
+    },
+    {
+     "kind": "play-sandbox",
+     "position": [
+      722,
+      878
+     ]
+    },
+    {
+     "kind": "play-climber",
+     "position": [
+      706,
+      876
+     ],
+     "note": "horizontal bar"
+    },
+    {
+     "kind": "bench",
+     "position": [
+      708,
+      891
+     ]
+    }
+   ],
+   "status": "verified (2012 proxy), positions ±8 m",
+   "evidence": [
+    "ls-ya12-x"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    713,
+    880
+   ],
+   "size": [
+    30,
+    26
+   ],
+   "surface": "rubber",
+   "items": [
+    {
+     "kind": "play-complex",
+     "position": [
+      709,
+      884
+     ],
+     "note": "orange slides, teal roof"
+    },
+    {
+     "kind": "outdoor-gym",
+     "position": [
+      720,
+      872
+     ]
+    },
+    {
+     "kind": "bench",
+     "position": [
+      700,
+      890
+     ]
+    }
+   ],
+   "status": "verified type; positions ±8 m",
+   "evidence": [
+    "ls-ya25-x"
+   ]
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     717,
+     988,
+     38,
+     38,
+     40,
+     "birchwood",
+     18
+    ],
+    [
+     640,
+     935,
+     14,
+     10,
+     6,
+     "birchwood",
+     16
+    ],
+    [
+     770,
+     900,
+     12,
+     22,
+     8,
+     "yard",
+     14
+    ],
+    [
+     715,
+     835,
+     12,
+     20,
+     7,
+     "yard",
+     14
+    ],
+    [
+     830,
+     975,
+     10,
+     18,
+     6,
+     "yard",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     700,
+     905,
+     795,
+     1020,
+     8,
+     "birch",
+     13,
+     2.5
+    ]
+   ],
+   "shrubs": [
+    [
+     664,
+     840,
+     690,
+     872,
+     1.6,
+     0,
+     "shrubs"
+    ],
+    [
+     722,
+     906,
+     758,
+     950,
+     1.6,
+     0,
+     "shrubs"
+    ],
+    [
+     778,
+     972,
+     815,
+     1015,
+     1.6,
+     0,
+     "shrubs"
+    ]
+   ]
+  },
+  "2005": {
+   "groves": [],
+   "rows": [],
+   "shrubs": [
+    [
+     645,
+     846,
+     676,
+     882,
+     1.2,
+     1,
+     "hedge"
+    ],
+    [
+     700,
+     920,
+     730,
+     955,
+     1.5,
+     1,
+     "hedge"
+    ]
+   ],
+   "note": "Existing zone e-e05-lesn already matches; add the clipped hedges (Лесная 4 frontage, 2012; kindergarten street side, 1996)."
+  },
+  "2025": {
+   "groves": [
+    [
+     712,
+     990,
+     32,
+     34,
+     22,
+     "yard",
+     18
+    ],
+    [
+     770,
+     905,
+     12,
+     22,
+     7,
+     "yard",
+     16
+    ],
+    [
+     715,
+     838,
+     12,
+     20,
+     6,
+     "yard",
+     16
+    ],
+    [
+     830,
+     975,
+     10,
+     18,
+     5,
+     "yard",
+     16
+    ],
+    [
+     625,
+     872,
+     4,
+     4,
+     1,
+     "lime",
+     16
+    ]
+   ],
+   "rows": [
+    [
+     697,
+     893,
+     805,
+     1025,
+     6,
+     "lime",
+     11,
+     1.5
+    ],
+    [
+     700,
+     926,
+     788,
+     1030,
+     7,
+     "birch",
+     10,
+     2
+    ],
+    [
+     630,
+     838,
+     600,
+     866,
+     6,
+     "fir",
+     15,
+     1.5
+    ]
+   ],
+   "shrubs": [
+    [
+     667,
+     850,
+     700,
+     888,
+     1.4,
+     1,
+     "shrubs"
+    ]
+   ],
+   "note": "No 2025 trees exist in the game between x 560–870, z 760–1070; these are the minimum to add. Pines (Pinus sylvestris) in the \"fir\" row; single large oak by 4А; rowans in the birch row."
+  }
+ },
+ "removeFromGame": [
+  {
+   "what": "2005 appearance of Лесная 4 as 2-storey orange office",
+   "id": "osm-way-138205282",
+   "eras": [
+    2005
+   ],
+   "why": "2012 panorama shows a single-storey brick building with a blue hipped roof; rebuilt 2012–2018."
+  },
+  {
+   "what": "1985 absence of the kindergarten site",
+   "id": "osm-way-144276675",
+   "eras": [
+    1985
+   ],
+   "why": "1968 kindergarten visible on the 1984 aerial (but not the present red-brick form)."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ls-pv-915231",
+   "url": "https://pastvu.com/p/915231",
+   "date": "1984 (Sept)",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Entrance on NW (street) facade of Лесная 5 (geotag 665,858 looking SE): light brick with dark joints, flat concrete canopy slab, door at grade, open balcony with vertical metal bar railing, dense lilac-type shrubs at the entrance, wooden slat bench, beaten earth/asphalt."
+  },
+  {
+   "id": "ls-pv-2070208",
+   "url": "https://pastvu.com/p/2070208",
+   "date": "1985–1986",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Yard between Лесная 3 and 5 (geotag 711,902 looking S): sandbox with low silicate-brick walls, A-frame metal swing, metal climbing frame, tree-stump seats, grass and dirt paths, tall birches and spruces, shrubs along a 4-storey light brick wall; 9-storey Школьная house behind."
+  },
+  {
+   "id": "ls-usgs-1984",
+   "url": "https://etomesto.com/map-moskva_troitsk-sputnik/?x=37.3030&y=55.4768",
+   "date": "1984-10-03",
+   "source": "USGS aerial via etomesto (=usgs-1984-troitsk-etomesto)",
+   "license": "public domain (USGS)",
+   "viewed": true,
+   "shows": "Лесная 1/3/5 present; old kindergarten (two parallel NW–SE blocks linked) in the middle of the Лесная 2 footprint, surrounded by continuous tree canopy; buildings on the Лесная 4/4А/4Б block; west/south leg of Лесная road visible; curved footpath (636,944)–(692,896) visible. Second view ?x=37.3043&y=55.4777 shows the north end."
+  },
+  {
+   "id": "ls-pv-933921",
+   "url": "https://pastvu.com/p/933921",
+   "date": "1990",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Детсад №5 «Теремок» (Лесная 2) after reconstruction: red brick, glazed winter garden with white frames, light metal roofs with triangular gables; birches, lawn, footpaths."
+  },
+  {
+   "id": "ls-pv-901271",
+   "url": "https://pastvu.com/p/901271",
+   "date": "1996",
+   "source": "PastVu (calendar 1997, archive К.П. Рязанова)",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Детсад №5 from Лесная: red brick blocks, silver metal gable roofs with triangular dormers, grey/buff block in the middle; fence of white posts with red metal bar panels ~1.5 m and red gate; large clipped hedge along the street; lamp post; birch/willow."
+  },
+  {
+   "id": "ls-pv-2695053",
+   "url": "https://pastvu.com/p/2695053",
+   "date": "1995–1999",
+   "source": "PastVu (архив ГИПРОНИИ РАН)",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Детсад №5 yard in winter: red brick, external stairs, timber lattice balustrades, slab path, benches, birches and a tall spruce."
+  },
+  {
+   "id": "ls-pv-1547044",
+   "url": "https://pastvu.com/p/1547044",
+   "date": "1999",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Детсад №5 inner court: left wing lighter orange-buff brick, right wing dark red brick, triangular dormers with blue glazing, glazed link bridge, concrete slab path, wooden bench, loose shrubs."
+  },
+  {
+   "id": "ls-pv-1547626",
+   "url": "https://pastvu.com/p/1547626",
+   "date": "1999",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Детсад №5 grounds: big spruce and birch, gazebo with red roof, wooden play items, lawn."
+  },
+  {
+   "id": "ls-pv-1559433",
+   "url": "https://pastvu.com/p/1559433",
+   "date": "2000",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Детсад №5 street side: red brick, metal gable roof (light grey), glazed winter garden, lawn with concrete curb, asphalt walk, young trees."
+  },
+  {
+   "id": "ls-pv-1817338",
+   "url": "https://pastvu.com/p/1817338",
+   "date": "1998 (Oct)",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Office of МУП «Троицкая электросеть» (Лесная 6) just completed: cream render, raw earth around — built c.1998."
+  },
+  {
+   "id": "ls-pv-2499243",
+   "url": "https://pastvu.com/p/2499243",
+   "date": "1999",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Лесная 1 from Школьная 4: 4 storeys, pale beige brick, low-pitch roof with light-grey sheet covering and brick vent stacks, green-painted balcony fronts, some glazed; broadleaf crowns up to the roof."
+  },
+  {
+   "id": "ls-pv-774922",
+   "url": "https://pastvu.com/p/774922",
+   "date": "1966–1967",
+   "source": "PastVu",
+   "license": "PastVu (rights with author/archive; reference only)",
+   "viewed": true,
+   "shows": "Context only: view from the balcony of Лесная 5 (first house on the street, originally No. 1) over a cleared, muddy site with remnant tall pines/birches."
+  },
+  {
+   "id": "ls-vestnik-2026",
+   "url": "https://vestnik-tinao.ru/?p=6018",
+   "date": "2026 (interview)",
+   "source": "Вестник ТиНАО",
+   "license": "© publisher; quoted facts only",
+   "viewed": true,
+   "shows": "Kindergarten history: before repair the building was детсад №46; after repair it reopened as №5 «Теремок» with a separate aesthetic block joined by a glazed passage; opening c.1987–89 (interviewee joined 2–3 years after c.1985)."
+  },
+  {
+   "id": "ls-ds5-snippet",
+   "url": "https://ds5-teremok.ru/index.php/10-novosti/239-kto-kto-v-teremochke-zhivjot",
+   "date": "page 404; Google snippet",
+   "source": "ds5-teremok.ru",
+   "license": "—",
+   "viewed": true,
+   "shows": "Snippet: main kindergarten building built 1968."
+  },
+  {
+   "id": "ls-mingkh-l3",
+   "url": "https://dom.mingkh.ru/moskva/troick/",
+   "date": "registry",
+   "source": "dom.mingkh / domclick (Google snippets)",
+   "license": "—",
+   "viewed": true,
+   "shows": "Лесная 3: 1964, brick 1-447, 4 floors, 3 entrances, 48 flats; street has 3 registry houses (1,3,5)."
+  },
+  {
+   "id": "ls-ya12-l3",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.303536%2C55.476906&z=18&panorama%5Bpoint%5D=37.303536%2C55.476906&panorama%5Bdirection%5D=200%2C5&panorama%5Bid%5D=1296266085_676142828_23_1337278205",
+   "date": "2012",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная at Лесная 3 looking SW: narrow asphalt road with concrete curbs, overgrown maples/ash-leaved maple and shrubs on house side, dark metal bar fence of the kindergarten on the right, white zebra."
+  },
+  {
+   "id": "ls-ya12-l1",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.304547%2C55.477604&z=18&panorama%5Bpoint%5D=37.304547%2C55.477604&panorama%5Bdirection%5D=130/310/40%2C5&panorama%5Bid%5D=1296272112_676135500_23_1337278178",
+   "date": "2012",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 1: weathered grey-beige brick, no window trims, mixed open/glazed balconies, small concrete entrance canopy, dense shrubs; NW: kindergarten (dark red brick, blue-grey roofs) behind black bar fence ~1.7 m on a low curb; NE: road to Пушковых, green mesh fence."
+  },
+  {
+   "id": "ls-ya12-x",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.303069%2C55.476583&z=18&panorama%5Bpoint%5D=37.303069%2C55.476583&panorama%5Bdirection%5D=200/110/270/30%2C5&panorama%5Bid%5D=1296263296_676146219_23_1337278215",
+   "date": "2012",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Crossing: E – yard playground between Лесная 3 and Школьная 4 (red/blue slide, sandbox, bars, bench, low green hoop railings, grass); Лесная 3 pitched brown-grey roof; W – Лесная 4 (1 storey brick + blue roof with siding dormer), clipped hedge, corner lawn with low dark-green railing and white curb; NE – speed hump, 20 km/h sign, sidewalk on house side, large old trees inside kindergarten fence."
+  },
+  {
+   "id": "ls-ya12-l45",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.302564%2C55.476234&z=18&panorama%5Bpoint%5D=37.302564%2C55.476234&panorama%5Bdirection%5D=300/125/250%2C5&panorama%5Bid%5D=1296260283_676149882_23_1337278224",
+   "date": "2012",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 4: single storey red-buff brick, hipped blue metal-tile roof, white arched PVC entrance porch, window grilles, clipped hedge; Лесная 5: weathered brick, open balconies, big limes; Лесная 6: 2-storey flat-roof office painted pale mint."
+  },
+  {
+   "id": "ls-ya12-w",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.302358%2C55.476061&z=18&panorama%5Bpoint%5D=37.302358%2C55.476061&panorama%5Bdirection%5D=320%2C5&panorama%5Bid%5D=1296259055_676151706_23_1337278231",
+   "date": "2012",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "West leg to the boiler: Лесная 6 pale mint 2 storeys with young spruce; Лесная 4 blue roof; behind a large oak a light-buff brick multi-storey block at the 4А marker; black sheet-metal fence and gate; low green railing on lawn; chimneys banded."
+  },
+  {
+   "id": "ls-ya12-n",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.305129%2C55.477934&z=18&panorama%5Bpoint%5D=37.305129%2C55.477934&panorama%5Bdirection%5D=230%2C5&panorama%5Bid%5D=1296275583_676132024_23_1337278170",
+   "date": "2012",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "North end: no marked parking, narrow road, trees/lawn in front of the kindergarten fence; Лесная 1 N end with blue balcony fronts, pitched roof, chimneys; informal asphalt patch at house end."
+  },
+  {
+   "id": "ls-ya18-l4",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.302536%2C55.476263&z=18&panorama%5Bpoint%5D=37.302536%2C55.476263&panorama%5Bdirection%5D=330%2C5&panorama%5Bid%5D=1296260120_676149579_23_1535540962",
+   "date": "2018",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 4 already rebuilt as 2-storey flat-roof office with orange siding above grey panels (so rebuild 2012–2018)."
+  },
+  {
+   "id": "ls-ya25-l3",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.303729%2C55.477038&z=18&panorama%5Bpoint%5D=37.303729%2C55.477038&panorama%5Bdirection%5D=200%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 3 frontage: row of multi-stem limes/maples on 5 m lawn strip, 2 m asphalt sidewalk, beige brick house; west curb parallel parking with dashed line; bright green picket fence; parking sign; yellow-white zebra."
+  },
+  {
+   "id": "ls-ya25-l1",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.304498%2C55.477565&z=18&panorama%5Bpoint%5D=37.304498%2C55.477565&panorama%5Bdirection%5D=130%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 1: buff brick, painted white window surrounds, grey-blue painted plinth, glazed balconies with cream-yellow fronts, grey metal canopy, asphalt loop path to entrance, bench and bin, birches/limes."
+  },
+  {
+   "id": "ls-ya25-x",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.303195%2C55.476698&z=18&panorama%5Bpoint%5D=37.303195%2C55.476698&panorama%5Bdirection%5D=90/200/300%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Crossing: E path with benches and low green fence; SW: rubber-surfaced playground (orange slide complex with teal roof, outdoor gym), low green fence, parallel parking on the east curb; Лесная 4 orange; NW: bright green picket fence around wooded kindergarten corner."
+  },
+  {
+   "id": "ls-ya25-w",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.302249%2C55.476065&z=18&panorama%5Bpoint%5D=37.302249%2C55.476065&panorama%5Bdirection%5D=300/40/140/320%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "West leg: Scots pines and spruces along SW side in front of Лесная 6; angled parking and ambulance cars in front of 4А; 4А ochre-yellow multi-storey; Лесная 4 2 storeys orange/grey; SE leg with perpendicular parking and zebra."
+  },
+  {
+   "id": "ls-ya25-l5",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.30254%2C55.476255&z=18&panorama%5Bpoint%5D=37.30254%2C55.476255&panorama%5Bdirection%5D=125/300%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 5: buff brick, grey plinth, plain window reveals, small canopy, green bench; Лесная 4: 2 storeys, grey composite ground floor, orange wood-look siding upper floor, flat roof, side stair/ramp."
+  },
+  {
+   "id": "ls-ya25-4a",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.301526%2C55.476451&z=18&panorama%5Bpoint%5D=37.301526%2C55.476451&panorama%5Bdirection%5D=40/60/200%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Лесная 4А: yellow clinker brick with brown brick pilasters and bands, ≥4 storeys, timber pergola canopy over entrance («Диана»); S: dense trees in front of the boiler concrete fence."
+  },
+  {
+   "id": "ls-ya25-n",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.304875%2C55.477829&z=18&panorama%5Bpoint%5D=37.304875%2C55.477829&panorama%5Bdirection%5D=250/20/230%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "North end: perpendicular marked parking along the bright green kindergarten fence (~20 spaces); Лесная 1 N gable, pitched roof; garage row of ГСК across Пушковых."
+  },
+  {
+   "id": "ls-ya25-kg",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.303729%2C55.477038&z=18&panorama%5Bpoint%5D=37.303729%2C55.477038&panorama%5Bdirection%5D=290%2C5",
+   "date": "2025",
+   "source": "Yandex",
+   "license": "Yandex panorama (reference only, not redistributable)",
+   "viewed": true,
+   "shows": "Kindergarten behind green bar fence: white walls, light grey roofs; rowans and birches outside the fence."
+  },
+  {
+   "id": "ls-troitskinform-2017",
+   "url": "https://троицкинформ.москва (archive October 2017, Google snippet)",
+   "date": "2017-10-02",
+   "source": "Городской ритм / троицкинформ.москва",
+   "license": "—",
+   "viewed": true,
+   "shows": "Snippet: renovated детсад №5 «Теремок» reopened on Monday 2 October 2017 after summer-long repairs."
+  }
+ ],
+ "photoCounts": {
+  "1985": 3,
+  "2005": 21,
+  "2025": 18,
+  "note": "1985: 2 dated ground photos (PastVu 915231 from 1984, 2070208 from 1985–86) + the 1984 USGS aerial; 1990 kindergarten photo counted under nothing (post-1985 context). 2005: 7 dated photos 1995–2000 (5 of them of the kindergarten) + 14 views from 6 Yandex 2012 panoramas (proxy). 2025: 18 views from 8 Yandex 2025 panoramas (+1 from 2018). Wikimedia Commons geosearch (200 m) returned nothing. Target of 10+ per era not met for 1985."
+ }
+}

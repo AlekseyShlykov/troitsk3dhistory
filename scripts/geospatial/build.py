@@ -24,6 +24,7 @@ from central_courts import apply_central_courts, apply_central_presence
 from greenery_1985 import apply_1985, apply_2005, apply_2025
 from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
+from five_streets import apply_street_buildings, apply_street_routes, apply_street_environment, apply_street_clearings
 from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_network2005, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -360,6 +361,7 @@ def main():
     if scope:apply_district_buildings(data, ROOT)
     if scope:central = apply_central_presence(data, ROOT)
     if scope:apply_oktyabrsky_buildings(data, ROOT)
+    if scope:apply_street_buildings(data, ROOT)
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
     reviewed_surfaces=ROOT/'data/overrides/era-surface-review.json'
@@ -383,6 +385,7 @@ def main():
     apply_extension_kerbs(data, ROOT)
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
     if scope:apply_oktyabrsky_network2005(data, ROOT)
+    if scope:apply_street_routes(data, ROOT)
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)
@@ -448,7 +451,9 @@ def main():
     grading = apply_sun_courts(data, ROOT) if scope else {}
     if scope:apply_central_courts(data, central, grading, CONFIG["terrainProcessing"])
     if scope:apply_oktyabrsky_environment(data, ROOT)
+    if scope:apply_street_environment(data, ROOT)
     if scope:apply_1985(data, ROOT);apply_2005(data, ROOT);apply_2025(data, ROOT)
+    if scope:apply_street_clearings(data, ROOT)
     audit_path_continuity(data, ROOT)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():

@@ -23,18 +23,20 @@ describe('owner-requested1985/2005 path continuity',()=>{
    'osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','osm-way-691704719','osm-way-691704721',
    'pool17-gate-walk','s11a-entry-walk','school3-stadium-alley',...Object.keys(paths.withhold),
    // Courtyards of Октябрьский 19–31 (1996–2003) and the ТРИНИТИ/АТС grounds: forest or unproven in 1985 (2026-12-18).
-   ...middle.filter(r=>walking.has(r.kind)&&oktyabrsky.network2005.ways.includes(r.id)).map(r=>r.id)
+   ...middle.filter(r=>walking.has(r.kind)&&oktyabrsky.network2005.ways.includes(r.id)).map(r=>r.id),
+   // Five-street review (2026-12-19): paths photographed only in 2005/2025 (st-<street>-path-*).
+   ...middle.filter(r=>walking.has(r.kind)&&r.id.startsWith('st-')&&!ids.has(r.id)).map(r=>r.id)
   ];
   expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual(later.sort());
-  expect(audit.added1985).toHaveLength(104);
-  expect(old).toHaveLength(359);
+  expect(audit.added1985).toHaveLength(110); // +6 trodden/sidewalk paths of the five-street photo review (2026-12-19)
+  expect(old).toHaveLength(365); // +6 photo-dated walks of the five-street review (2026-12-19)
   expect(Object.keys(survey.endpoints).sort()).toEqual([...ids].sort());
   expect(Object.values(survey.endpoints).flat()).not.toContain('unresolved');
   expect(survey.walkingOnlyComponents).toEqual([]);
   expect(survey.endpoints['kg1-g3-walk']).toEqual(['route:osm-way-27945833','route:kg1-loop']);
   expect(survey.endpoints['osm-way-691939293']).toEqual(['route:osm-way-144338116','route:osm-way-144338109']);
-  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(383); // +11 Октябрьский NE courtyard walks (2026-12-18)
-  expect(roadsAt(data,2025)).toHaveLength(746); // +89 Октябрьский NE routes (2026-12-18)
+  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(389); // +6 five-street review walks (2026-12-19); +11 Октябрьский NE courtyard walks (2026-12-18)
+  expect(roadsAt(data,2025)).toHaveLength(753); // +7 five-street review paths (2026-12-19); +89 Октябрьский NE routes (2026-12-18)
  });
  it('checks the full 1985 walk network against fences, buildings and open passages',()=>{
   const fences=new CollisionWorld(),houses=new CollisionWorld();

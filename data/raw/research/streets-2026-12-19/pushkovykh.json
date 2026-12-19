@@ -1,0 +1,2021 @@
+{
+ "street": "улица Пушковых",
+ "buildings": [
+  {
+   "id": "osm-way-1067985353",
+   "address": "улица Пушковых, 2А",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {
+      "other": "Site occupied (approximately) by single-storey shop «Хозтовары»: light walls, two steep gables facing the street, flat-roofed glazed wing on the E side, clipped shrub row in front. Exact footprint unknown; centre about (1140,905)±20 m."
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-662503",
+      "pk-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "absent",
+     "look": {
+      "other": "Empty plot: meadow with concrete-slab footpath, bare-earth informal parking at the W corner (1110–1130, 895–915)."
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-ya12-p01",
+      "pk-ya12-p02",
+      "pk-ya12-p03"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d9b77a",
+      "wallMaterial": "ceramic/composite tiles",
+      "base": "#6b4a3a",
+      "floors": 6,
+      "roof": "flat",
+      "balconies": "none on street side; glazed stair tower",
+      "entrances": "canopy entrance on NE corner, barrier arm, paver forecourt with red pattern",
+      "other": "brown vertical bands; complete by 2018-08"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p02",
+      "pk-ya25-y6",
+      "pk-ya18-y6"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985: add the «Хозтовары» shop (or at least a placeholder single-storey gabled building) on/near the 2А site.",
+    "2005: no building; consider informal dirt parking."
+   ]
+  },
+  {
+   "id": "osm-way-503252563",
+   "address": "улица Пушковых, 4",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {
+      "other": "Finnish wooden cottages in gardens (vertical boards, low gable roof, glazed veranda); woodland canopy."
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-898419",
+      "pk-pv-1470543",
+      "pk-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e9dcb0",
+      "wallMaterial": "brick + render",
+      "base": "#a0452e",
+      "floors": 2,
+      "roof": "gable/hipped, green metal tiles with dormers",
+      "balconies": "glazed corner bays",
+      "entrances": "individual porches with small green roofs",
+      "other": "red-brick ground-floor bays, brick chimneys; black wrought-iron street fence on red-brick plinth; brown plank guard kiosk at the E gate"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-1077220",
+      "pk-ya12-p03",
+      "pk-ya12-p04"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e8d27a",
+      "wallMaterial": "brick + render",
+      "base": "#a0452e",
+      "floors": 2,
+      "roof": "green metal tiles, dormers",
+      "other": "cream render now yellower; E end fence = brown profiled sheet between red-brick piers"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p03",
+      "pk-ya25-y6"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985: absent is right, but the site should hold Finnish cottages/woodland, not empty ground."
+   ]
+  },
+  {
+   "id": "osm-way-144287596",
+   "address": "улица Пушковых, 6",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {
+      "other": "Finnish cottages / woodland (as №4)."
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-898419",
+      "pk-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e9dcb0",
+      "wallMaterial": "brick + render",
+      "base": "#a0452e",
+      "floors": 2,
+      "roof": "green metal, dormers, chimneys"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-1077220",
+      "pk-ya12-p05",
+      "pk-ya12-p06"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e8d27a",
+      "wallMaterial": "brick + render",
+      "floors": 2,
+      "roof": "green metal, dormers"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p06"
+     ]
+    }
+   },
+   "gameDiffs": []
+  },
+  {
+   "id": "manual-pushkovykh-8",
+   "address": "улица Пушковых, 8",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {
+      "other": "a small detached house is visible near (967,1005)±20 m on the 1984 aerial; identity unknown"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#a8482f",
+      "wallMaterial": "red brick + cream bays",
+      "floors": 2,
+      "roof": "green metal"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-1077220",
+      "pk-ya12-p07",
+      "pk-ya12-p08"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {},
+     "status": "inferred",
+     "evidence": [
+      "pk-ya25-p07"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "2005 presence now supported by the 2000 photo (townhouse row complete), not only the 2012 proxy."
+   ]
+  },
+  {
+   "id": "osm-way-137989346",
+   "address": "улица Пушковых, 7",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "other": "colour unknown (only B/W photos)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-1092673",
+      "pk-pv-662504"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c8b25e",
+      "wallMaterial": "render",
+      "base": "#7a6a55",
+      "floors": 2,
+      "roof": "hipped, grey metal",
+      "balconies": "2 on street side: left glazed with white frames, right open with steel railing and thin canopy",
+      "other": "ochre/mustard tone; grilles on ground-floor windows"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya12-p03"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e6dc55",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped, dark brown metal",
+      "balconies": "left glazed white PVC, right open with canopy",
+      "other": "blue address plate; dense shrub row in front"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p03",
+      "pk-ya25-y1"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Already handled by three-streets-era-specs (2012 #d5c595, grey-blue roof); 2025 spec #dfcc72 with roof #8f8782. The 2025 roof reads dark brown (#6b4a3a). Minor."
+   ]
+  },
+  {
+   "id": "osm-way-137989347",
+   "address": "улица Пушковых, 9",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8cdb4",
+      "wallMaterial": "sand-lime brick",
+      "base": "#d0c4aa",
+      "floors": 5,
+      "roof": "flat",
+      "other": "series 1-447С-53 (OSM); base colour unknown"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-osm-2026",
+      "pk-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8cdb4",
+      "wallMaterial": "sand-lime brick",
+      "base": "#c99a8a",
+      "floors": 5,
+      "roof": "flat",
+      "entrances": "wide flat ribbed pale-grey metal canopy on two posts over a raised concrete porch with a bench; brown double wooden doors; barred ground-floor windows"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya12-p05",
+      "pk-ya12-p04"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8cdb4",
+      "wallMaterial": "sand-lime brick",
+      "base": "#8e2f2a",
+      "floors": 5,
+      "roof": "flat",
+      "entrances": "porch steps painted red"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p05",
+      "pk-ya25-y1"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Era specs already give 2012 base #a77f77; 2012 view reads paler pink (#c99a8a). 2025 dark red (#8e2f2a) matches the facade spec. Minor."
+   ]
+  },
+  {
+   "id": "osm-way-83914110",
+   "address": "улица Пушковых, 7А",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {},
+     "status": "inferred",
+     "evidence": []
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {},
+     "status": "unknown",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d6c7a6",
+      "wallMaterial": "sand-lime brick",
+      "base": "#9a9a94",
+      "floors": 4,
+      "roof": "flat"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-y2"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "No new difference; no 2012 yard panorama exists."
+   ]
+  },
+  {
+   "id": "osm-way-144287601",
+   "address": "улица Пушковых, 10А (garages)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "other": "long E–W garage row visible on 1984 aerial at this position"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e2ded2",
+      "wallMaterial": "sand-lime brick",
+      "floors": 1,
+      "roof": "flat",
+      "other": "grey/galvanised double doors, open concrete apron, NO fence"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-ya12-p09",
+      "pk-ya12-p10"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e2ded2",
+      "wallMaterial": "sand-lime brick",
+      "floors": 1,
+      "roof": "flat",
+      "other": "doors grey/blue/teal; green welded-mesh fence ~2 m with gates and yellow bollards"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p10",
+      "pk-ya25-p08"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985: garages probably existed (aerial) but game shows absent.",
+    "2025-only: add the green mesh fence; 2005 must have none."
+   ]
+  },
+  {
+   "id": "osm-way-138114946",
+   "address": "Школьная улица, 1 (cross-street; its NE end fronts Pushkovykh)",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {},
+     "status": "inferred",
+     "evidence": [
+      "pk-pv-663993"
+     ]
+    },
+    "2005": {
+     "stage": "construction",
+     "look": {
+      "other": "NE part is an unfinished concrete frame (already in 2012); SW part finished red-brick/white tower. Plank fence round the site."
+     },
+     "status": "inferred",
+     "evidence": [
+      "pk-ya12-p08"
+     ]
+    },
+    "2025": {
+     "stage": "construction",
+     "look": {
+      "wall": "#bfbab0",
+      "wallMaterial": "concrete frame, white panels, red-brick infill",
+      "floors": 9,
+      "other": "abandoned frame without windows over the NE ~40 m of the footprint; green sheet fence with razor wire"
+     },
+     "status": "verified",
+     "evidence": [
+      "pk-ya25-p07",
+      "pk-ya25-p08",
+      "pk-ya25-p05",
+      "pk-ya25-p06"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Game shows the whole footprint as a complete 9-storey block; the NE end at about (915–940, 950–988) should be an abandoned open frame in 2005 and 2025. Pass to the Школьная researcher."
+   ]
+  },
+  {
+   "id": "osm-way-138003855",
+   "address": "улица Пушковых, 1",
+   "eras": {
+    "1985": {},
+    "2005": {},
+    "2025": {}
+   },
+   "gameDiffs": [
+    "No usable view this pass (screened); keep previous model."
+   ]
+  },
+  {
+   "id": "osm-way-138003856",
+   "address": "улица Пушковых, 3",
+   "eras": {
+    "1985": {},
+    "2005": {},
+    "2025": {}
+   },
+   "gameDiffs": [
+    "2012: white render, grey metal hipped roof, chimneys, figured gable with round window, as already modelled."
+   ]
+  },
+  {
+   "id": "osm-way-144315524",
+   "address": "улица Пушковых, 5",
+   "eras": {
+    "1985": {},
+    "2005": {},
+    "2025": {}
+   },
+   "gameDiffs": [
+    "Kindergarten; see fence diff. 1979 photo suggests flat roof then, pitched roof later; pass to the Пионерская researcher."
+   ]
+  },
+  {
+   "id": "osm-way-517920524",
+   "address": "улица Пушковых, 10",
+   "eras": {
+    "1985": {},
+    "2005": {},
+    "2025": {}
+   },
+   "gameDiffs": [
+    "Not viewed."
+   ]
+  },
+  {
+   "id": "osm-way-1266064041",
+   "address": "улица Пушковых, 10с2",
+   "eras": {
+    "1985": {},
+    "2005": {},
+    "2025": {}
+   },
+   "gameDiffs": [
+    "Not viewed."
+   ]
+  },
+  {
+   "id": "osm-way-214641261",
+   "address": "улица Пушковых, 12с49",
+   "eras": {
+    "1985": {},
+    "2005": {},
+    "2025": {}
+   },
+   "gameDiffs": [
+    "Not viewed."
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "footway",
+   "surface": "slabs",
+   "points": [
+    [
+     1129,
+     850
+    ],
+    [
+     1091,
+     883
+    ],
+    [
+     964,
+     998
+    ],
+    [
+     932,
+     1027
+    ]
+   ],
+   "width": 1.4,
+   "status": "verified (2012 proxy + 2000 article)",
+   "evidence": [
+    "pk-ya12-p03",
+    "pk-ya12-p04",
+    "pk-ya12-p05",
+    "pk-ya12-p06",
+    "pk-pv-1077220"
+   ],
+   "note": "Grey concrete slabs on the verge ~0.6 m from the kerb, with brown steel bollards ~0.7 m tall every ~4 m on the kerb side."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     1129,
+     850
+    ],
+    [
+     1091,
+     883
+    ],
+    [
+     964,
+     998
+    ],
+    [
+     932,
+     1027
+    ]
+   ],
+   "width": 2.0,
+   "status": "verified",
+   "evidence": [
+    "pk-ya25-p03",
+    "pk-ya25-p04",
+    "pk-ya25-p06",
+    "pk-ya25-p07"
+   ],
+   "note": "Asphalt directly behind the kerb; bollards gone."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     1098,
+     892
+    ],
+    [
+     970,
+     1006
+    ],
+    [
+     938,
+     1034
+    ]
+   ],
+   "width": 1.5,
+   "status": "inferred",
+   "evidence": [
+    "pk-pv-1077220",
+    "pk-pv-662504"
+   ],
+   "note": "The public footway that the townhouse plots later took over; exact line unknown (estimated ~10 m NE of the centreline)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     1072,
+     866
+    ],
+    [
+     1040,
+     895
+    ],
+    [
+     1004,
+     930
+    ],
+    [
+     975,
+     958
+    ]
+   ],
+   "width": 1.8,
+   "status": "inferred (2012/2025 seen)",
+   "evidence": [
+    "pk-ya12-p04",
+    "pk-ya25-p05"
+   ],
+   "note": "SW-side footway behind a lawn strip with a tree row, in front of №7 and №9; 1985 assumed."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     930,
+     1018
+    ],
+    [
+     905,
+     1012
+    ],
+    [
+     880,
+     1000
+    ]
+   ],
+   "width": 1.8,
+   "status": "verified",
+   "evidence": [
+    "pk-ya12-p08",
+    "pk-ya25-p08"
+   ],
+   "note": "Through the corner garden at Школьная; shrub row along it."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "paving_stones",
+   "points": [
+    [
+     1118,
+     885
+    ],
+    [
+     1130,
+     905
+    ]
+   ],
+   "width": 1.6,
+   "status": "verified",
+   "evidence": [
+    "pk-ya18-y6",
+    "pk-ya25-y6"
+   ],
+   "note": "Paver path from the kerb to 2А; pavers also round the 2А forecourt."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "footway",
+   "surface": "slabs",
+   "points": [
+    [
+     1118,
+     866
+    ],
+    [
+     1135,
+     890
+    ],
+    [
+     1150,
+     905
+    ]
+   ],
+   "width": 0.9,
+   "status": "verified",
+   "evidence": [
+    "pk-ya12-p02"
+   ],
+   "note": "Single-slab path across the empty 2А meadow."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     1024,
+     870
+    ],
+    [
+     1033,
+     880
+    ],
+    [
+     1056,
+     908
+    ]
+   ],
+   "width": 4,
+   "status": "verified 2012/2025",
+   "evidence": [
+    "pk-ya12-p04",
+    "pk-ya25-y1"
+   ],
+   "note": "Already in game (osm-way-144319260); OK."
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1015,
+     866
+    ],
+    [
+     1030,
+     853
+    ],
+    [
+     1050,
+     872
+    ],
+    [
+     1035,
+     886
+    ]
+   ],
+   "spaces": 14,
+   "status": "verified presence; outline ±10 m",
+   "evidence": [
+    "pk-ya25-y1",
+    "pk-ya25-y2"
+   ],
+   "note": "Asphalt with white bay lines, low blue decorative steel barrier (~0.6 m) along the edge; 2005 unknown, no yard panorama."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     897,
+     1042
+    ],
+    [
+     930,
+     1036
+    ],
+    [
+     938,
+     1060
+    ],
+    [
+     902,
+     1066
+    ]
+   ],
+   "spaces": 12,
+   "status": "verified 2012/2025; outline ±10 m",
+   "evidence": [
+    "pk-ya12-p08",
+    "pk-ya25-p08"
+   ],
+   "note": "N of the street at the FIAE side; asphalt, perpendicular parking, red-brick wall behind."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1140,
+     862
+    ],
+    [
+     1160,
+     882
+    ],
+    [
+     1172,
+     871
+    ],
+    [
+     1152,
+     851
+    ]
+   ],
+   "spaces": 8,
+   "status": "inferred outline",
+   "evidence": [
+    "pk-ya25-y6"
+   ],
+   "note": "E of 2А along the service road."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "points": [
+    [
+     1108,
+     898
+    ],
+    [
+     1125,
+     912
+    ],
+    [
+     1135,
+     902
+    ],
+    [
+     1118,
+     888
+    ]
+   ],
+   "spaces": 4,
+   "status": "verified presence (2012)",
+   "evidence": [
+    "pk-ya12-p03"
+   ],
+   "note": "Bare-earth informal parking on the 2А plot."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     1085,
+     875
+    ],
+    [
+     935,
+     1012
+    ]
+   ],
+   "spaces": 30,
+   "status": "verified",
+   "evidence": [
+    "pk-ya12-p03",
+    "pk-ya12-p05",
+    "pk-ya25-p08"
+   ],
+   "note": "Kerbside parallel parking along the SW kerb (line, not polygon); 2025 also marked bays at the W end (S kerb near 820–860)."
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 1.6,
+   "color": "#1f1f1f",
+   "points": [
+    [
+     1094,
+     889
+    ],
+    [
+     1050,
+     929
+    ],
+    [
+     1000,
+     975
+    ],
+    [
+     968,
+     1003
+    ],
+    [
+     940,
+     1028
+    ]
+   ],
+   "status": "verified (2012); 2025 hidden by vegetation",
+   "evidence": [
+    "pk-ya12-p03",
+    "pk-ya12-p04",
+    "pk-ya12-p05",
+    "pk-ya12-p07"
+   ],
+   "note": "Black wrought-iron bars on a low red-brick plinth, red-brick piers at gates; line ~9–10 m NE of the centreline (±3 m)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#5a3a2c",
+   "points": [
+    [
+     1096,
+     891
+    ],
+    [
+     1110,
+     908
+    ]
+   ],
+   "status": "verified 2018/2025; 2005 inferred",
+   "evidence": [
+    "pk-ya18-y6",
+    "pk-ya25-y6"
+   ],
+   "note": "Brown profiled sheet between red-brick piers, E end of townhouse 4."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "concrete",
+   "height": 2.4,
+   "color": "#bcb6a6",
+   "points": [
+    [
+     1105,
+     935
+    ],
+    [
+     1165,
+     905
+    ]
+   ],
+   "status": "verified presence, line approximate ±15 m",
+   "evidence": [
+    "pk-ya12-p02",
+    "pk-ya12-p03"
+   ],
+   "note": "Square-pattern decorative panels with red finials closing the 2А plot to the N/NE (PO-2-like). Check against the ИЗМИРАН po2 line."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 2.3,
+   "color": "#6b6358",
+   "points": [
+    [
+     988,
+     970
+    ],
+    [
+     957,
+     991
+    ],
+    [
+     927,
+     1017
+    ],
+    [
+     905,
+     993
+    ]
+   ],
+   "status": "verified (2012)",
+   "evidence": [
+    "pk-ya12-p06",
+    "pk-ya12-p07",
+    "pk-ya12-p08"
+   ],
+   "note": "MATERIAL IS WOOD: weathered grey vertical planks round the frame site; no wooden style exists, so use solid-metal coloured as grey wood."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.2,
+   "color": "#2f6b52",
+   "points": [
+    [
+     988,
+     970
+    ],
+    [
+     957,
+     991
+    ],
+    [
+     927,
+     1017
+    ],
+    [
+     905,
+     993
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pk-ya25-p05",
+    "pk-ya25-p06",
+    "pk-ya25-p07",
+    "pk-ya25-p08"
+   ],
+   "note": "Green profiled sheet on a 0.5 m concrete footing, razor-wire coil on top."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.2,
+   "color": "#6e7275",
+   "points": [
+    [
+     928,
+     853
+    ],
+    [
+     984,
+     919
+    ],
+    [
+     1026,
+     883
+    ],
+    [
+     989,
+     839
+    ],
+    [
+     973,
+     852
+    ],
+    [
+     954,
+     830
+    ],
+    [
+     937,
+     845
+    ],
+    [
+     928,
+     853
+    ]
+   ],
+   "status": "verified (yard sides); full ring from OSM barrier=fence way 144315527",
+   "evidence": [
+    "pk-ya25-y1",
+    "pk-ya25-y2",
+    "pk-osm-2026"
+   ],
+   "note": "Grey corrugated/profiled steel with a swing gate opposite №9; the W side shared with the kindergarten fence."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "mesh",
+   "height": 2.0,
+   "color": "#2f6b45",
+   "points": [
+    [
+     705,
+     1045
+    ],
+    [
+     800,
+     1043
+    ],
+    [
+     901,
+     1046
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pk-ya25-p10",
+    "pk-ya25-p08"
+   ],
+   "note": "Green 3D welded-mesh panels with gates in front of the 10А garages; NOT present in 2012."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 0.6,
+   "color": "#2a4fb0",
+   "points": [
+    [
+     1015,
+     866
+    ],
+    [
+     1030,
+     853
+    ],
+    [
+     1050,
+     872
+    ]
+   ],
+   "status": "verified presence, line approximate",
+   "evidence": [
+    "pk-ya25-y1",
+    "pk-ya25-y2"
+   ],
+   "note": "Low blue decorative steel barrier at the yard parking."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "mesh",
+   "height": 1.5,
+   "color": "#8c9088",
+   "points": [
+    [
+     928,
+     853
+    ],
+    [
+     881,
+     892
+    ],
+    [
+     938,
+     958
+    ]
+   ],
+   "status": "verified type, line from game",
+   "evidence": [
+    "pk-pv-1224159",
+    "pk-pv-1657273"
+   ],
+   "note": "Kindergarten (Пушковых 5) fence in 1979/1986: steel-frame mesh panels between posts, not green bars."
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    897,
+    1008
+   ],
+   "size": [
+    30,
+    25
+   ],
+   "surface": "ground",
+   "items": [
+    {
+     "kind": "play-climber",
+     "position": [
+      893,
+      1010
+     ]
+    },
+    {
+     "kind": "bench",
+     "position": [
+      902,
+      1004
+     ]
+    }
+   ],
+   "status": "verified items; positions ±8 m",
+   "evidence": [
+    "pk-ya25-p08"
+   ],
+   "note": "Corner garden under big oaks; old brown steel ladder/climbing frame (Soviet type, so possibly also 1985/2005, unverified)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    1055,
+    868
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "surface": "ground",
+   "items": [],
+   "status": "verified presence",
+   "evidence": [
+    "pk-ya25-y1"
+   ],
+   "note": "Washing-line posts in the №7/№9 yard (no game kind; use posts)."
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     1040,
+     960,
+     45,
+     25,
+     30,
+     "wood",
+     16
+    ],
+    [
+     1125,
+     945,
+     25,
+     20,
+     10,
+     "birchwood",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     1085,
+     872,
+     935,
+     1010,
+     8,
+     "birch",
+     12,
+     1.5
+    ]
+   ],
+   "shrubs": [
+    [
+     1045,
+     905,
+     1075,
+     878,
+     1.5,
+     0,
+     "shrubs"
+    ]
+   ],
+   "note": "NE side = woodland and cottage gardens (aerial pk-usgs1984); street rows of birch/lime both sides (pk-pv-662504). Existing g85-push zones are compatible; strengthen the NE woodland."
+  },
+  "2005": {
+   "groves": [
+    [
+     895,
+     1010,
+     18,
+     15,
+     8,
+     "lime",
+     17
+    ]
+   ],
+   "rows": [],
+   "shrubs": [
+    [
+     1043,
+     893,
+     1070,
+     869,
+     1.8,
+     1,
+     "shrubs"
+    ],
+    [
+     1092,
+     887,
+     945,
+     1025,
+     1.8,
+     0,
+     "shrubs"
+    ],
+    [
+     930,
+     1020,
+     900,
+     1010,
+     1.3,
+     1,
+     "hedge"
+    ]
+   ],
+   "note": "Existing e-e05-push rows are close to 2012. Add: oak/lime grove in the Школьная corner garden; lilac/loose shrubs along the townhouse fence; shrub row in front of №7; low clipped shrub row along the corner-garden footpath. Young spruces (3–5 m) in front of the townhouses."
+  },
+  "2025": {
+   "groves": [
+    [
+     895,
+     1010,
+     18,
+     15,
+     8,
+     "lime",
+     19
+    ],
+    [
+     1060,
+     935,
+     40,
+     10,
+     12,
+     "fir",
+     9
+    ],
+    [
+     1020,
+     885,
+     20,
+     15,
+     8,
+     "yard",
+     16
+    ]
+   ],
+   "rows": [
+    [
+     1130,
+     852,
+     935,
+     1012,
+     9,
+     "lime",
+     17,
+     2
+    ],
+    [
+     1121,
+     842,
+     1083,
+     875,
+     9,
+     "birch",
+     16,
+     2
+    ],
+    [
+     1080,
+     868,
+     980,
+     955,
+     10,
+     "yard",
+     16,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     1043,
+     893,
+     1070,
+     869,
+     1.9,
+     1,
+     "shrubs"
+    ],
+    [
+     1092,
+     887,
+     945,
+     1025,
+     2.5,
+     1,
+     "shrubs"
+    ],
+    [
+     930,
+     1020,
+     900,
+     1010,
+     1.4,
+     1,
+     "hedge"
+    ],
+    [
+     1112,
+     885,
+     1125,
+     878,
+     1.3,
+     0,
+     "shrubs"
+    ]
+   ],
+   "note": "Game currently has ~0 trees on Pushkovykh in 2025 (only 8 near Центральная). Panoramas show continuous tall limes/maples/birches on both sides, spruces 8–10 m in front of the townhouses, big oaks at the Школьная corner, a larch on the 2А lawn (1120,880), yellow ornamental shrubs at 2А."
+  }
+ },
+ "roadsFix": [
+  {
+   "id": "osm-way-27950931",
+   "eras": [
+    1985
+   ],
+   "why": "Missing in game 1985. Street existed (pk-pv-663993 1986 asphalt at the Школьная corner, pk-pv-662504 1977, pk-usgs1984)."
+  },
+  {
+   "id": "osm-way-27950960",
+   "eras": [
+    1985
+   ],
+   "why": "Same; links to FIAE checkpoint (pk-pv-903706)."
+  }
+ ],
+ "otherMissing": [
+  {
+   "what": "Industrial-yard buildings inside OSM way 144315527",
+   "where": [
+    [
+     1000,
+     850
+    ],
+    [
+     1025,
+     875
+    ]
+   ],
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "status": "2025 verified; 1985 inferred from aerial U-shaped compound",
+   "evidence": [
+    "pk-ya25-y1",
+    "pk-ya25-y2",
+    "pk-usgs1984"
+   ],
+   "note": "One-storey yellow rendered building with rusty red metal roof plus grey sheet sheds; positions ±15 m."
+  },
+  {
+   "what": "Brown plank guard kiosk at townhouse-4 gate",
+   "where": [
+    [
+     1092,
+     892
+    ]
+   ],
+   "eras": [
+    2005,
+    2025
+   ],
+   "status": "verified",
+   "evidence": [
+    "pk-ya12-p03",
+    "pk-ya25-p03"
+   ],
+   "note": "~3 × 2.5 m, pitched corrugated roof."
+  },
+  {
+   "what": "Red-brown waste-bin shed on S verge",
+   "where": [
+    [
+     850,
+     1028
+    ]
+   ],
+   "eras": [
+    2025
+   ],
+   "status": "verified presence; position ±10 m",
+   "evidence": [
+    "pk-ya25-p10"
+   ]
+  },
+  {
+   "what": "2025 roadworks (perforated grey steel barriers, excavator) on SW side in front of №9 and at the Школьная corner",
+   "where": [
+    [
+     1000,
+     940
+    ],
+    [
+     935,
+     1015
+    ]
+   ],
+   "eras": [
+    2025
+   ],
+   "status": "verified, temporary (July 2025)",
+   "evidence": [
+    "pk-ya25-p04",
+    "pk-ya25-p06",
+    "pk-ya25-p07"
+   ],
+   "note": "Optional; transient."
+  }
+ ],
+ "removeFromGame": [
+  {
+   "what": "Kindergarten fence style green picket in 1985",
+   "id": "school-fence-osm-way-144315524-0",
+   "eras": [
+    1985
+   ],
+   "why": "1979/1986 photos show mesh panels in steel frames; green bars are a modern assumption."
+  },
+  {
+   "what": "Garages 10А absent in 1985",
+   "id": "osm-way-144287601",
+   "eras": [
+    1985
+   ],
+   "why": "1984 aerial shows a long E–W garage row there (inferred); do not hide the building in 1985 without checking."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "pk-ya12-p01",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296304480_676149979_23_1337278456&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1127.4,
+    848.8
+   ],
+   "shows": "Pushkovykh/Центральная junction: №3/1 white render with round-window gable; 2А site behind trees is open ground with corrugated shed; NE verge lawn with stump; beige concrete-panel fence far NE; brown guard kiosk at townhouse-4 gate. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p02",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296302818_676149068_23_1752492850&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1109.9,
+    858.5
+   ],
+   "shows": "2А six-storey buff tiled block with brown bands; lawn, larch, yellow ornamental shrubs; asphalt footway on curb."
+  },
+  {
+   "id": "pk-ya12-p02",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296303777_676149318_23_1337278455&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1120.0,
+    855.8
+   ],
+   "shows": "2А site = meadow with concrete-slab footpath to NE; decorative square-pattern concrete fence with red finials ~50–60 m back; forest behind. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p03",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296299486_676146067_23_1752492841&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1074.6,
+    890.3
+   ],
+   "shows": "№7 bright lemon-yellow, blue house-number plate, dense loose shrub row 1.5–2 m along street front; zebra crossings (yellow/white) near 2А; NE footway now asphalt."
+  },
+  {
+   "id": "pk-ya12-p03",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296300198_676146332_23_1337278445&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1082.1,
+    887.5
+   ],
+   "shows": "Townhouse 4: red-brick lower/cream upper, green roof, black wrought-iron fence with red-brick piers, brown plank kiosk at gate, slab paving; NE lot of bare earth used as parking with plain concrete fence behind; №7 ochre render, left balcony glazed, right open with canopy; NE footway = concrete slabs with brown bollards. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p04",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296296167_676143092_23_1752492830&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1039.5,
+    921.8
+   ],
+   "shows": "Spruces ~8–10 m and shrubs now hide the townhouse fence; asphalt NE footway; temporary perforated-steel roadworks fence and excavator on SW side in front of №9."
+  },
+  {
+   "id": "pk-ya12-p04",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296297316_676143803_23_1337278438&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1051.7,
+    914.3
+   ],
+   "shows": "Townhouses 4/6 behind black fence, lilac; slab footway + bollards; driveway between №7 and №9 (asphalt), cars parked on verge; №9 buff sand-lime brick, unpainted base; big birch, maples, spruce. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p05",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296292262_676139661_23_1752495290&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    998.2,
+    958.2
+   ],
+   "shows": "№9 base now painted dark red; SW asphalt footway set back behind lawn with tree row; green profiled-sheet fence with razor wire around the abandoned frame NW of №9."
+  },
+  {
+   "id": "pk-ya12-p05",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296293943_676140842_23_1337278430&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1016.0,
+    945.7
+   ],
+   "shows": "Townhouse row 6 (dormers, chimneys); №9 entrance with flat ribbed canopy on posts, asphalt forecourt, spruces/birches; parallel parking on SW kerb. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p06",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296290172_676137872_23_1752495294&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    976.1,
+    977.1
+   ],
+   "shows": "Green profiled-sheet fence + razor wire on concrete footing, abandoned grey concrete frame behind; roadworks barriers."
+  },
+  {
+   "id": "pk-ya12-p06",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296290172_676137531_23_1337278423&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    976.1,
+    980.7
+   ],
+   "shows": "Townhouse 6/8; weathered grey wooden plank fence ~2.2 m along SW side (frame site). [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p07",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296286567_676135027_23_1752495301&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    938.0,
+    1007.3
+   ],
+   "shows": "Abandoned 9+ storey concrete frame with red-brick infill (NE end of Школьная 1 footprint) behind green sheet fence with razor wire."
+  },
+  {
+   "id": "pk-ya12-p07",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296286794_676134566_23_1337278419&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    940.4,
+    1012.2
+   ],
+   "shows": "Townhouse 8 red brick + cream, black fence; plank fence SW; Школьная junction. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p08",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296284541_676133427_23_1752495309&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    916.6,
+    1024.2
+   ],
+   "shows": "Same parking N of street; corner garden with large oaks, bench, old brown metal climbing frame; garages 10А with green mesh fence and gate."
+  },
+  {
+   "id": "pk-ya12-p08",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296285471_676133790_23_1337278414&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    926.4,
+    1020.4
+   ],
+   "shows": "Frame already standing in 2012 behind plank fence; asphalt parking N of street (~10 cars) with red-brick wall; corner garden with oaks/limes and shrub row along footpath; garages 10А to the W. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p09",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296279372_676132557_23_1752495317&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    861.9,
+    1033.5
+   ],
+   "shows": "Garages behind fence; parked cars both kerbs."
+  },
+  {
+   "id": "pk-ya12-p09",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296277773_676132123_23_1337278167&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    845.0,
+    1038.1
+   ],
+   "shows": "Garages 10А white sand-lime brick, grey steel doors, open concrete apron, no fence; FIAE beige 3-storey behind. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-p10",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296275956_676132354_23_1752495322&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    825.8,
+    1035.6
+   ],
+   "shows": "Garages behind green 3D welded-mesh fence ~2 m with yellow bollards; doors grey/blue/teal; marked bays on S kerb; red-brown waste-bin shed on S verge."
+  },
+  {
+   "id": "pk-ya12-p10",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296275583_676132024_23_1337278170&panorama[full]=true",
+   "date": "2012-05-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    821.9,
+    1039.1
+   ],
+   "shows": "Garages unfenced; S side asphalt footway with concrete lamp post; lawn and maples; Школьная 2 (9 storeys) to SW. [2005 proxy: 2012]"
+  },
+  {
+   "id": "pk-ya25-y1",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296295306_676146852_23_1752492748&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1030.4,
+    882.0
+   ],
+   "shows": "Yard between №7, №9: asphalt parking with white bay lines behind low blue decorative steel barrier (~0.6 m); washing-line posts; industrial yard behind grey corrugated-steel fence with gate, one-storey yellow building and sheds with rusty roofs; №9 red-painted base and porch steps."
+  },
+  {
+   "id": "pk-ya25-y2",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296293523_676148887_23_1752492771&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1011.6,
+    860.4
+   ],
+   "shows": "Yard between №9 and №7А: parking lot (~8 cars), blue low barrier, asphalt path S along grey corrugated fence of industrial yard; №7А buff brick 4 storeys grey base."
+  },
+  {
+   "id": "pk-ya25-y6",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296302822_676146013_23_1752492715&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1109.9,
+    890.8
+   ],
+   "shows": "2А entrance with canopy, barrier arm, paving with red pattern; parking E of 2А (~8 cars); townhouse-4 east fence brown sheet + brick piers ~2 m."
+  },
+  {
+   "id": "pk-ya18-y6",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296301926_676147976_23_1535540879&panorama[full]=true",
+   "date": "2018-08-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1100.4,
+    870.0
+   ],
+   "shows": "2А complete (light cladding, brown bands, glass stair); paver footpath; green bollard; townhouse-4 east fence = brown profiled sheet between red-brick piers. [later than 2005; not a 2005 proxy]"
+  },
+  {
+   "id": "pk-ya25-p01",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296304415_676150227_23_1752492907&panorama[full]=true",
+   "date": "2025-07-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1126.7,
+    846.2
+   ],
+   "shows": "Same junction 2025: 2А complete, larch on lawn, asphalt footway on curb."
+  },
+  {
+   "id": "pk-ya18-p01",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296304276_676150328_23_1535540874&panorama[full]=true",
+   "date": "2018-08-15",
+   "source": "Yandex panorama",
+   "license": "Yandex terms; reference viewing only, not redistributed",
+   "viewed": true,
+   "camera": [
+    1125.3,
+    845.1
+   ],
+   "shows": "2А already complete in Aug 2018. [later than 2005; not a 2005 proxy]"
+  },
+  {
+   "id": "pk-pv-662504",
+   "url": "https://pastvu.com/p/662504",
+   "date": "1977",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Street looking NW in winter: lamp posts with star decoration, birch/lime rows both sides, low shrubs NE side, wide snow-covered carriageway; FIAE gate at far end."
+  },
+  {
+   "id": "pk-pv-662503",
+   "url": "https://pastvu.com/p/662503",
+   "date": "1977",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Shop «Хозтовары» (single storey, light walls, two gables, flat-roofed glazed wing) behind a clipped shrub row; caption: demolished, site now the business incubator (= Пушковых 2А)."
+  },
+  {
+   "id": "pk-pv-898419",
+   "url": "https://pastvu.com/p/898419",
+   "date": "1980–1990",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Finnish wooden cottage (vertical boarding, low gable roof, glazed porch) used as «Тау-клуб» late 1970s–perestroika on ул. Академическая (= Пушковых); caption: replaced by townhouses. Loose shrub hedge in front."
+  },
+  {
+   "id": "pk-pv-1470543",
+   "url": "https://pastvu.com/p/1470543",
+   "date": "1955–1957",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Same cottage area N of the street: several Finnish cottages with glazed verandas (context, earlier than era)."
+  },
+  {
+   "id": "pk-pv-663993",
+   "url": "https://pastvu.com/p/663993",
+   "date": "1986",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Asphalt carriageway at the Pushkovykh/Школьная corner (camera ~941,1027 looking SW), lamp, trees; Школьная 2/4 in background; no Школьная 1 visible."
+  },
+  {
+   "id": "pk-pv-903706",
+   "url": "https://pastvu.com/p/903706",
+   "date": "1976–1979",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "May Day crowd at FIAE checkpoint №1 at the W end of Pushkovykh: asphalt footway with kerb, grass verge, white plastered wall fence, water tower."
+  },
+  {
+   "id": "pk-pv-1224159",
+   "url": "https://pastvu.com/p/1224159",
+   "date": "1979",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "From Пионерская towards Школьная: kindergarten (now Пушковых 5) low white flat-roofed block, mesh-panel fence between posts, wooden shade veranda; Пионерская 1."
+  },
+  {
+   "id": "pk-pv-1657273",
+   "url": "https://pastvu.com/p/1657273",
+   "date": "1986",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Kindergarten exit onto Пионерская: steel-frame mesh fence panels with gate ~1.5 m, asphalt path, birches, lilac, swing frame; white sand-lime brick block behind."
+  },
+  {
+   "id": "pk-pv-809675",
+   "url": "https://pastvu.com/p/809675",
+   "date": "1990–2000",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "«Межа» path N of the street (osm-way-45855029): left plain concrete-panel fence of «Магнитка», right PO-2 fence of ИЗМИРАН, mature trees."
+  },
+  {
+   "id": "pk-pv-772599",
+   "url": "https://pastvu.com/p/772599",
+   "date": "1965–1980",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Wooden shop «Хлеб/Промтовары» at the ИЗМИРАН gate on ул. Академическая, plain concrete-panel fence; presence in 1985 unknown."
+  },
+  {
+   "id": "pk-pv-1077220",
+   "url": "https://pastvu.com/p/1077220",
+   "date": "2000",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Townhouses (now 4/6/8) just completed, landscaping under way; caption: public footway replaced by narrow slab path on the verge next to carriageway; big tree on verge."
+  },
+  {
+   "id": "pk-pv-1092673",
+   "url": "https://pastvu.com/p/1092673",
+   "date": "1948–1949",
+   "source": "PastVu",
+   "license": "PastVu, author rights; reference only",
+   "viewed": true,
+   "shows": "Пушковых 7 under construction; caption: street formerly Академическая."
+  },
+  {
+   "id": "pk-usgs1984",
+   "url": "https://etomesto.com/map-moskva_troitsk-sputnik/?x=37.3080&y=55.4770",
+   "date": "1984-10-03",
+   "source": "USGS scene via etomesto (= usgs-1984-troitsk-etomesto)",
+   "license": "Reference facts only",
+   "viewed": true,
+   "shows": "Street line present; NE side dense tree canopy with a straight line (fence/path) ~25 m NE of the kerb and several small detached houses near the 4/8 and 2А sites; U-shaped light compound in the industrial plot S of №9; long E–W garage row at the 10А position. Georeferencing offset ~15–20 m."
+  },
+  {
+   "id": "pk-osm-2026",
+   "url": "https://www.openstreetmap.org/way/137989347",
+   "date": "2026",
+   "source": "OSM (Overpass)",
+   "license": "ODbL",
+   "viewed": true,
+   "shows": "Пушковых 9 design:ref 1-447С-53; way 144315527 barrier=fence landuse=industrial; no building mapped for the abandoned frame other than Школьная 1 footprint."
+  }
+ ],
+ "photoCounts": {
+  "1985": 9,
+  "2005": 11,
+  "2025": 13,
+  "note": "1985: 8 dated PastVu photos 1976–2000 (662504, 662503, 898419, 663993, 903706, 1224159, 1657273, 809675) + USGS aerial 1984; only 5 of them show the Pushkovykh frontage itself. 772599 (1965–80) and 1470543 (1955–57) are context only. 2005: 1 real photo (PastVu 1077220, 2000) + 10 Yandex panoramas of 2012-05-15 used as a labelled proxy; 2 panoramas of 2018 seen but not counted. 2025: 13 Yandex panoramas of 2025-07-15 (10 street + 3 yard). Each panorama was viewed as 6 × 60° sectors."
+ }
+}

@@ -1,0 +1,1837 @@
+{
+ "street": "Спортивная улица",
+ "buildings": [
+  {
+   "id": "history-sportivnaya-1-1-447",
+   "address": "Спортивная улица, 1 (4-этажный кирпичный 1-447С-7, 1963, снесён)",
+   "footprint": [
+    [
+     818.2,
+     622.0
+    ],
+    [
+     825.9,
+     630.4
+    ],
+    [
+     865.3,
+     594.2
+    ],
+    [
+     857.7,
+     585.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "open steel-rail balconies, painted",
+      "entrances": "entrances on the SW (yard) side, small concrete canopies (inferred)",
+      "other": "48 flats"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport1-hist",
+      "sp-pv-780411",
+      "sp-pv-662500"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly open steel balconies, a few glazed (2012 proxy)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-863-616",
+      "sp-y12-832-646"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-news-sport1-2022",
+      "sp-y24-825-540",
+      "sp-y25-861-625"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "MISSING in game in 1985 and 2005 (game noted 'reliable outline not found'): OSM way 137447154 v5 gives the outline; add as 4-storey brick 1-447С-7 like Спортивная 6/8.",
+    "Resettled July 2022, demolished 2022-2023; absent in 2025 (site = parking + new 3 west end)."
+   ]
+  },
+  {
+   "id": "history-sportivnaya-3-1-515",
+   "address": "Спортивная улица, 3 (пятиэтажка 1-515, снесена)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "open balconies with panel/steel parapets (inferred)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "mixed open/glazed (inferred; no own view found)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist",
+      "sp-wb-2023-02"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-y24-796-506",
+      "sp-y25-795-504"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Game demolished range 2022-2024 can be narrowed to 2022-2023: resettlement planned early 2022 (Физическая 22), site cleared and foundations/cranes by Jan 2024."
+   ]
+  },
+  {
+   "id": "history-sportivnaya-5-1-515",
+   "address": "Спортивная улица, 5 (пятиэтажка 1-515, снесена)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-osm-sport35-hist",
+      "sp-wb-2023-02"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-y24-796-506"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "As for 3: demolition 2022-2023."
+   ]
+  },
+  {
+   "id": "osm-way-44104681",
+   "address": "Спортивная улица, 3 (новый, реновация)",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-osm-sport35-hist"
+     ]
+    },
+    "2005": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-osm-sport35-hist"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d9c3a3",
+      "wallMaterial": "ventilated facade: beige stone-look tile fields + dark grey brick-tile bands, red-orange accent panels",
+      "base": "#5a4a42",
+      "floors": 11,
+      "roof": "flat",
+      "balconies": "recessed loggias in vertical glazed strips, light grey vent grilles",
+      "entrances": "level (step-free) lobbies, dark-framed glazed doors",
+      "shopfront": "dark brown brick ground floor with full-height glazed commercial units"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-news-complete-2025",
+      "sp-y25-861-625"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Completion April 2025 (Mosgosstroynadzor), move-in June-July 2025; construction 2023-2025. Game OK."
+   ]
+  },
+  {
+   "id": "osm-way-44104660",
+   "address": "Спортивная улица, 5 (новый, реновация)",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": []
+    },
+    "2005": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d9c3a3",
+      "wallMaterial": "ventilated facade: beige stone-look tile fields + dark grey brick-tile bands, red-orange accent panels",
+      "base": "#5a4a42",
+      "floors": 11,
+      "roof": "flat",
+      "balconies": "recessed loggias in vertical glazed strips, light grey vent grilles",
+      "entrances": "level (step-free) lobbies, dark-framed glazed doors",
+      "shopfront": "dark brown brick ground floor with full-height glazed commercial units",
+      "other": "L-plan; blank east end with large beige/dark colour fields, 'P' sign and address plate at the east end"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y25-795-504",
+      "sp-y25-812-523",
+      "sp-y25-790-619"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Game OK."
+   ]
+  },
+  {
+   "id": "osm-way-44104661",
+   "address": "Спортивная улица, 7",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "open, panel parapets (inferred)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-1464796"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "partly glazed (2012 proxy, prior review)"
+     },
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "most glazed with beige/green/white siding",
+      "entrances": "flat concrete canopy, steel door, yellow gas pipe along facade"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y25-728-623"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "No change needed except: no fence/hoarding NE of the house in any era; yard driveway 137960418 [783,621]->[728,561] missing in 1985/2005; 2025 parking strip on NW side of new 5."
+   ]
+  },
+  {
+   "id": "osm-way-44104674",
+   "address": "Спортивная улица, 9",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     },
+     "status": "inferred",
+     "evidence": []
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     },
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e4e2da",
+      "wallMaterial": "panel (1-515), visible joints",
+      "base": "#8a8a86",
+      "floors": 5,
+      "roof": "flat"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y25-697-651"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Not re-examined in this pass beyond prior review."
+   ]
+  },
+  {
+   "id": "osm-way-83914108",
+   "address": "Спортивная улица, 6",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "open steel balconies"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-662500",
+      "sp-pv-1571794"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly open, some glazed (2012 proxy)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-863-616",
+      "sp-y12-803-673"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#cdbb98",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly glazed, beige/brown siding",
+      "other": "residents relocated to new 3/5 June-July 2025; demolition expected later (after the 2025 era)"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y25-861-625",
+      "sp-y21-846-637",
+      "sp-news-move-2025"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Series 1-447С-7, 1963, 4 floors, 48 flats (OSM). Roof: check game uses low pitched roof with chimneys, not flat."
+   ]
+  },
+  {
+   "id": "osm-way-83914104",
+   "address": "Спортивная улица, 8",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "open steel balconies"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-662500",
+      "sp-pv-1571794"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#c9bfa6",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly open, some glazed (2012 proxy)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-863-616",
+      "sp-y12-803-673"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#cdbb98",
+      "wallMaterial": "brick (grey-buff silicate) with red-brick cornice band and vertical accents",
+      "base": "#8f8578",
+      "floors": 4,
+      "roof": "low-pitched gable with brick chimneys (inferred from 2012 views)",
+      "balconies": "mostly glazed, beige/brown siding",
+      "other": "residents relocated to new 3/5 June-July 2025; demolition expected later (after the 2025 era)"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y25-861-625",
+      "sp-y21-846-637",
+      "sp-news-move-2025"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Series 1-447С-7, 1963, 4 floors, 48 flats (OSM). Roof: check game uses low pitched roof with chimneys, not flat."
+   ]
+  },
+  {
+   "id": "osm-way-137447155",
+   "address": "Спортивная улица, 11 (музыкальная школа → КТЦ)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e8d9cf",
+      "wallMaterial": "render, painted light (exact hue unknown)",
+      "base": "#8a8a86",
+      "floors": 1,
+      "roof": "hipped, grey",
+      "entrances": "steel canopy on brackets over a wooden double door, concrete steps",
+      "other": "children's music school (ДМШ) - inferred: music school moved out of the wooden house when the museum opened there in 1978; building with hip roof visible in 1964-68"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-1464796",
+      "sp-pv-1571792",
+      "sp-pv-2503886"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e9c9cf",
+      "wallMaterial": "render, pink paint peeling to grey (2000); by 2012 re-clad in cream horizontal siding",
+      "base": "#8a8a86",
+      "floors": 1,
+      "roof": "hipped, grey-blue metal (2012)",
+      "entrances": "metal canopy on brackets, wooden door, concrete steps",
+      "other": "music school (2000)"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-pv-1560883",
+      "sp-pv-2503886",
+      "sp-y12-803-673"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e6c4c4",
+      "wallMaterial": "horizontal siding, pink",
+      "roof": "hipped, mauve-brown metal tile",
+      "entrances": "framed gable canopy"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y24-792-616",
+      "sp-y25-790-619"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Game shows ABSENT in 1985 - should be complete (music school), inferred.",
+    "For 2005 the 2000 photo shows pink-painted render (siding came later, before 2012); game uses 2012 siding as proxy - acceptable but label.",
+    "NO fence around 11 in any era (see special investigation)."
+   ]
+  },
+  {
+   "id": "osm-way-137447157",
+   "address": "Спортивная улица, 13 (почта → офис/магазины)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8d0bc",
+      "wallMaterial": "light silicate brick",
+      "floors": 2,
+      "roof": "flat",
+      "shopfront": "tall dark-framed glazed entrance/windows of the post office on the ground floor",
+      "other": "post office (caption of 903707)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-903707"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8d0bc",
+      "wallMaterial": "pale buff brick",
+      "floors": 2,
+      "roof": "flat",
+      "shopfront": "glazed ground floor with white frames; upper windows barred"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-y12-781-704",
+      "sp-y12-803-673"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#7a5a48",
+      "wallMaterial": "brown brick",
+      "floors": 2,
+      "shopfront": "three groups of large shop windows, dark frames"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-y25-779-701"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Game shows ABSENT in 1985 - a brick post office with large glazing stood here in 1977-79 (PastVu 903707). Make it complete in 1985 with plain glazing, no modern shop fittings."
+   ]
+  },
+  {
+   "id": "osm-way-520811701",
+   "address": "Спортивная улица, 13А (киоск «Теремок»/«Продукты»)",
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "look": {},
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-903707"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "look": {},
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-y25-779-701"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985: absent - its site lay inside the museum plot. 2005 presence is unknown (seen 2012)."
+   ]
+  },
+  {
+   "id": "history-sportivnaya-museum-1949",
+   "address": "Троицкий народный музей (деревянный «финский домик» 1947/49; музей 1978 — ок. 2000; снесён)",
+   "center": [
+    768,
+    697
+   ],
+   "size": [
+    18,
+    8
+   ],
+   "note": "position from three camera bearings (PastVu 903707 W from [791,688], 847536 N from [764,682], 1682448 E from [742,691]); +/-10 m; long axis roughly parallel to Спортивная 13 (~-42 deg), gable end facing east toward the square",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#5b86b5",
+      "wallMaterial": "timber boards (vertical/horizontal), painted blue (1982)",
+      "base": "#8b4a3c",
+      "floors": 1,
+      "roof": "gable, grey corrugated asbestos-cement",
+      "balconies": "none",
+      "entrances": "small board-clad porch annex on the side",
+      "other": "white carved window surrounds (nalichniki); wooden sculptures by M.N. Lyalko on the lawn NW/W of the house"
+     },
+     "status": "verified",
+     "evidence": [
+      "sp-pv-903707",
+      "sp-pv-1265541",
+      "sp-pv-1682448",
+      "sp-pv-1311943",
+      "sp-pv-844482",
+      "sp-pv-1779713"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "look": {
+      "wall": "#9fb4b8",
+      "other": "in 1995-2000 pale blue-grey boards; ruined by fire around 2000 and museum moved; gone by May 2012"
+     },
+     "status": "inferred",
+     "evidence": [
+      "sp-pv-1559427",
+      "sp-pv-1077878",
+      "sp-pv-844482",
+      "sp-y12-781-704"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "look": {},
+     "status": "verified",
+     "evidence": [
+      "sp-y12-781-704"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "MISSING in 1985: add the wooden museum house with its sculpture yard."
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     795,
+     611
+    ],
+    [
+     815,
+     594
+    ],
+    [
+     760,
+     531
+    ]
+   ],
+   "width": 3.5,
+   "status": "2005 verified by OSM 2011-2017 (proxy); 1985 inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "yard driveway between old 3 and old 5 (continuation of 137960421); removed with the renovation"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     783,
+     621
+    ],
+    [
+     728,
+     561
+    ]
+   ],
+   "width": 3.5,
+   "status": "2005 OSM proxy; 1985 inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "OSM 137960418, between Спортивная 7 and old 5; in 2025 its line is the hoarding line and now a parking strip"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     848.6,
+     568.3
+    ],
+    [
+     815.1,
+     593.9
+    ]
+   ],
+   "width": 1.8,
+   "status": "2005 OSM proxy",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "OSM 144335100"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     879,
+     604
+    ],
+    [
+     863,
+     586
+    ],
+    [
+     849,
+     568
+    ],
+    [
+     843,
+     562
+    ]
+   ],
+   "width": 1.8,
+   "status": "2005 OSM proxy",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "OSM 144310876 along old 1 SE end to Ц10 yard"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     827,
+     655
+    ],
+    [
+     791,
+     615
+    ]
+   ],
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "sp-osm-yardroads-hist"
+   ],
+   "note": "game 41817313 lacks 1985; mapped already in 2009"
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     903,
+     580
+    ],
+    [
+     884,
+     598
+    ],
+    [
+     862,
+     618
+    ],
+    [
+     833,
+     644
+    ],
+    [
+     800,
+     675
+    ],
+    [
+     778,
+     700
+    ]
+   ],
+   "width": 2.0,
+   "status": "verified 1985 (sidewalk with shrubs), game already has 145210731",
+   "evidence": [
+    "sp-pv-1571794"
+   ],
+   "note": "sidewalk along SW side of Спортивная - game OK"
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     783,
+     694
+    ],
+    [
+     776,
+     686
+    ],
+    [
+     793,
+     671
+    ],
+    [
+     801,
+     679
+    ]
+   ],
+   "spaces": 8,
+   "status": "OSM 2012 (2005 proxy), 2025",
+   "evidence": [
+    "sp-osm-parking"
+   ],
+   "note": "in 1985 this was part of the asphalt square in front of the post office (no marked bays)"
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     845,
+     561
+    ],
+    [
+     837,
+     551
+    ],
+    [
+     826,
+     538
+    ],
+    [
+     816,
+     546
+    ],
+    [
+     835,
+     569
+    ]
+   ],
+   "spaces": 10,
+   "status": "OSM 2012 proxy / 2025 cars seen",
+   "evidence": [
+    "sp-osm-parking",
+    "sp-y25-812-523"
+   ],
+   "note": "Ц10 yard street-side parking"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     812,
+     612
+    ],
+    [
+     832,
+     636
+    ],
+    [
+     850,
+     620
+    ],
+    [
+     836,
+     598
+    ],
+    [
+     820,
+     598
+    ]
+   ],
+   "spaces": 25,
+   "status": "inferred position +/-10 m from panoramas",
+   "evidence": [
+    "sp-y25-790-619",
+    "sp-y25-861-625"
+   ],
+   "note": "new asphalt lot with marked bays between Спортивная 11 and new 3 (former Спортивная 1 site)"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     745,
+     558
+    ],
+    [
+     783,
+     601
+    ],
+    [
+     779,
+     605
+    ],
+    [
+     741,
+     562
+    ]
+   ],
+   "spaces": 12,
+   "status": "inferred +/-8 m",
+   "evidence": [
+    "sp-y25-790-619"
+   ],
+   "note": "parking strip along NW face of new 5 (line of old driveway 137960418); 'Зона P' sign"
+  }
+ ],
+ "fences": [
+  {
+   "eras": [],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#f2f4f3",
+   "points": [
+    [
+     893,
+     587
+    ],
+    [
+     834,
+     642
+    ],
+    [
+     801,
+     604
+    ],
+    [
+     776,
+     625
+    ],
+    [
+     722,
+     565
+    ],
+    [
+     788,
+     507
+    ],
+    [
+     815,
+     537
+    ],
+    [
+     809,
+     542
+    ],
+    [
+     833,
+     570
+    ],
+    [
+     853,
+     575
+    ],
+    [
+     871,
+     561
+    ],
+    [
+     893,
+     587
+    ]
+   ],
+   "status": "verified as construction hoarding 2023 - spring 2025 (Jan/May 2024 panoramas); NOT present in any game era",
+   "evidence": [
+    "sp-osm-fence-1328159688",
+    "sp-osm-rel-18209439",
+    "sp-y24-796-506",
+    "sp-y24-825-540",
+    "sp-y24-792-616",
+    "sp-y25-790-619"
+   ],
+   "note": "white panels with teal/green and red stripes (Moscow renovation branding). Record only; do not render in 1985/2005/2025."
+  },
+  {
+   "eras": [],
+   "style": "none",
+   "height": 0,
+   "color": "",
+   "points": [],
+   "status": "verified absence",
+   "evidence": [
+    "sp-pv-1560883",
+    "sp-pv-2503886",
+    "sp-y12-803-673",
+    "sp-y24-792-616",
+    "sp-y25-790-619"
+   ],
+   "note": "Спортивная 11 had NO fence of its own in 1998-2000 photos, 2012, 2024 or 2025 panoramas; 1985 inferred none."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "barrier-arm",
+   "height": 1.0,
+   "color": "#d33a2f",
+   "points": [
+    [
+     788,
+     611
+    ],
+    [
+     793,
+     606
+    ]
+   ],
+   "status": "inferred position +/-5 m",
+   "evidence": [
+    "sp-y25-790-619"
+   ],
+   "note": "red/white boom barrier at the yard entry of the new complex (not a fence; use a gate/barrier object if available)"
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    795,
+    514
+   ],
+   "size": [
+    22,
+    14
+   ],
+   "surface": "rubber",
+   "items": [
+    {
+     "kind": "play-swing",
+     "position": [
+      795,
+      512
+     ]
+    },
+    {
+     "kind": "outdoor-gym",
+     "position": [
+      797,
+      520
+     ]
+    },
+    {
+     "kind": "play-complex",
+     "position": [
+      785,
+      510
+     ]
+    }
+   ],
+   "status": "inferred positions +/-8 m; existence verified (news + panorama)",
+   "evidence": [
+    "sp-y25-795-504",
+    "sp-y25-812-523",
+    "sp-news-complete-2025"
+   ],
+   "note": "also an arched-roof mesh bike/stroller shelter at ~[807,531] (container-style object)"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "center": [
+    768,
+    708
+   ],
+   "size": [
+    16,
+    10
+   ],
+   "surface": "ground",
+   "items": [
+    {
+     "kind": "other: carved wooden sculptures (Lyalko)",
+     "position": [
+      760,
+      705
+     ]
+    }
+   ],
+   "status": "verified existence, positions +/-10 m",
+   "evidence": [
+    "sp-pv-1682448",
+    "sp-pv-1311943",
+    "sp-pv-1423498",
+    "sp-pv-844482"
+   ],
+   "note": "museum sculpture yard - lawn with ~8-12 carved figures 1-2 m tall, earth path"
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "center": [
+    765,
+    684
+   ],
+   "size": [
+    14,
+    10
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-swing",
+     "position": [
+      762,
+      683
+     ]
+    },
+    {
+     "kind": "other: metal slide",
+     "position": [
+      766,
+      684
+     ]
+    }
+   ],
+   "status": "1995-2000 photos (2005 proxy), position +/-10 m",
+   "evidence": [
+    "sp-pv-1559427",
+    "sp-pv-1265243",
+    "sp-pv-1559429"
+   ],
+   "note": "sandy playground S of the museum with a yellow/red/green metal slide"
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [],
+   "rows": [
+    [
+     903,
+     582,
+     776,
+     700,
+     8,
+     "lime",
+     8,
+     1.0
+    ],
+    [
+     912,
+     594,
+     786,
+     712,
+     8,
+     "birch",
+     8,
+     1.2
+    ]
+   ],
+   "shrubs": [
+    [
+     895,
+     583,
+     780,
+     686,
+     1.2,
+     0,
+     "shrubs"
+    ]
+   ],
+   "note": "1977 photo: rows of young street trees both sides; 1985 sidewalk with low loose shrubs. Existing g85 rows heights 10-13 m are probably too tall for 20-year-old street trees; 7-9 m suggested."
+  },
+  "2005": {
+   "groves": [
+    [
+     817,
+     600,
+     30,
+     25,
+     14,
+     "wood",
+     16
+    ],
+    [
+     790,
+     560,
+     25,
+     30,
+     12,
+     "wood",
+     16
+    ],
+    [
+     840,
+     560,
+     15,
+     15,
+     8,
+     "wood",
+     14
+    ]
+   ],
+   "rows": [],
+   "shrubs": [],
+   "note": "2012 proxy: mature maples (Acer platanoides, ash-leaved maple), ash, horse chestnut, birches, a larch and spruce around old 1/3/5 and along Спортивная; heavy canopy over the street"
+  },
+  "2025": {
+   "groves": [
+    [
+     830,
+     555,
+     18,
+     15,
+     14,
+     "wood",
+     14
+    ],
+    [
+     800,
+     670,
+     30,
+     25,
+     10,
+     "lime",
+     17
+    ],
+    [
+     740,
+     620,
+     30,
+     25,
+     12,
+     "yard",
+     17
+    ],
+    [
+     870,
+     640,
+     25,
+     20,
+     8,
+     "birchwood",
+     17
+    ]
+   ],
+   "rows": [
+    [
+     812,
+     612,
+     850,
+     640,
+     8,
+     "yard",
+     4,
+     1.5
+    ]
+   ],
+   "shrubs": [],
+   "note": "Mature trees remain everywhere outside the former site; on the site only young saplings (3-5 m) and lawns. world.json has only 20 individual 2025 trees in x690-910/z490-720 vs 151 (2005) and 217 (1985) - check whether another 2025 greenery system covers it."
+  }
+ },
+ "removeFromGame": [
+  {
+   "what": "fence",
+   "id": "school-fence-osm-way-137447155-0",
+   "eras": [
+    2005,
+    2025
+   ],
+   "why": "Generated by scripts/generators/school_fences.py rule 2 (OSM barrier=fence within 30 m of building=school Спортивная 11). OSM way 1328159688 is the outer ring of landuse=construction relation 18209439 drawn on 2024-10-25: the 2023 - spring 2025 hoarding of the Moscow-renovation site of the demolished Спортивная 1/3/5. It never belonged to 11, did not exist in 2005 and was removed before the July 2025 panoramas. Exclude this way (e.g. skip barrier ways that are members of landuse=construction relations, or add osm-way-137447155 to SKIP)."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "sp-osm-fence-1328159688",
+   "url": "https://www.openstreetmap.org/way/1328159688/history",
+   "date": "2024-10-25",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "barrier=fence way v1, created by literan in changeset 158339539 ('по заметкам + попутное'); member 'outer' of landuse=construction relation 18209439 (with closing way 1328159687 [870,561]-[893,587]) and of landuse=residential relation 18209440"
+  },
+  {
+   "id": "sp-osm-cs-158339539",
+   "url": "https://www.openstreetmap.org/changeset/158339539",
+   "date": "2024-10-25",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "Same changeset deletes Спортивная 1 (way 137447154), retags 3/5 (44104681/44104660) was:building, deletes yard footways 144335100/144310876 and driveway 137960418, trims 137960421 - i.e. mapping of the renovation construction site"
+  },
+  {
+   "id": "sp-osm-rel-18209439",
+   "url": "https://www.openstreetmap.org/relation/18209439",
+   "date": "2024-10-25",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "landuse=construction multipolygon = fence way 1328159688 + way 1328159687"
+  },
+  {
+   "id": "sp-osm-sport1-hist",
+   "url": "https://www.openstreetmap.org/way/137447154/history",
+   "date": "2011-2024",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "Former Спортивная 1: building=apartments, 4 levels, 48 flats, design:ref 1-447С-7, start_date 1963; v5 footprint [[818.2,622.0],[825.9,630.4],[865.3,594.2],[857.7,585.8]]; deleted 2024-10-25"
+  },
+  {
+   "id": "sp-osm-sport35-hist",
+   "url": "https://www.openstreetmap.org/way/44104681/history",
+   "date": "2009-2025",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "Ways 44104681 (No.3) and 44104660 (No.5): old 5-storey outlines v1-v6 (2009-2021), was:building 2024-10-25, re-drawn as new apartments 2025-11-08"
+  },
+  {
+   "id": "sp-osm-yardroads-hist",
+   "url": "https://www.openstreetmap.org/way/137960421/history",
+   "date": "2011-2024",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "Yard driveway 137960421 v4-v7 (2011-2017) continued [795,611]->[815,594]->[760,531] between old 3 and 5; driveway 137960418 [783,621]->[728,561] between 7 and old 5 (2011-2024); footways 144335100 [848.6,568.3]->[815.1,593.9] and 144310876 [879,604]->[863,586]->[849,568]->[843,562] (2012-2024)"
+  },
+  {
+   "id": "sp-osm-parking",
+   "url": "https://www.openstreetmap.org/way/144310865/history",
+   "date": "2012-2025",
+   "source": "OSM",
+   "license": "ODbL (OpenStreetMap contributors)",
+   "viewed": true,
+   "shows": "amenity=parking at Спортивная 13 [[783,694],[776,686],[793,671],[801,679]] mapped 2012; parking 144335108 in Центральная 10 yard [[845,561],[837,551],[826,538],[816,546],[835,569]] mapped 2012"
+  },
+  {
+   "id": "sp-news-renovation-2021",
+   "url": "https://www.mos.ru/news/item/95002073/",
+   "date": "2021-08-23",
+   "source": "mos.ru",
+   "license": "press",
+   "viewed": true,
+   "shows": "Residents of Спортивная 1, 3, 5 (and Новая 3) to move to new house Физическая 22, occupancy planned early 2022; town-planning docs being prepared for two sites on Спортивная"
+  },
+  {
+   "id": "sp-news-sport1-2022",
+   "url": "https://www.novostroy-m.ru/novosti/v_troitske_rasselili_pervyy",
+   "date": "2022-07-25",
+   "source": "novostroy-m.ru",
+   "license": "press",
+   "viewed": true,
+   "shows": "Спортивная 1 (four-storey, ~50 families) fully resettled - first renovation house of Troitsk"
+  },
+  {
+   "id": "sp-news-complete-2025",
+   "url": "https://news.mail.ru/society/65701754/",
+   "date": "2025-04-13",
+   "source": "АГН Москва via news.mail.ru",
+   "license": "press",
+   "viewed": true,
+   "shows": "Construction of the renovation complex Спортивная 3 and 5 completed: 2 buildings, 240 flats, 8 lifts; yard with children's playground with safe surface, sports area, two quiet-rest zones, CCTV and lighting; no fence mentioned"
+  },
+  {
+   "id": "sp-news-move-2025",
+   "url": "https://riamo.ru/news/nedvizhimost/efimov-okolo-400-zhitelej-pereseljajutsja-po-renovatsii-v-zhk-na-sportivnoj-ulitse/",
+   "date": "2025-06-24",
+   "source": "РИАМО",
+   "license": "press",
+   "viewed": true,
+   "shows": "~400 residents of Спортивная 6, 8, Пионерская 7, Лесная 5 move into Спортивная 3/5 from 18 June/early July 2025"
+  },
+  {
+   "id": "sp-wb-2023-02",
+   "url": "https://livingatlas.arcgis.com/wayback/#active=?&ext=37.3025,55.4725,37.3075,55.4755",
+   "date": "release 2023-02-23 (capture date unknown, pre-demolition)",
+   "source": "Esri Wayback",
+   "license": "Esri World Imagery terms; reference only",
+   "viewed": true,
+   "shows": "Old 1/3/5 still standing; OSM fence polygon overlaid encloses exactly old 1, 3, 5 sites; dense tree cover around; no construction"
+  },
+  {
+   "id": "sp-wb-2025-04",
+   "url": "https://livingatlas.arcgis.com/wayback/",
+   "date": "release 2025-04-24",
+   "source": "Esri Wayback",
+   "license": "Esri; reference only",
+   "viewed": true,
+   "shows": "New 11-storey frames under construction on the site"
+  },
+  {
+   "id": "sp-y25-795-504",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296273065_676182496_23_1752494349&panorama[direction]=336,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "From [795,504]: new 5 east end (beige stone-look tile, dark brown ground floor, address plate), playground with orange swings, outdoor gym (red bars), arched-roof mesh shelter; no fence on the [788,507]-[815,537] line"
+  },
+  {
+   "id": "sp-y24-796-506",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296273151_676182342_23_1705397557&panorama[direction]=336,0&panorama[full]=true",
+   "date": "2024-01",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Construction site: white hoarding panels with teal/green and red stripes, 'Всё о реновации' Moscow-renovation branding, ~2 m; two tower cranes 'Вертикаль'; old 3/5 already gone; Спортивная 7 visible behind"
+  },
+  {
+   "id": "sp-y25-812-523",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296274633_676180698_23_1752494355&panorama[direction]=300,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Yard between Ц10 and new 5: gym, play items, arched bike/stroller shelter; Ц10 yard facade; open driveway with parked cars toward new 3; no fence"
+  },
+  {
+   "id": "sp-y24-825-540",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296275927_676179137_23_1705397572&panorama[direction]=300,0&panorama[full]=true",
+   "date": "2024-01",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Hoarding to NW and NE of Ц10 north end (runs behind Ц10 along OSM line)"
+  },
+  {
+   "id": "sp-y24-792-616",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296272744_676171912_23_1705397170&panorama[direction]=120,0&panorama[full]=true",
+   "date": "2024-01",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Hoarding east/south of Спортивная 11 (pink siding, hip roof); site cabins (blue/white modular offices) between 11 and Спортивная 7; flagged site gate on the south"
+  },
+  {
+   "id": "sp-y25-790-619",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296272546_676171692_23_1752492540&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "July 2025: no hoarding; asphalt parking with marked bays between 11 and new 3, red/white boom barrier at yard entry ~[790,611], waste-container enclosure, 'Зона P' sign; new 5 NE end"
+  },
+  {
+   "id": "sp-y25-728-623",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296266751_676171260_23_1752492560&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Спортивная 7 NE (yard) face: white 1-515 panels, flat canopy over entrance, yellow gas pipe, glazed balconies with beige/green siding; mature maples/limes; no fence"
+  },
+  {
+   "id": "sp-y25-843-557",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296277585_676177551_23_1752494367&panorama[direction]=60,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Dense young maple grove at Ц10 north end; new 3 ground floor glazing and benches"
+  },
+  {
+   "id": "sp-y25-827-540",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296276036_676179088_23_1752494360&panorama[direction]=300,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Maple grove between Ц10 and new 5; no fence"
+  },
+  {
+   "id": "sp-y25-861-625",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296279249_676171104_23_1752492381&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "New 3: 11 storeys, beige tile/dark grey brick bands, red-orange accent panels, vertical glazed strips, dark ground floor shopfronts; parking lot toward 11; Спортивная 6 buff brick with beige-glazed balconies"
+  },
+  {
+   "id": "sp-y21-846-637",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296277830_676170005_23_1633515125&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2021-10",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Old Спортивная 1 (4-storey grey-buff brick, red-brick accents, barred ground windows, mixed open/glazed balconies) still standing; Спортивная 6 end with address plate and red-brick cornice band"
+  },
+  {
+   "id": "sp-y21-855-525",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296278762_676180495_23_1633514269&panorama[direction]=300,0&panorama[full]=true",
+   "date": "2021-10",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Центральная street frontage of Ц10, dense maples"
+  },
+  {
+   "id": "sp-y12-781-704",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296271702_676163605_23_1337278572&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2012-05",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Спортивная 13: 2 storeys pale buff brick, glazed ground floor with white frames; kiosk 13A with dark pitched canopy in front; big maples; no wooden museum any more"
+  },
+  {
+   "id": "sp-y12-803-673",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296273811_676166583_23_1337278557&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2012-05",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Спортивная 11: cream horizontal siding, grey metal hip roof; 13 with barred upper windows; 'Теремок' kiosk (13A); 8 buff brick with red-brick cornice"
+  },
+  {
+   "id": "sp-y12-863-616",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296279492_676171928_23_1337278526&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2012-05",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Old Спортивная 1 and 6: 4-storey grey-buff brick, low pitched roofs with brick chimneys, open steel balconies; birch, larch, maple"
+  },
+  {
+   "id": "sp-y12-832-646",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296276530_676169141_23_1337278543&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2012-05",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Old 1 behind dense maples/ash/horse-chestnut; 8 with red-brick cornice; 11 metal roof"
+  },
+  {
+   "id": "sp-pv-780411",
+   "url": "https://pastvu.com/p/780411",
+   "date": "1962-1963",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Спортивная 1 under construction: 4-storey brick, open balconies (series of 6/8)"
+  },
+  {
+   "id": "sp-pv-774932",
+   "url": "https://pastvu.com/p/774932",
+   "date": "1963-1965",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Unpaved Спортивная with 4-storey brick houses, young trees"
+  },
+  {
+   "id": "sp-pv-1464796",
+   "url": "https://pastvu.com/p/1464796",
+   "date": "1964-1968",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "View NW along Спортивная: 4-storey brick, low hip-roof building mid-distance, 5-storey panels under construction"
+  },
+  {
+   "id": "sp-pv-662500",
+   "url": "https://pastvu.com/p/662500",
+   "date": "1977",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Спортивная towards the boiler chimney in winter: wide snowy carriageway/sidewalk, rows of young deciduous street trees both sides, 4-storey brick houses with open balconies"
+  },
+  {
+   "id": "sp-pv-903707",
+   "url": "https://pastvu.com/p/903707",
+   "date": "1977-1979",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Asphalt square; left: brick post office with large dark-framed glazing (Спортивная 13 site); ahead: wooden one-storey museum with gable end and corrugated asbestos roof"
+  },
+  {
+   "id": "sp-pv-1265541",
+   "url": "https://pastvu.com/p/1265541",
+   "date": "1978-1982",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum: wooden board-clad house, white carved window surrounds, corrugated asbestos-cement gable roof, clipped shrubs in front, asphalt path"
+  },
+  {
+   "id": "sp-pv-1682448",
+   "url": "https://pastvu.com/p/1682448",
+   "date": "1982",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Freshly painted BLUE museum house, white window frames, wooden sculptures on lawn"
+  },
+  {
+   "id": "sp-pv-1311943",
+   "url": "https://pastvu.com/p/1311943",
+   "date": "1978-1982",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum yard with wooden sculptures in winter; 2-storey building behind"
+  },
+  {
+   "id": "sp-pv-1423498",
+   "url": "https://pastvu.com/p/1423498",
+   "date": "1978-1990",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Wooden sculptures along an earth path NW of museum, dense trees"
+  },
+  {
+   "id": "sp-pv-844482",
+   "url": "https://pastvu.com/p/844482",
+   "date": "1978-1992",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Sculptures at the museum wall (board cladding, plank base); caption: museum in 'Finnish house of 1947' created 1978; house ruined by fire c.2000, museum moved"
+  },
+  {
+   "id": "sp-pv-1779713",
+   "url": "https://pastvu.com/p/1779713",
+   "date": "1980-1995",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Child on sculpture at museum wall; white-framed window, vertical boards"
+  },
+  {
+   "id": "sp-pv-1571794",
+   "url": "https://pastvu.com/p/1571794",
+   "date": "1985-1986",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Asphalt sidewalk ~2 m along Спортивная, low loose shrubs on the left, bare deciduous trees, concrete lamp post, 4-storey brick house"
+  },
+  {
+   "id": "sp-pv-1571792",
+   "url": "https://pastvu.com/p/1571792",
+   "date": "1985",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "7 November on Спортивная: birches/young trees, lamp post, light one-storey building (probably 11) and 4-storey brick"
+  },
+  {
+   "id": "sp-pv-1265243",
+   "url": "https://pastvu.com/p/1265243",
+   "date": "1995-2000 (card says 1978-1980; colour film argues >=1995)",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum side and porch annex, sandy playground with metal slide, asphalt path"
+  },
+  {
+   "id": "sp-pv-1559427",
+   "url": "https://pastvu.com/p/1559427",
+   "date": "1995-2000",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum pale blue-grey boards, carved white surrounds, red-brick base, grey corrugated roof; playground with yellow/red/green slide on sand"
+  },
+  {
+   "id": "sp-pv-1559428",
+   "url": "https://pastvu.com/p/1559428",
+   "date": "1995-2000",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum porch annex, asphalt path, lawn, big ash-leaved maple"
+  },
+  {
+   "id": "sp-pv-1559429",
+   "url": "https://pastvu.com/p/1559429",
+   "date": "1995-2000",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum long side, shrubs, sand area"
+  },
+  {
+   "id": "sp-pv-847536",
+   "url": "https://pastvu.com/p/847536",
+   "date": "1998",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum (newspaper scan, same photo as 1077876); house built 1949 per director"
+  },
+  {
+   "id": "sp-pv-1077878",
+   "url": "https://pastvu.com/p/1077878",
+   "date": "1999-2000",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Museum in snow, green-blue boards, carved surrounds"
+  },
+  {
+   "id": "sp-pv-2503886",
+   "url": "https://pastvu.com/p/2503886",
+   "date": "1998",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Music school porch: pink-painted render, metal canopy on brackets, wooden door"
+  },
+  {
+   "id": "sp-pv-1560883",
+   "url": "https://pastvu.com/p/1560883",
+   "date": "2000",
+   "source": "PastVu",
+   "license": "PastVu card; rights with the holder, reference only",
+   "viewed": true,
+   "shows": "Спортивная 11 (music school): pink paint peeling over grey render, white windows, metal canopy, concrete steps, asphalt apron, flowers"
+  },
+  {
+   "id": "sp-y25-804-676",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296273909_676166324_23_1752492406&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Dense ash-leaved maple / lime canopy on the SW side of Спортивная at 11; asphalt drive with parked cars toward the yard"
+  },
+  {
+   "id": "sp-y25-896-592",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296282624_676174215_23_1752492373&panorama[direction]=300,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "New 3 NE end on Спортивная: ground-floor shop glazing; cars parked along the SW kerb; young birches and maples; low boiler-house chimney in distance"
+  },
+  {
+   "id": "sp-y25-779-701",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296271510_676163940_23_1752492417&panorama[direction]=180,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Спортивная 13 brown brick with AC units; kiosk 13A: white horizontal siding, barred window, dark brown metal-tile gable roof with red gable end; large oak/maple"
+  },
+  {
+   "id": "sp-y25-697-651",
+   "url": "https://yandex.ru/maps/20674/troitsk/?l=stv,sta&panorama[pid]=1296263797_676168656_23_1752494604&panorama[direction]=60,0&panorama[full]=true",
+   "date": "2025-07",
+   "source": "Yandex",
+   "license": "Yandex panorama; reference viewing only, not redistributable",
+   "viewed": true,
+   "shows": "Спортивная 9 white panel, glazed loggias; mature maples"
+  }
+ ],
+ "photoCounts": {
+  "1985": 10,
+  "2005": 12,
+  "2025": 11,
+  "note": "1985: 10 PastVu cards dated within 1977-1990 (662500, 903707, 1265541, 1682448, 1311943, 1423498, 844482, 1779713, 1571794, 1571792); 1960s cards 780411, 774932, 1464796 viewed as context only. 2005: 8 PastVu photos 1995-2000 (1559427, 1559428, 1559429, 1265243, 847536=1077876, 1077878, 2503886, 1560883) + 4 Yandex May-2012 cameras (781/704, 803/673, 863/616, 832/646) - all PROXIES, no photo dated 2001-2009 found. 2025: 11 Yandex July-2025 cameras (1-3 sectors each). Context not counted: 3 Jan-2024 + Oct-2021 x2 panoramas, Esri Wayback releases 2023-02-23 and 2025-04-24. Gaps: no own photo/panorama of the yards between old 3 and 5 in any era before demolition; Спортивная 9 and 7 seen only in 2025 in this pass."
+ }
+}

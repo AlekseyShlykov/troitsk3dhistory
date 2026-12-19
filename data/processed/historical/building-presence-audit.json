@@ -5928,10 +5928,12 @@
       "id": "osm-way-137447155",
       "address": "Спортивная улица, 11",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "sp-pv-1464796",
+        "sp-pv-1571792",
+        "sp-pv-2503886"
       ],
       "completed": null
     },
@@ -5961,10 +5963,10 @@
       "id": "osm-way-137447157",
       "address": "Спортивная улица, 13",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "sp-pv-903707"
       ],
       "completed": null
     },
@@ -6301,10 +6303,11 @@
       "id": "osm-way-138114948",
       "address": "Пионерская улица, 2",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pi-usgs-1984",
+        "pi-pv-1011608"
       ],
       "completed": null
     },
@@ -6367,10 +6370,13 @@
       "id": "osm-way-138114952",
       "address": "Пионерская улица, 4",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pi-pv-1011608",
+        "pi-pv-1673572",
+        "pi-dshi-history",
+        "pi-usgs-1984"
       ],
       "completed": null
     },
@@ -6400,10 +6406,11 @@
       "id": "osm-way-138114953",
       "address": "Пионерская улица, 6",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pi-pv-1653490",
+        "pi-usgs-1984"
       ],
       "completed": null
     },
@@ -6566,10 +6573,13 @@
       "id": "osm-way-144276425",
       "address": "Школьная улица, 6А",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "sh-pv-1248495",
+        "sh-pv-1224160",
+        "sh-pv-660138",
+        "sh-pv-2573513"
       ],
       "completed": null
     },
@@ -6599,10 +6609,12 @@
       "id": "osm-way-144276675",
       "address": "Лесная улица, 2",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "ls-usgs-1984",
+        "ls-ds5-snippet",
+        "ls-vestnik-2026"
       ],
       "completed": null
     },
@@ -6731,10 +6743,10 @@
       "id": "osm-way-144287601",
       "address": "улица Пушковых, 10А",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pk-usgs1984"
       ],
       "completed": null
     },
@@ -7072,10 +7084,10 @@
       "id": "osm-way-515854325",
       "address": "Unidentified building",
       "year": 2005,
-      "stage": "complete",
-      "reason": "dated-observation",
+      "stage": "absent",
+      "reason": "outside-observed-periods",
       "evidence": [
-        "owner-2005-low-rise-2026"
+        "osm-versions-2025"
       ],
       "completed": null
     },
@@ -12178,6 +12190,144 @@
         "okt-ne-2005-aerial"
       ],
       "completed": null
+    },
+    {
+      "id": "history-shkolnaya-1-shell",
+      "address": "Школьная улица, 1 · недостроенная часть",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sh-pv-1616181",
+        "sh-ya12-p7",
+        "sh-ya24-p7",
+        "pk-ya12-p07",
+        "pk-ya25-p06"
+      ],
+      "completed": null
+    },
+    {
+      "id": "history-shkolnaya-1-shell",
+      "address": "Школьная улица, 1 · недостроенная часть",
+      "year": 2005,
+      "stage": "construction",
+      "reason": "dated-state",
+      "evidence": [
+        "sh-pv-1616181",
+        "sh-ya12-p7",
+        "sh-ya24-p7",
+        "pk-ya12-p07",
+        "pk-ya25-p06"
+      ],
+      "completed": null
+    },
+    {
+      "id": "history-shkolnaya-1-shell",
+      "address": "Школьная улица, 1 · недостроенная часть",
+      "year": 2025,
+      "stage": "construction",
+      "reason": "dated-state",
+      "evidence": [
+        "sh-pv-1616181",
+        "sh-ya12-p7",
+        "sh-ya24-p7",
+        "pk-ya12-p07",
+        "pk-ya25-p06"
+      ],
+      "completed": null
+    },
+    {
+      "id": "history-sportivnaya-1-1-447",
+      "address": "Спортивная улица, 1 (кирпичный дом 1963 года, снесён)",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "sp-osm-sport1-hist",
+        "sp-pv-780411",
+        "sp-pv-662500",
+        "sp-y12-863-616",
+        "sp-y12-832-646"
+      ],
+      "completed": null
+    },
+    {
+      "id": "history-sportivnaya-1-1-447",
+      "address": "Спортивная улица, 1 (кирпичный дом 1963 года, снесён)",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "sp-osm-sport1-hist",
+        "sp-pv-780411",
+        "sp-pv-662500",
+        "sp-y12-863-616",
+        "sp-y12-832-646"
+      ],
+      "completed": null
+    },
+    {
+      "id": "history-sportivnaya-1-1-447",
+      "address": "Спортивная улица, 1 (кирпичный дом 1963 года, снесён)",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sp-osm-sport1-hist",
+        "sp-pv-780411",
+        "sp-pv-662500",
+        "sp-y12-863-616",
+        "sp-y12-832-646"
+      ],
+      "completed": null
+    },
+    {
+      "id": "history-sportivnaya-museum-1949",
+      "address": "Троицкий народный музей (деревянный дом, снесён)",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "sp-pv-903707",
+        "sp-pv-1265541",
+        "sp-pv-1682448",
+        "sp-pv-1311943",
+        "sp-pv-844482",
+        "sp-pv-1779713"
+      ],
+      "completed": 1949
+    },
+    {
+      "id": "history-sportivnaya-museum-1949",
+      "address": "Троицкий народный музей (деревянный дом, снесён)",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sp-pv-903707",
+        "sp-pv-1265541",
+        "sp-pv-1682448",
+        "sp-pv-1311943",
+        "sp-pv-844482",
+        "sp-pv-1779713"
+      ],
+      "completed": 1949
+    },
+    {
+      "id": "history-sportivnaya-museum-1949",
+      "address": "Троицкий народный музей (деревянный дом, снесён)",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "sp-pv-903707",
+        "sp-pv-1265541",
+        "sp-pv-1682448",
+        "sp-pv-1311943",
+        "sp-pv-844482",
+        "sp-pv-1779713"
+      ],
+      "completed": 1949
     }
   ]
 }

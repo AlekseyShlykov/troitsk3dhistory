@@ -3291,23 +3291,6 @@
     }
   },
   {
-    "id": "osm-way-515854325",
-    "address": "Unidentified building",
-    "stage": "complete",
-    "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
-    },
-    "presence": {
-      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
-      "confidence": "unknown",
-      "evidence": [
-        "osm-versions-2025"
-      ]
-    }
-  },
-  {
     "id": "osm-way-517920523",
     "address": "Unidentified building",
     "stage": "complete",
@@ -5487,6 +5470,52 @@
         "okt-ne-2005-aerial"
       ],
       "note": "ГСК «на овраге»: два ряда одноэтажных металлических гаражей с низкими двускатными крышами вдоль грунтового проезда (PastVu 1914326, февраль 1985; аэрофото 1984; ряд виден на аэрофото 2005 года). Положение ±15 м; к 2025 году снесены (стройка продления проспекта)."
+    }
+  },
+  {
+    "id": "history-shkolnaya-1-shell",
+    "address": "Школьная улица, 1 · недостроенная часть",
+    "stage": "construction",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": [],
+      "note": ""
+    },
+    "presence": {
+      "value": "Северо-восточная часть Школьной, 1 (около 27 × 18 м) не достроена: девятиэтажный каркас без окон за забором (доски в 2012 году, профлист с колючей проволокой в 2024–2025 годах). Граница с жилой частью оценена по направлению съёмки, ±5–8 м.",
+      "confidence": "inferred",
+      "evidence": [
+        "sh-pv-1616181",
+        "sh-ya12-p7",
+        "sh-ya24-p7",
+        "pk-ya12-p07",
+        "pk-ya25-p06"
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "history-sportivnaya-1-1-447",
+    "address": "Спортивная улица, 1 (кирпичный дом 1963 года, снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": [],
+      "note": ""
+    },
+    "presence": {
+      "value": "Спортивная, 1: четырёхэтажный кирпичный дом 1963 года (серия 1-447С-7), контур из истории OSM (way 137447154 v5). Отселён в 2022 году, снесён в 2022–2023 годах. Облик по аналогии с № 6 и 8 и панорамам 2012 года.",
+      "confidence": "inferred",
+      "evidence": [
+        "sp-osm-sport1-hist",
+        "sp-pv-780411",
+        "sp-pv-662500",
+        "sp-y12-863-616",
+        "sp-y12-832-646"
+      ],
+      "note": ""
     }
   }
 ]

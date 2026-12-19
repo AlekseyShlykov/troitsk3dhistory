@@ -3,6 +3,7 @@ import json
 import math
 import random
 
+from five_streets import street_zones
 from network_backfill import _Grid, _inside, _poly_dist, _seg_dist
 from walks_1985 import active as _active, buildings, join_paths, network, write_audit
 
@@ -90,6 +91,13 @@ def plant(data, roads, plan, year=1985, prefix='g85-'):
             for j in range(n+1):
                 p = [v+(w-v)*j/n+rng.uniform(-jitter,jitter) for v,w in ((x,x1),(z,z1))]
                 tree(f'{key}-{j}',p,species,height,rng)
+        for i,(x,z,species,height) in enumerate((s['position'][0],s['position'][1],s['species'],s['height']) for s in zone.get('singles',[])):
+            key = f'{name}-t{i}'
+            rng = random.Random(key)
+            p = [round(x,2),round(z,2)]
+            limits.occupy(p)
+            env['trees'].append(dict(id=key,position=p,height=height,species=species if species in ('spruce','birch','broadleaf') else 'broadleaf',
+                                     crownRadius=round(min(5.5,height*.24),2),**dated))
         # Sample the entire row, splitting it at walks, doors and existing trunks.
         # The longest distance from a sample to any point of the line is 25 cm.
         for i,(x,z,x1,z1,height,dense,*kind) in enumerate(zone.get('shrubs',[])):
@@ -114,6 +122,8 @@ def apply_1985(data, root):
     plan = json.loads((root/'data/overrides/greenery-1985.json').read_text())
     # Октябрьский проспект review 2026-12-18 (same planting rules).
     plan['zones'] += json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())['greenery1985']
+    plan['zones'] += street_zones(root, 1985)
+    plan['mix'] = {**json.loads((root/'data/overrides/greenery-2005.json').read_text())['mix'], **plan['mix']}
     plant(data, roads, plan)
 
 
@@ -133,7 +143,7 @@ def apply_2005(data, root):
     spec = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())
     plan['zones'].append(dict(id=hedge['id'], refs=hedge['refs'], note=hedge['note'],
                               shrubs=[row+['hedge'] for row in hedge['shrubs']]))
-    plan['zones'] += spec['greenery2005']
+    plan['zones'] += spec['greenery2005'] + street_zones(root, 2005)
     plan['mix'] = plan.get('mix') or json.loads((root/'data/overrides/greenery-1985.json').read_text())['mix']
     plant(data, network(data, 2005), plan, 2005, 'g05-')
 
@@ -141,5 +151,5 @@ def apply_2005(data, root):
 def apply_2025(data, root):
     """Октябрьский NE stretch 2026-12-18: modern hedges and tree rows."""
     spec = json.loads((root/'data/overrides/oktyabrsky-2026-12-18.json').read_text())
-    plan = dict(mix=json.loads((root/'data/overrides/greenery-1985.json').read_text())['mix'], zones=spec['greenery2025'])
+    plan = dict(mix={**json.loads((root/'data/overrides/greenery-2005.json').read_text())['mix'], **json.loads((root/'data/overrides/greenery-1985.json').read_text())['mix']}, zones=spec['greenery2025']+street_zones(root, 2025))
     plant(data, network(data, 2025), plan, 2025, 'g25-')

@@ -1,0 +1,1593 @@
+{
+ "street": "Пионерская улица",
+ "buildings": [
+  {
+   "id": "osm-way-44104690",
+   "address": "Пионерская улица, 1",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e6e0cc",
+      "wallMaterial": "brick (light silicate/cream; colour on B&W photos only)",
+      "base": "#4a4a46",
+      "floors": 5,
+      "roof": "flat",
+      "balconies": "none; small window ledges on NE facade in 1965–79 photos",
+      "entrances": "on NE (street) facade, canopies on posts/slabs",
+      "shopfront": "none",
+      "other": "dark painted plinth ~1 m seen 1986"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-pv-784207",
+      "pi-pv-1224159",
+      "pi-pv-1657273",
+      "pi-pv-2070194",
+      "pi-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d8c79c",
+      "wallMaterial": "brick",
+      "floors": 5,
+      "roof": "flat"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pi-pv-1692189"
+     ],
+     "note": "no 2005/2012 facade view; same building"
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d6c59a",
+      "wallMaterial": "buff/light-yellow brick",
+      "base": "#b9bcbc",
+      "floors": 5,
+      "roof": "flat, metal eaves",
+      "balconies": "none on NE facade",
+      "entrances": "NE facade, small dark-grey metal canopies; end entrance at SE",
+      "shopfront": "none",
+      "other": "stairwell windows in vertical strips with brown frames; orange-red brick infill at stairwells on yard (SW) side; steel fire ladder on SE end wall; white PVC windows"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2025-934-838",
+      "pi-ya-2025-895-872",
+      "pi-ya-2025-873-819",
+      "pi-ya-2025-873-891"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Registry 1988 is wrong (1965 photo) — already excluded; keep 1985 complete",
+    "Add light-grey (2025) / dark (1985) plinth; staircase strips; fire ladder on SE end"
+   ]
+  },
+  {
+   "id": "osm-way-138114948",
+   "address": "Пионерская улица, 2",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "floors": 2,
+      "roof": "hipped",
+      "other": "pedimented 2-storey 1950s–60s type (1-252-8); wall finish in 1985 unknown"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-usgs-1984",
+      "pi-pv-1011608"
+     ],
+     "note": "Stands on the 1984 USGS image; the address «ул. Пионерская, 2» is used for 1968–77 hockey photos"
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "floors": 2,
+      "roof": "hipped"
+     },
+     "status": "inferred",
+     "evidence": [],
+     "note": "no view; siding date unknown"
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#a9d3a3",
+      "wallMaterial": "horizontal vinyl/metal siding (mint green)",
+      "base": "#9a9a92",
+      "floors": 2,
+      "roof": "hipped, light grey metal #c4c7c8",
+      "balconies": "two recessed loggias in the centre with black ornamental railings",
+      "entrances": "central door under small brown canopy (NE facade); external red-brown steel stair at SW end",
+      "shopfront": "none",
+      "other": "triangular pediment with lunette window over the centre; white window trim"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2025-858-802",
+      "pi-ya-2025-844-785",
+      "pi-ya-2025-873-819"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985 stage absent → complete (1984 aerial)",
+    "Model as pedimented 2-storey with central loggias; 2025 mint siding"
+   ]
+  },
+  {
+   "id": "osm-way-138114952",
+   "address": "Пионерская улица, 4 (ДШИ)",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "unknown (light on 1968–73 B&W photo)",
+      "floors": 2,
+      "roof": "hipped",
+      "other": "Children's Art School / music school in use 1987"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-pv-1011608",
+      "pi-pv-1673572",
+      "pi-dshi-history",
+      "pi-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "floors": 2,
+      "roof": "hipped"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pi-pv-1082016",
+      "pi-dshi-history"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#a8442e",
+      "wallMaterial": "red brick",
+      "base": "#8a3a2a",
+      "floors": 2,
+      "roof": "hipped, light grey metal",
+      "balconies": "none",
+      "entrances": "red external steel fire stair at SW end; main door toward road (hidden)",
+      "shopfront": "none",
+      "other": "white PVC windows; blue address plate; school moved main building to Нагорная 2 in 2023 — current use of Пионерская 4 not confirmed"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2025-844-785",
+      "pi-ya-2025-810-743",
+      "pi-ya-2025-836-776"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985 stage absent → complete (photos 1968–73, 1987; 1984 aerial)",
+    "Fence: low (~1.2 m) maroon picket #8b1e1e, not green 1.8 m"
+   ]
+  },
+  {
+   "id": "osm-way-83914103",
+   "address": "Пионерская улица, 5",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wallMaterial": "brick",
+      "floors": 4,
+      "roof": "pitched (inferred from series 1-447С)"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pi-usgs-1984",
+      "pi-pv-1307515"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "floors": 4
+     },
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d4c39a",
+      "wallMaterial": "buff brick",
+      "base": "#c9cac6",
+      "floors": 4,
+      "roof": "low pitched (not clearly seen)",
+      "balconies": "open, metal rails; some glazed; beige profiled-sheet panels",
+      "entrances": "yard side",
+      "shopfront": "none",
+      "other": "yellow gas pipe at 1st-floor level; window grilles on ground floor at NE end; number plate «5»"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2025-810-743",
+      "pi-ya-2025-836-776",
+      "pi-ya-2025-796-726"
+     ]
+    }
+   },
+   "gameDiffs": []
+  },
+  {
+   "id": "osm-way-83914102",
+   "address": "Пионерская улица, 7",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wallMaterial": "brick",
+      "floors": 3
+     },
+     "status": "inferred",
+     "evidence": [
+      "pi-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d6c69e",
+      "wallMaterial": "buff brick",
+      "floors": 3,
+      "roof": "low-pitched, grey metal",
+      "balconies": "mixed: some glazed in white frames, some clad with profiled sheet",
+      "other": "lilac bushes along NW facade"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2012-781-704"
+     ],
+     "note": "2012 panorama as proxy"
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d6c69e",
+      "wallMaterial": "buff brick",
+      "base": "#c9cac6",
+      "floors": 3,
+      "roof": "low-pitched with metal gutters/downpipes",
+      "balconies": "beige profiled-sheet cladding, partly glazed",
+      "other": "yellow gas pipe; shrubs 1.5–2 m along NW facade"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2025-781-707",
+      "pi-ya-2025-796-726"
+     ]
+    }
+   },
+   "gameDiffs": []
+  },
+  {
+   "id": "osm-way-138114953",
+   "address": "Пионерская улица, 6",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "look": {
+      "wall": "#ece8dc",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped, grey",
+      "entrances": "porch with red-brown gabled canopy at E end",
+      "other": "Troitsk police (ОВД) 1978–1996; clipped hedges ~1.2 m in front of asphalt forecourt"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-pv-1653490",
+      "pi-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e8dcb6",
+      "wallMaterial": "render",
+      "floors": 2,
+      "entrances": "dark-brown gabled canopy",
+      "other": "black bar fence"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2012-781-704"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#e9ddb4",
+      "wallMaterial": "render",
+      "base": "#d8ccA8",
+      "floors": 2,
+      "roof": "hipped, brown metal tile #7b4a3a",
+      "entrances": "porch with brown gabled canopy, white door",
+      "shopfront": "none; office (Водоканал per OSM)",
+      "other": "white PVC windows, AC units, blue address plate"
+     },
+     "status": "verified",
+     "evidence": [
+      "pi-ya-2025-796-726",
+      "pi-ya-2025-781-707",
+      "pi-osm-2025"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "1985 stage absent → complete (police building 1978–96 photo; 1984 aerial)"
+   ]
+  },
+  {
+   "id": "osm-way-693746228",
+   "address": "Пионерская улица, 2А",
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "look": {},
+     "status": "unknown",
+     "evidence": []
+    },
+    "2005": {
+     "stage": "unknown",
+     "look": {},
+     "status": "unknown",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "look": {
+      "wall": "#d9c89a",
+      "wallMaterial": "render (inferred)",
+      "floors": 1,
+      "roof": "gable, metal",
+      "other": "OSM: «Истоки» culture centre + confectionery; seen only partly behind the guarded car park"
+     },
+     "status": "inferred",
+     "evidence": [
+      "pi-ya-2025-934-838",
+      "pi-osm-2025"
+     ]
+    }
+   },
+   "gameDiffs": [
+    "Game note calls it a parking booth; the booth is at the car-park gate (~936,848), 2A is a separate 1-storey building"
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     842,
+     922
+    ],
+    [
+     875,
+     892
+    ],
+    [
+     933,
+     841
+    ]
+   ],
+   "width": 4.5,
+   "status": "verified",
+   "evidence": [
+    "pi-pv-1224159",
+    "pi-ya-2025-934-838"
+   ],
+   "note": "lane along Pionerskaya 1 NE side; 2025 parallel parking on lawn edge"
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     827,
+     810
+    ],
+    [
+     843,
+     787
+    ],
+    [
+     861,
+     778
+    ],
+    [
+     871,
+     763
+    ]
+   ],
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "pi-usgs-1984"
+   ],
+   "note": "1984 aerial shows this NW–SE road; game has 137388239 only from 2005"
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "asphalt",
+   "points": [
+    [
+     871,
+     763
+    ],
+    [
+     898,
+     796
+    ],
+    [
+     918,
+     821
+    ]
+   ],
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "pi-usgs-1984"
+   ],
+   "note": "game 137960426 starts 2005; 1984 aerial shows a road along the SE edge of the open field"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "footway",
+   "surface": "ground",
+   "points": [
+    [
+     850,
+     790
+    ],
+    [
+     880,
+     815
+    ],
+    [
+     905,
+     828
+    ]
+   ],
+   "width": 1.2,
+   "status": "inferred",
+   "evidence": [
+    "pi-usgs-1984"
+   ],
+   "note": "diagonal trodden path across open field (approx.)"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "footway",
+   "surface": "ground",
+   "points": [
+    [
+     858,
+     825
+    ],
+    [
+     875,
+     800
+    ],
+    [
+     890,
+     775
+    ]
+   ],
+   "width": 1.2,
+   "status": "inferred",
+   "evidence": [
+    "pi-usgs-1984"
+   ],
+   "note": "second trodden path across field (approx.)"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "slabs",
+   "points": [
+    [
+     864,
+     875
+    ],
+    [
+     850,
+     890
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-873-891"
+   ],
+   "note": "slab path from Pionerskaya 1 NW end past playground"
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     867,
+     771
+    ],
+    [
+     872,
+     770
+    ],
+    [
+     907,
+     811
+    ],
+    [
+     883,
+     831
+    ],
+    [
+     846,
+     787
+    ]
+   ],
+   "spaces": 60,
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-858-802",
+    "pi-ya-2025-844-785",
+    "pi-osm-2025"
+   ],
+   "note": "private car park on the former field/hockey site, gravel-asphalt; 2005 status unknown"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     879,
+     850
+    ],
+    [
+     892,
+     839
+    ],
+    [
+     885,
+     831
+    ],
+    [
+     872,
+     842
+    ]
+   ],
+   "spaces": 10,
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-873-819",
+    "pi-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     936,
+     845
+    ],
+    [
+     954,
+     830
+    ],
+    [
+     973,
+     852
+    ],
+    [
+     984,
+     919
+    ]
+   ],
+   "spaces": 40,
+   "status": "inferred",
+   "evidence": [
+    "pi-ya-2025-934-838"
+   ],
+   "note": "guarded 24h car park inside industrial fence 144315527, boom barrier at (936,845); polygon = OSM landuse outline (approx.)"
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    1985
+   ],
+   "style": "mesh",
+   "height": 1.5,
+   "color": "#e8e6dc",
+   "points": [
+    [
+     927,
+     853
+    ],
+    [
+     881,
+     892
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-pv-1224159",
+    "pi-pv-1657273"
+   ],
+   "note": "kindergarten street side: white rectangular posts, steel-framed mesh panels; follow OSM 144315523 line"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.9,
+   "color": "#5a5d5e",
+   "points": [
+    [
+     927,
+     853
+    ],
+    [
+     881,
+     892
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-873-891",
+    "pi-ya-2025-914-855"
+   ],
+   "note": "kindergarten: grey/black bar sections between ochre stone-clad pillars (#b08a5a) with caps"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 2.0,
+   "color": "#7d8285",
+   "points": [
+    [
+     867,
+     771
+    ],
+    [
+     872,
+     770
+    ],
+    [
+     907,
+     811
+    ],
+    [
+     883,
+     831
+    ],
+    [
+     846,
+     787
+    ],
+    [
+     867,
+     771
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-858-802",
+    "pi-ya-2025-844-785"
+   ],
+   "note": "galvanised/grey steel bar fence round the private car park; sliding gate at (869,770)"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.2,
+   "color": "#2f8f86",
+   "points": [
+    [
+     833,
+     813
+    ],
+    [
+     844,
+     804
+    ],
+    [
+     870,
+     834
+    ],
+    [
+     859,
+     843
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "pi-ya-2025-858-802",
+    "pi-ya-2025-844-785"
+   ],
+   "note": "teal bar/3D-mesh fence round Pionerskaya 2 yard, ~3–6 m off the walls; gate (861,816); outline approximate"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.2,
+   "color": "#8b1e1e",
+   "points": [
+    [
+     790,
+     766
+    ],
+    [
+     803,
+     755
+    ],
+    [
+     817,
+     755
+    ],
+    [
+     829,
+     769
+    ],
+    [
+     820,
+     790
+    ],
+    [
+     807,
+     792
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "pi-ya-2025-810-743"
+   ],
+   "note": "maroon low picket fence of Pionerskaya 4 (replaces game green 1.8 m); line approximate, reuse game outline"
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 1.5,
+   "color": "#1e1e1e",
+   "points": [
+    [
+     776,
+     725
+    ],
+    [
+     792,
+     726
+    ],
+    [
+     800,
+     738
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "pi-ya-2025-796-726",
+    "pi-ya-2012-781-704"
+   ],
+   "note": "black bar fence + gate (790,729) enclosing Pionerskaya 6 parking yard; line approximate"
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 0.6,
+   "color": "#2b2b2b",
+   "points": [
+    [
+     832,
+     893
+    ],
+    [
+     848,
+     908
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-pv-2070194"
+   ],
+   "note": "low ornamental metal fence along sidewalk edge of corner playground"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.0,
+   "color": "#1e1e1e",
+   "points": [
+    [
+     845,
+     910
+    ],
+    [
+     868,
+     890
+    ],
+    [
+     853,
+     873
+    ],
+    [
+     830,
+     893
+    ],
+    [
+     845,
+     910
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-851-908",
+    "pi-ya-2025-873-891"
+   ]
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    1985
+   ],
+   "center": [
+    849,
+    891
+   ],
+   "size": [
+    22,
+    22
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-climber",
+     "position": [
+      855,
+      893
+     ]
+    },
+    {
+     "kind": "play-tower",
+     "position": [
+      843,
+      889
+     ]
+    },
+    {
+     "kind": "play-carousel",
+     "position": [
+      849,
+      885
+     ],
+     "note": "only concrete base left in 1986"
+    }
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-pv-2070194"
+   ],
+   "note": "run-down («заброшенная») in June 1986"
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "center": [
+    849,
+    891
+   ],
+   "size": [
+    30,
+    25
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "bench",
+     "position": [
+      856,
+      902
+     ]
+    },
+    {
+     "kind": "play-tower",
+     "position": [
+      852,
+      897
+     ]
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    "pi-ya-2012-838-911"
+   ],
+   "note": "2012 proxy: green benches, slide, climbers"
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    849,
+    891
+   ],
+   "size": [
+    32,
+    28
+   ],
+   "surface": "rubber",
+   "items": [
+    {
+     "kind": "play-complex",
+     "position": [
+      844,
+      893
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      857,
+      889
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      861,
+      893
+     ]
+    },
+    {
+     "kind": "play-carousel",
+     "position": [
+      852,
+      885
+     ]
+    },
+    {
+     "kind": "outdoor-gym",
+     "position": [
+      858,
+      900
+     ]
+    },
+    {
+     "kind": "bench",
+     "position": [
+      840,
+      900
+     ]
+    }
+   ],
+   "status": "verified",
+   "evidence": [
+    "pi-ya-2025-851-908",
+    "pi-ya-2025-873-891"
+   ],
+   "note": "red rubber, teal canopies, orange slides; positions ±5 m"
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     930,
+     885,
+     25,
+     25,
+     14,
+     "yard",
+     14
+    ],
+    [
+     790,
+     700,
+     25,
+     20,
+     10,
+     "lime",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     845,
+     915,
+     925,
+     845,
+     7,
+     "birch",
+     14,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     767,
+     744,
+     785,
+     748,
+     1.2,
+     1,
+     "hedge"
+    ],
+    [
+     835,
+     895,
+     860,
+     880,
+     1.8,
+     1,
+     "shrubs"
+    ]
+   ],
+   "note": "1965/1979 photos: tall bare birches and pines left from forest along Pionerskaya 1; 1986: lilac and maple at the corner; Pionerskaya 6 forecourt clipped hedge (photo 1978–96); open field 846–907/770–831 kept treeless"
+  },
+  "2005": {
+   "groves": [
+    [
+     745,
+     705,
+     35,
+     30,
+     22,
+     "wood",
+     16
+    ]
+   ],
+   "rows": [
+    [
+     790,
+     712,
+     830,
+     760,
+     7,
+     "lime",
+     15,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     797,
+     715,
+     815,
+     735,
+     1.8,
+     1,
+     "shrubs"
+    ]
+   ],
+   "note": "2012: lilac along Pionerskaya 7 NW facade; big maples/oaks in park W of street"
+  },
+  "2025": {
+   "groves": [
+    [
+     745,
+     705,
+     35,
+     30,
+     22,
+     "wood",
+     18
+    ],
+    [
+     820,
+     770,
+     20,
+     20,
+     10,
+     "lime",
+     18
+    ],
+    [
+     860,
+     830,
+     18,
+     15,
+     8,
+     "birchwood",
+     17
+    ]
+   ],
+   "rows": [
+    [
+     790,
+     712,
+     843,
+     787,
+     6,
+     "lime",
+     17,
+     2
+    ],
+    [
+     848,
+     905,
+     930,
+     840,
+     7,
+     "lime",
+     16,
+     2
+    ],
+    [
+     880,
+     775,
+     915,
+     815,
+     8,
+     "lime",
+     15,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     806,
+     735,
+     835,
+     770,
+     1.3,
+     1,
+     "shrubs"
+    ],
+    [
+     848,
+     775,
+     868,
+     800,
+     2.0,
+     1,
+     "shrubs"
+    ],
+    [
+     797,
+     715,
+     815,
+     735,
+     1.8,
+     1,
+     "shrubs"
+    ]
+   ],
+   "singles": [
+    {
+     "species": "broadleaf",
+     "position": [
+      944,
+      838
+     ],
+     "height": 18,
+     "note": "huge oak at junction"
+    }
+   ],
+   "note": "continuous canopy of Norway maple, lime, birch, oak; every panorama is mostly leaves"
+  }
+ },
+ "removeFromGame": [
+  {
+   "what": "note/description of Pionerskaya 2A as parking booth",
+   "id": "osm-way-693746228",
+   "eras": [
+    2025
+   ],
+   "why": "booth is at the car-park gate; 2A is a separate building («Истоки»)"
+  },
+  {
+   "what": "green 1.8 m picket around Pionerskaya 4",
+   "id": "school-fence-osm-way-138114952-0",
+   "eras": [
+    2005,
+    2025
+   ],
+   "why": "observed fence is low maroon picket"
+  },
+  {
+   "what": "1985 green picket kindergarten fence",
+   "id": "school-fence-osm-way-144315524-0",
+   "eras": [
+    1985
+   ],
+   "why": "1979/1986 photos: white posts with framed mesh panels"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "pi-pv-784207",
+   "url": "https://pastvu.com/p/784207",
+   "date": "1965",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Pionerskaya 1 new: light brick 5-storey, NE (street) facade with entrances and small window ledges, porch canopy on posts; muddy ground, tall leftover birches/pines; wooden shed opposite"
+  },
+  {
+   "id": "pi-pv-1011608",
+   "url": "https://pastvu.com/p/1011608",
+   "date": "1968–1973",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Ice rink at the field by Pionerskaya 2 (pre hockey box); background Pionerskaya 4 = 2-storey light-walled building with hipped roof, Shkolnaya 5; low light wooden picket fence right"
+  },
+  {
+   "id": "pi-pv-1011918",
+   "url": "https://pastvu.com/p/1011918",
+   "date": "1973–1975",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Hockey box with tall dark plank boards and goal at «ул. Пионерская, 2»"
+  },
+  {
+   "id": "pi-pv-809432",
+   "url": "https://pastvu.com/p/809432",
+   "date": "1976–1977",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Hockey team in front of a wooden plank bench-shelter of the box; chain-link behind"
+  },
+  {
+   "id": "pi-pv-1307515",
+   "url": "https://pastvu.com/p/1307515",
+   "date": "1976–1977",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Hockey box, background 4–5-storey light brick end wall with balcony stack (Pionerskaya 5 or Shkolnaya 3) and bare trees"
+  },
+  {
+   "id": "pi-pv-1224159",
+   "url": "https://pastvu.com/p/1224159",
+   "date": "1979",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "View NW along Pionerskaya road between Pionerskaya 1 (left, light brick, 5 floors) and kindergarten (right): kindergarten fence = white rectangular posts with framed steel mesh panels ~1.5 m; asphalt lane ~4 m; tall bare deciduous trees; wooden gable hut in kindergarten yard"
+  },
+  {
+   "id": "pi-pv-1340358",
+   "url": "https://pastvu.com/p/1340358",
+   "date": "1977–1979",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Corner Shkolnaya/Pionerskaya: concrete kerbs, asphalt, tall birches/limes, Shkolnaya 4 behind"
+  },
+  {
+   "id": "pi-pv-1340356",
+   "url": "https://pastvu.com/p/1340356",
+   "date": "1977–1979",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Same corner, kerbed lawn edge, bare trees"
+  },
+  {
+   "id": "pi-pv-1657273",
+   "url": "https://pastvu.com/p/1657273",
+   "date": "1986",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Kindergarten (Pushkovykh 5) exit to Pionerskaya, looking SW at Pionerskaya 1: light brick facade; kindergarten gate/fence = steel-framed mesh panels on posts; birches, lilac, large maple; asphalt path"
+  },
+  {
+   "id": "pi-pv-2070194",
+   "url": "https://pastvu.com/p/2070194",
+   "date": "1986-06",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Abandoned playground at the Shkolnaya/Pionerskaya corner: steel cube climber, ladder-slide frame, concrete carousel base; low (~0.6 m) dark ornamental metal fence along sidewalk; Pionerskaya 1 NW end behind with dark painted plinth (~1 m) over light brick; dense lilac/maple"
+  },
+  {
+   "id": "pi-pv-1673572",
+   "url": "https://pastvu.com/p/1673572",
+   "date": "1987-06-21",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Interior stage of the Troitsk Children's Art School (ДШИ) — school operating in its building in 1987"
+  },
+  {
+   "id": "pi-pv-1653490",
+   "url": "https://pastvu.com/p/1653490",
+   "date": "1978–1996 (published 1998)",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Pionerskaya 6 as «старое здание Троицкого ОВД с 1978 г по 1996 г»: 2-storey white/cream rendered, low hipped grey roof, porch with red-brown gabled canopy at right end; clipped hedges ~1.2 m along an asphalt forecourt; large broadleaf trees"
+  },
+  {
+   "id": "pi-pv-1692189",
+   "url": "https://pastvu.com/p/1692189",
+   "date": "1999",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "View NE from Shkolnaya 4 over the quarter: continuous broadleaf canopy over Pionerskaya; Shkolnaya 1 under construction (crane)"
+  },
+  {
+   "id": "pi-pv-2218287",
+   "url": "https://pastvu.com/p/2218287",
+   "date": "1996-10",
+   "source": "PastVu",
+   "license": "PastVu card; reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "Yard of Shkolnaya 3 (west neighbour of Pionerskaya 2): large maple, shrubs, bench — context only"
+  },
+  {
+   "id": "pi-pv-1082016",
+   "url": "https://pastvu.com/p/1082016",
+   "date": "2000",
+   "source": "PastVu",
+   "license": "reference only",
+   "viewed": false,
+   "shows": "Card «Улица Пионерская, 4» (2000, С.Е. Феклюнин). Metadata only; image did not load for anonymous access"
+  },
+  {
+   "id": "pi-dshi-history",
+   "url": "https://dshi-tro.ru/history/",
+   "date": "1965–2023",
+   "source": "dshi-tro.ru",
+   "license": "facts only",
+   "viewed": true,
+   "shows": "School founded 1965; moved to Пионерская, 4 under director Н.И. Ульянов (1968–1988); new building at Нагорная, 2 commissioned 2023"
+  },
+  {
+   "id": "pi-usgs-1984",
+   "url": "https://etomesto.com/map-moskva_troitsk-sputnik/?x=37.3058&y=55.4755",
+   "date": "1984-10-03",
+   "source": "USGS via etomesto (same as usgs-1984-troitsk-etomesto)",
+   "license": "reference facts only",
+   "viewed": true,
+   "shows": "Pionerskaya 1, 2, 4 (hipped roof), 5, 6 (hipped roof), 7 all standing; open field 846–907/770–831 with diagonal trodden paths; light road NW–SE through ~(827,810)–(861,778)–(907,731) and a road NE from the field to the Pionerskaya 1 junction (~918,821); segment along 5/7 under canopy, not resolvable"
+  },
+  {
+   "id": "pi-osm-2025",
+   "url": "https://www.openstreetmap.org/way/144279218",
+   "date": "2025",
+   "source": "OSM via Overpass 2026-12-18",
+   "license": "ODbL",
+   "viewed": true,
+   "shows": "parking 144279218 (private) and 144278915, playground 144287598, fence 144315523/144315527/693746229, gates at (861,816),(869,770),(838,791),(790,729),(809,752),(807,792),(936,845); node «Истоки» culture centre + confectionery at Pionerskaya 2A; «Водоканал» office at Pionerskaya 6"
+  },
+  {
+   "id": "pi-ya-2025-781-707",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304478,55.474954&panorama%5Bid%5D=1296271699_676163330_23_1752492420",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (781,707): Pionerskaya 7 (buff brick, 3 fl, pitched metal roof, beige profiled-sheet balcony cladding); loose shrubs along facade; Pionerskaya 6 cream render, brown hipped roof, black bar fence; park of large maples/oaks/limes W of street; kiosk 13A"
+  },
+  {
+   "id": "pi-ya-2025-796-726",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304717,55.475122&panorama%5Bid%5D=1296273131_676161570_23_1752492424",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (796,726): Pionerskaya 6 front: cream render, brown metal-tile hipped roof, brown gabled porch canopy, address plate, black bar fence ~1.5 m + gate, paved parking yard ~8 cars; red-brick garage block with red doors; Pionerskaya 7 with yellow gas pipe"
+  },
+  {
+   "id": "pi-ya-2025-810-743",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304933,55.475271&panorama%5Bid%5D=1296274413_676159995_23_1752492427",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (810,743): Pionerskaya 5: buff brick, 4 fl, light-grey plinth, open balconies with metal rails, yellow gas pipe; shrub row along road; garage block (white-rendered/yellow brick, shallow gable); Pionerskaya 4 red brick behind maroon low picket fence"
+  },
+  {
+   "id": "pi-ya-2025-836-776",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305361,55.475571&panorama%5Bid%5D=1296276972_676156850_23_1752492434",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (836,776): Road bend; fenced parking lot (white/grey bar gate) behind clipped-loose hedge; Pionerskaya 5 with window grilles and number plate; sandy play corner + bench near Pionerskaya 4 under maples; Pionerskaya 2 mint-green with teal 3D-mesh fence"
+  },
+  {
+   "id": "pi-ya-2025-844-785",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305480,55.475653&panorama%5Bid%5D=1296277673_676155991_23_1752492437",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (844,785): Pionerskaya 4: red brick, 2 fl, grey hipped metal roof; Pionerskaya 2 SW end: mint-green siding, external steel stair; teal mesh fence with yard sheds; grey bar-fenced car park with gate"
+  },
+  {
+   "id": "pi-ya-2025-858-802",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305708,55.475805&panorama%5Bid%5D=1296279035_676154383_23_1752492441",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (858,802): Pionerskaya 2 main facade: mint-green horizontal siding, central pediment with lunette window, two recessed loggias with ornamental railings, light grey hipped roof, brown entrance canopy, teal low bar fence with lamp posts; birches; large gravel/asphalt car park behind ~2 m grey steel bar fence"
+  },
+  {
+   "id": "pi-ya-2025-873-819",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305936,55.475959&panorama%5Bid%5D=1296280398_676152775_23_1752492445",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (873,819): Pionerskaya 1 SE end and yard facade: buff brick, orange-red brick infill strips at stairwells, end entrance canopy; parking 144278915 in front; fenced car park with PAZ bus"
+  },
+  {
+   "id": "pi-ya-2025-934-838",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.306911,55.476127&panorama%5Bid%5D=1296286220_676151007_23_1752495197",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (934,838): Junction: Pionerskaya 1 NE facade + SE end (buff brick, light grey plinth, steel fire ladder on end wall, metal entrance canopies), parallel parking on lawn edge; kindergarten black decorative bar fence; guarded car park with boom barrier and teal booth; huge oak ~18 m at ~(944,838); low beige/grey shop row (Верещагина 1) to the S"
+  },
+  {
+   "id": "pi-ya-2025-895-872",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.306287,55.476431&panorama%5Bid%5D=1296282489_676147816_23_1752495206",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (895,872): Pionerskaya 1 NE facade close-up: buff/light yellow brick, stair-window strips in brown frames, flat roof with metal eaves, no balconies"
+  },
+  {
+   "id": "pi-ya-2025-914-855",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.306589,55.476283&panorama%5Bid%5D=1296284300_676149364_23_1752495203",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (914,855): Pionerskaya 1 street side and kindergarten fence (bar sections between ochre stone-clad pillars ~1.8 m)"
+  },
+  {
+   "id": "pi-ya-2025-873-891",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305933,55.476603&panorama%5Bid%5D=1296280379_676146011_23_1752495210",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (873,891): Kindergarten fence (grey bar sections, stone-clad pillars with caps), limes/poplars; Pionerskaya 1 NW end, slab path; playground (red rubber, complex with teal canopies, orange slides) with black low fence"
+  },
+  {
+   "id": "pi-ya-2025-851-908",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305588,55.476755&panorama%5Bid%5D=1296278316_676144412_23_1752495214",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (851,908): Corner playground 144287598: red rubber, play complex (yellow/teal), 2 blue swing frames, carousel, sandbox, outdoor gym, ~1 m black fence; parked cars along Pionerskaya"
+  },
+  {
+   "id": "pi-ya-2025-777-797",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304419,55.475757&panorama%5Bid%5D=1296271349_676154893_23_1752495620",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (777,797): Shkolnaya 5 / rear of Pionerskaya 4 (context)"
+  },
+  {
+   "id": "pi-ya-2025-956-777",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.307263,55.475579&panorama%5Bid%5D=1296288315_676156761_23_1751960591",
+   "date": "2025-07",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (956,777): Square side (Гастроном red brick + red fascia), dense maples to the N toward Pionerskaya (context)"
+  },
+  {
+   "id": "pi-ya-2012-781-704",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304478,55.474928&panorama%5Bid%5D=1296271702_676163605_23_1337278572",
+   "date": "2012-05",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (781,704): 2012: Pionerskaya 7 (buff brick, low-pitched grey metal roof, balconies mixed: glazed white frames / profiled-sheet), lilac in bloom along NW facade; garage block with red doors present; black fence and dark-brown porch canopy of Pionerskaya 6; office Sportivnaya 13 and kiosk 13A present"
+  },
+  {
+   "id": "pi-ya-2012-838-911",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.305383,55.476787&panorama%5Bid%5D=1296277102_676144074_23_1337278125",
+   "date": "2012-05",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (838,911): 2012: corner playground present (green benches, dark slide, climbers, sand), Pionerskaya road with parked cars, birches and maples"
+  },
+  {
+   "id": "pi-ya-2012-757-814",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304096,55.475911&panorama%5Bid%5D=1296269421_676153274_23_1337278103",
+   "date": "2012-05",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (757,814): 2012: from Shkolnaya, only canopy toward Pionerskaya 4 (no facade visible)"
+  },
+  {
+   "id": "pi-ya-2012-787-851",
+   "url": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=37.304583,55.476243&panorama%5Bid%5D=1296272329_676149791_23_1337278111",
+   "date": "2012-05",
+   "source": "Yandex panorama",
+   "license": "reference viewing only, not redistributed",
+   "viewed": true,
+   "shows": "pano at local (787,851): 2012: from Shkolnaya at Shkolnaya 3; Pionerskaya side hidden by canopy"
+  }
+ ],
+ "photoCounts": {
+  "1985": 9,
+  "2005": 5,
+  "2025": 14,
+  "note": "1985 = PastVu photos dated 1975–1995 showing the street or its houses (1224159, 1657273, 2070194, 1653490, 1673572 interior, 809432, 1307515, 1340358, 1340356) + USGS 1984 aerial; 3 earlier context photos (1965, 1968–73, 1973–75). 2005 = only proxies: 2012 Yandex panoramas showing Pionerskaya objects (2: at 781,704 and 838,911; 2 more from Shkolnaya see only canopy) + PastVu 1996–2000 (1653490 published 1998, 1692189, 1082016 metadata only). No 2005–2011 photo of the street found. 2025 = 14 Yandex panoramas July 2025 (2024 duplicates exist). Below the 10-per-era target for 1985 and well below for 2005."
+ },
+ "precision": "positions ±5–10 m from panoramas/OSM; 1984 aerial features ±10–15 m"
+}
