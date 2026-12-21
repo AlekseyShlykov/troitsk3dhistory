@@ -57,7 +57,7 @@ describe('Сиреневый 15 authored house/yard model',()=>{
    expect(paths.length).toBe(2);
    for(const s of paths){
     const granite=s.id.includes('granite');
-    for(const d of [granite?7.51:5.01,12,18,23])expect(inPolygon(edgePoint(house(),2,granite?22.6:12.5,d),s.points)).toBe(true);
+    for(const d of [granite?7.51:5.01,12,18,23])expect(inPolygon(edgePoint(house(),2,granite?30.65:12.5,d),s.points)).toBe(true);
     for(const t of data.environment!.trees.filter(t=>(t.from??1985)<=year&&(t.to??2025)>=year))expect(inPolygon(t.position,s.points),t.id).toBe(false);
     if(year===2025){
       const uv=spaceGround(s)[0].surfaceUV!;
@@ -84,7 +84,7 @@ describe('Сиреневый 15 authored house/yard model',()=>{
  });
  it('has walkable landings at the raised ground storey and plausible stair rises',()=>{
   const b=house(),g=siteGeometry(b)!,base=buildingDatum(b).base,at=(p:Point)=>siteSurface(g,...p,stripHeight);
-  for(const [edge,s,d] of [[6,14,1.2],[2,22.6,5.5]] as const)expect(at(edgePoint(b,edge,s,d))).toBeCloseTo(base+.6,3);
+  for(const [edge,s,d] of [[6,14,1.2],[2,30.65,5.5]] as const)expect(at(edgePoint(b,edge,s,d))).toBeCloseTo(base+.6,3);
   // West porch: 9 risers; the raised main boulevard stair has10.
   const westRise=(base+.6-terrainHeight(...edgePoint(b,6,13.8,5.2)))/9,eastRise=(base+1.55-terrainHeight(...edgePoint(b,2,12.5,5.1)))/10;
   expect(westRise).toBeGreaterThan(.12);expect(westRise).toBeLessThan(.18);
@@ -102,9 +102,9 @@ describe('Сиреневый 15 authored house/yard model',()=>{
   expect(at(2,12.5,1)).toBeCloseTo(1.55,3);
   expect(at(1,8.5,2)).toBeCloseTo(1.55,3);
   expect(at(5,7.5,1.5)).toBeCloseTo(1.55,3);
-  expect(at(2,22.6,5.5)).toBeCloseTo(.6,3);
-  expect(at(2,22.6,1.8)).toBeCloseTo(-.85,3);
-  const descent=[4.8,4,3.2,2.3].map(d=>at(2,22.6,d));
+  expect(at(2,30.65,5.5)).toBeCloseTo(.6,3);
+  expect(at(2,30.65,1.8)).toBeCloseTo(-.85,3);
+  const descent=[4.8,4,3.2,2.3].map(d=>at(2,30.65,d));
   expect(descent.every((h,i)=>!i||h<descent[i-1])).toBe(true);
   // Five-metre vehicle ramp rises continuously to its full-width turning platform.
   const road=[-12,-6,0,4.7].map(s=>at(1,s,7.5));
@@ -121,7 +121,7 @@ describe('Сиреневый 15 authored house/yard model',()=>{
  it('leaves every door landing, stair and ramp free of colliders',()=>{
   const b=house(),g=siteGeometry(b)!;
   const free=(p:Point)=>!g.colliders.some(c=>inPolygon(p,c.polygon));
-  for(const [edge,s,d] of [[6,14,1.2],[6,13.8,4],[6,21,1.65],[6,4,1.5],[6,.8,1.5],[2,12.5,1],[2,12,2.6],[2,22.6,2.5],[2,22.6,4.2],[1,8.5,1],[1,8.5,2.4]] as const)expect(free(edgePoint(b,edge,s,d)),`${edge}:${s},${d}`).toBe(true);
+  for(const [edge,s,d] of [[6,14,1.2],[6,13.8,4],[6,21,1.65],[6,4,1.5],[6,.8,1.5],[2,12.5,1],[2,12,2.6],[2,30.65,2.5],[2,30.65,4.2],[1,8.5,1],[1,8.5,2.4]] as const)expect(free(edgePoint(b,edge,s,d)),`${edge}:${s},${d}`).toBe(true);
   expect(g.colliders.some(c=>c.id.includes('site-wall-south-drive-north'))).toBe(true);
  });
  it('keeps the walled drive clear of the mapped service road',()=>{

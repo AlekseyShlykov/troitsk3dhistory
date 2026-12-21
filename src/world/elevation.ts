@@ -41,9 +41,9 @@ export function installTerrainCuts(list:TerrainCut[]){
 export const terrainCutBounds=()=>cuts.map(c=>c.box);
 /** Hard boundaries behind retaining walls cannot be interpolated across. */
 export const terrainCutExclusions=()=>cuts.flatMap(c=>c.cut.exclusions??[]);
-/** Depth (≥0) removed from the DEM at a point by installed cuts. */
+/** Signed depth (negative for raised ground) removed from the DEM at a point by installed cuts. */
 export function cutDepth(x:number,z:number):number{
-  let depth=0;
+  let depth=0,raise=0;
   for(const c of cuts){
     const [x0,z0,x1,z1]=c.box;if(x<x0||x>x1||z<z0||z>z1)continue;
     let local=0;
@@ -61,8 +61,9 @@ export function cutDepth(x:number,z:number):number{
       local=Math.max(local,(g.d0+(g.d1-g.d0)*t)*w);
     }
     if(local>0&&c.cut.exclusions?.some(e=>inside([x,z],e)))local=0;
-    depth=Math.max(depth,local);
+    if(c.cut.raise)raise=Math.max(raise,local);
+    else depth=Math.max(depth,local);
   }
-  return depth;
+  return depth-raise;
 }
 export const groundHeight=(x:number,z:number)=>uncutGroundHeight(x,z)-(cuts.length?cutDepth(x,z):0);

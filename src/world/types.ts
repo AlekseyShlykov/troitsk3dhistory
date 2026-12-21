@@ -186,6 +186,6 @@ export interface Settings {
  * Each corridor lowers ground by its interpolated depth within halfWidth and
  * fades over `blend` metres, except along hard (retaining-wall) arc ranges.
  * Exclusion polygons keep their original ground. */
-export interface TerrainCut {id:string;from:Year;to:Year;
+export interface TerrainCut {id:string;from:Year;to:Year;raise?:boolean;
   corridors:{points:Point[];depths:number[];halfWidth:number;blend:number;hard?:{side:number;start:number;end:number;fade?:number}[]}[];
   exclusions?:Point[][];confidence:Confidence;evidence:string[];note:string}

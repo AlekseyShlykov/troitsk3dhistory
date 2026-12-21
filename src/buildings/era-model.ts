@@ -20,16 +20,17 @@ export type EraPart=(SitePart|
   /** Two-pitch roof with its ridge along s (gable ends at s[0] and s[1]). */
   {kind:'gable';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
   {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
-  {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[]};
+  {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[];duringConstruction?:boolean};
 export interface EraModel extends Omit<SiteModel,'parts'> {parts:EraPart[]}
 
 export const eraModelOf=(b:Building)=>b.eraModel?.value as EraModel|undefined;
 const BASE_KINDS=new Set(['box','stairs','ramp','rail','beam','hole-wall','band','pane','column']);
 
 /** Geometry for one displayed year; parts without `eras` appear in every year. */
-export function eraGeometry(b:Building,year:Year):SiteGeometry|undefined{
+export function eraGeometry(b:Building,year:Year,construction=false):SiteGeometry|undefined{
   const model=eraModelOf(b);if(!model)return;
-  const parts=model.parts.filter(p=>!p.eras||p.eras.includes(year));
+  const parts=model.parts.filter(p=>(!construction||p.duringConstruction)&&(!p.eras||p.eras.includes(year)));
+  if(!parts.length&&construction)return;
   const base=parts.filter(p=>BASE_KINDS.has(p.kind)) as SitePart[];
   const g=siteGeometry({...b,siteModel:{value:{...model,parts:base},confidence:'inferred',evidence:[]}})!;
   const datum=buildingDatum(b).base;
@@ -123,8 +124,8 @@ export function eraPalette(model:EraModel,year:Year){
   const key=keys.find(k=>k>=year)??keys.at(-1)!;return model.palettes[String(key)];
 }
 
-export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[]){
-  const model=eraModelOf(b),geometry=eraGeometry(b,year);if(!model||!geometry)return;
+export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],construction=false){
+  const model=eraModelOf(b),geometry=eraGeometry(b,year,construction);if(!model||!geometry)return;
   const palette=eraPalette(model,year);
   for(const [key,g] of geometry.buffers){
     const finish=palette[key] as SiteFinish|undefined;if(!finish)throw new Error(`Era palette lacks ${key} for ${b.id} ${year}`);

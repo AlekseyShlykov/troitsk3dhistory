@@ -240,7 +240,7 @@ export class World {
       // Authored house/yard: shared geometry, finishes from the displayed year.
       const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes,sites.get(b.id)):undefined;
       if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
-      const era=stage!=='construction'?renderEraModel(this.scene,b,year,this.meshes):undefined;
+      const era=renderEraModel(this.scene,b,year,this.meshes,stage==='construction');
       if(era){this.surfaces.push(...era.surfaces);this.collision.colliders.push(...era.colliders);}
       if(++built%24===0)yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};
     }

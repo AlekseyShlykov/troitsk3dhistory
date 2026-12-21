@@ -12,10 +12,15 @@
 
 | Место | 1985 | 2005 | 2025 |
 |---|---|---|---|
+| Книжник, сквозной проход | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2025) |
+| Проход с Центральной на площадь | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2025) |
+| Северная лестница «Детского мира» | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=mir1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=mir2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=mir2025) |
 | Площадь у Книжника | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=plaza2025) |
 | Сиреневый бульвар у горки | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2025) |
 | Почта, Сиреневый бульвар, 15 | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2025) |
 | Центральная, 28 | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-1985) | [ЗАГС](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2005) | [Галерея](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2025) |
+
+**Дворы и спорт** · [каток на Солнечной](https://buildtounderstand.dev/troitsk3dhistory/?view=summer-rink) · [горка у Сиреневого, 13](https://buildtounderstand.dev/troitsk3dhistory/?view=play13) · [корт в 2005 году, примерное расположение](https://buildtounderstand.dev/troitsk3dhistory/?view=tennis05) · [Октябрьский, 7](https://buildtounderstand.dev/troitsk3dhistory/?view=oct7) · [Октябрьский, 21](https://buildtounderstand.dev/troitsk3dhistory/?view=oct21). [Какие детали удалось подтвердить](reports/sites-2026-12-21.md).
 
 **Центральная и Сиреневый бульвар** · [лестница от ЗАГСа](https://buildtounderstand.dev/troitsk3dhistory/?view=zagsyard) · [двор № 28 и 30](https://buildtounderstand.dev/troitsk3dhistory/?view=zagsplay) · [Малый рынок](https://buildtounderstand.dev/troitsk3dhistory/?view=mall05) · [№ 26](https://buildtounderstand.dev/troitsk3dhistory/?view=central26) · [№ 20 и 22](https://buildtounderstand.dev/troitsk3dhistory/?view=central20) · [№ 14 и 16](https://buildtounderstand.dev/troitsk3dhistory/?view=birches) · [цветник у № 11](https://buildtounderstand.dev/troitsk3dhistory/?view=baytikbed) · [Троицкая роща](https://buildtounderstand.dev/troitsk3dhistory/?view=grovestop) · [источники и оговорки](reports/central-courts-2026-12-17.md)
 

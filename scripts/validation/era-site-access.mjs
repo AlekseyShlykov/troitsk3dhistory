@@ -13,7 +13,7 @@ try{
  const apiState=()=>page.evaluate(()=>window.__SOLNECHNAYA__.state());
  const data=await page.evaluate(()=>window.__SOLNECHNAYA__.data),b=data.buildings.find(b=>b.id===id),fp=b.footprint,area=fp.reduce((v,p,i)=>{const q=fp[(i+1)%fp.length];return v+p[0]*q[1]-q[0]*p[1]},0);
  const P=(edge,s,d)=>{const a=fp[edge],q=fp[(edge+1)%fp.length],L=Math.hypot(q[0]-a[0],q[1]-a[1]),dx=(q[0]-a[0])/L,dz=(q[1]-a[1])/L,[nx,nz]=area>0?[dz,-dx]:[-dz,dx];return [a[0]+dx*s+nx*d,a[1]+dz*s+nz*d];};
- const probe={west:[6,14,1.2],main:[2,11.5,1.2],outer:[2,22.6,5.5],basement:[2,22.6,2.025],carLow:[1,-12,7.5],carHigh:[1,8,7.5],northLow:[5,12.5,1.5],northHigh:[5,7.5,1.5]};
+ const probe={west:[6,14,1.2],main:[2,11.5,1.2],outer:[2,30.65,5.5],basement:[2,30.65,2.025],carLow:[1,-12,7.5],carHigh:[1,8,7.5],northLow:[5,12.5,1.5],northHigh:[5,7.5,1.5]};
  const groves=data.environment.paths.filter(r=>r.id.startsWith('grove-october8-sirenevy15-'));check('Six mapped grove routes have explicit periods and owner provenance',groves.length===6&&groves.every(r=>[1985,2005,2025].every(y=>r.periods.some(p=>p.year===y&&p.evidence.includes('owner-era-ground-grove-2026')))));
  await mkdir('reports/screenshots/era-site-access',{recursive:true});
  const goto=async(p,yaw=0,pitch=.1,distance=6)=>{await page.evaluate(({p,yaw,pitch,distance})=>{window.__SOLNECHNAYA__.teleport(p);window.__SOLNECHNAYA__.setCamera(yaw,pitch,distance);},{p,yaw,pitch,distance});await page.waitForTimeout(250);};
@@ -30,7 +30,7 @@ try{
  }
  for(const name of Object.keys(probe))check(`${name}: shared physical geometry across eras`,[1985,2005].every(y=>Math.abs(report.heights[y][name].y-report.heights[2025][name].y)<.005));
  await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
- for(const [name,start,end,duration,minRise] of [['vehicle',P(1,-12,7.5),P(1,8,7.5),4200,1.3],['north-stair',P(5,12.4,1.5),P(5,7.5,1.5),1100,1.2],['basement',P(2,22.6,5.5),P(2,22.6,1.95),1000,-1.3]]){
+ for(const [name,start,end,duration,minRise] of [['vehicle',P(1,-12,7.5),P(1,8,7.5),4200,1.3],['north-stair',P(5,12.4,1.5),P(5,7.5,1.5),1100,1.2],['basement',P(2,30.65,5.5),P(2,30.65,1.95),1000,-1.3]]){
   await goto(start,Math.atan2(end[0]-start[0],end[1]-start[1]));const before=await apiState();await page.keyboard.down('w');await page.waitForTimeout(duration);await page.keyboard.up('w');const after=await apiState();report[name+'Walk']={before:{y:before.y,position:before.position},after:{y:after.y,position:after.position}};check(name+': actual movement follows the slope/steps',after.free&&after.grounded&&(minRise>0?after.y-before.y>minRise:after.y-before.y<minRise));
  }
  await goto(P(6,3.2,1.5),Math.atan2(P(6,-1.2,1.5)[0]-P(6,3.2,1.5)[0],P(6,-1.2,1.5)[1]-P(6,3.2,1.5)[1]));

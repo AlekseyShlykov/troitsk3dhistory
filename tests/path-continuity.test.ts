@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {designed} from './helpers/connectors';
 import {execFileSync} from 'node:child_process';
 import raw from '../public/data/world.json';
+import sites from '../data/overrides/sites-2026-12-21.json';
 import paths from '../data/overrides/walks-1985.json';
 import survey from '../reports/walks-1985.json';
 import audit from '../reports/path-continuity-audit.json';
@@ -19,6 +20,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
  it('keeps later approaches and unsubstantiated return stubs out of 1985',()=>{
   const old=roadsAt(data,1985).filter(r=>walking.has(r.kind)),middle=roadsAt(data,2005),ids=new Set(old.map(r=>r.id));
   const later=[
+   ...sites.trails2005.map(([key])=>'review21-trail-'+key),
    'observed-entry-44104622-1','observed-entry-44104622-2','observed-entry-44104623-1','observed-entry-44104623-2',
    'osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','osm-way-691704719','osm-way-691704721',
    'pool17-gate-walk','s11a-entry-walk','school3-stadium-alley',...Object.keys(paths.withhold),
@@ -35,7 +37,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
   expect(survey.walkingOnlyComponents).toEqual([]);
   expect(survey.endpoints['kg1-g3-walk']).toEqual(['route:osm-way-27945833','route:kg1-loop']);
   expect(survey.endpoints['osm-way-691939293']).toEqual(['route:osm-way-144338116','route:osm-way-144338109']);
-  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(389); // +6 five-street review walks (2026-12-19); +11 Октябрьский NE courtyard walks (2026-12-18)
+  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(389+sites.trails2005.length); // +6 five-street review walks (2026-12-19); +11 Октябрьский NE courtyard walks (2026-12-18)
   expect(roadsAt(data,2025)).toHaveLength(753); // +7 five-street review paths (2026-12-19); +89 Октябрьский NE routes (2026-12-18)
  });
  it('checks the full 1985 walk network against fences, buildings and open passages',()=>{
@@ -68,7 +70,8 @@ describe('owner-requested1985/2005 path continuity',()=>{
    const p=r.periods!.find(p=>p.year===1985)!;
    const edit=paths.alignments[r.id as keyof typeof paths.alignments];
    expect(designed(r,1985),r.id).toEqual(edit?.points??designed(middle.get(r.id)!,2005));
-   expect(r.width).toBe(middle.get(r.id)!.width);expect(p.confidence).toBe('inferred');
+   const trail=sites.groundWays2005.some(k=>r.id==='osm-way-'+k);
+   expect(middle.get(r.id)!.width).toBe(trail?Math.min(r.width,1.38):r.width);expect(p.confidence).toBe('inferred');
   }
   expect(roadsAt(data,1985).some(r=>r.kind==='cycleway')).toBe(false);expect(roadsAt(data,2005).some(r=>r.kind==='cycleway')).toBe(false);
   expect(roadsAt(data,2025).filter(r=>r.kind==='cycleway')).toHaveLength(7); // + Октябрьский NE (2026-12-18)

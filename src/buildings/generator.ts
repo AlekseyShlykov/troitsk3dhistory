@@ -59,6 +59,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
       for(const column of columns)for(let floor=0;floor<b.floors.value;floor++)for(const offset of column.offsets){
         if(column.skipGroundLow&&floor===0&&offset<1)continue;
         const fraction=column.fraction,y0=profile.levels[floor]*factor+offset,y1=Math.min(y0+column.height,profile.levels[floor+1]*factor-.12),half=column.width/2/len;
+        if(cut&&y0<passageTop&&fraction+half>cut[0]&&fraction-half<cut[1])continue;
         if(!groups.has(panelPane))groups.set(panelPane,{p:[],i:[],uv:[]});const g=groups.get(panelPane)!,start=g.p.length/3;
         for(const [f,y] of [[fraction-half,y0],[fraction+half,y0],[fraction+half,y1],[fraction-half,y1]])g.p.push(a[0]+(p[0]-a[0])*f+nx*.018,base+y,a[1]+(p[1]-a[1])*f+nz*.018);
         g.i.push(start,start+2,start+1,start,start+3,start+2);

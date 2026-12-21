@@ -4,7 +4,7 @@
     "1985": {
       "routes": 500,
       "walkingRoutes": 365,
-      "walkingMetres": 33718.61,
+      "walkingMetres": 33729.72,
       "kinds": {
         "secondary": 22,
         "service": 78,
@@ -22,16 +22,16 @@
       }
     },
     "2005": {
-      "routes": 657,
-      "walkingRoutes": 389,
-      "walkingMetres": 34322.97,
+      "routes": 665,
+      "walkingRoutes": 397,
+      "walkingMetres": 34679.01,
       "kinds": {
         "secondary": 22,
         "service": 202,
         "pedestrian": 3,
         "tertiary": 6,
         "footway": 365,
-        "path": 17,
+        "path": 25,
         "bridleway": 2,
         "residential": 16,
         "trunk": 12,
@@ -44,7 +44,7 @@
     "2025": {
       "routes": 753,
       "walkingRoutes": 437,
-      "walkingMetres": 38319.33,
+      "walkingMetres": 38337.11,
       "kinds": {
         "secondary": 33,
         "service": 230,
@@ -724,6 +724,158 @@
           "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "review21-trail-rink",
+      "kind": "path",
+      "metres": 59.756,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0357,
+          "within6m": 0.0714
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "review21-trail-rink-north",
+      "kind": "path",
+      "metres": 49.487,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.04,
+          "within3m": 0.12,
+          "within6m": 0.24
+        },
+        "2025": {
+          "within1m": 0.08,
+          "within3m": 0.2,
+          "within6m": 0.36
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s8-to-6",
+      "kind": "path",
+      "metres": 58.844,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0345,
+          "within3m": 0.1379,
+          "within6m": 0.3103
+        },
+        "2025": {
+          "within1m": 0.0345,
+          "within3m": 0.1379,
+          "within6m": 0.3103
+        }
+      }
+    },
+    {
+      "id": "review21-trail-play",
+      "kind": "path",
+      "metres": 49.19,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.04,
+          "within3m": 0.08,
+          "within6m": 0.16
+        },
+        "2025": {
+          "within1m": 0.04,
+          "within3m": 0.08,
+          "within6m": 0.16
+        }
+      }
+    },
+    {
+      "id": "review21-trail-c28",
+      "kind": "path",
+      "metres": 35.504,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1111,
+          "within3m": 0.1667,
+          "within6m": 0.2778
+        },
+        "2025": {
+          "within1m": 0.1111,
+          "within3m": 0.1667,
+          "within6m": 0.2778
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s13",
+      "kind": "path",
+      "metres": 19.351,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s6",
+      "kind": "path",
+      "metres": 39.662,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.05,
+          "within3m": 0.1,
+          "within6m": 0.2
+        },
+        "2025": {
+          "within1m": 0.05,
+          "within3m": 0.1,
+          "within6m": 0.2
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s13-west",
+      "kind": "path",
+      "metres": 28.132,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2143,
+          "within3m": 0.4286,
+          "within6m": 0.6429
+        },
+        "2025": {
+          "within1m": 0.2143,
+          "within3m": 0.4286,
+          "within6m": 0.6429
         }
       }
     }
@@ -1720,7 +1872,7 @@
     {
       "id": "osm-way-691939291",
       "kind": "footway",
-      "metres": 15.341,
+      "metres": 26.699,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1739,7 +1891,7 @@
     {
       "id": "osm-way-691939292",
       "kind": "footway",
-      "metres": 8.03,
+      "metres": 7.787,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -1758,12 +1910,12 @@
     {
       "id": "osm-way-691939293",
       "kind": "footway",
-      "metres": 25.581,
+      "metres": 30.582,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.9231,
+          "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -8117,6 +8269,158 @@
           "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "review21-trail-rink",
+      "kind": "path",
+      "metres": 59.756,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0357,
+          "within6m": 0.0714
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "review21-trail-rink-north",
+      "kind": "path",
+      "metres": 49.487,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.04,
+          "within3m": 0.12,
+          "within6m": 0.24
+        },
+        "2025": {
+          "within1m": 0.08,
+          "within3m": 0.2,
+          "within6m": 0.36
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s8-to-6",
+      "kind": "path",
+      "metres": 58.844,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0345,
+          "within3m": 0.1379,
+          "within6m": 0.3103
+        },
+        "2025": {
+          "within1m": 0.0345,
+          "within3m": 0.1379,
+          "within6m": 0.3103
+        }
+      }
+    },
+    {
+      "id": "review21-trail-play",
+      "kind": "path",
+      "metres": 49.19,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.04,
+          "within3m": 0.08,
+          "within6m": 0.16
+        },
+        "2025": {
+          "within1m": 0.04,
+          "within3m": 0.08,
+          "within6m": 0.16
+        }
+      }
+    },
+    {
+      "id": "review21-trail-c28",
+      "kind": "path",
+      "metres": 35.504,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1111,
+          "within3m": 0.1667,
+          "within6m": 0.2778
+        },
+        "2025": {
+          "within1m": 0.1111,
+          "within3m": 0.1667,
+          "within6m": 0.2778
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s13",
+      "kind": "path",
+      "metres": 19.351,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s6",
+      "kind": "path",
+      "metres": 39.662,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.05,
+          "within3m": 0.1,
+          "within6m": 0.2
+        },
+        "2025": {
+          "within1m": 0.05,
+          "within3m": 0.1,
+          "within6m": 0.2
+        }
+      }
+    },
+    {
+      "id": "review21-trail-s13-west",
+      "kind": "path",
+      "metres": 28.132,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2143,
+          "within3m": 0.4286,
+          "within6m": 0.6429
+        },
+        "2025": {
+          "within1m": 0.2143,
+          "within3m": 0.4286,
+          "within6m": 0.6429
         }
       }
     }

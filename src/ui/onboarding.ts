@@ -12,10 +12,12 @@ export class Onboarding {
  restart(){this.dismissed=false;this.start();}
  skip(){this.dismissed=true;this.step=-1;this.panel.hidden=true;this.timeline.classList.remove('tour-highlight');document.body.classList.remove('onboarding-active');this.done();}
  private next(){if(++this.step>2)this.skip();else this.show();}
- handleKey(code:string){if(!this.active)return false;if(code==='Escape')this.skip();else if(code==='Enter'||code==='Space')this.next();else if(this.step===1&&['Digit1','Digit2','Digit3'].includes(code))return false;return true;}
+ handleKey(code:string){if(!this.active)return false;if(code==='Escape')this.skip();else if(code==='Enter'||code==='Space')this.next();else if(this.step===0&&['Digit1','Digit2','Digit3'].includes(code))return false;return true;}
  private show(){
-  const titles=['Город в трёх эпохах','Выберите время','Начните прогулку'],texts=['Вы можете исследовать город таким, каким он был в разные годы.','Переключайте годы и сравнивайте одно и то же место.','Движение — WASD. Сесть на велосипед — X. Полёт — Z, направление — мышью.'];
-  this.panel.hidden=false;document.body.classList.add('onboarding-active');this.timeline.classList.toggle('tour-highlight',this.step===1);this.panel.dataset.step=String(this.step);
+  const titles=['Город в трёх эпохах','Как передвигаться','Помогите уточнить карту'],texts=['Выберите внизу 1985, 2005 или 2025 год. Переключайте годы, чтобы сравнить одно и то же место в Троицке.',
+    'Идите с помощью WASD и смотрите по сторонам мышью. Нажмите X, чтобы сесть на велосипед, или Z, чтобы взлететь.',
+    'Встаньте там, откуда сделан ваш снимок, и повторите ракурс. Нажмите «Фото» или F, прикрепите фотографию и выберите её эпоху. Так мы сможем точнее воссоздать город.'];
+  this.panel.hidden=false;document.body.classList.add('onboarding-active');this.timeline.classList.toggle('tour-highlight',this.step===0);this.panel.dataset.step=String(this.step);
   this.panel.querySelector('#onboarding-progress')!.textContent=`${this.step+1} / 3`;this.panel.querySelector('#onboarding-title')!.textContent=titles[this.step];this.panel.querySelector('#onboarding-text')!.textContent=texts[this.step];const button=this.panel.querySelector<HTMLButtonElement>('#onboarding-next')!;button.textContent=this.step===2?'Начать прогулку':'Далее';button.focus();
  }
 }

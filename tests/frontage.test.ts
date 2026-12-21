@@ -32,10 +32,11 @@ describe('modern frontage and fences',()=>{
    // 2026-12-16 Сиреневый 1 review: brick-walled service yard on the later 1В site (PastVu 682846, 1991; May 2010 panorama).
    'pastvu-sirenevy1-1977-2000','d16-2603971'];
   // 2026-12-19 five-street review (Спортивная, Пушковых, Школьная, Лесная, Пионерская): per-photo evidence ids.
+  reviewed.push('dec21-court');
   const streetReview=/^(sp|pk|sh|ls|pi)-/;
   for(const y of [1985,2005] as const)for(const f of fencesAt(data,y).filter(f=>f.style!=='po2'&&!f.id.startsWith('school-fence-')))expect(f.evidence.some(e=>reviewed.includes(e)||streetReview.test(e)),f.id).toBe(true);
   expect(sportsAt(data,1985).map(s=>[s.id,s.historic])).toEqual([['school3-field-1985',true]]);
-  expect(sportsAt(data,2005).map(s=>s.id).sort()).toEqual(['school5-gravel-field-2005','sport-447227601']);
+  expect(sportsAt(data,2005).map(s=>s.id).sort()).toEqual(['review21-central14-tennis','school5-gravel-field-2005','sport-447227601']);
   expect(fencesAt(data,2025).some(f=>f.style==='picket')).toBe(true);expect(fencesAt(data,2025).some(f=>f.style==='mesh'&&f.height>=5)).toBe(true);
   const unconfirmed=data.buildings.find(b=>b.osmId===44104669)!;expect(stageAt(unconfirmed,2025)).toBe('complete');// Central 12 is visible in a 2010 panorama (owner rule: 2010 stands for 2005).
   expect(stageAt(unconfirmed,2005)).toBe('complete');

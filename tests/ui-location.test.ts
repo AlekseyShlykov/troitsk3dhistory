@@ -14,7 +14,7 @@ describe('Russian location and fixed entrance positions',()=>{
  it('shares the12-storey vestibule architecture while keeping address-specific stairs and ramps',()=>{
   // II-57 houses; the 1989-93 extension towers reuse the October4 generator instead.
   const houses=data.buildings.filter(b=>b.floors.value===12&&b.tags.building==='apartments'&&b.modelAsset);expect(houses).toHaveLength(11);
-  for(const b of houses)for(const e of b.entrances!.value){const d=entranceDesign(b,e,2025);expect([d.kind,d.width,d.depth,d.doorWidth]).toEqual(['panel-vestibule',2.55,.65,1.75]);}
+  for(const b of houses)for(const e of b.entrances!.value){const d=entranceDesign(b,e,2025);expect([d.kind,d.width,d.depth,d.doorWidth]).toEqual(b.id==='osm-way-44104646'?['panel-vestibule',2.84,1.05,1.55]:['panel-vestibule',2.55,.65,1.75]);}
   expect(entranceDesign(houses.find(b=>b.osmId===44104625)!,houses.find(b=>b.osmId===44104625)!.entrances!.value.find(e=>e.label==='1'),2025).straightRamp).toBeDefined();
  });
  it('keeps authored entrance positions in every era when that house is present',()=>{

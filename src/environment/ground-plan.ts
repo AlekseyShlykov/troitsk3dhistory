@@ -42,7 +42,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       layer(court.id,[q],mat,45);layer(court.id+'-approach',[ramp],mat,46);layer(court.id+'-grass-apron',apron,'grass',0);
     }
     for(const sport of sportsAt(data,year)){
-      const q=sportsGround(sport),mat=sport.historic?'path':sport.kind==='football'?'pitch':'play';
+      const q=sportsGround(sport),mat=sport.historic?'path':sport.kind==='football'?'pitch':sport.kind==='tennis'?'asphalt':'play';
       layer(sport.id,[q],mat,45);layer(sport.id+'-track',trackGround(sport),'track',44);layer(sport.id+'-graded-edge',courtApron(sport.points,soil),'grass',0);
     }
     for(const stop of stopsAt(data,year))layer(stop.id+'-platform',stopPlatform(stop),'sidewalk',55);

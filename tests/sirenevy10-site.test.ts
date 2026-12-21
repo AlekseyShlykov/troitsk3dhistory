@@ -7,7 +7,7 @@ describe('owner-identified Sirenevy10 boulevard entries',()=>{
  it('separates the high main/side entries and basement while retaining the opposite residential porch',()=>{
   installElevation(dem);installTerrainCuts(terrainCutsAt(data,2025));const g=siteGeometry(b)!,base=buildingDatum(b).base,at=(e:number,s:number,d:number)=>siteSurface(g,...P(e,s,d),stripHeight)!-base;
   expect(at(4,15.5,1.3)).toBeCloseTo(1.6);expect(at(7,2.7,1.3)).toBeCloseTo(1.6);
-  expect(at(4,28.6,1)).toBeCloseTo(-.8);expect(at(4,28.6,5)).toBeCloseTo(.45);
+  expect(at(4,30.48,1)).toBeCloseTo(-.8);expect(at(4,30.48,5)).toBeCloseTo(.45);
   const residential=b.entrances!.value[0];expect(siteReplacesEntrance(b,residential)).toBe(false);expect(entranceSurface(b,residential,...residential.position,2025)).not.toBeNull();
   for(const key of g.buffers.keys())expect(b.siteModel!.value.palettes['2025'][key]).toBeDefined();
   installTerrainCuts([]);

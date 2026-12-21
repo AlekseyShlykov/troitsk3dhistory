@@ -11,13 +11,22 @@ describe('roadside hedges from the 2025 panorama review',()=>{
   const shrubs=hedgesAt(data,1985);
   expect(shrubs.length).toBeGreaterThan(100);
   for(const s of shrubs){
+   if(s.id.startsWith('review21-')){
+    expect(s.evidence.some(id=>id.startsWith('dec21-'))).toBe(true);
+    expect([s.from,s.to,s.kind,s.confidence]).toEqual([1985,2025,'hedge','inferred']);
+    continue;
+   }
    expect(s.id).toMatch(/^g85-/);
    // Clipped hedges along Школьная are photographed in 1985 (five-street review 2026-12-19).
    expect([s.from,s.to,s.kind,s.confidence]).toEqual([1985,1985,s.id.startsWith('g85-st-')?s.kind:'shrubs','inferred']);
    expect(['hedge','shrubs']).toContain(s.kind);
    expect(s.evidence.every(id=>data.evidence.some(e=>e.id===id))).toBe(true);
   }
-  const earlier=hedgesAt(data,2005);
+  const earlier=hedgesAt(data,2005).filter(h=>!h.id.startsWith('review21-'));
+  for(const row of hedgesAt(data,2005).filter(h=>h.id.startsWith('review21-'))){
+   expect(row.evidence.some(id=>id.startsWith('dec21-'))).toBe(true);
+   expect(row.to).toBe(2025);
+  }
   // Two post office shrub rows plus the 2010-panorama rows at the bath and the market (owner review 2026-12-15).
   const post=earlier.filter(row=>row.evidence.includes('pastvu-1080597'));
   expect(post).toHaveLength(2);

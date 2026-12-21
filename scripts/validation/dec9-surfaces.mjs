@@ -16,7 +16,7 @@ try{
   const treeIds=await page.evaluate(()=>window.__SOLNECHNAYA__.colliders().map(c=>c.id));
   check(`${year}: photographed conifers have the correct period and clear approaches`,[0,1].every(i=>treeIds.includes('sirenevy10-observed-spruce-'+i)===(year===2025)));
   if(year!==1985){
-   const heights={};for(const [name,v] of Object.entries({main:[4,15.5,1.3],basement:[4,28.6,1],outer:[4,28.6,5],side:[7,2.7,1.3]})){
+   const heights={};for(const [name,v] of Object.entries({main:[4,15.5,1.3],basement:[4,30.48,1],outer:[4,30.48,5],side:[7,2.7,1.3]})){
     const p=P(...v);await goto(p);const st=await api();heights[name]=st.y;check(`${year}: ${name} authored access is reachable`,st.free&&st.grounded&&Math.hypot(st.position[0]-p[0],st.position[1]-p[1])<.15);
    }
    check(`${year}: main and side doors share an upper tier above the basement`,Math.abs(heights.main-heights.side)<.01&&heights.main-heights.basement>2.3&&heights.outer-heights.basement>1.2);
@@ -29,10 +29,10 @@ try{
   await page.screenshot({path:`reports/screenshots/dec9/${year}-sirenevy10.png`});
  }
  if(years.length>1)await page.evaluate(()=>window.__SOLNECHNAYA__.setYear(2025));
- for(const [name,p,look,pitch,dist] of [['main',P(4,15.5,7.8),P(4,15.5,0),.2,7],['basement',P(4,28.6,7.5),P(4,28.6,1),.2,7],['side',P(7,2.7,8),P(7,2.7,1),.2,7],['fort',[279,245],[300,254],.4,14],['fort-overview',[290,249],[300,254],1.2,32],['boulevard-junction',[237,440],[228,475],.9,22],['boulevard-north',[217,576],[207,624],.9,25],['expanded-east',[1155,790],[1180,820],.7,20],['central7',[1015,628],[1010,658],.2,12]]){
+ for(const [name,p,look,pitch,dist] of [['main',P(4,15.5,7.8),P(4,15.5,0),.2,7],['basement',P(4,30.48,7.5),P(4,30.48,1),.2,7],['side',P(7,2.7,8),P(7,2.7,1),.2,7],['fort',[279,245],[300,254],.4,14],['fort-overview',[290,249],[300,254],1.2,32],['boulevard-junction',[237,440],[228,475],.9,22],['boulevard-north',[217,576],[207,624],.9,25],['expanded-east',[1155,790],[1180,820],.7,20],['central7',[1015,628],[1010,658],.2,12]]){
   await goto(p,Math.atan2(look[0]-p[0],look[1]-p[1]),pitch,dist);await page.screenshot({path:`reports/screenshots/dec9/2025-${name}.png`});
  }
- for(const [name,begin,end,ms,rise] of [['main',P(4,14.2,5.7),P(4,14.2,1.2),1200,1.1],['basement',P(4,28.6,4.7),P(4,28.6,1),1000,-1.1],['side',P(7,2.7,6.4),P(7,2.7,1.2),1400,1.1]]){
+ for(const [name,begin,end,ms,rise] of [['main',P(4,14.2,5.7),P(4,14.2,1.2),1200,1.1],['basement',P(4,30.48,4.7),P(4,30.48,1),1000,-1.1],['side',P(7,2.7,6.4),P(7,2.7,1.2),1400,1.1]]){
   await goto(begin,Math.atan2(end[0]-begin[0],end[1]-begin[1]));const before=await api();await page.keyboard.down('w');await page.waitForTimeout(ms);await page.keyboard.up('w');const after=await api();report[name+'Walk']={before,after};check(name+': actual movement follows the stair',after.free&&after.grounded&&(rise>0?after.y-before.y>rise:after.y-before.y<rise));
  }
  check('No runtime, empty-buffer or WebGL errors',!report.errors.length&&!report.warnings.length);assert.equal(report.failures.length,0);report.success=true;

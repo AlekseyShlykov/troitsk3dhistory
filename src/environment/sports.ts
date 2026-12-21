@@ -20,6 +20,25 @@ export function trackGround(s:SportsArea):GroundStrip[]{
 export function sportsDetails(s:SportsArea,batch:Batches,m:Record<string,StandardMaterial>){
  const ground=sportsGround(s).heights[0]+.01,at=(u:number,v:number,h=0)=>{const p=sportPoint(s,u,v);return new Vector3(p[0],ground+h,p[1]);};
  const line=(a:Vector3,b:Vector3,width=.10,key='mark')=>{const d=b.subtract(a);batch.add('sports-'+key,'box',m.trim,a.add(b).scale(.5),new Vector3(width,key==='mark'?.02:.08,d.length()),Math.atan2(d.x,d.z),-Math.atan2(d.y,Math.hypot(d.x,d.z)));};
+ if(s.kind==='tennis'){
+  // Keep the run-off inside the fence. Doubles and singles sidelines, service boxes.
+  const du=1/Vector3.Distance(at(0,0),at(1,0)),dv=1/Vector3.Distance(at(0,0),at(0,1));
+  for(const sign of [-1,1]){
+    for(const width of [4.115,5.485]){
+      const u=.5+sign*width*du;
+      line(at(u,.5-11.885*dv),at(u,.5+11.885*dv),.06);
+    }
+    for(const [depth,width] of [[11.885,5.485],[6.4,4.115]]){
+      const v=.5+sign*depth*dv;
+      line(at(.5-width*du,v),at(.5+width*du,v),.06);
+    }
+    const u=.5+sign*6.4*du;
+    line(at(u,.5),at(u,.5,1.08),.085,'tennis-post');
+    for(let i=1;i<=8;i++)line(at(u,.5,1.065*i/8),at(.5,.5,.914*i/8),i===8?.052:.017,'tennis-net');
+  }
+  line(at(.5,.5-6.4*dv),at(.5,.5+6.4*dv),.055);
+  return;
+ }
  if(s.historic){for(const end of [0,1]){const width=Vector3.Distance(at(0,0),at(1,0)),half=3.66/width;for(const u of [.5-half,.5+half])line(at(u,end),at(u,end,2.44),.09,'old-goals');line(at(.5-half,end,2.44),at(.5+half,end,2.44),.09,'old-goals');}return;}
  for(const side of [0,1]){line(at(0,side),at(1,side));line(at(side,0),at(side,1));}line(at(0,.5),at(1,.5));
  if(s.kind==='football'){
@@ -34,6 +53,6 @@ export function sportsDetails(s:SportsArea,batch:Batches,m:Record<string,Standar
    // Low stepped spectator stand visible behind the street perimeter.
    for(let row=0;row<4;row++)for(let seat=0;seat<20;seat++)batch.add('stadium-low-bleachers','box',row===3?m.play:m.trim,at(-.06-row*.009,.25+seat*.025,.15+row*.17),new Vector3(.4,.13,1));
   }
- }else if(s.kind==='tennis')line(at(0,.5,1),at(1,.5,1),.035,'net');
+ }
  else for(const end of [0,1]){line(at(.5,end),at(.5,end,3),.09,'basket-post');batch.add('sports-backboard','box',m.trim,at(.5,end,3),new Vector3(1.8,1.05,.12));}
 }

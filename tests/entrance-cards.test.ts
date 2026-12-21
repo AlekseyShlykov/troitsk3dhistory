@@ -20,7 +20,8 @@ describe('reviewed public entrance cards',()=>{
     expect(m.sourceUrl).toBe(source.markers[i].url);expect(m.alignmentMetres).toBeLessThan(12);
     expect(inPolygon([e.position[0]+e.normal[0]*.3,e.position[1]+e.normal[1]*.3],b.footprint)).toBe(false);
     expect(inPolygon([e.position[0]-e.normal[0]*.3,e.position[1]-e.normal[1]*.3],b.footprint)).toBe(true);
-    if(e.design?.modernOnly)expect(entranceDesign(b,e,2005).steps).toBe(0);
+    if(b.id==='osm-way-138246207')expect(entranceDesign(b,e,2025).steps).toBe(4);
+    else if(e.design?.modernOnly)expect(entranceDesign(b,e,2005).steps).toBe(0);
     else expect(entranceDesign(b,e,2025).steps).toBe(0);
     if(!e.label)expect(e.noPlate).toBe(true);
     for(const other of b.entrances!.value.slice(i+1))expect(Math.hypot(e.position[0]-other.position[0],e.position[1]-other.position[1])).toBeGreaterThan(1.55);

@@ -3,10 +3,11 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import assert from 'node:assert/strict';
 const url=process.env.QA_URL??'http://127.0.0.1:4216/';
+const sites=process.argv.includes('--sites');
 const courts=process.argv.includes('--courts');
 const central=process.argv.includes('--central');
 const green=process.argv.includes('--green');
-const dir=(green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
+const dir=(sites?'.local/d21/':green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,
  args:['--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
@@ -24,7 +25,16 @@ try{
 
 
  // Coordinate, heading, distance, camera height, aim height and optional year.
- const views=green?[
+ const views=sites?[
+  ['book',325,21,1.37,12,2.6,2.4],['arcade',252,-25,1.35,11,2.7,2.3],
+  ['stairs',274,155,-2.94,14,4,3.2],['s15',233,337,-1.76,16,3,1.6],
+  ['s6',357,320,2.84,16,3.1,2.4],['s13',196,281,3.34,17,5,2.3,2005],
+  ['play13',235,279,1.7,17,6,1.6,2005],['play13',235,279,1.7,17,6,1.6,2025],
+  ['s10',276,371,1.38,15,3,1.8,2025],['o4',24,321,-.94,12,3,1.5,2025],
+  ['court',689,273,1.3,24,17,1,2005],['rink',129,-128,-.8,62,54,1,2025],
+  ['o9a',251,826,-.99,23,4,2,2005],['o19',390,1113,-.98,21,7,5,2005],['o7',132,819,2.2,28,8,7,2025],
+  ['o18',873,1687,3.36,44,12,5,1985],['s6door',328,308,3.42,10,2.7,2.1,2025],
+ ]:green?[
   ['clinic',143,706,-.981,18,3.8,3.8,2005],['clinic',143,706,-.981,18,3.8,3.8,2025],
   ['sol',43,-62,-.31,26,4,2,1985],['october',57,474,.6,28,5,2,1985],
   ['grove',144,4,.78,34,11,2,1985],['boulevard',271,247,2.95,30,4,2,1985],
@@ -102,6 +112,9 @@ try{
         cam.setTarget(cam.position.clone().set(x,ground+target,z));
       });
     },[x,z,yaw,distance,height,target]);
+    // Shader compilation and initial GPU upload can outlast a fixed delay.
+    const warm=await page.evaluate(()=>window.__SOLNECHNAYA__.state().frames);
+    await page.waitForFunction(f=>window.__SOLNECHNAYA__.state().frames>=f+6,warm);
     await page.waitForTimeout(500);
     const start=await page.evaluate(()=>[performance.now(),window.__SOLNECHNAYA__.state().frames]);
     await page.waitForTimeout(Number(process.env.QA_SAMPLE_MS??1200));

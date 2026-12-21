@@ -1,6 +1,6 @@
 const id='osm-relation-9604729';
 // Walkable probes (edge-frame points converted by the page from the shared data).
-const probes={westLanding:[6,14,1.2],westCourt:[6,14,6.5],eastGranite:[2,22.6,5.5],eastPost:[2,12.5,1],boulevard:[2,22.6,9],bankLanding:[1,8.5,1],nwStairTop:[6,-1.2,1.5],nwForecourt:[6,4,1.6],rampMid:[6,21,1.65]};
+const probes={westLanding:[6,14,1.2],westCourt:[6,14,6.5],eastGranite:[2,30.65,5.5],eastPost:[2,12.5,1],boulevard:[2,30.65,9],bankLanding:[1,8.5,1],nwStairTop:[6,-1.2,1.5],nwForecourt:[6,4,1.6],rampMid:[6,21,1.65]};
 
 export async function checkSiteAccess(page,year,heights,check){
  const world=await page.evaluate(id=>{const b=window.__SOLNECHNAYA__.data.buildings.find(b=>b.id===id);return {footprint:b.footprint,parts:b.siteModel.value.parts.length};},id);
