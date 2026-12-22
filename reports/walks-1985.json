@@ -1,14 +1,16 @@
 {
   "year": 1985,
   "summary": {
-    "route": 697,
-    "boundary": 28,
+    "route": 721,
+    "boundary": 32,
     "site": 100,
     "loop": 3,
     "forest-edge": 1,
     "field-edge": 2,
     "lawn": 1,
+    "clearing": 1,
     "stair": 1,
+    "plots": 1,
     "yard": 1
   },
   "walkingOnlyComponents": [],
@@ -1277,6 +1279,66 @@
       "boundary",
       "boundary"
     ],
+    "osm-way-96992615": [
+      "route:osm-way-97003370",
+      "route:osm-way-96992619-scope-1"
+    ],
+    "osm-way-96992619": [
+      "route:osm-way-96992619-scope-1",
+      "boundary"
+    ],
+    "osm-way-96992619-scope-1": [
+      "boundary",
+      "route:osm-way-96992619"
+    ],
+    "osm-way-96992620": [
+      "route:osm-way-96992619",
+      "route:osm-way-96992619-scope-1"
+    ],
+    "osm-way-96992664": [
+      "boundary",
+      "boundary"
+    ],
+    "osm-way-97003370": [
+      "route:osm-way-553210705",
+      "route:osm-way-96992615"
+    ],
+    "osm-way-147614224": [
+      "route:osm-way-96992619",
+      "boundary"
+    ],
+    "osm-way-553210862": [
+      "route:osm-way-553210863",
+      "route:osm-way-96992664"
+    ],
+    "osm-way-553210863": [
+      "route:osm-way-96992664",
+      "clearing:gf-usgs-1984"
+    ],
+    "osm-way-790904487": [
+      "route:osm-way-790904489",
+      "route:osm-way-790904491"
+    ],
+    "osm-way-790904488": [
+      "route:osm-way-790904487",
+      "route:osm-way-791554902"
+    ],
+    "osm-way-790904492": [
+      "route:osm-way-790904489",
+      "route:osm-way-790906692"
+    ],
+    "osm-way-790906690": [
+      "route:osm-way-790904489",
+      "route:osm-way-790904492"
+    ],
+    "osm-way-790906691": [
+      "route:osm-way-790906690",
+      "route:osm-way-790904489"
+    ],
+    "osm-way-1305539347": [
+      "route:osm-way-96992664",
+      "route:osm-way-96992619-scope-1"
+    ],
     "osm-way-49055864": [
       "route:osm-way-116043297",
       "route:osm-way-121549088"
@@ -1539,7 +1601,7 @@
     ],
     "kz-desna-road-path-19": [
       "route:osm-way-429089480",
-      "boundary"
+      "plots:dr-usgs1984"
     ],
     "kz-desna-road-path-20": [
       "route:osm-way-47704413",

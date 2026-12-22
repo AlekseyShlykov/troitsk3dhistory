@@ -28,7 +28,7 @@ from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
 from five_streets import apply_street_buildings, apply_street_routes, apply_street_environment, apply_street_clearings
 from walkable_area import apply_walkable_area, apply_gates
-from gap_forest import apply_gap_forest
+from gap_forest import apply_gap_forest, apply_gap_buildings, apply_gap_routes
 from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_network2005, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -130,7 +130,7 @@ def main():
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
     expansion=CONFIG.get('expansion')
     scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
-    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json']:
+    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json','mkr-v-west-2025.json']:
         extension=ROOT/'data/raw/osm'/name
         if expansion and extension.exists():
             extra=json.loads(extension.read_text())['elements']
@@ -138,7 +138,7 @@ def main():
                 # Southern extract supplies fences/paths; new buildings in this
                 # request are limited to the north frontage, not the institute.
                 extra=[e for e in extra if 'building' not in e.get('tags',{}) or not e.get('geometry') or sum(p['lat'] for p in e['geometry'])/len(e['geometry'])>=55.4715]
-            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json'):
+            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json','mkr-v-west-2025.json'):
                 # The bbox extract also catches the large eastern forest and the
                 # industrial zone; keep landuse/natural areas whose centre lies in scope.
                 def inside(q,poly):
@@ -191,7 +191,7 @@ def main():
         c = [sum(p[i] for p in points)/len(points) for i in (0, 1)]
         id = 'osm-' + e['type'] + '-' + str(e['id'])
         original=distance(c)<=CONFIG['backgroundBufferMetres']
-        expanded=bool(scope) and inside(c,scope) and corridor_distance(c)<=expansion['corridorMetres']
+        expanded=bool(scope) and inside(c,scope) and (corridor_distance(c)<=expansion['corridorMetres'] or e['id'] in expansion.get('includeIds',()))
         clipped=clip_line(points,scope) if scope and 'highway' in t and not id in baseline['roadIds'] else []
         if not original and not expanded and not clipped and not ('natural' in t or 'landuse' in t):
             continue
@@ -205,7 +205,7 @@ def main():
                 floors = 5
             year = t.get('start_date', '')
             completed = int(year[:4]) if len(year) >= 4 and year[:4].isdigit() else None
-            address = ', '.join(filter(None, [t.get('addr:street'), t.get('addr:housenumber')])) or t.get('name', 'Unidentified building')
+            address = ', '.join(filter(None, [t.get('addr:street') or (t.get('addr:place') if t.get('addr:housenumber') else None), t.get('addr:housenumber')])) or t.get('name', 'Unidentified building')
             building = dict(id=id, osmId=e['id'], address=address, name=t.get('name'), footprint=points,
                 kind=t['building'], floors=attr(floors, 'inferred' if 'building:levels' in t else 'procedural', ['osm'] if 'building:levels' in t else []),
                 height=attr(float(t.get('height', str(floors*2.85+1.1)).replace(' m', '')), 'inferred' if 'height' in t else 'procedural', ['osm'] if 'height' in t else []),
@@ -366,6 +366,7 @@ def main():
     if scope:central = apply_central_presence(data, ROOT)
     if scope:apply_oktyabrsky_buildings(data, ROOT)
     if scope:apply_street_buildings(data, ROOT)
+    if scope:apply_gap_buildings(data, ROOT)
     if scope:edge = apply_edge_buildings(data, ROOT, local)
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
@@ -391,6 +392,7 @@ def main():
     print('1985 network backfill:', apply_era_1985_paths(data, ROOT))
     if scope:apply_oktyabrsky_network2005(data, ROOT)
     if scope:apply_street_routes(data, ROOT)
+    if scope:apply_gap_routes(data, ROOT)
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)

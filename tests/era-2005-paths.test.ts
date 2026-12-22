@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {designed} from './helpers/connectors';
 import raw from '../public/data/world.json';
+import west from '../data/raw/osm/mkr-v-west-2025.json';
 import spec from '../data/overrides/era-2005-paths.json';
 import {junction} from '../data/overrides/district-review.json';
 import boulevard from '../data/overrides/sirenevy-boulevard.json';
@@ -11,13 +12,15 @@ const data=raw as unknown as WorldData;
 describe('owner-stated 2005 path network',()=>{
  it('shows almost all of the 2025 network in 2005 with explicit later owner exceptions for1985',()=>{
   // The 2026-12-22 northern extension (z > 1790) is dated route by route from photographs, not by the owner statement.
-  const ids=(year:1985|2005|2025)=>new Set(roadsAt(data,year).filter(r=>r.points.some(p=>p[1]<1790)).map(r=>r.id));
+  // The forest between мкр В and the old map (2026-12-22, evening) is dated route by route as well.
+  const gap=new Set(west.elements.map(e=>'osm-way-'+e.id));
+  const ids=(year:1985|2005|2025)=>new Set(roadsAt(data,year).filter(r=>r.points.some(p=>p[1]<1790)&&!gap.has(r.id.split('-scope-')[0])&&!r.id.startsWith('gf-')).map(r=>r.id));
   const y2005=ids(2005),y2025=ids(2025);
   expect([...y2025].filter(id=>y2005.has(id)).length/y2025.size).toBeGreaterThan(.85);
   for(const id of spec.include)expect(y2005.has(id),id).toBe(!junction.modernOnly.includes(Number(id.split('-').at(-1))));
   // Owner-stated 1985 backfill (2026-12-08) is separate; the historical 1985 set is unchanged.
   const backfill=(r:{periods?:{year:number;evidence:string[]}[]})=>r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-1985-paths-2026');
-  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105'&&!r.id.startsWith('st-')&&!r.periods?.find(p=>p.year===1985)?.evidence.some(id=>/^(kw|kn|tx|dr|fz)-/.test(id)))).toHaveLength(101); // 2026-12-22 review routes are dated by their own photographs; // +13 лесных троп с продолжениями по просекам (22 декабря). st-: 8 photo-dated paths of the five-street review (2026-12-19); +Пушковых, Лесная and the Пионерская field road dated by 1977–86 photos and the 1984 aerial; removed the modern split at the southern junction; +Октябрьский NE stretch (PastVu 1984); +4 avenue ways, the turn north and its exit to Большая Октябрьская (aerial 1984, 2026-12-18)
+  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105'&&!r.id.startsWith('st-')&&!r.periods?.find(p=>p.year===1985)?.evidence.some(id=>/^(kw|kn|tx|dr|fz|gf)-/.test(id)))).toHaveLength(101); // 2026-12-22 review routes are dated by their own photographs; // +13 лесных троп с продолжениями по просекам (22 декабря). st-: 8 photo-dated paths of the five-street review (2026-12-19); +Пушковых, Лесная and the Пионерская field road dated by 1977–86 photos and the 1984 aerial; removed the modern split at the southern junction; +Октябрьский NE stretch (PastVu 1984); +4 avenue ways, the turn north and its exit to Большая Октябрьская (aerial 1984, 2026-12-18)
   // +school field path, School 5 approach (dated photos) and the owner forest link (2026-12-15); +Kindergarten 3 east gate walk and Kindergarten 6 drive, loop and wicket path (photos 1975–1987, 2026-12-16)
   expect(roadsAt(data,1985).filter(r=>r.id.startsWith('street-review-'))).toHaveLength(4);
  });

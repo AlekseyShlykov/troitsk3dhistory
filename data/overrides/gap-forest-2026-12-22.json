@@ -1,0 +1,1387 @@
+{
+ "note": "Лес между микрорайоном «В» и старой частью карты. Создано scripts/collectors/gap_forest_2026_12_22.py из data/raw/research/gap-forest-2026-12-22/findings.json.",
+ "box": [
+  -410,
+  1640,
+  470,
+  2730
+ ],
+ "standNote": "mixed mature: spruce and pine dominant, birch, aspen; lime, oak, maple and hazel in the understorey near the road",
+ "stand": "mature",
+ "woods": {
+  "1985": {
+   "present": true,
+   "confidence": "verified",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01",
+    "gf-esri-wb-2025-04-24",
+    "gf-ya-2025-footway-1",
+    "gf-ya-org-lesnaya-2024-06"
+   ],
+   "note": "Лес между микрорайоном «В» и Октябрьским проспектом по контуру OSM 2025 года. Наличие в этом году подтверждено снимками."
+  },
+  "2005": {
+   "present": true,
+   "confidence": "verified",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01",
+    "gf-esri-wb-2025-04-24",
+    "gf-ya-2025-footway-1",
+    "gf-ya-org-lesnaya-2024-06"
+   ],
+   "note": "Лес между микрорайоном «В» и Октябрьским проспектом по контуру OSM 2025 года. Наличие в этом году подтверждено снимками."
+  },
+  "2025": {
+   "present": true,
+   "confidence": "verified",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01",
+    "gf-esri-wb-2025-04-24",
+    "gf-ya-2025-footway-1",
+    "gf-ya-org-lesnaya-2024-06"
+   ],
+   "note": "Лес между микрорайоном «В» и Октябрьским проспектом по контуру OSM 2025 года. Наличие в этом году подтверждено снимками."
+  }
+ },
+ "extraWoods": [
+  {
+   "key": "north-field-regrowth",
+   "eras": [
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-esri-wb-2025-04-24",
+    "gf-ya-sat-modern"
+   ],
+   "note": "Молодой лес или поросль: young: planted young conifers in the west wedge, birch/aspen/pine regrowth and shrub with grassy gaps elsewhere; height ~3-10 m. Контур оценочный.",
+   "points": [
+    [
+     -410,
+     2521
+    ],
+    [
+     -360,
+     2450
+    ],
+    [
+     -275,
+     2555
+    ],
+    [
+     -217,
+     2547
+    ],
+    [
+     -143,
+     2486
+    ],
+    [
+     -102,
+     2500
+    ],
+    [
+     -62,
+     2527
+    ],
+    [
+     0,
+     2505
+    ],
+    [
+     74,
+     2473
+    ],
+    [
+     90,
+     2520
+    ],
+    [
+     10,
+     2560
+    ],
+    [
+     -83,
+     2541
+    ],
+    [
+     -191,
+     2574
+    ],
+    [
+     -313,
+     2628
+    ],
+    [
+     -410,
+     2668
+    ]
+   ],
+   "corridors": [
+    {
+     "points": [
+      [
+       -516,
+       2716
+      ],
+      [
+       -451,
+       2704
+      ],
+      [
+       -313,
+       2628
+      ],
+      [
+       -196,
+       2584
+      ],
+      [
+       -191,
+       2574
+      ],
+      [
+       -83,
+       2541
+      ],
+      [
+       -41,
+       2542
+      ],
+      [
+       103,
+       2508
+      ]
+     ]
+    }
+   ],
+   "corridorHalfWidth": 20
+  },
+  {
+   "key": "osm-553210767",
+   "eras": [
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-esri-wb-2025-04-24",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Молодой лес или поросль: young birch/shrub copse. Контур оценочный.",
+   "osmWay": 553210767
+  },
+  {
+   "key": "osm-553210854",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Молодой лес или поросль: deciduous strip along the stream / garages. Контур оценочный.",
+   "osmWay": 553210854
+  }
+ ],
+ "openings": [
+  {
+   "key": "north-field",
+   "eras": [
+    1985,
+    2005
+   ],
+   "points": [
+    [
+     -410,
+     2521
+    ],
+    [
+     -360,
+     2450
+    ],
+    [
+     -275,
+     2555
+    ],
+    [
+     -217,
+     2547
+    ],
+    [
+     -143,
+     2486
+    ],
+    [
+     -102,
+     2500
+    ],
+    [
+     -62,
+     2527
+    ],
+    [
+     0,
+     2505
+    ],
+    [
+     74,
+     2473
+    ],
+    [
+     90,
+     2520
+    ],
+    [
+     100,
+     2600
+    ],
+    [
+     60,
+     2720
+    ],
+    [
+     -410,
+     2720
+    ]
+   ],
+   "kind": "field",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "confidence": "verified",
+   "note": "1985: cultivated (striped, plough rows) collective-farm field. 2005: open grass or hay field with 110 kV pylons, a few dirt tracks. Same open meadow in 2011 and 2014. In 2025 the southern part is regrowth (see woods.north-field-regrowth), the rest overgrown meadow. Edge ±20-30 m."
+  },
+  {
+   "key": "ski-base-clearing",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     -59,
+     2319
+    ],
+    [
+     -44,
+     2330
+    ],
+    [
+     12,
+     2334
+    ],
+    [
+     32,
+     2350
+    ],
+    [
+     56,
+     2348
+    ],
+    [
+     56,
+     2315
+    ],
+    [
+     37,
+     2312
+    ],
+    [
+     32,
+     2303
+    ],
+    [
+     5,
+     2296
+    ],
+    [
+     -38,
+     2302
+    ],
+    [
+     -55,
+     2307
+    ]
+   ],
+   "kind": "clearing",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-ya-org-lesnaya-2017-07",
+    "gf-ya-org-lesnaya-2024-03",
+    "gf-osm-overpass"
+   ],
+   "confidence": "inferred",
+   "note": "OSM sports centre 97003373. A cleared bright strip is visible here on the 1984 aerial (verified as an opening, not as a ski base). 2005: inferred old timber lodge (seen in 2017). 2025 verified: new pavilion, pitch, rope park and fitness station."
+  },
+  {
+   "key": "plots-west-of-kurochkina",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     0,
+     2280
+    ],
+    [
+     97,
+     2243
+    ],
+    [
+     150,
+     2150
+    ],
+    [
+     240,
+     2060
+    ],
+    [
+     290,
+     2025
+    ],
+    [
+     300,
+     2240
+    ],
+    [
+     120,
+     2290
+    ]
+   ],
+   "kind": "plots",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007"
+   ],
+   "confidence": "verified",
+   "note": "Outside the OSM wood already. 1985: small allotment/garden plots and sheds. 2005: plots and private houses. 2025: houses and yards. Keep it non-forest in every era. The forest edge follows (8,2299)->(122,2227)->(179,2156)->(279,2070)->(315,2041) (1984, ±25 m)."
+  },
+  {
+   "key": "small-glade",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     -47,
+     1950
+    ],
+    [
+     -27,
+     1950
+    ],
+    [
+     -27,
+     1970
+    ],
+    [
+     -47,
+     1970
+    ]
+   ],
+   "kind": "clearing",
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "confidence": "inferred",
+   "note": "~15-20 m bright glade seen in 1984 and 2011; position ±25 m. It may sit on path 553210764 (x≈20 at this z)."
+  },
+  {
+   "key": "school-hollow",
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     320,
+     1860
+    ],
+    [
+     300,
+     1700
+    ],
+    [
+     340,
+     1560
+    ],
+    [
+     440,
+     1500
+    ],
+    [
+     530,
+     1560
+    ],
+    [
+     570,
+     1700
+    ],
+    [
+     560,
+     1830
+    ],
+    [
+     470,
+     1870
+    ]
+   ],
+   "kind": "built",
+   "evidence": [
+    "gf-esri-current",
+    "gf-etomesto-2007-south",
+    "gf-usgs-1984"
+   ],
+   "confidence": "verified",
+   "note": "The 'open hollow' around x 470-560, z 1650-1850 is the new school campus (large building and stadium), with paved footway 1068915122 on its east side. It was closed forest on the 2004-07 image and on the 1984 aerial. The polygon is approximate (±25 m), traced from the OSM wood inner hole. This is south of road 486394290, in the old part of the map."
+  },
+  {
+   "key": "letokhova-shed-row",
+   "eras": [
+    2005
+   ],
+   "points": [
+    [
+     400,
+     1905
+    ],
+    [
+     412,
+     1885
+    ],
+    [
+     728,
+     1657
+    ],
+    [
+     716,
+     1677
+    ]
+   ],
+   "kind": "built",
+   "evidence": [
+    "gf-etomesto-2007-south"
+   ],
+   "confidence": "verified",
+   "note": "2004-07: a dirt track lined with small sheds or garages along the future ул. Профессора Летохова (OSM 1318907467), forest on both sides. 2025: the street itself plus construction. 1985: forest, with an open fringe near the town end. The current kz-wedge-south-land-1 wood for 1985/2005 is consistent, but leave this ~25 m corridor open in 2005."
+  }
+ ],
+ "trails": [
+  {
+   "osmId": 96992619,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 4.0,
+   "confidence": {
+    "1985": "verified",
+    "2005": "inferred",
+    "2025": "verified"
+   },
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007",
+    "gf-esri-current",
+    "gf-ya-org-lesnaya-2025-11-b"
+   ],
+   "note": "Лесная тропа по оси OSM 96992619. Ski loop '2 км' (grooming width ~4 m; summer: trodden earth with roots and needles). The west leg (-284,2289)->(-535,1845) and the stream-side leg are visible as dark rides on the 1984 aerial, offset ~20-30 m. The loop crosses the Троицкий stream valley near (-320,2308) and (10,2349): expect small culverts or plank bridges (not seen, unknown)."
+  },
+  {
+   "osmId": 96992664,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 4.0,
+   "confidence": {
+    "1985": "verified",
+    "2005": "inferred",
+    "2025": "verified"
+   },
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-esri-current",
+    "gf-ya-org-lesnaya-2025-11-b"
+   ],
+   "note": "Лесная тропа по оси OSM 96992664. Ski loop '3 км'. The east leg (-123,2105)->(-181,1824) is clearly visible on the 1984 aerial and on Esri 2024. The 3 km plate is on the start sign (Nov 2025). Meets road 486394290 near (-338,1731)."
+  },
+  {
+   "osmId": 147614224,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 4.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "verified"
+   },
+   "evidence": [
+    "gf-ya-org-lesnaya-2025-11-b"
+   ],
+   "note": "Лесная тропа по оси OSM 147614224. Ski loop '5 км'; only the stretch from (-348,2441) to about (-410,2490) is inside the AOI, the rest lies west of the map edge. It runs along the old field edge NW."
+  },
+  {
+   "osmId": 96992620,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 3.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 96992620. Short connector between the 2 km legs along the stream."
+  },
+  {
+   "osmId": 553210863,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 3.0,
+   "confidence": {
+    "1985": "verified",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 553210863. Diagonal ride from the base area to the 3 km loop. Visible on the 1984 aerial. Candidate for part of the lit '1 км' loop in 2025 (see note in report)."
+  },
+  {
+   "osmId": 553210862,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.5,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 553210862. Parallel return path from (−11,2260) to (−123,2105). Candidate for the lit 1 km loop in 2025, which has lamp posts and a reddish fine-crumb surface in a June 2024 photo; the exact alignment of that loop is unknown."
+  },
+  {
+   "osmId": 1305539347,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 1305539347. Cross path linking the 3 km and 2 km loops."
+  },
+  {
+   "osmId": 553210764,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 3.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 553210764. Straight N–S ride from (38,1839) to (−21,2236), probably a forestry quarter ride (просека). OSM surface=compacted (gravel) for 2025: render as compacted light-grey gravel or dirt. 1985 and 2005 inferred dirt ride."
+  },
+  {
+   "osmId": 553210864,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 553210864. Path on the AOI west edge (x −380..−434) near where the 3 km loop meets the road."
+  },
+  {
+   "osmId": 430415403,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "asphalt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-osm-overpass"
+   ],
+   "note": "Лесная тропа по оси OSM 430415403. 30 m asphalt link to the road at (−367..−387, 1698..1719); probably a crossing or bus-stop connection. Date unknown."
+  },
+  {
+   "osmId": 363627207,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "paved"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 363627207. 34 m 'unhewn cobblestone' piece at (−416..−387, 1719..1737), mostly west of the map edge; likely part of the same crossing."
+  },
+  {
+   "osmId": 1579667641,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 1.5,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 1579667641. 5 m link south of the road to 363627211 (grass path)."
+  },
+  {
+   "osmId": 82303086,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "asphalt"
+   },
+   "width": 2.5,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "verified"
+   },
+   "evidence": [
+    "gf-ya-2025-footway-1",
+    "gf-ya-2021-footway-1",
+    "gf-ya-2025-footway-2",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Лесная тропа по оси OSM 82303086. Lit asphalt footway with kerbs, benches and bins on the north side of road 486394290. In place by Oct 2021. In 2011 only a grass verge is visible, so 2005 and 1985 are inferred absent; walkers then used the road shoulder. The game currently clips this way at x>=180."
+  },
+  {
+   "osmId": 96992615,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 3.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-ya-org-lesnaya-2025-11-a"
+   ],
+   "note": "Лесная тропа по оси OSM 96992615. Base access from the garages. A cleared strip in this position is on the 1984 aerial. OSM says surface=ground; a Nov 2025 photo shows a paved approach with railing near the new pavilion, so the last ~50 m may be paved in 2025 (unknown)."
+  },
+  {
+   "osmId": 97003370,
+   "eras": {
+    "1985": "dirt",
+    "2005": "dirt",
+    "2025": "asphalt"
+   },
+   "width": 4.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-osm-overpass",
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 97003370. Service access road to the base from the east (OSM asphalt). Through the forest edge."
+  },
+  {
+   "osmId": 147579591,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 3.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 147579591. Track behind the base along the stream (z 2311..2339)."
+  },
+  {
+   "osmId": 553210778,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 553210778. Short path NE of the base (x 40..60)."
+  },
+  {
+   "osmId": 363627216,
+   "eras": {
+    "1985": "absent",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Лесная тропа по оси OSM 363627216. Path at the NE forest corner near the garages; 1985 area was hangars or open ground."
+  },
+  {
+   "osmId": 363627219,
+   "eras": {
+    "1985": "absent",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Лесная тропа по оси OSM 363627219. Path along the north forest edge into the former field; 1985 field under plough."
+  },
+  {
+   "osmId": 430415384,
+   "eras": {
+    "1985": "absent",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.5,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Лесная тропа по оси OSM 430415384. Track from the 2 km loop NE across the former field to (−130,2626)/(−180,2683). In 1985 it was inside the ploughed field (absent, or at most a field-edge track). Dirt tracks cross the meadow in 2004-07 and 2011."
+  },
+  {
+   "osmId": 553210779,
+   "eras": {
+    "1985": "absent",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Лесная тропа по оси OSM 553210779. Path from the forest edge (−95,2453) north into the former field; a dirt track in this position is on the 2011 image."
+  },
+  {
+   "osmId": 136309225,
+   "eras": {
+    "1985": "absent",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 3.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Лесная тропа по оси OSM 136309225. Only the stretch z ≤ 2720 near (−180,2683) is in the AOI; it is a field track."
+  },
+  {
+   "osmId": 1068915122,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "paved"
+   },
+   "width": 2.5,
+   "confidence": {
+    "1985": "verified",
+    "2005": "verified",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-usgs-1984",
+    "gf-etomesto-2007-south",
+    "gf-esri-current"
+   ],
+   "note": "Лесная тропа по оси OSM 1068915122. Paved footway by the new school campus ('hollow'); forest there in 1984 and 2004-07."
+  },
+  {
+   "osmId": 116043297,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 1.5,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 116043297. Already in game (south of the road); listed for completeness."
+  },
+  {
+   "osmId": 49055870,
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [],
+   "note": "Лесная тропа по оси OSM 49055870. Already in game (south of the road; OSM mud). Listed for completeness."
+  }
+ ],
+ "newTrails": [
+  {
+   "key": "powerline-dirt-road",
+   "points": [
+    [
+     -516,
+     2716
+    ],
+    [
+     -451,
+     2704
+    ],
+    [
+     -313,
+     2628
+    ],
+    [
+     -196,
+     2584
+    ],
+    [
+     -191,
+     2574
+    ],
+    [
+     -83,
+     2541
+    ],
+    [
+     -41,
+     2542
+    ],
+    [
+     103,
+     2508
+    ]
+   ],
+   "eras": {
+    "1985": "absent",
+    "2005": "absent",
+    "2025": "dirt"
+   },
+   "width": 6.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "verified"
+   },
+   "evidence": [
+    "gf-esri-wb-2025-04-24",
+    "gf-ya-sat-modern",
+    "gf-etomesto-2007"
+   ],
+   "note": "Тропа по снимкам, нет в OSM. Wide bare-earth or gravel service road along the 110 kV line, leading to the construction site at x ~6..195, z ~2504..2569. Two independent images (Esri WV02 2024-09-17, Yandex) agree within ~15 m. Not in OSM. In 2005 only faint field tracks; in 1985 the field was ploughed."
+  },
+  {
+   "key": "field-track-centre",
+   "points": [
+    [
+     -265,
+     2720
+    ],
+    [
+     -200,
+     2690
+    ],
+    [
+     -143,
+     2669
+    ],
+    [
+     -96,
+     2601
+    ]
+   ],
+   "eras": {
+    "1985": "absent",
+    "2005": "dirt",
+    "2025": "dirt"
+   },
+   "width": 2.0,
+   "confidence": {
+    "1985": "inferred",
+    "2005": "inferred",
+    "2025": "inferred"
+   },
+   "evidence": [
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Тропа по снимкам, нет в OSM. Trodden track across the meadow toward 553210779 and 430415384; seen on the 2011 image; position ±25 m. In 2025 partly overgrown."
+  }
+ ],
+ "objects": [
+  {
+   "key": "ski-start-sign",
+   "kind": "sign-board",
+   "position": [
+    10,
+    2300
+   ],
+   "eras": [
+    2025
+   ],
+   "yaw": 0,
+   "evidence": [
+    "gf-ya-org-lesnaya-2025-11-b"
+   ],
+   "confidence": "inferred",
+   "note": "Pole with 'СТАРТ' and loop plates 1/3/5 км, plus a rules board. Position inferred near the base."
+  }
+ ],
+ "youngStrip": {
+  "points": [
+   [
+    -370,
+    2320
+   ],
+   [
+    80,
+    2320
+   ],
+   [
+    80,
+    2560
+   ],
+   [
+    -370,
+    2560
+   ]
+  ],
+  "eras": [
+   1985,
+   2005
+  ],
+  "confidence": "inferred",
+  "evidence": [
+   "gf-usgs-1984",
+   "gf-etomesto-2007"
+  ],
+  "note": "Молодая рядовая посадка к югу от поля: ряды видны на аэрофото 1984 года; к 2005 году жердняк. Границы ±30 м."
+ },
+ "buildings": [
+  {
+   "id": "osm-way-287938845",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287938846",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287938847",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287938848",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287938849",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287938850",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287962500",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287962501",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287962502",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287962503",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287962504",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-287962505",
+   "eras": [
+    2005,
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-etomesto-2007",
+    "gf-esri-wb-2014-10-01"
+   ],
+   "note": "Ряды гаражей видны на снимках 2004–2007 и 2011 годов. В 1984 году на этом месте стояли другие длинные постройки (ангары), их контуры не восстановлены."
+  },
+  {
+   "id": "osm-way-515838962",
+   "eras": [
+    2025
+   ],
+   "confidence": "verified",
+   "evidence": [
+    "gf-ya-org-lesnaya-2024-01",
+    "gf-ya-org-lesnaya-2024-03",
+    "gf-ya-org-lesnaya-2025-11-a"
+   ],
+   "note": "Новый павильон лыжной базы «Лесная»: используется с января 2024 года.",
+   "patch": {
+    "address": "Лыжная база «Лесная» · павильон",
+    "floors": {
+     "value": 1,
+     "confidence": "verified",
+     "evidence": [
+      "gf-ya-org-lesnaya-2024-01",
+      "gf-ya-org-lesnaya-2025-11-a"
+     ],
+     "note": "Длинный низкий павильон: белая облицовка, тёмное дерево и стекло."
+    },
+    "height": {
+     "value": 4.6,
+     "confidence": "inferred",
+     "evidence": [
+      "gf-ya-org-lesnaya-2024-01"
+     ],
+     "note": "Высота оценена по фото."
+    },
+    "facade": {
+     "value": "paint",
+     "confidence": "inferred",
+     "evidence": [
+      "gf-ya-org-lesnaya-2024-01"
+     ],
+     "note": "Белая облицовка."
+    }
+   }
+  },
+  {
+   "id": "osm-way-1281788603",
+   "eras": [
+    2025
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "gf-ya-org-lesnaya-card",
+    "gf-osm-overpass"
+   ],
+   "note": "Хозяйственная постройка лыжной базы (вл. 13А по карточке организации); год постройки неизвестен.",
+   "patch": {
+    "address": "Лыжная база «Лесная» · хозяйственная постройка (мкр В, 13А)",
+    "floors": {
+     "value": 1,
+     "confidence": "inferred",
+     "evidence": [
+      "gf-ya-org-lesnaya-card"
+     ],
+     "note": "Этажность в OSM не указана; одноэтажная, как остальные постройки базы. Не подтверждено фото."
+    },
+    "height": {
+     "value": 4.2,
+     "confidence": "inferred",
+     "evidence": [
+      "gf-ya-org-lesnaya-card"
+     ],
+     "note": "Оценка для одноэтажной постройки."
+    }
+   }
+  }
+ ],
+ "newBuildings": [
+  {
+   "id": "new-gf-old-ski-lodge",
+   "template": "osm-way-515838962",
+   "address": "Лыжная база «Лесная» · старый деревянный дом",
+   "kind": "house",
+   "floors": 1,
+   "height": 4.2,
+   "facade": "paint",
+   "eras": [
+    2005
+   ],
+   "footprint": [
+    [
+     -8,
+     2318
+    ],
+    [
+     8,
+     2318
+    ],
+    [
+     8,
+     2327
+    ],
+    [
+     -8,
+     2327
+    ]
+   ],
+   "roof": {
+    "from": 1900,
+    "rise": 1.8,
+    "overhang": 0.4,
+    "color": "#4f7a4a"
+   },
+   "evidence": [
+    "gf-ya-org-lesnaya-2017-07",
+    "gf-ya-org-lesnaya-2018-09"
+   ],
+   "note": "Одноэтажный деревянный дом лыжной базы с зелёной крышей, снят в 2017–2018 годах. В 2005 году предположительно; контур и размеры оценочные."
+  }
+ ],
+ "furniture": [
+  {
+   "key": "footway-82303086",
+   "road": "osm-way-82303086",
+   "step": 35,
+   "first": 8,
+   "from": 2025,
+   "to": 2025,
+   "items": [
+    [
+     "bench",
+     2.2,
+     0
+    ],
+    [
+     "bin",
+     2.2,
+     1.6
+    ],
+    [
+     "lamp",
+     -1.6,
+     0
+    ]
+   ],
+   "evidence": [
+    "gf-ya-2025-footway-1",
+    "gf-ya-2021-footway-1"
+   ],
+   "note": "Скамейки с урнами и фонари примерно через 35 м вдоль асфальтовой дорожки; точные места оценочные."
+  }
+ ],
+ "photoCounts": {
+  "1985": 1,
+  "2005": 2,
+  "2025": 13
+ }
+}

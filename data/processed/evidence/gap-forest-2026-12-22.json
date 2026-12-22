@@ -1,0 +1,262 @@
+[
+ {
+  "id": "gf-usgs-1984",
+  "title": "USGS aerial of Troitsk (etomesto layer 'Спутниковая карта Троицка 1984 года')",
+  "url": "https://etomesto.com/map-moskva_troitsk-sputnik/?x=37.2905&y=55.4884",
+  "kind": "aerial",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "1984-10-03",
+  "notes": "Main 1985 source. Examined in 5 views (centres x/z: -132/2263, 272/2027, -100/2200, -80/2550, plus 2 zooms). Shows: forest south of z~2450-2560 identical in outline to today; a cultivated (striped) field north of a zig-zag forest edge; a young row-planted stand (rows visible) just south of the field at x -370..80, z 2320..2560; dark ride lines matching the OSM ski tracks '2 км' (west leg) and '3 км' (east leg) and path 553210863; the dark sinuous valley of the Троицкий stream at z~2300-2350; allotment-like small plots at x 100..300, z 2010..2240 west of Курочкина; long hangar-like buildings where the garages are now; road 486394290 already present. Scale used: 0.739 px/m at etomesto zoom-out level (checked by moving the centre 200 m and by matching OSM trails, residual ~15-25 m). A perfectly straight thin bright line from about (-620,2410) to (400,2220) crosses forest AND roofs without any clearing: most likely a film scratch, not a feature."
+ },
+ {
+  "id": "gf-etomesto-2007",
+  "title": "Satellite imagery of Moscow 2004-2007 (etomesto layer 'Спутниковая карта Москвы 2007 года')",
+  "url": "https://etomesto.com/map-moscow_2007/?x=37.29051&y=55.48971",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2004..2007",
+  "notes": "Main 2005 source. North field is open uniform grassland/hay field with 110 kV pylons standing in it; zig-zag forest edge identical to 1984; NE corner shrubby meadow, allotments and rows of garages east of the forest; forest continuous elsewhere, rides visible along the stream valley and the 3 км loop; along the line of today's ул. Летохова (x 406..722, z 1895..1667) a dirt track lined with small sheds/garages with forest both sides; the area of today's school campus (x 300..560, z 1500..1860) is closed forest."
+ },
+ {
+  "id": "gf-etomesto-2007-south",
+  "title": "Satellite 2004-2007, view centred on the Летохова strip / school hollow",
+  "url": "https://etomesto.com/map-moscow_2007/?x=37.30003&y=55.48459",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2004..2007",
+  "notes": "Centre x 500, z 1780: dense forest at the 'hollow'; shed row along the future Летохова street; high-rise construction in мкр В."
+ },
+ {
+  "id": "gf-esri-wb-2014-10-01",
+  "title": "Esri World Imagery Wayback release 2014-10-01 (source WV02 2011-08-08, 0.5 m)",
+  "url": "https://livingatlas.arcgis.com/wayback/#mapCenter=37.28800%2C55.49000%2C16&mode=explore&active=22692",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2011-08-08",
+  "notes": "Capture date from the Wayback metadata service (SRC_DATE2). North field = open green meadow crossed by several dirt tracks; transitional shrub/young-tree patch at x -230..-60, z 2480..2610; allotments with sheds and garage rows at x 60..300, z 2290..2610; forest edge unchanged; a small glade at about (-37,1960) (also visible in 1984). A grass verge, not clearly a separate footway, north of road 486394290."
+ },
+ {
+  "id": "gf-esri-wb-2017-05-03",
+  "title": "Esri Wayback release 2017-05-03 (imagery probably WV02 2014-04-20; the 2017-01-25 release here is WV02 2014-04-20)",
+  "url": "https://livingatlas.arcgis.com/wayback/#mapCenter=37.28800%2C55.49000%2C16&mode=explore&active=784",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2014 (probably 2014-04-20)",
+  "notes": "Spring image: north field still open, brownish grass with scattered shrubs; forest edge unchanged."
+ },
+ {
+  "id": "gf-esri-wb-2025-04-24",
+  "title": "Esri Wayback release 2025-04-24 (source WV02 2024-09-17, 0.5 m)",
+  "url": "https://livingatlas.arcgis.com/wayback/#mapCenter=37.28800%2C55.49000%2C16&mode=explore&active=27982",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2024-09-17",
+  "notes": "Former field: dense young planted conifer strip in the NW wedge (x <= -280), shrub/young birch-pine regrowth with grassy gaps elsewhere; a new wide (~6 m) dirt road along the 110 kV line from (-516,2716) to (103,2508) ending at a fenced construction site (x ~6..195, z ~2504..2569) where the garages were; old forest unchanged."
+ },
+ {
+  "id": "gf-esri-current",
+  "title": "Esri World Imagery current (release 2026-01-29, source WV03 2024-09-14, 0.31 m) with OSM overlay in a local Leaflet viewer",
+  "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2024-09-14",
+  "notes": "Used to check OSM trail alignment (3 км, 553210863, 553210764 corridors visible), the school campus 'hollow' and the new ул. Летохова with construction sand."
+ },
+ {
+  "id": "gf-ya-sat-modern",
+  "title": "Yandex Maps satellite (undated, recent summer) via etomesto overlay and yandex maps",
+  "url": "https://yandex.ru/maps/?ll=37.2895,55.4885&z=16&l=sat",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2023..2025 (undated)",
+  "notes": "Same as Esri 2024: regrowth in former field, new dirt road with pylons, construction site; forest canopy mixed spruce-pine-birch."
+ },
+ {
+  "id": "gf-ya-2025-footway-1",
+  "title": "Yandex panorama, road 486394290 north side at x 24, z 1813, looking N",
+  "url": "https://yandex.ru/maps/?ll=37.29248,55.48489&z=17&l=sat&panorama%5Bpoint%5D=37.29248,55.48489&panorama%5Bdirection%5D=0,0",
+  "kind": "panorama",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2025",
+  "notes": "Asphalt footway (~2.5 m) with kerbs, lamp posts, bench and bin; mature spruce with lime/maple, dense hazel/maple undergrowth."
+ },
+ {
+  "id": "gf-ya-2021-footway-1",
+  "title": "Yandex panorama, same point, 2021 layer (id timestamp 2021-10-06)",
+  "url": "https://yandex.ru/maps/?ll=37.29248,55.48489&z=17&l=sat&panorama%5Bpoint%5D=37.29248,55.48489",
+  "kind": "panorama",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2021-10-06",
+  "notes": "Same asphalt footway and lamp posts already in place in 2021; mature spruce, autumn lime/maple."
+ },
+ {
+  "id": "gf-ya-2025-footway-2",
+  "title": "Yandex walking panorama on footway 82303086 at x -230, z 1743, looking NNW",
+  "url": "https://yandex.ru/maps/?ll=37.28845,55.48426&z=17&l=sat&panorama%5Bpoint%5D=37.28845,55.48426&panorama%5Bdirection%5D=340,0",
+  "kind": "panorama",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2025",
+  "notes": "Asphalt footway; mixed forest edge with spruce, oak/lime, maple and hazel understorey. Only 2021/2024/2025 panoramas exist here; none inside the forest."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2024-06",
+  "title": "Yandex Maps user photo, СОБ 'Лесная' (Мосспорт), lit trail in summer",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2024-06",
+  "notes": "~3 m trail with a reddish fine-crumb/screenings surface and lamp posts, through tall spruce-pine forest with birch: the summer state of the lit ski loop."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2023-06",
+  "title": "Yandex user photo, climbing wall at the base",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2023-06",
+  "notes": "Red/blue climbing tower in the forest next to the base."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2024-01",
+  "title": "Yandex user photo, base at night",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2024-01-27",
+  "notes": "New glazed pavilion, lit area, sledging, advertising boards on a snow bank, pines."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2024-01-int",
+  "title": "Yandex user photo, interior of new pavilion",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2024-01",
+  "notes": "Modern interior (rental counter); confirms new building in use by Jan 2024."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2024-03",
+  "title": "Yandex user photo, new pavilion exterior",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2024-03",
+  "notes": "Long low pavilion with white cladding and dark-wood/glass front, metal fence, pine forest behind; muddy access road."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2025-11-a",
+  "title": "Yandex user photo, base from the access path",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2025-11",
+  "notes": "Paved approach path with metal railing down to the pavilion; high-rises of мкр В behind."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2025-11-b",
+  "title": "Yandex user photo, start sign",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2025-11",
+  "notes": "Pole with 'СТАРТ' and loop plates 5 км, 3 км, 1 км plus a rules board (no dogs / no walking on ski track)."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2017-07",
+  "title": "Yandex photo (uploaded by yandex), old ski lodge",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2017-07",
+  "notes": "Old one-storey timber lodge with green roof, gravel/asphalt yard, timber stairs with railing, spruce and pine. Replaced by the new pavilion by 2024."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-2018-09",
+  "title": "Yandex user photo, old ski rental room",
+  "url": "https://yandex.ru/maps/org/42048333971/gallery/",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2018-09",
+  "notes": "Timber-lined rental room of the old lodge."
+ },
+ {
+  "id": "gf-ya-org-lesnaya-card",
+  "title": "Yandex Maps organisation card 'Лесная', спортивная база, Троицк, мкр В, вл13А",
+  "url": "https://yandex.ru/maps/org/42048333971/",
+  "kind": "map",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2026-12",
+  "notes": "'Освещённая лыжная трасса' (lit ski track), open to 22:00, operator Мосспорт (mso.mossport.ru)."
+ },
+ {
+  "id": "gf-osm-overpass",
+  "title": "OSM Overpass extract (woods, power lines, streams, leisure, POIs) for 55.480..55.497 N, 37.270..37.310 E",
+  "url": "https://overpass-api.de/api/interpreter",
+  "kind": "map",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2026-12-22",
+  "notes": "110 kV line 485889766 + 35 kV 218676847 with towers at (-420,2646), (-217,2574), (-10,2519), (177,2454), (337,2400); intermittent stream 'Троицкий' 1231915438 through the forest; sports centre 'Лесная' 97003373; rope park node 5036761315; fitness station 5838905579; soccer pitch 1327789636; garages landuse 553210848; woods 553210767, 553210854. Mapping dates only, not construction dates."
+ },
+ {
+  "id": "gf-pv-search",
+  "title": "PastVu photo.getByBounds for 37.278..37.303 E, 55.482..55.494 N (z 17)",
+  "url": "https://pastvu.com/api2?method=photo.getByBounds",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2026-12-22",
+  "notes": "0 photos returned for the area."
+ },
+ {
+  "id": "gf-commons-geosearch",
+  "title": "Wikimedia Commons geosearch, 900 m around 55.4885 N 37.2890 E",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&list=geosearch&gscoord=55.4885|37.2890&gsradius=900&gsnamespace=6",
+  "kind": "photo",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "2026-12-22",
+  "notes": "8 files, all panoramio street views in мкр В (x 450..540); none in the forest."
+ },
+ {
+  "id": "gf-ge-historical",
+  "title": "Google Earth Web historical imagery (attempted)",
+  "url": "https://earth.google.com/web/",
+  "kind": "satellite",
+  "license": "reference only",
+  "status": "reviewed",
+  "date": "n/a",
+  "notes": "Historical imagery is not available without a paid plan; not used."
+ },
+ {
+  "id": "gf-yard-rule",
+  "title": "Правило реконструкции: дворовые проезды мкр В к западу от Курочкина",
+  "url": "",
+  "kind": "inference",
+  "license": "project rule",
+  "status": "inferred",
+  "date": null,
+  "notes": "Проезды и дорожки из карты OSM 2025 года показаны в 1985 и 2005 годах, только если ведут к дому, стоявшему в этом году (по start_date OSM). Это не наблюдение: дворы по снимкам не сверялись."
+ }
+]

@@ -1869,7 +1869,7 @@
   },
   {
     "id": "osm-way-39622052",
-    "address": "В17",
+    "address": "микрорайон В, В17",
     "stage": "complete",
     "completed": {
       "value": 1971,
@@ -1888,7 +1888,7 @@
   },
   {
     "id": "osm-way-39622053",
-    "address": "В19",
+    "address": "микрорайон В, В19",
     "stage": "complete",
     "completed": {
       "value": 1971,
@@ -1907,7 +1907,7 @@
   },
   {
     "id": "osm-way-39622060",
-    "address": "В20",
+    "address": "микрорайон В, В20",
     "stage": "complete",
     "completed": {
       "value": 1972,
@@ -1943,7 +1943,7 @@
   },
   {
     "id": "osm-way-40076853",
-    "address": "В42",
+    "address": "микрорайон В, В42",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -1960,7 +1960,7 @@
   },
   {
     "id": "osm-way-40076858",
-    "address": "В40",
+    "address": "микрорайон В, В40",
     "stage": "complete",
     "completed": {
       "value": 1981,
@@ -1979,7 +1979,7 @@
   },
   {
     "id": "osm-way-40076994",
-    "address": "32",
+    "address": "микрорайон В, 32",
     "stage": "complete",
     "completed": {
       "value": 1978,
@@ -1998,7 +1998,7 @@
   },
   {
     "id": "osm-way-40077014",
-    "address": "33",
+    "address": "микрорайон В, 33",
     "stage": "complete",
     "completed": {
       "value": 1978,
@@ -2017,7 +2017,7 @@
   },
   {
     "id": "osm-way-40077015",
-    "address": "34",
+    "address": "микрорайон В, 34",
     "stage": "complete",
     "completed": {
       "value": 1984,
@@ -2055,7 +2055,7 @@
   },
   {
     "id": "osm-way-40077341",
-    "address": "29",
+    "address": "микрорайон В, 29",
     "stage": "complete",
     "completed": {
       "value": 1973,
@@ -2074,10 +2074,48 @@
   },
   {
     "id": "osm-way-40077374",
-    "address": "30",
+    "address": "микрорайон В, 30",
     "stage": "complete",
     "completed": {
       "value": 1975,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078266",
+    "address": "микрорайон В, 1",
+    "stage": "complete",
+    "completed": {
+      "value": 1973,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078478",
+    "address": "микрорайон В, 11",
+    "stage": "complete",
+    "completed": {
+      "value": 1970,
       "confidence": "inferred",
       "evidence": [
         "osm"
@@ -2112,7 +2150,7 @@
   },
   {
     "id": "osm-way-41902800",
-    "address": "В21",
+    "address": "микрорайон В, В21",
     "stage": "complete",
     "completed": {
       "value": 1972,
@@ -2131,7 +2169,7 @@
   },
   {
     "id": "osm-way-41902854",
-    "address": "В16",
+    "address": "микрорайон В, В16",
     "stage": "complete",
     "completed": {
       "value": 1971,
@@ -2150,7 +2188,7 @@
   },
   {
     "id": "osm-way-41902855",
-    "address": "В18",
+    "address": "микрорайон В, В18",
     "stage": "complete",
     "completed": {
       "value": 1971,
@@ -2224,7 +2262,7 @@
   },
   {
     "id": "osm-way-47514305",
-    "address": "28",
+    "address": "микрорайон В, 28",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -2918,6 +2956,139 @@
       "confidence": "unknown",
       "evidence": [
         "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078667",
+    "address": "микрорайон В, 12",
+    "stage": "complete",
+    "completed": {
+      "value": 1971,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078679",
+    "address": "микрорайон В, 10",
+    "stage": "complete",
+    "completed": {
+      "value": 1970,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078771",
+    "address": "микрорайон В, 2",
+    "stage": "complete",
+    "completed": {
+      "value": 1972,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078857",
+    "address": "микрорайон В, 3",
+    "stage": "complete",
+    "completed": {
+      "value": 1973,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40078999",
+    "address": "микрорайон В, 8",
+    "stage": "complete",
+    "completed": {
+      "value": 1971,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-40079029",
+    "address": "микрорайон В, 7",
+    "stage": "complete",
+    "completed": {
+      "value": 1974,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-96992600",
+    "address": "микрорайон В, 9",
+    "stage": "complete",
+    "completed": {
+      "value": 1975,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
       ]
     }
   },

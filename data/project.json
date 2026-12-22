@@ -262,36 +262,24 @@
         55.4947949
       ],
       [
-        37.2963327,
-        55.4927018
+        37.2960632,
+        55.493124
       ],
       [
-        37.2975375,
-        55.4910938
+        37.2856003,
+        55.493124
       ],
       [
-        37.2987582,
-        55.4905189
+        37.2856003,
+        55.483512
       ],
       [
-        37.3010251,
-        55.4896655
+        37.2920049,
+        55.484572
       ],
       [
-        37.299313,
-        55.4888031
-      ],
-      [
-        37.2974582,
-        55.4878599
-      ],
-      [
-        37.2959998,
-        55.4870783
-      ],
-      [
-        37.294795,
-        55.4863417
+        37.295112,
+        55.4859824
       ],
       [
         37.2962217,
@@ -302,8 +290,20 @@
         55.4852188
       ],
       [
-        37.3011329,
-        55.4846798
+        37.2973314,
+        55.4847697
+      ],
+      [
+        37.2968558,
+        55.4833324
+      ],
+      [
+        37.297807,
+        55.482973
+      ],
+      [
+        37.2995508,
+        55.482973
       ],
       [
         37.3012914,
@@ -382,7 +382,7 @@
         55.4721223
       ]
     },
-    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall. 2026-12-08 owner request: extended north-east to улица Пушковых — Октябрьский (both sides) and Центральная (both sides) and everything between; source pushkovykh-2025.json. 2026-12-09 owner request: extended east to Kaluzhskoe shosse (50-60 m beyond the carriageway) with all buildings/woodland before it, north to the IZMIRAN territory (z≈1255); source kaluzhskoe-2025.json. 2026-12-18 owner request: Октябрьский проспект to its NE end at Академическая площадь — both frontages, the ТРИНИТИ wall, АТС (Октябрьский 18) and Дом быта (Октябрьский 20); source oktyabrsky-ne-2025.json. 2026-12-22 owner request: the wedge between улица Полковника Милиции Курочкина and Большая Октябрьская (base at улица Профессора Летохова), улица Текстильщиков (±90 m) and the Крёкшино road from Фабричная площадь north-west to its approach to the Desna (±95 m; the road runs along the river, it does not cross it here); source kurochkina-2025.json.",
+    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall. 2026-12-08 owner request: extended north-east to улица Пушковых — Октябрьский (both sides) and Центральная (both sides) and everything between; source pushkovykh-2025.json. 2026-12-09 owner request: extended east to Kaluzhskoe shosse (50-60 m beyond the carriageway) with all buildings/woodland before it, north to the IZMIRAN territory (z≈1255); source kaluzhskoe-2025.json. 2026-12-18 owner request: Октябрьский проспект to its NE end at Академическая площадь — both frontages, the ТРИНИТИ wall, АТС (Октябрьский 18) and Дом быта (Октябрьский 20); source oktyabrsky-ne-2025.json. 2026-12-22 owner request: the wedge between улица Полковника Милиции Курочкина and Большая Октябрьская (base at улица Профессора Летохова), улица Текстильщиков (±90 m) and the Крёкшино road from Фабричная площадь north-west to its approach to the Desna (±95 m; the road runs along the river, it does not cross it here); source kurochkina-2025.json. 2026-12-22 evening owner request: the forest between микрорайон «В» and the older map, west of Курочкина to the map edge (x = −410) and north of the unnamed road OSM 486394290 to z = 2730, with the мкр В houses west of Курочкина; source gap-forest-2025.json / mkr-v-west-2025.json. includeIds are buildings of that area kept regardless of the street corridor.",
     "oktyabrskyNeWgs84": [
       [
         37.3022423,
@@ -460,6 +460,45 @@
         37.2973296,
         55.478176
       ]
+    ],
+    "includeIds": [
+      40078266,
+      40078478,
+      40078667,
+      40078679,
+      40078771,
+      40078857,
+      40078908,
+      40078992,
+      40078999,
+      40079029,
+      47463146,
+      47463147,
+      49416761,
+      96992600,
+      144524977,
+      144524978,
+      144524980,
+      144524982,
+      287938134,
+      287938845,
+      287938846,
+      287938847,
+      287938848,
+      287938849,
+      287938850,
+      287962500,
+      287962501,
+      287962502,
+      287962503,
+      287962504,
+      287962505,
+      376687916,
+      515838962,
+      553210704,
+      1151933975,
+      1231917448,
+      1281788603
     ]
   },
   "elevationCropBoundsMetres": [

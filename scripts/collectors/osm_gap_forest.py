@@ -81,13 +81,14 @@ def main():
         print('relation', rid, len(members), 'members', flush=True)
 
     world = json.loads((ROOT/'public/data/world.json').read_text())
-    known = {r['id'] for r in world['roads']} | {p['id'] for p in world['environment']['paths']}
+    known = {r['id'] for r in world['roads']} | {p['id'] for p in world['environment']['paths']} | {b['id'] for b in world['buildings']} | {l['id'] for l in world['land']}
     for name in SOURCES:
         tree = ET.parse(ROOT/'data/raw/osm'/name).getroot()
         nodes = {n.get('id'): n for n in tree.findall('node')}
         for w in tree.findall('way'):
             tg = tags(w)
-            if tg.get('highway') not in TRAILS and tg.get('natural') != 'wood' and tg.get('landuse') != 'forest':
+            if (tg.get('highway') not in TRAILS and tg.get('natural') != 'wood' and tg.get('landuse') != 'forest'
+                    and 'building' not in tg and tg.get('leisure') != 'pitch'):
                 continue
             if w.get('id') in ways_out or 'osm-way-'+w.get('id') in known:
                 continue
@@ -97,9 +98,19 @@ def main():
                 resolve_way(w.get('id'), w, nodes)
     doc = dict(osmSnapshotDate=STAMP, license='ODbL-1.0', box=BOX, woods=woods,
                ways={k: ways_out[k] for k in sorted(ways_out, key=int)},
-               note='Woodland relations whole; trails and standalone woods with a vertex in the box that are not yet in the world. Mapping dates only.')
+               note='Woodland relations whole; trails, standalone woods, buildings and pitches with a vertex in the box that are not yet in the world. Mapping dates only.')
     target.write_text(json.dumps(doc, ensure_ascii=False, indent=1)+'\n')
-    print('Saved', len(woods), 'woodland relations and', len(ways_out), 'ways')
+    # Elements for the regular build (buildings, highways, pitches) in the
+    # format of the other 2025 extracts. Woodland stays with gap_forest.py.
+    elements = [dict(type='way', id=int(k), version=w['version'], timestamp=w['timestamp'], tags=w['tags'],
+                     geometry=[dict(lon=p[0], lat=p[1]) for p in w['lonLat']], evidence='osm-versions-2025')
+                for k, w in doc['ways'].items()
+                if 'building' in w['tags'] or w['tags'].get('highway') in TRAILS or w['tags'].get('leisure') == 'pitch']
+    (ROOT/'data/raw/osm/mkr-v-west-2025.json').write_text(json.dumps(dict(
+        osmSnapshotDate=STAMP, license='ODbL-1.0', box=BOX, source='osm_gap_forest.py',
+        coverage='Buildings, highways and pitches between мкр В and the older map; surviving 2025 versions, mapping dates only.',
+        elements=elements), ensure_ascii=False)+'\n')
+    print('Saved', len(woods), 'woodland relations and', len(ways_out), 'ways;', len(elements), 'build elements')
 
 
 if __name__ == '__main__':

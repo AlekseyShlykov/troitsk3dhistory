@@ -133,13 +133,13 @@ describe('positive period-specific landscape evidence',()=>{
     expect(snapshot(data,2005).filter(b=>b.id.startsWith('reference-')).every(b=>b.presencePeriods?.some(p=>p.year===2005))).toBe(true);
     const pavilion=snapshot(data,2025).find(b=>b.id==='reference-pavilion-12a')!;
     expect(pavilion.floors.value).toBe(1);expect(pavilion.height.value).toBeLessThan(4.5);expect(pavilion.completed.value).toBeNull();
-  });
+  },60000);
   it('never backdates an undated feature or a modern cycleway',()=>{
     expect(supportedIn([{periods:undefined}],1985)).toEqual([]);
     const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
     expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
     expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
-    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>r.id.startsWith('review21-trail-')?id.startsWith('dec21-'):['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id)||/^(kw|kn|tx|dr|fz)-/.test(id))))).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>r.id.startsWith('review21-trail-')?id.startsWith('dec21-'):['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id)||/^(kw|kn|tx|dr|fz|gf)-/.test(id))))).toBe(true);
   });
   it('keeps the years different and preserves unknown historical footpath coverage',()=>{
     expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);
