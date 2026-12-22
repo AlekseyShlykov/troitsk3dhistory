@@ -1,0 +1,3326 @@
+{
+ "id": "kz-tekstilshchikov",
+ "street": "улица Текстильщиков",
+ "note": "Разбор 22 декабря 2026 года; положения ±5–15 м, по аэрофото ±15–20 м.",
+ "buildings": [
+  {
+   "id": "osm-way-40421253",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#cfc8b8",
+      "wallMaterial": "panel",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "entrances": "E (yard) side, flat concrete canopies"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#c9c2b2",
+      "wallMaterial": "panel",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#5a5a5a"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#c9c2b2",
+      "wallMaterial": "panel",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#5a5a5a"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-40606280",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p1"
+     ],
+     "look": {
+      "wall": "#b3a993",
+      "wallMaterial": "panel",
+      "floors": 10,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "base": "#8f877a",
+      "balconies": "loggias in vertical stacks, mixed: open, wood-glazed, some white PVC",
+      "entrances": "N (yard) side"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p1"
+     ],
+     "look": {
+      "wall": "#b0a690",
+      "wallMaterial": "panel",
+      "floors": 10,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "base": "#8a8276",
+      "balconies": "loggias mostly glazed (wood + PVC), grey/white fronts",
+      "other": "low metal rail along sidewalk; parking W of house"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-47514309",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#b3a993",
+      "wallMaterial": "panel",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#4a4a4a"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#b3a993",
+      "wallMaterial": "panel",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#4a4a4a"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-40478136",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p3",
+      "tx-ya10-p3"
+     ],
+     "look": {
+      "wall": "#e4e0d8",
+      "wallMaterial": "brick",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#9a4a38",
+      "balconies": "glazed loggias, white PVC; side walls of loggia stacks in red brick",
+      "shopfront": "ground floor shops along street (manicure etc.)",
+      "other": "lower part / W wing red brick; lawn with flower beds and shrubs in front"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-70839741",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p3",
+      "tx-ya10-p3"
+     ],
+     "look": {
+      "wall": "#b5573c",
+      "wallMaterial": "brick",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "base": "#8a3e2c",
+      "balconies": "glazed loggias, white PVC",
+      "entrances": "S/W side, blue door portal with flat canopy",
+      "other": "enclosed by grey steel bar fence ~1.6 m with driveway gate"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-1286338227",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ],
+     "look": {
+      "wall": "#e4e4e0",
+      "wallMaterial": "render",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#5a5a5a",
+      "balconies": "rounded glazed corner bays with red-brown frames",
+      "entrances": "street side, steps + canopy",
+      "other": "light ventilated facade panels, dark-grey window bands, red-brown accents"
+     }
+    }
+   },
+   "patch": {
+    "observedPeriods": [
+     2005,
+     2025
+    ],
+    "states": [
+     {
+      "from": 2005,
+      "to": 2005,
+      "stage": "construction",
+      "confidence": "inferred",
+      "evidence": [
+       "tx-ya10-p4",
+       "tx-ya10-p5"
+      ],
+      "note": "Долгострой ЖК «Троицк Е-39»/«Фаворит»: продажи с 2003 года, застройщик обанкротился в 2005 году; на панорамах 12 мая 2010 года (замена 2005 года) — голый каркас за бетонным забором. Высота каркаса в 2005 году неизвестна, показана полная."
+     }
+    ],
+    "constructionFrame": {
+     "value": {
+      "from": 2005,
+      "to": 2005,
+      "slabThickness": 0.22,
+      "columnWidth": 0.42,
+      "baySpacing": 3.6
+     },
+     "confidence": "inferred",
+     "evidence": [
+      "tx-ya10-p4",
+      "tx-ya10-p5"
+     ],
+     "note": "Долгострой ЖК «Троицк Е-39»/«Фаворит»: продажи с 2003 года, застройщик обанкротился в 2005 году; на панорамах 12 мая 2010 года (замена 2005 года) — голый каркас за бетонным забором. Высота каркаса в 2005 году неизвестна, показана полная."
+    }
+   }
+  },
+  {
+   "id": "osm-way-502705887",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p5",
+      "tx-novostroym-3k1"
+     ],
+     "look": {
+      "wall": "#e6e6e2",
+      "wallMaterial": "render",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#5a5a5a",
+      "balconies": "rounded glazed corner loggias, red-brown frames; open balconies with bar railings on street front",
+      "entrances": "N (street) side: steps, side ramp, flat canopy («Арт Апарт»)"
+     }
+    }
+   },
+   "patch": {
+    "observedPeriods": [
+     2005,
+     2025
+    ],
+    "states": [
+     {
+      "from": 2005,
+      "to": 2005,
+      "stage": "construction",
+      "confidence": "inferred",
+      "evidence": [
+       "tx-ya10-p5",
+       "tx-ya10-p6"
+      ],
+      "note": "Долгострой ЖК «Троицк Е-39»/«Фаворит»: продажи с 2003 года, застройщик обанкротился в 2005 году; на панорамах 12 мая 2010 года (замена 2005 года) — голый каркас за бетонным забором. Высота каркаса в 2005 году неизвестна, показана полная."
+     }
+    ],
+    "constructionFrame": {
+     "value": {
+      "from": 2005,
+      "to": 2005,
+      "slabThickness": 0.22,
+      "columnWidth": 0.42,
+      "baySpacing": 3.6
+     },
+     "confidence": "inferred",
+     "evidence": [
+      "tx-ya10-p5",
+      "tx-ya10-p6"
+     ],
+     "note": "Долгострой ЖК «Троицк Е-39»/«Фаворит»: продажи с 2003 года, застройщик обанкротился в 2005 году; на панорамах 12 мая 2010 года (замена 2005 года) — голый каркас за бетонным забором. Высота каркаса в 2005 году неизвестна, показана полная."
+    }
+   }
+  },
+  {
+   "id": "osm-way-214705849",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#6a5a4a",
+      "other": "1 storey + attic"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p2"
+     ],
+     "look": {
+      "wall": "#5a7fa8",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#8a4a3a",
+      "other": "1 storey + attic, gabled dormer with white window, blue-painted boarding and veranda; brown board fence"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p2"
+     ],
+     "look": {
+      "wall": "#5a7fa8",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a4a3a"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-214705850",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#6a6a6a"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p2"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p2"
+     ],
+     "look": {
+      "wall": "#8a7a66",
+      "wallMaterial": "wood",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#7a4a3a"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-800802689",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "osm-way-287981546",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "osm-way-800802691",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p5"
+     ],
+     "look": {
+      "wall": "#a0503a",
+      "wallMaterial": "brick",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#6a3a2a",
+      "other": "arched gable window; behind 2 m dark-green profiled fence"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-800802692",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p5"
+     ],
+     "look": {
+      "wall": "#a0503a",
+      "wallMaterial": "brick",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#3a5a8a"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-40001829",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {},
+     "note": "Стоял в 1985 и 2025 годах; около 2005 года не снят — присутствие выведено."
+    }
+   }
+  },
+  {
+   "id": "osm-way-47514300",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-1497997",
+      "tx-pv-2225462",
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#d6cbb5",
+      "wallMaterial": "brick",
+      "floors": 4,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7a5a48",
+      "balconies": "open balconies with metal bar railings stacked on S (street) facade",
+      "entrances": "N (yard) side",
+      "other": "chimneys; low wooden picket fence around front garden"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p4"
+     ],
+     "look": {
+      "wall": "#ddd0b4",
+      "wallMaterial": "render",
+      "floors": 4,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7a5038"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ],
+     "look": {
+      "wall": "#e0d2b0",
+      "wallMaterial": "render",
+      "floors": 4,
+      "roof": "hipped",
+      "roofColor": "#6e6e68",
+      "base": "#6a6a66"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-47514315",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-987712",
+      "tx-pv-1500696",
+      "tx-pv-787787",
+      "tx-pv-1458574"
+     ],
+     "look": {
+      "wall": "#e0cfc2",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7d4535",
+      "balconies": "open balconies, metal railings, on E facade",
+      "other": "nickname «Земляничный» suggests a pink/strawberry render originally — colour not verified"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p6"
+     ],
+     "look": {
+      "wall": "#e3d8c4",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7d4535",
+      "balconies": "E side, orange-red fronts, partly glazed",
+      "other": "fire ladder on S end wall"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p6"
+     ],
+     "look": {
+      "wall": "#ddd4c4",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "hipped",
+      "roofColor": "#6e6e68",
+      "base": "#7a7a76"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-47514301",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-2225462",
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#e2d2c0",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a7a72"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p4"
+     ],
+     "look": {
+      "wall": "#e0c8b8",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a6a62"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ],
+     "look": {
+      "wall": "#ddd0b8",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a2e2e",
+      "shopfront": "«Дикси» in E part (OSM node)"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-287812900",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p7",
+      "tx-ya10-p8"
+     ],
+     "look": {
+      "wall": "#d47a68",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#3f5f52",
+      "shopfront": "ground-floor shops on a dark green-grey base (pharmacy «Медеа», детский центр)",
+      "other": "sections coloured coral, sage green, red, grey-blue; white trim"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p7"
+     ],
+     "look": {
+      "wall": "#d47a68",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#3f5f52"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-287800764",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p7"
+     ],
+     "look": {
+      "wall": "#e8c24a",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a5a3a",
+      "shopfront": "shops, green fascia band, «АРЕНДА» banners"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p7"
+     ],
+     "look": {
+      "wall": "#d8b060",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a4a32",
+      "shopfront": "Сбербанк, food store, Ozon; cell masts on roof"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-221452362",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-221452352",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-221452336",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-221452340",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-221452332",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ],
+     "look": {}
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   }
+  },
+  {
+   "id": "osm-way-1416696011",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "osm-way-70975161",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "osm-way-70975155",
+   "eras": {
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "osm-way-486545029",
+   "eras": {
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p7"
+     ],
+     "look": {
+      "wall": "#f0eee8",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#a03a2e",
+      "other": "small white 2-st shop with red roof (identity ±15 m)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {}
+    }
+   }
+  },
+  {
+   "id": "new-tx-detsad",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-817994",
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#c8b89a",
+      "wallMaterial": "render"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-tx-tekst4-houses",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-1423804",
+      "tx-pv-649000"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-tx-e39-a",
+   "eras": {}
+  },
+  {
+   "id": "new-tx-e39-b",
+   "eras": {}
+  },
+  {
+   "id": "new-tx-sheds",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a5a",
+      "wallMaterial": "wood"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-tx-gorodskaya-houses",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-tx-sheds-2",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a5a",
+      "wallMaterial": "wood"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-tx-tekst4-houses-2",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-1423804",
+      "tx-pv-649000"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-tx-gorodskaya-houses-2",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood"
+     }
+    }
+   }
+  }
+ ],
+ "newBuildings": [
+  {
+   "id": "new-tx-detsad",
+   "osmId": null,
+   "address": "Детский сад камвольной фабрики (снесён)",
+   "name": null,
+   "footprint": [
+    [
+     935,
+     2440
+    ],
+    [
+     971,
+     2452
+    ],
+    [
+     975,
+     2438
+    ],
+    [
+     939,
+     2426
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-pv-817994",
+     "tx-usgs-1984"
+    ],
+    "note": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W)."
+   },
+   "height": {
+    "value": 7.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-pv-817994",
+     "tx-usgs-1984"
+    ],
+    "note": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W). Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-pv-817994",
+     "tx-usgs-1984"
+    ],
+    "note": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W)."
+   },
+   "presence": {
+    "value": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W).",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-pv-817994",
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-pv-817994",
+      "tx-usgs-1984"
+     ],
+     "note": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W)."
+    }
+   ],
+   "pitchedRoof": {
+    "value": {
+     "from": 1900,
+     "rise": 2.2,
+     "overhang": 0.4,
+     "color": "#8a8a86"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tx-pv-817994",
+     "tx-usgs-1984"
+    ],
+    "note": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W)."
+   }
+  },
+  {
+   "id": "new-tx-tekst4-houses",
+   "osmId": null,
+   "address": "1-storey houses on the Текст. 4 site (incl. probable амбулатория)",
+   "name": null,
+   "footprint": [
+    [
+     932,
+     2490
+    ],
+    [
+     962,
+     2497
+    ],
+    [
+     960,
+     2505
+    ],
+    [
+     930,
+     2498
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+   },
+   "presence": {
+    "value": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction.",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-1423804",
+      "tx-pv-649000"
+     ],
+     "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+    }
+   ],
+   "pitchedRoof": {
+    "value": {
+     "from": 1900,
+     "rise": 2.2,
+     "overhang": 0.4,
+     "color": "#8a8a86"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+   }
+  },
+  {
+   "id": "new-tx-e39-a",
+   "osmId": null,
+   "address": "Old building on 3к1 site",
+   "name": null,
+   "footprint": [
+    [
+     1112,
+     2462
+    ],
+    [
+     1130,
+     2462
+    ],
+    [
+     1130,
+     2471
+    ],
+    [
+     1112,
+     2471
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Light-roofed building ~18×9 m on 1984 aerial. Function unknown."
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Light-roofed building ~18×9 m on 1984 aerial. Function unknown. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "panel",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Light-roofed building ~18×9 m on 1984 aerial. Function unknown."
+   },
+   "presence": {
+    "value": "Light-roofed building ~18×9 m on 1984 aerial. Function unknown.",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "note": "Light-roofed building ~18×9 m on 1984 aerial. Function unknown."
+    }
+   ]
+  },
+  {
+   "id": "new-tx-e39-b",
+   "osmId": null,
+   "address": "Old building on 3к2 site",
+   "name": null,
+   "footprint": [
+    [
+     1076,
+     2441
+    ],
+    [
+     1094,
+     2441
+    ],
+    [
+     1094,
+     2451
+    ],
+    [
+     1076,
+     2451
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Light-roofed ~18×10 m. Function unknown."
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Light-roofed ~18×10 m. Function unknown. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "panel",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Light-roofed ~18×10 m. Function unknown."
+   },
+   "presence": {
+    "value": "Light-roofed ~18×10 m. Function unknown.",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "note": "Light-roofed ~18×10 m. Function unknown."
+    }
+   ]
+  },
+  {
+   "id": "new-tx-sheds",
+   "osmId": null,
+   "address": "Rows of sheds/garages (сараи) east of Учительский",
+   "name": null,
+   "footprint": [
+    [
+     1180,
+     2442
+    ],
+    [
+     1188,
+     2442
+    ],
+    [
+     1188,
+     2498
+    ],
+    [
+     1180,
+     2498
+    ]
+   ],
+   "kind": "garages",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+   },
+   "height": {
+    "value": 2.6,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Высота сараев оценена."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+   },
+   "presence": {
+    "value": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site).",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+    }
+   ]
+  },
+  {
+   "id": "new-tx-gorodskaya-houses",
+   "osmId": null,
+   "address": "Private houses N of Городская/Текстильщиков (x1260–1345)",
+   "name": null,
+   "footprint": [
+    [
+     1267,
+     2611
+    ],
+    [
+     1276,
+     2611
+    ],
+    [
+     1276,
+     2620
+    ],
+    [
+     1267,
+     2620
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+   },
+   "presence": {
+    "value": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only.",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+    }
+   ],
+   "pitchedRoof": {
+    "value": {
+     "from": 1900,
+     "rise": 2.2,
+     "overhang": 0.4,
+     "color": "#7a7a7a"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+   }
+  },
+  {
+   "id": "new-tx-sheds-2",
+   "osmId": null,
+   "address": "Rows of sheds/garages (сараи) east of Учительский",
+   "name": null,
+   "footprint": [
+    [
+     1206,
+     2442
+    ],
+    [
+     1214,
+     2442
+    ],
+    [
+     1214,
+     2498
+    ],
+    [
+     1206,
+     2498
+    ]
+   ],
+   "kind": "garages",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+   },
+   "height": {
+    "value": 2.6,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Высота сараев оценена."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+   },
+   "presence": {
+    "value": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site).",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+    }
+   ]
+  },
+  {
+   "id": "new-tx-tekst4-houses-2",
+   "osmId": null,
+   "address": "1-storey houses on the Текст. 4 site (incl. probable амбулатория)",
+   "name": null,
+   "footprint": [
+    [
+     900,
+     2486
+    ],
+    [
+     916,
+     2486
+    ],
+    [
+     916,
+     2496
+    ],
+    [
+     900,
+     2496
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+   },
+   "presence": {
+    "value": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction.",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-1423804",
+      "tx-pv-649000"
+     ],
+     "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+    }
+   ],
+   "pitchedRoof": {
+    "value": {
+     "from": 1900,
+     "rise": 2.2,
+     "overhang": 0.4,
+     "color": "#8a8a86"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984",
+     "tx-pv-1423804",
+     "tx-pv-649000"
+    ],
+    "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+   }
+  },
+  {
+   "id": "new-tx-gorodskaya-houses-2",
+   "osmId": null,
+   "address": "Private houses N of Городская/Текстильщиков (x1260–1345)",
+   "name": null,
+   "footprint": [
+    [
+     1299,
+     2593
+    ],
+    [
+     1308,
+     2593
+    ],
+    [
+     1308,
+     2602
+    ],
+    [
+     1299,
+     2602
+    ]
+   ],
+   "kind": "house",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+   },
+   "height": {
+    "value": 4.0,
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only. Высота оценена по этажности."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+   },
+   "presence": {
+    "value": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only.",
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+    }
+   ],
+   "pitchedRoof": {
+    "value": {
+     "from": 1900,
+     "rise": 2.2,
+     "overhang": 0.4,
+     "color": "#7a7a7a"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "tx-usgs-1984"
+    ],
+    "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+   }
+  }
+ ],
+ "paths": [
+  {
+   "road": "osm-way-27950684",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-pv-1458574",
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Main street. 1985: asphalt ~7 m, no lane markings, power poles; 2010: no edge lines, concrete lamp posts with sodium lamps; 2025: white edge/centre lines, steel lamp poles."
+  },
+  {
+   "road": "osm-way-1167451621",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "W end to roundabout."
+  },
+  {
+   "road": "osm-way-1207244996",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-ya25-p1"
+   ],
+   "note": ""
+  },
+  {
+   "road": "osm-way-31651429",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Парковая ул."
+  },
+  {
+   "road": "osm-way-502708480",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Городская ул. continuation E of Комсомольский пер."
+  },
+  {
+   "road": "osm-way-486545024",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Комсомольский пер.; surface in 1985 unknown."
+  },
+  {
+   "road": "osm-way-47513104",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": ""
+  },
+  {
+   "road": "osm-way-27945795",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": ""
+  },
+  {
+   "road": "osm-way-151856253",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Пионерский проезд: light lane on 1984 aerial (dirt/gravel 1985 inferred); 2025 surface not tagged.",
+   "surface": "ground"
+  },
+  {
+   "road": "osm-way-151856239",
+   "eras": [
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p7",
+    "tx-usgs-1984"
+   ],
+   "note": "Радужная ул. built with the district (~2004). In 1985 only a dirt track ran S along x≈1240–1255."
+  },
+  {
+   "road": "osm-way-790914489",
+   "eras": [
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p8",
+    "tx-ya25-p8"
+   ],
+   "note": "1-я Вишнёвая: muddy dirt in 2010 (use ground for 2005), asphalt in 2025. Absent in 1985 (field).",
+   "surface": "ground"
+  },
+  {
+   "road": "osm-way-70718156",
+   "eras": [
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ],
+   "note": "Service loop of Текст. 6/8 (after 1996)."
+  },
+  {
+   "road": "osm-way-486545606",
+   "eras": [
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p7"
+   ],
+   "note": ""
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "width": 1.5,
+   "points": [
+    [
+     774,
+     2516
+    ],
+    [
+     820,
+     2527
+    ],
+    [
+     870,
+     2538
+    ],
+    [
+     902,
+     2545
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Dirt diagonal from S end of Парковый 3 NE to Парковая ул. across the later Текст. 6/8 site."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "service",
+   "surface": "ground",
+   "width": 3.5,
+   "points": [
+    [
+     1087,
+     2488
+    ],
+    [
+     1092,
+     2460
+    ],
+    [
+     1100,
+     2420
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Dirt access road from Текстильщиков S to the substation gate."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "service",
+   "surface": "ground",
+   "width": 3.5,
+   "points": [
+    [
+     1245,
+     2541
+    ],
+    [
+     1243,
+     2500
+    ],
+    [
+     1240,
+     2465
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Track S along the shed rows / field edge (precursor of Радужная)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "width": 2,
+   "points": [
+    [
+     1195,
+     2500
+    ],
+    [
+     1198,
+     2440
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Lane between the two shed rows."
+  },
+  {
+   "road": "osm-way-49418408",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Фабричная пл. diagonal (OSM 49418408). Seen 2010/2025."
+  },
+  {
+   "road": "osm-way-46876801",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Учительский пер. N end (OSM 46876801); dirt in 1985 likely."
+  },
+  {
+   "road": "osm-way-486539814",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p3",
+    "tx-ya25-p3"
+   ],
+   "note": "N sidewalk (OSM 486539814), 1.5–2 m behind a grass verge with tree row."
+  },
+  {
+   "road": "osm-way-288347379",
+   "eras": [
+    1985,
+    2005
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p6"
+   ],
+   "note": "N sidewalk E part; 2025 replaced by OSM 288347379 geometry."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "slabs",
+   "width": 3,
+   "points": [
+    [
+     1232,
+     2575
+    ],
+    [
+     1244,
+     2585
+    ],
+    [
+     1256,
+     2575
+    ],
+    [
+     1244,
+     2563
+    ],
+    [
+     1232,
+     2575
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-pv-660140",
+    "tx-pv-660333",
+    "tx-pv-784558"
+   ],
+   "note": "Monument plaza: concrete slab platform ~12 m with 2–3 steps, lawns around; position ±10 m."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "footway",
+   "surface": "ground",
+   "width": 1.5,
+   "points": [
+    [
+     1250,
+     2540
+    ],
+    [
+     1300,
+     2550
+    ],
+    [
+     1350,
+     2558
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p7"
+   ],
+   "note": "S side of road at Радужная: bare earth verge, trodden path (2010)."
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1147,
+     2503
+    ],
+    [
+     1058,
+     2483
+    ],
+    [
+     1057,
+     2489
+    ],
+    [
+     1146,
+     2509
+    ],
+    [
+     1147,
+     2503
+    ]
+   ],
+   "spaces": 30,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p5"
+   ],
+   "note": ""
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1152,
+     2505
+    ],
+    [
+     1194,
+     2514
+    ],
+    [
+     1195,
+     2510
+    ],
+    [
+     1153,
+     2501
+    ],
+    [
+     1152,
+     2505
+    ]
+   ],
+   "spaces": 14,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p6"
+   ],
+   "note": ""
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1057,
+     2481
+    ],
+    [
+     1059,
+     2475
+    ],
+    [
+     1043,
+     2472
+    ],
+    [
+     1042,
+     2477
+    ],
+    [
+     1057,
+     2481
+    ]
+   ],
+   "spaces": 6,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ],
+   "note": ""
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1277,
+     2512
+    ],
+    [
+     1275,
+     2519
+    ],
+    [
+     1274,
+     2527
+    ],
+    [
+     1346,
+     2542
+    ],
+    [
+     1348,
+     2534
+    ],
+    [
+     1350,
+     2526
+    ],
+    [
+     1277,
+     2512
+    ]
+   ],
+   "spaces": 30,
+   "status": "inferred",
+   "evidence": [
+    "tx-ya25-p8",
+    "tx-ya10-p8"
+   ],
+   "note": "Grass in 2010."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     1213,
+     2497
+    ],
+    [
+     1225,
+     2494
+    ],
+    [
+     1187,
+     2329
+    ],
+    [
+     1175,
+     2332
+    ],
+    [
+     1213,
+     2497
+    ]
+   ],
+   "spaces": 40,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ],
+   "note": ""
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1323,
+     2582
+    ],
+    [
+     1324,
+     2610
+    ],
+    [
+     1268,
+     2598
+    ],
+    [
+     1303,
+     2579
+    ],
+    [
+     1323,
+     2582
+    ]
+   ],
+   "spaces": 25,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ],
+   "note": ""
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     805,
+     2460
+    ],
+    [
+     790,
+     2470
+    ],
+    [
+     795,
+     2490
+    ],
+    [
+     810,
+     2482
+    ]
+   ],
+   "spaces": 15,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p1"
+   ],
+   "note": "Yard parking W of Текст. 6 (2025 seen; 2005 inferred)."
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    2005
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#8a9aa0",
+   "points": [
+    [
+     1040,
+     2476
+    ],
+    [
+     1075,
+     2484
+    ],
+    [
+     1100,
+     2490
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p4"
+   ],
+   "note": "Plain concrete panels painted grey-blue around stalled 3к2 site (2010). Assumed already in 2005."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "po2",
+   "height": 2.5,
+   "color": "#9a9a94",
+   "points": [
+    [
+     1100,
+     2490
+    ],
+    [
+     1145,
+     2500
+    ],
+    [
+     1215,
+     2515
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p5",
+    "tx-ya10-p6"
+   ],
+   "note": "Relief concrete panels (PO-2 type) along 3к1 site and the scrub strip E of it (2010)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 1.6,
+   "color": "#8a8e90",
+   "points": [
+    [
+     1008,
+     2464
+    ],
+    [
+     1032,
+     2467
+    ],
+    [
+     1031,
+     2484
+    ],
+    [
+     928,
+     2457
+    ],
+    [
+     914,
+     2454
+    ],
+    [
+     920,
+     2398
+    ],
+    [
+     1017,
+     2431
+    ],
+    [
+     1008,
+     2464
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p3",
+    "tx-ya25-p3"
+   ],
+   "note": "Grey steel bar fence around 3к3 / ЦДТ plot (OSM 70839737). 2005 inferred (house under construction then)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 0.5,
+   "color": "#3a7a4a",
+   "points": [
+    [
+     934,
+     2490
+    ],
+    [
+     991,
+     2502
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p3"
+   ],
+   "note": "Low green fence along Текст. 4 lawn (2010)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 1.8,
+   "color": "#6a4a32",
+   "points": [
+    [
+     830,
+     2430
+    ],
+    [
+     858,
+     2436
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p2"
+   ],
+   "note": "Brown board fence of the wooden house (2010)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2e4a3a",
+   "points": [
+    [
+     830,
+     2432
+    ],
+    [
+     890,
+     2446
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p2"
+   ],
+   "note": "Dark green profiled sheet along private plots."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2e5a3e",
+   "points": [
+    [
+     1142,
+     2462
+    ],
+    [
+     1170,
+     2465
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p5"
+   ],
+   "note": "Green profiled fence of 1Б."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2e6a46",
+   "points": [
+    [
+     1354,
+     2477
+    ],
+    [
+     1363,
+     2552
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p8",
+    "tx-ya25-p8"
+   ],
+   "note": "СНТ «Ветеран-2» W fence along 1-я Вишнёвая (OSM 287993076 part), with steel bar gates."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "mesh",
+   "height": 3.0,
+   "color": "#2e6a46",
+   "points": [
+    [
+     1031,
+     2558
+    ],
+    [
+     1032,
+     2544
+    ],
+    [
+     1062,
+     2547
+    ],
+    [
+     1061,
+     2561
+    ],
+    [
+     1031,
+     2558
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Sports pitch on Фабричная пл."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#a8a8a0",
+   "points": [
+    [
+     1058,
+     2324
+    ],
+    [
+     1062,
+     2412
+    ],
+    [
+     1102,
+     2408
+    ],
+    [
+     1105,
+     2418
+    ],
+    [
+     1186,
+     2407
+    ],
+    [
+     1167,
+     2308
+    ],
+    [
+     1058,
+     2324
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-osm-2025"
+   ],
+   "note": "Substation wall (OSM 47029571); walled square already in 1984."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 0.8,
+   "color": "#b8b0a0",
+   "points": [
+    [
+     1075,
+     2520
+    ],
+    [
+     1132,
+     2533
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-pv-1497997"
+   ],
+   "note": "Low wooden picket front garden of 2А (1965–68 photo); assumed still in 1985."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 1.2,
+   "color": "#8a7a66",
+   "points": [
+    [
+     900,
+     2483
+    ],
+    [
+     965,
+     2497
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-pv-1423804"
+   ],
+   "note": "Plank picket fences of the wooden houses N of road."
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "center": [
+    1160,
+    2559
+   ],
+   "size": [
+    50,
+    18
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-complex",
+     "position": [
+      1165,
+      2560
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      1150,
+      2558
+     ]
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p6"
+   ],
+   "note": "OSM 696624778; colourful equipment seen at the edge in 2010; items not counted."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "center": [
+    1046,
+    2553
+   ],
+   "size": [
+    30,
+    15
+   ],
+   "surface": "asphalt",
+   "items": [],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Pitch: asphalt with basketball hoop (2010); outdoor-gym bars nearby (2025)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    872,
+    2534
+   ],
+   "size": [
+    20,
+    15
+   ],
+   "surface": "rubber",
+   "items": [],
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ],
+   "note": ""
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     1246,
+     2590,
+     25,
+     20,
+     40,
+     "birch",
+     14
+    ],
+    [
+     858,
+     2490,
+     18,
+     16,
+     20,
+     "wood",
+     12
+    ]
+   ],
+   "rows": [
+    [
+     1033,
+     2497,
+     1240,
+     2546,
+     7,
+     "lime",
+     10,
+     1.5
+    ],
+    [
+     760,
+     2432,
+     1020,
+     2493,
+     8,
+     "lime",
+     8,
+     2
+    ]
+   ],
+   "shrubs": [],
+   "singles": [],
+   "note": ""
+  },
+  "2005": {
+   "groves": [
+    [
+     1246,
+     2590,
+     25,
+     20,
+     40,
+     "birch",
+     18
+    ],
+    [
+     1180,
+     2490,
+     30,
+     20,
+     40,
+     "wood",
+     10
+    ],
+    [
+     868,
+     2430,
+     25,
+     12,
+     25,
+     "wood",
+     12
+    ]
+   ],
+   "rows": [
+    [
+     1033,
+     2499,
+     1240,
+     2548,
+     7,
+     "lime",
+     14,
+     1.5
+    ],
+    [
+     760,
+     2434,
+     1020,
+     2495,
+     7,
+     "lime",
+     12,
+     1.5
+    ]
+   ],
+   "shrubs": [
+    [
+     840,
+     2440,
+     900,
+     2450,
+     2.5,
+     1,
+     "shrubs"
+    ]
+   ],
+   "singles": [],
+   "note": ""
+  },
+  "2025": {
+   "groves": [
+    [
+     1246,
+     2590,
+     25,
+     20,
+     40,
+     "birch",
+     20
+    ],
+    [
+     868,
+     2430,
+     25,
+     12,
+     25,
+     "wood",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     1033,
+     2499,
+     1240,
+     2548,
+     7,
+     "lime",
+     16,
+     1.5
+    ],
+    [
+     760,
+     2434,
+     1020,
+     2495,
+     7,
+     "lime",
+     14,
+     1.5
+    ],
+    [
+     1150,
+     2512,
+     1215,
+     2526,
+     8,
+     "yard",
+     5,
+     1
+    ]
+   ],
+   "shrubs": [
+    [
+     934,
+     2495,
+     991,
+     2507,
+     1.0,
+     0,
+     "shrubs"
+    ]
+   ],
+   "singles": [],
+   "note": ""
+  }
+ },
+ "greeneryRefs": {
+  "1985": [
+   "tx-usgs-1984",
+   "tx-pv-660140",
+   "tx-pv-784558",
+   "tx-pv-660333",
+   "tx-pv-1502055",
+   "tx-pv-1500696"
+  ],
+  "2005": [
+   "tx-pv-1558095",
+   "tx-ya10-p1",
+   "tx-ya10-p2",
+   "tx-ya10-p3",
+   "tx-ya10-p4",
+   "tx-ya10-p5"
+  ],
+  "2025": [
+   "tx-ya25-p1",
+   "tx-ya25-p2",
+   "tx-ya25-p3",
+   "tx-ya25-p4",
+   "tx-ya25-p5",
+   "tx-ya25-p6"
+  ]
+ },
+ "openCrossings": true,
+ "land": [],
+ "fenceEdits": [],
+ "clearings": [],
+ "objects": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "monument",
+   "position": [
+    1244,
+    2569
+   ],
+   "yaw": 3.1416,
+   "status": "inferred",
+   "evidence": [
+    "tx-pv-660140",
+    "tx-pv-784558",
+    "tx-pv-660333",
+    "tx-pv-1500696"
+   ],
+   "note": "War memorial opened 1975: dark bronze soldier (~4 m) with raised rifle and cape on speckled pink-grey granite pedestal (~2.5 m), slab plaza. ±10 m.",
+   "plaza": [
+    14,
+    12
+   ]
+  }
+ ]
+}

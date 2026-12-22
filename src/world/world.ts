@@ -121,6 +121,7 @@ export class World {
       playYellow:material(this.scene,'playground-yellow','#dfc34e'),playRed:material(this.scene,'playground-red','#b54c3d'),
       playBlue:material(this.scene,'playground-blue','#2f78bd'),playTeal:material(this.scene,'playground-teal','#3aa3a6'),playOrange:material(this.scene,'playground-orange','#df7a2c'),
       playGreen:material(this.scene,'playground-fence-green','#2d6e48'),
+      granite:noiseMaterial(this.scene,'memorial-granite','#9c8c86',1,511),bronze:material(this.scene,'memorial-bronze','#4b4537'),
       playRedRubber:noiseMaterial(this.scene,'playground-red-rubber','#ad5444',2,77),
       playBlueRubber:noiseMaterial(this.scene,'playground-blue-rubber','#4988a9',2,77),playRubber:noiseMaterial(this.scene,'playground-rubber','#3d4643',2,77),
       water:material(this.scene,'fountain-water','#7aadb2'),

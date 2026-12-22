@@ -1,0 +1,4500 @@
+{
+ "area": "улица Текстильщиков (x 740–1420, ±85 m)",
+ "buildings": [
+  {
+   "id": "osm-way-40421253",
+   "address": "Парковый пер., 3",
+   "footprint": [
+    [
+     741,
+     2458
+    ],
+    [
+     754,
+     2452
+    ],
+    [
+     780,
+     2511
+    ],
+    [
+     767,
+     2517
+    ],
+    [
+     762,
+     2506
+    ],
+    [
+     757,
+     2494
+    ],
+    [
+     751,
+     2481
+    ],
+    [
+     746,
+     2468
+    ],
+    [
+     741,
+     2458
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#cfc8b8",
+      "wallMaterial": "panel",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "entrances": "E (yard) side, flat concrete canopies"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#c9c2b2",
+      "wallMaterial": "panel",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#5a5a5a"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#c9c2b2",
+      "wallMaterial": "panel",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#5a5a5a"
+     }
+    }
+   },
+   "completed": 1974,
+   "note": "OSM design:ref 1-466А-2, 65 flats. Dark roof strip visible on 1984 aerial. Not photographed closely in this pass; look inferred from series. Shared edge with wedge-north researcher."
+  },
+  {
+   "id": "osm-way-40606280",
+   "address": "ул. Текстильщиков, 6",
+   "footprint": [
+    [
+     807,
+     2458
+    ],
+    [
+     893,
+     2479
+    ],
+    [
+     890,
+     2493
+    ],
+    [
+     877,
+     2490
+    ],
+    [
+     856,
+     2485
+    ],
+    [
+     836,
+     2480
+    ],
+    [
+     815,
+     2475
+    ],
+    [
+     804,
+     2472
+    ],
+    [
+     807,
+     2458
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-649000"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p1"
+     ],
+     "look": {
+      "wall": "#b3a993",
+      "wallMaterial": "panel",
+      "floors": 10,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "base": "#8f877a",
+      "balconies": "loggias in vertical stacks, mixed: open, wood-glazed, some white PVC",
+      "entrances": "N (yard) side"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p1"
+     ],
+     "look": {
+      "wall": "#b0a690",
+      "wallMaterial": "panel",
+      "floors": 10,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "base": "#8a8276",
+      "balconies": "loggias mostly glazed (wood + PVC), grey/white fronts",
+      "other": "low metal rail along sidewalk; parking W of house"
+     }
+    }
+   },
+   "completed": 1996,
+   "note": "Large-format beige-grey panels with dark joints. Site was open ground with a tree clump and a dirt path in 1984; 1993–94 still a wasteland."
+  },
+  {
+   "id": "osm-way-47514309",
+   "address": "ул. Текстильщиков, 8",
+   "footprint": [
+    [
+     848,
+     2508
+    ],
+    [
+     834,
+     2504
+    ],
+    [
+     824,
+     2548
+    ],
+    [
+     838,
+     2551
+    ],
+    [
+     840,
+     2540
+    ],
+    [
+     845,
+     2519
+    ],
+    [
+     848,
+     2508
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-649000"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#b3a993",
+      "wallMaterial": "panel",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#4a4a4a"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ],
+     "look": {
+      "wall": "#b3a993",
+      "wallMaterial": "panel",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#4a4a4a"
+     }
+    }
+   },
+   "completed": 1998,
+   "note": "Behind Текст. 6 (≈50 m from street). Look not photographed; assumed same panel family as Текст. 6 (built 1996–98 as a pair, PastVu 654412 caption)."
+  },
+  {
+   "id": "osm-way-40478136",
+   "address": "ул. Текстильщиков, 4 («Парус»/«Аврора»)",
+   "footprint": [
+    [
+     991,
+     2504
+    ],
+    [
+     934,
+     2492
+    ],
+    [
+     931,
+     2505
+    ],
+    [
+     927,
+     2504
+    ],
+    [
+     924,
+     2520
+    ],
+    [
+     931,
+     2535
+    ],
+    [
+     936,
+     2536
+    ],
+    [
+     942,
+     2511
+    ],
+    [
+     959,
+     2514
+    ],
+    [
+     957,
+     2522
+    ],
+    [
+     963,
+     2524
+    ],
+    [
+     964,
+     2520
+    ],
+    [
+     991,
+     2504
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-649000"
+     ]
+    },
+    "2005": {
+     "stage": "construction",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p3",
+      "tx-ya10-p3"
+     ],
+     "look": {
+      "wall": "#e4e0d8",
+      "wallMaterial": "brick",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#9a4a38",
+      "balconies": "glazed loggias, white PVC; side walls of loggia stacks in red brick",
+      "shopfront": "ground floor shops along street (manicure etc.)",
+      "other": "lower part / W wing red brick; lawn with flower beds and shrubs in front"
+     }
+    }
+   },
+   "completed": 2006,
+   "note": "start_date 2006 → 2005 shown as construction site (inferred). 2010 panorama: white silicate brick with red-brick accents, green 0.5 m fence along the lawn. Replaced 1-storey houses (see new-tx-tekst4-houses)."
+  },
+  {
+   "id": "osm-way-70839741",
+   "address": "ул. Текстильщиков, 3 к3",
+   "footprint": [
+    [
+     935,
+     2444
+    ],
+    [
+     932,
+     2440
+    ],
+    [
+     932,
+     2427
+    ],
+    [
+     934,
+     2419
+    ],
+    [
+     938,
+     2417
+    ],
+    [
+     942,
+     2415
+    ],
+    [
+     959,
+     2415
+    ],
+    [
+     964,
+     2420
+    ],
+    [
+     966,
+     2439
+    ],
+    [
+     960,
+     2444
+    ],
+    [
+     935,
+     2444
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-817994"
+     ]
+    },
+    "2005": {
+     "stage": "construction",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p3",
+      "tx-ya10-p3"
+     ],
+     "look": {
+      "wall": "#b5573c",
+      "wallMaterial": "brick",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "base": "#8a3e2c",
+      "balconies": "glazed loggias, white PVC",
+      "entrances": "S/W side, blue door portal with flat canopy",
+      "other": "enclosed by grey steel bar fence ~1.6 m with driveway gate"
+     }
+    }
+   },
+   "completed": 2007,
+   "note": "Site of the factory kindergarten (new-tx-detsad). In May 2010 already complete. OSM node «Центр детского творчества» lies at its plot."
+  },
+  {
+   "id": "osm-way-1286338227",
+   "address": "ул. Текстильщиков, 3 к2 (ЖК «Фаворит», Е-39)",
+   "footprint": [
+    [
+     1045,
+     2468
+    ],
+    [
+     1072,
+     2467
+    ],
+    [
+     1074,
+     2463
+    ],
+    [
+     1072,
+     2442
+    ],
+    [
+     1044,
+     2442
+    ],
+    [
+     1042,
+     2463
+    ],
+    [
+     1045,
+     2468
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "construction",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p4",
+      "tx-novostroy-e39"
+     ],
+     "look": {
+      "wall": "#a5523c",
+      "wallMaterial": "brick",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "other": "unfinished red-brick shell, no window frames, behind 2.5 m concrete panel fence"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ],
+     "look": {
+      "wall": "#e4e4e0",
+      "wallMaterial": "render",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#5a5a5a",
+      "balconies": "rounded glazed corner bays with red-brown frames",
+      "entrances": "street side, steps + canopy",
+      "other": "light ventilated facade panels, dark-grey window bands, red-brown accents"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Долгострой: sales from 2003, developer bankrupt 2005, frozen; in 2010 a red-brick shell. For 2005 show a stalled construction site (shell height unknown — 2010 shows full height)."
+  },
+  {
+   "id": "osm-way-502705887",
+   "address": "ул. Текстильщиков, 3 к1",
+   "footprint": [
+    [
+     1106,
+     2484
+    ],
+    [
+     1103,
+     2480
+    ],
+    [
+     1103,
+     2467
+    ],
+    [
+     1105,
+     2459
+    ],
+    [
+     1108,
+     2456
+    ],
+    [
+     1113,
+     2455
+    ],
+    [
+     1130,
+     2455
+    ],
+    [
+     1135,
+     2460
+    ],
+    [
+     1136,
+     2479
+    ],
+    [
+     1131,
+     2484
+    ],
+    [
+     1106,
+     2484
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "construction",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p5",
+      "tx-novostroy-e39"
+     ],
+     "look": {
+      "wall": "#9a9a96",
+      "wallMaterial": "concrete",
+      "floors": 15,
+      "roof": "flat",
+      "roofColor": "#9a9a96",
+      "other": "bare monolithic concrete frame, no walls"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p5",
+      "tx-novostroym-3k1"
+     ],
+     "look": {
+      "wall": "#e6e6e2",
+      "wallMaterial": "render",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#5a5a5a",
+      "balconies": "rounded glazed corner loggias, red-brown frames; open balconies with bar railings on street front",
+      "entrances": "N (street) side: steps, side ramp, flat canopy («Арт Апарт»)"
+     }
+    }
+   },
+   "completed": 2023,
+   "note": "Bare concrete frame in 2010 (verified); in 2005 probably a lower frame (inferred). Commissioned 2023."
+  },
+  {
+   "id": "osm-way-214705849",
+   "address": "(частный дом у ул. Текстильщиков, ≈5)",
+   "footprint": [
+    [
+     841,
+     2423
+    ],
+    [
+     850,
+     2425
+    ],
+    [
+     852,
+     2417
+    ],
+    [
+     843,
+     2414
+    ],
+    [
+     841,
+     2423
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#6a5a4a",
+      "other": "1 storey + attic"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p2"
+     ],
+     "look": {
+      "wall": "#5a7fa8",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#8a4a3a",
+      "other": "1 storey + attic, gabled dormer with white window, blue-painted boarding and veranda; brown board fence"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p2"
+     ],
+     "look": {
+      "wall": "#5a7fa8",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a4a3a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Building visible on 1984 aerial (~+20 m georef shift). The 2010 panorama attributes house «5» here (±15 m); 2025 hidden by trees behind a green profiled fence."
+  },
+  {
+   "id": "osm-way-214705850",
+   "address": "ул. Текстильщиков, 5Б",
+   "footprint": [
+    [
+     866,
+     2428
+    ],
+    [
+     881,
+     2431
+    ],
+    [
+     882,
+     2425
+    ],
+    [
+     868,
+     2422
+    ],
+    [
+     866,
+     2428
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#6a6a6a"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p2"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p2"
+     ],
+     "look": {
+      "wall": "#8a7a66",
+      "wallMaterial": "wood",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#7a4a3a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Small light-roofed building on 1984 aerial; 2010/2025 only roof glimpses through dense trees. Material/colour not verified."
+  },
+  {
+   "id": "osm-way-800802689",
+   "address": "(постройка у Учительского пер.)",
+   "footprint": [
+    [
+     1061,
+     2414
+    ],
+    [
+     1061,
+     2425
+    ],
+    [
+     1066,
+     2425
+    ],
+    [
+     1066,
+     2414
+    ],
+    [
+     1061,
+     2414
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "5×11 m structure N of the substation wall; probably a garage/utility box. Not seen in photos."
+  },
+  {
+   "id": "osm-way-287981546",
+   "address": "(постройка у подстанции)",
+   "footprint": [
+    [
+     1111,
+     2437
+    ],
+    [
+     1128,
+     2437
+    ],
+    [
+     1128,
+     2422
+    ],
+    [
+     1111,
+     2422
+    ],
+    [
+     1111,
+     2437
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "17×15 m untagged building near substation N wall; 72 m from street. Not seen."
+  },
+  {
+   "id": "osm-way-800802691",
+   "address": "ул. Текстильщиков, 1Б",
+   "footprint": [
+    [
+     1147,
+     2442
+    ],
+    [
+     1146,
+     2458
+    ],
+    [
+     1165,
+     2459
+    ],
+    [
+     1166,
+     2444
+    ],
+    [
+     1147,
+     2442
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p5"
+     ],
+     "look": {
+      "wall": "#a0503a",
+      "wallMaterial": "brick",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#6a3a2a",
+      "other": "arched gable window; behind 2 m dark-green profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "In 1984 this was the zone of shed rows (new-tx-sheds). Age of the house unknown."
+  },
+  {
+   "id": "osm-way-800802692",
+   "address": "ул. Текстильщиков, 1",
+   "footprint": [
+    [
+     1173,
+     2467
+    ],
+    [
+     1170,
+     2479
+    ],
+    [
+     1186,
+     2483
+    ],
+    [
+     1187,
+     2475
+    ],
+    [
+     1183,
+     2475
+    ],
+    [
+     1185,
+     2466
+    ],
+    [
+     1173,
+     2467
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p5"
+     ],
+     "look": {
+      "wall": "#a0503a",
+      "wallMaterial": "brick",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#3a5a8a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Red-brick house with blue roof glimpsed at far left of tx-ya25-p5; identity ±15 m."
+  },
+  {
+   "id": "osm-way-40001829",
+   "address": "Б. Октябрьская, 9 (Пятёрочка)",
+   "footprint": [
+    [
+     643,
+     2473
+    ],
+    [
+     697,
+     2452
+    ],
+    [
+     700,
+     2476
+    ],
+    [
+     651,
+     2495
+    ],
+    [
+     643,
+     2473
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "PastVu 620525 (1987, wedge-north area) caption: the промтовары store of ОРС, later «Триада», «Кнакер», now Пятёрочка — so the building existed in 1987. Look not studied here (roundabout corner belongs to wedge-north)."
+  },
+  {
+   "id": "osm-way-47514300",
+   "address": "ул. Текстильщиков, 2А",
+   "footprint": [
+    [
+     1078,
+     2522
+    ],
+    [
+     1075,
+     2537
+    ],
+    [
+     1129,
+     2549
+    ],
+    [
+     1132,
+     2535
+    ],
+    [
+     1078,
+     2522
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-1497997",
+      "tx-pv-2225462",
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#d6cbb5",
+      "wallMaterial": "brick",
+      "floors": 4,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7a5a48",
+      "balconies": "open balconies with metal bar railings stacked on S (street) facade",
+      "entrances": "N (yard) side",
+      "other": "chimneys; low wooden picket fence around front garden"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p4"
+     ],
+     "look": {
+      "wall": "#ddd0b4",
+      "wallMaterial": "render",
+      "floors": 4,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7a5038"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ],
+     "look": {
+      "wall": "#e0d2b0",
+      "wallMaterial": "render",
+      "floors": 4,
+      "roof": "hipped",
+      "roofColor": "#6e6e68",
+      "base": "#6a6a66"
+     }
+    }
+   },
+   "completed": 1962,
+   "note": "S facade toward street seen 1965–68 and 2010/2025 (through limes). Wall colour in 1985 unknown (B/W)."
+  },
+  {
+   "id": "osm-way-47514315",
+   "address": "ул. Текстильщиков, 1А («Земляничный дом»)",
+   "footprint": [
+    [
+     1192,
+     2604
+    ],
+    [
+     1208,
+     2605
+    ],
+    [
+     1213,
+     2546
+    ],
+    [
+     1198,
+     2545
+    ],
+    [
+     1197,
+     2558
+    ],
+    [
+     1195,
+     2575
+    ],
+    [
+     1194,
+     2591
+    ],
+    [
+     1192,
+     2604
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-987712",
+      "tx-pv-1500696",
+      "tx-pv-787787",
+      "tx-pv-1458574"
+     ],
+     "look": {
+      "wall": "#e0cfc2",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7d4535",
+      "balconies": "open balconies, metal railings, on E facade",
+      "other": "nickname «Земляничный» suggests a pink/strawberry render originally — colour not verified"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p6"
+     ],
+     "look": {
+      "wall": "#e3d8c4",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "hipped",
+      "roofColor": "#7a7a72",
+      "base": "#7d4535",
+      "balconies": "E side, orange-red fronts, partly glazed",
+      "other": "fire ladder on S end wall"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p6"
+     ],
+     "look": {
+      "wall": "#ddd4c4",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "hipped",
+      "roofColor": "#6e6e68",
+      "base": "#7a7a76"
+     }
+    }
+   },
+   "completed": 1964,
+   "note": "Long axis N–S, end wall faces the street. Sides seen: E (1975–81), S end (2010)."
+  },
+  {
+   "id": "osm-way-47514301",
+   "address": "Фабричная пл., 5",
+   "footprint": [
+    [
+     1021,
+     2580
+    ],
+    [
+     1000,
+     2578
+    ],
+    [
+     998,
+     2600
+    ],
+    [
+     1047,
+     2604
+    ],
+    [
+     1049,
+     2588
+    ],
+    [
+     1055,
+     2588
+    ],
+    [
+     1067,
+     2589
+    ],
+    [
+     1081,
+     2591
+    ],
+    [
+     1147,
+     2597
+    ],
+    [
+     1149,
+     2582
+    ],
+    [
+     1136,
+     2581
+    ],
+    [
+     1114,
+     2579
+    ],
+    [
+     1022,
+     2570
+    ],
+    [
+     1021,
+     2580
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-2225462",
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#e2d2c0",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a7a72"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p4"
+     ],
+     "look": {
+      "wall": "#e0c8b8",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a6a62"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ],
+     "look": {
+      "wall": "#ddd0b8",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a2e2e",
+      "shopfront": "«Дикси» in E part (OSM node)"
+     }
+    }
+   },
+   "completed": 1969,
+   "note": "Rebuilt 1967–69 from an older factory house №5 (PastVu 2225462 caption). Seen only from the S, at 80–100 m."
+  },
+  {
+   "id": "osm-way-287812900",
+   "address": "Радужная ул., 1",
+   "footprint": [
+    [
+     1317,
+     2502
+    ],
+    [
+     1340,
+     2499
+    ],
+    [
+     1337,
+     2479
+    ],
+    [
+     1316,
+     2481
+    ],
+    [
+     1316,
+     2474
+    ],
+    [
+     1300,
+     2476
+    ],
+    [
+     1299,
+     2469
+    ],
+    [
+     1276,
+     2472
+    ],
+    [
+     1279,
+     2493
+    ],
+    [
+     1288,
+     2492
+    ],
+    [
+     1295,
+     2491
+    ],
+    [
+     1296,
+     2499
+    ],
+    [
+     1316,
+     2496
+    ],
+    [
+     1317,
+     2502
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p7",
+      "tx-ya10-p8"
+     ],
+     "look": {
+      "wall": "#d47a68",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#3f5f52",
+      "shopfront": "ground-floor shops on a dark green-grey base (pharmacy «Медеа», детский центр)",
+      "other": "sections coloured coral, sage green, red, grey-blue; white trim"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p7"
+     ],
+     "look": {
+      "wall": "#d47a68",
+      "wallMaterial": "render",
+      "floors": 5,
+      "roof": "flat",
+      "roofColor": "#6a6a6a",
+      "base": "#3f5f52"
+     }
+    }
+   },
+   "completed": 2004,
+   "note": "Ploughed field in 1984. 1999 photo still shows garages in meadow. Sides: W and N (2010, 2025), E (2010)."
+  },
+  {
+   "id": "osm-way-287800764",
+   "address": "Радужная ул., 2",
+   "footprint": [
+    [
+     1238,
+     2498
+    ],
+    [
+     1250,
+     2501
+    ],
+    [
+     1253,
+     2494
+    ],
+    [
+     1259,
+     2496
+    ],
+    [
+     1254,
+     2518
+    ],
+    [
+     1250,
+     2523
+    ],
+    [
+     1243,
+     2526
+    ],
+    [
+     1237,
+     2525
+    ],
+    [
+     1237,
+     2522
+    ],
+    [
+     1236,
+     2522
+    ],
+    [
+     1233,
+     2504
+    ],
+    [
+     1236,
+     2505
+    ],
+    [
+     1238,
+     2498
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya10-p7"
+     ],
+     "look": {
+      "wall": "#e8c24a",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a5a3a",
+      "shopfront": "shops, green fascia band, «АРЕНДА» banners"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p7"
+     ],
+     "look": {
+      "wall": "#d8b060",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#7a4a32",
+      "shopfront": "Сбербанк, food store, Ozon; cell masts on roof"
+     }
+    }
+   },
+   "completed": 2004,
+   "note": "Built with the Радужная district (inferred ~2004)."
+  },
+  {
+   "id": "osm-way-221452362",
+   "address": "1-я Вишнёвая, 5 (СНТ «Ветеран-2»)",
+   "footprint": [
+    [
+     1359,
+     2484
+    ],
+    [
+     1361,
+     2492
+    ],
+    [
+     1374,
+     2488
+    ],
+    [
+     1373,
+     2481
+    ],
+    [
+     1359,
+     2484
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Ploughed field on the 1984 aerial. Garden plots with fences and houses existed by May 2010 (2005 inferred). Individual houses not photographed."
+  },
+  {
+   "id": "osm-way-221452352",
+   "address": "2-я Вишнёвая, 6 (СНТ «Ветеран-2»)",
+   "footprint": [
+    [
+     1401,
+     2507
+    ],
+    [
+     1414,
+     2505
+    ],
+    [
+     1413,
+     2494
+    ],
+    [
+     1400,
+     2495
+    ],
+    [
+     1401,
+     2507
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Ploughed field on the 1984 aerial. Garden plots with fences and houses existed by May 2010 (2005 inferred). Individual houses not photographed."
+  },
+  {
+   "id": "osm-way-221452336",
+   "address": "(СНТ «Ветеран-2») (СНТ «Ветеран-2»)",
+   "footprint": [
+    [
+     1363,
+     2510
+    ],
+    [
+     1364,
+     2518
+    ],
+    [
+     1371,
+     2517
+    ],
+    [
+     1370,
+     2509
+    ],
+    [
+     1363,
+     2510
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Ploughed field on the 1984 aerial. Garden plots with fences and houses existed by May 2010 (2005 inferred). Individual houses not photographed."
+  },
+  {
+   "id": "osm-way-221452340",
+   "address": "2-я Вишнёвая, 4 (СНТ «Ветеран-2»)",
+   "footprint": [
+    [
+     1394,
+     2520
+    ],
+    [
+     1399,
+     2520
+    ],
+    [
+     1399,
+     2512
+    ],
+    [
+     1394,
+     2512
+    ],
+    [
+     1394,
+     2520
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Ploughed field on the 1984 aerial. Garden plots with fences and houses existed by May 2010 (2005 inferred). Individual houses not photographed."
+  },
+  {
+   "id": "osm-way-221452332",
+   "address": "(СНТ «Ветеран-2») (СНТ «Ветеран-2»)",
+   "footprint": [
+    [
+     1387,
+     2528
+    ],
+    [
+     1391,
+     2528
+    ],
+    [
+     1390,
+     2519
+    ],
+    [
+     1386,
+     2520
+    ],
+    [
+     1387,
+     2528
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p8"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya25-p8"
+     ],
+     "look": {
+      "wall": "#6a5040",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a5a5a",
+      "other": "dacha-type, behind 2 m green profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Ploughed field on the 1984 aerial. Garden plots with fences and houses existed by May 2010 (2005 inferred). Individual houses not photographed."
+  },
+  {
+   "id": "osm-way-1416696011",
+   "address": "(павильон у Фабричной пл.)",
+   "footprint": [
+    [
+     1006,
+     2540
+    ],
+    [
+     991,
+     2550
+    ],
+    [
+     996,
+     2558
+    ],
+    [
+     1011,
+     2549
+    ],
+    [
+     1006,
+     2540
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Untagged 182 m² building on the square; possibly the blue modular booth seen 2025 (unconfirmed)."
+  },
+  {
+   "id": "osm-way-70975161",
+   "address": "Комсомольский пер., 2Б (вет. центр)",
+   "footprint": [
+    [
+     1336,
+     2607
+    ],
+    [
+     1352,
+     2605
+    ],
+    [
+     1349,
+     2587
+    ],
+    [
+     1334,
+     2589
+    ],
+    [
+     1336,
+     2607
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Not photographed."
+  },
+  {
+   "id": "osm-way-70975155",
+   "address": "Городская ул., 26",
+   "footprint": [
+    [
+     1258,
+     2610
+    ],
+    [
+     1271,
+     2637
+    ],
+    [
+     1288,
+     2629
+    ],
+    [
+     1296,
+     2610
+    ],
+    [
+     1281,
+     2604
+    ],
+    [
+     1275,
+     2601
+    ],
+    [
+     1258,
+     2610
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "construction",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p7"
+     ],
+     "look": {
+      "wall": "#8a5a40",
+      "wallMaterial": "brick",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a7a7a",
+      "other": "cluster of 1-storey pavilions/kiosks (2010 proxy), not the present building"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "1984: private houses with gardens N of road. 2010: pavilions. 2025: single commercial building (Мираторг, Wildberries)."
+  },
+  {
+   "id": "osm-way-486545029",
+   "address": "ул. Текстильщиков, 21",
+   "footprint": [
+    [
+     1304,
+     2612
+    ],
+    [
+     1298,
+     2629
+    ],
+    [
+     1305,
+     2644
+    ],
+    [
+     1333,
+     2632
+    ],
+    [
+     1328,
+     2622
+    ],
+    [
+     1329,
+     2618
+    ],
+    [
+     1321,
+     2613
+    ],
+    [
+     1317,
+     2612
+    ],
+    [
+     1313,
+     2615
+    ],
+    [
+     1304,
+     2612
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-ya10-p7"
+     ],
+     "look": {
+      "wall": "#f0eee8",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#a03a2e",
+      "other": "small white 2-st shop with red roof (identity ±15 m)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "2025: DNS, Пятёрочка."
+  },
+  {
+   "id": "new-tx-detsad",
+   "address": "Детский сад камвольной фабрики (снесён)",
+   "footprint": [
+    [
+     935,
+     2440
+    ],
+    [
+     971,
+     2452
+    ],
+    [
+     975,
+     2438
+    ],
+    [
+     939,
+     2426
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-817994",
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#c8b89a",
+      "wallMaterial": "render",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#8a8a86",
+      "base": "#e0e0dc",
+      "entrances": "2 entrances to street (S→N facing road) with small gable canopies on brackets; main entry from the yard (Пионерский пр. side)",
+      "other": "white window surrounds, 2 dormers, chimney"
+     }
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p3"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Footprint ~36×14 m, long axis parallel to street (from aerial, ±20 m; placed to overlap 3к3 site per the 1996 map cited on PastVu). Wall colour unknown (B/W)."
+  },
+  {
+   "id": "new-tx-tekst4-houses",
+   "address": "1-storey houses on the Текст. 4 site (incl. probable амбулатория)",
+   "footprint": [
+    [
+     932,
+     2490
+    ],
+    [
+     962,
+     2497
+    ],
+    [
+     960,
+     2505
+    ],
+    [
+     930,
+     2498
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984",
+      "tx-pv-1423804",
+      "tx-pv-649000"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#8a8a86",
+      "other": "log/board houses with plank picket fences"
+     }
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p3"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Aerial: long light-roofed 1-st building ~x940–965 z2492–2503 and a dark-roofed one ~x900–917 z2485–2497 (±20 m). Still standing 1993–94 (PastVu 649000). Demolished for Текст. 4 (built 2006); 2005 likely cleared/construction."
+  },
+  {
+   "id": "new-tx-e39-a",
+   "address": "Old building on 3к1 site",
+   "footprint": [
+    [
+     1112,
+     2462
+    ],
+    [
+     1130,
+     2462
+    ],
+    [
+     1130,
+     2471
+    ],
+    [
+     1112,
+     2471
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-novostroy-e39"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p5"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Light-roofed building ~18×9 m on 1984 aerial. Function unknown."
+  },
+  {
+   "id": "new-tx-e39-b",
+   "address": "Old building on 3к2 site",
+   "footprint": [
+    [
+     1076,
+     2441
+    ],
+    [
+     1094,
+     2441
+    ],
+    [
+     1094,
+     2451
+    ],
+    [
+     1076,
+     2451
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-novostroy-e39"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Light-roofed ~18×10 m. Function unknown."
+  },
+  {
+   "id": "new-tx-sheds",
+   "address": "Rows of sheds/garages (сараи) east of Учительский",
+   "footprint": [
+    [
+     1178,
+     2440
+    ],
+    [
+     1217,
+     2440
+    ],
+    [
+     1222,
+     2500
+    ],
+    [
+     1185,
+     2500
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a5a",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "other": "two rows of small sheds with N–S lanes, extending S to z≈2384"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "tx-pv-1558095",
+      "tx-ya10-p6"
+     ]
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "tx-ya25-p6"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "By 2010 the strip x1150–1215 behind the PO-2 fence was overgrown scrub; 1999 photo shows red-brown garages in the meadow further E (Радужная site)."
+  },
+  {
+   "id": "new-tx-gorodskaya-houses",
+   "address": "Private houses N of Городская/Текстильщиков (x1260–1345)",
+   "footprint": [
+    [
+     1267,
+     2611
+    ],
+    [
+     1276,
+     2611
+    ],
+    [
+     1276,
+     2620
+    ],
+    [
+     1267,
+     2620
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "tx-usgs-1984"
+     ],
+     "look": {
+      "wall": "#7a6a55",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a7a7a"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "tx-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Aerial shows ≥3 small houses in gardens at ~(1270,2615), (1303,2597), (1336,2645). Footprint given for the first only."
+  }
+ ],
+ "roads": [
+  {
+   "osm": "osm-way-27950684",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-pv-1458574",
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Main street. 1985: asphalt ~7 m, no lane markings, power poles; 2010: no edge lines, concrete lamp posts with sodium lamps; 2025: white edge/centre lines, steel lamp poles."
+  },
+  {
+   "osm": "osm-way-1167451621",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "W end to roundabout."
+  },
+  {
+   "osm": "osm-way-1207244996",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-ya25-p1"
+   ]
+  },
+  {
+   "osm": "osm-way-31651429",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 6,
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Парковая ул."
+  },
+  {
+   "osm": "osm-way-502708480",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Городская ул. continuation E of Комсомольский пер."
+  },
+  {
+   "osm": "osm-way-486545024",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Комсомольский пер.; surface in 1985 unknown."
+  },
+  {
+   "osm": "osm-way-47513104",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ]
+  },
+  {
+   "osm": "osm-way-27945795",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ]
+  },
+  {
+   "osm": "osm-way-151856253",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "ground",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Пионерский проезд: light lane on 1984 aerial (dirt/gravel 1985 inferred); 2025 surface not tagged."
+  },
+  {
+   "osm": "osm-way-151856239",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 6,
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p7",
+    "tx-usgs-1984"
+   ],
+   "note": "Радужная ул. built with the district (~2004). In 1985 only a dirt track ran S along x≈1240–1255."
+  },
+  {
+   "osm": "osm-way-790914489",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "ground",
+   "width": 5,
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p8",
+    "tx-ya25-p8"
+   ],
+   "note": "1-я Вишнёвая: muddy dirt in 2010 (use ground for 2005), asphalt in 2025. Absent in 1985 (field)."
+  },
+  {
+   "osm": "osm-way-70718156",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ],
+   "note": "Service loop of Текст. 6/8 (after 1996)."
+  },
+  {
+   "osm": "osm-way-70839739",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "osm": "osm-way-70718147",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "osm": "osm-way-1318048433",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p5",
+    "tx-ya25-p6"
+   ],
+   "note": "Parking aisle in front of 3к1/3к2 and the mini-park."
+  },
+  {
+   "osm": "osm-way-1318048432",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "osm": "osm-way-486545606",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p7"
+   ]
+  },
+  {
+   "osm": "osm-way-800802690",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Substation service road."
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     774,
+     2516
+    ],
+    [
+     820,
+     2527
+    ],
+    [
+     870,
+     2538
+    ],
+    [
+     902,
+     2545
+    ]
+   ],
+   "width": 1.5,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Dirt diagonal from S end of Парковый 3 NE to Парковая ул. across the later Текст. 6/8 site."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "service",
+   "surface": "ground",
+   "points": [
+    [
+     1087,
+     2488
+    ],
+    [
+     1092,
+     2460
+    ],
+    [
+     1100,
+     2420
+    ]
+   ],
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Dirt access road from Текстильщиков S to the substation gate."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "service",
+   "surface": "ground",
+   "points": [
+    [
+     1245,
+     2541
+    ],
+    [
+     1243,
+     2500
+    ],
+    [
+     1240,
+     2465
+    ]
+   ],
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Track S along the shed rows / field edge (precursor of Радужная)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     1195,
+     2500
+    ],
+    [
+     1198,
+     2440
+    ]
+   ],
+   "width": 2,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Lane between the two shed rows."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     1033,
+     2502
+    ],
+    [
+     1099,
+     2574
+    ]
+   ],
+   "width": 2,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Фабричная пл. diagonal (OSM 49418408). Seen 2010/2025."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     1035,
+     2427
+    ],
+    [
+     1034,
+     2476
+    ],
+    [
+     1033,
+     2490
+    ]
+   ],
+   "width": 2,
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Учительский пер. N end (OSM 46876801); dirt in 1985 likely."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     743,
+     2433
+    ],
+    [
+     801,
+     2448
+    ],
+    [
+     903,
+     2472
+    ],
+    [
+     1022,
+     2500
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p3",
+    "tx-ya25-p3"
+   ],
+   "note": "N sidewalk (OSM 486539814), 1.5–2 m behind a grass verge with tree row."
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     1033,
+     2502
+    ],
+    [
+     1144,
+     2525
+    ],
+    [
+     1231,
+     2547
+    ]
+   ],
+   "width": 1.8,
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p6"
+   ],
+   "note": "N sidewalk E part; 2025 replaced by OSM 288347379 geometry."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "slabs",
+   "points": [
+    [
+     1232,
+     2575
+    ],
+    [
+     1244,
+     2585
+    ],
+    [
+     1256,
+     2575
+    ],
+    [
+     1244,
+     2563
+    ],
+    [
+     1232,
+     2575
+    ]
+   ],
+   "width": 3,
+   "status": "verified",
+   "evidence": [
+    "tx-pv-660140",
+    "tx-pv-660333",
+    "tx-pv-784558"
+   ],
+   "note": "Monument plaza: concrete slab platform ~12 m with 2–3 steps, lawns around; position ±10 m."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "paving_stones",
+   "points": [
+    [
+     1147,
+     2507
+    ],
+    [
+     1194,
+     2518
+    ],
+    [
+     1201,
+     2518
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p6"
+   ],
+   "note": "Mini-park paths: also OSM 1318048425/26/27/29 (paving_stones)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "footway",
+   "surface": "ground",
+   "points": [
+    [
+     1250,
+     2540
+    ],
+    [
+     1300,
+     2550
+    ],
+    [
+     1350,
+     2558
+    ]
+   ],
+   "width": 1.5,
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p7"
+   ],
+   "note": "S side of road at Радужная: bare earth verge, trodden path (2010)."
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1147,
+     2503
+    ],
+    [
+     1058,
+     2483
+    ],
+    [
+     1057,
+     2489
+    ],
+    [
+     1146,
+     2509
+    ],
+    [
+     1147,
+     2503
+    ]
+   ],
+   "spaces": 30,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p5"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1152,
+     2505
+    ],
+    [
+     1194,
+     2514
+    ],
+    [
+     1195,
+     2510
+    ],
+    [
+     1153,
+     2501
+    ],
+    [
+     1152,
+     2505
+    ]
+   ],
+   "spaces": 14,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p6"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1057,
+     2481
+    ],
+    [
+     1059,
+     2475
+    ],
+    [
+     1043,
+     2472
+    ],
+    [
+     1042,
+     2477
+    ],
+    [
+     1057,
+     2481
+    ]
+   ],
+   "spaces": 6,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1277,
+     2512
+    ],
+    [
+     1275,
+     2519
+    ],
+    [
+     1274,
+     2527
+    ],
+    [
+     1346,
+     2542
+    ],
+    [
+     1348,
+     2534
+    ],
+    [
+     1350,
+     2526
+    ],
+    [
+     1277,
+     2512
+    ]
+   ],
+   "spaces": 30,
+   "status": "inferred",
+   "evidence": [
+    "tx-ya25-p8",
+    "tx-ya10-p8"
+   ],
+   "note": "Grass in 2010."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     1213,
+     2497
+    ],
+    [
+     1225,
+     2494
+    ],
+    [
+     1187,
+     2329
+    ],
+    [
+     1175,
+     2332
+    ],
+    [
+     1213,
+     2497
+    ]
+   ],
+   "spaces": 40,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     1323,
+     2582
+    ],
+    [
+     1324,
+     2610
+    ],
+    [
+     1268,
+     2598
+    ],
+    [
+     1303,
+     2579
+    ],
+    [
+     1323,
+     2582
+    ]
+   ],
+   "spaces": 25,
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     805,
+     2460
+    ],
+    [
+     790,
+     2470
+    ],
+    [
+     795,
+     2490
+    ],
+    [
+     810,
+     2482
+    ]
+   ],
+   "spaces": 15,
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p1"
+   ],
+   "note": "Yard parking W of Текст. 6 (2025 seen; 2005 inferred)."
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    2005
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#8a9aa0",
+   "points": [
+    [
+     1040,
+     2476
+    ],
+    [
+     1075,
+     2484
+    ],
+    [
+     1100,
+     2490
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p4"
+   ],
+   "note": "Plain concrete panels painted grey-blue around stalled 3к2 site (2010). Assumed already in 2005."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "po2",
+   "height": 2.5,
+   "color": "#9a9a94",
+   "points": [
+    [
+     1100,
+     2490
+    ],
+    [
+     1145,
+     2500
+    ],
+    [
+     1215,
+     2515
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p5",
+    "tx-ya10-p6"
+   ],
+   "note": "Relief concrete panels (PO-2 type) along 3к1 site and the scrub strip E of it (2010)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 1.6,
+   "color": "#8a8e90",
+   "points": [
+    [
+     1008,
+     2464
+    ],
+    [
+     1032,
+     2467
+    ],
+    [
+     1031,
+     2484
+    ],
+    [
+     928,
+     2457
+    ],
+    [
+     914,
+     2454
+    ],
+    [
+     920,
+     2398
+    ],
+    [
+     1017,
+     2431
+    ],
+    [
+     1008,
+     2464
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p3",
+    "tx-ya25-p3"
+   ],
+   "note": "Grey steel bar fence around 3к3 / ЦДТ plot (OSM 70839737). 2005 inferred (house under construction then)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 0.5,
+   "color": "#3a7a4a",
+   "points": [
+    [
+     934,
+     2490
+    ],
+    [
+     991,
+     2502
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p3"
+   ],
+   "note": "Low green fence along Текст. 4 lawn (2010)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 1.8,
+   "color": "#6a4a32",
+   "points": [
+    [
+     830,
+     2430
+    ],
+    [
+     858,
+     2436
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p2"
+   ],
+   "note": "Brown board fence of the wooden house (2010)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2e4a3a",
+   "points": [
+    [
+     830,
+     2432
+    ],
+    [
+     890,
+     2446
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p2"
+   ],
+   "note": "Dark green profiled sheet along private plots."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2e5a3e",
+   "points": [
+    [
+     1142,
+     2462
+    ],
+    [
+     1170,
+     2465
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya25-p5"
+   ],
+   "note": "Green profiled fence of 1Б."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2e6a46",
+   "points": [
+    [
+     1354,
+     2477
+    ],
+    [
+     1363,
+     2552
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p8",
+    "tx-ya25-p8"
+   ],
+   "note": "СНТ «Ветеран-2» W fence along 1-я Вишнёвая (OSM 287993076 part), with steel bar gates."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "mesh",
+   "height": 3.0,
+   "color": "#2e6a46",
+   "points": [
+    [
+     1031,
+     2558
+    ],
+    [
+     1032,
+     2544
+    ],
+    [
+     1062,
+     2547
+    ],
+    [
+     1061,
+     2561
+    ],
+    [
+     1031,
+     2558
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Sports pitch on Фабричная пл."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#a8a8a0",
+   "points": [
+    [
+     1058,
+     2324
+    ],
+    [
+     1062,
+     2412
+    ],
+    [
+     1102,
+     2408
+    ],
+    [
+     1105,
+     2418
+    ],
+    [
+     1186,
+     2407
+    ],
+    [
+     1167,
+     2308
+    ],
+    [
+     1058,
+     2324
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-osm-2025"
+   ],
+   "note": "Substation wall (OSM 47029571); walled square already in 1984."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 0.8,
+   "color": "#b8b0a0",
+   "points": [
+    [
+     1075,
+     2520
+    ],
+    [
+     1132,
+     2533
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-pv-1497997"
+   ],
+   "note": "Low wooden picket front garden of 2А (1965–68 photo); assumed still in 1985."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 1.2,
+   "color": "#8a7a66",
+   "points": [
+    [
+     900,
+     2483
+    ],
+    [
+     965,
+     2497
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-pv-1423804"
+   ],
+   "note": "Plank picket fences of the wooden houses N of road."
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "center": [
+    1160,
+    2559
+   ],
+   "size": [
+    50,
+    18
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-complex",
+     "position": [
+      1165,
+      2560
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      1150,
+      2558
+     ]
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-ya10-p6"
+   ],
+   "note": "OSM 696624778; colourful equipment seen at the edge in 2010; items not counted."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "center": [
+    1046,
+    2553
+   ],
+   "size": [
+    30,
+    15
+   ],
+   "surface": "asphalt",
+   "items": [],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Pitch: asphalt with basketball hoop (2010); outdoor-gym bars nearby (2025)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    872,
+    2534
+   ],
+   "size": [
+    20,
+    15
+   ],
+   "surface": "rubber",
+   "items": [],
+   "status": "inferred",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     1246,
+     2590,
+     25,
+     20,
+     40,
+     "birch",
+     14
+    ],
+    [
+     858,
+     2490,
+     18,
+     16,
+     20,
+     "wood",
+     12
+    ]
+   ],
+   "rows": [
+    [
+     1033,
+     2497,
+     1240,
+     2546,
+     7,
+     "lime",
+     10,
+     1.5
+    ],
+    [
+     760,
+     2432,
+     1020,
+     2493,
+     8,
+     "lime",
+     8,
+     2
+    ]
+   ],
+   "shrubs": []
+  },
+  "2005": {
+   "groves": [
+    [
+     1246,
+     2590,
+     25,
+     20,
+     40,
+     "birch",
+     18
+    ],
+    [
+     1180,
+     2490,
+     30,
+     20,
+     40,
+     "wood",
+     10
+    ],
+    [
+     868,
+     2430,
+     25,
+     12,
+     25,
+     "wood",
+     12
+    ]
+   ],
+   "rows": [
+    [
+     1033,
+     2499,
+     1240,
+     2548,
+     7,
+     "lime",
+     14,
+     1.5
+    ],
+    [
+     760,
+     2434,
+     1020,
+     2495,
+     7,
+     "lime",
+     12,
+     1.5
+    ]
+   ],
+   "shrubs": [
+    [
+     840,
+     2440,
+     900,
+     2450,
+     2.5,
+     1,
+     "shrubs"
+    ]
+   ]
+  },
+  "2025": {
+   "groves": [
+    [
+     1246,
+     2590,
+     25,
+     20,
+     40,
+     "birch",
+     20
+    ],
+    [
+     868,
+     2430,
+     25,
+     12,
+     25,
+     "wood",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     1033,
+     2499,
+     1240,
+     2548,
+     7,
+     "lime",
+     16,
+     1.5
+    ],
+    [
+     760,
+     2434,
+     1020,
+     2495,
+     7,
+     "lime",
+     14,
+     1.5
+    ],
+    [
+     1150,
+     2512,
+     1215,
+     2526,
+     8,
+     "yard",
+     5,
+     1
+    ]
+   ],
+   "shrubs": [
+    [
+     934,
+     2495,
+     991,
+     2507,
+     1.0,
+     0,
+     "shrubs"
+    ]
+   ]
+  }
+ },
+ "land": [
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "field",
+   "points": [
+    [
+     1250,
+     2525
+    ],
+    [
+     1330,
+     2530
+    ],
+    [
+     1460,
+     2540
+    ],
+    [
+     1460,
+     2440
+    ],
+    [
+     1250,
+     2440
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984"
+   ],
+   "note": "Ploughed field S of road; scrub band 20–40 m wide between road and field edge."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     1250,
+     2530
+    ],
+    [
+     1330,
+     2530
+    ],
+    [
+     1460,
+     2575
+    ],
+    [
+     1250,
+     2545
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-pv-660333"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "garden",
+   "points": [
+    [
+     1354,
+     2477
+    ],
+    [
+     1363,
+     2552
+    ],
+    [
+     1460,
+     2570
+    ],
+    [
+     1460,
+     2470
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p8",
+    "tx-ya25-p8"
+   ],
+   "note": "СНТ «Ветеран-2» plots."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     790,
+     2460
+    ],
+    [
+     900,
+     2480
+    ],
+    [
+     905,
+     2540
+    ],
+    [
+     800,
+     2525
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-pv-649000"
+   ],
+   "note": "Open ground with scattered trees on Текст. 6/8 site (still wasteland 1993–94)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     1033,
+     2502
+    ],
+    [
+     1099,
+     2574
+    ],
+    [
+     1000,
+     2570
+    ],
+    [
+     990,
+     2530
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "tx-ya10-p4",
+    "tx-ya25-p4"
+   ],
+   "note": "Фабричная пл. lawn."
+  }
+ ],
+ "objects": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "monument",
+   "position": [
+    1244,
+    2569
+   ],
+   "note": "War memorial opened 1975: dark bronze soldier (~4 m) with raised rifle and cape on speckled pink-grey granite pedestal (~2.5 m), slab plaza. ±10 m.",
+   "evidence": [
+    "tx-pv-660140",
+    "tx-pv-784558",
+    "tx-pv-660333",
+    "tx-pv-1500696"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    1250,
+    2545
+   ],
+   "note": "1984 aerial shows a bus stopped on N side near the monument; 2025 stops «Камвольная фабрика» at (1302,2548) S and (1335,2570) N with shelters.",
+   "evidence": [
+    "tx-usgs-1984",
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    853,
+    2463
+   ],
+   "note": "«Улица Текстильщиков, 6».",
+   "evidence": [
+    "tx-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "billboard",
+   "position": [
+    1300,
+    2542
+   ],
+   "note": "Large roadside billboard (2010).",
+   "evidence": [
+    "tx-ya10-p7"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "billboard",
+   "position": [
+    1058,
+    2484
+   ],
+   "note": "Billboard at Парковая corner.",
+   "evidence": [
+    "tx-ya25-p4"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "kiosk",
+   "position": [
+    1060,
+    2530
+   ],
+   "note": "Blue modular booth on Фабричная пл. (possibly the air-quality station tagged at 1012,2527).",
+   "evidence": [
+    "tx-ya25-p4"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "lamp",
+   "position": [
+    1100,
+    2516
+   ],
+   "note": "Concrete lamp posts with side-arm sodium lamps along N side (2010); 2025 steel poles.",
+   "evidence": [
+    "tx-ya10-p4"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "power-line",
+   "position": [
+    886,
+    2380
+   ],
+   "note": "110 kV line towers S of the street (OSM 485889766).",
+   "evidence": [
+    "tx-ya10-p2",
+    "tx-pv-1558095"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "tx-usgs-1984",
+   "url": "https://etomesto.com/map-moskva_troitsk-sputnik/",
+   "date": "1984-10-03",
+   "source": "USGS via etomesto",
+   "license": "USGS public domain (declassified); view only",
+   "viewed": true,
+   "shows": "B/W aerial; georef error about ±15–25 m (west part shifted ~+20 m x). Used for all 1985 presence/absence calls."
+  },
+  {
+   "id": "tx-pv-817994",
+   "url": "https://pastvu.com/p/817994",
+   "date": "1955–1970",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Детсад камвольной фабрики (stood on site of Текстильщиков 3к3): 2-storey rendered building, white window surrounds, pitched sheet roof with 2 dormers, 2 street entrances with small gable canopies. Sides: S (street) facade + E end."
+  },
+  {
+   "id": "tx-pv-1423804",
+   "url": "https://pastvu.com/p/1423804",
+   "date": "1950–1965",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Амбулатория фабрики: 1-storey log house, gable roof, plank picket fence (winter). Side: street facade."
+  },
+  {
+   "id": "tx-pv-649000",
+   "url": "https://pastvu.com/p/649000",
+   "date": "1993–1994",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "From Парковый пер. 2 window looking E: Парковая 1 (left), wasteland with shrubs/young trees, 1-storey houses on the site of Текстильщиков 4; Текст. 6 and 8 not yet built."
+  },
+  {
+   "id": "tx-pv-654412",
+   "url": "https://pastvu.com/p/654412",
+   "date": "1993–1994",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Panorama from Парковый пер. 2: same wasteland; TRINITI in far right."
+  },
+  {
+   "id": "tx-pv-1057032",
+   "url": "https://pastvu.com/p/1057032",
+   "date": "1993–1994",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Yard of Парковый пер.: long 5-storey panel block behind birches."
+  },
+  {
+   "id": "tx-pv-1497997",
+   "url": "https://pastvu.com/p/1497997",
+   "date": "1965–1968",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Текстильщиков 2А street (S) facade: 4 storeys, pitched roof w/ chimneys, stacked open balconies; low picket fence front garden; young trees; 1А beyond (5 storeys, pitched roof)."
+  },
+  {
+   "id": "tx-pv-2225462",
+   "url": "https://pastvu.com/p/2225462",
+   "date": "1967–1969",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "From Фабричная пл. looking E: 2А W end (4 st + attic), 1А (5 st), Фабричная пл. 5 under reconstruction (2 st, gable roof), tower crane."
+  },
+  {
+   "id": "tx-pv-987712",
+   "url": "https://pastvu.com/p/987712",
+   "date": "1960 (likely ~1964)",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "«Земляничный дом» = Текстильщиков 1А: 5 storeys, render, low pitched roof, open balconies, low picket fence. Side: E/SE."
+  },
+  {
+   "id": "tx-pv-780439",
+   "url": "https://pastvu.com/p/780439",
+   "date": "1950–1970",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "«Чудильник» (Фабричная пл. 4): 3-storey unrendered red brick, hipped metal roof."
+  },
+  {
+   "id": "tx-pv-817991",
+   "url": "https://pastvu.com/p/817991",
+   "date": "1960–1970",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Foundation of амбулатория on Парковая ул.; wooden barracks behind (pre-1985 context)."
+  },
+  {
+   "id": "tx-pv-1558095",
+   "url": "https://pastvu.com/p/1558095",
+   "date": "1999",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "From (1286,2570) looking SW across Текстильщиков: rows of red-brown garages in a meadow, 110 kV line, young trees by road (before Радужная district)."
+  },
+  {
+   "id": "tx-pv-660140",
+   "url": "https://pastvu.com/p/660140",
+   "date": "1975–1985",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Colour. Monument: dark bronze soldier w/ rifle and flowing cape on speckled pink-grey granite pedestal; concrete plaza with steps; birches/poplars; lamp post; bus behind."
+  },
+  {
+   "id": "tx-pv-784558",
+   "url": "https://pastvu.com/p/784558",
+   "date": "1975",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Monument, autumn 1975, looking SW: pedestal and figure; low houses behind."
+  },
+  {
+   "id": "tx-pv-660333",
+   "url": "https://pastvu.com/p/660333",
+   "date": "1975–1985",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Colour. Monument looking S; poles and open ground beyond the road."
+  },
+  {
+   "id": "tx-pv-1502055",
+   "url": "https://pastvu.com/p/1502055",
+   "date": "1976–1980",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Monument looking N; dense birch/poplar grove behind."
+  },
+  {
+   "id": "tx-pv-1500696",
+   "url": "https://pastvu.com/p/1500696",
+   "date": "1975",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Monument looking W toward 1А E facade (5 st, open balconies, light render)."
+  },
+  {
+   "id": "tx-pv-1458574",
+   "url": "https://pastvu.com/p/1458574",
+   "date": "1979–1981",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Crowd on Текстильщиков near monument, looking SW: 1А behind row of whitewashed trees; asphalt road."
+  },
+  {
+   "id": "tx-pv-1458571",
+   "url": "https://pastvu.com/p/1458571",
+   "date": "1979–1981",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "9 May crowd on road edge; whitewashed tree trunks; power poles."
+  },
+  {
+   "id": "tx-pv-787787",
+   "url": "https://pastvu.com/p/787787",
+   "date": "1977–1985",
+   "source": "PastVu",
+   "license": "per PastVu author; view only",
+   "viewed": true,
+   "shows": "Crowd at monument looking NW: 1А (5 st, pitched roof)."
+  },
+  {
+   "id": "tx-pv-663250",
+   "url": "https://pastvu.com/p/663250",
+   "date": "1980",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-1502074",
+   "url": "https://pastvu.com/p/1502074",
+   "date": "1976–1980",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-1458570",
+   "url": "https://pastvu.com/p/1458570",
+   "date": "1979–1981",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-1387878",
+   "url": "https://pastvu.com/p/1387878",
+   "date": "1975–1980",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-1458573",
+   "url": "https://pastvu.com/p/1458573",
+   "date": "1979–1981",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-1458572",
+   "url": "https://pastvu.com/p/1458572",
+   "date": "1979–1981",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-663252",
+   "url": "https://pastvu.com/p/663252",
+   "date": "1980",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-pv-663254",
+   "url": "https://pastvu.com/p/663254",
+   "date": "1980",
+   "source": "PastVu",
+   "license": "per PastVu author",
+   "viewed": false,
+   "shows": "9 May ceremonies at the war memorial on Текстильщиков (listed via API, not opened)."
+  },
+  {
+   "id": "tx-ya10-p1",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296274705_675999927_23_1273661165",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (813,2447) NNE: Текст. 6 S facade (grey-beige panels, 10 fl); street tree row; Текст. 4 red-brick tower far right. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p2",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296279275_675999024_23_1273661170",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (860,2448) S: wooden house «5» (1 st + attic, blue walls, reddish-brown roof, dormer), brown board fence, 110 kV tower. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p3",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296288647_675997171_23_1273661179",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (958,2480): S = 3к3 red brick with grey bar fence & gate; N = Текст. 4 white silicate brick + red loggia walls, ground-floor shops, green low fence, whitewashed tree row. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p4",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296298029_675995316_23_1273661187",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1064,2488): S = plain grey-blue concrete panel fence, red-brick unfinished shell of 3к2; N = Фабричная пл. square, mesh-fenced asphalt pitch, Фабр. пл. 5, 2А behind limes. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p5",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296302657_675994401_23_1273661191",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1108,2507) S: PO-2-type relief concrete fence; bare concrete monolithic frame of 3к1 (долгострой). Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p6",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296311701_675992613_23_1273661199",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1203,2520): S = PO-2-type fence + overgrown scrub, Радужная 4; N = 1А S end (cream render, red-brown plinth, fire ladder, orange balcony fronts), playground. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p7",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296321471_675990682_23_1273661207",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1307,2537): S = Радужная 1 (multicolour) and Радужная 2 (yellow), bare verge; N = pavilions at Городская 26, small white 2-st shop w/ red roof, monument park trees. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya10-p8",
+   "url": "https://yandex.ru/maps/?panorama[id]=1296326079_675989771_23_1273661211",
+   "date": "2010-05-12",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1352,2540) S: 1-я Вишнёвая muddy dirt road, green profiled fences of СНТ, grass lot E of Радужная 1. Proxy for 2005."
+  },
+  {
+   "id": "tx-ya25-p1",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (807,2449) NNE: Текст. 6 SW end, loggias, low rail; parking W of 6."
+  },
+  {
+   "id": "tx-ya25-p2",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (863,2448) S: dense trees, dark green profiled fence, roof of house behind."
+  },
+  {
+   "id": "tx-ya25-p3",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (948,2481): S = 3к3 orange-red brick, blue entrance, grey bar fence; N = Текст. 4 white brick, shops, flower beds."
+  },
+  {
+   "id": "tx-ya25-p4",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1052,2490): S = 3к2 «ЖК Фаворит» ventilated facade; N = square, blue booth, mesh pitch, Фабр. пл. 5 maroon roof, 2А."
+  },
+  {
+   "id": "tx-ya25-p5",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1125,2512) S: 3к1 ventilated facade, parking strip, 1Б red-brick house behind green profiled fence."
+  },
+  {
+   "id": "tx-ya25-p6",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1200,2525): S = new paved mini-park, benches, parking; N = 1А hidden by trees."
+  },
+  {
+   "id": "tx-ya25-p7",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1290,2552) SSW: Радужная 1 and 2, parking, temporary road-works fence."
+  },
+  {
+   "id": "tx-ya25-p8",
+   "url": "https://yandex.ru/maps/20674/troitsk/ (panorama, latest layer)",
+   "date": "2025",
+   "source": "Yandex panorama",
+   "license": "Yandex; view only, not redistributable",
+   "viewed": true,
+   "shows": "From (1357,2563) S: 1-я Вишнёвая asphalt, СНТ fences and dacha, parking of Радужная 1."
+  },
+  {
+   "id": "tx-osm-2025",
+   "url": "https://www.openstreetmap.org/",
+   "date": "2025-12",
+   "source": "OSM",
+   "license": "ODbL",
+   "viewed": true,
+   "shows": "Footprints, roads, paths, fences (scratchpad north.osm)."
+  },
+  {
+   "id": "tx-novostroy-e39",
+   "url": "https://www.novostroy.ru/buildings/favorit-e-39/",
+   "date": "2017–2024",
+   "source": "novostroy.ru (search snippets)",
+   "license": "text, cited",
+   "viewed": true,
+   "shows": "ЖК «Троицк Е-39»/«Фаворит» (construction address ул. Текстильщиков, 2): sales from 2003, developer ПСФ «НОРД» bankrupt in 2005, frozen until handover to the dolshchik-protection fund in 2021, then completed."
+  },
+  {
+   "id": "tx-novostroym-3k1",
+   "url": "https://www.novostroy-m.ru/baza/jiloy_dom_tekstilschikov_ul",
+   "date": "2023",
+   "source": "novostroy-m.ru",
+   "license": "text, cited",
+   "viewed": true,
+   "shows": "Текстильщиков 3 к1: 17 floors, monolith, commissioned 2023 (Фонд реновации)."
+  }
+ ],
+ "photoCounts": {
+  "1985": 16,
+  "2005": 12,
+  "2025": 11,
+  "note": "1985: 16 dated 1975–1985 PastVu photos found (8 opened), all around the war memorial / E end; plus 7 pre-1975 photos used as proxies for buildings that stood in 1985 (detsad, амбулатория, 2А, 1А, Фабр. пл. 5, Чудильник) and the 1984 USGS aerial. 2005: 4 PastVu photos 1993–1999 + 8 Yandex 2010-05-12 panorama points (12 views incl. two directions at P3/P4/P6/P7), all 2010 = labelled proxy. 2025: 11 Yandex 2025 views at 8 points. No photos found for Текст. 8, Парковый 3, Пятёрочка, Вишнёвая houses individually, or the 1985 W half of the street."
+ }
+}

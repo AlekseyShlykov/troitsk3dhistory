@@ -1,0 +1,7857 @@
+{
+ "area": "desna-road",
+ "corridor": "Б.Октябрьская / 46К-1023/1022 from the Фабричная roundabout (686,2422) NW to z≈3740 (Ботаково), ~90 m each side, plus the strip between the road and the Desna at z 3560-3740",
+ "precision": "positions ±5-15 m unless stated; aerial registration ±5-10 m",
+ "buildings": [
+  {
+   "id": "osm-way-40001880",
+   "address": "микрорайон В, 49",
+   "footprint": [
+    [
+     547.8,
+     2400.9
+    ],
+    [
+     566.0,
+     2400.6
+    ],
+    [
+     566.7,
+     2435.7
+    ],
+    [
+     548.4,
+     2436.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "site = village plots with gardens"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-osm-2025",
+      "dr-ya12-p1",
+      "dr-ya12-p1b"
+     ],
+     "look": {
+      "wall": "#e8e6df",
+      "wallMaterial": "panel",
+      "base": "#a8452c",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "loggias, partly glazed, some coloured glazing",
+      "entrances": "yard side (SW), not seen",
+      "shopfront": "1-storey red-brick annex on road side: pharmacies, shops"
+     },
+     "sides": "NE (road), SE (yard driveway); 2012 proxy"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1"
+     ],
+     "look": {
+      "wall": "#e8e6df",
+      "wallMaterial": "panel",
+      "base": "#a8452c",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "loggias, partly glazed, some coloured glazing",
+      "entrances": "yard side (SW), not seen",
+      "shopfront": "annex: Экоатмон, Столички, Ozon, Детский рай, lawyers"
+     },
+     "sides": "NE behind shrubs"
+    }
+   },
+   "completed": 1992,
+   "note": "start_date 1992 (OSM tag; consistent with 2000 PastVu 1332218 title)."
+  },
+  {
+   "id": "osm-way-515838960",
+   "address": "микрорайон В, В49А «Продукты»",
+   "footprint": [
+    [
+     591.0,
+     2440.8
+    ],
+    [
+     589.0,
+     2432.9
+    ],
+    [
+     602.3,
+     2429.5
+    ],
+    [
+     604.4,
+     2437.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "village houses stood on the south side here (530-600, 2420-2450)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p1b"
+     ],
+     "look": {
+      "wall": "#a8452c",
+      "wallMaterial": "brick",
+      "floors": 1,
+      "roof": "hipped",
+      "roofColor": "#6b3f2a",
+      "shopfront": "pharmacy/products signs; small stall with blue awning next to it"
+     },
+     "sides": "NE/E (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "wall": "#a8452c",
+      "wallMaterial": "brick",
+      "floors": 1,
+      "roof": "hipped",
+      "roofColor": "#6b3f2a",
+      "shopfront": "«Продукты» (OSM)"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Present on the 2012 proxy; construction year unknown. 2025 look assumed unchanged (not checked closely)."
+  },
+  {
+   "id": "osm-way-288108295",
+   "address": "(no address; B-50 yard)",
+   "footprint": [
+    [
+     407.7,
+     2452.6
+    ],
+    [
+     407.6,
+     2463.4
+    ],
+    [
+     414.2,
+     2463.4
+    ],
+    [
+     414.3,
+     2452.6
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "lane area in 1984; no structure identifiable"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen; 71 m2 box, probably a transformer substation (inferred from size)"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen; probably transformer substation"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Not photographed."
+  },
+  {
+   "id": "osm-way-515838961",
+   "address": "Б.Октябрьская, с9П (florist)",
+   "footprint": [
+    [
+     641.6,
+     2459.8
+    ],
+    [
+     639.6,
+     2454.7
+    ],
+    [
+     646.8,
+     2451.8
+    ],
+    [
+     648.8,
+     2456.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen on 2012 proxy views"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "other": "small florist pavilion by the Фабричная bus stop (OSM); look not recorded"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Small pavilion; not photographed in detail."
+  },
+  {
+   "id": "osm-way-47463142",
+   "address": "микрорайон В, 50",
+   "footprint": [
+    [
+     404.8,
+     2520.5
+    ],
+    [
+     404.8,
+     2486.2
+    ],
+    [
+     385.5,
+     2486.2
+    ],
+    [
+     385.5,
+     2520.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "site = village gardens; dirt lane SSW passed east of it"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-osm-2025",
+      "dr-pv-1593922",
+      "dr-pv-1593923",
+      "dr-pv-1593925",
+      "dr-ya12-p3b"
+     ],
+     "look": {
+      "wall": "#dcdcd6",
+      "wallMaterial": "panel",
+      "base": "#c8693e",
+      "floors": 16,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "glazed loggias with red-brown (#8a3b2a) spandrel panels",
+      "entrances": "yard side",
+      "shopfront": "1-2 storey orange-brick base with shops and canopy (Яндекс Маркет, computer shop, Boxberry)"
+     },
+     "sides": "NE and N (1997 shell), NE (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p3b",
+      "dr-ya25-p4"
+     ],
+     "look": {
+      "wall": "#dcdcd6",
+      "wallMaterial": "panel",
+      "base": "#c8693e",
+      "floors": 16,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "glazed loggias with red-brown (#8a3b2a) spandrel panels",
+      "entrances": "yard side",
+      "shopfront": "1-2 storey orange-brick base with shops and canopy (Яндекс Маркет, computer shop, Boxberry)"
+     },
+     "sides": "NE, NW end wall (blue-grey)"
+    }
+   },
+   "completed": 2002,
+   "note": "Frame stood unfinished 1997-98 (PastVu); start_date 2002 (OSM). For 2005 use the complete building."
+  },
+  {
+   "id": "osm-way-1590346988",
+   "address": "Б.Октябрьская, 5 (frontage pavilion)",
+   "footprint": [
+    [
+     546.7,
+     2515.1
+    ],
+    [
+     552.8,
+     2513.1
+    ],
+    [
+     549.8,
+     2503.9
+    ],
+    [
+     543.7,
+     2505.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "plot existed; pavilion not identifiable"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p2b"
+     ],
+     "look": {
+      "wall": "#f0eee8",
+      "wallMaterial": "render",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a3b26",
+      "shopfront": "«Павильон Продукты» sign",
+      "other": "tall board A-frame roof"
+     },
+     "sides": "SW (road) facade, 2012 proxy"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p2b"
+     ],
+     "look": {
+      "wall": "#8e9296",
+      "wallMaterial": "metal cladding",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#3b3b3b"
+     },
+     "sides": "SW (road) facade"
+    }
+   },
+   "completed": null,
+   "note": "Re-clad between 2012 and 2025."
+  },
+  {
+   "id": "osm-way-47514307",
+   "address": "Парковый переулок, 4",
+   "footprint": [
+    [
+     724.9,
+     2488.5
+    ],
+    [
+     712.7,
+     2493.2
+    ],
+    [
+     662.1,
+     2512.8
+    ],
+    [
+     668.7,
+     2529.6
+    ],
+    [
+     682.0,
+     2524.5
+    ],
+    [
+     704.0,
+     2516.0
+    ],
+    [
+     715.4,
+     2511.5
+    ],
+    [
+     720.3,
+     2524.2
+    ],
+    [
+     723.5,
+     2532.3
+    ],
+    [
+     739.5,
+     2526.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-pv-620526",
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "a 2-storey 1920s house stood on this site (PastVu 620525 caption); not modelled here"
+     }
+    },
+    "2005": {
+     "stage": "construction",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "PastVu 620525 caption: built 2003-2007 on the site of the demolished 2-storey house"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "floors": 17,
+      "other": "not photographed by this agent; probably covered by the Фабричная/Парковый area agent"
+     }
+    }
+   },
+   "completed": 2007,
+   "note": "Edge of the corridor (Фабричная площадь)."
+  },
+  {
+   "id": "osm-way-47463144",
+   "address": "микрорайон В, 51",
+   "footprint": [
+    [
+     354.7,
+     2520.1
+    ],
+    [
+     338.4,
+     2520.1
+    ],
+    [
+     338.4,
+     2556.1
+    ],
+    [
+     354.7,
+     2556.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "village houses near (358,2590),(380,2565)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025",
+      "dr-ya12-p3b"
+     ],
+     "look": {
+      "wall": "#b5532f",
+      "wallMaterial": "brick",
+      "base": "#b5532f",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "loggias in vertical bands",
+      "entrances": "yard side",
+      "shopfront": "none seen",
+      "other": "white horizontal stripes on orange-red brick"
+     },
+     "sides": "E side at distance (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p4",
+      "dr-ya25-p3b"
+     ],
+     "look": {
+      "wall": "#b5532f",
+      "wallMaterial": "brick",
+      "base": "#b5532f",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "loggias in vertical bands",
+      "entrances": "yard side",
+      "shopfront": "none seen",
+      "other": "white horizontal stripes on orange-red brick"
+     },
+     "sides": "NE and E at 60-110 m"
+    }
+   },
+   "completed": 2002,
+   "note": "Identification of the striped brick tower as 51 (not 52) rests on the P4 view; one 2012 note called it white panel, so colour status for 2005 is inferred."
+  },
+  {
+   "id": "osm-way-194002204",
+   "address": "Большая Октябрьская, 4 (kindergarten «Успех»)",
+   "footprint": [
+    [
+     496.7,
+     2563.0
+    ],
+    [
+     502.2,
+     2576.4
+    ],
+    [
+     513.9,
+     2571.6
+    ],
+    [
+     514.9,
+     2573.9
+    ],
+    [
+     531.3,
+     2567.1
+    ],
+    [
+     530.3,
+     2564.5
+    ],
+    [
+     541.5,
+     2559.9
+    ],
+    [
+     536.1,
+     2546.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-pv-1276372"
+     ],
+     "look": {
+      "other": "the 1960 ясли (new-dr-yasli-1960) stood here instead"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p3c",
+      "dr-ya12-p2a"
+     ],
+     "look": {
+      "wall": "#dcdcd8",
+      "wallMaterial": "panel",
+      "floors": 3,
+      "roof": "flat",
+      "roofColor": "#5a5d60",
+      "other": "modular block with window bands; yellow-brick 1-storey annex in front; replacement date unknown"
+     },
+     "sides": "SW/W at 90 m (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p3a",
+      "dr-ya25-p2a"
+     ],
+     "look": {
+      "wall": "#e3c45a",
+      "wallMaterial": "render",
+      "base": "#9a9a94",
+      "floors": 2,
+      "roof": "flat",
+      "roofColor": "#5a5d60",
+      "entrances": "from the car park side (SW)",
+      "other": "green/red decorative trim at roof line; beige 1-storey annex with grey roller doors in front"
+     },
+     "sides": "SW (car park) and S (road)"
+    }
+   },
+   "completed": null,
+   "note": "Modular kindergarten that replaced the 1960 ясли after the 1990s (PastVu 1276372 caption). 2012 view shows a light-grey 3-storey block; 2025 notes record a yellow 2-storey building - either repainted or a different wing was seen; floors 2-3 uncertain."
+  },
+  {
+   "id": "osm-way-429089483",
+   "address": "микрорайон В, 56 (Дикси)",
+   "footprint": [
+    [
+     359.7,
+     2592.4
+    ],
+    [
+     371.1,
+     2575.1
+    ],
+    [
+     383.8,
+     2583.5
+    ],
+    [
+     372.4,
+     2600.8
+    ],
+    [
+     366.3,
+     2596.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "village plots"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p4"
+     ],
+     "look": {
+      "wall": "#b5532f",
+      "wallMaterial": "brick",
+      "base": "#8e8e88",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#5a3624",
+      "entrances": "NE/E toward the road, stairs from the terrace",
+      "shopfront": "«Бизнес-ланч» sign (2012)",
+      "other": "dormers and chimney; raised terrace with grey retaining wall and black steel railing"
+     },
+     "sides": "NE (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p4"
+     ],
+     "look": {
+      "wall": "#b5532f",
+      "wallMaterial": "brick",
+      "base": "#8e8e88",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#5a3624",
+      "entrances": "NE/E toward the road, stairs from the terrace",
+      "shopfront": "«Дикси» supermarket",
+      "other": "dormers and chimney; raised terrace with grey retaining wall and black steel railing"
+     },
+     "sides": "NE and E"
+    }
+   },
+   "completed": null,
+   "note": "Present by 2012; construction year unknown, so the 2005 stage is unknown. Recommendation: show it in 2005 only as a labelled 2012 proxy."
+  },
+  {
+   "id": "osm-way-47514302",
+   "address": "Нагорная улица, 9",
+   "footprint": [
+    [
+     466.2,
+     2561.7
+    ],
+    [
+     450.4,
+     2569.0
+    ],
+    [
+     482.8,
+     2639.6
+    ],
+    [
+     498.6,
+     2632.4
+    ],
+    [
+     492.9,
+     2619.9
+    ],
+    [
+     481.9,
+     2596.1
+    ],
+    [
+     471.5,
+     2573.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "two long 2-storey factory houses and village houses stood around here"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-osm-2025",
+      "dr-ya12-p3c"
+     ],
+     "look": {
+      "wall": "#e6d9b8",
+      "wallMaterial": "panel",
+      "base": "#c8b48a",
+      "floors": 16,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "loggias",
+      "shopfront": "beauty salon «Магия красоты» sign at ground floor (2012)"
+     },
+     "sides": "SW facade and end (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p3a",
+      "dr-ya25-p2a"
+     ],
+     "look": {
+      "wall": "#e6d9b8",
+      "wallMaterial": "panel",
+      "base": "#c8b48a",
+      "floors": 16,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "balconies": "loggias",
+      "shopfront": "not recorded"
+     },
+     "sides": "SW"
+    }
+   },
+   "completed": 2002,
+   "note": ""
+  },
+  {
+   "id": "osm-way-672827323",
+   "address": "микрорайон В, 55",
+   "footprint": [
+    [
+     287.5,
+     2569.6
+    ],
+    [
+     364.3,
+     2620.7
+    ],
+    [
+     344.7,
+     2651.5
+    ],
+    [
+     300.0,
+     2622.8
+    ],
+    [
+     277.7,
+     2583.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "village plots / gardens"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p4"
+     ],
+     "look": {
+      "wall": "#e2cf9a",
+      "wallMaterial": "brick",
+      "base": "#a8452c",
+      "floors": 3,
+      "roof": "gable",
+      "roofColor": "#6b3f2a",
+      "entrances": "NE toward road, ramp",
+      "shopfront": "«Офисно-деловой центр / Автопарковка / Ресторан», «Автотехцентр», car wash; yellow/blue tyre-service tent in front",
+      "other": "red-brick bands; gabled pediments on the roof line; grey retaining wall/ramp"
+     },
+     "sides": "NE (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p4"
+     ],
+     "look": {
+      "wall": "#e2cf9a",
+      "wallMaterial": "brick",
+      "base": "#a8452c",
+      "floors": 3,
+      "roof": "gable",
+      "roofColor": "#6b3f2a",
+      "entrances": "NE toward road, ramp",
+      "shopfront": "offices, auto centre, nail studio, car park",
+      "other": "red-brick bands; gabled pediments on the roof line; grey retaining wall/ramp"
+     },
+     "sides": "NE"
+    }
+   },
+   "completed": null,
+   "note": "Present by 2012; year unknown -> 2005 unknown."
+  },
+  {
+   "id": "osm-way-493722286",
+   "address": "(car wash / service, no address)",
+   "footprint": [
+    [
+     306.9,
+     2638.5
+    ],
+    [
+     293.3,
+     2660.7
+    ],
+    [
+     322.9,
+     2680.5
+    ],
+    [
+     331.9,
+     2667.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "meadow / stream valley"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p4"
+     ],
+     "look": {
+      "other": "a car wash belonging to the 55 complex is signed in 2012"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "car wash node at (320,2657); not seen closely"
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-49416760",
+   "address": "Нагорная улица, 10",
+   "footprint": [
+    [
+     428.8,
+     2634.0
+    ],
+    [
+     423.1,
+     2631.7
+    ],
+    [
+     417.0,
+     2633.3
+    ],
+    [
+     412.7,
+     2637.4
+    ],
+    [
+     411.7,
+     2641.4
+    ],
+    [
+     412.1,
+     2645.7
+    ],
+    [
+     415.2,
+     2651.9
+    ],
+    [
+     418.1,
+     2657.8
+    ],
+    [
+     421.4,
+     2661.5
+    ],
+    [
+     423.2,
+     2661.3
+    ],
+    [
+     424.7,
+     2663.9
+    ],
+    [
+     426.7,
+     2662.7
+    ],
+    [
+     429.4,
+     2667.8
+    ],
+    [
+     433.2,
+     2666.6
+    ],
+    [
+     439.9,
+     2681.2
+    ],
+    [
+     441.3,
+     2684.5
+    ],
+    [
+     440.6,
+     2685.5
+    ],
+    [
+     446.0,
+     2692.4
+    ],
+    [
+     449.9,
+     2695.4
+    ],
+    [
+     453.5,
+     2697.1
+    ],
+    [
+     457.4,
+     2696.6
+    ],
+    [
+     460.8,
+     2694.9
+    ],
+    [
+     463.4,
+     2692.8
+    ],
+    [
+     465.1,
+     2689.9
+    ],
+    [
+     465.4,
+     2685.9
+    ],
+    [
+     464.2,
+     2682.5
+    ],
+    [
+     461.3,
+     2679.7
+    ],
+    [
+     458.1,
+     2678.3
+    ],
+    [
+     452.1,
+     2667.5
+    ],
+    [
+     450.9,
+     2667.8
+    ],
+    [
+     448.8,
+     2662.8
+    ],
+    [
+     446.0,
+     2664.1
+    ],
+    [
+     443.9,
+     2660.6
+    ],
+    [
+     433.4,
+     2639.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "old Нагорная houses/gardens"
+     }
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "completed 2009; whether the site was already a construction site in 2005 is unknown"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p4b",
+      "dr-ya25-p3a"
+     ],
+     "look": {
+      "wall": "#e3c46e",
+      "wallMaterial": "brick",
+      "base": "#a8452c",
+      "floors": 18,
+      "roof": "flat",
+      "roofColor": "#6f7274",
+      "shopfront": "pharmacy",
+      "other": "curved plan"
+     },
+     "sides": "S and W"
+    }
+   },
+   "completed": 2009,
+   "note": ""
+  },
+  {
+   "id": "osm-way-493722285",
+   "address": "fuel station «Видное» shop/kiosk",
+   "footprint": [
+    [
+     267.1,
+     2710.0
+    ],
+    [
+     273.2,
+     2712.4
+    ],
+    [
+     275.0,
+     2707.6
+    ],
+    [
+     277.2,
+     2701.8
+    ],
+    [
+     279.8,
+     2694.9
+    ],
+    [
+     273.7,
+     2692.6
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "scrub and trees; possibly something small near (270,2730)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p5"
+     ],
+     "look": {
+      "other": "fuel station operating in 2012 proxy"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya25-p5"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Not seen closely."
+  },
+  {
+   "id": "osm-way-493722284",
+   "address": "fuel station canopy (roof)",
+   "footprint": [
+    [
+     275.0,
+     2707.6
+    ],
+    [
+     283.3,
+     2710.7
+    ],
+    [
+     290.8,
+     2713.6
+    ],
+    [
+     299.3,
+     2716.8
+    ],
+    [
+     308.0,
+     2720.0
+    ],
+    [
+     310.1,
+     2714.3
+    ],
+    [
+     301.5,
+     2711.0
+    ],
+    [
+     293.0,
+     2707.8
+    ],
+    [
+     285.5,
+     2704.9
+    ],
+    [
+     277.2,
+     2701.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p5"
+     ],
+     "look": {
+      "other": "canopy, 2012 proxy"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p5",
+      "dr-ya25-p4b"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "flat",
+      "other": "fuel canopy"
+     },
+     "sides": "from road (E)"
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-493722282",
+   "address": "микрорайон В, 63 / 63с1",
+   "footprint": [
+    [
+     273.7,
+     2726.7
+    ],
+    [
+     294.2,
+     2752.7
+    ],
+    [
+     294.8,
+     2753.3
+    ],
+    [
+     295.6,
+     2753.8
+    ],
+    [
+     296.4,
+     2754.2
+    ],
+    [
+     297.3,
+     2754.4
+    ],
+    [
+     298.2,
+     2754.4
+    ],
+    [
+     299.1,
+     2754.2
+    ],
+    [
+     299.9,
+     2753.9
+    ],
+    [
+     300.7,
+     2753.4
+    ],
+    [
+     301.3,
+     2752.8
+    ],
+    [
+     301.8,
+     2752.1
+    ],
+    [
+     302.2,
+     2751.2
+    ],
+    [
+     302.4,
+     2750.4
+    ],
+    [
+     302.4,
+     2749.5
+    ],
+    [
+     302.3,
+     2748.6
+    ],
+    [
+     301.9,
+     2747.7
+    ],
+    [
+     301.4,
+     2747.0
+    ],
+    [
+     299.0,
+     2743.9
+    ],
+    [
+     299.7,
+     2743.3
+    ],
+    [
+     281.7,
+     2720.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "scrub and trees"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p5"
+     ],
+     "look": {
+      "wall": "#3f7fae",
+      "wallMaterial": "glass",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#6f7274",
+      "other": "cylindrical blue-glass rotunda ~10 m tall with conical metal roof + 1-storey grey-clad box"
+     },
+     "sides": "E (road side), 2012 proxy"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p5"
+     ],
+     "look": {
+      "wall": "#3f7fae",
+      "wallMaterial": "glass",
+      "floors": 2,
+      "roof": "hipped",
+      "roofColor": "#6f7274",
+      "other": "cylindrical blue-glass rotunda ~10 m tall with conical metal roof + 1-storey grey-clad box"
+     },
+     "sides": "E (road side)"
+    }
+   },
+   "completed": null,
+   "note": "Present by 2012; year unknown."
+  },
+  {
+   "id": "osm-way-1459471800",
+   "address": "(E of road, no address)",
+   "footprint": [
+    [
+     349.3,
+     2790.7
+    ],
+    [
+     364.3,
+     2796.1
+    ],
+    [
+     369.3,
+     2782.2
+    ],
+    [
+     363.0,
+     2779.9
+    ],
+    [
+     361.9,
+     2783.0
+    ],
+    [
+     360.0,
+     2782.3
+    ],
+    [
+     361.3,
+     2778.7
+    ],
+    [
+     354.5,
+     2776.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "meadow/scrub"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1537161416",
+   "address": "Заречная улица, 64 с2",
+   "footprint": [
+    [
+     365.2,
+     2837.3
+    ],
+    [
+     378.2,
+     2846.5
+    ],
+    [
+     387.0,
+     2833.9
+    ],
+    [
+     374.0,
+     2824.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "meadow/scrub"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p6"
+     ],
+     "look": {
+      "other": "a new red-brick cottage with brown roof was seen in the Заречная 62 area on 2012 proxy"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya25-p6"
+     ],
+     "look": {
+      "other": "behind ribbed concrete fence; not visible in detail"
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1483918766",
+   "address": "(E of road, no address)",
+   "footprint": [
+    [
+     315.8,
+     2926.5
+    ],
+    [
+     327.5,
+     2933.7
+    ],
+    [
+     333.1,
+     2924.8
+    ],
+    [
+     321.4,
+     2917.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "sandy outcrop/meadow"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1496995371",
+   "address": "Заречная улица, 60",
+   "footprint": [
+    [
+     280.0,
+     3018.2
+    ],
+    [
+     288.7,
+     3023.7
+    ],
+    [
+     292.8,
+     3017.3
+    ],
+    [
+     284.1,
+     3011.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "dacha/camp area; aerial too coarse here"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p7"
+     ],
+     "look": {
+      "wall": "#f2f2ee",
+      "wallMaterial": "siding",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#6f7274",
+      "other": "identification with the 1-storey white-sided building at 59Б/60 is approximate"
+     },
+     "sides": "SW corner (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya25-p7"
+     ],
+     "look": {
+      "other": "behind black steel fence on cream base wall"
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1253181608",
+   "address": "(Заречная, no number)",
+   "footprint": [
+    [
+     247.3,
+     3063.3
+    ],
+    [
+     249.4,
+     3062.5
+    ],
+    [
+     250.3,
+     3064.5
+    ],
+    [
+     255.1,
+     3062.6
+    ],
+    [
+     250.0,
+     3049.6
+    ],
+    [
+     245.9,
+     3051.2
+    ],
+    [
+     246.6,
+     3052.9
+    ],
+    [
+     243.7,
+     3054.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-697172637",
+   "address": "27",
+   "footprint": [
+    [
+     199.2,
+     3124.6
+    ],
+    [
+     210.8,
+     3137.9
+    ],
+    [
+     224.8,
+     3125.8
+    ],
+    [
+     213.2,
+     3112.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "1984 aerial shows a square courtyard structure at (196,3117), ~15 m from this footprint (see new-dr-1984-court); may be a predecessor"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-697067320",
+   "address": "Заречная улица, 31",
+   "footprint": [
+    [
+     154.7,
+     3154.7
+    ],
+    [
+     169.5,
+     3171.2
+    ],
+    [
+     178.1,
+     3163.5
+    ],
+    [
+     163.4,
+     3147.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-697067319",
+   "address": "(no address)",
+   "footprint": [
+    [
+     111.4,
+     3199.7
+    ],
+    [
+     118.7,
+     3208.0
+    ],
+    [
+     131.6,
+     3196.8
+    ],
+    [
+     124.3,
+     3188.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-697067321",
+   "address": "38",
+   "footprint": [
+    [
+     183.2,
+     3191.9
+    ],
+    [
+     185.6,
+     3195.2
+    ],
+    [
+     182.2,
+     3197.5
+    ],
+    [
+     187.7,
+     3205.4
+    ],
+    [
+     184.3,
+     3207.9
+    ],
+    [
+     187.4,
+     3212.4
+    ],
+    [
+     195.8,
+     3206.5
+    ],
+    [
+     201.5,
+     3214.6
+    ],
+    [
+     214.7,
+     3205.3
+    ],
+    [
+     216.1,
+     3207.2
+    ],
+    [
+     222.1,
+     3203.0
+    ],
+    [
+     213.5,
+     3190.8
+    ],
+    [
+     202.8,
+     3198.4
+    ],
+    [
+     193.2,
+     3184.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-697067318",
+   "address": "Заречная улица, 115",
+   "footprint": [
+    [
+     131.7,
+     3216.5
+    ],
+    [
+     139.5,
+     3226.0
+    ],
+    [
+     144.2,
+     3222.1
+    ],
+    [
+     154.7,
+     3234.9
+    ],
+    [
+     164.9,
+     3226.6
+    ],
+    [
+     156.5,
+     3216.3
+    ],
+    [
+     162.9,
+     3211.2
+    ],
+    [
+     156.2,
+     3203.1
+    ],
+    [
+     150.2,
+     3208.0
+    ],
+    [
+     147.0,
+     3204.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-1577278137",
+   "address": "(no address)",
+   "footprint": [
+    [
+     84.9,
+     3234.5
+    ],
+    [
+     95.2,
+     3226.3
+    ],
+    [
+     84.4,
+     3212.9
+    ],
+    [
+     74.1,
+     3221.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-1265769447",
+   "address": "(no address)",
+   "footprint": [
+    [
+     101.7,
+     3257.1
+    ],
+    [
+     106.8,
+     3263.1
+    ],
+    [
+     114.9,
+     3256.1
+    ],
+    [
+     109.7,
+     3250.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "inside the fenced п/л «Высота»/dacha territory; 1984 aerial shows small dacha houses and camp buildings here but they do not match this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind fences and trees; not visible from the road (2012 proxy)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "hidden behind the КИЗ boundary fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "КИЗ «Весна-1»/«Высота» cottage; not photographed."
+  },
+  {
+   "id": "osm-way-617696304",
+   "address": "Ботаково, 83А (ИППО riding arena)",
+   "footprint": [
+    [
+     -28.6,
+     3336.3
+    ],
+    [
+     -5.6,
+     3318.8
+    ],
+    [
+     10.4,
+     3340.0
+    ],
+    [
+     20.2,
+     3332.5
+    ],
+    [
+     33.3,
+     3349.9
+    ],
+    [
+     38.0,
+     3346.3
+    ],
+    [
+     50.5,
+     3362.9
+    ],
+    [
+     13.0,
+     3391.3
+    ],
+    [
+     -2.5,
+     3370.9
+    ],
+    [
+     -11.5,
+     3377.7
+    ],
+    [
+     -23.5,
+     3361.8
+    ],
+    [
+     -14.5,
+     3355.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "orchard rows and a light sports field here"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p9"
+     ],
+     "look": {
+      "wall": "#9a9a94",
+      "wallMaterial": "metal/concrete",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#b0603a",
+      "other": "riding arena ИППО; saw-tooth skylights; flagpoles (2012)"
+     },
+     "sides": "SW (road) facade and roof, 2012 proxy"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p9"
+     ],
+     "look": {
+      "wall": "#9a9a94",
+      "wallMaterial": "metal/concrete",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a4a2a",
+      "other": "riding arena ИППО; saw-tooth skylights; flagpoles (2012)"
+     },
+     "sides": "SW (road) facade and roof"
+    }
+   },
+   "completed": null,
+   "note": "Year unknown; present 2012."
+  },
+  {
+   "id": "osm-way-697067308",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -67.4,
+     3375.0
+    ],
+    [
+     -61.2,
+     3382.6
+    ],
+    [
+     -51.2,
+     3374.4
+    ],
+    [
+     -57.5,
+     3366.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "a small dacha house stands on/next to this spot (±10 m) in 1984 - probably the plot, possibly the same house"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Dacha/cottage plot NE of the road; house 83 (2-storey, brown gable) seen from P9 may be 697067308."
+  },
+  {
+   "id": "osm-way-697067302",
+   "address": "Заречная улица, 81",
+   "footprint": [
+    [
+     -51.7,
+     3395.5
+    ],
+    [
+     -45.3,
+     3404.1
+    ],
+    [
+     -34.0,
+     3395.7
+    ],
+    [
+     -40.4,
+     3387.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "a small dacha house stands on/next to this spot (±10 m) in 1984 - probably the plot, possibly the same house"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067309",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -97.9,
+     3410.6
+    ],
+    [
+     -92.4,
+     3402.1
+    ],
+    [
+     -84.7,
+     3407.0
+    ],
+    [
+     -90.1,
+     3415.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067303",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -40.6,
+     3409.6
+    ],
+    [
+     -35.3,
+     3416.9
+    ],
+    [
+     -26.0,
+     3410.2
+    ],
+    [
+     -31.3,
+     3402.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "a small dacha house stands on/next to this spot (±10 m) in 1984 - probably the plot, possibly the same house"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067312",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -85.5,
+     3419.4
+    ],
+    [
+     -80.1,
+     3413.0
+    ],
+    [
+     -74.6,
+     3417.7
+    ],
+    [
+     -80.0,
+     3424.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067313",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -123.6,
+     3428.4
+    ],
+    [
+     -118.1,
+     3423.6
+    ],
+    [
+     -111.9,
+     3430.8
+    ],
+    [
+     -117.4,
+     3435.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067310",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -69.1,
+     3434.7
+    ],
+    [
+     -62.2,
+     3426.6
+    ],
+    [
+     -54.2,
+     3433.5
+    ],
+    [
+     -61.1,
+     3441.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067314",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -133.5,
+     3437.8
+    ],
+    [
+     -129.2,
+     3433.8
+    ],
+    [
+     -123.1,
+     3440.2
+    ],
+    [
+     -127.3,
+     3444.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067311",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -55.4,
+     3444.6
+    ],
+    [
+     -50.0,
+     3437.3
+    ],
+    [
+     -44.1,
+     3441.7
+    ],
+    [
+     -49.5,
+     3449.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067315",
+   "address": "(КИЗ, no address)",
+   "footprint": [
+    [
+     -134.6,
+     3474.3
+    ],
+    [
+     -132.5,
+     3466.1
+    ],
+    [
+     -120.1,
+     3469.3
+    ],
+    [
+     -122.3,
+     3477.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-697067307",
+   "address": "Заречная улица, 67/2",
+   "footprint": [
+    [
+     -97.9,
+     3484.3
+    ],
+    [
+     -95.1,
+     3473.0
+    ],
+    [
+     -78.9,
+     3477.0
+    ],
+    [
+     -81.7,
+     3488.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plot with small houses in 1984; not matched to this footprint"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "behind ПО-2 fence and trees"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1251535884",
+   "address": "Заречная улица, 10",
+   "footprint": [
+    [
+     -152.1,
+     3513.1
+    ],
+    [
+     -134.6,
+     3519.0
+    ],
+    [
+     -138.5,
+     3530.5
+    ],
+    [
+     -156.0,
+     3524.6
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plots NE of the bend"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1501523811",
+   "address": "(no address)",
+   "footprint": [
+    [
+     -168.9,
+     3530.6
+    ],
+    [
+     -165.9,
+     3512.0
+    ],
+    [
+     -154.9,
+     3513.8
+    ],
+    [
+     -157.9,
+     3532.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plots"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1474586628",
+   "address": "(no address)",
+   "footprint": [
+    [
+     -168.0,
+     3547.0
+    ],
+    [
+     -154.2,
+     3548.6
+    ],
+    [
+     -153.2,
+     3540.1
+    ],
+    [
+     -167.0,
+     3538.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plots"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1449391681",
+   "address": "Заречная улица, 2-2",
+   "footprint": [
+    [
+     -224.7,
+     3555.5
+    ],
+    [
+     -221.4,
+     3546.1
+    ],
+    [
+     -207.4,
+     3551.1
+    ],
+    [
+     -210.7,
+     3560.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "fenced dacha plots"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya25-p11"
+     ],
+     "look": {
+      "other": "brick house seen at distance; match to footprint approximate",
+      "wallMaterial": "brick"
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-1266080546",
+   "address": "Заречная 1 (match inferred)",
+   "footprint": [
+    [
+     -269.1,
+     3586.5
+    ],
+    [
+     -259.0,
+     3578.9
+    ],
+    [
+     -265.4,
+     3570.5
+    ],
+    [
+     -263.4,
+     3568.9
+    ],
+    [
+     -264.8,
+     3567.0
+    ],
+    [
+     -276.9,
+     3576.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "a small house stood near (-260,3558) in 1984"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p11"
+     ],
+     "look": {
+      "wall": "#a8452c",
+      "wallMaterial": "brick",
+      "floors": 3,
+      "roof": "gable",
+      "roofColor": "#6f7274",
+      "other": "steep metal gable roof"
+     },
+     "sides": "S/W (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p11"
+     ],
+     "look": {
+      "wall": "#a8452c",
+      "wallMaterial": "brick",
+      "floors": 3,
+      "roof": "gable",
+      "roofColor": "#6f7274",
+      "other": "steep metal gable roof"
+     },
+     "sides": "S/W"
+    }
+   },
+   "completed": null,
+   "note": "Footprint-to-address match (Заречная 1) inferred from position next to P11."
+  },
+  {
+   "id": "osm-way-1464577217",
+   "address": "Ботаково (no number)",
+   "footprint": [
+    [
+     -355.9,
+     3662.5
+    ],
+    [
+     -364.1,
+     3651.9
+    ],
+    [
+     -360.9,
+     3649.5
+    ],
+    [
+     -362.2,
+     3647.8
+    ],
+    [
+     -359.1,
+     3645.5
+    ],
+    [
+     -357.7,
+     3647.3
+    ],
+    [
+     -354.4,
+     3644.8
+    ],
+    [
+     -346.4,
+     3655.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "Ботаково village houses and gardens fill this block in 1984; individual match not possible"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "not photographed"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Village house W of road at the corridor end."
+  },
+  {
+   "id": "osm-way-1470907332",
+   "address": "Ботаково (no number)",
+   "footprint": [
+    [
+     -385.3,
+     3665.8
+    ],
+    [
+     -381.2,
+     3672.2
+    ],
+    [
+     -373.0,
+     3667.1
+    ],
+    [
+     -377.1,
+     3660.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "Ботаково village houses and gardens fill this block in 1984; individual match not possible"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "not photographed"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Village house W of road at the corridor end."
+  },
+  {
+   "id": "osm-way-1467239581",
+   "address": "Ботаково (no number)",
+   "footprint": [
+    [
+     -358.3,
+     3680.7
+    ],
+    [
+     -353.1,
+     3677.9
+    ],
+    [
+     -356.5,
+     3671.9
+    ],
+    [
+     -361.6,
+     3674.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "Ботаково village houses and gardens fill this block in 1984; individual match not possible"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "not photographed"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Village house W of road at the corridor end."
+  },
+  {
+   "id": "osm-way-1251561040",
+   "address": "Ботаково (no number)",
+   "footprint": [
+    [
+     -407.5,
+     3698.3
+    ],
+    [
+     -401.6,
+     3695.1
+    ],
+    [
+     -402.6,
+     3693.3
+    ],
+    [
+     -398.4,
+     3691.0
+    ],
+    [
+     -404.0,
+     3680.8
+    ],
+    [
+     -407.4,
+     3682.6
+    ],
+    [
+     -408.7,
+     3680.4
+    ],
+    [
+     -415.3,
+     3683.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "Ботаково village houses and gardens fill this block in 1984; individual match not possible"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not seen"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "not photographed"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Village house W of road at the corridor end."
+  },
+  {
+   "id": "new-dr-yasli-1960",
+   "address": "Б.Октябрьская / Нагорная corner: 1960 ясли of the cloth factory",
+   "footprint": [
+    [
+     496.7,
+     2563.0
+    ],
+    [
+     502.2,
+     2576.4
+    ],
+    [
+     513.9,
+     2571.6
+    ],
+    [
+     514.9,
+     2573.9
+    ],
+    [
+     531.3,
+     2567.1
+    ],
+    [
+     530.3,
+     2564.5
+    ],
+    [
+     541.5,
+     2559.9
+    ],
+    [
+     536.1,
+     2546.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-1276372"
+     ],
+     "look": {
+      "floors": 2,
+      "wallMaterial": "brick (inferred)",
+      "other": "H-plan building with fenced yard in 1984; look from the 1960 photo not viewed"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-pv-1276372"
+     ],
+     "look": {
+      "other": "closed in the 1990s and demolished; demolition date unknown"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p3a"
+     ]
+    }
+   },
+   "completed": 1960,
+   "note": "Footprint = OSM kindergarten outline as stand-in (H-plan matched in 1984 to ~10 m)."
+  },
+  {
+   "id": "new-dr-bok5-house",
+   "address": "Б.Октябрьская, 5 (old wooden house)",
+   "footprint": [
+    [
+     555.9,
+     2526.0
+    ],
+    [
+     565.3,
+     2522.5
+    ],
+    [
+     568.1,
+     2530.0
+    ],
+    [
+     558.7,
+     2533.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a3624"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-ya12-p2b",
+      "dr-ya12-p1"
+     ],
+     "look": {
+      "wall": "#7a5a3a",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#5a3624"
+     },
+     "sides": "SW (2012 proxy)"
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p2b",
+      "dr-ya25-p1"
+     ],
+     "look": {
+      "wall": "#7a5a3a",
+      "wallMaterial": "wood",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#4a2e20"
+     },
+     "sides": "SW"
+    }
+   },
+   "completed": null,
+   "note": "Not in OSM; position ±15 m. Old house, so 1985 presence is inferred."
+  },
+  {
+   "id": "new-dr-village-1",
+   "address": "village house of old пос. Троицкий (SW of road)",
+   "footprint": [
+    [
+     353.5,
+     2586.5
+    ],
+    [
+     362.5,
+     2586.5
+    ],
+    [
+     362.5,
+     2593.5
+    ],
+    [
+     353.5,
+     2593.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-620526"
+     ],
+     "look": {
+      "wallMaterial": "wood (inferred)",
+      "floors": 1,
+      "roof": "gable",
+      "other": "garden plot with fence around; look inferred from 1987 street view of similar houses"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "site built over by B-49 (1992), B-50/51 (2002), 55/56 or yard"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1",
+      "dr-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position from 1984 aerial, ±10 m; one of many plots, only those next to the road are listed."
+  },
+  {
+   "id": "new-dr-village-2",
+   "address": "village house of old пос. Троицкий (SW of road)",
+   "footprint": [
+    [
+     375.5,
+     2561.5
+    ],
+    [
+     384.5,
+     2561.5
+    ],
+    [
+     384.5,
+     2568.5
+    ],
+    [
+     375.5,
+     2568.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-620526"
+     ],
+     "look": {
+      "wallMaterial": "wood (inferred)",
+      "floors": 1,
+      "roof": "gable",
+      "other": "garden plot with fence around; look inferred from 1987 street view of similar houses"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "site built over by B-49 (1992), B-50/51 (2002), 55/56 or yard"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1",
+      "dr-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position from 1984 aerial, ±10 m; one of many plots, only those next to the road are listed."
+  },
+  {
+   "id": "new-dr-village-3",
+   "address": "village house of old пос. Троицкий (SW of road)",
+   "footprint": [
+    [
+     405.5,
+     2541.5
+    ],
+    [
+     414.5,
+     2541.5
+    ],
+    [
+     414.5,
+     2548.5
+    ],
+    [
+     405.5,
+     2548.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-620526"
+     ],
+     "look": {
+      "wallMaterial": "wood (inferred)",
+      "floors": 1,
+      "roof": "gable",
+      "other": "garden plot with fence around; look inferred from 1987 street view of similar houses"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "site built over by B-49 (1992), B-50/51 (2002), 55/56 or yard"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1",
+      "dr-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position from 1984 aerial, ±10 m; one of many plots, only those next to the road are listed."
+  },
+  {
+   "id": "new-dr-village-4",
+   "address": "village house of old пос. Троицкий (S of road)",
+   "footprint": [
+    [
+     530.5,
+     2424.5
+    ],
+    [
+     539.5,
+     2424.5
+    ],
+    [
+     539.5,
+     2431.5
+    ],
+    [
+     530.5,
+     2431.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-620526"
+     ],
+     "look": {
+      "wallMaterial": "wood (inferred)",
+      "floors": 1,
+      "roof": "gable",
+      "other": "garden plot with fence around; look inferred from 1987 street view of similar houses"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "site built over by B-49 (1992), B-50/51 (2002), 55/56 or yard"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1",
+      "dr-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position from 1984 aerial, ±10 m; one of many plots, only those next to the road are listed."
+  },
+  {
+   "id": "new-dr-village-5",
+   "address": "village house of old пос. Троицкий (S of road)",
+   "footprint": [
+    [
+     560.5,
+     2434.5
+    ],
+    [
+     569.5,
+     2434.5
+    ],
+    [
+     569.5,
+     2441.5
+    ],
+    [
+     560.5,
+     2441.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-620526"
+     ],
+     "look": {
+      "wallMaterial": "wood (inferred)",
+      "floors": 1,
+      "roof": "gable",
+      "other": "garden plot with fence around; look inferred from 1987 street view of similar houses"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "site built over by B-49 (1992), B-50/51 (2002), 55/56 or yard"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1",
+      "dr-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position from 1984 aerial, ±10 m; one of many plots, only those next to the road are listed."
+  },
+  {
+   "id": "new-dr-village-6",
+   "address": "village house of old пос. Троицкий (S of road)",
+   "footprint": [
+    [
+     590.5,
+     2442.5
+    ],
+    [
+     599.5,
+     2442.5
+    ],
+    [
+     599.5,
+     2449.5
+    ],
+    [
+     590.5,
+     2449.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-620526"
+     ],
+     "look": {
+      "wallMaterial": "wood (inferred)",
+      "floors": 1,
+      "roof": "gable",
+      "other": "garden plot with fence around; look inferred from 1987 street view of similar houses"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "site built over by B-49 (1992), B-50/51 (2002), 55/56 or yard"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p1",
+      "dr-ya25-p4"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position from 1984 aerial, ±10 m; one of many plots, only those next to the road are listed."
+  },
+  {
+   "id": "new-dr-corner-shop-school",
+   "address": "corner Нагорная (Школьная) / Б.Октябрьская: shop + classes of «Белая школа»",
+   "footprint": [
+    [
+     427.6,
+     2539.7
+    ],
+    [
+     441.4,
+     2547.7
+    ],
+    [
+     436.4,
+     2556.3
+    ],
+    [
+     422.6,
+     2548.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-pv-852185",
+      "dr-pv-852186"
+     ],
+     "look": {
+      "floors": 2,
+      "other": "shop on ground floor, classes upstairs (captions); presence in 1985 not checked on the aerial"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p3a"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Position ±20 m from PastVu points."
+  },
+  {
+   "id": "new-dr-white-school",
+   "address": "«Белая школа» along ул. Школьная",
+   "footprint": [
+    [
+     424.4,
+     2561.5
+    ],
+    [
+     433.0,
+     2585.0
+    ],
+    [
+     423.6,
+     2588.5
+    ],
+    [
+     415.0,
+     2565.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "dr-pv-776675"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p3a"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Photos 1958-1970; whether it stood in 1985 is unknown. Position ±25 m."
+  },
+  {
+   "id": "new-dr-nagornaya-old-1",
+   "address": "old 2-storey house on Нагорная («дом барона» / factory house)",
+   "footprint": [
+    [
+     453.6,
+     2621.2
+    ],
+    [
+     465.4,
+     2646.6
+    ],
+    [
+     456.4,
+     2650.8
+    ],
+    [
+     444.6,
+     2625.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-784798",
+      "dr-pv-1460439",
+      "dr-pv-1013709"
+     ],
+     "look": {
+      "floors": 2,
+      "roof": "gable",
+      "other": "long 2-storey house; material not confirmed"
+     },
+     "sides": "roof (aerial), distant 1987 view from the river"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "Нагорная 3 was demolished 1997-98 (PastVu discussion); the other one unknown"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p4b"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "~110-125 m from the road; position ±20 m."
+  },
+  {
+   "id": "new-dr-nagornaya-old-2",
+   "address": "old 2-storey house on Нагорная («дом барона» / factory house)",
+   "footprint": [
+    [
+     503.6,
+     2627.2
+    ],
+    [
+     515.4,
+     2652.6
+    ],
+    [
+     506.4,
+     2656.8
+    ],
+    [
+     494.6,
+     2631.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984",
+      "dr-pv-784798",
+      "dr-pv-1460439",
+      "dr-pv-1013709"
+     ],
+     "look": {
+      "floors": 2,
+      "roof": "gable",
+      "other": "long 2-storey house; material not confirmed"
+     },
+     "sides": "roof (aerial), distant 1987 view from the river"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "Нагорная 3 was demolished 1997-98 (PastVu discussion); the other one unknown"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "dr-ya25-p4b"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "~110-125 m from the road; position ±20 m."
+  },
+  {
+   "id": "new-dr-1984-camp-1",
+   "address": "п/л «Высота» / dacha territory: square courtyard structure",
+   "footprint": [
+    [
+     185.0,
+     3106.0
+    ],
+    [
+     207.0,
+     3106.0
+    ],
+    [
+     207.0,
+     3128.0
+    ],
+    [
+     185.0,
+     3128.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "square courtyard structure; look unknown"
+     },
+     "sides": "roof only (aerial)"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not visible from the road"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not matched to an OSM footprint"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Seen only on the 1984 aerial; ±10 m; 100 m+ from the road for the last two."
+  },
+  {
+   "id": "new-dr-1984-camp-2",
+   "address": "п/л «Высота» / dacha territory: building",
+   "footprint": [
+    [
+     249.5,
+     3183.0
+    ],
+    [
+     264.5,
+     3183.0
+    ],
+    [
+     264.5,
+     3193.0
+    ],
+    [
+     249.5,
+     3193.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "building; look unknown"
+     },
+     "sides": "roof only (aerial)"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not visible from the road"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not matched to an OSM footprint"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Seen only on the 1984 aerial; ±10 m; 100 m+ from the road for the last two."
+  },
+  {
+   "id": "new-dr-1984-camp-3",
+   "address": "п/л «Высота» / dacha territory: elongated building",
+   "footprint": [
+    [
+     221.0,
+     3228.0
+    ],
+    [
+     251.0,
+     3228.0
+    ],
+    [
+     251.0,
+     3236.0
+    ],
+    [
+     221.0,
+     3236.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "elongated building; look unknown"
+     },
+     "sides": "roof only (aerial)"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not visible from the road"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not matched to an OSM footprint"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Seen only on the 1984 aerial; ±10 m; 100 m+ from the road for the last two."
+  },
+  {
+   "id": "new-dr-1984-camp-4",
+   "address": "п/л «Высота» / dacha territory: small building",
+   "footprint": [
+    [
+     20.0,
+     3305.0
+    ],
+    [
+     28.0,
+     3305.0
+    ],
+    [
+     28.0,
+     3311.0
+    ],
+    [
+     20.0,
+     3311.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "small building; look unknown"
+     },
+     "sides": "roof only (aerial)"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not visible from the road"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not matched to an OSM footprint"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Seen only on the 1984 aerial; ±10 m; 100 m+ from the road for the last two."
+  },
+  {
+   "id": "new-dr-1984-camp-5",
+   "address": "п/л «Высота» / dacha territory: quadrangle complex with courtyard garden (pioneer camp?)",
+   "footprint": [
+    [
+     56.0,
+     3275.5
+    ],
+    [
+     110.0,
+     3275.5
+    ],
+    [
+     110.0,
+     3380.5
+    ],
+    [
+     56.0,
+     3380.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "quadrangle complex with courtyard garden (pioneer camp?); look unknown"
+     },
+     "sides": "roof only (aerial)"
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not visible from the road"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "other": "not matched to an OSM footprint"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Seen only on the 1984 aerial; ±10 m; 100 m+ from the road for the last two."
+  },
+  {
+   "id": "new-dr-waterworks",
+   "address": "water treatment plant (очистные) W of the road",
+   "footprint": [
+    [
+     -376.0,
+     3457.7
+    ],
+    [
+     -324.0,
+     3487.7
+    ],
+    [
+     -344.0,
+     3522.3
+    ],
+    [
+     -396.0,
+     3492.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "dr-usgs1984"
+     ],
+     "look": {
+      "other": "L-shaped building + round tanks inside fenced area x -420..-310, z 3450-3530"
+     },
+     "sides": "roof (aerial)"
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "dr-osm-2025"
+     ],
+     "look": {
+      "other": "OSM water_works fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Rough bounding rectangle only; 60-90 m W of road."
+  }
+ ],
+ "roads": [
+  {
+   "osm": "osm-way-1160529459",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya12-p1",
+    "dr-ya25-p1"
+   ],
+   "note": "Roundabout to (619,2453). 1985: ~7 m, no kerbs (aerial). 2005 proxy (2012): ~6.5 m worn asphalt, no markings, dirt NE shoulder, W-beam guardrail SW. 2025: ~7.5-8 m, kerbs both sides, lane markings, zebra at (600,2462)."
+  },
+  {
+   "osm": "osm-way-516053069",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya12-p2a",
+    "dr-ya12-p4",
+    "dr-ya12-p6",
+    "dr-ya25-p2a",
+    "dr-ya25-p6",
+    "dr-pv-620526"
+   ],
+   "note": "Town and suburban section to (121,3143). Same alignment in 1984 (7 m, soft verges). 2012: 6.5-7 m, cracked, no kerbs/markings in town, dashed centre line outside, sandy shoulders, W-beam guardrails on embankments. 2025: kerbs, edge+centre lines, ~7.5 m; turn pocket NE at the kindergarten."
+  },
+  {
+   "osm": "osm-way-47704413",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.0,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-pv-619949",
+    "dr-ya12-p8",
+    "dr-ya25-p8",
+    "dr-ya25-p11"
+   ],
+   "note": "Rural section to the Ботаково city-limit (-336,3676). 1987: narrow asphalt. 2012: ~7 m, centre line, sandy shoulders, no lamps. 2025: ~7.5 m, edge+centre lines, kerb SW near town, gravel shoulder NE; ~3 m embankment over the Рыжовка floodplain with guardrail."
+  },
+  {
+   "osm": "osm-way-47704412",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Continuation into Ботаково (only its start lies in the corridor); maxspeed 40."
+  },
+  {
+   "osm": "osm-way-1087036952",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Фабричная roundabout: 1984 shows a simple Y/T junction, no roundabout. 2005 status unknown (not checked here; Фабричная площадь is probably covered by another agent)."
+  },
+  {
+   "osm": "osm-way-1370365065",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Фабричная roundabout: 1984 shows a simple Y/T junction, no roundabout. 2005 status unknown (not checked here; Фабричная площадь is probably covered by another agent)."
+  },
+  {
+   "osm": "osm-way-47704415",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5.0,
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p1b",
+    "dr-usgs1984"
+   ],
+   "note": "Driveway into the B-49/B-57 yard; absent 1985 (gardens)."
+  },
+  {
+   "osm": "osm-way-46876804",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya12-p3b",
+    "dr-ya25-p3b"
+   ],
+   "note": "Driveway to B-50 / school 6 follows the 1984 dirt lane (424,2523)->(391,2467): 1985 surface ground ~4 m (aerial), later asphalt with kerbs (2025) and parking along it (2012)."
+  },
+  {
+   "osm": "osm-way-429089480",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya25-p3b"
+   ],
+   "note": "Start of the same lane at the junction (433,2533); ground in 1985."
+  },
+  {
+   "osm": "osm-way-429089482",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.5,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "Yard roads of B-50/B-51 (built 2002). Partly follows the 1984 dirt village street (397,2526)->(200,2460), see paths."
+  },
+  {
+   "osm": "osm-way-429089479",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.5,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "Yard roads of B-50/B-51 (built 2002). Partly follows the 1984 dirt village street (397,2526)->(200,2460), see paths."
+  },
+  {
+   "osm": "osm-way-429089481",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.5,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "Yard roads of B-50/B-51 (built 2002). Partly follows the 1984 dirt village street (397,2526)->(200,2460), see paths."
+  },
+  {
+   "osm": "osm-way-376708713",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.5,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "Access to Нагорная 9 (2002)."
+  },
+  {
+   "osm": "osm-way-31651430",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 6.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-pv-620526"
+   ],
+   "note": "Нагорная (old ул. Школьная) existed in 1984 with the junction near (433,2533); current geometry may differ by 10-20 m; 1985 surface unknown (worn asphalt or ground)."
+  },
+  {
+   "osm": "osm-way-1554775698",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-ya25-p4b"
+   ],
+   "note": "Service road to Нагорная 10 (built 2009)."
+  },
+  {
+   "osm": "osm-way-1231915433",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-1231915434",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722280",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722281",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722279",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722270",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722271",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722272",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722273",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722274",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722275",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722276",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722277",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-493722278",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-ya12-p4",
+    "dr-ya12-p5"
+   ],
+   "note": "Driveways of the 55 complex / fuel station; present on 2012 proxy, so 2005 = labelled proxy only; absent 1985."
+  },
+  {
+   "osm": "osm-way-47704416",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "ground",
+   "width": 4.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Track W from the road near (275,2955) existed as a dirt road in 1984."
+  },
+  {
+   "osm": "osm-way-124650341",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5.5,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya12-p7",
+    "dr-ya25-p7"
+   ],
+   "note": "Road into КИЗ «Весна-1/Высота»: in 1984 a dirt road along the camp's east side; asphalt by 2012; 2025 asphalt ~5.5 m with lift barrier at (244,3013). 1985 surface: ground (inferred from aerial tone)."
+  },
+  {
+   "osm": "osm-way-971027757",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "ground",
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Field track; 1984 shows a dirt field road along the S edge of the shelterbelt leaving the main road at ~(135,3073)."
+  },
+  {
+   "osm": "osm-way-136309225",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "ground",
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Field track W of the road."
+  },
+  {
+   "osm": "osm-way-1368488529",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.0,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Access to the water works from ~(-296,3563); visible 1984. Surface in 1985 unknown."
+  },
+  {
+   "osm": "osm-way-126082710",
+   "eras": [
+    2025
+   ],
+   "surface": "ground",
+   "width": 3.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "КИЗ alley; earlier eras unknown."
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     371.8,
+     2645.7
+    ],
+    [
+     366.9,
+     2658.5
+    ],
+    [
+     363.7,
+     2667.1
+    ],
+    [
+     346.8,
+     2713.4
+    ],
+    [
+     329.8,
+     2755.8
+    ],
+    [
+     320.1,
+     2778.2
+    ],
+    [
+     261.9,
+     2934.9
+    ],
+    [
+     247.9,
+     2971.2
+    ],
+    [
+     236.0,
+     2985.8
+    ],
+    [
+     226.6,
+     2997.5
+    ],
+    [
+     202.5,
+     3027.6
+    ],
+    [
+     143.0,
+     3103.4
+    ],
+    [
+     114.5,
+     3137.9
+    ]
+   ],
+   "width": 3.0,
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p4",
+    "dr-ya25-p6",
+    "dr-ya25-p8",
+    "dr-ya12-p6",
+    "dr-ya12-p8"
+   ],
+   "note": "Combined sidewalk/cycle path with kerb on the W/SW side from Нагорная stop to beyond P8 (end not seen; OSM 975058439 draws it on the NE side, the panoramas show it on the SW side). Absent on 2012 proxy views. Offset ±3 m."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     -274.1,
+     3547.0
+    ],
+    [
+     -260.7,
+     3529.8
+    ],
+    [
+     -208.0,
+     3479.8
+    ],
+    [
+     -111.8,
+     3384.8
+    ],
+    [
+     33.3,
+     3241.9
+    ],
+    [
+     120.2,
+     3156.1
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p9",
+    "dr-ya25-p11"
+   ],
+   "note": "Narrow NE/E sidewalk (OSM 975058439) from ~(-110,3385) past the bend; at P11 on the embankment with a 2-rail pipe railing. Absent 2012."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     653.5,
+     2447.6
+    ],
+    [
+     642.3,
+     2451.7
+    ],
+    [
+     627.7,
+     2457.2
+    ],
+    [
+     623.5,
+     2458.7
+    ],
+    [
+     621.6,
+     2459.5
+    ],
+    [
+     576.6,
+     2476.5
+    ],
+    [
+     532.4,
+     2493.1
+    ],
+    [
+     526.8,
+     2495.3
+    ],
+    [
+     478.1,
+     2515.4
+    ],
+    [
+     460.2,
+     2522.9
+    ],
+    [
+     453.5,
+     2526.3
+    ],
+    [
+     446.6,
+     2530.7
+    ],
+    [
+     439.5,
+     2539.5
+    ],
+    [
+     425.3,
+     2564.4
+    ],
+    [
+     417.4,
+     2581.5
+    ],
+    [
+     398.9,
+     2621.9
+    ],
+    [
+     394.3,
+     2631.8
+    ],
+    [
+     391.5,
+     2639.0
+    ]
+   ],
+   "width": 2.5,
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p1",
+    "dr-ya25-p2a"
+   ],
+   "note": "NE sidewalk in town with lawn verge (2025). In 2012 there was a sandy shoulder instead."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     524,
+     2484
+    ],
+    [
+     505,
+     2470
+    ],
+    [
+     480,
+     2455
+    ],
+    [
+     462,
+     2440
+    ]
+   ],
+   "width": 2.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p2a"
+   ],
+   "note": "Curved asphalt path from the road down the lawn slope to school 6 (2012 proxy). Geometry ±10 m."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     612,
+     2452
+    ],
+    [
+     600,
+     2445
+    ],
+    [
+     596,
+     2438
+    ]
+   ],
+   "width": 1.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p1b"
+   ],
+   "note": "Trodden diagonal path across the lawn to В49А (2012 proxy)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     424,
+     2523
+    ],
+    [
+     419,
+     2502
+    ],
+    [
+     391,
+     2467
+    ]
+   ],
+   "width": 4.0,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Dirt lane SSW from the old Школьная junction (now the B-50/school driveway)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     397,
+     2526
+    ],
+    [
+     330,
+     2500
+    ],
+    [
+     260,
+     2475
+    ],
+    [
+     200,
+     2460
+    ]
+   ],
+   "width": 4.0,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Dirt village street WSW through the plots."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     318,
+     2895
+    ],
+    [
+     250,
+     2850
+    ],
+    [
+     180,
+     2810
+    ],
+    [
+     130,
+     2780
+    ]
+   ],
+   "width": 3.5,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Dirt track SW into the quarry/dump area."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     330,
+     2800
+    ],
+    [
+     342,
+     2850
+    ],
+    [
+     350,
+     2900
+    ],
+    [
+     352,
+     2930
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Footpath E of the road toward the sandy outcrop; ±10 m."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     335,
+     2960
+    ],
+    [
+     338,
+     3007
+    ],
+    [
+     336,
+     3050
+    ],
+    [
+     336,
+     3081
+    ]
+   ],
+   "width": 1.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-pv-2687576",
+    "dr-pv-619949",
+    "dr-pv-904445"
+   ],
+   "note": "Trodden path along the river bank between the camp and the Desna (1987-1988 photos, caption: one could walk freely along the bank). 2005/2025 status unknown; 1995+ caption suggests access became restricted."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     135,
+     3073
+    ],
+    [
+     60,
+     3090
+    ],
+    [
+     -41,
+     3103
+    ]
+   ],
+   "width": 3.0,
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Field road along the S edge of the shelterbelt (1984); later eras overgrown or unknown."
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     533.2,
+     2456.8
+    ],
+    [
+     526.1,
+     2456.6
+    ],
+    [
+     527.4,
+     2397.1
+    ],
+    [
+     534.5,
+     2397.2
+    ]
+   ],
+   "spaces": 30,
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p1",
+    "dr-osm-2025"
+   ],
+   "note": "B-49 car park by the road (2012 proxy: present)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     452,
+     2528
+    ],
+    [
+     478,
+     2540
+    ],
+    [
+     470,
+     2556
+    ],
+    [
+     444,
+     2545
+    ]
+   ],
+   "spaces": 25,
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p3a"
+   ],
+   "note": "Asphalt car park in front of Б.Окт 4; ±10 m."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "points": [
+    [
+     452,
+     2528
+    ],
+    [
+     478,
+     2540
+    ],
+    [
+     470,
+     2556
+    ],
+    [
+     444,
+     2545
+    ]
+   ],
+   "spaces": 15,
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p3c"
+   ],
+   "note": "2012 proxy: smaller asphalt car park here (~15 cars)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "points": [
+    [
+     530,
+     2493
+    ],
+    [
+     480,
+     2513
+    ],
+    [
+     482,
+     2518
+    ],
+    [
+     532,
+     2498
+    ]
+   ],
+   "spaces": 12,
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p2a"
+   ],
+   "note": "2012 proxy: wide sandy NE shoulder used for parking (surface sand)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     227.7,
+     2624.8
+    ],
+    [
+     204.3,
+     2610.8
+    ],
+    [
+     224.9,
+     2580.0
+    ],
+    [
+     305.3,
+     2637.3
+    ],
+    [
+     306.9,
+     2638.5
+    ],
+    [
+     293.3,
+     2660.7
+    ],
+    [
+     289.9,
+     2657.0
+    ],
+    [
+     233.9,
+     2618.4
+    ],
+    [
+     230.3,
+     2621.4
+    ]
+   ],
+   "spaces": 40,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "Private car park of the 55 complex (OSM)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     -30,
+     3300
+    ],
+    [
+     10,
+     3262
+    ],
+    [
+     16,
+     3268
+    ],
+    [
+     -24,
+     3306
+    ]
+   ],
+   "spaces": 10,
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p9"
+   ],
+   "note": "Asphalt parking strip in front of 83А (2012 proxy; 2025 gate with slab driveway). ±15 m."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     270.7,
+     2538.6
+    ],
+    [
+     312.4,
+     2566.5
+    ],
+    [
+     316.4,
+     2560.5
+    ],
+    [
+     294.1,
+     2545.6
+    ],
+    [
+     296.3,
+     2542.4
+    ],
+    [
+     276.9,
+     2529.4
+    ]
+   ],
+   "spaces": 0,
+   "status": "inferred",
+   "evidence": [
+    "dr-osm-2025"
+   ],
+   "note": "Garage row (OSM building=garages) behind B-51, ~90 m from road; not seen; eras before 2025 unknown."
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    1985
+   ],
+   "style": "po2",
+   "height": 2.1,
+   "color": "#9a9a94",
+   "points": [
+    [
+     240.6,
+     3008.7
+    ],
+    [
+     216.7,
+     3038.8
+    ],
+    [
+     157.0,
+     3114.6
+    ],
+    [
+     127.8,
+     3150.0
+    ],
+    [
+     -213.2,
+     3483.5
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-pv-619949"
+   ],
+   "note": "Continuous fence with posts ~8-10 m NE of the carriageway along п/л «Высота» and the dachas (1984 aerial = line verified); type ПО-2 seen in 1987 photo near (275,3084) and in 2012/2025 further NW, so ПО-2 along the whole line is inferred."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.1,
+   "color": "#9a9a94",
+   "points": [
+    [
+     127.8,
+     3150.0
+    ],
+    [
+     -213.2,
+     3483.5
+    ],
+    [
+     -257.4,
+     3526.8
+    ],
+    [
+     -270.5,
+     3547.9
+    ],
+    [
+     -277.7,
+     3559.3
+    ],
+    [
+     -285.3,
+     3579.4
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p9",
+    "dr-ya12-p11",
+    "dr-ya25-p9",
+    "dr-ya25-p11"
+   ],
+   "note": "ПО-2 decorative concrete fence (rectangular relief), ends near (-300,3590) with a mural section (2025) / leaning panel (2012). The part NW of (-215,3470) along the bend is verified for 2005/2025 only; for 1985 the aerial shows fenced dacha plots there."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.7,
+   "color": "#8c9094",
+   "points": [
+    [
+     240.6,
+     3008.7
+    ],
+    [
+     216.7,
+     3038.8
+    ],
+    [
+     157.0,
+     3114.6
+    ],
+    [
+     127.8,
+     3150.0
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p8"
+   ],
+   "note": "КИЗ boundary near P8: grey concrete base ~1 m topped with grey profiled sheet to ~2.7 m. Exact extent along the road unknown (±50 m); in 2012 hidden behind trees."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2f6b4f",
+   "points": [
+    [
+     555.9,
+     2566.3
+    ],
+    [
+     527.8,
+     2508.9
+    ],
+    [
+     479.2,
+     2527.0
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p2a"
+   ],
+   "note": "2005 proxy (2012): green profiled-sheet fence of the kindergarten along the road with a plaque at the gate. Line = OSM 1135419712. 2025 replaced, see next."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.8,
+   "color": "#3a3d40",
+   "points": [
+    [
+     555.9,
+     2566.3
+    ],
+    [
+     527.8,
+     2508.9
+    ],
+    [
+     479.2,
+     2527.0
+    ],
+    [
+     572.0,
+     2589.2
+    ],
+    [
+     508.1,
+     2616.0
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p2a",
+    "dr-ya25-p3a"
+   ],
+   "note": "Dark-grey steel bar fence around Б.Окт 4 (OSM 1135419712/489066385/489066384)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.8,
+   "color": "#3a3d40",
+   "points": [
+    [
+     479.2,
+     2527.0
+    ],
+    [
+     491.1,
+     2559.0
+    ],
+    [
+     489.7,
+     2564.7
+    ],
+    [
+     508.1,
+     2616.0
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p3a"
+   ],
+   "note": "Kindergarten fence, west side (OSM 489066384)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 1.5,
+   "color": "#4a4a40",
+   "points": [
+    [
+     555.9,
+     2566.3
+    ],
+    [
+     527.8,
+     2508.9
+    ],
+    [
+     479.2,
+     2527.0
+    ],
+    [
+     479.2,
+     2527.0
+    ],
+    [
+     491.1,
+     2559.0
+    ],
+    [
+     489.7,
+     2564.7
+    ],
+    [
+     508.1,
+     2616.0
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Ясли yard was fenced in 1984 (line seen); type unknown - picket is a guess."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#1e6b5c",
+   "points": [
+    [
+     540,
+     2499
+    ],
+    [
+     575,
+     2486
+    ],
+    [
+     615,
+     2470
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p1",
+    "dr-ya12-p2b",
+    "dr-ya25-p1",
+    "dr-ya25-p2b"
+   ],
+   "note": "Green profiled-sheet fence of plot Б.Окт 5 / private houses NE of road; yellow-painted gate frame (2025). In 2012 part of it was still an old grey wooden plank/picket fence (solid-metal style, colour #8a8578). Line ±10 m."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 2.0,
+   "color": "#2f4f3a",
+   "points": [
+    [
+     448.3,
+     2365.6
+    ],
+    [
+     448.3,
+     2384.5
+    ],
+    [
+     416.8,
+     2385.8
+    ],
+    [
+     418.3,
+     2452.6
+    ],
+    [
+     425.4,
+     2457.5
+    ],
+    [
+     428.6,
+     2467.4
+    ],
+    [
+     458.4,
+     2468.0
+    ],
+    [
+     495.9,
+     2472.6
+    ],
+    [
+     523.0,
+     2473.7
+    ],
+    [
+     525.3,
+     2356.5
+    ],
+    [
+     511.8,
+     2356.4
+    ],
+    [
+     500.7,
+     2358.0
+    ],
+    [
+     480.8,
+     2356.8
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p2a",
+    "dr-pv-1593925"
+   ],
+   "note": "School 6 fence (OSM line): dark-green steel bars ~2 m (2012); 1997 photo shows a dark steel picket ~1.5 m. 2025 not checked."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 0.8,
+   "color": "#2f6b4f",
+   "points": [
+    [
+     606,
+     2448
+    ],
+    [
+     585,
+     2430
+    ],
+    [
+     560,
+     2420
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p1b"
+   ],
+   "note": "Low green steel lawn fences along the B-49 driveway (2012 proxy); ±10 m."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#9b9b96",
+   "points": [
+    [
+     304.6,
+     2791.1
+    ],
+    [
+     262.0,
+     2912.7
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p6"
+   ],
+   "note": "Plain grey concrete panel fence of the industrial yard W of road (OSM landuse 553210780 edge). Not noted on 2012 proxy."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#a3a39c",
+   "points": [
+    [
+     345,
+     2795
+    ],
+    [
+     330,
+     2840
+    ],
+    [
+     318,
+     2880
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p6"
+   ],
+   "note": "Grey ribbed concrete fence (ПО-2-like) around Заречная 62/64, E side; pink spiraea in front. Line ±10 m."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "concrete",
+   "height": 2.2,
+   "color": "#e6e0cc",
+   "points": [
+    [
+     345,
+     2795
+    ],
+    [
+     330,
+     2840
+    ],
+    [
+     318,
+     2880
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p6"
+   ],
+   "note": "2012 proxy: cream plain concrete panels with grey profiled-sheet sections, E side."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#e8dcc0",
+   "points": [
+    [
+     238,
+     3012
+    ],
+    [
+     225,
+     3030
+    ],
+    [
+     212,
+     3046
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p7",
+    "dr-ya25-p7"
+   ],
+   "note": "Plot 30 at the КИЗ entrance: cream panels between capped pillars (pillars #4a4a4a in 2025, ochre-brown #9a6a3a in 2012). Line ±10 m."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.8,
+   "color": "#1c1c1c",
+   "points": [
+    [
+     250,
+     3015
+    ],
+    [
+     262,
+     3030
+    ],
+    [
+     275,
+     3040
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya25-p7"
+   ],
+   "note": "Black steel bars on a low cream concrete base wall, E corner (59Б/60). In 2012 a white plain concrete panel fence ~2.2 m here (concrete, #eeeeea)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "concrete",
+   "height": 2.2,
+   "color": "#eeeeea",
+   "points": [
+    [
+     250,
+     3015
+    ],
+    [
+     262,
+     3030
+    ],
+    [
+     275,
+     3040
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p7"
+   ],
+   "note": "2012 proxy, see above."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 2.2,
+   "color": "#e6dcc0",
+   "points": [
+    [
+     -30,
+     3306
+    ],
+    [
+     16,
+     3262
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p9"
+   ],
+   "note": "Cream ribbed sheet fence in front of 83А (2012 proxy) with a low black steel bar barrier ~0.6 m at the road edge."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.2,
+   "color": "#9b9b96",
+   "points": [
+    [
+     -479.8,
+     3521.2
+    ],
+    [
+     -378.7,
+     3442.0
+    ],
+    [
+     -362.4,
+     3450.1
+    ],
+    [
+     -300.2,
+     3534.7
+    ],
+    [
+     -401.0,
+     3615.2
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-osm-2025"
+   ],
+   "note": "Water works fence (OSM line); the fenced compound is visible in 1984; type not seen."
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    2005
+   ],
+   "center": [
+    400,
+    2478
+   ],
+   "size": [
+    15,
+    12
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-swing",
+     "position": [
+      400,
+      2478
+     ]
+    }
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-ya12-p3b"
+   ],
+   "note": "2012 proxy: playground with a metal-frame swing W of the B-50 driveway; position ±15 m. 2025 not checked."
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     420,
+     2830,
+     40,
+     90,
+     60,
+     "wood",
+     18
+    ],
+    [
+     150,
+     3170,
+     70,
+     50,
+     60,
+     "birchwood",
+     16
+    ],
+    [
+     -60,
+     3420,
+     80,
+     40,
+     50,
+     "birchwood",
+     14
+    ],
+    [
+     -235,
+     3640,
+     40,
+     40,
+     25,
+     "wood",
+     9
+    ],
+    [
+     0,
+     3400,
+     40,
+     30,
+     40,
+     "yard",
+     5
+    ],
+    [
+     470,
+     2470,
+     60,
+     30,
+     30,
+     "yard",
+     6
+    ],
+    [
+     380,
+     2560,
+     30,
+     30,
+     20,
+     "yard",
+     6
+    ],
+    [
+     325,
+     2740,
+     20,
+     25,
+     15,
+     "fir",
+     18
+    ]
+   ],
+   "rows": [
+    [
+     135,
+     3073,
+     -41,
+     3103,
+     6,
+     "fir",
+     14,
+     2
+    ],
+    [
+     -116,
+     3360,
+     -231,
+     3347,
+     6,
+     "fir",
+     14,
+     2
+    ],
+    [
+     480,
+     2530,
+     556,
+     2500,
+     8,
+     "lime",
+     16,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     -300,
+     3600,
+     -240,
+     3660,
+     3,
+     0,
+     "shrubs"
+    ]
+   ]
+  },
+  "2005": {
+   "groves": [
+    [
+     420,
+     2830,
+     40,
+     90,
+     60,
+     "wood",
+     19
+    ],
+    [
+     150,
+     3170,
+     70,
+     50,
+     70,
+     "birchwood",
+     18
+    ],
+    [
+     -60,
+     3420,
+     80,
+     40,
+     60,
+     "birchwood",
+     16
+    ],
+    [
+     -235,
+     3640,
+     40,
+     40,
+     30,
+     "wood",
+     10
+    ],
+    [
+     60,
+     3080,
+     80,
+     60,
+     40,
+     "birch",
+     6
+    ],
+    [
+     -120,
+     3300,
+     70,
+     50,
+     35,
+     "birch",
+     6
+    ],
+    [
+     390,
+     2550,
+     30,
+     20,
+     10,
+     "yard",
+     5
+    ],
+    [
+     325,
+     2740,
+     20,
+     25,
+     15,
+     "fir",
+     19
+    ]
+   ],
+   "rows": [
+    [
+     135,
+     3073,
+     -41,
+     3103,
+     6,
+     "fir",
+     15,
+     2
+    ],
+    [
+     -116,
+     3360,
+     -231,
+     3347,
+     6,
+     "fir",
+     15,
+     2
+    ],
+    [
+     480,
+     2530,
+     556,
+     2500,
+     8,
+     "lime",
+     17,
+     2
+    ],
+    [
+     150,
+     3109,
+     -200,
+     3460,
+     8,
+     "birch",
+     12,
+     4
+    ]
+   ],
+   "shrubs": [
+    [
+     -300,
+     3600,
+     -240,
+     3660,
+     3,
+     1,
+     "shrubs"
+    ]
+   ]
+  },
+  "2025": {
+   "groves": [
+    [
+     420,
+     2830,
+     40,
+     90,
+     60,
+     "wood",
+     20
+    ],
+    [
+     150,
+     3170,
+     70,
+     50,
+     70,
+     "birchwood",
+     19
+    ],
+    [
+     -60,
+     3420,
+     80,
+     40,
+     60,
+     "birchwood",
+     17
+    ],
+    [
+     -235,
+     3640,
+     40,
+     40,
+     30,
+     "wood",
+     11
+    ],
+    [
+     60,
+     3080,
+     80,
+     60,
+     40,
+     "birchwood",
+     10
+    ],
+    [
+     -120,
+     3300,
+     70,
+     50,
+     35,
+     "birchwood",
+     9
+    ],
+    [
+     390,
+     2550,
+     30,
+     20,
+     12,
+     "yard",
+     8
+    ],
+    [
+     325,
+     2740,
+     20,
+     25,
+     15,
+     "fir",
+     20
+    ]
+   ],
+   "rows": [
+    [
+     135,
+     3073,
+     -41,
+     3103,
+     6,
+     "fir",
+     16,
+     2
+    ],
+    [
+     -116,
+     3360,
+     -231,
+     3347,
+     6,
+     "fir",
+     16,
+     2
+    ],
+    [
+     480,
+     2530,
+     556,
+     2500,
+     8,
+     "lime",
+     18,
+     2
+    ],
+    [
+     150,
+     3109,
+     -200,
+     3460,
+     8,
+     "birch",
+     13,
+     4
+    ],
+    [
+     115,
+     3140,
+     -40,
+     3290,
+     10,
+     "lime",
+     4,
+     1
+    ],
+    [
+     370,
+     2650,
+     350,
+     2700,
+     8,
+     "fir",
+     3,
+     1
+    ]
+   ],
+   "shrubs": [
+    [
+     340,
+     2800,
+     318,
+     2880,
+     1.5,
+     1,
+     "shrubs"
+    ],
+    [
+     600,
+     2440,
+     560,
+     2455,
+     2,
+     1,
+     "shrubs"
+    ],
+    [
+     -300,
+     3600,
+     -240,
+     3660,
+     3,
+     1,
+     "shrubs"
+    ]
+   ]
+  },
+  "note": "Groves/rows are approximations (±15 m) from the 1984 aerial and panoramas. Pine grove at the fuel station is Scots pine (use fir as nearest mix). Kindergarten/Б.Окт 5 frontage: big old limes/oaks (verified 2012/2025, inferred 1985). NE belt [150,3109]->[-200,3460] = deciduous belt (lime/maple/birch) inside the ПО-2 fence, dense in 2012. Former fields SW of road: ploughed 1985, self-seeded birch/willow scrub 2012, meadow with birch/aspen wood 2025. Floodplain: willow/alder scrub on the bank, reeds.",
+  "evidence": [
+   "dr-usgs1984",
+   "dr-ya12-p2a",
+   "dr-ya12-p8",
+   "dr-ya25-p2a",
+   "dr-ya25-p5",
+   "dr-ya25-p6",
+   "dr-ya25-p8",
+   "dr-ya25-p11"
+  ]
+ },
+ "land": [
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "garden",
+   "points": [
+    [
+     433,
+     2533
+    ],
+    [
+     330,
+     2600
+    ],
+    [
+     290,
+     2560
+    ],
+    [
+     360,
+     2470
+    ],
+    [
+     480,
+     2420
+    ],
+    [
+     600,
+     2420
+    ],
+    [
+     620,
+     2448
+    ],
+    [
+     524,
+     2489
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Village plots of old пос. Троицкий with 1-storey houses, fruit gardens and plot fences, SW/S of the road. Built over 1992-2012."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "ground",
+   "points": [
+    [
+     330,
+     2700
+    ],
+    [
+     300,
+     2900
+    ],
+    [
+     200,
+     2860
+    ],
+    [
+     125,
+     2780
+    ],
+    [
+     140,
+     2700
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Large disturbed light area with looping dirt tracks (quarry/dump) W of the road. Today industrial yard + fuel station + scrub."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "field",
+   "points": [
+    [
+     290,
+     2890
+    ],
+    [
+     230,
+     3000
+    ],
+    [
+     121,
+     3143
+    ],
+    [
+     -219,
+     3477
+    ],
+    [
+     -300,
+     3420
+    ],
+    [
+     -250,
+     3340
+    ],
+    [
+     -40,
+     3100
+    ],
+    [
+     100,
+     2950
+    ],
+    [
+     200,
+     2880
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Ploughed fields SW of the road, crossed by spruce/birch shelterbelts."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     290,
+     2890
+    ],
+    [
+     230,
+     3000
+    ],
+    [
+     121,
+     3143
+    ],
+    [
+     -219,
+     3477
+    ],
+    [
+     -300,
+     3420
+    ],
+    [
+     -250,
+     3340
+    ],
+    [
+     -40,
+     3100
+    ],
+    [
+     100,
+     2950
+    ],
+    [
+     200,
+     2880
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-ya12-p8",
+    "dr-ya25-p8"
+   ],
+   "note": "2012 proxy: overgrown former field with birch/willow scrub; 2025 tall-grass meadow with birch/aspen wood patches."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "garden",
+   "points": [
+    [
+     -213.2,
+     3483.5
+    ],
+    [
+     127.8,
+     3150.0
+    ],
+    [
+     157.0,
+     3114.6
+    ],
+    [
+     216.7,
+     3038.8
+    ],
+    [
+     240.6,
+     3008.7
+    ],
+    [
+     -100,
+     3470
+    ],
+    [
+     100,
+     3400
+    ],
+    [
+     260,
+     3200
+    ],
+    [
+     330,
+     3050
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya25-p9"
+   ],
+   "note": "Fenced п/л «Высота» / dacha territory NE of the road (1985: camp + small dacha houses; 2005/2025: КИЗ «Весна-1», «Высота» cottages, trees)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     -298,
+     3575
+    ],
+    [
+     -230,
+     3560
+    ],
+    [
+     -185,
+     3600
+    ],
+    [
+     -205,
+     3660
+    ],
+    [
+     -200,
+     3700
+    ],
+    [
+     -280,
+     3690
+    ],
+    [
+     -325,
+     3650
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya12-p11",
+    "dr-ya25-p11"
+   ],
+   "note": "Desna floodplain meadow between road embankment and river: tall grass, meadowsweet, reeds; meandering Рыжовка stream (OSM 126082682/126082685) through it; willow/alder scrub on the bank. No path to the water seen."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "water",
+   "points": [
+    [
+     -168.2,
+     3734.5
+    ],
+    [
+     -199.9,
+     3691.5
+    ],
+    [
+     -205.0,
+     3658.0
+    ],
+    [
+     -206.7,
+     3646.2
+    ],
+    [
+     -194.3,
+     3615.7
+    ],
+    [
+     -151.3,
+     3589.7
+    ],
+    [
+     -109.4,
+     3584.0
+    ],
+    [
+     60.5,
+     3621.3
+    ],
+    [
+     171.4,
+     3649.6
+    ],
+    [
+     272.2,
+     3658.7
+    ],
+    [
+     387.7,
+     3585.1
+    ],
+    [
+     434.1,
+     3157.3
+    ],
+    [
+     397.9,
+     3108.7
+    ],
+    [
+     360.5,
+     3066.8
+    ],
+    [
+     352.6,
+     3030.6
+    ],
+    [
+     359.4,
+     3001.2
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-ya12-p11",
+    "dr-pv-2687576"
+   ],
+   "note": "Desna CENTRELINE (OSM 47651815), not a polygon: river ~30-40 m wide (2012/1988 photos); OSM width tag 5 is wrong. Rough position ±10 m."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "wood",
+   "points": [
+    [
+     380,
+     2700
+    ],
+    [
+     440,
+     2720
+    ],
+    [
+     460,
+     2900
+    ],
+    [
+     400,
+     2960
+    ],
+    [
+     370,
+     2900
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984",
+    "dr-pv-1013709"
+   ],
+   "note": "Riverbank forest E of the road (Троицкий stream / Desna slope)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "garden",
+   "points": [
+    [
+     -420,
+     3600
+    ],
+    [
+     -320,
+     3600
+    ],
+    [
+     -320,
+     3700
+    ],
+    [
+     -420,
+     3700
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "dr-usgs1984"
+   ],
+   "note": "Ботаково village houses and gardens W of the road at the corridor end."
+  }
+ ],
+ "objects": [
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    642,
+    2451
+   ],
+   "note": "Фабричная площадь (NE); glass pavilion SW side at (570,2459) seen 2025. 1985/2005 unknown.",
+   "evidence": [
+    "dr-ya25-p1",
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    570,
+    2459
+   ],
+   "note": "Фабричная площадь (SW), glass shelter.",
+   "evidence": [
+    "dr-ya25-p1"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    387,
+    2616
+   ],
+   "note": "Нагорная улица.",
+   "evidence": [
+    "dr-ya25-p4",
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    385,
+    2651
+   ],
+   "note": "Нагорная улица (opposite).",
+   "evidence": [
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    -423,
+    3707
+   ],
+   "note": "Ботаково, with shelter and bench (OSM).",
+   "evidence": [
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "sign",
+   "position": [
+    338,
+    2759
+   ],
+   "note": "«Троицк» city-limit sign (2012 proxy seen; OSM 2025).",
+   "evidence": [
+    "dr-ya12-p5",
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "sign",
+   "position": [
+    -336,
+    3676
+   ],
+   "note": "«Ботаково» city-limit sign (OSM).",
+   "evidence": [
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "barrier",
+   "position": [
+    244,
+    3013
+   ],
+   "note": "Red/white lift barrier + grey corrugated guard booth + flagpole at the КИЗ road.",
+   "evidence": [
+    "dr-ya25-p7"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "pylon",
+   "position": [
+    330,
+    2745
+   ],
+   "note": "Fuel price pylon «Видное» (navy/green). ±10 m.",
+   "evidence": [
+    "dr-ya12-p5",
+    "dr-ya25-p5"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "kiosk",
+   "position": [
+    458,
+    2530
+   ],
+   "note": "White booth with grey hipped roof at the Б.Окт 4 car park entrance (2012 proxy); ±10 m.",
+   "evidence": [
+    "dr-ya12-p3c"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "kiosk",
+   "position": [
+    590,
+    2440
+   ],
+   "note": "Small stall with blue awning next to В49А (2012 proxy).",
+   "evidence": [
+    "dr-ya12-p1b"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "tent",
+   "position": [
+    335,
+    2615
+   ],
+   "note": "Yellow/blue tyre-service tent in front of bldg 55 (2012 proxy).",
+   "evidence": [
+    "dr-ya12-p4"
+   ]
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "lamp",
+   "position": [
+    270,
+    3060
+   ],
+   "note": "Soviet curved-arm lamps on concrete poles along the camp section (1987 photo); spacing ~35-40 m inferred; town section similar steel pole lamps (1997).",
+   "evidence": [
+    "dr-pv-619949",
+    "dr-pv-1593925"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "lamp",
+   "position": [
+    600,
+    2445
+   ],
+   "note": "2012 proxy: tall concrete lamp poles with single arm on the SW side in town (one orange-brown painted at Б.Окт 5); white concrete poles on the W side near P6; double-arm steel poles E near P6; NO lamps on the rural section (P8).",
+   "evidence": [
+    "dr-ya12-p1",
+    "dr-ya12-p2b",
+    "dr-ya12-p6",
+    "dr-ya12-p8"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "lamp",
+   "position": [
+    110,
+    3145
+   ],
+   "note": "2025: tall grey steel lamps - single-arm on the SW verge ~40 m apart on the rural section, double-arm on the E side near P6; decorative grey cast-style lamps at Б.Окт 4/5.",
+   "evidence": [
+    "dr-ya25-p8",
+    "dr-ya25-p6",
+    "dr-ya25-p2b"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "guardrail",
+   "position": [
+    500,
+    2495
+   ],
+   "note": "Steel W-beam guardrail on the SW road edge in town (2012: P1-P4; removed in town by 2025 where kerbs were built) and on the embankments beyond P5 and at the floodplain (both eras). Line follows the carriageway edge.",
+   "evidence": [
+    "dr-ya12-p1",
+    "dr-ya12-p4",
+    "dr-ya12-p5",
+    "dr-ya25-p11"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "railing",
+   "position": [
+    -300,
+    3590
+   ],
+   "note": "2-rail steel pipe pedestrian railing along the E sidewalk on the floodplain embankment; also white low pedestrian railing on the NE side after the zebra at (600,2462) and at the B-50 driveway.",
+   "evidence": [
+    "dr-ya25-p11",
+    "dr-ya25-p1",
+    "dr-ya25-p3b"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "culvert",
+   "position": [
+    -306,
+    3623
+   ],
+   "note": "Рыжовка stream culvert under the road ((-314,3619)->(-297,3626)); stream joins the Desna near (-205,3658).",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-usgs1984"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "culvert",
+   "position": [
+    322,
+    2686
+   ],
+   "note": "Троицкий stream culvert under the road (OSM 1231915432).",
+   "evidence": [
+    "dr-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "mural",
+   "position": [
+    -298,
+    3586
+   ],
+   "note": "Painted mural on the last ПО-2 fence panels.",
+   "evidence": [
+    "dr-ya25-p11"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "power-pole",
+   "position": [
+    -60,
+    3330
+   ],
+   "note": "Concrete power poles with struts along the NE side (P9, P11).",
+   "evidence": [
+    "dr-ya12-p9",
+    "dr-ya25-p9",
+    "dr-ya25-p11"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "power-tower",
+   "position": [
+    -312,
+    3507
+   ],
+   "note": "Power line towers (OSM) at (-312,3507), (-331,3520), (-319,3681), (-271,3719); 1987 photo 620526 shows two lattice towers on the horizon here.",
+   "evidence": [
+    "dr-osm-2025",
+    "dr-pv-620526"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "retaining-wall",
+   "position": [
+    372,
+    2605
+   ],
+   "note": "Grey-painted concrete retaining wall with black steel railing and stairs under the Дикси/55 terrace (2012: present for 55).",
+   "evidence": [
+    "dr-ya25-p4",
+    "dr-ya12-p4"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "dr-usgs1984",
+   "url": "https://etomesto.com/map-moskva_troitsk-sputnik/",
+   "date": "1984-10-03",
+   "source": "USGS aerial via etomesto viewer",
+   "license": "USGS imagery (US public domain); etomesto viewer page; viewed only",
+   "viewed": true,
+   "shows": "id usgs-1984-troitsk-etomesto. Six frames viewed with an OSM overlay registered to ~5-10 m, centres (397,2605),(590,2460),(300,2850),(130,3080),(-60,3290),(-250,3530). Road on today's alignment; village plots SW of road; kindergarten H-plan; long fence NE of road; fields; shelterbelts; water works; floodplain."
+  },
+  {
+   "id": "dr-ya25-p1",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.301945%2C55.490627&panorama%5Bdirection%5D=300%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.301945%2C55.490627&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(621,2452) ±10 m. Б.Окт near Фабричная looking NW: 2 lanes with kerbs and markings, zebra, NE sidewalk + lawn, white pedestrian railing, green profiled fence of private house (NE), B-49 shrubs (SW), glass bus shelter, view to B-50/51 and Нагорная 9."
+  },
+  {
+   "id": "dr-ya12-p1",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.301945%2C55.490627&panorama%5Bdirection%5D=300%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.301945%2C55.490627&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(621,2452) ±10 m. Same spot 2012 (2005 proxy): ~6.5 m worn asphalt, no markings, dirt NE shoulder, W-beam guardrail SW, concrete lamp pole; NE green profiled fence + old grey wooden picket; B-49 NE facade with 1-storey red-brick annex (Аптека). [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya12-p1b",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.301945%2C55.490627&panorama%5Bdirection%5D=200%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.301945%2C55.490627&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(621,2452) ±10 m. Looking SW into the B-49/B-57 yard 2012: asphalt driveway ~5 m, low green lawn fences, globe lamp, B-57 blue-grey and B-49 white facades with red-brick annexes, В49А pavilion (red brick, brown hipped roof), stall with blue awning, trodden diagonal path. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p2a",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.300407%2C55.490959&panorama%5Bdirection%5D=300%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300407%2C55.490959&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(524,2489) ±10 m. Looking NW: turn/parking pocket NE, kerbs, NE sidewalk; Б.Окт 4 kindergarten dark steel bar fence with old oaks and spruces; B-50/B-51 SW; Нагорная 9 behind."
+  },
+  {
+   "id": "dr-ya25-p2b",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.300407%2C55.490959&panorama%5Bdirection%5D=40%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300407%2C55.490959&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(524,2489) ±10 m. Looking NE at plot Б.Окт 5: green profiled fence with yellow gate frame, old 1-storey wooden house (dark brown gable), grey metal-clad frontage pavilion (OSM 1590346988), big oaks/limes, decorative lamp."
+  },
+  {
+   "id": "dr-ya12-p2a",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.300676%2C55.490932&panorama%5Bdirection%5D=300%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300676%2C55.490932&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(541,2486) ±10 m. Looking NW 2012: cracked 6.5 m asphalt, no kerbs; sandy NE shoulder used for parking; green profiled kindergarten fence + row of big limes; W-beam guardrail SW; asphalt path to school 6 with dark-green steel fence; B-50/B-51 behind young trees. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya12-p2b",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.300676%2C55.490932&panorama%5Bdirection%5D=40%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.300676%2C55.490932&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(541,2486) ±10 m. Looking NE 2012 at plot Б.Окт 5: pavilion «Продукты» (white render, tall red-brown A-frame roof), green profiled fence, sandy shoulder, orange-brown lamp pole. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p3a",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.299107%2C55.491273&panorama%5Bdirection%5D=40%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299107%2C55.491273&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(442,2524) ±10 m. Looking NE: Б.Окт 4 = yellow-rendered kindergarten with green/red trim, beige 1-storey annex with roller doors, asphalt car park, steel bar fence, Нагорная 9 (left) and Нагорная 10 (right, distant)."
+  },
+  {
+   "id": "dr-ya25-p3b",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.299107%2C55.491273&panorama%5Bdirection%5D=220%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299107%2C55.491273&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(442,2524) ±10 m. Looking SW: B-50 NE facade (white/light-grey panel, red-brown loggia panels, orange-brick shop base), B-51 striped brick tower behind right; driveway with kerbs, cycle path, zebra, railing, weeping birch."
+  },
+  {
+   "id": "dr-ya12-p3b",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.299107%2C55.491273&panorama%5Bdirection%5D=220%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299107%2C55.491273&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(442,2524) ±10 m. Looking SW 2012: B-50 and the striped tower present in the same colours; W-beam guardrail; asphalt path; playground with metal swing W of the driveway; low lawn fences; parking along driveway. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya12-p3c",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.299218%2C55.491273&panorama%5Bdirection%5D=55%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.299218%2C55.491273&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(449,2524) ±10 m. Looking NE 2012: Нагорная 9 (cream panel, salon sign) left; Б.Окт 4 site: light-grey/white 3-storey block with window bands + yellow-brick 1-storey annex, asphalt car park ~15 cars, white kiosk/booth with grey hipped roof (graffiti), grey profiled fence on the right, big birches/maples; yield sign. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p4",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.298330%2C55.492271&panorama%5Bdirection%5D=220%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.298330%2C55.492271&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(393,2635) ±10 m. Нагорная bus stop looking SW: Дикси (56) NE/E facades on terrace with grey retaining wall; bldg 55 NE facade (yellow/beige + red brick); SW cycle path + sidewalk with kerbs; young pines; B-50/B-51."
+  },
+  {
+   "id": "dr-ya25-p4b",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.298552%2C55.492154&panorama%5Bdirection%5D=330%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.298552%2C55.492154&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(407,2622) ±10 m. From the Нагорная 10 service road looking NW: Нагорная 10 yellow-brick curved tower with pharmacy, grey paver sidewalks, red-brick 1-storey 10с1, fuel canopy beyond."
+  },
+  {
+   "id": "dr-ya12-p4",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.298330%2C55.492271&panorama%5Bdirection%5D=220%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.298330%2C55.492271&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(393,2635) ±10 m. Same spot 2012: bldg 55 present (office/restaurant/auto centre/car wash signs, tyre tent), Дикси building present (business-lunch sign), W-beam guardrail, sandy verge, no cycle path. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p5",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.297474%2C55.493340&panorama%5Bdirection%5D=250%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.297474%2C55.493340&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(339,2754) ±10 m. By fuel station «Видное» looking WSW: grove of tall Scots pines, 63с1 blue-glass rotunda + grey box, price pylon, kerb + cycle path."
+  },
+  {
+   "id": "dr-ya12-p5",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.297474%2C55.493340&panorama%5Bdirection%5D=250%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.297474%2C55.493340&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(339,2754) ±10 m. Same 2012: rotunda and grey box present, «Видное» price pylon, «Троицк» end-of-town sign, billboard, pines, embanked road with W-beam guardrail beyond. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p6",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.296856%2C55.494265&panorama%5Bdirection%5D=335%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296856%2C55.494265&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(300,2857) ±10 m. Looking NNW: 2 lanes ~7.5 m with lines and kerbs; W sidewalk/cycle path ~3 m; E gravel shoulder; double-arm grey steel lamps E; W grey concrete panel fence of industrial yard; E ribbed concrete fence of Заречная 62/64 with pink spiraea."
+  },
+  {
+   "id": "dr-ya12-p6",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.296856%2C55.494265&panorama%5Bdirection%5D=335%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.296856%2C55.494265&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(300,2857) ±10 m. Same 2012: dashed centre line, no kerbs, no sidewalk; W embankment with birch scrub and white concrete lamp poles; E dirt shoulder, cream concrete panel + grey profiled fences, new red-brick cottage. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p7",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.295825%2C55.495514&panorama%5Bdirection%5D=20%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295825%2C55.495514&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(235,2996) ±10 m. Junction to КИЗ road looking NNE: lift barrier, grey booth, flagpole; plot 30 fence (cream panels, dark-grey capped pillars); black steel bar fence on cream base wall (59Б/60)."
+  },
+  {
+   "id": "dr-ya12-p7",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.295825%2C55.495514&panorama%5Bdirection%5D=20%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.295825%2C55.495514&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(235,2996) ±10 m. Same 2012: plot 30 fence with ochre-brown pillars, reed-thatched building behind; white concrete panel fence and white-sided 1-storey building (59Б); sandy shoulder. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p8",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.293844%2C55.496924&panorama%5Bdirection%5D=315%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.293844%2C55.496924&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(110,3153) ±10 m. Looking NW: 2 lanes ~7.5 m, SW kerbed sidewalk/cycle path ~3 m, single-arm steel lamps ~40 m apart SW, young tree row, meadow and birch/aspen wood SW; NE gravel shoulder and КИЗ fence (concrete base + grey profiled sheet ~2.7 m)."
+  },
+  {
+   "id": "dr-ya12-p8",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.293844%2C55.496924&panorama%5Bdirection%5D=315%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.293844%2C55.496924&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(110,3153) ±10 m. Same 2012: rural 7 m road, centre line only, sandy shoulders, no lamps, no sidewalk; overgrown field with birch/willow scrub SW; dense deciduous belt NE hiding the fence. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p9",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.291181%2C55.498433&panorama%5Bdirection%5D=45%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.291181%2C55.498433&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(-58,3321) ±10 m. Looking NE at Ботаково 81/83/83А: long grey ПО-2-type fence set back ~8-10 m, sheet-metal gate, house 83 (2-storey, brown gable), riding arena 83А (grey walls, brown sawtooth roof), concrete power pole, narrow NE sidewalk."
+  },
+  {
+   "id": "dr-ya12-p9",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.291181%2C55.498433&panorama%5Bdirection%5D=45%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.291181%2C55.498433&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(-58,3321) ±10 m. Same 2012: arena 83А present (orange-brown roof, flagpoles), cream ribbed sheet fence ~2.2 m + parking strip + low black steel barrier in front; ПО-2 fence further NW among birches/willows. [2005 PROXY]"
+  },
+  {
+   "id": "dr-ya25-p11",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.287281%2C55.500867&panorama%5Bdirection%5D=90%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.287281%2C55.500867&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2025 (latest layer)",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(-304,3592) ±10 m. On the embankment above the floodplain looking E: W-beam guardrail + 2-rail pipe railing on E sidewalk; meadow with reeds/meadowsweet to the Desna; willow/alder scrub; end of ПО-2 fence with mural; Заречная 1 red-brick 3-storey house with steep grey roof."
+  },
+  {
+   "id": "dr-ya12-p11",
+   "url": "https://yandex.ru/maps/?l=stv%2Csta&ll=37.287281%2C55.500867&panorama%5Bdirection%5D=90%2C0&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=37.287281%2C55.500867&panorama%5Bspan%5D=120%2C60&z=18",
+   "date": "2012",
+   "source": "Yandex panorama",
+   "license": "Yandex Maps terms of use; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "camera ~(-304,3592) ±10 m. Same 2012: calm river ~30-40 m wide with reed margins, meadow, end of ПО-2 fence with a leaning panel, Заречная 1 present, guardrail, sandy shoulder, no railing or sidewalk, no path to the water visible. [2005 PROXY]"
+  },
+  {
+   "id": "dr-pv-620526",
+   "url": "https://pastvu.com/p/620526",
+   "date": "1987",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "From ~(220,3000) looking SE along the road into town: worn dusty asphalt, unpaved junction, wooden 1-2 storey houses (old Школьная/Нагорная), microdistrict towers in the distance."
+  },
+  {
+   "id": "dr-pv-619949",
+   "url": "https://pastvu.com/p/619949",
+   "date": "1987",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "From ~(275,3084) looking N: narrow asphalt road, ПО-2 concrete fence of п/л «Высота» on the left (NE side), Soviet curved-arm lamps on concrete poles; river and dachas of Минмонтажспецстрой on the right per caption."
+  },
+  {
+   "id": "dr-pv-1013709",
+   "url": "https://pastvu.com/p/1013709",
+   "date": "1987",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "Right bank of the Desna near (328,3010) looking SE: river ~30 m with willows, «дома барона» (2-storey) behind trees on the left bank."
+  },
+  {
+   "id": "dr-pv-2687576",
+   "url": "https://pastvu.com/p/2687576",
+   "date": "1988",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "Desna bank near (338,3007) looking NE: river with duckweed, willows and broadleaf trees, a sign board and boat, tall grass, trodden bank path."
+  },
+  {
+   "id": "dr-pv-990592",
+   "url": "https://pastvu.com/p/990592",
+   "date": "1965-1975",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "Context only (pre-1985): flooded Desna from the right bank toward the 5-storey houses on ул. Новая; wooden poles, meadow."
+  },
+  {
+   "id": "dr-pv-1593922",
+   "url": "https://pastvu.com/p/1593922",
+   "date": "1997",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "B-50 shell under construction, crane, dark steel picket fence, Soviet lamp. [2005 PROXY context]"
+  },
+  {
+   "id": "dr-pv-1593923",
+   "url": "https://pastvu.com/p/1593923",
+   "date": "1997",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "B-50 shell (light-grey panels, orange-brick lower floors), concrete panel site fence, 9-storey panel house in the distance. [2005 PROXY context]"
+  },
+  {
+   "id": "dr-pv-1593925",
+   "url": "https://pastvu.com/p/1593925",
+   "date": "1997",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "From ~(417,2427) looking N: B-50 shell, crane, school 6 3-storey orange-red brick block with dark steel picket fence ~1.5 m, steel lamp with curved arm, spruce. [2005 PROXY context]"
+  },
+  {
+   "id": "dr-pv-1056949",
+   "url": "https://pastvu.com/p/1056949",
+   "date": "1998",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": true,
+   "shows": "Newspaper scan: school 6 and B-50 under construction (low detail). Caption: school first block opened 1995, pool finished ~2001."
+  },
+  {
+   "id": "dr-pv-1276372",
+   "url": "https://pastvu.com/p/1276372",
+   "date": "1960",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption only read: 1960 ясли of the cloth factory at Нагорная/Б.Октябрьская; closed in the 1990s, demolished, replaced by modular kindergarten «Успех»."
+  },
+  {
+   "id": "dr-pv-852185",
+   "url": "https://pastvu.com/p/852185",
+   "date": "1950-1970",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption read: building with shop on ground floor and classes of «Белая школа» upstairs at the corner of Школьная (now Нагорная) and Б.Октябрьская."
+  },
+  {
+   "id": "dr-pv-852186",
+   "url": "https://pastvu.com/p/852186",
+   "date": "1950-1970",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption read: same corner building, facade view."
+  },
+  {
+   "id": "dr-pv-776675",
+   "url": "https://pastvu.com/p/776675",
+   "date": "1958",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption read: «Белая школа» along ул. Школьная."
+  },
+  {
+   "id": "dr-pv-784798",
+   "url": "https://pastvu.com/p/784798",
+   "date": "1950-1990",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption read: another «дом барона» on Нагорная, lived in by workers and later teachers."
+  },
+  {
+   "id": "dr-pv-1442519",
+   "url": "https://pastvu.com/p/1442519",
+   "date": "1950-1990",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption read: house on Школьная (now Нагорная), one of several of this type."
+  },
+  {
+   "id": "dr-pv-1460439",
+   "url": "https://pastvu.com/p/1460439",
+   "date": "1950-1999",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Caption read: fourth «дом барона» (for servants)."
+  },
+  {
+   "id": "dr-pv-648999",
+   "url": "https://pastvu.com/p/648999",
+   "date": "1993-1994",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "School 6 under construction (not viewed)."
+  },
+  {
+   "id": "dr-pv-904445",
+   "url": "https://pastvu.com/p/904445",
+   "date": "1995",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Right bank near п/л «Высота» (not viewed); caption says walking there is no longer easy."
+  },
+  {
+   "id": "dr-pv-1332218",
+   "url": "https://pastvu.com/p/1332218",
+   "date": "2000",
+   "source": "PastVu",
+   "license": "PastVu: rights stay with author/archive as stated on the photo page; viewed only, not redistributable",
+   "viewed": false,
+   "shows": "Tree planting with B-49 and B-57 in background (not viewed)."
+  },
+  {
+   "id": "dr-osm-2025",
+   "url": "https://www.openstreetmap.org/",
+   "date": "2025-12 extract",
+   "source": "OSM",
+   "license": "ODbL",
+   "viewed": true,
+   "shows": "north.osm extract: footprints, start_date tags (1992 B-49, 2002 B-50/51, Нагорная 9, 2003 B-52, 2007 Парковый 4, 2009 Нагорная 10), roads, fences, water."
+  },
+  {
+   "id": "dr-commons-svetlov",
+   "url": "https://commons.wikimedia.org/wiki/Category:Troitsk,_Moscow",
+   "date": "2013 (uploaded)",
+   "source": "Commons (Panoramio, Svetlov Artem)",
+   "license": "CC BY 3.0",
+   "viewed": false,
+   "shows": "Panoramio set near Нагорная/park ((465,2547),(538,2603),(487,2841),(538,2887)); found by geosearch, NOT viewed."
+  }
+ ],
+ "photoCounts": {
+  "1985": 4,
+  "2005": 17,
+  "2025": 13,
+  "note": "1985: 4 viewed ground photos dated 1987-1988 (PastVu 620526, 619949, 1013709, 2687576) + the USGS 1984-10-03 aerial (6 frames viewed). Below the 10-photo goal. 2005: 0 photos dated 2003-2007 found; 13 Yandex 2012 panorama views (LABELLED PROXY) + 4 viewed PastVu photos of 1997-1998 (construction of B-50/school 6). 2025: 13 Yandex 2025 panorama views. Captions of 10 more PastVu photos were read but the images were not viewed (not counted). Per-house multi-angle coverage is thin: most houses are seen from the road side only."
+ }
+}

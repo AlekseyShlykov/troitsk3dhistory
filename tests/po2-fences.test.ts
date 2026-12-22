@@ -7,8 +7,10 @@ import {fenceRuns} from '../src/environment/fences';
 const data=raw as unknown as WorldData;
 describe('PO-2 fences around institutes and the boiler house (owner 2026-12-09)',()=>{
  it('closes each territory with PO-2 panels and leaves gates where routes enter',()=>{
-  const po2=fencesAt(data,2025).filter(f=>f.style==='po2');
-  expect(po2.map(f=>f.id).sort()).toEqual(['po2-fence-138973018','po2-fence-161888583','po2-fence-45855028','po2-fence-45862884','po2-fence-47028373']);
+  // ЦКИТ (138973018) keeps PO-2 in 1985 only: its street side has bar panels on the 2010/2025 panoramas (2026-12-22).
+  const po2=fencesAt(data,2025).filter(f=>f.style==='po2'&&f.id.startsWith('po2-fence-'));
+  expect(po2.map(f=>f.id).sort()).toEqual(['po2-fence-161888583','po2-fence-45855028','po2-fence-45862884','po2-fence-47028373']);
+  expect(fencesAt(data,1985).some(f=>f.id==='po2-fence-138973018')).toBe(true);
   for(const f of po2){expect(f.height).toBe(2);expect(f.evidence).toContain('owner-po2-fences-2026');expect(fenceRuns(f).length).toBeGreaterThan(0);}
   expect(po2.find(f=>f.id==='po2-fence-47028373')!.gaps!.length).toBeGreaterThan(0);
  });
@@ -35,7 +37,8 @@ describe('metal bar fences around schools and kindergartens (owner 2026-12-09)',
   expect(fencesAt(data,2025).find(f=>f.id==='kg9-rod-fence-2025')?.color).toBe('#2e7d64');
   // School 5: owner fence kept for 1985; 2005/2025 follow the panoramas (review 2026-12-15).
   expect(fencesAt(data,1985).some(f=>f.id.startsWith('school-fence-osm-relation-2611805'))).toBe(true);
-  expect(fencesAt(data,2005).find(f=>f.id==='school5-rod-fence-2005')?.color).toBe('#2b2e2c');
+  // 2026-12-22: the same pale grey-green rod fence in 1985 and 2005 (owner; PastVu 1079402, 2000).
+  expect(fencesAt(data,2005).find(f=>f.id==='school5-rod-fence-2005')?.color).toBe('#9eab98');
   expect(fencesAt(data,2025).find(f=>f.id==='school5-panel-fence-2025')?.color).toBe('#a9adab');
  });
 });

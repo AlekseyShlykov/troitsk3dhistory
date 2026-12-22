@@ -2,64 +2,66 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 513,
-      "walkingRoutes": 378,
-      "walkingMetres": 39655.43,
+      "routes": 610,
+      "walkingRoutes": 417,
+      "walkingMetres": 44679.0,
       "kinds": {
-        "secondary": 22,
-        "service": 78,
+        "secondary": 32,
+        "service": 100,
         "pedestrian": 3,
-        "tertiary": 4,
-        "footway": 345,
-        "path": 26,
+        "tertiary": 14,
+        "footway": 368,
+        "path": 39,
         "bridleway": 2,
-        "residential": 11,
+        "residential": 27,
         "trunk": 11,
-        "track": 2,
+        "track": 5,
         "secondary_link": 1,
         "living_street": 6,
         "unclassified": 2
       }
     },
     "2005": {
-      "routes": 676,
-      "walkingRoutes": 408,
-      "walkingMetres": 40707.23,
+      "routes": 772,
+      "walkingRoutes": 438,
+      "walkingMetres": 44253.15,
       "kinds": {
-        "secondary": 22,
-        "service": 202,
+        "secondary": 32,
+        "service": 231,
         "pedestrian": 3,
-        "tertiary": 6,
-        "footway": 365,
-        "path": 36,
+        "tertiary": 15,
+        "footway": 388,
+        "path": 40,
         "bridleway": 2,
-        "residential": 16,
+        "residential": 32,
         "trunk": 12,
-        "track": 2,
+        "track": 5,
         "secondary_link": 1,
         "living_street": 7,
-        "unclassified": 2
+        "unclassified": 3,
+        "tertiary_link": 1
       }
     },
     "2025": {
-      "routes": 770,
-      "walkingRoutes": 454,
-      "walkingMetres": 44475.67,
+      "routes": 1020,
+      "walkingRoutes": 555,
+      "walkingMetres": 55875.3,
       "kinds": {
-        "secondary": 33,
-        "service": 230,
+        "secondary": 48,
+        "service": 322,
         "pedestrian": 4,
-        "tertiary": 7,
-        "footway": 416,
+        "tertiary": 22,
+        "footway": 512,
         "cycleway": 7,
-        "path": 29,
+        "path": 31,
         "bridleway": 2,
-        "residential": 17,
+        "residential": 39,
         "trunk": 12,
-        "track": 3,
-        "secondary_link": 1,
+        "track": 6,
+        "secondary_link": 2,
         "living_street": 7,
-        "unclassified": 2
+        "unclassified": 5,
+        "tertiary_link": 1
       }
     }
   },
@@ -68,6 +70,33 @@
     "kg1-g3-walk",
     "kg1-loop",
     "kg9-east-gate-walk",
+    "kz-desna-road-path-18",
+    "kz-desna-road-path-19",
+    "kz-desna-road-path-20",
+    "kz-desna-road-path-21",
+    "kz-desna-road-path-22",
+    "kz-desna-road-path-23",
+    "kz-fences-path-1",
+    "kz-tekstilshchikov-join-0",
+    "kz-tekstilshchikov-join-2",
+    "kz-tekstilshchikov-join-4",
+    "kz-tekstilshchikov-path-13",
+    "kz-tekstilshchikov-path-16",
+    "kz-tekstilshchikov-path-21",
+    "kz-wedge-north-join-0",
+    "kz-wedge-north-join-1",
+    "kz-wedge-north-join-10",
+    "kz-wedge-north-join-4",
+    "kz-wedge-north-join-6",
+    "kz-wedge-north-join-8",
+    "kz-wedge-north-path-29",
+    "kz-wedge-north-path-30",
+    "kz-wedge-north-path-31",
+    "kz-wedge-north-path-35",
+    "kz-wedge-south-path-18",
+    "kz-wedge-south-path-19",
+    "kz-wedge-south-path-20",
+    "kz-wedge-south-path-21",
     "observed-12-west-walk",
     "observed-north12-play-access",
     "osm-way-1023933110",
@@ -84,6 +113,7 @@
     "osm-way-1139282808",
     "osm-way-116043297",
     "osm-way-121549088",
+    "osm-way-136309225",
     "osm-way-138973008",
     "osm-way-138973011",
     "osm-way-138973016",
@@ -126,12 +156,20 @@
     "osm-way-1456485533",
     "osm-way-147579581",
     "osm-way-170565939",
+    "osm-way-287982685",
+    "osm-way-288090158",
+    "osm-way-288347379",
+    "osm-way-39623057",
     "osm-way-454280143",
+    "osm-way-46876801",
+    "osm-way-47651713",
+    "osm-way-486539814",
     "osm-way-49055863",
     "osm-way-49055864",
     "osm-way-49055868",
     "osm-way-49055869",
     "osm-way-49055870",
+    "osm-way-49418408",
     "osm-way-508986092",
     "osm-way-509378223",
     "osm-way-514592519",
@@ -175,9 +213,12 @@
     "osm-way-694526067",
     "osm-way-694526068",
     "osm-way-701020332",
+    "osm-way-791047569",
+    "osm-way-90924484",
     "osm-way-968854945",
     "osm-way-968854948",
     "osm-way-968854949",
+    "osm-way-971027757",
     "owner-forest-link-west",
     "school3-field-path-1985",
     "school5-avenue-approach",
@@ -699,6 +740,253 @@
           "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-desna-road-path-16",
+      "kind": "footway",
+      "metres": 63.024,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-desna-road-path-17",
+      "kind": "path",
+      "metres": 26.953,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-path-22",
+      "kind": "footway",
+      "metres": 101.626,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.1176,
+          "within3m": 0.451,
+          "within6m": 0.8039
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-south-path-22",
+      "kind": "path",
+      "metres": 96.363,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0213,
+          "within3m": 0.0851,
+          "within6m": 0.1702
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-join-1",
+      "kind": "footway",
+      "metres": 24.522,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.1538,
+          "within3m": 0.3846,
+          "within6m": 0.6923
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-join-3",
+      "kind": "footway",
+      "metres": 8.654,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.4,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-join-5",
+      "kind": "footway",
+      "metres": 7.862,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.25,
+          "within3m": 0.5,
+          "within6m": 0.75
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-2",
+      "kind": "footway",
+      "metres": 4.496,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.3333,
+          "within3m": 0.6667,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-3",
+      "kind": "footway",
+      "metres": 8.731,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-5",
+      "kind": "footway",
+      "metres": 2.436,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-7",
+      "kind": "footway",
+      "metres": 7.241,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.25,
+          "within3m": 0.5,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-9",
+      "kind": "footway",
+      "metres": 22.617,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0833,
+          "within3m": 0.25,
+          "within6m": 0.4167
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-11",
+      "kind": "footway",
+      "metres": 10.732,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.1667,
+          "within3m": 0.3333,
+          "within6m": 0.6667
         }
       }
     },
@@ -6728,6 +7016,25 @@
       }
     },
     {
+      "id": "osm-way-39623057",
+      "kind": "track",
+      "metres": 170.309,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
       "id": "osm-way-40422160",
       "kind": "footway",
       "metres": 309.565,
@@ -6937,6 +7244,234 @@
       }
     },
     {
+      "id": "osm-way-46876801",
+      "kind": "footway",
+      "metres": 122.916,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-47651713",
+      "kind": "footway",
+      "metres": 58.801,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-49418408",
+      "kind": "footway",
+      "metres": 97.681,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-90924484",
+      "kind": "footway",
+      "metres": 262.512,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-116043297",
+      "kind": "footway",
+      "metres": 111.047,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-136309225",
+      "kind": "track",
+      "metres": 100.592,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-287982685",
+      "kind": "footway",
+      "metres": 199.542,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-288090158",
+      "kind": "footway",
+      "metres": 119.64,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-288347379",
+      "kind": "footway",
+      "metres": 406.506,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-486539814",
+      "kind": "footway",
+      "metres": 286.878,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-791047569",
+      "kind": "footway",
+      "metres": 102.352,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-971027757",
+      "kind": "track",
+      "metres": 491.82,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
       "id": "osm-way-49055864",
       "kind": "path",
       "metres": 867.801,
@@ -6997,25 +7532,6 @@
       "id": "osm-way-49055870",
       "kind": "path",
       "metres": 698.568,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-116043297",
-      "kind": "path",
-      "metres": 111.047,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -8263,6 +8779,348 @@
           "within1m": 0.0,
           "within3m": 0.0333,
           "within6m": 0.0333
+        }
+      }
+    },
+    {
+      "id": "kz-desna-road-path-16",
+      "kind": "footway",
+      "metres": 63.024,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-desna-road-path-17",
+      "kind": "path",
+      "metres": 26.953,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "kz-desna-road-path-23",
+      "kind": "path",
+      "metres": 212.827,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-path-21",
+      "kind": "footway",
+      "metres": 114.603,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-path-22",
+      "kind": "footway",
+      "metres": 101.626,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.1176,
+          "within3m": 0.451,
+          "within6m": 0.8039
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-south-path-19",
+      "kind": "path",
+      "metres": 44.097,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0455,
+          "within3m": 0.0909,
+          "within6m": 0.1818
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-south-path-20",
+      "kind": "footway",
+      "metres": 292.219,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0612,
+          "within3m": 0.1769,
+          "within6m": 0.8299
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-south-path-21",
+      "kind": "path",
+      "metres": 77.375,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-south-path-22",
+      "kind": "path",
+      "metres": 96.363,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0213,
+          "within3m": 0.0851,
+          "within6m": 0.1702
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-join-1",
+      "kind": "footway",
+      "metres": 24.522,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.1538,
+          "within3m": 0.3846,
+          "within6m": 0.6923
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-join-3",
+      "kind": "footway",
+      "metres": 8.654,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.4,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-tekstilshchikov-join-5",
+      "kind": "footway",
+      "metres": 7.862,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.25,
+          "within3m": 0.5,
+          "within6m": 0.75
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-2",
+      "kind": "footway",
+      "metres": 4.496,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.3333,
+          "within3m": 0.6667,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-3",
+      "kind": "footway",
+      "metres": 8.731,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-5",
+      "kind": "footway",
+      "metres": 2.436,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-7",
+      "kind": "footway",
+      "metres": 7.241,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.25,
+          "within3m": 0.5,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-9",
+      "kind": "footway",
+      "metres": 22.617,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0833,
+          "within3m": 0.25,
+          "within6m": 0.4167
+        }
+      }
+    },
+    {
+      "id": "kz-wedge-north-join-11",
+      "kind": "footway",
+      "metres": 10.732,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.1667,
+          "within3m": 0.3333,
+          "within6m": 0.6667
         }
       }
     },

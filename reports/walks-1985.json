@@ -1,12 +1,15 @@
 {
   "year": 1985,
   "summary": {
-    "route": 636,
-    "boundary": 15,
+    "route": 697,
+    "boundary": 28,
     "site": 100,
     "loop": 3,
     "forest-edge": 1,
-    "stair": 1
+    "field-edge": 2,
+    "lawn": 1,
+    "stair": 1,
+    "yard": 1
   },
   "walkingOnlyComponents": [],
   "endpoints": {
@@ -1214,6 +1217,10 @@
       "route:osm-way-47450231",
       "route:osm-way-701020331"
     ],
+    "osm-way-39623057": [
+      "field-edge:kw-usgs-1984",
+      "route:osm-way-40422159"
+    ],
     "osm-way-49055863": [
       "route:osm-way-553210730",
       "route:osm-way-514871969"
@@ -1221,6 +1228,54 @@
     "osm-way-553210730": [
       "route:osm-way-49055869",
       "route:osm-way-49055868"
+    ],
+    "osm-way-46876801": [
+      "boundary",
+      "route:osm-way-288347379"
+    ],
+    "osm-way-47651713": [
+      "route:kz-wedge-north-join-4",
+      "route:osm-way-90924484"
+    ],
+    "osm-way-49418408": [
+      "route:osm-way-288347379",
+      "lawn:tx-ya10-p4"
+    ],
+    "osm-way-90924484": [
+      "route:kz-wedge-north-join-0",
+      "route:kz-wedge-north-join-1"
+    ],
+    "osm-way-116043297": [
+      "route:osm-way-49055870",
+      "route:osm-way-49055864"
+    ],
+    "osm-way-136309225": [
+      "route:osm-way-47704413",
+      "boundary"
+    ],
+    "osm-way-287982685": [
+      "route:kz-wedge-north-join-10",
+      "route:osm-way-791047569"
+    ],
+    "osm-way-288090158": [
+      "route:kz-wedge-north-join-6",
+      "route:osm-way-46876808"
+    ],
+    "osm-way-288347379": [
+      "boundary",
+      "route:osm-way-46876801"
+    ],
+    "osm-way-486539814": [
+      "route:kz-tekstilshchikov-join-2",
+      "route:osm-way-46876801"
+    ],
+    "osm-way-791047569": [
+      "route:kz-wedge-north-join-8",
+      "route:osm-way-46876799"
+    ],
+    "osm-way-971027757": [
+      "boundary",
+      "boundary"
     ],
     "osm-way-49055864": [
       "route:osm-way-116043297",
@@ -1237,10 +1292,6 @@
     "osm-way-49055870": [
       "route:osm-way-49055862",
       "route:osm-way-116043297"
-    ],
-    "osm-way-116043297": [
-      "route:osm-way-49055870",
-      "route:osm-way-49055864"
     ],
     "osm-way-121549088": [
       "route:osm-way-49055864",
@@ -1481,6 +1532,114 @@
     "st-sportivnaya-path-3": [
       "route:osm-way-41817311",
       "route:st-sportivnaya-path-2"
+    ],
+    "kz-desna-road-path-18": [
+      "route:osm-way-46876804",
+      "route:osm-way-46876804"
+    ],
+    "kz-desna-road-path-19": [
+      "route:osm-way-429089480",
+      "boundary"
+    ],
+    "kz-desna-road-path-20": [
+      "route:osm-way-47704413",
+      "boundary"
+    ],
+    "kz-desna-road-path-21": [
+      "route:osm-way-47704413",
+      "route:kz-desna-road-path-22"
+    ],
+    "kz-desna-road-path-22": [
+      "route:kz-desna-road-path-21",
+      "boundary"
+    ],
+    "kz-desna-road-path-23": [
+      "route:osm-way-47704413",
+      "boundary"
+    ],
+    "kz-fences-path-1": [
+      "route:osm-way-144338111",
+      "route:osm-way-144338111"
+    ],
+    "kz-tekstilshchikov-path-13": [
+      "route:osm-way-27945797",
+      "boundary"
+    ],
+    "kz-tekstilshchikov-path-16": [
+      "route:osm-way-27950684",
+      "field-edge:tx-usgs-1984"
+    ],
+    "kz-tekstilshchikov-path-21": [
+      "route:osm-way-288347379",
+      "route:osm-way-288347379"
+    ],
+    "kz-wedge-north-path-29": [
+      "route:osm-way-1160529460",
+      "route:osm-way-46876800"
+    ],
+    "kz-wedge-north-path-30": [
+      "route:osm-way-47704414",
+      "route:osm-way-46876800"
+    ],
+    "kz-wedge-north-path-31": [
+      "route:osm-way-90924484",
+      "route:osm-way-47651713"
+    ],
+    "kz-wedge-north-path-35": [
+      "route:osm-way-46876799",
+      "route:osm-way-46876799"
+    ],
+    "kz-wedge-south-path-18": [
+      "route:osm-way-28042400",
+      "route:osm-way-40422159"
+    ],
+    "kz-wedge-south-path-19": [
+      "route:osm-way-40422159",
+      "route:osm-way-39623057"
+    ],
+    "kz-wedge-south-path-20": [
+      "route:osm-way-40422159",
+      "yard:kw-usgs-1984"
+    ],
+    "kz-wedge-south-path-21": [
+      "route:osm-way-47704414",
+      "route:osm-way-151856254"
+    ],
+    "kz-tekstilshchikov-join-0": [
+      "boundary",
+      "route:osm-way-151856253"
+    ],
+    "kz-tekstilshchikov-join-2": [
+      "route:osm-way-486539814",
+      "route:osm-way-1167451621"
+    ],
+    "kz-tekstilshchikov-join-4": [
+      "boundary",
+      "boundary"
+    ],
+    "kz-wedge-north-join-0": [
+      "route:osm-way-90924484",
+      "route:osm-way-46876800"
+    ],
+    "kz-wedge-north-join-1": [
+      "route:osm-way-90924484",
+      "route:osm-way-1160529460"
+    ],
+    "kz-wedge-north-join-4": [
+      "route:osm-way-47651713",
+      "route:osm-way-90924488"
+    ],
+    "kz-wedge-north-join-6": [
+      "route:osm-way-288090158",
+      "route:osm-way-1207244997"
+    ],
+    "kz-wedge-north-join-8": [
+      "route:osm-way-791047569",
+      "route:osm-way-47463151"
+    ],
+    "kz-wedge-north-join-10": [
+      "route:osm-way-287982685",
+      "route:osm-way-47463151"
     ],
     "street-review-10-east-walk": [
       "route:osm-way-1139282802",

@@ -406,6 +406,11 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       for(const a of [-1,1]){batches.add('observed-play-swing-posts','cylinder',mats.play,at(5+a*1.8,1.35,0),new Vector3(.1,2.7,.1));batches.add('observed-play-chains','cylinder',mats.metal,at(5+a*.45,1.6,0),new Vector3(.025,2,.025));}
       batches.add('observed-play-swing-beam','box',mats.playYellow,at(5,2.7,0),new Vector3(3.8,.12,.15),yaw);
       batches.add('observed-play-swing-seat','box',mats.rubber,at(5,.6,0),new Vector3(1,.08,.35),yaw);
+    } else if(object.kind==='monument') {
+      playEquipment(object,x,y,z,yaw,batches,mats);
+      // Solid granite base and pedestal; the figure above is out of reach.
+      const c=Math.cos(yaw),s=Math.sin(yaw),r=2.1,polygon:Point[]=[[-r,-r],[r,-r],[r,r],[-r,r]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
+      collision.colliders.push({id:object.id,polygon,bottom:y,top:y+2.9});
     } else if(object.kind.startsWith('play-')||object.kind==='sign-board'||object.kind==='trail-barrier'||object.kind==='forest-swing'||object.kind==='outdoor-gym') {
       playEquipment(object,x,y,z,yaw,batches,mats);
     } else if(object.kind==='fence') {
@@ -455,6 +460,22 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
   const post=(mat:StandardMaterial,a:number,w:number,h:number,r=.11)=>b.add('play-posts-'+mat.name,'cylinder',mat,at(a,h/2,w),new Vector3(r,h,r));
   const roof=(mat:StandardMaterial,a:number,h:number,w:number,r:number,tall=.8)=>b.add('play-roofs-'+mat.name,'cone',mat,at(a,h+tall/2,w),new Vector3(r*2,tall,r*2),yaw);
   const W=o.width??8,D=o.depth??5;
+  if(o.kind==='monument'){
+    // War memorial (Текстильщиков, 1975), simplified: stepped granite base, tall pedestal and a dark
+    // bronze soldier in a cape with a raised rifle, about 4 m. Proportions from photographs, not measured.
+    const g=m.granite??m.plinth,br=m.bronze??m.metal;
+    box('memorial-steps',g,0,.15,0,4.2,.3,4.2);box('memorial-steps',g,0,.42,0,3.4,.25,3.4);
+    box('memorial-pedestal',g,0,1.65,0,1.9,2.2,1.6);box('memorial-pedestal-cap',g,0,2.82,0,2.15,.16,1.85);
+    const top=2.9;
+    for(const a of [-.22,.22])box('memorial-legs',br,a,top+.85,a>0?.12:-.1,.3,1.7,.38);
+    box('memorial-torso',br,0,top+2.25,0,.85,1.2,.5);
+    box('memorial-cape',br,0,top+1.75,-.38,1.25,2.3,.14,-.12);
+    b.add('play-memorial-head-'+br.name,'sphere',br,at(0,top+3.12,0),new Vector3(.42,.48,.42));
+    box('memorial-arm',br,.5,top+2.75,0,.22,1.05,.24,.25);
+    box('memorial-rifle',br,.62,top+3.45,.05,.08,1.25,.08,.2);
+    box('memorial-arm',br,-.48,top+2.05,.05,.2,.95,.22);
+    return;
+  }
   if(o.kind==='forest-swing'){
     // The uploaded rear-courtyard view shows a simple green frame, not a tower.
     for(const a of [-1.5,1.5])for(const dw of [-.5,.5])b.add('photo-swing-legs','box',m.playGreen,at(a,1.28,dw),new Vector3(.075,2.58,.075),yaw,dw>0?-.18:.18);

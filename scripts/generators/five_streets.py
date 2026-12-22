@@ -1,7 +1,9 @@
 """Спортивная, Пушковых, Школьная, Лесная и Пионерская by era (owner request 2026-12-18).
 
-One spec per street: data/overrides/streets-2026-12-19/<street>.json, with the
-matching sources in data/processed/evidence/streets-2026-12-19/<street>.json.
+One spec per street: data/overrides/<layer>/<street>.json, with the matching
+sources in data/processed/evidence/<layer>/<street>.json, for each layer in
+LAYERS (the five streets of 2026-12-19; Курочкина–Б. Октябрьская, Текстильщиков
+and the road to the Desna of 2026-12-22).
 Photographs, panoramas and imagery were viewed as references only. Positions
 are estimates (±5–15 m); anything without supporting evidence is skipped.
 """
@@ -12,12 +14,12 @@ import math
 from chronology import stage_at
 
 YEARS = (1985, 2005, 2025)
+LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22')
 FACADE = {'brick': 'brick', 'panel': 'panel', 'render': 'paint', 'paint': 'paint', 'siding': 'paint', 'stucco': 'paint'}
 
 
 def _specs(root):
-    folder = root/'data/overrides/streets-2026-12-19'
-    return [json.loads(p.read_text()) for p in sorted(folder.glob('*.json'))] if folder.exists() else []
+    return [json.loads(p.read_text()) for layer in LAYERS for p in sorted((root/'data/overrides'/layer).glob('*.json'))]
 
 
 def _ok(item):
@@ -50,9 +52,8 @@ def _facade(material):
 
 
 def apply_street_evidence(data, root):
-    folder = root/'data/processed/evidence/streets-2026-12-19'
-    if folder.exists():
-        for p in sorted(folder.glob('*.json')):
+    for layer in LAYERS:
+        for p in sorted((root/'data/processed/evidence'/layer).glob('*.json')):
             data['evidence'].extend(json.loads(p.read_text()))
 
 
@@ -103,12 +104,19 @@ def apply_street_buildings(data, root):
 def apply_street_routes(data, root):
     """After the 1985/2005 path passes: date existing streets and add observed paths."""
     routes = {r['id']: r for r in data['roads']+data['environment']['paths']}
+    # Date every existing street first, so new paths can join any route of their era.
+    for spec in _specs(root):
+        for row in spec.get('paths', []):
+            if _ok(row) and row.get('road') and spec.get('openCrossings'):
+                _date_road(routes[row['road']], row, spec['street']+': '+row.get('note', ''))
     for spec in _specs(root):
         tag = spec['id']
         for i, row in enumerate(spec.get('paths', [])):
             if not _ok(row):
                 continue
             note = spec['street']+': '+row.get('note', '')
+            if row.get('road') and spec.get('openCrossings'):
+                continue
             if row.get('road'):
                 r = routes[row['road']]
                 for year in row['eras']:
@@ -127,6 +135,68 @@ def apply_street_routes(data, root):
             data['environment']['paths'].append(path)
             routes[path['id']] = path
             _join_ends(path, row['eras'], data)
+    for spec in _specs(root):
+        if spec.get('openCrossings'):
+            _join_dated_roads(spec, routes, data)
+
+
+def _date_road(r, row, note):
+    for year in row['eras']:
+        if any(p['year'] == year for p in r['periods']):
+            continue
+        period = dict(year=year, confidence=_confidence(row), evidence=row['evidence'], note=note)
+        if row.get('width'):
+            period['width'] = row['width']
+        if row.get('surface'):
+            period['surface'] = row['surface']
+        r['periods'].append(period)
+
+
+PEDESTRIAN = {'footway', 'path', 'pedestrian', 'steps', 'track', 'bridleway'}
+
+
+def _present(year, data, skip):
+    removed = set(data['environment'].get('removed_ids', []))
+    out = []
+    for r in data['roads']+data['environment']['paths']:
+        if r['id'] == skip or r['id'] in removed:
+            continue
+        p = next((p for p in r.get('periods') or [] if p['year'] == year and p.get('evidence')
+                  and p.get('confidence') in ('verified', 'inferred')), None)
+        if p:
+            out.append((r['id'], p.get('points') or r['points'], p.get('width') or r['width']))
+    return out
+
+
+def _join_dated_roads(spec, routes, data, reach=30):
+    """An OSM footway dated back to 1985/2005 may end at a route that only exists later. Join each loose
+    end to the nearest route of that era with a short inferred stub (not an observed alignment)."""
+    k = 0
+    cache = {}
+    for row in spec.get('paths', []):
+        if not (_ok(row) and row.get('road')):
+            continue
+        r = routes[row['road']]
+        if r['kind'] not in PEDESTRIAN:
+            continue
+        for year in row['eras']:
+            if year == 2025:
+                continue
+            present = cache.setdefault(year, _present(year, data, None))
+            for end in (r['points'][0], r['points'][-1]):
+                near = [(d - w/2, q, rid) for rid, line, w in present if rid != r['id']
+                        for a, b in zip(line, line[1:]) for d, q in [_nearest(end, a, b)]]
+                best = min(near, default=(math.inf, None, None))
+                if best[0] <= 0.05 or best[0] > reach:
+                    continue
+                stub = dict(id='%s-join-%d' % (spec['id'], k), name='', kind='footway', width=1.5,
+                            points=[list(end), [round(best[1][0], 2), round(best[1][1], 2)]], surface='ground', sidewalk=None,
+                            periods=[dict(year=year, confidence='inferred', evidence=row['evidence'],
+                                          note=spec['street']+': стык дорожки с маршрутом той же эпохи оценочный.')])
+                k += 1
+                data['environment']['paths'].append(stub)
+                routes[stub['id']] = stub
+                cache[year].append((stub['id'], stub['points'], stub['width']))
 
 
 def _nearest(p, a, b):
@@ -160,6 +230,47 @@ def _join_ends(path, eras, data, reach=30):
             else:
                 pts.append(q)
             path['periods'][0]['note'] += ' Стык с соседней дорожкой оценочный.'
+
+
+WALKING = {'footway', 'path', 'pedestrian', 'steps', 'track', 'bridleway', 'service', 'residential', 'living_street', 'cycleway'}
+
+
+def _cross(a, b, c, d):
+    den = (b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0])
+    if abs(den) < 1e-9:
+        return None
+    t = ((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/den
+    u = ((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/den
+    return t if 0 <= t <= 1 and 0 <= u <= 1 else None
+
+
+def _open_crossings(fence, data):
+    """A fence line drawn ±5–15 m from photographs must not wall off a route of the same era:
+    leave a gate-sized opening where one crosses (inferred, not observed)."""
+    if sum(math.dist(a, b) for a, b in zip(fence['points'], fence['points'][1:])) < 8:
+        return  # a gate across a lane stays closed
+    years = [y for y in YEARS if fence['from'] <= y <= fence['to']]
+    removed = set(data['environment'].get('removed_ids', []))
+    gaps = list(fence.get('gaps') or [])
+    for r in data['roads']+data['environment']['paths']:
+        if r['id'] in removed or r['kind'] not in WALKING:
+            continue
+        if not any(p['year'] in years for p in r.get('periods') or []):
+            continue
+        width = max(3.0, min(8.0, r.get('width', 2)+1.5))
+        for k, (a, b) in enumerate(zip(fence['points'], fence['points'][1:])):
+            length = math.dist(a, b)
+            for c, d in zip(r['points'], r['points'][1:]):
+                t = _cross(a, b, c, d)
+                if t is None:
+                    continue
+                at = t*length
+                if any(g['segment'] == k and g['start']-1 <= at <= g['end']+1 for g in gaps):
+                    continue
+                gaps.append(dict(segment=k, start=round(max(0, at-width/2), 2), end=round(min(length, at+width/2), 2)))
+    if len(gaps) > len(fence.get('gaps') or []):
+        fence['gaps'] = gaps
+        fence['note'] += ' Проёмы там, где через линию проходят дорожки той же эпохи, оценочные.'
 
 
 def _fence_edit(fence, edit):
@@ -208,6 +319,8 @@ def apply_street_environment(data, root):
                          confidence=_confidence(row), evidence=row['evidence'], note=street+': '+row.get('note', ''))
                 if row.get('gaps'):
                     f['gaps'] = row['gaps']
+                if spec.get('openCrossings'):
+                    _open_crossings(f, data)
                 env['fences'].append(f)
         for i, row in enumerate(spec.get('parking', [])):
             if not _ok(row):
@@ -223,6 +336,13 @@ def apply_street_environment(data, root):
                     confidence=_confidence(row), evidence=row['evidence'],
                     note=street+': '+row.get('note', '')+' Разметка мест условная.',
                     rows=[dict(start=a, end=b, inset=2.6, count=count)]))
+        apply_street_objects(env, spec)
+        for i, row in enumerate(spec.get('spaces', [])):
+            if _ok(row):
+                for run in _runs(row['eras']):
+                    env['spaces'].append(dict(id='%s-space-%d-%d' % (tag, i, run[0]), name=street, points=row['points'],
+                                              style=row['style'], lift=0.02, **{'from': run[0], 'to': run[-1]},
+                                              confidence=_confidence(row), evidence=row['evidence'], note=street+': '+row.get('note', '')))
         for i, row in enumerate(spec.get('playgrounds', [])):
             if not _ok(row):
                 continue
@@ -247,6 +367,25 @@ def apply_street_environment(data, root):
                                                yaw=item.get('yaw', yaw), **dated))
 
 
+def apply_street_objects(env, spec):
+    """Monuments and other single objects; a slab plaza under a monument when given."""
+    for i, row in enumerate(spec.get('objects', [])):
+        if not _ok(row):
+            continue
+        for run in _runs(row['eras']):
+            dated = {'from': run[0], 'to': run[-1], 'confidence': _confidence(row), 'evidence': row['evidence'],
+                     'note': spec['street']+': '+row.get('note', '')}
+            key = '%s-object-%d-%d' % (spec['id'], i, run[0])
+            env['objects'].append(dict(id=key, kind=row['kind'], position=row['position'], yaw=row.get('yaw', 0), **dated))
+            if row.get('plaza'):
+                (cx, cz), (w, d) = row['position'], row['plaza']
+                c, s_ = math.cos(row.get('yaw', 0)), math.sin(row.get('yaw', 0))
+                corners = [(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)]
+                env['spaces'].append(dict(id=key+'-plaza', name=spec['street']+' · площадка у памятника',
+                                          points=[[round(cx+c*a+s_*b, 2), round(cz-s_*a+c*b, 2)] for a, b in corners],
+                                          style='slabs', lift=0.03, **dated))
+
+
 def street_zones(root, year):
     """Greenery zones for greenery_1985.plant."""
     zones = []
@@ -269,9 +408,37 @@ def _inside(p, poly):
     return c
 
 
+def _samples(poly, n=12):
+    xs, zs = [p[0] for p in poly], [p[1] for p in poly]
+    pts = [[min(xs)+(max(xs)-min(xs))*(i+.5)/n, min(zs)+(max(zs)-min(zs))*(j+.5)/n] for i in range(n) for j in range(n)]
+    return [p for p in pts if _inside(p, poly)]
+
+
+def _apply_street_woods(data, root):
+    """Dated woodland the photographs and imagery show (e.g. before later housing). An era whose
+    area is already mostly wooded in the game is skipped, so forests are not planted twice."""
+    for spec in _specs(root):
+        for i, row in enumerate(spec.get('land', [])):
+            if not _ok(row):
+                continue
+            pts = _samples(row['points'])
+            eras = []
+            for y in row['eras']:
+                woods = [l for l in data['land'] if l['kind'] in ('wood', 'forest') and
+                         (not l.get('periods') or any(p['year'] == y for p in l['periods']))]
+                covered = sum(any(_inside(p, l['points']) for l in woods) for p in pts)
+                if not pts or covered < .3*len(pts):
+                    eras.append(y)
+            if eras:
+                data['land'].append(dict(id='%s-land-%d' % (spec['id'], i), kind=row['kind'], points=row['points'],
+                                         periods=[dict(year=y, confidence=_confidence(row), evidence=row['evidence'],
+                                                       note=spec['street']+': '+row.get('note', '')) for y in eras]))
+
+
 def apply_street_clearings(data, root):
     """After planting: open lawns, fields and yards that photographs show treeless."""
     env = data['environment']
+    _apply_street_woods(data, root)
     for spec in _specs(root):
         for clearing in spec.get('clearings', []):
             years = set(clearing['eras'])

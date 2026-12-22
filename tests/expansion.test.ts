@@ -35,7 +35,8 @@ describe('district expansion and evidence boundaries',()=>{
   expect(stageAt(get('138973020'),1985)).toBe('absent');expect(stageAt(get('138973020'),2005)).toBe('absent');expect(stageAt(get('138973020'),2025)).toBe('complete');
   expect(get('44104666').floors.value).toBe(9);expect(get('144481259').floors.value).toBe(17);
   expect(get('138966478').civic!.value.lowerHeight).toBeLessThan(get('138966478').height.value/2);
-  const unknown=data.buildings.filter(b=>b.observedPeriods?.length===1&&b.completed.value===null);
+  // Buildings seen only in 2025 (demolished 1985-only houses of the 2026-12-22 review have observedPeriods [1985]).
+  const unknown=data.buildings.filter(b=>b.observedPeriods?.length===1&&b.observedPeriods[0]===2025&&b.completed.value===null);
   // 2026-12-08: many former 2025-only volumes now carry a separate 2005 observation; the rest stay out of 1985.
   expect(unknown.length).toBeGreaterThan(0);expect(snapshot(data,1985).some(b=>unknown.some(u=>u.id===b.id))).toBe(false);
  });

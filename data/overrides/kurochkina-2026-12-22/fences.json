@@ -1,0 +1,1014 @@
+{
+ "id": "kz-fences",
+ "street": "Ограды ТРИНИТИ, ИЗМИРАН, школы 5 и гаражи Юбилейной",
+ "note": "Разбор 22 декабря 2026 года; положения ±5–15 м, по аэрофото ±15–20 м.",
+ "buildings": [
+  {
+   "id": "osm-way-44104662",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "fz-etomesto-1984",
+      "fz-pv-810903",
+      "fz-pv-810904",
+      "fz-pv-693475",
+      "fz-pv-693474",
+      "fz-pv-1298722",
+      "fz-pv-1289801",
+      "fz-pv-1318450"
+     ],
+     "look": {
+      "wall": "#e6e2d6",
+      "wallMaterial": "render",
+      "base": "#6b6b66",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#5a5a55",
+      "entrances": "~44–46 steel swing gates facing NW onto the lane",
+      "other": "blank whitewashed SE rear wall with drain spouts and vent pipes; 0.35 m grey plinth; low mono-pitch roof with dark eaves, stepping in places; height ~2.8 m"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "fz-ya-2012-gsk"
+     ],
+     "look": {
+      "wall": "#e2dccb",
+      "wallMaterial": "render",
+      "base": "#6b6b66",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#5a5a55",
+      "entrances": "steel gates, mixed green #3f6b45 / grey #7d8082 / brown #6b4a32",
+      "other": "graffiti on walls (2012)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "fz-sat-google",
+      "fz-sat-yandex",
+      "fz-ya-2025-gsk"
+     ],
+     "look": {
+      "wall": "#e2dccb",
+      "wallMaterial": "render",
+      "base": "#6b6b66",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#73786f",
+      "entrances": "steel gates, mixed colours",
+      "other": "grey segmented roofs on satellite"
+     }
+    }
+   }
+  },
+  {
+   "id": "new-fz-gsk3-nw-row",
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "fz-etomesto-1984"
+     ],
+     "look": {
+      "wall": "#e6e2d6",
+      "wallMaterial": "render"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "fz-ya-2012-gsk",
+      "fz-sat-google"
+     ],
+     "look": {
+      "wall": "#e2dccb",
+      "wallMaterial": "render"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "fz-sat-google",
+      "fz-ya-2025-gsk"
+     ],
+     "look": {
+      "wall": "#e2dccb",
+      "wallMaterial": "render"
+     }
+    }
+   }
+  }
+ ],
+ "newBuildings": [
+  {
+   "id": "new-fz-gsk3-nw-row",
+   "osmId": null,
+   "address": "Капитальные гаражи (второй ряд) между Юбилейной, 5 и 7",
+   "name": null,
+   "footprint": [
+    [
+     408.1,
+     428.2
+    ],
+    [
+     506.7,
+     547.7
+    ],
+    [
+     501.7,
+     551.8
+    ],
+    [
+     403.1,
+     432.3
+    ]
+   ],
+   "kind": "garages",
+   "floors": {
+    "value": 1,
+    "confidence": "inferred",
+    "evidence": [
+     "fz-etomesto-1984",
+     "fz-ya-2012-gsk",
+     "fz-sat-google",
+     "fz-ya-2025-gsk"
+    ],
+    "note": "Existence verified only on the 1984 satellite image (two rows clearly separated by a light lane). Depth 6.5 m, lane 5.5 m: offsets 5.5–12 m NW of the OSM row NW edge, ±5–10 m (etomesto georeference). Same age as the SE row: both on the 1984 image, so neither can be shown older. Later presence is inferred."
+   },
+   "height": {
+    "value": 2.7,
+    "confidence": "inferred",
+    "evidence": [
+     "fz-etomesto-1984",
+     "fz-ya-2012-gsk",
+     "fz-sat-google",
+     "fz-ya-2025-gsk"
+    ],
+    "note": "Второй ряд ГСК-3 на снимке 1984 года; высота оценена."
+   },
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "started": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "demolished": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "series": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [],
+    "note": ""
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "fz-etomesto-1984",
+     "fz-ya-2012-gsk",
+     "fz-sat-google",
+     "fz-ya-2025-gsk"
+    ],
+    "note": "Existence verified only on the 1984 satellite image (two rows clearly separated by a light lane). Depth 6.5 m, lane 5.5 m: offsets 5.5–12 m NW of the OSM row NW edge, ±5–10 m (etomesto georeference). Same age as the SE row: both on the 1984 image, so neither can be shown older. Later presence is inferred."
+   },
+   "presence": {
+    "value": "Existence verified only on the 1984 satellite image (two rows clearly separated by a light lane). Depth 6.5 m, lane 5.5 m: offsets 5.5–12 m NW of the OSM row NW edge, ±5–10 m (etomesto georeference). Same age as the SE row: both on the 1984 image, so neither can be shown older. Later presence is inferred.",
+    "confidence": "inferred",
+    "evidence": [
+     "fz-etomesto-1984",
+     "fz-ya-2012-gsk",
+     "fz-sat-google",
+     "fz-ya-2025-gsk"
+    ],
+    "note": ""
+   },
+   "states": [],
+   "tags": {
+    "note": "historic reconstruction"
+   },
+   "background": false,
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "verified",
+     "evidence": [
+      "fz-etomesto-1984",
+      "fz-ya-2012-gsk",
+      "fz-sat-google",
+      "fz-ya-2025-gsk"
+     ],
+     "note": "Existence verified only on the 1984 satellite image (two rows clearly separated by a light lane). Depth 6.5 m, lane 5.5 m: offsets 5.5–12 m NW of the OSM row NW edge, ±5–10 m (etomesto georeference). Same age as the SE row: both on the 1984 image, so neither can be shown older. Later presence is inferred."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "fz-etomesto-1984",
+      "fz-ya-2012-gsk",
+      "fz-sat-google",
+      "fz-ya-2025-gsk"
+     ],
+     "note": "Existence verified only on the 1984 satellite image (two rows clearly separated by a light lane). Depth 6.5 m, lane 5.5 m: offsets 5.5–12 m NW of the OSM row NW edge, ±5–10 m (etomesto georeference). Same age as the SE row: both on the 1984 image, so neither can be shown older. Later presence is inferred."
+    },
+    {
+     "year": 2025,
+     "confidence": "inferred",
+     "evidence": [
+      "fz-etomesto-1984",
+      "fz-ya-2012-gsk",
+      "fz-sat-google",
+      "fz-ya-2025-gsk"
+     ],
+     "note": "Existence verified only on the 1984 satellite image (two rows clearly separated by a light lane). Depth 6.5 m, lane 5.5 m: offsets 5.5–12 m NW of the OSM row NW edge, ±5–10 m (etomesto georeference). Same age as the SE row: both on the 1984 image, so neither can be shown older. Later presence is inferred."
+    }
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "service",
+   "surface": "ground",
+   "width": 5.5,
+   "points": [
+    [
+     406.4,
+     421.8
+    ],
+    [
+     410.3,
+     426.4
+    ],
+    [
+     508.9,
+     545.9
+    ],
+    [
+     521.6,
+     561.4
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-etomesto-1984",
+    "fz-ya-2012-gsk",
+    "fz-pv-1298723"
+   ],
+   "note": "Dirt lane between the two garage rows; extends ~20 m NE to the 2025 gate and Юбилейная, ~6 m SW to the S gate."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "footway",
+   "surface": "slabs",
+   "width": 2.0,
+   "points": [
+    [
+     419.6,
+     418.7
+    ],
+    [
+     518.2,
+     538.3
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-pv-1318450",
+    "fz-pv-693474",
+    "fz-etomesto-1984"
+   ],
+   "note": "Concrete sidewalk along the blank SE wall of the SE row. 2005/2025 not checked."
+  }
+ ],
+ "parking": [],
+ "fences": [
+  {
+   "eras": [
+    1985
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#c9c8bf",
+   "points": [
+    [
+     543.5,
+     1074.4
+    ],
+    [
+     745.2,
+     1612.8
+    ],
+    [
+     804.0,
+     1668.8
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-pv-974483",
+    "fz-pv-1226895"
+   ],
+   "note": "Same panels seen 1991→2025; 1985 inferred from 1991 photo and 1979–80 corner photo. Plain lower slab with faint vertical ribs + cornice + openwork band of round holes; panels ~3.5–4 m; 3–4 strands of barbed wire on brackets (add if renderer supports). Raw unpainted grey concrete."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#e4e4de",
+   "points": [
+    [
+     543.5,
+     1074.4
+    ],
+    [
+     745.2,
+     1612.8
+    ],
+    [
+     804.0,
+     1668.8
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-pv-1554985",
+    "fz-ya-2010-triniti-w",
+    "fz-ya-2025-triniti-w"
+   ],
+   "note": "Verified 22→23 (1999–2000 photo + 2010 and 2025 panoramas; 2005 bracketed). Painted white / very light grey by 2010. Barbed wire on top. Segment 23→24 (NE end of Октябрьский) inferred continuation. Slab sidewalk + clipped hedge + young trees along the street side."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#d6d5cc",
+   "points": [
+    [
+     804.0,
+     1668.8
+    ],
+    [
+     869.9,
+     1580.7
+    ],
+    [
+     904.0,
+     1604.4
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-pv-1226895"
+   ],
+   "note": "No panoramas exist on Зелёная/Садовая/Индустриальная. Same panel type assumed. Gap 6 m for Проходная N3 at (907,1606)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#d6d5cc",
+   "points": [
+    [
+     909.0,
+     1607.8
+    ],
+    [
+     938.8,
+     1628.5
+    ],
+    [
+     995.7,
+     1572.5
+    ],
+    [
+     1176.1,
+     1735.8
+    ],
+    [
+     1344.0,
+     1857.8
+    ],
+    [
+     1267.3,
+     1986.9
+    ],
+    [
+     1427.8,
+     2090.0
+    ],
+    [
+     1742.7,
+     2030.3
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-pv-1226895"
+   ],
+   "note": "Corner near pt 28 (996,1572) seen 1979–80 as light panel fence. Rest unchecked. Gap 8 m for Проходная №4 (1747,2030). Зелёная and Садовая dead-end at this wall."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 2.2,
+   "color": "#2f4a3a",
+   "points": [
+    [
+     1935.3,
+     1941.6
+    ],
+    [
+     1596.8,
+     1039.9
+    ],
+    [
+     1583.9,
+     1039.8
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-ya-2010-triniti-e",
+    "fz-ya-2025-triniti-e"
+   ],
+   "note": "NOT concrete: dark green vertical bar panels, square posts, razor/barbed wire on top (~0.3 m extra). Seen at one viewpoint (1775,1423) in 2010 and 2025; rest of the side assumed same. 2005 via 2010 proxy."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#e8e6de",
+   "points": [
+    [
+     994.6,
+     1060.3
+    ],
+    [
+     963.9,
+     1062.1
+    ],
+    [
+     930.9,
+     1062.2
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-pv-903706",
+    "fz-ya-2025-pushkovykh"
+   ],
+   "note": "1976–79 photo shows a plain smooth white rendered wall with coping beside the Проходная №1 pavilion. From the 2025 street only garages, parking and a green 3D mesh are visible; the wall line itself is hidden."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 2.5,
+   "color": "#e8e6de",
+   "points": [
+    [
+     923.9,
+     1062.2
+    ],
+    [
+     584.9,
+     1062.8
+    ],
+    [
+     543.5,
+     1074.4
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-pv-903706"
+   ],
+   "note": "Continuation west of the checkpoint to the SW corner at Октябрьский. Brick garages near (850–900,1055–1065) may stand against this wall."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 2.0,
+   "color": "#2f8a6a",
+   "points": [
+    [
+     393.645,
+     679.394
+    ],
+    [
+     513.943,
+     577.08
+    ],
+    [
+     497.41,
+     556.943
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-ya-2025-ckit-1",
+    "fz-ya-2025-ckit-2"
+   ],
+   "note": "Welded vertical round-bar panels, ~3 m bays, square posts, top+bottom rails; ~4 m from kerb. Double-leaf vehicle gate in the same bars at the driveway to bldg 7, centre ≈ (435.2,644.1), ~6 m wide.",
+   "gaps": [
+    {
+     "segment": 0,
+     "start": 52.0,
+     "end": 57.0
+    }
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "picket",
+   "height": 2.0,
+   "color": "#9a9c98",
+   "points": [
+    [
+     393.645,
+     679.394
+    ],
+    [
+     513.943,
+     577.08
+    ],
+    [
+     497.41,
+     556.943
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-ya-2010-ckit"
+   ],
+   "note": "2010 panorama used as an explicitly labelled 2005 proxy: same welded bar panels, unpainted grey/galvanised, round-pipe posts.",
+   "gaps": [
+    {
+     "segment": 0,
+     "start": 52.0,
+     "end": 57.0
+    }
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.0,
+   "color": "#c9c8bf",
+   "points": [
+    [
+     497.41,
+     556.943
+    ],
+    [
+     397.21,
+     439.968
+    ],
+    [
+     314.704,
+     474.755
+    ],
+    [
+     374.853,
+     630.113
+    ],
+    [
+     393.645,
+     679.394
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "fz-ya-2025-ckit-nw",
+    "fz-ya-2025-gsk"
+   ],
+   "note": "Not seen. At the NW corner (2025) no fence is visible through dense undergrowth; at the garage-lane entrance a dark green profiled-sheet fence (#2e4a36, ~2 m) runs along the NW side of the lane. Placeholder only — the owner may prefer to drop these sides or use solid-metal."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "picket",
+   "height": 2.2,
+   "color": "#3b3f3a",
+   "points": [
+    [
+     410.6,
+     422.3
+    ],
+    [
+     406.1,
+     426.0
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-pv-1298723"
+   ],
+   "note": "Double-leaf steel gate: lower ~1.2 m solid sheet, vertical bars above. 2005/2025 unknown."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 2.0,
+   "color": "#2f6b3a",
+   "points": [
+    [
+     523.8,
+     559.5
+    ],
+    [
+     519.4,
+     563.2
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "fz-ya-2025-gsk"
+   ],
+   "note": "Green bar double gate; not present in 2012 (open lane)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#d6d5cc",
+   "points": [
+    [
+     1750.5,
+     2028.9
+    ],
+    [
+     1913.3,
+     1998.1
+    ],
+    [
+     1935.3,
+     1941.6
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kz-owner-triniti-2026-12-22"
+   ],
+   "note": "Unchecked; gate node 2304861503 at (1953,2042) lies just outside. Тип по заявлению владельца и западной стороне; не проверен по снимкам."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#c9c8bf",
+   "points": [
+    [
+     1935.3,
+     1941.6
+    ],
+    [
+     1596.8,
+     1039.9
+    ],
+    [
+     1583.9,
+     1039.8
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kz-owner-triniti-2026-12-22"
+   ],
+   "note": "No 1985 evidence; owner asked for a concrete fence along ТРИНИТИ, so PO-2 is a plausible Soviet-era placeholder. Unverified. Тип по заявлению владельца и западной стороне; не проверен по снимкам."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "style": "po2",
+   "height": 2.4,
+   "color": "#d6d5cc",
+   "points": [
+    [
+     1583.9,
+     1039.8
+    ],
+    [
+     1423.3,
+     1198.3
+    ],
+    [
+     1301.2,
+     1242.1
+    ],
+    [
+     1292.5,
+     1306.6
+    ],
+    [
+     1288.2,
+     1312.0
+    ],
+    [
+     1260.0,
+     1532.8
+    ],
+    [
+     1195.3,
+     1603.9
+    ],
+    [
+     1065.2,
+     1533.1
+    ],
+    [
+     913.8,
+     1383.2
+    ],
+    [
+     917.0,
+     1360.2
+    ],
+    [
+     925.9,
+     1361.1
+    ],
+    [
+     970.1,
+     1323.6
+    ],
+    [
+     1046.3,
+     1256.5
+    ],
+    [
+     1057.3,
+     1255.3
+    ],
+    [
+     1082.7,
+     1251.2
+    ],
+    [
+     1100.3,
+     1249.2
+    ],
+    [
+     1066.5,
+     1142.3
+    ],
+    [
+     994.6,
+     1060.3
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kz-owner-triniti-2026-12-22"
+   ],
+   "note": "No imagery checked (no panoramas on Индустриальная). Lowest confidence; leave a 6 m gap at Проходная №2 (pt 9) if gates are modelled. Тип по заявлению владельца и западной стороне; не проверен по снимкам."
+  }
+ ],
+ "playgrounds": [],
+ "greenery": {
+  "1985": {
+   "groves": [],
+   "rows": [],
+   "shrubs": [],
+   "singles": [],
+   "note": ""
+  },
+  "2005": {
+   "groves": [],
+   "rows": [],
+   "shrubs": [],
+   "singles": [],
+   "note": ""
+  },
+  "2025": {
+   "groves": [],
+   "rows": [],
+   "shrubs": [],
+   "singles": [],
+   "note": ""
+  }
+ },
+ "greeneryRefs": {
+  "1985": [
+   "fz-pv-1318450",
+   "fz-pv-1315689"
+  ],
+  "2005": [
+   "fz-pv-1554985",
+   "fz-ya-2010-triniti-w",
+   "fz-ya-2010-triniti-e",
+   "fz-ya-2010-ckit",
+   "fz-ya-2012-gsk",
+   "fz-pv-1572065"
+  ],
+  "2025": [
+   "fz-ya-2025-triniti-w",
+   "fz-ya-2025-triniti-e",
+   "fz-ya-2025-pushkovykh",
+   "fz-geocode-yub7",
+   "fz-ya-2025-ckit-1",
+   "fz-ya-2025-ckit-2"
+  ]
+ },
+ "openCrossings": true,
+ "land": [],
+ "fenceEdits": [
+  {
+   "id": "po2-fence-138973018",
+   "eras": [
+    2005,
+    2025
+   ],
+   "why": "В 2005 (панорама 2010 года) и 2025 годах вдоль улицы — сварные прутковые секции; остальные стороны — отдельная линия.",
+   "evidence": []
+  },
+  {
+   "id": "school-fence-osm-relation-2611805-0",
+   "eras": [
+    1985
+   ],
+   "set": {
+    "height": 1.7,
+    "color": "#9eab98",
+    "gaps": [
+     {
+      "segment": 2,
+      "start": 50.49,
+      "end": 53.89
+     },
+     {
+      "segment": 6,
+      "start": 46.51,
+      "end": 49.91
+     },
+     {
+      "segment": 9,
+      "start": 62.7,
+      "end": 79.3
+     },
+     {
+      "segment": 10,
+      "start": 30.87,
+      "end": 34.87
+     },
+     {
+      "segment": 10,
+      "start": 70.52,
+      "end": 73.52
+     },
+     {
+      "segment": 9,
+      "start": 14.69,
+      "end": 18.69
+     },
+     {
+      "segment": 3,
+      "start": 0,
+      "end": -21.51
+     }
+    ],
+    "points": [
+     [
+      183.4,
+      624.0
+     ],
+     [
+      200.3,
+      597.9
+     ],
+     [
+      214.5,
+      521.7
+     ],
+     [
+      228.7,
+      446.9
+     ],
+     [
+      244.4,
+      360.8
+     ],
+     [
+      205.3,
+      352.6
+     ],
+     [
+      162.1,
+      381.8
+     ],
+     [
+      134.6,
+      342.2
+     ],
+     [
+      132.4,
+      339.3
+     ],
+     [
+      131.4,
+      340.0
+     ],
+     [
+      38.0,
+      402.5
+     ],
+     [
+      183.4,
+      624.0
+     ]
+    ]
+   },
+   "evidence": [
+    "fz-pv-1079402"
+   ],
+   "why": "Та же сварная ограда из круглых прутков, что и в 2005 году (по словам владельца); цвет по снимку 2000 года."
+  },
+  {
+   "id": "school5-rod-fence-2005",
+   "eras": [
+    2005
+   ],
+   "set": {
+    "height": 1.7,
+    "color": "#9eab98"
+   },
+   "evidence": [
+    "fz-pv-1079402"
+   ],
+   "why": "В 2000 году секции светло-серо-зелёные (местами тёмно-коричневые); к 2012 году перекрашены почти в чёрный."
+  }
+ ],
+ "clearings": [],
+ "objects": []
+}

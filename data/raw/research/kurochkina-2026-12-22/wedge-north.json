@@ -1,0 +1,5721 @@
+{
+ "area": "wedge-north (wedge Курочкина/Б.Октябрьская, z≥2150, incl. E frontage of Б.Окт ≤75 m and Фабричная площадь)",
+ "precision": "Positions from the 1984 aerial ±5–10 m (calibrated on OSM 30/32/33); panorama-based fence lines ±8 m; OSM footprints as given.",
+ "buildings": [
+  {
+   "id": "osm-way-40077374",
+   "address": "мкр В, д. 30 (В-30)",
+   "footprint": [
+    [
+     676.5,
+     2191.5
+    ],
+    [
+     690.0,
+     2191.5
+    ],
+    [
+     689.8,
+     2275.4
+    ],
+    [
+     676.2,
+     2275.3
+    ],
+    [
+     676.3,
+     2266.0
+    ],
+    [
+     676.3,
+     2246.5
+    ],
+    [
+     676.4,
+     2225.5
+    ],
+    [
+     676.4,
+     2207.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wall": "#dcdcd6",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "stacked loggias/balconies, mostly open in 1985, mixed glazing later",
+      "entrances": "4 entrances on W side (x≈676) facing yard road x≈664 (OSM entrance nodes), concrete canopies",
+      "shopfront": "none"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-kur5-610-2333"
+     ],
+     "look": {
+      "wall": "#dcdcd6",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "stacked loggias/balconies, mostly open in 1985, mixed glazing later",
+      "entrances": "4 entrances on W side (x≈676) facing yard road x≈664 (OSM entrance nodes), concrete canopies",
+      "shopfront": "none"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-kur5-610-2333",
+      "kn-ysat-2024",
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#dcdcd6",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 9,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "loggias, most glazed by residents (varied white/aluminium frames)",
+      "entrances": "4 entrances on W side (x≈676) facing yard road x≈664 (OSM entrance nodes), concrete canopies",
+      "shopfront": "none"
+     }
+    }
+   },
+   "completed": 1975,
+   "note": "OSM start_date 1975, 9 levels. 1984 aerial footprint matches OSM (x676-690, z2191-2275). Facade colours from 2025 distant views only; 1985 look inferred (white/light-grey panel). Sides seen: E/N (2025 distant, from Курочкина)."
+  },
+  {
+   "id": "osm-way-40076994",
+   "address": "мкр В, д. 32 (В-32)",
+   "footprint": [
+    [
+     696.0,
+     2276.2
+    ],
+    [
+     698.6,
+     2276.2
+    ],
+    [
+     706.1,
+     2276.4
+    ],
+    [
+     780.9,
+     2277.8
+    ],
+    [
+     780.6,
+     2293.4
+    ],
+    [
+     695.7,
+     2291.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984",
+      "kn-pv-619951"
+     ],
+     "look": {
+      "wall": "#e0e0da",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 12,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "open balconies with panel fronts, rows",
+      "entrances": "entrances on S (yard) side, concrete canopies",
+      "shopfront": "none (2025: pharmacy Мосаптека at W end, OSM node)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-kur5-610-2333"
+     ],
+     "look": {
+      "wall": "#e0e0da",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 12,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "open balconies with panel fronts, rows",
+      "entrances": "entrances on S (yard) side, concrete canopies",
+      "shopfront": "none (2025: pharmacy Мосаптека at W end, OSM node)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-kur5-610-2333",
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#e0e0da",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 12,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "balconies, many glazed",
+      "entrances": "entrances on S (yard) side, concrete canopies",
+      "shopfront": "none (2025: pharmacy Мосаптека at W end, OSM node)"
+     }
+    }
+   },
+   "completed": 1978,
+   "note": "Long 12-storey panel slab along z≈2276-2293. 1984 roof shows 4 stair/lift heads ⇒ 4 sections. 1987 photo 619951 shows it from the N (wedge side) behind trees. Sides seen: N (1987), N/W (2025 distant)."
+  },
+  {
+   "id": "osm-way-40077014",
+   "address": "мкр В, д. 33 (В-33)",
+   "footprint": [
+    [
+     831.6,
+     2198.0
+    ],
+    [
+     841.2,
+     2204.4
+    ],
+    [
+     793.8,
+     2274.7
+    ],
+    [
+     785.8,
+     2269.3
+    ],
+    [
+     784.2,
+     2268.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984",
+      "kn-pv-619958",
+      "kn-pv-1901329",
+      "kn-pv-2687595"
+     ],
+     "look": {
+      "wall": "#e0e0da",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 12,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "open balconies with panel fronts, rows",
+      "entrances": "entrances on W (yard) side facing parking strip",
+      "shopfront": "none (2025: pharmacy Мосаптека at W end, OSM node)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "wall": "#e0e0da",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 12,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "open balconies with panel fronts, rows",
+      "entrances": "entrances on W (yard) side",
+      "shopfront": "none (2025: pharmacy Мосаптека at W end, OSM node)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#e0e0da",
+      "wallMaterial": "panel",
+      "base": "#8c8c88",
+      "floors": 12,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "open balconies with panel fronts, rows",
+      "entrances": "entrances on W (yard) side",
+      "shopfront": "none (2025: pharmacy Мосаптека at W end, OSM node)"
+     }
+    }
+   },
+   "completed": 1978,
+   "note": "Diagonal 12-storey slab parallel to Б.Октябрьская. 1988 yard photos 619957/619958 show panel blocks with loggias. Not photographed close-up by me in 2010-2025 (only from Б.Окт E side at distance)."
+  },
+  {
+   "id": "osm-way-47514305",
+   "address": "мкр В, д. 28 — детский сад (Детский сад №8 «Улыбка» per OSM amenity area)",
+   "footprint": [
+    [
+     758.5,
+     2152.4
+    ],
+    [
+     746.2,
+     2149.5
+    ],
+    [
+     741.7,
+     2168.6
+    ],
+    [
+     724.2,
+     2164.6
+    ],
+    [
+     728.5,
+     2146.1
+    ],
+    [
+     716.2,
+     2143.2
+    ],
+    [
+     711.9,
+     2161.8
+    ],
+    [
+     711.0,
+     2161.6
+    ],
+    [
+     708.1,
+     2173.9
+    ],
+    [
+     709.4,
+     2174.2
+    ],
+    [
+     707.6,
+     2182.1
+    ],
+    [
+     719.9,
+     2184.9
+    ],
+    [
+     721.7,
+     2176.9
+    ],
+    [
+     769.7,
+     2188.0
+    ],
+    [
+     767.8,
+     2196.4
+    ],
+    [
+     778.9,
+     2198.9
+    ],
+    [
+     780.9,
+     2190.5
+    ],
+    [
+     782.2,
+     2190.8
+    ],
+    [
+     785.0,
+     2178.5
+    ],
+    [
+     784.1,
+     2178.3
+    ],
+    [
+     788.2,
+     2160.7
+    ],
+    [
+     777.1,
+     2158.2
+    ],
+    [
+     773.0,
+     2175.8
+    ],
+    [
+     754.1,
+     2171.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wall": "#e8e2d0",
+      "wallMaterial": "brick/panel (unknown)",
+      "base": "#8a7f72",
+      "floors": 2,
+      "roof": "flat",
+      "roofColor": "#5c5c5c",
+      "balconies": "none",
+      "entrances": "several group entrances with canopies to the yard",
+      "shopfront": "none",
+      "other": "typical Soviet 2-storey kindergarten of several linked blocks (H/comb plan in OSM and 1984 aerial)"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "wall": "#e8e2d0",
+      "wallMaterial": "brick/panel (unknown)",
+      "base": "#8a7f72",
+      "floors": 2,
+      "roof": "flat",
+      "roofColor": "#5c5c5c",
+      "balconies": "none",
+      "entrances": "several group entrances with canopies to the yard",
+      "shopfront": "none",
+      "other": "typical Soviet 2-storey kindergarten of several linked blocks (H/comb plan in OSM and 1984 aerial)"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#e8e2d0",
+      "wallMaterial": "brick/panel (unknown)",
+      "base": "#8a7f72",
+      "floors": 2,
+      "roof": "flat",
+      "roofColor": "#5c5c5c",
+      "balconies": "none",
+      "entrances": "several group entrances with canopies to the yard",
+      "shopfront": "none",
+      "other": "typical Soviet 2-storey kindergarten of several linked blocks (H/comb plan in OSM and 1984 aerial)"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Present in 1984 aerial with ring-shaped fenced grounds. Wall colour/material NOT seen in any photo (yard interior has no panoramas) — look is inferred. Construction year unknown (before 1984; likely mid-1970s with houses 30/32)."
+  },
+  {
+   "id": "osm-way-287926740",
+   "address": "ТП (трансформаторная подстанция) у В-33",
+   "footprint": [
+    [
+     809.2,
+     2169.5
+    ],
+    [
+     807.5,
+     2176.2
+    ],
+    [
+     818.3,
+     2179.0
+    ],
+    [
+     820.1,
+     2172.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984",
+      "kn-pv-619958",
+      "kn-pv-1390026"
+     ],
+     "look": {
+      "wall": "#d9d2c3",
+      "wallMaterial": "brick (silicate/light brick)",
+      "base": "#7d7468",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "balconies": "none",
+      "entrances": "double wooden doors (grey-painted) with warning signs; a second single door",
+      "shopfront": "none"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [],
+     "look": {
+      "wall": "#d9d2c3",
+      "wallMaterial": "brick (silicate/light brick)",
+      "base": "#7d7468",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "balconies": "none",
+      "entrances": "double wooden doors (grey-painted) with warning signs; a second single door",
+      "shopfront": "none"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#d9d2c3",
+      "wallMaterial": "brick (silicate/light brick)",
+      "base": "#7d7468",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "balconies": "none",
+      "entrances": "double wooden doors (grey-painted) with warning signs; a second single door",
+      "shopfront": "none"
+     }
+    }
+   },
+   "completed": null,
+   "note": "1988 photo 619958 shows the N side (doors). Height ~4 m."
+  },
+  {
+   "id": "osm-way-791302616",
+   "address": "outbuilding inside kindergarten grounds",
+   "footprint": [
+    [
+     749.8,
+     2207.0
+    ],
+    [
+     756.7,
+     2208.8
+    ],
+    [
+     759.3,
+     2198.7
+    ],
+    [
+     752.4,
+     2197.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#e0dccf",
+      "wallMaterial": "brick (unknown)",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#5a5a5a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "74 m², inside the kindergarten fence; function (storage/veranda) and age unknown."
+  },
+  {
+   "id": "osm-way-287962755",
+   "address": "ул. Полковника милиции Курочкина, 7 (utility/industrial compound)",
+   "footprint": [
+    [
+     553.0,
+     2191.9
+    ],
+    [
+     573.6,
+     2191.7
+    ],
+    [
+     573.4,
+     2175.3
+    ],
+    [
+     589.4,
+     2175.1
+    ],
+    [
+     589.3,
+     2162.1
+    ],
+    [
+     552.7,
+     2162.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick",
+      "base": "#6e4a3a",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "balconies": "none",
+      "entrances": "steel doors",
+      "shopfront": "none"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick",
+      "base": "#6e4a3a",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#4a4a4a",
+      "balconies": "none",
+      "entrances": "steel doors",
+      "shopfront": "none"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-ysat-2024",
+      "kn-osm-2025"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick",
+      "base": "#6e4a3a",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#8e9398",
+      "balconies": "none",
+      "entrances": "steel doors",
+      "shopfront": "none",
+      "other": "two blocks with light grey roofs on 2023-24 satellite"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Dark-roofed building in 1984 aerial at OSM position. 2010 panorama shows red-brick 1-storey flat-roofed utility buildings of this compound behind the water tower. Exact function unknown (water-supply/heat utility suspected, not verified)."
+  },
+  {
+   "id": "osm-way-672827308",
+   "address": "водонапорная башня (water tower) in compound",
+   "footprint": [
+    [
+     595.9,
+     2199.5
+    ],
+    [
+     597.4,
+     2197.5
+    ],
+    [
+     599.7,
+     2196.9
+    ],
+    [
+     602.0,
+     2197.7
+    ],
+    [
+     603.4,
+     2199.7
+    ],
+    [
+     603.3,
+     2202.2
+    ],
+    [
+     601.8,
+     2204.1
+    ],
+    [
+     599.5,
+     2204.8
+    ],
+    [
+     597.2,
+     2204.0
+    ],
+    [
+     595.8,
+     2201.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wall": "#a24f35",
+      "wallMaterial": "red brick shaft",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#5b5b5b",
+      "other": "tower ~20–25 m high (1984 shadow ≈40 m at low October sun); cylindrical/polygonal tank on top"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#a24f35",
+      "wallMaterial": "red brick shaft",
+      "other": "same tower; still standing until May 2010"
+     }
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-alley-583-2310",
+      "kn-ysat-2024"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "DEMOLISHED: the 2010-05-12 panorama shows a truck crane lifting the tank off the red-brick shaft. OSM 2025 still maps it (stale). Do NOT build it for 2025."
+  },
+  {
+   "id": "osm-way-801026261",
+   "address": "small building in compound (W)",
+   "footprint": [
+    [
+     564.9,
+     2234.3
+    ],
+    [
+     570.5,
+     2237.4
+    ],
+    [
+     577.1,
+     2225.6
+    ],
+    [
+     571.5,
+     2222.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick or sheet metal",
+      "floors": 1,
+      "roof": "flat"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-ysat-2024"
+     ],
+     "look": {
+      "wallMaterial": "brick/sheet metal",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#6a6a6a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Compound buildings; 2023-25 the compound centre is cleared/excavated for new construction (2025 panorama shows site cabins). Treat 2025 presence as uncertain."
+  },
+  {
+   "id": "osm-way-801026260",
+   "address": "shed in compound",
+   "footprint": [
+    [
+     567.2,
+     2246.8
+    ],
+    [
+     572.5,
+     2249.9
+    ],
+    [
+     575.9,
+     2244.2
+    ],
+    [
+     570.6,
+     2241.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick or sheet metal",
+      "floors": 1,
+      "roof": "flat"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-ysat-2024"
+     ],
+     "look": {
+      "wallMaterial": "brick/sheet metal",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#6a6a6a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Compound buildings; 2023-25 the compound centre is cleared/excavated for new construction (2025 panorama shows site cabins). Treat 2025 presence as uncertain."
+  },
+  {
+   "id": "osm-way-801026262",
+   "address": "shed in compound",
+   "footprint": [
+    [
+     584.1,
+     2242.2
+    ],
+    [
+     580.6,
+     2248.7
+    ],
+    [
+     585.1,
+     2251.1
+    ],
+    [
+     588.6,
+     2244.6
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick or sheet metal",
+      "floors": 1,
+      "roof": "flat"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-ysat-2024"
+     ],
+     "look": {
+      "wallMaterial": "brick/sheet metal",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#6a6a6a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Compound buildings; 2023-25 the compound centre is cleared/excavated for new construction (2025 panorama shows site cabins). Treat 2025 presence as uncertain."
+  },
+  {
+   "id": "osm-way-801026263",
+   "address": "small building by the water tower",
+   "footprint": [
+    [
+     586.7,
+     2198.2
+    ],
+    [
+     584.0,
+     2202.5
+    ],
+    [
+     589.3,
+     2205.9
+    ],
+    [
+     592.0,
+     2201.6
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#a4553a",
+      "wallMaterial": "red brick or sheet metal",
+      "floors": 1,
+      "roof": "flat"
+     }
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-ysat-2024"
+     ],
+     "look": {
+      "wallMaterial": "brick/sheet metal",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#6a6a6a"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Compound buildings; 2023-25 the compound centre is cleared/excavated for new construction (2025 panorama shows site cabins). Treat 2025 presence as uncertain."
+  },
+  {
+   "id": "osm-way-90924489",
+   "address": "building N of school 2 fence",
+   "footprint": [
+    [
+     620.6,
+     2178.0
+    ],
+    [
+     636.8,
+     2177.9
+    ],
+    [
+     636.7,
+     2153.6
+    ],
+    [
+     620.5,
+     2153.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wallMaterial": "unknown",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#4a4a4a"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-ysat-2024"
+     ],
+     "look": {
+      "wallMaterial": "unknown",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#9a9ea2"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Visible in 1984 aerial (dark roof) and 2023-24 satellite (light roof). Function unknown; not photographed."
+  },
+  {
+   "id": "osm-way-90924485",
+   "address": "ул. Полковника милиции Курочкина, 5",
+   "footprint": [
+    [
+     621.4,
+     2275.2
+    ],
+    [
+     621.4,
+     2278.0
+    ],
+    [
+     621.4,
+     2300.1
+    ],
+    [
+     645.2,
+     2300.1
+    ],
+    [
+     645.2,
+     2297.7
+    ],
+    [
+     645.2,
+     2295.7
+    ],
+    [
+     645.2,
+     2275.2
+    ],
+    [
+     627.3,
+     2275.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-kur5-610-2333"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-kur5-610-2333",
+      "kn-yp-alley-583-2310"
+     ],
+     "look": {
+      "wall": "#d9b56a",
+      "wallMaterial": "brick (ochre/yellow facing brick)",
+      "base": "#8a4b38",
+      "floors": 17,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "balconies": "stacked open balconies with terracotta-red brick parapets on NE/NW faces; red-brick vertical bands at corners and between window bays",
+      "entrances": "entrances from the yard (S/E); shops with own entrances on the Курочкина (N) side",
+      "shopfront": "ground-floor shops: OZON, Винлаб, Борфарма pharmacy, «Кухни-эконом» (OSM 2025)"
+     }
+    }
+   },
+   "completed": 2010,
+   "note": "1984: open meadow with scattered trees. 2010-05-12: brick shell finished, site still fenced (grey-blue galvanised corrugated construction fence) with bare sand. OSM start_date 2010. Start of construction unknown (likely 2007–08); for 2005 assume vacant meadow/scrub (inferred, not seen)."
+  },
+  {
+   "id": "osm-way-41292281",
+   "address": "ул. Полковника милиции Курочкина, 1 (бывш. магазин-кафе «Снайпер»)",
+   "footprint": [
+    [
+     705.1,
+     2374.4
+    ],
+    [
+     720.2,
+     2386.3
+    ],
+    [
+     728.9,
+     2375.4
+    ],
+    [
+     713.8,
+     2363.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "kn-pv-619951",
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-pv-1779298",
+      "kn-yp-kur-669-2384",
+      "kn-yp-bok-748-2370"
+     ],
+     "look": {
+      "wall": "#ecebe6",
+      "wallMaterial": "render (white) with dark timber corner posts",
+      "base": "#8a8a86",
+      "floors": 2,
+      "roof": "mansard (hipped) with gabled dormers",
+      "roofColor": "#3b2f2a",
+      "balconies": "none",
+      "entrances": "entrances on S/E sides; small porch",
+      "shopfront": "1997: «SNIPER» магазин-кафе «Продукты»; later «Берёзка»; 2010s Invitro"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-bok-748-2370",
+      "kn-yp-kur-669-2384"
+     ],
+     "look": {
+      "wall": "#ecebe6",
+      "wallMaterial": "render (white) with dark timber corner posts",
+      "base": "#8a8a86",
+      "floors": 2,
+      "roof": "mansard (hipped) with gabled dormers",
+      "roofColor": "#2f2723",
+      "balconies": "none",
+      "entrances": "entrances on S/E sides; small porch",
+      "shopfront": "Invitro, «Рыболов», «Ешь Шашлык» (timber terrace on W side), «Шаурма хаус»"
+     }
+    }
+   },
+   "completed": 1997,
+   "note": "Built c. 1997 (PastVu 619951 caption: site empty in 1987, complex built ~10 years later; 1779298 dated 1997). 1997 photo: light roof covering, glazed timber upper floor; by 2010 dark-brown mansard roof with gabled dormers (2010/2012/2025 panoramas). Sides seen: S (1997), E (2012), N/E (2010, 2025), W (2025)."
+  },
+  {
+   "id": "osm-way-214705838",
+   "address": "Б. Октябрьская ул., 21А (old wooden house)",
+   "footprint": [
+    [
+     851.0,
+     2252.2
+    ],
+    [
+     859.6,
+     2253.9
+    ],
+    [
+     861.5,
+     2244.0
+    ],
+    [
+     852.8,
+     2242.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wall": "#8b7b62",
+      "wallMaterial": "wood (log/plank)",
+      "base": "#7a6e60",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7d7f80"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "wall": "#6f8790",
+      "wallMaterial": "wood (log/plank)",
+      "base": "#7a6e60",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7d7f80",
+      "other": "gable end facing W painted blue-grey, attic window; grey slate/metal roof ~35°"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "wall": "#8b7b62",
+      "wallMaterial": "wood (log/plank)",
+      "base": "#7a6e60",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#3f6fa8",
+      "other": "mostly hidden by a large tree; blue metal roof visible"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Old village house of Троицкое/Мичуринский посёлок. 2012 view from SW and W."
+  },
+  {
+   "id": "osm-way-214705828",
+   "address": "corner plot Б.Окт/1-я Мичуринская: sheet-metal garage + shed",
+   "footprint": [
+    [
+     839.4,
+     2257.9
+    ],
+    [
+     839.8,
+     2258.1
+    ],
+    [
+     849.3,
+     2262.7
+    ],
+    [
+     852.7,
+     2255.6
+    ],
+    [
+     842.8,
+     2250.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "wall": "#6b4a3a",
+      "wallMaterial": "sheet metal (rusty brown)",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#8a3f30"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "wall": "#6b4a3a",
+      "wallMaterial": "sheet metal (rusty brown)",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#7a3a2e"
+     }
+    }
+   },
+   "completed": null,
+   "note": "OSM gives 86 m², 1 level; the street-side element is a rusty brown metal garage with a low red-brown gable roof at the corner (2012 and 2025 identical). Rest of footprint may be a shed."
+  },
+  {
+   "id": "osm-way-214705848",
+   "address": "Б. Октябрьская ул., 21",
+   "footprint": [
+    [
+     852.0,
+     2278.9
+    ],
+    [
+     859.5,
+     2280.8
+    ],
+    [
+     862.0,
+     2270.6
+    ],
+    [
+     854.5,
+     2268.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "1-storey per OSM. Hidden behind the grey corrugated fence and trees in 2012/2025 views. Look unknown."
+  },
+  {
+   "id": "osm-way-214705832",
+   "address": "1-я Мичуринская ул., 3",
+   "footprint": [
+    [
+     872.2,
+     2268.1
+    ],
+    [
+     882.8,
+     2270.3
+    ],
+    [
+     883.7,
+     2265.9
+    ],
+    [
+     881.9,
+     2265.5
+    ],
+    [
+     883.7,
+     2257.3
+    ],
+    [
+     874.9,
+     2255.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "roofColor": "#c8c8c4",
+      "other": "light (new slate?) roof in 1984"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": "Behind green profiled fence on N side of 1-я Мичуринская."
+  },
+  {
+   "id": "osm-way-1547310203",
+   "address": "plot on 1-я Мичуринская (N side)",
+   "footprint": [
+    [
+     900.0,
+     2273.1
+    ],
+    [
+     903.9,
+     2260.9
+    ],
+    [
+     892.7,
+     2257.3
+    ],
+    [
+     888.8,
+     2269.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Roof at approx position in 1984 (±10 m)."
+  },
+  {
+   "id": "osm-way-214705827",
+   "address": "small outbuilding (shed/sauna/garage) on private plot",
+   "footprint": [
+    [
+     890.8,
+     2250.9
+    ],
+    [
+     893.7,
+     2251.5
+    ],
+    [
+     894.8,
+     2246.2
+    ],
+    [
+     891.9,
+     2245.6
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "gable"
+     }
+    }
+   },
+   "completed": null,
+   "note": "16–50 m² outbuilding; not identifiable in 1984 aerial at this resolution."
+  },
+  {
+   "id": "osm-way-214705836",
+   "address": "small outbuilding (shed/sauna/garage) on private plot",
+   "footprint": [
+    [
+     896.1,
+     2252.5
+    ],
+    [
+     899.0,
+     2253.2
+    ],
+    [
+     900.4,
+     2248.1
+    ],
+    [
+     897.4,
+     2247.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "gable"
+     }
+    }
+   },
+   "completed": null,
+   "note": "16–50 m² outbuilding; not identifiable in 1984 aerial at this resolution."
+  },
+  {
+   "id": "osm-way-800802682",
+   "address": "small outbuilding (shed/sauna/garage) on private plot",
+   "footprint": [
+    [
+     915.8,
+     2233.4
+    ],
+    [
+     915.1,
+     2238.4
+    ],
+    [
+     918.8,
+     2238.9
+    ],
+    [
+     919.5,
+     2233.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "gable"
+     }
+    }
+   },
+   "completed": null,
+   "note": "16–50 m² outbuilding; not identifiable in 1984 aerial at this resolution."
+  },
+  {
+   "id": "osm-way-800802681",
+   "address": "small outbuilding (shed/sauna/garage) on private plot",
+   "footprint": [
+    [
+     931.3,
+     2213.6
+    ],
+    [
+     930.6,
+     2221.0
+    ],
+    [
+     934.4,
+     2221.3
+    ],
+    [
+     935.0,
+     2213.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "gable"
+     }
+    }
+   },
+   "completed": null,
+   "note": "16–50 m² outbuilding; not identifiable in 1984 aerial at this resolution."
+  },
+  {
+   "id": "osm-way-800802665",
+   "address": "small outbuilding (shed/sauna/garage) on private plot",
+   "footprint": [
+    [
+     873.8,
+     2201.6
+    ],
+    [
+     870.1,
+     2207.3
+    ],
+    [
+     868.1,
+     2206.1
+    ],
+    [
+     871.8,
+     2200.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "gable"
+     }
+    }
+   },
+   "completed": null,
+   "note": "16–50 m² outbuilding; not identifiable in 1984 aerial at this resolution."
+  },
+  {
+   "id": "osm-way-800802667",
+   "address": "small outbuilding (shed/sauna/garage) on private plot",
+   "footprint": [
+    [
+     926.9,
+     2193.4
+    ],
+    [
+     925.9,
+     2201.5
+    ],
+    [
+     932.0,
+     2202.2
+    ],
+    [
+     932.9,
+     2194.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "gable"
+     }
+    }
+   },
+   "completed": null,
+   "note": "16–50 m² outbuilding; not identifiable in 1984 aerial at this resolution."
+  },
+  {
+   "id": "osm-way-800802661",
+   "address": "Б. Октябрьская ул., 23",
+   "footprint": [
+    [
+     888.5,
+     2232.3
+    ],
+    [
+     891.3,
+     2221.6
+    ],
+    [
+     896.7,
+     2223.0
+    ],
+    [
+     893.9,
+     2233.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "wall": "#e6e2d8",
+      "wallMaterial": "render/siding (light)",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#4a4f55"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-mich1-850-2222"
+     ],
+     "look": {
+      "wall": "#e6e2d8",
+      "wallMaterial": "render/siding (light)",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#4a4f55"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Light 2-storey house S of 1-я Мичуринская corner, behind brown scalloped wooden fence (2012) / green profiled fence (2025)."
+  },
+  {
+   "id": "osm-way-800802663",
+   "address": "outbuilding Б.Окт 23 plot",
+   "footprint": [
+    [
+     881.1,
+     2218.3
+    ],
+    [
+     884.4,
+     2208.9
+    ],
+    [
+     886.9,
+     2209.8
+    ],
+    [
+     883.6,
+     2219.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Light roof at (883-893, 2204-2219) in 1984."
+  },
+  {
+   "id": "osm-way-214702022",
+   "address": "outbuilding near Б.Окт 23/24",
+   "footprint": [
+    [
+     886.9,
+     2214.5
+    ],
+    [
+     890.7,
+     2215.7
+    ],
+    [
+     892.2,
+     2210.5
+    ],
+    [
+     888.4,
+     2209.4
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-214702010",
+   "address": "1-я Мичуринская ул., 2",
+   "footprint": [
+    [
+     906.2,
+     2227.0
+    ],
+    [
+     913.2,
+     2228.2
+    ],
+    [
+     915.8,
+     2212.9
+    ],
+    [
+     908.8,
+     2211.7
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-800802662",
+   "address": "detached house, 1-я Мичуринская S side",
+   "footprint": [
+    [
+     920.1,
+     2220.6
+    ],
+    [
+     917.7,
+     2232.8
+    ],
+    [
+     926.9,
+     2234.6
+    ],
+    [
+     929.3,
+     2222.2
+    ],
+    [
+     926.0,
+     2221.6
+    ],
+    [
+     926.3,
+     2219.6
+    ],
+    [
+     923.5,
+     2219.1
+    ],
+    [
+     923.1,
+     2221.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-214702014",
+   "address": "Б. Октябрьская ул., 24",
+   "footprint": [
+    [
+     894.3,
+     2201.3
+    ],
+    [
+     897.2,
+     2193.1
+    ],
+    [
+     882.8,
+     2188.0
+    ],
+    [
+     879.9,
+     2196.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-bok24-873-2184"
+     ],
+     "look": {
+      "wall": "#a9bfa0",
+      "wallMaterial": "wood with siding (sage green)",
+      "base": "#8a8a86",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#3f73b5",
+      "balconies": "none",
+      "entrances": "side entrance from yard",
+      "shopfront": "none",
+      "other": "steep gable (~45°) facing the street, 3 upper + 2 lower windows on gable end with white frames; brick chimney with steel flue"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-bok24-873-2184"
+     ],
+     "look": {
+      "wall": "#a9bfa0",
+      "wallMaterial": "wood with siding (sage green)",
+      "base": "#8a8a86",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#3f73b5",
+      "balconies": "none",
+      "entrances": "side entrance from yard",
+      "shopfront": "none",
+      "other": "steep gable (~45°) facing the street, 3 upper + 2 lower windows on gable end with white frames; brick chimney with steel flue"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Seen from W (street) in 2012 and 2025 — identical. 1985 presence/look not established (old village plot; house may be older and re-clad)."
+  },
+  {
+   "id": "osm-way-214702025",
+   "address": "plot by 2-я Мичуринская (2-storey)",
+   "footprint": [
+    [
+     898.7,
+     2184.3
+    ],
+    [
+     910.8,
+     2187.4
+    ],
+    [
+     911.2,
+     2186.0
+    ],
+    [
+     915.0,
+     2187.0
+    ],
+    [
+     916.9,
+     2179.8
+    ],
+    [
+     911.6,
+     2178.5
+    ],
+    [
+     913.3,
+     2171.7
+    ],
+    [
+     905.9,
+     2169.8
+    ],
+    [
+     904.2,
+     2176.2
+    ],
+    [
+     901.0,
+     2175.3
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": "Roof visible 1984 at OSM position."
+  },
+  {
+   "id": "osm-way-214702028",
+   "address": "2-я Мичуринская ул., 1",
+   "footprint": [
+    [
+     946.1,
+     2193.4
+    ],
+    [
+     958.3,
+     2195.3
+    ],
+    [
+     959.8,
+     2185.7
+    ],
+    [
+     947.6,
+     2183.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-bok24-873-2184"
+     ],
+     "look": {
+      "wall": "#e8e4da",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#8e9296"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": "Light house with grey gable roof seen in 2012 behind Б.Окт 24."
+  },
+  {
+   "id": "osm-way-800802671",
+   "address": "2-я Мичуринская ул., 2 с2",
+   "footprint": [
+    [
+     960.2,
+     2152.2
+    ],
+    [
+     957.4,
+     2161.3
+    ],
+    [
+     966.0,
+     2163.9
+    ],
+    [
+     968.8,
+     2154.8
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Roof near position in 1984 (±12 m)."
+  },
+  {
+   "id": "osm-way-214705844",
+   "address": "Б. Октябрьская ул., 16А",
+   "footprint": [
+    [
+     803.5,
+     2321.9
+    ],
+    [
+     817.1,
+     2329.4
+    ],
+    [
+     821.0,
+     2322.3
+    ],
+    [
+     807.3,
+     2314.9
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-bok-779-2302"
+     ],
+     "look": {
+      "wall": "#a6553c",
+      "wallMaterial": "red brick",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#3e3a36"
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-bok-779-2302"
+     ],
+     "look": {
+      "wall": "#a6553c",
+      "wallMaterial": "red brick",
+      "floors": 2,
+      "roof": "gable",
+      "roofColor": "#3e3a36",
+      "other": "mostly hidden behind brown profiled fence and trees"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Not identified in the 1984 aerial — may be post-1985."
+  },
+  {
+   "id": "osm-way-214705841",
+   "address": "corner Б.Окт / Пионерский пр. (S side)",
+   "footprint": [
+    [
+     790.5,
+     2333.8
+    ],
+    [
+     799.9,
+     2337.3
+    ],
+    [
+     802.8,
+     2329.6
+    ],
+    [
+     793.3,
+     2326.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-pion-760-2352"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-pion-760-2352"
+     ],
+     "look": {
+      "other": "street side shows red and galvanised sheet-metal garages + red-brown profiled fence"
+     }
+    }
+   },
+   "completed": null,
+   "note": "OSM 2 levels; the visible street front in 2025 is garages; the house itself hidden by trees."
+  },
+  {
+   "id": "osm-way-214705840",
+   "address": "Пионерский проезд, 7",
+   "footprint": [
+    [
+     812.4,
+     2352.8
+    ],
+    [
+     824.6,
+     2355.3
+    ],
+    [
+     828.3,
+     2337.0
+    ],
+    [
+     816.1,
+     2334.5
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "roofColor": "#cfcfcb"
+     }
+    },
+    "2005": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-pion-760-2352"
+     ],
+     "look": {
+      "wall": "#a6553c",
+      "wallMaterial": "red brick (glimpsed)",
+      "floors": 2
+     }
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": "Light roof in 1984; red brick glimpsed through trees 2012."
+  },
+  {
+   "id": "osm-way-214705824",
+   "address": "Пионерский проезд, 6",
+   "footprint": [
+    [
+     842.9,
+     2348.3
+    ],
+    [
+     850.7,
+     2349.7
+    ],
+    [
+     849.8,
+     2355.3
+    ],
+    [
+     855.6,
+     2356.3
+    ],
+    [
+     859.4,
+     2334.6
+    ],
+    [
+     855.3,
+     2333.9
+    ],
+    [
+     854.3,
+     2339.6
+    ],
+    [
+     844.7,
+     2338.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": ""
+  },
+  {
+   "id": "osm-way-214705823",
+   "address": "plot S of ул. Текстильщиков (2-storey)",
+   "footprint": [
+    [
+     775.0,
+     2408.7
+    ],
+    [
+     781.2,
+     2410.1
+    ],
+    [
+     782.4,
+     2404.6
+    ],
+    [
+     776.2,
+     2403.2
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": "Village house between Пионерский пр. and Текстильщиков, roof visible 1984."
+  },
+  {
+   "id": "osm-way-214705837",
+   "address": "plot S of ул. Текстильщиков (2-storey)",
+   "footprint": [
+    [
+     801.0,
+     2414.1
+    ],
+    [
+     807.6,
+     2415.8
+    ],
+    [
+     811.4,
+     2400.7
+    ],
+    [
+     804.7,
+     2399.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 2
+     }
+    }
+   },
+   "completed": null,
+   "note": "Roof visible 1984."
+  },
+  {
+   "id": "osm-way-70718154",
+   "address": "Б. Октябрьская ул., 11 (pavilion N of the square)",
+   "footprint": [
+    [
+     702.6,
+     2447.1
+    ],
+    [
+     713.0,
+     2442.4
+    ],
+    [
+     716.2,
+     2449.5
+    ],
+    [
+     705.7,
+     2454.0
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-yp-textil-738-2418"
+     ]
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-yp-textil-738-2418"
+     ],
+     "look": {
+      "wall": "#e3b52f",
+      "wallMaterial": "sandwich panel / render (yellow)",
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#5a5a5a",
+      "shopfront": "«Аптека», «Планета здоровья» (24 h)"
+     }
+    }
+   },
+   "completed": null,
+   "note": "1-storey commercial pavilion facing the roundabout. In the 2012 view the spot is screened by trees; presence in 2005 unknown."
+  },
+  {
+   "id": "osm-way-70718149",
+   "address": "pavilion «Пиво и квас» N of the square",
+   "footprint": [
+    [
+     705.0,
+     2469.0
+    ],
+    [
+     714.6,
+     2464.7
+    ],
+    [
+     715.6,
+     2467.0
+    ],
+    [
+     722.7,
+     2463.8
+    ],
+    [
+     725.7,
+     2470.5
+    ],
+    [
+     718.4,
+     2473.8
+    ],
+    [
+     717.1,
+     2470.9
+    ],
+    [
+     707.7,
+     2475.1
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ]
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "flat",
+      "shopfront": "«Пиво и квас»"
+     }
+    }
+   },
+   "completed": null,
+   "note": "Not photographed by me."
+  },
+  {
+   "id": "new-kn-house-636-2418",
+   "address": "village house NW of the junction (now park «Фабричная площадь»)",
+   "footprint": [
+    [
+     630,
+     2413
+    ],
+    [
+     642,
+     2413
+    ],
+    [
+     642,
+     2423
+    ],
+    [
+     630,
+     2423
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "verified",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "wallMaterial": "wood (probable)",
+      "floors": 1,
+      "roof": "gable",
+      "roofColor": "#d0d0cc",
+      "other": "white/light roof"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "verified",
+     "evidence": [
+      "kn-osm-2025",
+      "kn-yp-kur-669-2384"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Outside the wedge proper (NW of Курочкина) but part of the square surroundings. Position ±8 m from 1984 aerial."
+  },
+  {
+   "id": "new-kn-shed-686-2305",
+   "address": "small structure N of house 32 W end",
+   "footprint": [
+    [
+     683,
+     2301
+    ],
+    [
+     690,
+     2301
+    ],
+    [
+     690,
+     2310
+    ],
+    [
+     683,
+     2310
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "flat",
+      "roofColor": "#d8d8d4"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "absent",
+     "status": "inferred",
+     "evidence": [
+      "kn-osm-2025"
+     ]
+    }
+   },
+   "completed": null,
+   "note": "Light 6×9 m object in 1984 (kiosk/transformer/shed?), ±6 m. Function unknown."
+  },
+  {
+   "id": "new-kn-hut-1984-courtyard",
+   "address": "small structure in courtyard of 30/32/33",
+   "footprint": [
+    [
+     705,
+     2252
+    ],
+    [
+     717,
+     2252
+    ],
+    [
+     717,
+     2257
+    ],
+    [
+     705,
+     2257
+    ]
+   ],
+   "eras": {
+    "1985": {
+     "stage": "complete",
+     "status": "inferred",
+     "evidence": [
+      "kn-usgs-1984"
+     ],
+     "look": {
+      "floors": 1,
+      "roof": "flat"
+     }
+    },
+    "2005": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    },
+    "2025": {
+     "stage": "unknown",
+     "status": "inferred",
+     "evidence": []
+    }
+   },
+   "completed": null,
+   "note": "12×5 m light object in 1984 courtyard; may be a garbage enclosure or shed. Low confidence."
+  }
+ ],
+ "roads": [
+  {
+   "osm": "osm-way-45774239",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "ул. Полковника милиции Курочкина; in 1985 called «Пучковская дорога» (PastVu caption). 2 lanes ~7–7.5 m, curb on SE side, concrete lamp posts. Alignment unchanged since 1984. 1160529460 (last 25 m into the roundabout) re-shaped c.2019–20; in 1985/2005 it ran straight into the Y-junction apron."
+  },
+  {
+   "osm": "osm-way-1160529460",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "ул. Полковника милиции Курочкина; in 1985 called «Пучковская дорога» (PastVu caption). 2 lanes ~7–7.5 m, curb on SE side, concrete lamp posts. Alignment unchanged since 1984. 1160529460 (last 25 m into the roundabout) re-shaped c.2019–20; in 1985/2005 it ran straight into the Y-junction apron."
+  },
+  {
+   "osm": "osm-way-1160529457",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "ул. Полковника милиции Курочкина; in 1985 called «Пучковская дорога» (PastVu caption). 2 lanes ~7–7.5 m, curb on SE side, concrete lamp posts. Alignment unchanged since 1984. 1160529460 (last 25 m into the roundabout) re-shaped c.2019–20; in 1985/2005 it ran straight into the Y-junction apron."
+  },
+  {
+   "osm": "osm-way-130795577",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "ул. Полковника милиции Курочкина; in 1985 called «Пучковская дорога» (PastVu caption). 2 lanes ~7–7.5 m, curb on SE side, concrete lamp posts. Alignment unchanged since 1984. 1160529460 (last 25 m into the roundabout) re-shaped c.2019–20; in 1985/2005 it ran straight into the Y-junction apron."
+  },
+  {
+   "osm": "osm-way-1162581681",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "ул. Полковника милиции Курочкина; in 1985 called «Пучковская дорога» (PastVu caption). 2 lanes ~7–7.5 m, curb on SE side, concrete lamp posts. Alignment unchanged since 1984. 1160529460 (last 25 m into the roundabout) re-shaped c.2019–20; in 1985/2005 it ran straight into the Y-junction apron."
+  },
+  {
+   "osm": "osm-way-47521030",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "ул. Полковника милиции Курочкина; in 1985 called «Пучковская дорога» (PastVu caption). 2 lanes ~7–7.5 m, curb on SE side, concrete lamp posts. Alignment unchanged since 1984. 1160529460 (last 25 m into the roundabout) re-shaped c.2019–20; in 1985/2005 it ran straight into the Y-junction apron."
+  },
+  {
+   "osm": "osm-way-47704414",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-619951",
+    "kn-yp-bok-779-2302",
+    "kn-yp-bok24-873-2184"
+   ],
+   "note": "Большая Октябрьская: 2 lanes ~7 m. 1985/2005: W-side asphalt sidewalk ~2 m with grass verge, E side dirt shoulder (2012 verified); 2025 E-side asphalt sidewalk with curb near Б.Окт 24 and 16/16А."
+  },
+  {
+   "osm": "osm-way-1207244997",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-619951",
+    "kn-yp-bok-779-2302",
+    "kn-yp-bok24-873-2184"
+   ],
+   "note": "Большая Октябрьская: 2 lanes ~7 m. 1985/2005: W-side asphalt sidewalk ~2 m with grass verge, E side dirt shoulder (2012 verified); 2025 E-side asphalt sidewalk with curb near Б.Окт 24 and 16/16А."
+  },
+  {
+   "osm": "osm-way-1087036952",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 8,
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384",
+    "kn-yp-textil-738-2418"
+   ],
+   "note": "Roundabout of Фабричная площадь: built between Aug 2018 and 2021 (no roundabout on 2010, 2015, 2018 panoramas). Central island ~38×26 m grass (OSM landuse=grass 1087036953); in 2025 the island was fenced by grey concrete «КГХ» work panels."
+  },
+  {
+   "osm": "osm-way-1370365062",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 8,
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384",
+    "kn-yp-textil-738-2418"
+   ],
+   "note": "Roundabout of Фабричная площадь: built between Aug 2018 and 2021 (no roundabout on 2010, 2015, 2018 panoramas). Central island ~38×26 m grass (OSM landuse=grass 1087036953); in 2025 the island was fenced by grey concrete «КГХ» work panels."
+  },
+  {
+   "osm": "osm-way-1370365063",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 8,
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384",
+    "kn-yp-textil-738-2418"
+   ],
+   "note": "Roundabout of Фабричная площадь: built between Aug 2018 and 2021 (no roundabout on 2010, 2015, 2018 panoramas). Central island ~38×26 m grass (OSM landuse=grass 1087036953); in 2025 the island was fenced by grey concrete «КГХ» work panels."
+  },
+  {
+   "osm": "osm-way-1370365064",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 8,
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384",
+    "kn-yp-textil-738-2418"
+   ],
+   "note": "Roundabout of Фабричная площадь: built between Aug 2018 and 2021 (no roundabout on 2010, 2015, 2018 panoramas). Central island ~38×26 m grass (OSM landuse=grass 1087036953); in 2025 the island was fenced by grey concrete «КГХ» work panels."
+  },
+  {
+   "osm": "osm-way-1370365065",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 8,
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384",
+    "kn-yp-textil-738-2418"
+   ],
+   "note": "Roundabout of Фабричная площадь: built between Aug 2018 and 2021 (no roundabout on 2010, 2015, 2018 panoramas). Central island ~38×26 m grass (OSM landuse=grass 1087036953); in 2025 the island was fenced by grey concrete «КГХ» work panels."
+  },
+  {
+   "osm": "osm-way-376577235",
+   "eras": [
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.5,
+   "status": "inferred",
+   "evidence": [
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "Right-turn slip Курочкина→Б.Окт north, separated by a grass island with green metal picket fence (2015 verified). 2005 inferred (2010 view shows asphalt left of the billboard). Absent in 1985: junction was one wide asphalt apron."
+  },
+  {
+   "osm": "osm-way-376583323",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4.5,
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "Slip Б.Окт→Текстильщиков around the grass triangle 489049884; part of the roundabout scheme. Not seen in 1984; 2005 unknown."
+  },
+  {
+   "osm": "osm-way-1167451621",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "ул. Текстильщиков leaving the junction to the NE. 1984: same alignment."
+  },
+  {
+   "osm": "osm-way-1207244996",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "ул. Текстильщиков leaving the junction to the NE. 1984: same alignment."
+  },
+  {
+   "osm": "osm-way-27950684",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "ул. Текстильщиков leaving the junction to the NE. 1984: same alignment."
+  },
+  {
+   "osm": "osm-way-27945797",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Парковый переулок: present 1984, leaves the junction to the N."
+  },
+  {
+   "osm": "osm-way-1160529459",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 7,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Road NW to the Desna (М-1–Крёкшино–Троицк): present 1984, joined the Y-junction apron directly."
+  },
+  {
+   "osm": "osm-way-151856253",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt (2012–2025); 1985 likely gravel/dirt",
+   "width": 4,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-pion-760-2352"
+   ],
+   "note": "Пионерский проезд: present 1984; 2025 narrow asphalt ~4 m, no sidewalks, fences both sides."
+  },
+  {
+   "osm": "osm-way-46876811",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "1985: gravel/dirt (light, inferred); 2012: potholed asphalt; 2025: asphalt",
+   "width": 4,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "1-я Мичуринская: lane ~4 m without sidewalks between plot fences."
+  },
+  {
+   "osm": "osm-way-112353900",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt (2012+), 1985 unknown",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-bok24-873-2184"
+   ],
+   "note": "2-я Мичуринская."
+  },
+  {
+   "osm": "osm-way-46876800",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 6,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-bok-779-2302"
+   ],
+   "note": "Yard road: N–S segment along x≈666 (W of house 30) verified 1984 as ~6–7 m road. The E–W segment along z≈2303 N of house 32 and its exit to Б.Окт at (787,2311): exit verified 2012; in 1984 hidden in house 32 shadow (unknown for 1985)."
+  },
+  {
+   "osm": "osm-way-90924488",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-alley-583-2310"
+   ],
+   "note": "Alley from Курочкина along z≈2303 to the yard road x≈665; present 1984."
+  },
+  {
+   "osm": "osm-way-1565464410",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "inferred",
+   "evidence": [
+    "kn-yp-alley-583-2310",
+    "kn-yp-kur5-610-2333"
+   ],
+   "note": "Access drive / parking aisle of Курочкина 5, built with the house (~2010). 1985: meadow."
+  },
+  {
+   "osm": "osm-way-46876799",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Drive S of house 32 (light band in 1984)."
+  },
+  {
+   "osm": "osm-way-46876808",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-619958"
+   ],
+   "note": "Yard drive W of house 33 with parked cars in 1984; asphalt drive in 1988 photo."
+  },
+  {
+   "osm": "osm-way-46876809",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-619958"
+   ],
+   "note": "Yard drive W of house 33 with parked cars in 1984; asphalt drive in 1988 photo."
+  },
+  {
+   "osm": "osm-way-47463151",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Kindergarten service drives; general layout visible 1984, exact geometry not checked."
+  },
+  {
+   "osm": "osm-way-791302615",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Kindergarten service drives; general layout visible 1984, exact geometry not checked."
+  },
+  {
+   "osm": "osm-way-791302617",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Kindergarten service drives; general layout visible 1984, exact geometry not checked."
+  },
+  {
+   "osm": "osm-way-791302618",
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 3.5,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Kindergarten service drives; general layout visible 1984, exact geometry not checked."
+  },
+  {
+   "osm": "osm-way-46876803",
+   "eras": [
+    2025
+   ],
+   "surface": "asphalt",
+   "width": 4,
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "Service road N of the roundabout behind Б.Окт 9/11; 1985/2005 not established."
+  }
+ ],
+ "paths": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     711,
+     2404
+    ],
+    [
+     685,
+     2385
+    ],
+    [
+     659,
+     2362
+    ],
+    [
+     643,
+     2351
+    ],
+    [
+     591,
+     2304
+    ],
+    [
+     587,
+     2300
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-kur5-610-2333",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "SE sidewalk of Курочкина, 8–10 m from the carriageway with a lawn + tree row between (= OSM 90924484 NE part). 1985 present (aerial)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     587,
+     2300
+    ],
+    [
+     619,
+     2260
+    ],
+    [
+     624,
+     2261
+    ],
+    [
+     649,
+     2223
+    ],
+    [
+     650,
+     2206
+    ],
+    [
+     662,
+     2196
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Diagonal path along the compound fence to the school/yard road (= OSM 90924484 SW part); 1984 visible as light diagonal path."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt (2025); 1985 asphalt or trodden",
+   "points": [
+    [
+     660,
+     2358
+    ],
+    [
+     661,
+     2342
+    ],
+    [
+     663,
+     2328
+    ],
+    [
+     662,
+     2303
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Short N–S link from Курочкина sidewalk to the alley (= OSM 47651713)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     698,
+     2393
+    ],
+    [
+     704,
+     2382
+    ],
+    [
+     709,
+     2372
+    ],
+    [
+     710,
+     2340
+    ],
+    [
+     710,
+     2309
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Trodden N–S path through the wedge tip from the junction to house 32 W end. Not in OSM 2025 (area mapped as wood). 2005 unknown (probably overgrown)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     765,
+     2348
+    ],
+    [
+     750,
+     2333
+    ],
+    [
+     737,
+     2318
+    ],
+    [
+     728,
+     2309
+    ]
+   ],
+   "width": 1.2,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Diagonal trodden path from the Б.Окт sidewalk SW to the yard N of house 32 (partly in shadow in 1984)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "path",
+   "surface": "ground",
+   "points": [
+    [
+     657,
+     2362
+    ],
+    [
+     657,
+     2341
+    ]
+   ],
+   "width": 1.2,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Short trodden path S of the Курочкина sidewalk."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     734,
+     2376
+    ],
+    [
+     744,
+     2372
+    ],
+    [
+     758,
+     2352
+    ],
+    [
+     784,
+     2311
+    ],
+    [
+     783,
+     2276
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "kn-pv-619951",
+    "kn-usgs-1984",
+    "kn-yp-bok-779-2302"
+   ],
+   "note": "W sidewalk of Б.Октябрьская (OSM 288090158) — 1987 photo shows it ~2 m asphalt with grass verges, wooden poles."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     778,
+     2300
+    ],
+    [
+     790,
+     2282
+    ],
+    [
+     841,
+     2229
+    ],
+    [
+     856,
+     2207
+    ],
+    [
+     894,
+     2151
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified",
+   "evidence": [
+    "kn-yp-bok24-873-2184",
+    "kn-yp-bok-779-2302"
+   ],
+   "note": "E-side sidewalk of Б.Окт with curb (2025). In 2012 the E side was a dirt shoulder."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     701,
+     2204
+    ],
+    [
+     744,
+     2241
+    ],
+    [
+     767,
+     2258
+    ],
+    [
+     760,
+     2273
+    ]
+   ],
+   "width": 2,
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Courtyard diagonal (OSM 791047569); courtyard diagonals visible 1984."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     708,
+     2247
+    ],
+    [
+     717,
+     2242
+    ],
+    [
+     717,
+     2234
+    ],
+    [
+     708,
+     2229
+    ],
+    [
+     699,
+     2234
+    ],
+    [
+     699,
+     2242
+    ],
+    [
+     708,
+     2247
+    ]
+   ],
+   "width": 1.5,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Round path (r≈9 m) around a flowerbed/sandpit in the 30/32/33 courtyard in 1984."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     771,
+     2084
+    ],
+    [
+     795,
+     2110
+    ],
+    [
+     813,
+     2134
+    ],
+    [
+     806,
+     2184
+    ],
+    [
+     792,
+     2220
+    ],
+    [
+     767,
+     2258
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "kn-pv-619957",
+    "kn-usgs-1984"
+   ],
+   "note": "Path along E side of kindergarten fence (OSM 287982685); 1988 photo shows it asphalt with the mesh fence and gate."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "footway",
+   "surface": "asphalt",
+   "points": [
+    [
+     744,
+     2377
+    ],
+    [
+     734,
+     2376
+    ],
+    [
+     727,
+     2385
+    ],
+    [
+     721,
+     2391
+    ],
+    [
+     692,
+     2388
+    ],
+    [
+     685,
+     2385
+    ],
+    [
+     679,
+     2391
+    ]
+   ],
+   "width": 2,
+   "status": "verified",
+   "evidence": [
+    "kn-osm-2025",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "Footways and zebra crossings around the roundabout (OSM 48428185, 376583324, 1087036951)."
+  }
+ ],
+ "parking": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     791,
+     2228
+    ],
+    [
+     796,
+     2232
+    ],
+    [
+     772,
+     2270
+    ],
+    [
+     766,
+     2266
+    ]
+   ],
+   "spaces": 12,
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-osm-2025"
+   ],
+   "note": "Parking strip W of house 33: cars visible in 1984 aerial."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     606,
+     2308
+    ],
+    [
+     660,
+     2308
+    ],
+    [
+     660,
+     2330
+    ],
+    [
+     648,
+     2342
+    ]
+   ],
+   "spaces": 25,
+   "status": "inferred",
+   "evidence": [
+    "kn-yp-kur5-610-2333"
+   ],
+   "note": "Asphalt parking between Курочкина sidewalk and house 5 (2025 panorama); geometry ±8 m."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "points": [
+    [
+     592,
+     2300
+    ],
+    [
+     598,
+     2304
+    ],
+    [
+     620,
+     2274
+    ],
+    [
+     614,
+     2270
+    ]
+   ],
+   "spaces": 15,
+   "status": "inferred",
+   "evidence": [
+    "kn-yp-alley-583-2310"
+   ],
+   "note": "Angled parking row along the Kur.5 access drive, W of the house; ±8 m."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "points": [
+    [
+     728,
+     2363
+    ],
+    [
+     745,
+     2366
+    ],
+    [
+     740,
+     2388
+    ],
+    [
+     729,
+     2388
+    ]
+   ],
+   "spaces": 10,
+   "status": "inferred",
+   "evidence": [
+    "kn-yp-bok-748-2370",
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "Asphalt forecourt/parking E and N of Курочкина 1; in 2010 enclosed by a green mesh fence."
+  }
+ ],
+ "fences": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 1.6,
+   "color": "#2f6b4a",
+   "points": [
+    [
+     520,
+     2226
+    ],
+    [
+     577,
+     2277
+    ],
+    [
+     603,
+     2278
+    ],
+    [
+     645,
+     2219
+    ],
+    [
+     621,
+     2178
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-busstop-546-2280",
+    "kn-osm-2025"
+   ],
+   "note": "Green vertical-bar metal fence of the utility compound (OSM 90924486); present 2010 and 2025. 1985 type unknown."
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "style": "mesh",
+   "height": 1.6,
+   "color": "#5f6e5a",
+   "points": [
+    [
+     694,
+     2177
+    ],
+    [
+     694,
+     2191
+    ],
+    [
+     698,
+     2197
+    ],
+    [
+     712,
+     2211
+    ],
+    [
+     728,
+     2220
+    ],
+    [
+     749,
+     2222
+    ],
+    [
+     769,
+     2219
+    ],
+    [
+     782,
+     2210
+    ],
+    [
+     790,
+     2198
+    ],
+    [
+     796,
+     2185
+    ],
+    [
+     803,
+     2164
+    ],
+    [
+     806,
+     2135
+    ],
+    [
+     795,
+     2114
+    ],
+    [
+     787,
+     2105
+    ],
+    [
+     770,
+     2095
+    ],
+    [
+     753,
+     2086
+    ],
+    [
+     704,
+     2127
+    ],
+    [
+     698,
+     2150
+    ],
+    [
+     694,
+     2177
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kn-pv-619957",
+    "kn-usgs-1984"
+   ],
+   "note": "Kindergarten fence: steel angle frames with chain-link mesh panels on posts and a steel gate (1988 photo, E side). Ring line from OSM 47553181 matches the 1984 ring."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "picket",
+   "height": 1.8,
+   "color": "#3a5f45",
+   "points": [
+    [
+     694,
+     2177
+    ],
+    [
+     694,
+     2191
+    ],
+    [
+     698,
+     2197
+    ],
+    [
+     712,
+     2211
+    ],
+    [
+     728,
+     2220
+    ],
+    [
+     749,
+     2222
+    ],
+    [
+     769,
+     2219
+    ],
+    [
+     782,
+     2210
+    ],
+    [
+     790,
+     2198
+    ],
+    [
+     796,
+     2185
+    ],
+    [
+     803,
+     2164
+    ],
+    [
+     806,
+     2135
+    ],
+    [
+     795,
+     2114
+    ],
+    [
+     787,
+     2105
+    ],
+    [
+     770,
+     2095
+    ],
+    [
+     753,
+     2086
+    ],
+    [
+     704,
+     2127
+    ],
+    [
+     698,
+     2150
+    ],
+    [
+     694,
+     2177
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "2025 fence line per OSM; style NOT seen (no yard panoramas) — metal bar fence assumed as typical for Moscow kindergartens after 2012."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 1.9,
+   "color": "#7a5a3c",
+   "points": [
+    [
+     768,
+     2350
+    ],
+    [
+     781,
+     2330
+    ],
+    [
+     796,
+     2307
+    ],
+    [
+     806,
+     2292
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-bok-779-2302",
+    "kn-yp-pion-760-2352"
+   ],
+   "note": "E side of Б.Окт at 16/16А: natural-brown wooden board fence (2012), light-grey/beige corrugated section N part."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#6e3b2e",
+   "points": [
+    [
+     768,
+     2350
+    ],
+    [
+     781,
+     2330
+    ],
+    [
+     796,
+     2307
+    ],
+    [
+     806,
+     2292
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-bok-779-2302"
+   ],
+   "note": "Same line 2025: brown profiled sheet with gate; N part grey corrugated."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#7b3b2b",
+   "points": [
+    [
+     770,
+     2350
+    ],
+    [
+     800,
+     2354
+    ],
+    [
+     820,
+     2357
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-pion-760-2352"
+   ],
+   "note": "S side of Пионерский пр.: red-brown profiled fence + sheet-metal garages at the corner."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#a9adb0",
+   "points": [
+    [
+     848,
+     2234
+    ],
+    [
+     834,
+     2255
+    ],
+    [
+     820,
+     2276
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "E side of Б.Окт at 21/21А: grey galvanised corrugated sheet (2012 and 2025)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2f6b4f",
+   "points": [
+    [
+     852,
+     2234
+    ],
+    [
+     880,
+     2240
+    ],
+    [
+     905,
+     2246
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "N side of 1-я Мичуринская: green profiled sheet (2012 and 2025)."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "solid-metal",
+   "height": 1.8,
+   "color": "#7a4e36",
+   "points": [
+    [
+     854,
+     2225
+    ],
+    [
+     880,
+     2230
+    ],
+    [
+     905,
+     2236
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "S side of 1-я Мичуринская (Б.Окт 23): brown-painted wooden boards with scalloped top (2012)."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#2f6b4f",
+   "points": [
+    [
+     854,
+     2225
+    ],
+    [
+     880,
+     2230
+    ],
+    [
+     905,
+     2236
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "Same line 2025: green profiled sheet."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "concrete",
+   "height": 1.8,
+   "color": "#d8ccb0",
+   "points": [
+    [
+     857,
+     2220
+    ],
+    [
+     862,
+     2212
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "Short beige rendered/masonry fence at the S corner (2012, 2025)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "solid-metal",
+   "height": 2.0,
+   "color": "#a9adb0",
+   "points": [
+    [
+     864,
+     2208
+    ],
+    [
+     883,
+     2180
+    ],
+    [
+     902,
+     2154
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-bok24-873-2184"
+   ],
+   "note": "E side of Б.Окт at 24 / 2-я Мичуринская: grey corrugated sheet with gate."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "style": "solid-metal",
+   "height": 1.5,
+   "color": "#8a8172",
+   "points": [
+    [
+     768,
+     2350
+    ],
+    [
+     796,
+     2307
+    ],
+    [
+     848,
+     2234
+    ],
+    [
+     864,
+     2208
+    ],
+    [
+     902,
+     2154
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-684957"
+   ],
+   "note": "1985 village plot fences along E side of Б.Окт: plot boundaries visible in the aerial; type not seen — weathered wooden boards/pickets assumed by analogy with the 1985 Курочкина photo. Low confidence."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "style": "mesh",
+   "height": 1.5,
+   "color": "#2f6b4a",
+   "points": [
+    [
+     728,
+     2363
+    ],
+    [
+     745,
+     2366
+    ],
+    [
+     740,
+     2388
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "Green mesh fence around the Курочкина 1 parking (2010)."
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "style": "picket",
+   "height": 1.0,
+   "color": "#2f6b4a",
+   "points": [
+    [
+     672,
+     2402
+    ],
+    [
+     674,
+     2419
+    ],
+    [
+     679,
+     2408
+    ],
+    [
+     676,
+     2399
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-kur-669-2384"
+   ],
+   "note": "Low green picket fence on the slip-lane island (2015 verified; 2010 likely)."
+  }
+ ],
+ "playgrounds": [
+  {
+   "eras": [
+    1985
+   ],
+   "center": [
+    805,
+    2193
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-carousel",
+     "position": [
+      806,
+      2192
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      798,
+      2200
+     ]
+    }
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-pv-619958",
+    "kn-usgs-1984"
+   ],
+   "note": "Sandpit with steel carousel and a swing frame W of house 33, by the substation (1988 photo; round sand area in 1984). 2005/2025 unknown."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    745,
+    2261
+   ],
+   "size": [
+    22,
+    13
+   ],
+   "surface": "rubber",
+   "items": [],
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "OSM playground 287982686; equipment not seen."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    640,
+    2249
+   ],
+   "size": [
+    23,
+    20
+   ],
+   "surface": "rubber",
+   "items": [],
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "OSM playground 288342501 W of house 30."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "center": [
+    680,
+    2160
+   ],
+   "size": [
+    13,
+    17
+   ],
+   "surface": "sand",
+   "items": [],
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "OSM playground 288090161 S end of house 30."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "center": [
+    827,
+    2146
+   ],
+   "size": [
+    22,
+    20
+   ],
+   "surface": "sand",
+   "items": [
+    {
+     "kind": "play-arch",
+     "position": [
+      820,
+      2150
+     ]
+    },
+    {
+     "kind": "play-arch",
+     "position": [
+      826,
+      2152
+     ]
+    },
+    {
+     "kind": "play-swing",
+     "position": [
+      832,
+      2150
+     ]
+    },
+    {
+     "kind": "play-tower",
+     "position": [
+      822,
+      2140
+     ]
+    },
+    {
+     "kind": "bench",
+     "position": [
+      828,
+      2140
+     ]
+    }
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-pv-1390026",
+    "kn-pv-1901329"
+   ],
+   "note": "Yard playground S of the substation (OSM 287926743, straddles z=2150 border with wedge-south): steel arch climbers, swings, slide tower, sandpit edged with wooden stumps (1986–1988)."
+  }
+ ],
+ "sports": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "football",
+   "points": [
+    [
+     745,
+     2237
+    ],
+    [
+     768,
+     2250
+    ],
+    [
+     777,
+     2235
+    ],
+    [
+     754,
+     2222
+    ]
+   ],
+   "surface": "1985/2005 ground; 2025 unknown",
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-osm-2025"
+   ],
+   "note": "Open light ground in the courtyard in 1984 at the OSM soccer pitch position."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "basketball",
+   "points": [
+    [
+     706,
+     2267
+    ],
+    [
+     731,
+     2267
+    ],
+    [
+     731,
+     2256
+    ],
+    [
+     706,
+     2256
+    ]
+   ],
+   "surface": "asphalt",
+   "status": "inferred",
+   "evidence": [
+    "kn-osm-2025"
+   ],
+   "note": "OSM pitch 791047570, sport not tagged."
+  }
+ ],
+ "greenery": {
+  "1985": {
+   "groves": [
+    [
+     730,
+     2372,
+     45,
+     20,
+     60,
+     "wood",
+     12
+    ],
+    [
+     645,
+     2330,
+     35,
+     22,
+     14,
+     "yard",
+     8
+    ],
+    [
+     715,
+     2238,
+     30,
+     22,
+     10,
+     "yard",
+     5
+    ]
+   ],
+   "rows": [
+    [
+     711,
+     2404,
+     604,
+     2313,
+     8,
+     "lime",
+     9,
+     1.5
+    ],
+    [
+     795,
+     2312,
+     850,
+     2220,
+     7,
+     "wood",
+     10,
+     2
+    ],
+    [
+     850,
+     2220,
+     895,
+     2152,
+     8,
+     "wood",
+     10,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     690,
+     2395,
+     750,
+     2385,
+     2,
+     1,
+     "shrubs"
+    ]
+   ]
+  },
+  "2005": {
+   "groves": [
+    [
+     722,
+     2350,
+     50,
+     32,
+     110,
+     "wood",
+     14
+    ],
+    [
+     600,
+     2245,
+     30,
+     30,
+     25,
+     "birchwood",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     711,
+     2404,
+     591,
+     2304,
+     7,
+     "lime",
+     15,
+     1
+    ],
+    [
+     795,
+     2312,
+     850,
+     2220,
+     7,
+     "wood",
+     14,
+     2
+    ],
+    [
+     850,
+     2220,
+     895,
+     2152,
+     7,
+     "wood",
+     14,
+     2
+    ]
+   ],
+   "shrubs": [
+    [
+     700,
+     2392,
+     712,
+     2405,
+     1.5,
+     0,
+     "shrubs"
+    ]
+   ]
+  },
+  "2025": {
+   "groves": [
+    [
+     722,
+     2350,
+     50,
+     32,
+     120,
+     "wood",
+     16
+    ],
+    [
+     575,
+     2240,
+     18,
+     18,
+     10,
+     "birchwood",
+     14
+    ]
+   ],
+   "rows": [
+    [
+     711,
+     2404,
+     591,
+     2304,
+     7,
+     "lime",
+     16,
+     1
+    ],
+    [
+     795,
+     2312,
+     850,
+     2220,
+     7,
+     "wood",
+     15,
+     2
+    ],
+    [
+     850,
+     2220,
+     895,
+     2152,
+     7,
+     "wood",
+     15,
+     2
+    ],
+    [
+     530,
+     2268,
+     562,
+     2296,
+     6,
+     "lime",
+     15,
+     1
+    ]
+   ],
+   "shrubs": [
+    [
+     612,
+     2325,
+     650,
+     2345,
+     1.5,
+     1,
+     "shrubs"
+    ]
+   ]
+  },
+  "note": "Wedge tip: 1984 shows textured tree crowns x685-775 z2354-2395; S part in the shadow of house 32 (uncertain). 2012/2025 panoramas from Б.Окт show dense deciduous wood (maple, lime, poplar, some spruce) = OSM natural=wood 288090160. Kur. SE sidewalk lined by limes/maples (2010 verified; young trees 1985). Bus-stop lime row verified 2010/2025. Private plots E of Б.Окт: tall limes, birches, spruces, pines, apple trees (2012/2025)."
+ },
+ "land": [
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "wood",
+   "points": [
+    [
+     660,
+     2346
+    ],
+    [
+     670,
+     2358
+    ],
+    [
+     687,
+     2378
+    ],
+    [
+     698,
+     2376
+    ],
+    [
+     714,
+     2360
+    ],
+    [
+     732,
+     2374
+    ],
+    [
+     745,
+     2369
+    ],
+    [
+     780,
+     2316
+    ],
+    [
+     749,
+     2313
+    ],
+    [
+     743,
+     2328
+    ],
+    [
+     734,
+     2336
+    ],
+    [
+     712,
+     2338
+    ],
+    [
+     699,
+     2329
+    ],
+    [
+     671,
+     2330
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-bok-748-2370",
+    "kn-yp-pion-760-2352",
+    "kn-osm-2025"
+   ],
+   "note": "OSM 288090160 dense deciduous wood."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "wood",
+   "points": [
+    [
+     690,
+     2398
+    ],
+    [
+     740,
+     2390
+    ],
+    [
+     770,
+     2350
+    ],
+    [
+     700,
+     2345
+    ],
+    [
+     685,
+     2370
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-pv-619951"
+   ],
+   "note": "Tree mass in the wedge tip in 1984/1987 (smaller than today; S part uncertain due to shadow)."
+  },
+  {
+   "eras": [
+    1985
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     604,
+     2313
+    ],
+    [
+     658,
+     2358
+    ],
+    [
+     685,
+     2358
+    ],
+    [
+     685,
+     2305
+    ],
+    [
+     666,
+     2305
+    ],
+    [
+     666,
+     2252
+    ],
+    [
+     625,
+     2262
+    ],
+    [
+     604,
+     2295
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984"
+   ],
+   "note": "Open meadow with scattered trees where Курочкина 5 and its parking now stand."
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     604,
+     2313
+    ],
+    [
+     640,
+     2345
+    ],
+    [
+     660,
+     2330
+    ],
+    [
+     662,
+     2270
+    ],
+    [
+     625,
+     2262
+    ],
+    [
+     604,
+     2295
+    ]
+   ],
+   "status": "inferred",
+   "evidence": [
+    "kn-yp-kur5-610-2333"
+   ],
+   "note": "Site of Курочкина 5 before construction (assumed vacant scrub/meadow in 2005; not seen)."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "garden",
+   "points": [
+    [
+     768,
+     2352
+    ],
+    [
+     877,
+     2372
+    ],
+    [
+     905,
+     2246
+    ],
+    [
+     853,
+     2226
+    ],
+    [
+     806,
+     2292
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-pion-760-2352",
+    "kn-yp-mich1-850-2222"
+   ],
+   "note": "Private plots (gardens, orchards, sheds) E of Б.Окт between Пионерский пр. and 1-я Мичуринская."
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "garden",
+   "points": [
+    [
+     862,
+     2212
+    ],
+    [
+     905,
+     2236
+    ],
+    [
+     960,
+     2200
+    ],
+    [
+     990,
+     2150
+    ],
+    [
+     895,
+     2151
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-usgs-1984",
+    "kn-yp-bok24-873-2184"
+   ],
+   "note": "Private plots between 1-я and 2-я Мичуринская."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     760,
+     2358
+    ],
+    [
+     800,
+     2362
+    ],
+    [
+     790,
+     2395
+    ],
+    [
+     752,
+     2395
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-pion-760-2352"
+   ],
+   "note": "Waste ground with tall grass and the 110 kV pylon N of Пионерский пр. corner."
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "meadow",
+   "points": [
+    [
+     687,
+     2411
+    ],
+    [
+     697,
+     2399
+    ],
+    [
+     716,
+     2400
+    ],
+    [
+     725,
+     2412
+    ],
+    [
+     715,
+     2426
+    ],
+    [
+     692,
+     2423
+    ]
+   ],
+   "status": "verified",
+   "evidence": [
+    "kn-yp-textil-738-2418",
+    "kn-osm-2025"
+   ],
+   "note": "Grass central island of the roundabout."
+  }
+ ],
+ "objects": [
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "power-pylon",
+   "position": [
+    712.9,
+    2339.5
+   ],
+   "note": "110 kV lattice tower (blue-painted in 2025); line visible in 1985 photos.",
+   "evidence": [
+    "kn-pv-684957",
+    "kn-pv-619951",
+    "kn-osm-2025"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "power-pylon",
+   "position": [
+    771.3,
+    2364.9
+   ],
+   "note": "110 kV lattice tower by Пионерский пр.",
+   "evidence": [
+    "kn-yp-pion-760-2352",
+    "kn-pv-619951"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "power-pylon",
+   "position": [
+    638.6,
+    2341.2
+   ],
+   "note": "110 kV lattice tower near Курочкина.",
+   "evidence": [
+    "kn-yp-kur5-610-2333",
+    "kn-pv-684957"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "power-pylon",
+   "position": [
+    537.9,
+    2312.4
+   ],
+   "note": "110 kV lattice tower (NW side of Курочкина).",
+   "evidence": [
+    "kn-pv-684957"
+   ]
+  },
+  {
+   "eras": [
+    2005,
+    2025
+   ],
+   "kind": "bus-stop",
+   "position": [
+    562.8,
+    2283.3
+   ],
+   "note": "«Троицк (микрорайон В)»: 2025 paver platform, bench, sign, railings, glass shelter further NE; verge rebuilt May 2010. 1985 stop not established.",
+   "evidence": [
+    "kn-yp-busstop-546-2280",
+    "kn-yp-alley-583-2310"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "billboard",
+   "position": [
+    668,
+    2398
+   ],
+   "note": "Large «Фитнес центр» billboard at the Y-junction (2010).",
+   "evidence": [
+    "kn-yp-kur-669-2384"
+   ]
+  },
+  {
+   "eras": [
+    2005
+   ],
+   "kind": "traffic-signals",
+   "position": [
+    706,
+    2412
+   ],
+   "note": "Signalised Y-junction in 2010 (no roundabout). 1985 signals unknown.",
+   "evidence": [
+    "kn-yp-kur-669-2384"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005,
+    2025
+   ],
+   "kind": "lamp-row",
+   "position": [
+    620,
+    2330
+   ],
+   "note": "Concrete street-lamp poles along Курочкина (1985 photo: single-arm concrete poles).",
+   "evidence": [
+    "kn-pv-684957"
+   ]
+  },
+  {
+   "eras": [
+    1985,
+    2005
+   ],
+   "kind": "utility-poles",
+   "position": [
+    750,
+    2350
+   ],
+   "note": "Wooden strutted utility poles along W side of Б.Окт (1987); concrete poles with curved lamp arms by 2012.",
+   "evidence": [
+    "kn-pv-619951",
+    "kn-yp-bok24-873-2184"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "construction-fence",
+   "position": [
+    706,
+    2413
+   ],
+   "note": "Roundabout island fenced by grey concrete work panels in summer 2025.",
+   "evidence": [
+    "kn-yp-textil-738-2418"
+   ]
+  },
+  {
+   "eras": [
+    2025
+   ],
+   "kind": "construction-site",
+   "position": [
+    595,
+    2225
+   ],
+   "note": "Utility compound cleared; site cabins and excavation (2023–25).",
+   "evidence": [
+    "kn-ysat-2024",
+    "kn-yp-busstop-546-2280"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "kn-usgs-1984",
+   "url": "https://etomesto.com/map-moskva_troitsk-sputnik/",
+   "date": "1984-10-03",
+   "source": "USGS aerial via etomesto (id usgs-1984-troitsk-etomesto)",
+   "license": "reference only (USGS archive); not redistributed",
+   "viewed": true,
+   "shows": "All of wedge-north at ~0.33 m/screen-px; calibrated against OSM footprints of 30/32/33 (±5 m). Junction, roads, paths, village houses, water tower shadow."
+  },
+  {
+   "id": "kn-pv-684957",
+   "url": "https://pastvu.com/p/684957",
+   "date": "1985 (spring)",
+   "source": "PastVu, К.П. Рязанов family archive",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x530 z2270 looking NE along Курочкина (then «Пучковская дорога»): 2-lane asphalt ~7 m with curb on SE side, 110 kV lattice pylons both sides, concrete lamp posts, wooden picket/board fences of village plots on NW side, row of young poplars/limes + low fence on SE side; Парковый 1 and 3 visible at the far end; no 17-storey towers yet."
+  },
+  {
+   "id": "kn-pv-619951",
+   "url": "https://pastvu.com/p/619951",
+   "date": "1987 (Aug–Sep)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x725 z2384 looking SE along W side of Б.Октябрьская: asphalt sidewalk ~2 m, tall grass/weeds, wooden (strutted) utility poles, 110 kV pylon, spruces across the road, deciduous trees (lime/maple/poplar) on wedge side, 12-storey panel house (32) behind. Caption: Snaiper trade complex built here ~10 years later (site empty in 1987)."
+  },
+  {
+   "id": "kn-pv-619957",
+   "url": "https://pastvu.com/p/619957",
+   "date": "1988 (Aug)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x800 z2185 looking S: asphalt yard path, steel-frame chain-link fence panels on concrete/steel posts with gate (kindergarten), trees, panel 12-storey behind."
+  },
+  {
+   "id": "kn-pv-619958",
+   "url": "https://pastvu.com/p/619958",
+   "date": "1988 (Aug)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x792 z2215 looking S: brick transformer substation (silicate/light brick, double wooden doors, flat roof) = 287926740; sandpit with steel play-carousel; asphalt drive; panel 9/12-storey with loggias behind; swing frame."
+  },
+  {
+   "id": "kn-pv-1779298",
+   "url": "https://pastvu.com/p/1779298",
+   "date": "1997",
+   "source": "PastVu, газета «Троицкий вариант»",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "Kurochkina 1 = magazin-kafe «Снайпер» new: white render, dark timber corner posts, mansard roof (light/grey covering) with glazed timber upper floor and A-frame gable dormer, sign SNIPER / ПРОДУКТЫ. Later «Берёзка», now Invitro etc."
+  },
+  {
+   "id": "kn-pv-1570495",
+   "url": "https://pastvu.com/p/1570495",
+   "date": "2000",
+   "source": "PastVu, М.Е. Дмитриев archive",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "B-57 (outside wedge, NW of Курочкина) with red-brick arcaded 1-storey stylobate, КОНВЕРСБАНК; Курочкина carriageway with dirt verge, clipped hedge, globe lamps. Context for the square."
+  },
+  {
+   "id": "kn-pv-1332218",
+   "url": "https://pastvu.com/p/1332218",
+   "date": "2000 (Dec)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "B-49 and B-57 17-storey towers (white panel, brick ground floor), black metal picket fence of school 6. Context only."
+  },
+  {
+   "id": "kn-pv-1333592",
+   "url": "https://pastvu.com/p/1333592",
+   "date": "1999 (Sep)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "At x637 z2152 looking SE: abandoned concrete pipes, dirt trodden path to a gap between white concrete posts, birch/maple scrub. Edge of wedge-south/wedge-north."
+  },
+  {
+   "id": "kn-pv-648999",
+   "url": "https://pastvu.com/p/648999",
+   "date": "1993–1994",
+   "source": "PastVu, К.П. Рязанов archive",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "High view W from B-57 area: school 6 under construction, 9/12-storey panels, site cabins. Context only (outside wedge)."
+  },
+  {
+   "id": "kn-pv-1390026",
+   "url": "https://pastvu.com/p/1390026",
+   "date": "1986 (Jul–Aug)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x821 z2148 looking N: yard playground on sand with steel arch climbers, swing frame; behind it the light silicate-brick substation 287926740 with grey steel door."
+  },
+  {
+   "id": "kn-pv-1901329",
+   "url": "https://pastvu.com/p/1901329",
+   "date": "1988 (Aug)",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x822 z2147 looking N: sandpit edged with upright wooden stumps, steel slide tower and swings, bench; 12-storey light panel house (33) with loggias behind; young trees."
+  },
+  {
+   "id": "kn-pv-2687595",
+   "url": "https://pastvu.com/p/2687595",
+   "date": "1988",
+   "source": "PastVu, К.П. Рязанов",
+   "license": "PastVu; reference only",
+   "viewed": true,
+   "shows": "From x844 z2151 looking NW: asphalt yard drive with granite-type curbs, entrance porch of В-34 with square pillars (right), light panel 9/12-storey house (33) in background, young limes, lawns."
+  },
+  {
+   "id": "kn-yp-kur-669-2384",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296260795_676005797_23_1273661127",
+   "date": "2010-05-12; 2015-06-25; 2018-08-29; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x669 z2384 looking NE at the junction. 2010: NO roundabout, signalised Y-junction, billboard «Фитнес центр»; Kurochkina 1 with dark-brown mansard roof, green mesh fence around its parking. 2015 (id 1296260569_676005774_23_1435238743): still signalised, green picket fence on slip-lane island. 2018 (id 1296260313_676005852_23_1535544446): still no roundabout; red cone-shaped decoration near wedge tip. 2025: roundabout with grass central island."
+  },
+  {
+   "id": "kn-yp-bok-748-2370",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296267677_676005271_23_1337277365",
+   "date": "2012-05-17; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x748 z2370 looking W: Kurochkina 1 white render, dark-brown/black mansard (hipped) roof with gabled dormers, asphalt forecourt E side; dense deciduous wood W. 2025: same, shops Ешь Шашлык (timber terrace on W side), Invitro, «Рыболов»."
+  },
+  {
+   "id": "kn-yp-bok-779-2302",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296270699_676012577_23_1337277703",
+   "date": "2012-05-17; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x779 z2302 looking ENE at Б.Окт 16/16А. 2012: natural-brown wooden board fence ~1.8–2 m, light-grey fence left part; red-brick 2-storey house 16А with dark gable roof; tall limes/birches; W sidewalk asphalt. 2025: brown profiled-metal fence ~2 m with gate, grey corrugated left part; birch/spruce/pine."
+  },
+  {
+   "id": "kn-yp-mich1-850-2222",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296277444_676019759_23_1337277396",
+   "date": "2012-05-17; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x850 z2222 at mouth of 1-я Мичуринская, views E and N. 2012: potholed asphalt lane ~4 m; old 1-storey log/plank house 21А with grey gable roof, blue-grey gable end; rusty brown sheet-metal garage with red-brown pitched roof at corner; grey galvanised corrugated fence ~2 m on Б.Окт; brown scalloped wooden board fence ~1.8 m on S corner (Б.Окт 23); beige rendered fence further S. 2025: same garage and grey fence, green profiled fences ~2 m along Мичуринская, house 21А hidden by trees (blue roof visible), Б.Окт 23 light 2-storey."
+  },
+  {
+   "id": "kn-yp-bok24-873-2184",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296280145_676023765_23_1337277404",
+   "date": "2012-05-17; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x873 z2184 looking E at Б.Окт 24: sage-green siding house, steep gable roof in blue profiled metal (gable to street), attic floor, brick chimney; grey corrugated fence ~2 m with gate; greenhouse; neighbour 2-я Мич. 1 with grey gable roof; red-brick house 31А further. 2012: E side of Б.Окт has dirt shoulder; 2025: asphalt sidewalk + curb."
+  },
+  {
+   "id": "kn-yp-kur5-610-2333",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296257185_676008960_23_1273661121",
+   "date": "2010-05-12; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x610 z2333 looking SE at Kurochkina 5. 2010: brick shell complete but site fenced, bare sand, no parking; maple/lime row along Kur. SE sidewalk. 2025: ochre brick tower with terracotta-red brick bands/corners and red-brick balcony parapets, shops at ground floor (OZON, Винлаб), asphalt parking ~25 cars, lawns, loose shrubs; 9/12-storey panel houses 30/32 to the left."
+  },
+  {
+   "id": "kn-yp-busstop-546-2280",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296250095_676015172_23_1273661109",
+   "date": "2010-05-12; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x546 z2280 at bus stop «Троицк (мкр В)» looking SSE. 2025: paver platform, bench, sign, steel railings; tall lime/maple row; green metal picket fence ~1.6 m of compound 90924486 with bare-earth construction site, site cabins inside. 2010: verge being rebuilt (excavator), same green picket fence and lime row."
+  },
+  {
+   "id": "kn-yp-alley-583-2310",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296253602_676012099_23_1273661115",
+   "date": "2010-05-12; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "From x583 z2310 looking S. 2010: red-brick WATER TOWER (shaft + tank) being dismantled by truck crane; red-brick 1-storey flat-roofed utility buildings; grey-blue galvanised construction fence around Kur.5 site. 2025: tower gone; angled parking row of ~15 cars S of the alley; limes/birches; glass bus shelter."
+  },
+  {
+   "id": "kn-ysat-2024",
+   "url": "https://yandex.ru/maps/?l=sat&ll=37.30200,55.48850&z=18",
+   "date": "c. 2023–2024 (Yandex satellite, autumn; exact date unknown)",
+   "source": "Yandex satellite",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "Compound 90924486 cleared/excavated (sandy ring, lawn square), small sheds and blue-roof building remain, Kurochkina 7 two grey-roof blocks, no water tower; Kur.5 with parking; house 30; school 2 stadium."
+  },
+  {
+   "id": "kn-osm-2025",
+   "url": "https://www.openstreetmap.org/",
+   "date": "2025-12",
+   "source": "OSM extract north.osm",
+   "license": "ODbL-1.0",
+   "viewed": true,
+   "shows": "Footprints, roads, paths, fences, playgrounds for 2025. Edit dates are not construction dates."
+  },
+  {
+   "id": "kn-yp-pion-760-2352",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296270557_676009543_23_1337277372",
+   "date": "2012-05-17; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "2025 from x760 z2352 facing ENE along Пионерский пр.: asphalt lane ~4 m, no sidewalks; N side waste ground with tall grass and blue 110 kV pylon; S side red and galvanised sheet-metal garages + red-brown profiled fence; big limes. 2012 (from ~x765 z2337): dense maples/limes, beige-grey corrugated fence ~2 m along Б.Окт E side, red-brick house glimpsed (Пион. 7 / 16), dirt shoulder."
+  },
+  {
+   "id": "kn-yp-textil-738-2418",
+   "url": "https://yandex.ru/maps/?l=stv&panorama[id]=1296269475_676001113_23_1337276287",
+   "date": "2012-05-17; 2025",
+   "source": "Yandex panoramas",
+   "license": "Yandex; reference only",
+   "viewed": true,
+   "shows": "2025 from x738 z2418 facing WNW: roundabout island fenced with grey concrete «КГХ» panels; Б.Окт 11 = 1-storey yellow pavilion «Аптека/Планета здоровья», flat roof; Парковый 4 (red brick 17 fl) with red-brick 1-storey annex. 2012 (from ~x753 z2426): lawn with trodden diagonal path, birches/limes, small concrete hut on lawn; Парковый 3 white-brick 5-storey with balconies; Б.Окт 11 site screened by trees."
+  }
+ ],
+ "photoCounts": {
+  "1985": 8,
+  "2005": 13,
+  "2025": 12,
+  "note": "1985: 7 dated ground photos in/at the area (PastVu 684957 [1985], 619951 [1987], 619957 [1988], 619958 [1988], 1390026 [1986], 1901329 [1988], 2687595 [1988] — the last three taken at the z≈2150 border looking N into the area) + the 1984 USGS aerial = 8. Fewer than 10 exist on PastVu for this part; most other 1987–91 photos are of В-34 (wedge-south). 2005 (proxy): PastVu 1779298 [1997], 1333592 [1999] in-area + 1570495, 1332218 [2000] context; Yandex 2010/2012 panorama views: 9 viewpoints/11 directions (kur-669, bok-748, bok-779, mich1 E+N, bok24, kur5, busstop, alley, pion, textil) — counted 13 in-area items labelled as 2010–2012 proxy. 2025: 11 Yandex 2025 panorama views (same viewpoints) + Yandex satellite = 12. Also 2015 and 2018 views at the junction (roundabout dating)."
+ }
+}
