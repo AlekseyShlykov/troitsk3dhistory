@@ -15,7 +15,7 @@ export class Onboarding {
  handleKey(code:string){if(!this.active)return false;if(code==='Escape')this.skip();else if(code==='Enter'||code==='Space')this.next();else if(this.step===0&&['Digit1','Digit2','Digit3'].includes(code))return false;return true;}
  private show(){
   const titles=['Город в трёх эпохах','Как передвигаться','Помогите уточнить карту'],texts=['Выберите внизу 1985, 2005 или 2025 год. Переключайте годы, чтобы сравнить одно и то же место в Троицке.',
-    'Идите с помощью WASD и смотрите по сторонам мышью. Нажмите X, чтобы сесть на велосипед, или Z, чтобы взлететь.',
+    'Идите вперёд и назад с помощью W и S, поворачивайте клавишами A и D. Чтобы осмотреться, удерживайте кнопку мыши и двигайте мышью. Нажмите X, чтобы сесть на велосипед, или Z, чтобы взлететь.',
     'Встаньте там, откуда сделан ваш снимок, и повторите ракурс. Нажмите «Фото» или F, прикрепите фотографию и выберите её эпоху. Так мы сможем точнее воссоздать город.'];
   this.panel.hidden=false;document.body.classList.add('onboarding-active');this.timeline.classList.toggle('tour-highlight',this.step===0);this.panel.dataset.step=String(this.step);
   this.panel.querySelector('#onboarding-progress')!.textContent=`${this.step+1} / 3`;this.panel.querySelector('#onboarding-title')!.textContent=titles[this.step];this.panel.querySelector('#onboarding-text')!.textContent=texts[this.step];const button=this.panel.querySelector<HTMLButtonElement>('#onboarding-next')!;button.textContent=this.step===2?'Начать прогулку':'Далее';button.focus();

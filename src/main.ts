@@ -94,7 +94,7 @@ async function start() {
   await loading.stage(26,'Готовим город…');
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'high-performance'},false);
   engine.renderEvenInBackground=false;
-  const scene=new Scene(engine);scene.clearColor=new Color4(.77,.83,.81,1);
+  const scene=new Scene(engine);scene.doNotHandleCursors=true;scene.clearColor=new Color4(.77,.83,.81,1);
   // Reject static batches outside the camera before Babylon checks materials,
   // LOD and transforms. The engine still tests the box of each survivor.
   // Moving objects and the independent shadow render list keep their own rules.
@@ -330,9 +330,10 @@ async function start() {
     if(disposed||switching)return;
     const now=performance.now(),realDt=(now-previous)/1000,dt=Math.min(realDt,.2);previous=now;elapsed+=dt;frames++;
     const modal=starting||intro.active||editor.open||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
-    input.bikeControls=player.riding;
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
-    orbit.applyLook(modal||mapExpanded||switching?[0,0,0]:look,settings,player.flight.active);
+    const canLook=!modal&&!mapExpanded;
+    canvas.classList.toggle('mouse-look',canLook&&(input.dragging||player.flight.active));
+    orbit.applyLook(canLook?look:[0,0,0],settings,player.flight.active);
     accumulator=Math.min(.2,accumulator+dt);
     while(accumulator>=1/60){player.update(1/60,input,orbit.yaw,!modal&&!switching&&!mapExpanded,orbit.pitch);accumulator-=1/60;}
     input.flightControls=player.flight.active;

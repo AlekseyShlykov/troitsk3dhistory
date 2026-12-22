@@ -25,7 +25,7 @@
 #comment-form{display:grid;gap:8px;margin-top:18px}#comment-form label{font-size:12px;font-weight:bold}#comment-form input,#comment-form textarea,#comment-form select{box-sizing:border-box;width:100%;font:inherit;font-size:14px;line-height:1.5;border:1px solid #bcc7b9;border-radius:5px;background:#fffdf6;padding:9px;color:#21392d}#comment-form textarea{resize:vertical;min-height:90px;max-height:240px}
 .comment-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.comment-form-bottom span{font-size:11px;color:#b5c2aa}#comment-submit{border:0;border-radius:5px;background:#294f3d;color:#fff9e9;padding:10px 15px;font:inherit;cursor:pointer}#comment-submit:disabled{opacity:.55}.comment-privacy{font-size:11px;line-height:1.5;color:#b5c2aa;margin:0}#comment-status{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.discussion-heading{display:flex;align-items:center;justify-content:space-between}.discussion-heading h3{font-size:16px}.discussion-heading span{font-size:12px;color:#b5c2aa}
 .place-comment{border-top:1px solid #d0d5c7;padding:14px 0}.place-comment>div{display:flex;justify-content:space-between;gap:12px;font-size:13px}.place-comment>div span{color:#b5c2aa}.place-comment p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;margin:8px 0}.place-comment time{font-size:10px;color:#b5c2aa}.place-sources{border-top:1px solid #ccd2c3;margin-top:20px;padding-top:18px}.place-sources summary{cursor:pointer;font-size:13px;font-weight:bold}
-/* Russian place labels and a quiet, number-only timeline. */
+/* Russian place labels and timeline. */
 .masthead{display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(280px,1fr);align-items:center;gap:20px}.identity h1{font-size:21px;letter-spacing:0;line-height:1.35;margin:0;max-width:290px}.location{margin:0;font-size:17px;letter-spacing:0;max-width:380px}.location span:not(.location-mark){font-size:inherit;letter-spacing:0;margin:0;display:inline}.tools{justify-self:end;margin:0}.timeline{bottom:26px;width:auto;max-width:90vw}.years{gap:16px}.year{min-width:110px;padding:10px 20px 12px}.year-number{font-size:44px}.year::before,.year::after{display:none}.map-panel:not(.expanded){top:120px;left:40px;bottom:auto}.map-bottom a{font-size:10px;text-decoration:none}.help-actions{display:flex;flex-wrap:wrap;gap:10px}.help-actions button{padding:9px 12px;background:#2c4338;border:1px solid #829078;border-radius:4px}.loading-word{font-size:clamp(26px,4vw,52px);letter-spacing:0;text-align:center;max-width:88vw}#loading p{font-style:normal}.onboarding-active .masthead,.onboarding-active .map-panel{opacity:.4;pointer-events:none}.onboarding-active #hud button{pointer-events:none}.onboarding-active .timeline.tour-highlight button{pointer-events:auto}.tour-highlight{z-index:25;filter:drop-shadow(0 0 22px #e7c38b99);border-radius:12px;outline:2px solid #e7c38b;outline-offset:10px;background:#20332ddd}.tour-highlight .year{position:relative;z-index:1}#onboarding{position:fixed;z-index:24;left:50%;top:36%;transform:translate(-50%,-50%);width:min(500px,90vw);max-height:68dvh;overflow-y:auto;padding:30px;background:#20332df5;border:1px solid #c6d0b754;border-radius:8px;box-shadow:0 12px 90px #0a1d1780;color:#eeeadd}#onboarding[data-step="0"]{top:auto;bottom:145px;transform:translateX(-50%)}#onboarding h2{font-size:30px;font-weight:400;margin:15px 0}#onboarding p{font-size:19px;line-height:1.6;margin:16px 0 24px}#onboarding-next{background:#e7c38b;color:#20332d;border:0;border-radius:4px;padding:11px 22px;font:inherit;cursor:pointer}#onboarding-skip{position:absolute;top:16px;right:20px;background:none;border:0;color:#c7d0bc;font:inherit;font-size:13px;cursor:pointer}#onboarding-progress{font-size:12px;color:#c9d2bf}#onboarding[hidden]{display:none}
 @media(max-width:1100px){.masthead{grid-template-columns:1fr auto;gap:12px}.location{display:flex;grid-column:1/-1;grid-row:2}.identity h1{font-size:18px}.map-panel:not(.expanded){top:135px;left:25px}}
 @media(max-width:750px){.masthead{gap:9px;left:18px;right:18px}.identity h1{font-size:14px;max-width:135px}.location{font-size:15px;max-width:100%;gap:8px}.tools{gap:5px}.tools #audio-toggle{display:none}#photo-toggle{font-size:12px;padding:5px 8px}.map-panel:not(.expanded){top:135px;left:18px;bottom:auto}.timeline{bottom:22px;width:90vw}.year{min-width:0;flex:1;padding:8px}.year-number{font-size:34px}.years{gap:6px}#onboarding p{font-size:17px}#onboarding h2{font-size:25px}#onboarding[data-step="0"]{bottom:120px}}
@@ -39,6 +39,20 @@
 .map-panel{top:auto;bottom:26px;left:40px}.map-panel.expanded{top:auto;bottom:50%;left:50%}@media(max-width:600px){.map-panel{top:auto;bottom:115px;left:18px;width:160px}.map-panel.expanded{bottom:50%;left:50%;width:90vw}}
 @media(max-width:750px){.tools #research-toggle{display:none}.tools .icon-button{width:36px;height:36px}.identity h1{max-width:115px}}
 .onboarding-active #hud .timeline.tour-highlight button{pointer-events:auto}
+#game.mouse-look{cursor:none}
+.timeline{bottom:max(14px,env(safe-area-inset-bottom))}
+.year-hint{margin:8px 0 0;color:var(--cream);font-size:15px;line-height:22px;text-shadow:0 1px 3px #101e18,0 0 6px #101e18}
+.year-hint kbd{font:inherit;line-height:1;padding:0 5px;color:#fff4dc;background:#20332da6}
+@media(max-width:850px){
+  .map-panel:not(.expanded){bottom:124px}
+  #onboarding[data-step="0"]{bottom:134px}
+  .year-hint{font-size:14px}
+}
+@media(max-width:600px){
+  .timeline{padding:0 6px}
+  .year{padding-bottom:6px}
+  .year-hint{font-size:13px;margin-top:6px}
+}
 
 /* Startup progress reflects completed phases, not an elapsed-time animation. */
 .loading-progress{width:min(360px,80vw);margin-top:20px}

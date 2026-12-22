@@ -1,23 +1,53 @@
 {
-  "date": "2026-12-21T19:32:50.672Z",
+  "date": "2026-12-22T20:28:55.976Z",
   "checks": [
     "Loading welcomes visitors to Troitsk",
     "Introduction explains the different years",
+    "Intro leaves the cursor visible",
     "Intro pauses movement",
     "Year selector is highlighted in the first step",
     "Highlighted years remain usable",
-    "Controls explain WASD and X",
+    "Controls explain turning, dragging and cycling",
     "Photo step explains matching the view and choosing the era",
     "F opens a photo form with all three eras",
-    "Bottom year selector contains only the year numbers",
+    "Year buttons retain the three year numbers",
+    "Keyboard hint fits below the years",
     "Terrain technical HUD removed",
+    "Free pointer movement leaves the camera still",
+    "Drag turns the camera and hides the cursor",
+    "Releasing the button stops the camera",
+    "a turns on the spot",
+    "d turns on the spot",
+    "Year buttons show a pointer",
+    "Expanded map leaves the cursor visible",
     "Map is lower left and separate from the year selector",
     "Local PT Sans is loaded",
     "Header shows a single street name",
+    "Year 1985 identifies its shortcut",
+    "Year 2005 identifies its shortcut",
+    "Year 2025 identifies its shortcut",
     "Historical region is Moscow Oblast",
     "Phone header fits the viewport",
+    "Phone keyboard hint fits below the years",
     "No runtime errors"
   ],
   "errors": [],
-  "success": true
+  "success": true,
+  "settings": {
+    "quality": "low",
+    "renderDistance": 180,
+    "shadows": false,
+    "vegetation": 0.2
+  },
+  "readyMs": 109212,
+  "performance": {
+    "fps": 60.1,
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+    "quality": "low",
+    "browser": "159.0.8154.113",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  }
 }
