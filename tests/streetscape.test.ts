@@ -112,7 +112,7 @@ describe('dense, dated forests with open path corridors',()=>{
    }
   }
   // Includes surviving photo-based boulevard trees after route clearance.
-  expect(counts).toEqual({1985:21652,2005:19838,2025:11538}); // Учтены проходы, площадки и посадки 21 декабря. Добавлены посадки пяти улиц по фото (2026-12-19). Посадки 1985 года после проверки габаритов и прореживания леса; +лес северо-восточного участка Октябрьского (2026-12-18).
+  expect(counts).toEqual({1985:25560,2005:25483,2025:16789}); // Расширение леса за Октябрьским 22 декабря. Учтены проходы, площадки и посадки 21 декабря. Добавлены посадки пяти улиц по фото (2026-12-19). Посадки 1985 года после проверки габаритов и прореживания леса; +лес северо-восточного участка Октябрьского (2026-12-18).
   console.log('Forest trees at default vegetation:',counts);
  },60000); // larger map (2026-12-09)
  it('keeps tree positions deterministic when the vegetation setting is lowered',()=>{

@@ -4778,7 +4778,7 @@
   },
   {
     "id": "osm-way-44104633",
-    "address": "Unidentified building",
+    "address": "Октябрьский проспект · технический корпус у дома 21",
     "stage": "complete",
     "completed": {
       "value": null,
@@ -4786,11 +4786,14 @@
       "evidence": []
     },
     "presence": {
-      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
-      "confidence": "unknown",
+      "value": "2005, 2025",
+      "confidence": "inferred",
       "evidence": [
-        "osm-versions-2025"
-      ]
+        "edge22-44104633",
+        "edge22-techN",
+        "dec21-1077863"
+      ],
+      "note": "Низкое техническое здание у дома 21. Назначение, точный номер и высота не установлены."
     }
   },
   {
@@ -6205,6 +6208,31 @@
         "pk-ya25-p06"
       ],
       "note": ""
+    }
+  },
+  {
+    "id": "osm-way-1295662817",
+    "address": "Октябрьский проспект, 33",
+    "stage": "complete",
+    "completed": {
+      "value": 2024,
+      "confidence": "inferred",
+      "evidence": [
+        "edge22-1295662817",
+        "edge22-sad",
+        "edge22-sad-photo"
+      ],
+      "note": "Три этажа по публикации об открытии. Цвет стен, вход и шаг проёмов оценочные."
+    },
+    "presence": {
+      "value": "2025",
+      "confidence": "inferred",
+      "evidence": [
+        "edge22-1295662817",
+        "edge22-sad",
+        "edge22-sad-photo"
+      ],
+      "note": "Три этажа по публикации об открытии. Цвет стен, вход и шаг проёмов оценочные."
     }
   }
 ]

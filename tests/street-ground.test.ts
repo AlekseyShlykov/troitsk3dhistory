@@ -112,7 +112,7 @@ describe('dated reviewed gardens, paths, parking and fleet',()=>{
   expect(reached.size).toBe(routes.length);
   for(const year of [1985,2005,2025] as const){
    const ways=roadsAt(data,year);expect(ways.some(r=>r.id==='osm-way-144338105')).toBe(true);
-   for(const modern of routes){const r=ways.find(r=>r.id===modern.id)!;expect(r.points).toEqual(modern.points);expect(r.crossSection?.kerbSides).toEqual([]);
+   for(const modern of routes){const r=ways.find(r=>r.id===modern.id)!;expect(r.points).toEqual(modern.points);expect(r.crossSection?.kerbSides).toEqual(['left','right']);expect(r.periods!.find(p=>p.year===year)?.evidence).toContain('edge22-owner');
     const period=r.periods!.find(p=>p.year===year)!;expect(period.confidence).toBe('inferred');expect(period.evidence).toContain('yandex-grove-path-map-2026');expect(period.evidence).toContain('owner-era-ground-grove-2026');}
   }
  });

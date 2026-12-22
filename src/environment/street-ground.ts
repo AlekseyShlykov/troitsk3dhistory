@@ -30,7 +30,7 @@ export function streetGround(roads:Road[],openings:GroundStrip[]=[],aligned=new 
   layers.push({id:r.id,quads,material:pavementMaterial(r),priority:promenade(r)?51:s.lift>.08?50:isPedestrian(r)?30:isUnpaved(r)?10:20+junctionRank(r)/1000,solid:true});
   for(const side of s.kerbSides??[]){
    const curb=stripQuads(r.points,s.kerbWidth,s.kerbLift,(side==='left'?1:-1)*(r.width/2+s.kerbWidth/2),s.endLift===undefined?undefined:{endLift:s.endKerbLift??s.endLift,length:s.taperLength??2,flare:s.flare},1,true);
-   layers.push({id:r.id+'-curb-'+side,quads:clip(curb).flatMap(q=>isCarriageway(r)?walks.cut(q):promenade(r)?[q]:[carriageways.grade(q)]),material:'curb',priority:45,solid:true});
+   layers.push({id:r.id+'-curb-'+side,quads:clip(curb).flatMap(q=>isCarriageway(r)?walks.cut(q):promenade(r)?[q]:[carriageways.grade(q)]),material:'curb',priority:isCarriageway(r)?45:28,solid:true});
 
   }
  }

@@ -1,8 +1,8 @@
 {
   "year": 1985,
   "summary": {
-    "route": 608,
-    "boundary": 17,
+    "route": 636,
+    "boundary": 15,
     "site": 100,
     "loop": 3,
     "forest-edge": 1,
@@ -171,7 +171,7 @@
       "boundary"
     ],
     "osm-way-430415420": [
-      "boundary",
+      "route:osm-way-121549088",
       "route:osm-way-959896933"
     ],
     "osm-way-522514894": [
@@ -368,7 +368,7 @@
     ],
     "osm-way-49055862": [
       "route:osm-way-119365186",
-      "boundary"
+      "route:osm-way-49055869"
     ],
     "osm-way-97287434": [
       "route:osm-way-60220629",
@@ -1213,6 +1213,58 @@
     "osm-way-1297378931": [
       "route:osm-way-47450231",
       "route:osm-way-701020331"
+    ],
+    "osm-way-49055863": [
+      "route:osm-way-553210730",
+      "route:osm-way-514871969"
+    ],
+    "osm-way-553210730": [
+      "route:osm-way-49055869",
+      "route:osm-way-49055868"
+    ],
+    "osm-way-49055864": [
+      "route:osm-way-116043297",
+      "route:osm-way-121549088"
+    ],
+    "osm-way-49055868": [
+      "route:osm-way-1023933110",
+      "route:osm-way-49055869"
+    ],
+    "osm-way-49055869": [
+      "route:osm-way-49055862",
+      "route:osm-way-553210730"
+    ],
+    "osm-way-49055870": [
+      "route:osm-way-49055862",
+      "route:osm-way-116043297"
+    ],
+    "osm-way-116043297": [
+      "route:osm-way-49055870",
+      "route:osm-way-49055864"
+    ],
+    "osm-way-121549088": [
+      "route:osm-way-49055864",
+      "route:osm-way-430415420"
+    ],
+    "osm-way-454280143": [
+      "route:osm-way-49055864",
+      "route:osm-way-49055862"
+    ],
+    "osm-way-514871968": [
+      "route:osm-way-514871969",
+      "route:osm-way-49055870"
+    ],
+    "osm-way-514871969": [
+      "route:osm-way-49055863",
+      "route:osm-way-514871968"
+    ],
+    "osm-way-553210764": [
+      "route:osm-way-49055869",
+      "route:osm-way-49055870"
+    ],
+    "osm-way-1023933110": [
+      "route:osm-way-49055862",
+      "route:osm-way-49055868"
     ],
     "historical-east-sidewalk": [
       "route:osm-way-47521029",

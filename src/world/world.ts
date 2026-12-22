@@ -120,7 +120,9 @@ export class World {
       wood:noiseMaterial(this.scene,'bench-timber','#877357',1),oxide:material(this.scene,'soviet-paint','#8d6151'),play:material(this.scene,'playground-paint','#638c86'),
       playYellow:material(this.scene,'playground-yellow','#dfc34e'),playRed:material(this.scene,'playground-red','#b54c3d'),
       playBlue:material(this.scene,'playground-blue','#2f78bd'),playTeal:material(this.scene,'playground-teal','#3aa3a6'),playOrange:material(this.scene,'playground-orange','#df7a2c'),
-      playGreen:material(this.scene,'playground-fence-green','#2d6e48'),playRubber:noiseMaterial(this.scene,'playground-rubber','#3d4643',2,77),
+      playGreen:material(this.scene,'playground-fence-green','#2d6e48'),
+      playRedRubber:noiseMaterial(this.scene,'playground-red-rubber','#ad5444',2,77),
+      playBlueRubber:noiseMaterial(this.scene,'playground-blue-rubber','#4988a9',2,77),playRubber:noiseMaterial(this.scene,'playground-rubber','#3d4643',2,77),
       water:material(this.scene,'fountain-water','#7aadb2'),
       car0:material(this.scene,'car-cream','#bfb8a2'),car1:material(this.scene,'car-blue','#708283'),car2:material(this.scene,'car-charcoal','#777c76'),
       carGlass:material(this.scene,'car-windows','#516267'),rubber:material(this.scene,'rubber','#3b403a'),church:material(this.scene,'church-plaster','#dedcc8'),markings:noiseMaterial(this.scene,'road-marking','#e5e3d9',1,713),lampFrame:material(this.scene,'lamp-frame',year===2025?'#919a9b':'#686b67')

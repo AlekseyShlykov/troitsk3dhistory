@@ -20,6 +20,15 @@ export function trackGround(s:SportsArea):GroundStrip[]{
 export function sportsDetails(s:SportsArea,batch:Batches,m:Record<string,StandardMaterial>){
  const ground=sportsGround(s).heights[0]+.01,at=(u:number,v:number,h=0)=>{const p=sportPoint(s,u,v);return new Vector3(p[0],ground+h,p[1]);};
  const line=(a:Vector3,b:Vector3,width=.10,key='mark')=>{const d=b.subtract(a);batch.add('sports-'+key,'box',m.trim,a.add(b).scale(.5),new Vector3(width,key==='mark'?.02:.08,d.length()),Math.atan2(d.x,d.z),-Math.atan2(d.y,Math.hypot(d.x,d.z)));};
+ if(s.kind==='volleyball'){
+  const du=1/Vector3.Distance(at(0,0),at(1,0)),dv=1/Vector3.Distance(at(0,0),at(0,1));
+  const l=.5-4.5*du,r=.5+4.5*du;
+  for(const u of [l,r])line(at(u,.5-9*dv),at(u,.5+9*dv),.05);
+  for(const d of [-9,-3,0,3,9])line(at(l,.5+d*dv),at(r,.5+d*dv),.05);
+  for(const u of [l-du,r+du])line(at(u,.5),at(u,.5,2.52),.08,'volley-post');
+  for(let i=0;i<=8;i++)line(at(l-du,.5,1.43+i/8),at(r+du,.5,1.43+i/8),i===8?.05:.012,'volley-net');
+  return;
+ }
  if(s.kind==='tennis'){
   // Keep the run-off inside the fence. Doubles and singles sidelines, service boxes.
   const du=1/Vector3.Distance(at(0,0),at(1,0)),dv=1/Vector3.Distance(at(0,0),at(0,1));

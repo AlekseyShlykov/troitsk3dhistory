@@ -231,6 +231,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const trees:{id:string;position:Point;size:number}[]=[];
   const observed=(data.environment?.trees??[]).filter(t=>(t.from===undefined||year>=t.from)&&(t.to===undefined||year<=t.to));
   const clearTrunk=roadClearance(roads,.65);
+  const farFromTrail=roadClearance(roads.filter(r=>r.kind==='path'),16);
   const siteIndex=new SpatialIndex<Point[]>();
   for(const s of siteWalks){const ring=[s.points[0],s.points[1],s.points[3],s.points[2]];siteIndex.add(ring,[s.bounds[0]-.65,s.bounds[1]-.65,s.bounds[2]+.65,s.bounds[3]+.65]);}
   const clearSite=(p:Point)=>![...siteIndex.query([p[0],p[1],p[0],p[1]])].some(r=>inPolygon(p,r)||r.some((a,i)=>{const q=nearestOnSegment(p,a,r[(i+1)%r.length]);return Math.hypot(p[0]-q[0],p[1]-q[1])<.65;}));
@@ -258,13 +259,28 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     const x=area[0]-100+rng()*(area[2]-area[0]+200),z=area[1]-100+rng()*(area[3]-area[1]+200);
     const size=6+rng()*6,rotation=rng()*Math.PI*2,variant=Math.floor(rng()*3),accept=rng();
     if(!extra&&i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
+    if(accept>density)continue;
     const court=courtBounds.some(({c,b:bounds})=>near(x,z,bounds)&&(inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);})));
-    const forest=!court&&!spaceBounds.some(({s,b})=>near(x,z,b)&&inPolygon([x,z],s.points))&&!lawnBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l))&&forestBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l));
-    if(!forest||data.environment?.removed_ids.includes('tree-'+i)||accept>density||!clearSite([x,z])||!clearBuilding([x,z])||!clearOfRoad([x,z])||[...observedIndex.query([x,z,x,z])].some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
-    const h=size*age,y=ground(x,z),id='tree-'+i;
+    const forest=!court&&!spaceBounds.some(({s,b})=>near(x,z,b)&&inPolygon([x,z],s.points))&&!lawnBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l))&&forestBounds.find(({l,b})=>near(x,z,b)&&inLand([x,z],l));
+    if(!forest)continue;
+    // Large mature crowns occupy more ground. Keep the base sample and
+    // skip infill there, without changing the seed stream outside this stand.
+    const mature=forest.l.stand==='mature';
+    if(mature&&extra&&farFromTrail([x,z]))continue;
+    if(data.environment?.removed_ids.includes('tree-'+i)||!clearSite([x,z])||!clearBuilding([x,z])||!clearOfRoad([x,z])||[...observedIndex.query([x,z,x,z])].some(t=>Math.hypot(x-t.position[0],z-t.position[1])<2.5)||stops.some(s=>Math.hypot(x-s.position[0],z-s.position[1])<7))continue;
+    if(mature&&extra){
+      // Low scrub along clearings shares the crown and near-leaf batches.
+      // No extra trunk colliders, and the same clearance as a mature tree.
+      const h=size*.24,y=ground(x,z);
+      const p=new Vector3(x,y+h*.42,z);
+      batches.add('canopy-'+variant,'sphere',mats['leaf'+variant],p,new Vector3(h*1.25,h,h),rotation);
+      for(let j=0;j<2;j++)batches.add('leaves-'+variant,'plane',mats['spray'+variant],p,new Vector3(h*1.6,h*1.4,1),rotation+j*Math.PI/2);
+      continue;
+    }
+    const h=size*age*(mature?1.54:1),y=ground(x,z),id='tree-'+i;
     batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);
-    for(let j=0;j<5;j++) {
+    for(let j=0;j<(mature?3:5);j++) {
       const angle=j*2.4,rad=j===0?0:h*.18,cy=y+h*(.62+clusterRandom()*.24);
       batches.add('canopy-'+variant,'sphere',mats['leaf'+variant],new Vector3(x+Math.cos(angle)*rad,cy,z+Math.sin(angle)*rad),new Vector3(h*.35,h*(.34+clusterRandom()*.1),h*.34),rotation+j);
       // Several interleaved planes give irregular leafy edges around each cluster.
@@ -390,7 +406,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       for(const a of [-1,1]){batches.add('observed-play-swing-posts','cylinder',mats.play,at(5+a*1.8,1.35,0),new Vector3(.1,2.7,.1));batches.add('observed-play-chains','cylinder',mats.metal,at(5+a*.45,1.6,0),new Vector3(.025,2,.025));}
       batches.add('observed-play-swing-beam','box',mats.playYellow,at(5,2.7,0),new Vector3(3.8,.12,.15),yaw);
       batches.add('observed-play-swing-seat','box',mats.rubber,at(5,.6,0),new Vector3(1,.08,.35),yaw);
-    } else if(object.kind.startsWith('play-')||object.kind==='sign-board'||object.kind==='forest-swing'||object.kind==='outdoor-gym') {
+    } else if(object.kind.startsWith('play-')||object.kind==='sign-board'||object.kind==='trail-barrier'||object.kind==='forest-swing'||object.kind==='outdoor-gym') {
       playEquipment(object,x,y,z,yaw,batches,mats);
     } else if(object.kind==='fence') {
       const length=object.length??4,green=object.color==='green';
@@ -439,11 +455,7 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
   const post=(mat:StandardMaterial,a:number,w:number,h:number,r=.11)=>b.add('play-posts-'+mat.name,'cylinder',mat,at(a,h/2,w),new Vector3(r,h,r));
   const roof=(mat:StandardMaterial,a:number,h:number,w:number,r:number,tall=.8)=>b.add('play-roofs-'+mat.name,'cone',mat,at(a,h+tall/2,w),new Vector3(r*2,tall,r*2),yaw);
   const W=o.width??8,D=o.depth??5;
-  if(o.kind==='play-surface'){
-    box('surface',m.playRubber,0,.025,0,W,.05,D);
-    box('surface-edge',m.trim,0,.06,-D/2,W+.1,.12,.12);box('surface-edge',m.trim,0,.06,D/2,W+.1,.12,.12);
-    box('surface-edge',m.trim,-W/2,.06,0,.12,.12,D);box('surface-edge',m.trim,W/2,.06,0,.12,.12,D);
-  } else if(o.kind==='forest-swing'){
+  if(o.kind==='forest-swing'){
     // The uploaded rear-courtyard view shows a simple green frame, not a tower.
     for(const a of [-1.5,1.5])for(const dw of [-.5,.5])b.add('photo-swing-legs','box',m.playGreen,at(a,1.28,dw),new Vector3(.075,2.58,.075),yaw,dw>0?-.18:.18);
     box('photo-swing-beam',m.playGreen,0,2.53,0,3.35,.09,.09);
@@ -493,8 +505,9 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
     for(let k=0;k<5;k++)box('ladders',m.playOrange,0,.25+k*.25,-.95,.7,.05,.05);
     for(const da of [-.36,.36])b.add('play-ladder-rails-'+m.playOrange.name,'box',m.playOrange,at(da,.7,-1.0),new Vector3(.05,1.5,.05),yaw,-.2);
   } else if(o.kind==='play-swing'){
-    for(const a of [-W/2,W/2])for(const dw of [-.6,.6])b.add('play-swing-legs-'+m.playOrange.name,'box',m.playOrange,at(a,1.2,dw*.9),new Vector3(.08,2.45,.08),yaw,dw>0?-.25:.25);
-    box('swing-beams',m.playOrange,0,2.4,0,W,.1,.1);
+    const paint=o.color==='blue'?m.playBlue:m.playOrange;
+    for(const a of [-W/2,W/2])for(const dw of [-.6,.6])b.add('play-swing-legs-'+paint.name,'box',paint,at(a,1.2,dw*.9),new Vector3(.08,2.45,.08),yaw,dw>0?-.25:.25);
+    box('swing-beams',paint,0,2.4,0,W,.1,.1);
     for(const a of [-W/4,W/4]){for(const dw of [-.2,.2])box('swing-chains',m.metal,a+dw,1.5,0,.02,1.8,.02);box('swing-seats',m.rubber,a,.55,0,.5,.06,.25);}
   } else if(o.kind==='play-rocker'){
     b.add('play-rocker-springs-'+m.metal.name,'cylinder',m.metal,at(0,.25,0),new Vector3(.16,.5,.16));
@@ -512,6 +525,10 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
     b.add('play-carousel-discs-'+m.playBlue.name,'cylinder',m.playBlue,at(0,.25,0),new Vector3(1.6,.08,1.6));
     b.add('play-carousel-posts-'+m.metal.name,'cylinder',m.metal,at(0,.6,0),new Vector3(.08,.7,.08));
     b.add('play-carousel-rings-'+m.playRed.name,'torus',m.playRed,at(0,.85,0),new Vector3(1.2,1.2,1.2));
+  } else if(o.kind==='trail-barrier'){
+    for(const a of [-2,2])post(m.playRed,a,0,1.08,.11);
+    for(let i=0;i<9;i++)box('barrier',i%2?m.playRed:m.trim,(i-4)*.45,.95,0,.45,.12,.1);
+    box('barrier-plate',m.trim,.25,.76,0,.62,.34,.06);
   } else if(o.kind==='sign-board'){
     for(const a of [-.45,.45])post(m.metal,a,0,1.9,.05);box('sign-boards',m.trim,0,1.45,0,1.0,.85,.04);
   }

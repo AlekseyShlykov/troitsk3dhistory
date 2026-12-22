@@ -2,10 +2,19 @@ import type {Point,Road} from '../world/types';
 import {terrainHeight} from '../world/math';
 
 export const isPedestrian=(r:Road)=>['footway','path','cycleway','pedestrian','steps'].includes(r.kind);
-export const isUnpaved=(r:Road)=>['unpaved','ground','dirt','earth','grass','gravel','fine_gravel','sand'].includes(r.surface??'')||r.kind==='path'&&!r.surface;
+export const isUnpaved=(r:Road)=>['unpaved','ground','dirt','earth','grass','gravel','fine_gravel','sand','mud','compacted'].includes(r.surface??'')||r.kind==='path'&&!r.surface;
 export interface GroundStrip {points:Point[];heights:number[];bounds:number[];minimumApproachHeight?:number;surfaceUV?:(x:number,z:number)=>Point}
 export function crossSection(r:Road) {
-  return {lift:isUnpaved(r)?.022:isPedestrian(r)?.055:.035,kerbWidth:.18,kerbLift:.17,...r.crossSection};
+  const loose=isUnpaved(r);
+  const section={lift:loose?.022:isPedestrian(r)?.055:.035,kerbWidth:.18,kerbLift:.17,...r.crossSection};
+  if(loose)return {...section,kerbSides:[]};
+  // Editor-created walks can bypass the dataset generator.
+  if(isPedestrian(r)&&r.kind!=='steps'&&!section.kerbSides?.length){
+    section.kerbSides=['left','right'];
+    section.kerbWidth=.16;
+    section.kerbLift=section.lift+.035;
+  }
+  return section;
 }
 /** Shared mesh/grounding quads. Mitres are calculated before densifying, so
  * neighbouring sections meet without rounded gaps. Widths and lifts are metres. */

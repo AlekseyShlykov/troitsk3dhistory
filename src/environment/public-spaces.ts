@@ -8,7 +8,7 @@ import type {Batches} from './batch';
 import type {Collider,CollisionWorld} from '../player/collision';
 import {terrainHeight} from '../world/math';
 import type {Landmark,Point,PublicSpace} from '../world/types';
-import type {GroundStrip} from './surfaces';
+import {stripQuads,type GroundStrip} from './surfaces';
 export {spacesAt,landmarksAt} from '../timeline/environment';
 export function polygonGround(points:Point[],lift:number):GroundStrip[]{
   const indices=earcut(points.flat()),out:GroundStrip[]=[];
@@ -26,6 +26,25 @@ export function polygonGround(points:Point[],lift:number):GroundStrip[]{
   for(let i=0;i<indices.length;i+=3)triangle(points[indices[i]],points[indices[i+1]],points[indices[i+2]]);
   return out;
 }
+/** Approach polygons have no centreline. Only border their two long sides,
+ * leaving the porch, a crossing walk and the end at the drive accessible. */
+export function walkKerbs(s:PublicSpace):GroundStrip[]{
+  if(s.points.length!==4||!['asphalt','slabs','worn-slabs','grey-pavers','red-paving'].includes(s.style))return [];
+  const f=s.points,d=f.map(([x,z],i)=>Math.hypot(x-f[(i+1)%4][0],z-f[(i+1)%4][1]));
+  const k=d[0]+d[2]>d[1]+d[3]?0:1;
+  const width=Math.max(d[1-k],d[3-k]),length=Math.min(d[k],d[k+2]);
+  if(width>4.8||width<.6||length<1.45*width)return [];
+  const area=f.reduce((a,[x,z],i)=>a+x*f[(i+1)%4][1]-z*f[(i+1)%4][0],0);
+  return [k,k+2].flatMap(i=>stripQuads([f[i],f[(i+1)%4]],.16,s.lift+.035,area>0?-.08:.08,undefined,1,true));
+}
+
+export function playSurface([x,z]:Point,width:number,depth:number,yaw:number){
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  const at=(a:number,b:number):Point=>[x+c*a+s*b,z-s*a+c*b];
+  const u=width/2,v=depth/2;
+  return polygonGround([at(-u,-v),at(u,-v),at(u,v),at(-u,v)],.035);
+}
+
 export function spaceGround(s:PublicSpace){
   const quads=polygonGround(s.points,s.lift);
   if(s.bordered){

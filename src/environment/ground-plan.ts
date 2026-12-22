@@ -7,7 +7,7 @@ import {parkingGround,parkingKerbs} from './parking';
 import {sportsGround,trackGround} from './sports';
 import {courtSurface,courtRamp,courtApron} from './courts';
 import {stopsAt,stopPlatform} from './stops';
-import {spaceGround,planterGround} from './public-spaces';
+import {spaceGround,planterGround,walkKerbs,playSurface} from './public-spaces';
 import {lawnHeight} from './lawn';
 import {streetGround} from './street-ground';
 import {boulevardRoutes,boulevardPaving} from './sirenevy-boulevard';
@@ -46,18 +46,30 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       layer(sport.id,[q],mat,45);layer(sport.id+'-track',trackGround(sport),'track',44);layer(sport.id+'-graded-edge',courtApron(sport.points,soil),'grass',0);
     }
     for(const stop of stopsAt(data,year))layer(stop.id+'-platform',stopPlatform(stop),'sidewalk',55);
+    // Rubber is terrain-following infill. Even an oversized historic outline
+    // must yield to all roads, walks, kerbs, landings and service aprons.
+    for(const o of data.environment?.objects??[]){
+      if(o.kind!=='play-surface'||year<(o.from??1985)||year>(o.to??2025))continue;
+      layer(o.id,playSurface(o.position,o.width??8,o.depth??5,o.yaw??0),o.color==='red'?'playRedRubber':'playRubber',9);
+    }
     for(const space of spacesAt(data,year)){
+      if(space.style==='rubber'){
+        layer(space.id,spaceGround(space),space.rubberColor==='blue'?'playBlueRubber':'playRubber',9);
+        continue;
+      }
       if(space.id==='bookshop-plaza-'+year&&square){
         for(const item of square.layers)layer(item.id,item.quads,item.material,item.priority);
         continue;
       }
+      const kerbs=walkKerbs(space);
+      if(kerbs.length)layer(space.id+'-kerbs',joinWalk(kerbs),'curb',28);
       if(space.approach){
         layer(space.id,joinWalk(spaceGround(space)),'sidewalk',50);
         continue;
       }
       // A forecourt or link walk may be drawn up to a drive, but the carriageway
       // owns the overlap: no raised paving slab may lie on top of a road.
-      const mat=space.style==='rubber'?'playRubber':space.style==='sand'?'path':space.style==='asphalt'?'asphalt':'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),mat,40);
+      const mat=space.style==='sand'?'path':space.style==='asphalt'?(kerbs.length?'sidewalk':'asphalt'):'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),mat,40);
     }
     // Raised beds contain earth/grass; paving must not continue through them.
     for(const landmark of landmarksAt(data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),'grass',60);

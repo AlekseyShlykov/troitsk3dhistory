@@ -3,11 +3,12 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import assert from 'node:assert/strict';
 const url=process.env.QA_URL??'http://127.0.0.1:4216/';
+const edge=process.argv.includes('--forest');
 const sites=process.argv.includes('--sites');
 const courts=process.argv.includes('--courts');
 const central=process.argv.includes('--central');
 const green=process.argv.includes('--green');
-const dir=(sites?'.local/d21/':green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
+const dir=(edge?'.local/d22/':sites?'.local/d21/':green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,
  args:['--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
@@ -25,7 +26,15 @@ try{
 
 
  // Coordinate, heading, distance, camera height, aim height and optional year.
- const views=sites?[
+ const views=edge?[
+  ['trail',85,1350,-.8,13,3,1.7],['clearing',130,1260,-.82,160,195,3],
+  ['grove',150,327,2.06,10,2,1.2],['pioneer',848,891,3.05,19,4,1.4,2025],
+  ['drive',850,905,-.86,23,2.8,1.45,2025],['aerial',848,891,0,9,47,0,2025],
+  ['tech',406,1219,3.1,22,3.3,2,2025],['historic',406,1219,.85,19,3.3,2,2005],
+  ['volley',364,1196,-.65,14,5,1.4,2025],['play31',527,1427,1.14,18,4,1,2025],
+  ['play29',508,1343,.2,18,5,1.6,2025],['nursery',406,1426,-1.2,38,10,5,2025],
+  ['gate',310,1144,-.97,13,2.5,1.5,2025],['walk',845,918,2.25,10,3,1.5,2025]
+ ]:sites?[
   ['book',325,21,1.37,12,2.6,2.4],['arcade',252,-25,1.35,11,2.7,2.3],
   ['stairs',274,155,-2.94,14,4,3.2],['s15',233,337,-1.76,16,3,1.6],
   ['s6',357,320,2.84,16,3.1,2.4],['s13',196,281,3.34,17,5,2.3,2005],

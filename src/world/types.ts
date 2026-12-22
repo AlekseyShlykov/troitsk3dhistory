@@ -133,14 +133,14 @@ export interface TowerDetail {
   siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
-export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'rubber';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'rubber';rubberColor?:'blue'|'dark';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number;parallel?:boolean}[]}
 export interface Landmark {flowers?:boolean;treeHeight?:number;id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
   rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number;cap?:'flat'|'cone'}[];sand?:{s:number;d:number;r:number};benches?:{s:number;d:number;yaw:number;back:boolean}[];flowerbed?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { trafficIsland?:boolean;id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
-export interface Land { id: string; kind: string; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
+export interface Land { id: string; kind: string; stand?:'mature'; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
   id: string; title: string; url: string; kind: string; license: string;
   status: string; notes: string; accessed: string;
@@ -151,7 +151,7 @@ export interface BusStop {
   platformWidth:number;platformDepth:number;platformOffset?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string;
 }
 export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete'|'po2';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
-export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis'|'volleyball';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'solid'|'double'|'none';edges:boolean;confidence:Confidence;evidence:string[];note:string}
 export interface Crossing {id:string;position:Point;yaw:number;length:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';dense?:boolean;rail?:boolean;width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
@@ -166,7 +166,7 @@ export interface WorldData {
     spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
     trees: {id:string;position:Point;sourcePosition?:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
-    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board'|'forest-swing'|'outdoor-gym';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
+    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board'|'trail-barrier'|'forest-swing'|'outdoor-gym';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     courts?: {id:string;name:string;points:Point[];from:Year;to:Year;style?:'wood-low'|'modern';boardHeight?:number;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
     terrainCuts?:TerrainCut[];

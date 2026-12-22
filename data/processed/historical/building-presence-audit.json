@@ -8704,29 +8704,33 @@
     },
     {
       "id": "osm-way-44104633",
-      "address": "Unidentified building",
+      "address": "Октябрьский проспект · технический корпус у дома 21",
       "year": 1985,
       "stage": "absent",
       "reason": "outside-observed-periods",
       "evidence": [
-        "osm-versions-2025"
+        "edge22-44104633",
+        "edge22-techN",
+        "dec21-1077863"
       ],
       "completed": null
     },
     {
       "id": "osm-way-44104633",
-      "address": "Unidentified building",
+      "address": "Октябрьский проспект · технический корпус у дома 21",
       "year": 2005,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "edge22-44104633",
+        "edge22-techN",
+        "dec21-1077863"
       ],
       "completed": null
     },
     {
       "id": "osm-way-44104633",
-      "address": "Unidentified building",
+      "address": "Октябрьский проспект · технический корпус у дома 21",
       "year": 2025,
       "stage": "complete",
       "reason": "contemporary-baseline",
@@ -12328,6 +12332,45 @@
         "sp-pv-1779713"
       ],
       "completed": 1949
+    },
+    {
+      "id": "osm-way-1295662817",
+      "address": "Октябрьский проспект, 33",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "edge22-1295662817",
+        "edge22-sad",
+        "edge22-sad-photo"
+      ],
+      "completed": 2024
+    },
+    {
+      "id": "osm-way-1295662817",
+      "address": "Октябрьский проспект, 33",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "edge22-1295662817",
+        "edge22-sad",
+        "edge22-sad-photo"
+      ],
+      "completed": 2024
+    },
+    {
+      "id": "osm-way-1295662817",
+      "address": "Октябрьский проспект, 33",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "attributed-completion",
+      "evidence": [
+        "edge22-1295662817",
+        "edge22-sad",
+        "edge22-sad-photo"
+      ],
+      "completed": 2024
     }
   ]
 }

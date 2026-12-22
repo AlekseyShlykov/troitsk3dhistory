@@ -12,6 +12,7 @@
 
 | Место | 1985 | 2005 | 2025 |
 |---|---|---|---|
+| Лес за Октябрьским проспектом | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23-1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23-2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23) |
 | Книжник, сквозной проход | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2025) |
 | Проход с Центральной на площадь | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2025) |
 | Северная лестница «Детского мира» | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=mir1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=mir2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=mir2025) |
@@ -19,6 +20,10 @@
 | Сиреневый бульвар у горки | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2025) |
 | Почта, Сиреневый бульвар, 15 | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2025) |
 | Центральная, 28 | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-1985) | [ЗАГС](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2005) | [Галерея](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2025) |
+
+**От Школьной до леса** · [площадка у Пионерской, 1](https://buildtounderstand.dev/troitsk3dhistory/?view=pioneer1) · [технический корпус у дома 21](https://buildtounderstand.dev/troitsk3dhistory/?view=tech21) · [волейбольная площадка](https://buildtounderstand.dev/troitsk3dhistory/?view=volley21) · [двор у 29А](https://buildtounderstand.dev/troitsk3dhistory/?view=play29) · [двор у 31](https://buildtounderstand.dev/troitsk3dhistory/?view=play31) · [вход в лес](https://buildtounderstand.dev/troitsk3dhistory/?view=forest23)
+
+В [отчёте по лесу и дворам](reports/forest-2026-12-22.md) приведены источники, замеры и пояснения к реконструкции троп в ранние годы.
 
 **Дворы и спорт** · [каток на Солнечной](https://buildtounderstand.dev/troitsk3dhistory/?view=summer-rink) · [горка у Сиреневого, 13](https://buildtounderstand.dev/troitsk3dhistory/?view=play13) · [корт в 2005 году, примерное расположение](https://buildtounderstand.dev/troitsk3dhistory/?view=tennis05) · [Октябрьский, 7](https://buildtounderstand.dev/troitsk3dhistory/?view=oct7) · [Октябрьский, 21](https://buildtounderstand.dev/troitsk3dhistory/?view=oct21). [Какие детали удалось подтвердить](reports/sites-2026-12-21.md).
 
@@ -70,7 +75,7 @@ npm run dev
 
 ### Как ускорена загрузка
 
-При сборке для каждого года заранее рассчитываются рельеф, дороги, тротуары и площади. Для выбранной эпохи браузер скачивает 16–22 МБ дополнительных данных. Вернуться в уже открытый год можно без повторного скачивания. Ссылки на старые ракурсы сразу открывают нужный год.
+При сборке для каждого года заранее рассчитываются рельеф, дороги, тротуары и площади. Для выбранной эпохи браузер скачивает примерно 16–25 МБ дополнительных данных. Вернуться в уже открытый год можно без повторного скачивания. Ссылки на старые ракурсы сразу открывают нужный год.
 
 Если включена экономия трафика или браузер сообщает о соединении 3G и медленнее, игра рассчитывает поверхности на устройстве. То же происходит после применения своих правок карты и при недоступности подготовленного файла. Это занимает больше времени.
 
