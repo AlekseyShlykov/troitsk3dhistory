@@ -34,7 +34,7 @@ describe('Sportivnaya facade review',()=>{
    expect(stageAt(get(`history-sportivnaya-${number}-1-515`),year)).toBe(year===2025?'absent':'complete');
   }
   expect(get('osm-way-520811701').completed.value).toBeNull();
-  expect([1985,2005,2025].map(year=>data.buildings.filter(b=>stageAt(b,year as 1985|2005|2025)!=='absent').length)).toEqual([246,433,547]); // +2026-12-22 evening: мкр В west of Курочкина and the forest; +2026-12-22 northern extension; // +2026-12-19 five-street review: 10 houses dated to 1985 by photographs, Школьная 1 shell, former Спортивная 1, 6Б only from 2025; +2026-12-16 kindergarten verandas, annexes and halls, pool and Сиреневый 11 structures; +2026-12-18 Октябрьский NE (АТС, Дом быта, ТРИНИТИ, garages; houses 19–31)
+  expect([1985,2005,2025].map(year=>data.buildings.filter(b=>stageAt(b,year as 1985|2005|2025)!=='absent').length)).toEqual([246,435,547]); // +2026-12-22 evening: мкр В west of Курочкина and the forest; +2026-12-22 northern extension; // +2026-12-19 five-street review: 10 houses dated to 1985 by photographs, Школьная 1 shell, former Спортивная 1, 6Б only from 2025; +2026-12-16 kindergarten verandas, annexes and halls, pool and Сиреневый 11 structures; +2026-12-18 Октябрьский NE (АТС, Дом быта, ТРИНИТИ, garages; houses 19–31)
  });
  it('preserves licensed panel geometry bindings and independently sourced entrance coordinates',()=>{
   for(const id of ['osm-way-44104661','osm-way-44104674'] as const){

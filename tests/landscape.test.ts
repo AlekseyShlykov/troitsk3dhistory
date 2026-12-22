@@ -58,7 +58,12 @@ describe('positive period-specific landscape evidence',()=>{
     expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
     for(const tree of data.environment!.trees) {
       // sp-/pk-/sh-/ls-/pi-: five-street photo review 2026-12-19 (planted through the same zones).
-      if(tree.id.startsWith('g85-')){
+      if(tree.id.startsWith('district22-old-tree-')){
+        expect(tree.to).toBe(tree.from);
+        expect([1985,2005]).toContain(tree.from);
+        expect(tree.evidence?.some(id=>/^district22-\d+$/.test(id))).toBe(true);
+        expect(tree.confidence).toBe('inferred');
+      }else if(tree.id.startsWith('g85-')){
         expect([tree.from,tree.to,tree.confidence]).toEqual([1985,1985,'inferred']);
         expect(tree.evidence?.some(id=>id.startsWith('g85-')||/^(sp|pk|sh|ls|pi|dec21|kw|kn|tx|dr|fz)-/.test(id)||id.startsWith('okt-pastvu-')||id.startsWith('okt-ne-')||id==='landsat-1985')).toBe(true);
       }else if(tree.id.startsWith('g05-')||tree.id.startsWith('g25-')){
@@ -139,7 +144,7 @@ describe('positive period-specific landscape evidence',()=>{
     const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
     expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
     expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
-    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>r.id.startsWith('review21-trail-')?id.startsWith('dec21-'):['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id)||/^(kw|kn|tx|dr|fz|gf)-/.test(id))))).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>r.id.startsWith('district22-')?id.startsWith('district22-'):r.id.startsWith('review21-trail-')?id.startsWith('dec21-'):['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id)||/^(kw|kn|tx|dr|fz|gf)-/.test(id))))).toBe(true);
   });
   it('keeps the years different and preserves unknown historical footpath coverage',()=>{
     expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);

@@ -3,12 +3,13 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import assert from 'node:assert/strict';
 const url=process.env.QA_URL??'http://127.0.0.1:4216/';
+const district=process.argv.includes('--district');
 const edge=process.argv.includes('--forest');
 const sites=process.argv.includes('--sites');
 const courts=process.argv.includes('--courts');
 const central=process.argv.includes('--central');
 const green=process.argv.includes('--green');
-const dir=(edge?'.local/d22/':sites?'.local/d21/':green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
+const dir=(district?'.local/d23/':edge?'.local/d22/':sites?'.local/d21/':green?'.local/g85/':central?'.local/c17/':courts?'.local/south16/':'.local/d16/')+(process.env.QA_NAME??'qa');
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,
  args:['--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding']});
@@ -26,7 +27,17 @@ try{
 
 
  // Coordinate, heading, distance, camera height, aim height and optional year.
- const views=edge?[
+ const views=district?[
+  ['kvant',419,947,1.22,42,6.6,8.7],['kvantwide',437,960,1.43,72,29,6,2025],
+  ['school',669,643,-.45,22,6,1.25],['crossing',663,714,.69,21,5,1.2,2025],
+  ['les',713,880,-.56,14,16,1.6,2025],['sport',794,514,.7,24,14,1.3,2025],
+  ['ramp',15,343,2.13,18,3.8,.7],['turn',15,343,2.66,9,38,0,2025],
+  ['oct8',70,332,-2.53,21,5,2],['lane',87,286,2.19,29,4,1.4],
+  ['fork',-65,231,2.94,28,5,1.2],['forkEnd',-27,59,-.23,22,4,1,2025],
+  ['stop',35.9,471.6,-.97,22,4.7,1.3],['institute',612,1327,.38,26,6,1.3],
+  ['academic',842,1751,.46,48,7.5,6.3],['residence',767,1742,-.33,66,21,16],
+  ['red',875,1688,2.98,39,9,5],['field',804,1747,1.21,46,16,2,2005]
+ ]:edge?[
   ['trail',85,1350,-.8,13,3,1.7],['clearing',130,1260,-.82,160,195,3],
   ['grove',150,327,2.06,10,2,1.2],['pioneer',848,891,3.05,19,4,1.4,2025],
   ['drive',850,905,-.86,23,2.8,1.45,2025],['aerial',848,891,0,9,47,0,2025],
@@ -85,6 +96,11 @@ try{
    check('shop '+year,ids.includes('osm-way-503207700')===(year===2025));
    check('hospital '+year,ids.includes('osm-way-47450739'));
    check('garage '+year,ids.includes('reference-metal-0')===(year!==2025));
+   if(district){
+     check('Kvant '+year,ids.includes('osm-way-144276424')===(year===2025));
+     check('motor pool '+year,ids.includes('reference-autobase-shed-0')===(year<2025));
+     for(const id of ['153024267','391339151'])check('square '+id+' '+year,ids.includes('osm-way-'+id)===(year===2025));
+   }
    if(central){
      check('grocery '+year,ids.includes('osm-way-144329570'));
      check('towers '+year,ids.includes('osm-way-44104627')===(year!==1985));

@@ -54,25 +54,26 @@ try {
   check('Running reaches 7 m/s with run animation',s.speed>6.8&&s.speed<7.2&&s.animation.state==='run'&&s.animation.weights.run>.85);
   const runFrame=s.animation.runFrame;await page.waitForTimeout(300);s=await state();check('Run skeleton advances through its authored clip',Math.abs(s.animation.runFrame-runFrame)>.1);
   await screen('character-running');await page.keyboard.up('w');await page.keyboard.up('Shift');await page.waitForTimeout(350);
+  const sideStart=await state();
   await page.keyboard.down('w');await page.keyboard.down('d');
-  // Like the stationary A probe below, observe simulated turning rather than
-  // equating wall time with capped simulation time on a loaded integrated GPU.
-  await page.waitForFunction(yaw=>window.__SOLNECHNAYA__.state().camera.yaw>yaw+.9,data.meta.heading,{timeout:5000});s=await state();
+  await page.waitForFunction(()=>window.__SOLNECHNAYA__.state().speed>4.35,null,{timeout:5000});
+  s=await state();
   check('Forward movement with D stays at walking speed',s.speed>4.35&&s.speed<4.65);
-  check('D turns player and camera together, preserving rear view',Math.abs(s.heading-s.camera.yaw)<.001&&s.camera.yaw>data.meta.heading+.9);
-  await page.keyboard.up('w');await page.keyboard.up('d');await page.waitForTimeout(400);
+  check('D keeps the camera facing forward',Math.abs(s.camera.yaw-sideStart.camera.yaw)<.001);
+  await page.keyboard.up('w');await page.keyboard.up('d');
   await page.waitForFunction(()=>window.__SOLNECHNAYA__.state().speed<.01,null,{timeout:5000});
   const stationary=await state();await page.keyboard.down('a');
-  // Simulation time is capped per frame. Wait for the turn itself on loaded
-  // integrated GPUs instead of assuming 700 wall milliseconds equal 700ms.
-  await page.waitForFunction(yaw=>window.__SOLNECHNAYA__.state().camera.yaw<yaw-1,stationary.camera.yaw,{timeout:5000});
+  await page.waitForFunction(([x,z])=>{
+    const [u,v]=window.__SOLNECHNAYA__.state().position;return Math.hypot(u-x,v-z)>1;
+  },stationary.position,{timeout:5000});
   await page.keyboard.up('a');s=await state();
-  check('A turns on the spot with the camera behind the character',Math.hypot(s.position[0]-stationary.position[0],s.position[1]-stationary.position[1])<.03&&s.camera.yaw<stationary.camera.yaw-.9&&Math.abs(s.heading-s.camera.yaw)<.001);
+  const dx=s.position[0]-stationary.position[0],dz=s.position[1]-stationary.position[1];
+  check('A sidesteps to the left without turning',dx*Math.cos(s.camera.yaw)-dz*Math.sin(s.camera.yaw)<-.9&&Math.abs(s.camera.yaw-stationary.camera.yaw)<.001);
   await page.locator('#help-toggle').click();await page.locator('#run-toggle').click();await page.locator('#help-dialog [data-close]').click();await page.keyboard.down('w');await page.waitForTimeout(800);s=await state();
   check('Run toggle in controls works without holding Shift',s.runToggled&&s.speed>6.8);await page.keyboard.up('w');await page.locator('#help-toggle').click();await page.locator('#run-toggle').click();await page.locator('#help-dialog [data-close]').click();await page.waitForTimeout(400);
   await camera(data.meta.heading);
   const heading=(await state()).heading;
-  await page.mouse.move(750,350);await page.mouse.down();await page.mouse.move(950,390,{steps:10});await page.mouse.up();await page.waitForTimeout(200);s=await state();
+  await page.mouse.move(750,350);await page.waitForTimeout(100);await camera(data.meta.heading);await page.mouse.move(950,390,{steps:10});await page.waitForTimeout(200);s=await state();
   check('Mouse orbit changes camera without turning the idle player',Math.abs(s.camera.yaw-data.meta.heading)>.3&&Math.abs(s.heading-heading)<.01);
   await page.mouse.wheel(0,-100);await page.waitForTimeout(200);check('Mouse wheel adjusts orbit distance',(await state()).camera.desired<4.8);
   // Probe an exterior facade using actual footprint geometry.

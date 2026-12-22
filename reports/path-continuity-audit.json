@@ -2,15 +2,15 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 633,
-      "walkingRoutes": 432,
-      "walkingMetres": 48202.24,
+      "routes": 644,
+      "walkingRoutes": 441,
+      "walkingMetres": 49425.08,
       "kinds": {
         "secondary": 32,
-        "service": 108,
+        "service": 110,
         "pedestrian": 3,
         "tertiary": 14,
-        "footway": 374,
+        "footway": 383,
         "path": 43,
         "bridleway": 2,
         "residential": 27,
@@ -22,15 +22,15 @@
       }
     },
     "2005": {
-      "routes": 810,
-      "walkingRoutes": 462,
-      "walkingMetres": 49110.54,
+      "routes": 820,
+      "walkingRoutes": 470,
+      "walkingMetres": 50228.16,
       "kinds": {
         "secondary": 32,
-        "service": 245,
+        "service": 247,
         "pedestrian": 3,
         "tertiary": 15,
-        "footway": 396,
+        "footway": 404,
         "path": 48,
         "bridleway": 2,
         "residential": 32,
@@ -43,15 +43,15 @@
       }
     },
     "2025": {
-      "routes": 1079,
-      "walkingRoutes": 590,
-      "walkingMetres": 62863.08,
+      "routes": 1093,
+      "walkingRoutes": 602,
+      "walkingMetres": 63909.82,
       "kinds": {
         "secondary": 48,
-        "service": 346,
+        "service": 348,
         "pedestrian": 4,
         "tertiary": 22,
-        "footway": 526,
+        "footway": 538,
         "cycleway": 7,
         "path": 44,
         "bridleway": 2,
@@ -66,6 +66,15 @@
     }
   },
   "added1985": [
+    "district22-8-link-0",
+    "district22-8-link-1",
+    "district22-8-link-2",
+    "district22-8-link-3",
+    "district22-8-walk",
+    "district22-field-0",
+    "district22-field-1",
+    "district22-institute",
+    "district22-institute-cross",
     "historic-sirenevy-north",
     "kg1-g3-walk",
     "kg1-loop",
@@ -500,9 +509,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.6923,
+          "within3m": 0.7692,
+          "within6m": 0.8462
         },
         "2025": {
           "within1m": 1.0,
@@ -519,9 +528,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.0116,
+          "within3m": 0.0233,
+          "within6m": 0.0349
         },
         "2025": {
           "within1m": 1.0,
@@ -538,9 +547,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.1,
+          "within3m": 0.3,
+          "within6m": 0.5
         },
         "2025": {
           "within1m": 1.0,
@@ -1236,19 +1245,19 @@
     {
       "id": "review21-trail-play",
       "kind": "path",
-      "metres": 49.19,
+      "metres": 41.775,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.04,
-          "within3m": 0.08,
-          "within6m": 0.16
+          "within1m": 0.0476,
+          "within3m": 0.0952,
+          "within6m": 0.1905
         },
         "2025": {
-          "within1m": 0.04,
-          "within3m": 0.08,
-          "within6m": 0.16
+          "within1m": 0.0476,
+          "within3m": 0.0952,
+          "within6m": 0.1905
         }
       }
     },
@@ -1274,7 +1283,7 @@
     {
       "id": "review21-trail-s13",
       "kind": "path",
-      "metres": 19.351,
+      "metres": 17.44,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
@@ -1293,19 +1302,19 @@
     {
       "id": "review21-trail-s6",
       "kind": "path",
-      "metres": 39.662,
+      "metres": 30.243,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.05,
-          "within3m": 0.1,
-          "within6m": 0.2
+          "within1m": 0.0667,
+          "within3m": 0.1333,
+          "within6m": 0.2667
         },
         "2025": {
-          "within1m": 0.05,
-          "within3m": 0.1,
-          "within6m": 0.2
+          "within1m": 0.0667,
+          "within3m": 0.1333,
+          "within6m": 0.2667
         }
       }
     },
@@ -1319,12 +1328,12 @@
         "1985": {
           "within1m": 0.2143,
           "within3m": 0.4286,
-          "within6m": 0.6429
+          "within6m": 0.7143
         },
         "2025": {
           "within1m": 0.2143,
           "within3m": 0.4286,
-          "within6m": 0.6429
+          "within6m": 0.7143
         }
       }
     }
@@ -2663,7 +2672,7 @@
     {
       "id": "osm-way-1139282788",
       "kind": "footway",
-      "metres": 34.364,
+      "metres": 37.731,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -4012,14 +4021,14 @@
     {
       "id": "osm-way-520811695",
       "kind": "footway",
-      "metres": 24.003,
+      "metres": 16.559,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.3,
-          "within3m": 0.5,
-          "within6m": 0.7
+          "within1m": 0.4286,
+          "within3m": 0.5714,
+          "within6m": 0.7143
         },
         "2025": {
           "within1m": 1.0,
@@ -7361,9 +7370,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.6923,
+          "within3m": 0.7692,
+          "within6m": 0.8462
         },
         "2025": {
           "within1m": 1.0,
@@ -7380,9 +7389,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.0116,
+          "within3m": 0.0233,
+          "within6m": 0.0349
         },
         "2025": {
           "within1m": 1.0,
@@ -7399,9 +7408,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.1,
+          "within3m": 0.3,
+          "within6m": 0.5
         },
         "2025": {
           "within1m": 1.0,
@@ -8311,13 +8320,13 @@
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.2015,
-          "within3m": 0.5019,
+          "within1m": 0.2433,
+          "within3m": 0.6502,
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.9582,
-          "within3m": 0.981,
+          "within1m": 0.8821,
+          "within3m": 0.962,
           "within6m": 0.9924
         }
       }
@@ -8772,9 +8781,9 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.25,
-          "within3m": 0.375,
-          "within6m": 0.5
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         }
       }
     },
@@ -8791,16 +8800,16 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.25,
-          "within3m": 0.375,
-          "within6m": 0.5
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         }
       }
     },
     {
       "id": "october-entry-44104637-2",
       "kind": "footway",
-      "metres": 16.195,
+      "metres": 16.194,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -8810,9 +8819,9 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 0.25,
-          "within3m": 0.375,
-          "within6m": 0.5
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         }
       }
     },
@@ -10016,19 +10025,19 @@
     {
       "id": "review21-trail-play",
       "kind": "path",
-      "metres": 49.19,
+      "metres": 41.775,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.04,
-          "within3m": 0.08,
-          "within6m": 0.16
+          "within1m": 0.0476,
+          "within3m": 0.0952,
+          "within6m": 0.1905
         },
         "2025": {
-          "within1m": 0.04,
-          "within3m": 0.08,
-          "within6m": 0.16
+          "within1m": 0.0476,
+          "within3m": 0.0952,
+          "within6m": 0.1905
         }
       }
     },
@@ -10054,7 +10063,7 @@
     {
       "id": "review21-trail-s13",
       "kind": "path",
-      "metres": 19.351,
+      "metres": 17.44,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
@@ -10073,19 +10082,19 @@
     {
       "id": "review21-trail-s6",
       "kind": "path",
-      "metres": 39.662,
+      "metres": 30.243,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.05,
-          "within3m": 0.1,
-          "within6m": 0.2
+          "within1m": 0.0667,
+          "within3m": 0.1333,
+          "within6m": 0.2667
         },
         "2025": {
-          "within1m": 0.05,
-          "within3m": 0.1,
-          "within6m": 0.2
+          "within1m": 0.0667,
+          "within3m": 0.1333,
+          "within6m": 0.2667
         }
       }
     },
@@ -10099,12 +10108,164 @@
         "1985": {
           "within1m": 0.2143,
           "within3m": 0.4286,
-          "within6m": 0.6429
+          "within6m": 0.7143
         },
         "2025": {
           "within1m": 0.2143,
           "within3m": 0.4286,
-          "within6m": 0.6429
+          "within6m": 0.7143
+        }
+      }
+    },
+    {
+      "id": "district22-8-walk",
+      "kind": "footway",
+      "metres": 168.767,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "district22-8-link-0",
+      "kind": "footway",
+      "metres": 7.847,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "district22-8-link-1",
+      "kind": "footway",
+      "metres": 6.812,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "district22-8-link-2",
+      "kind": "footway",
+      "metres": 6.76,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "district22-8-link-3",
+      "kind": "footway",
+      "metres": 7.618,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "district22-institute",
+      "kind": "footway",
+      "metres": 688.722,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "district22-field-0",
+      "kind": "footway",
+      "metres": 178.017,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9205,
+          "within3m": 0.9545,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.1023,
+          "within3m": 0.2159,
+          "within6m": 0.4091
+        }
+      }
+    },
+    {
+      "id": "district22-field-1",
+      "kind": "footway",
+      "metres": 75.897,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.1579,
+          "within3m": 0.3684,
+          "within6m": 1.0
         }
       }
     }

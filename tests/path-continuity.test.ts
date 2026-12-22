@@ -33,15 +33,15 @@ describe('owner-requested1985/2005 path continuity',()=>{
    ...middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)&&r.points.every(p=>p[1]>1780)).map(r=>r.id)
   ];
   expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual([...new Set(later)].sort());
-  expect(audit.added1985).toHaveLength(177); // +15 forest trails and yard lines between мкр В and the old map (2026-12-22, evening); includes the 13 forest stretches added to 1985; +39 photographed 1985 routes and junction stubs of the 2026-12-22 review
-  expect(old).toHaveLength(432); // +15 between мкр В and the old map (2026-12-22, evening); including the new inferred woodland paths; +39 routes and junction stubs of the 2026-12-22 northern review
+  expect(audit.added1985).toHaveLength(177+9); // +15 forest trails and yard lines between мкр В and the old map (2026-12-22, evening); includes the 13 forest stretches added to 1985; +39 photographed 1985 routes and junction stubs of the 2026-12-22 review
+  expect(old).toHaveLength(432+9); // +15 between мкр В and the old map (2026-12-22, evening); including the new inferred woodland paths; +39 routes and junction stubs of the 2026-12-22 northern review
   expect(Object.keys(survey.endpoints).sort()).toEqual([...ids].sort());
   expect(Object.values(survey.endpoints).flat()).not.toContain('unresolved');
   expect(survey.walkingOnlyComponents).toEqual([]);
   expect(survey.endpoints['kg1-g3-walk']).toEqual(['route:osm-way-27945833','route:kg1-loop']);
   expect(survey.endpoints['osm-way-691939293']).toEqual(['route:osm-way-144338116','route:osm-way-144338109']);
-  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(454+sites.trails2005.length); // +24 between мкр В and the old map (2026-12-22, evening); 11 previously unmapped forest sections; +30 northern routes (2026-12-22)
-  expect(roadsAt(data,2025)).toHaveLength(1079); // +59 between мкр В and the old map (2026-12-22, evening); 11 forest sections and 6 local approaches; +250 northern extension routes (2026-12-22)
+  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(454+8+sites.trails2005.length); // +24 between мкр В and the old map (2026-12-22, evening); 11 previously unmapped forest sections; +30 northern routes (2026-12-22)
+  expect(roadsAt(data,2025)).toHaveLength(1079+14); // +59 between мкр В and the old map (2026-12-22, evening); 11 forest sections and 6 local approaches; +250 northern extension routes (2026-12-22)
  });
  it('checks the full 1985 walk network against fences, buildings and open passages',()=>{
   const fences=new CollisionWorld(),houses=new CollisionWorld();

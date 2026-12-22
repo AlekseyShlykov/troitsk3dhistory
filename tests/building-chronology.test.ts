@@ -21,7 +21,7 @@ describe('positive historical building presence',()=>{
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
   // Six temporary garages, plus the 1985 hospital frame or the 2005 post and sculpture.
   // Two contemporary sites stand in for the photographed Продукты and Ромашка stores.
-  expect(snapshot(data,1985)).toHaveLength(246);expect(snapshot(data,2005)).toHaveLength(433); // +9/+27/+36 мкр В west of Курочкина and the ski base (2026-12-22, evening); +96/+103/+168 Курочкина–Десна review 2026-12-22
+  expect(snapshot(data,1985)).toHaveLength(246);expect(snapshot(data,2005)).toHaveLength(435); // +9/+27/+36 мкр В west of Курочкина and the ski base (2026-12-22, evening); +96/+103/+168 Курочкина–Десна review 2026-12-22
   // +2026-12-19 five-street photo review
   expect(snapshot(data,2025)).toHaveLength(547); // +36 мкр В west of Курочкина and the forest (2026-12-22, evening). +Школьная 1 unfinished shell (2026-12-19). +25 Октябрьский NE (2026-12-18). 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
   // 2026-12-16 kindergartens and pool: Сиреневый 4/9 and Юбилейная 1 verandas, annexes, links, halls; pool, 11А/11Б kiosk and huts.

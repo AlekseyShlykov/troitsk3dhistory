@@ -79,8 +79,9 @@ export class Player {
       return;
     }
     const speed=this.riding?movementConfig.bikeSpeed:m.running?movementConfig.runSpeed:movementConfig.walkSpeed;
-    const tx=(Math.sin(yaw)*m.z+Math.cos(yaw)*m.x)*speed;
-    const tz=(Math.cos(yaw)*m.z-Math.sin(yaw)*m.x)*speed;
+    const pace=speed/Math.max(1,Math.hypot(m.x,m.z));
+    const tx=(Math.sin(yaw)*m.z+Math.cos(yaw)*m.x)*pace;
+    const tz=(Math.cos(yaw)*m.z-Math.sin(yaw)*m.x)*pace;
     const rate=(m.x||m.z)?movementConfig.acceleration:movementConfig.deceleration;
     this.vx=damp(this.vx,tx,rate,dt);this.vz=damp(this.vz,tz,rate,dt);
     const p=this.root.position;
@@ -96,7 +97,7 @@ export class Player {
     if(p.y<=floor||floor-p.y<=movementConfig.stepHeight&&this.grounded) {
       p.y=floor;this.verticalSpeed=0;this.grounded=true;
     } else this.grounded=false;
-    if(m.turn||m.z) {
+    if(m.turn||m.z||m.x) {
       this.heading=yaw;
       this.root.rotation.y=this.heading;
     }

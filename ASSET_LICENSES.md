@@ -159,3 +159,7 @@ The comparison figure `reports/tree-cover-review.png` combines USGS public-domai
 The curb/garden review retains public Yandex URLs and observations only; no restricted panorama/satellite pixels enter the repository. OSM parking way1139282787 retains ODbL geographical attribution. Profiles, garden placement and old through-path reuse are marked inferred/owner convention.
 
 2026-12-10 Pushkovykh facade pass: 58 public Yandex reference sectors (2025/2018/2012), metadata/links only in `data/processed/evidence/pushkovykh-facades-2026-12-10.json`. No panorama pixels, tiles or extracted textures are redistributed. Red-brick/cream townhouses, shaped pediments, garage gates and social-centre cladding/glazing are original procedural geometry/materials. Original manual6/8 geography correction and a small access envelope are explicitly inferred, with OSM-derived geography retaining its existing ODbL attribution. Reference images remain in ignored local caches.
+
+## Иконка карты
+
+`public/troitsk.svg` — упрощённый векторный рисунок по изображению герба Троицка, предоставленному владельцем проекта 22 декабря 2026 года для иконки сайта. Исходный растр в репозиторий не добавлен. Условия дальнейшего использования городской символики отдельно не проверялись.

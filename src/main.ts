@@ -330,8 +330,9 @@ async function start() {
     if(disposed||switching)return;
     const now=performance.now(),realDt=(now-previous)/1000,dt=Math.min(realDt,.2);previous=now;elapsed+=dt;frames++;
     const modal=starting||intro.active||editor.open||dialogs.some(d=>d.open)||!$('#inspector').hidden,look=input.consumeLook();
+    input.bikeControls=player.riding;
     if(!modal&&!switching&&!mapExpanded&&input.movement.turn)orbit.yaw+=input.movement.turn*movementConfig.turnSpeed*dt;
-    orbit.applyLook(modal?[0,0,0]:look,settings,player.flight.active);
+    orbit.applyLook(modal||mapExpanded||switching?[0,0,0]:look,settings,player.flight.active);
     accumulator=Math.min(.2,accumulator+dt);
     while(accumulator>=1/60){player.update(1/60,input,orbit.yaw,!modal&&!switching&&!mapExpanded,orbit.pitch);accumulator-=1/60;}
     input.flightControls=player.flight.active;

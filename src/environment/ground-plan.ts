@@ -45,7 +45,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       const q=sportsGround(sport),mat=sport.historic?'path':sport.kind==='football'?'pitch':sport.kind==='tennis'?'asphalt':'play';
       layer(sport.id,[q],mat,45);layer(sport.id+'-track',trackGround(sport),'track',44);layer(sport.id+'-graded-edge',courtApron(sport.points,soil),'grass',0);
     }
-    for(const stop of stopsAt(data,year))layer(stop.id+'-platform',stopPlatform(stop),'sidewalk',55);
+    for(const stop of stopsAt(data,year))layer(stop.id+'-platform',stopPlatform(stop).flatMap(q=>streets.carriageways.cut(q)),'sidewalk',29);
     // Rubber is terrain-following infill. Even an oversized historic outline
     // must yield to all roads, walks, kerbs, landings and service aprons.
     for(const o of data.environment?.objects??[]){
@@ -53,8 +53,8 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       layer(o.id,playSurface(o.position,o.width??8,o.depth??5,o.yaw??0),o.color==='red'?'playRedRubber':'playRubber',9);
     }
     for(const space of spacesAt(data,year)){
-      if(space.style==='rubber'){
-        layer(space.id,spaceGround(space),space.rubberColor==='blue'?'playBlueRubber':'playRubber',9);
+      if(space.style==='rubber'||space.style==='sand'){
+        layer(space.id,spaceGround(space),space.style==='sand'?'path':space.rubberColor==='blue'?'playBlueRubber':'playRubber',9);
         continue;
       }
       if(space.id==='bookshop-plaza-'+year&&square){
@@ -69,7 +69,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       }
       // A forecourt or link walk may be drawn up to a drive, but the carriageway
       // owns the overlap: no raised paving slab may lie on top of a road.
-      const mat=space.style==='sand'?'path':space.style==='asphalt'?(kerbs.length?'sidewalk':'asphalt'):'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,spaceGround(space).flatMap(q=>streets.carriageways.cut(q)),mat,40);
+      const mat=space.style==='asphalt'?(kerbs.length?'sidewalk':'asphalt'):'plaza:'+(space.bordered?'bordered':space.style)+':'+space.id;layer(space.id,joinWalk(spaceGround(space)),mat,40);
     }
     // Raised beds contain earth/grass; paving must not continue through them.
     for(const landmark of landmarksAt(data,year))if(landmark.kind==='planter')layer(landmark.id+'-soil',planterGround(landmark),'grass',60);

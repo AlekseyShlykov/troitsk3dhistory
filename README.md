@@ -12,6 +12,7 @@
 
 | Место | 1985 | 2005 | 2025 |
 |---|---|---|---|
+| Академическая площадь | [Поле](https://buildtounderstand.dev/troitsk3dhistory/?view=academic1985) | [Павильоны](https://buildtounderstand.dev/troitsk3dhistory/?view=academic2005) | [Торговый центр](https://buildtounderstand.dev/troitsk3dhistory/?view=academic) |
 | Лес за Октябрьским проспектом | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23-1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23-2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23) |
 | Книжник, сквозной проход | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2025) |
 | Проход с Центральной на площадь | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2025) |
@@ -22,6 +23,10 @@
 | Центральная, 28 | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-1985) | [ЗАГС](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2005) | [Галерея](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2025) |
 
 **От Школьной до леса** · [площадка у Пионерской, 1](https://buildtounderstand.dev/troitsk3dhistory/?view=pioneer1) · [технический корпус у дома 21](https://buildtounderstand.dev/troitsk3dhistory/?view=tech21) · [волейбольная площадка](https://buildtounderstand.dev/troitsk3dhistory/?view=volley21) · [двор у 29А](https://buildtounderstand.dev/troitsk3dhistory/?view=play29) · [двор у 31](https://buildtounderstand.dev/troitsk3dhistory/?view=play31) · [вход в лес](https://buildtounderstand.dev/troitsk3dhistory/?view=forest23)
+
+**Вдоль Октябрьского** · [въезд у дома 4](https://buildtounderstand.dev/troitsk3dhistory/?view=ramp4) · [двор дома 8](https://buildtounderstand.dev/troitsk3dhistory/?view=yard8) · [автобаза в 2005 году](https://buildtounderstand.dev/troitsk3dhistory/?view=motorpool) · [«Квант» в 2025 году](https://buildtounderstand.dev/troitsk3dhistory/?view=kvant) · [тротуар вдоль ТРИНИТИ](https://buildtounderstand.dev/troitsk3dhistory/?view=triniti).
+
+[Развилка на Солнечной](https://buildtounderstand.dev/troitsk3dhistory/?view=split14) · [двор на Школьной](https://buildtounderstand.dev/troitsk3dhistory/?view=play-school) · [переход на Школьной](https://buildtounderstand.dev/troitsk3dhistory/?view=schoolwalk) · [фотоисточники и степень точности](reports/district-2026-12-22.md).
 
 В [отчёте по лесу и дворам](reports/forest-2026-12-22.md) приведены источники, замеры и пояснения к реконструкции троп в ранние годы.
 
@@ -43,8 +48,9 @@
 
 | Действие | Клавиши или кнопки |
 |---|---|
-| Идти или бежать | **WASD**, **Shift** для бега |
-| Осмотреться и изменить расстояние до камеры | Движение мыши и колесо |
+| Идти или бежать | **W/S** вперёд и назад, **A/D** шаг в сторону, **Shift** для бега |
+| Повернуть на велосипеде | **A/D** или мышь |
+| Осмотреться и изменить расстояние до камеры | Движение мыши без зажатой кнопки и колесо. Двойной щелчок захватывает указатель, **Esc** освобождает его |
 | Взлететь или приземлиться | **Z**. В полёте направление задают мышь и **WASD**, ускорение даёт **Shift** |
 | Сесть на велосипед или слезть с него | **X** |
 | Перенестись в 1985, 2005 или 2025 год | **1**, **2** или **3** |

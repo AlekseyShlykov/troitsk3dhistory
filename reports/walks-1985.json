@@ -1,7 +1,7 @@
 {
   "year": 1985,
   "summary": {
-    "route": 721,
+    "route": 739,
     "boundary": 32,
     "site": 100,
     "loop": 3,
@@ -60,7 +60,7 @@
       "site:osm-relation-2611805"
     ],
     "osm-way-144338097": [
-      "route:osm-way-144338106",
+      "route:district22-8-link-3",
       "route:osm-way-27950188"
     ],
     "osm-way-144338100": [
@@ -77,7 +77,7 @@
     ],
     "osm-way-144338106": [
       "route:osm-way-27950188",
-      "route:osm-way-1139282788"
+      "route:district22-8-link-0"
     ],
     "osm-way-144338109": [
       "route:osm-way-144338115",
@@ -292,7 +292,7 @@
       "site:osm-way-47450739"
     ],
     "osm-way-1139282788": [
-      "route:osm-way-144338106",
+      "route:district22-8-link-0",
       "route:osm-way-1139282784"
     ],
     "osm-way-1139282789": [
@@ -308,7 +308,7 @@
       "route:kg9-east-gate-walk"
     ],
     "osm-way-1139282792": [
-      "route:osm-way-144338106",
+      "route:district22-8-link-1",
       "route:osm-way-1139282791"
     ],
     "osm-way-1139282795": [
@@ -1742,6 +1742,42 @@
     "grove-october8-sirenevy15-north-loop": [
       "route:grove-october8-sirenevy15-north",
       "route:grove-october8-sirenevy15-north"
+    ],
+    "district22-8-walk": [
+      "route:district22-upper",
+      "route:osm-way-144338105"
+    ],
+    "district22-8-link-0": [
+      "route:osm-way-1139282788",
+      "route:district22-rear"
+    ],
+    "district22-8-link-1": [
+      "route:osm-way-1139282792",
+      "route:district22-rear"
+    ],
+    "district22-8-link-2": [
+      "route:osm-way-144338106",
+      "route:district22-rear"
+    ],
+    "district22-8-link-3": [
+      "route:osm-way-144338097",
+      "route:district22-rear"
+    ],
+    "district22-institute": [
+      "route:osm-way-968854949",
+      "route:district22-institute-cross"
+    ],
+    "district22-institute-cross": [
+      "route:district22-institute",
+      "route:osm-way-49055871"
+    ],
+    "district22-field-0": [
+      "route:osm-way-49055871",
+      "route:osm-way-27950594"
+    ],
+    "district22-field-1": [
+      "route:district22-field-0",
+      "route:district22-field-0"
     ]
   }
 }

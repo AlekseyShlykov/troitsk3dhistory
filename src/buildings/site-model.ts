@@ -16,7 +16,9 @@ import { wallPieces } from './tower';
 export type SiteY=number|'ground'|{ground:number};
 export type SiteFinishKind='brick'|'siding'|'frieze'|'glass'|'blinds'|'paint'|'concrete'|'stone'|'metal'|'ribs'|'grating'|'sign';
 export interface SiteFinish {finish:SiteFinishKind;color:string;tile?:number;legend?:string[][];side?:string;
-  /** Letters straight on the wall colour: no cell frames. */plain?:boolean;ink?:string;flipU?:boolean}
+  /** Letters straight on the wall colour: no cell frames. */plain?:boolean;ink?:string;flipU?:boolean;
+  /** Large mounted letters on the sports hall and shopping centre. */
+  letterHeight?:number;boardHeight?:number}
 type Range=[number,number];
 /** All parts use the frame of footprint edge `edge`: s runs from point edge to
  * point edge+1 in metres, d is outward from the wall. */
@@ -247,7 +249,7 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
     c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=3;for(let k=-256;k<256;k+=22){c.beginPath();c.moveTo(k,0);c.lineTo(k+256,256);c.moveTo(k+256,0);c.lineTo(k,256);c.stroke();}
   }else if(f.finish==='sign'&&f.legend){
     c.fillStyle=f.color;c.fillRect(0,0,1024,128);
-    c.textAlign='center';c.textBaseline='middle';c.font='bold 46px sans-serif';
+    c.textAlign='center';c.textBaseline='middle';c.font=`bold ${f.letterHeight??46}px sans-serif`;
     const width=f.side?672:1024,height=128/f.legend.length;
     c.lineWidth=3;c.strokeStyle='#ecebe5';c.fillStyle=f.ink??'#fffef5';
     for(const [j,row] of f.legend.entries()){
@@ -269,7 +271,7 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.uScale=t.vScale=1/tile;
   // A legend is one 8:1 board: `tile` is its width in metres.
   // Canvas rows run downwards; flipU for façades whose edge runs right-to-left seen from outside.
-  if(f.legend){t.vScale=-8/tile;if(f.flipU)t.uScale=-1/tile;}t.anisotropicFilteringLevel=4;t.update(false);m.diffuseTexture=t;
+  if(f.legend){t.vScale=f.boardHeight?-1/f.boardHeight:-8/tile;if(f.flipU)t.uScale=-1/tile;}t.anisotropicFilteringLevel=4;t.update(false);m.diffuseTexture=t;
   return m;
 }
 
