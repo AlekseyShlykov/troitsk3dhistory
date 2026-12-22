@@ -27,6 +27,8 @@ from greenery_1985 import apply_1985, apply_2005, apply_2025
 from district_review import apply_district_buildings, apply_district_routes
 from chronology import apply_building_chronology
 from five_streets import apply_street_buildings, apply_street_routes, apply_street_environment, apply_street_clearings
+from walkable_area import apply_walkable_area, apply_gates
+from gap_forest import apply_gap_forest
 from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_network2005, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -460,7 +462,9 @@ def main():
     if scope:apply_1985(data, ROOT);apply_2005(data, ROOT);apply_2025(data, ROOT)
     if scope:plant_sites(data, ROOT)
     if scope:apply_street_clearings(data, ROOT)
+    if scope:apply_gap_forest(data, ROOT)
     audit_path_continuity(data, ROOT)
+    if scope:apply_gates(data, ROOT);apply_walkable_area(data)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():
         spec=json.loads(paint.read_text());data['environment']['roadMarkings']=spec['markings'];data['environment']['crossings']=spec['crossings']

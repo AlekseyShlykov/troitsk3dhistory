@@ -24,6 +24,7 @@ export class CollisionWorld {
   colliders: Collider[]=[];
   bounds: [number,number,number,number]=[-500,-500,500,500];
   areas?:Point[][];
+  private areaBoxesFor?:Point[][];private areaBoxes:number[][]=[];
   private indexed?:Collider[];private indexedCount=0;private index=new SpatialIndex<Collider>();
   readonly metrics={queries:0,candidates:0};
   invalidate(){this.indexed=undefined;}
@@ -35,7 +36,9 @@ export class CollisionWorld {
   isFree(p: Point,radius=.32,bottom=-Infinity,top=Infinity): boolean {
     if(p[0]<this.bounds[0]+radius||p[0]>this.bounds[2]-radius||p[1]<this.bounds[1]+radius||p[1]>this.bounds[3]-radius) return false;
     if(this.areas){
-      const covered=(x:number,z:number)=>this.areas!.some(area=>inPolygon([x,z],area));
+      if(this.areaBoxesFor!==this.areas){this.areaBoxesFor=this.areas;this.areaBoxes=this.areas.map(a=>[Math.min(...a.map(v=>v[0])),Math.min(...a.map(v=>v[1])),Math.max(...a.map(v=>v[0])),Math.max(...a.map(v=>v[1]))]);}
+      const boxes=this.areaBoxes;
+      const covered=(x:number,z:number)=>this.areas!.some((area,i)=>{const b=boxes[i];return x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]&&inPolygon([x,z],area);});
       if(!covered(...p))return false;
       // Sample the body perimeter against the union, so overlapping research
       // regions have no invisible seams when walking between them.
