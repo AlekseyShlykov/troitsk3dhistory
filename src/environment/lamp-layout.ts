@@ -1,5 +1,5 @@
 import plan from '../../data/overrides/street-lighting.json';
-import type {Point,WorldData,Year} from '../world/types';
+import type {LightRun,Point,WorldData,Year} from '../world/types';
 import {stopsAt} from './stops';
 import {roadsAt,landmarksAt} from '../timeline/environment';
 import {roadClearance} from './generator';
@@ -36,7 +36,10 @@ export function lampLayout(data:WorldData,year:Year,free:(p:Point)=>boolean){
   for(const p of plan.points)if(p.years.includes(year)){
     place({id:p.id,position:[p.position[0],p.position[1]],yaw:0,style:lampStyle(p.style,year),basis:p.basis},6);
   }
-  for(const run of plan.runs){
+  // Lines recorded with a quarter's own ground data replace the general plan of that street.
+  const local=(data.environment?.lightRuns??[]).filter(r=>r.years.includes(year)),own=new Set(local.map(r=>r.route));
+  const runs:(LightRun&{endMargin?:number})[]=[...local,...plan.runs.filter(r=>!own.has(r.route))];
+  for(const run of runs){
     const road=routes.get(run.route);
     if(!road||!run.years.includes(year))continue;
     const points=road.points,lengths=points.slice(1).map(([x,z],i)=>Math.hypot(x-points[i][0],z-points[i][1]));

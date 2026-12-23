@@ -26,7 +26,8 @@ import { DEFAULT_YEAR } from './types';
 import { confidenceColors } from './confidence';
 import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt,hockeyCourt} from '../environment/courts';
-import { buildingProfile,collisionFootprint } from '../buildings/profile';
+import { buildingDatum,buildingProfile,collisionFootprint } from '../buildings/profile';
+import {CottageBatches} from '../buildings/cottage';
 import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt,towerCrane} from '../buildings/construction';
 import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
@@ -39,6 +40,9 @@ import { renderHedge } from '../environment/hedges';
 import { renderRoadMarkings } from '../environment/road-markings';
 import { hedgesAt } from '../timeline/environment';
 import {stopsAt,busShelter} from '../environment/stops';
+import {renderWater,waterAt} from '../environment/water';
+import {powerLinesAt,renderPowerLines} from '../environment/power-lines';
+import {renderTrafficLights,trafficLightsAt} from '../environment/traffic-lights';
 import {renderFences} from '../environment/fences';
 import {sportsDetails} from '../environment/sports';
 import {fencesAt,sportsAt} from '../timeline/environment';
@@ -190,8 +194,15 @@ export class World {
     }
     const modelYear=BUILDING_MODEL_YEAR;
     let built=0;
+    const cottages=new CottageBatches(this.scene,this.meshes);
     yield {value:.67,message:'Строим дома…'};
     for(const b of this.buildings) {
+      if(b.cottage){
+        cottages.add(b,year);
+        const {base,bottom}=buildingDatum(b);
+        this.collision.colliders.push({id:b.id,polygon:b.footprint,bottom,top:base+b.height.value+1});
+        built++;continue;
+      }
       const c=center(b.footprint),stage=stageAt(b,year);
       const appearance=b.appearance&&modelYear>=b.appearance.value.from?b.appearance.value:undefined;
       const finish=buildingFinishAt(b,year),tint=finish.wallColor??appearance?.facadeColor??b.architecture?.value.facadeColor;
@@ -247,6 +258,10 @@ export class World {
       if(era){this.surfaces.push(...era.surfaces);this.collision.colliders.push(...era.colliders);}
       if(++built%24===0)yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};
     }
+    for(const [id,walls] of cottages.finish()){
+      this.buildingMeshes.set(id,walls);
+      for(const wall of walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
+    }
     for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
     for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
     for(const landmark of landmarksAt(this.data,year)){
@@ -254,6 +269,9 @@ export class World {
       renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes,footing);
       renderPlayObject(this.scene,landmark,batches,this.collision,year);
     }
+    this.surfaces.push(...renderWater(this.scene,waterAt(this.data,year),year,batches,this.collision,this.meshes));
+    renderTrafficLights(this.scene,trafficLightsAt(this.data,year),batches,this.collision);
+    renderPowerLines(this.scene,powerLinesAt(this.data,year),year,this.collision,this.meshes);
     for(const hedge of hedgesAt(this.data,year))renderHedge(this.scene,hedge,batches,this.collision);
     for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
     renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);

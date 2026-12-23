@@ -70,24 +70,24 @@
         55.4713219
       ],
       [
-        37.3119249,
-        55.4730017
+        37.3125429,
+        55.4729119
       ],
       [
-        37.3136998,
-        55.4741875
+        37.3172971,
+        55.4729119
       ],
       [
-        37.3162037,
-        55.4758404
+        37.3184856,
+        55.4743492
       ],
       [
-        37.3173289,
-        55.476622
+        37.3184856,
+        55.4766848
       ],
       [
-        37.3185333,
-        55.4774933
+        37.3190402,
+        55.4775831
       ],
       [
         37.3190404,
@@ -154,76 +154,84 @@
         55.486216
       ],
       [
-        37.3089357,
-        55.4869077
+        37.3107205,
+        55.4864315
       ],
       [
-        37.3075565,
-        55.4880934
+        37.311909,
+        55.4868806
       ],
       [
-        37.3067163,
-        55.4888211
+        37.3131768,
+        55.487195
       ],
       [
-        37.306209,
-        55.4895307
+        37.314603,
+        55.4875095
       ],
       [
-        37.3086662,
-        55.4902045
+        37.3160293,
+        55.4878239
       ],
       [
-        37.3124709,
-        55.4906896
+        37.3160293,
+        55.4937527
       ],
       [
-        37.313961,
-        55.4908692
+        37.314603,
+        55.4942019
       ],
       [
-        37.3147695,
-        55.4908692
+        37.3127014,
+        55.4943995
       ],
       [
-        37.3147695,
-        55.4924593
+        37.3111166,
+        55.4943995
       ],
       [
-        37.3132952,
-        55.4924323
+        37.3096904,
+        55.4943097
       ],
       [
-        37.311805,
-        55.4922526
+        37.3092942,
+        55.4944354
       ],
       [
-        37.3080004,
-        55.4917676
+        37.3079472,
+        55.4943097
       ],
       [
-        37.3053371,
-        55.4913992
+        37.3063625,
+        55.4943995
       ],
       [
-        37.3043225,
-        55.4912645
+        37.3055701,
+        55.4950642
       ],
       [
-        37.3017544,
-        55.4915789
+        37.3041439,
+        55.4954775
       ],
       [
-        37.2999471,
-        55.4921179
+        37.3028761,
+        55.495747
       ],
       [
-        37.2991228,
-        55.4933127
+        37.3016083,
+        55.4961063
       ],
       [
-        37.2973314,
-        55.4958549
+        37.3003405,
+        55.4964117
+      ],
+      [
+        37.2987558,
+        55.4965554
+      ],
+      [
+        37.2973296,
+        55.4964476
       ],
       [
         37.295651,
@@ -368,7 +376,24 @@
       "Академическая площадь",
       "Пионерский проезд",
       "Нагорная улица",
-      "Парковый переулок"
+      "Парковый переулок",
+      "Парковая улица",
+      "Рабочая улица",
+      "Первомайская улица",
+      "Садовая улица",
+      "1-я Мичуринская улица",
+      "2-я Мичуринская улица",
+      "Учительский переулок",
+      "Радужная улица",
+      "1-я Вишнёвая улица",
+      "2-я Вишнёвая улица",
+      "3-я Вишнёвая улица",
+      "Высотная улица",
+      "Комсомольская улица",
+      "Фабричная площадь",
+      "Заречная улица",
+      "Калужское шоссе",
+      "Лесхозная улица"
     ],
     "corridorMetres": 240,
     "terminalStreet": "Юбилейная улица",
@@ -382,7 +407,7 @@
         55.4721223
       ]
     },
-    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall. 2026-12-08 owner request: extended north-east to улица Пушковых — Октябрьский (both sides) and Центральная (both sides) and everything between; source pushkovykh-2025.json. 2026-12-09 owner request: extended east to Kaluzhskoe shosse (50-60 m beyond the carriageway) with all buildings/woodland before it, north to the IZMIRAN territory (z≈1255); source kaluzhskoe-2025.json. 2026-12-18 owner request: Октябрьский проспект to its NE end at Академическая площадь — both frontages, the ТРИНИТИ wall, АТС (Октябрьский 18) and Дом быта (Октябрьский 20); source oktyabrsky-ne-2025.json. 2026-12-22 owner request: the wedge between улица Полковника Милиции Курочкина and Большая Октябрьская (base at улица Профессора Летохова), улица Текстильщиков (±90 m) and the Крёкшино road from Фабричная площадь north-west to its approach to the Desna (±95 m; the road runs along the river, it does not cross it here); source kurochkina-2025.json. 2026-12-22 evening owner request: the forest between микрорайон «В» and the older map, west of Курочкина to the map edge (x = −410) and north of the unnamed road OSM 486394290 to z = 2730, with the мкр В houses west of Курочкина; source gap-forest-2025.json / mkr-v-west-2025.json. includeIds are buildings of that area kept regardless of the street corridor.",
+    "note": "Original corridors plus explicitly requested2025 northeast/left frontage of Yubileynaya (travel October→Central), including bathhouse, stadium and former School1. Scope boundary is not a physical or historical wall. 2026-12-08 owner request: extended north-east to улица Пушковых — Октябрьский (both sides) and Центральная (both sides) and everything between; source pushkovykh-2025.json. 2026-12-09 owner request: extended east to Kaluzhskoe shosse (50-60 m beyond the carriageway) with all buildings/woodland before it, north to the IZMIRAN territory (z≈1255); source kaluzhskoe-2025.json. 2026-12-18 owner request: Октябрьский проспект to its NE end at Академическая площадь — both frontages, the ТРИНИТИ wall, АТС (Октябрьский 18) and Дом быта (Октябрьский 20); source oktyabrsky-ne-2025.json. 2026-12-22 owner request: the wedge between улица Полковника Милиции Курочкина and Большая Октябрьская (base at улица Профессора Летохова), улица Текстильщиков (±90 m) and the Крёкшино road from Фабричная площадь north-west to its approach to the Desna (±95 m; the road runs along the river, it does not cross it here); source kurochkina-2025.json. 2026-12-22 evening owner request: the forest between микрорайон «В» and the older map, west of Курочкина to the map edge (x = −410) and north of the unnamed road OSM 486394290 to z = 2730, with the мкр В houses west of Курочкина; source gap-forest-2025.json / mkr-v-west-2025.json. includeIds are buildings of that area kept regardless of the street corridor. 2026-12-23 owner request: Нагорная with its park and the Desna bank, Парковая, Парковый переулок, Текстильщиков, Фабричная площадь with the Камвольная фабрика, and the one-storey streets, Радужная, Вишнёвые and Сосны east of Большая Октябрьская; source mkr-v-fabrika-2025.json. The same request: both sides of Калужское шоссе, up to 250 m east of it at z 480–1000.",
     "oktyabrskyNeWgs84": [
       [
         37.3022423,

@@ -3,6 +3,7 @@ Each extension appends one point to the year's route geometry and is recorded in
 period['connector'] so that the generator can recompute from the original lines."""
 import copy
 import json
+import math
 
 
 def apply_path_connectors(data, root):
@@ -19,6 +20,13 @@ def apply_path_connectors(data, root):
             print('stale path connector skipped: %s %s' % (e['id'], e['year']))
             continue
         pts = copy.deepcopy(period.get('points', route['points']))
+        # The walk itself, or the one it led to, was redrawn from photographs since.
+        reach = math.dist(pts[0 if e['end'] == 'start' else -1], e['point'])
+        target = routes.get(e['target'][len('route:'):]) if e['target'].startswith('route:') else None
+        gone = e['target'].startswith('route:') and not any(p['year'] == e['year'] for p in (target or {}).get('periods', []))
+        if gone or abs(reach-e['length']) > .5:
+            print('stale path connector skipped: %s %s (%s)' % (e['id'], e['year'], 'target gone' if gone else 'line moved'))
+            continue
         if e['end'] == 'start':
             pts.insert(0, e['point'])
         else:

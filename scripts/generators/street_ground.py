@@ -3,7 +3,7 @@ Modern edge dimensions are an explicit visual convention, never a curb survey.
 """
 import copy,json
 
-def apply_era_ground(data,root):
+def apply_era_ground(data,root,reviewed=()):
  spec=json.loads((root/'data/overrides/era-ground-and-grove.json').read_text())
  evidence=spec['evidence'];note=spec['note']
  routes=data['roads']+data['environment']['paths']
@@ -19,7 +19,7 @@ def apply_era_ground(data,root):
  for r in data['roads']+data['environment']['paths']:
   modern=next((p for p in r.get('periods',[]) if p['year']==2025),{})
   for p in r.get('periods',[]):
-   if p['year'] not in spec['profileYears']:continue
+   if p['year'] not in spec['profileYears'] or (r['id'],p['year']) in reviewed:continue
    surface=p.get('surface',r.get('surface'))
    if surface in ['dirt','earth','ground','unpaved','mud','gravel','fine_gravel','sand','grass'] or r['kind']=='path' and not surface or r['kind']=='steps':continue
    section=modern.get('crossSection',r.get('crossSection'))
@@ -32,18 +32,19 @@ def apply_era_ground(data,root):
   if area['id'] in spec['parkingYears']:
    area['from']=spec['parkingYears'][area['id']];area['evidence']=list(dict.fromkeys(area['evidence']+evidence));area['note']+=' '+note
 
-def apply_street_ground(data,root):
+def apply_street_ground(data,root,reviewed=()):
  spec=json.loads((root/'data/overrides/street-ground-review.json').read_text())
  routes={r['id']:r for r in data['roads']+data['environment']['paths']}
  for patch in spec['profiles']:
-  r=routes[patch['id']];p=next(p for p in r['periods'] if p['year']==patch['year'])
+  r=routes[patch['id']];p=next((p for p in r['periods'] if p['year']==patch['year']),None)
+  if p is None and (r['id'],patch['year']) in reviewed:continue # a later review took the route out of this year
   p['crossSection']=copy.deepcopy(patch['crossSection']);p['evidence']=list(dict.fromkeys(p['evidence']+patch['evidence']));p['note']=p.get('note','')+' '+patch['note']
  data['environment']['paths'].extend(copy.deepcopy(spec['paths']))
  data['environment']['trees'].extend(copy.deepcopy(spec['trees']))
  data['environment']['parkingAreas']=copy.deepcopy(spec['parkingAreas'])
 
  data['environment']['fleet']=json.loads((root/'data/overrides/vehicle-fleet.json').read_text())
- apply_era_ground(data,root)
+ apply_era_ground(data,root,reviewed)
  # Keep period route exports consistent without rewriting unrelated reports.
  for year in [1985,2005,2025]:
   features=[]

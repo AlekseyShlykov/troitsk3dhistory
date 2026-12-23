@@ -31,6 +31,7 @@ export const optimizedDependencies = [
   '@babylonjs/core/Maths/math.vector',
   '@babylonjs/core/Meshes/Builders/boxBuilder',
   '@babylonjs/core/Meshes/Builders/cylinderBuilder',
+  '@babylonjs/core/Meshes/Builders/linesBuilder',
   '@babylonjs/core/Meshes/Builders/sphereBuilder',
   '@babylonjs/core/Meshes/abstractMesh',
   '@babylonjs/core/Meshes/mesh',

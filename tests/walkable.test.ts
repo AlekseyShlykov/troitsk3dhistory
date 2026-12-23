@@ -28,6 +28,7 @@ describe('доступная территория',()=>{
   expect([...new Set(out)]).toEqual([]);
  });
  it('оставляет закрытой территорию ТРИНИТИ к востоку от Октябрьского',()=>{
-  expect(covered([850,1400])).toBe(false);expect(covered([1200,1900])).toBe(false);
+  // (1200,1900) opened with the Садовая and Вишнёвая houses (2026-12-23).
+  for(const p of [[850,1400],[1000,1500],[1150,1650]] as Point[])expect(covered(p),String(p)).toBe(false);
  });
 });

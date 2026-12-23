@@ -13,6 +13,7 @@ import {snapshot} from '../src/timeline/snapshot';
 import type {Batches} from '../src/environment/batch';
 import type {WorldData,Road,Year} from '../src/world/types';
 import raw from '../public/data/world.json';
+import {boxIndex,roadsNear} from './helpers/near';
 import dem from '../public/data/elevation.json';
 import {busShelter,stopPlatform,stopPoint,stopsAt} from '../src/environment/stops';
 import {entranceDesign,entryRise} from '../src/buildings/entrance';
@@ -21,7 +22,7 @@ installElevation(dem);
 
 describe('observed roads, sidewalks and raised edges',()=>{
  it('keeps shelter fronts open, backs solid and platforms grounded in the observed era',()=>{
-  expect(stopsAt(data,1985).map(s=>s.shelter)).toEqual(Array(4).fill('pole')); // + two assumed stops of микрорайон В (2026-12-23)
+  expect(stopsAt(data,1985).map(s=>s.shelter)).toEqual([...Array(4).fill('pole'),...Array(6).fill('metal'),'pole']); // + six shelters on Калужское шоссе (photograph of 1981) and the pole at the factory (2026-12-23)
   expect(stopsAt(data,2005).map(s=>s.shelter)).toEqual([...Array(11).fill('metal'),'pole']); // +2 микрорайон В, form assumed (2026-12-23); +2 Октябрьский (PastVu 2000); +4 Октябрьский NE (PastVu 1998–2000, 2026-12-18)
   expect(stopsAt(data,2025)).toHaveLength(22); // +5 Академическая площадь, Курочкина and Летохова (2026-12-23); +4 Октябрьский NE (2026-12-18)
   for(const stop of stopsAt(data,2025)){
@@ -93,7 +94,7 @@ describe('observed roads, sidewalks and raised edges',()=>{
     expect(p.evidence?.some(id=>id.startsWith('district22-'))).toBe(true);
     expect(p.from).toBe(p.id.startsWith('district22-kvant-')?2025:2005);
     expect(p.to).toBe(p.id.startsWith('district22-games-')?2005:2025);
-   }else if(p.id.startsWith('review21-')){expect(p.evidence!.some(e=>e.startsWith('dec21-')),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('c17-')){expect(p.evidence!.some(e=>e.startsWith('c17-'))).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('d16-play-')){expect(p.evidence).toContain('d16-s6');expect(p.from).toBe(['d16-play-2','d16-play-4'].includes(p.id)?2005:2025);}else if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else if(p.id.startsWith('polyclinic5-')){expect(p.evidence!.some(e=>/^(pastvu-polyclinic5|polyclinic5-panoramas)/.test(e))).toBe(true);if((p.from??2025)<2025)expect(p.evidence).toContain('pastvu-polyclinic5-1974-2000');expect(p.from).toBeLessThanOrEqual(p.to!);}else if(/^(kg\d|pool17|s11[ab])-/.test(p.id)){/* Kindergarten, pool and Сиреневый 11 grounds (2026-12-16): photo- or panorama-dated. */expect(p.evidence!.some(e=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('st-')){/* Five-street review (2026-12-19): photo- or panorama-dated playgrounds. */expect(p.evidence!.some(e=>/^(sp|pk|sh|ls|pi)-/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('kz-')){expect(p.evidence!.some(e=>/^(kw|kn|tx|dr|fz)-/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('quarter-')){/* Академическая площадь quarter (2026-12-23). */expect(p.evidence!.some(e=>e.startsWith('aq-')),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
+   }else if(p.id.startsWith('review21-')){expect(p.evidence!.some(e=>e.startsWith('dec21-')),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('c17-')){expect(p.evidence!.some(e=>e.startsWith('c17-'))).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('d16-play-')){expect(p.evidence).toContain('d16-s6');expect(p.from).toBe(['d16-play-2','d16-play-4'].includes(p.id)?2005:2025);}else if(p.id.startsWith('school1-grove-bench-'))expect([p.from,p.to,p.evidence]).toEqual([1985,1985,['pastvu-school1-1965-2000']]);else if(p.id.startsWith('polyclinic5-')){expect(p.evidence!.some(e=>/^(pastvu-polyclinic5|polyclinic5-panoramas)/.test(e))).toBe(true);if((p.from??2025)<2025)expect(p.evidence).toContain('pastvu-polyclinic5-1974-2000');expect(p.from).toBeLessThanOrEqual(p.to!);}else if(/^(kg\d|pool17|s11[ab])-/.test(p.id)){/* Kindergarten, pool and Сиреневый 11 grounds (2026-12-16): photo- or panorama-dated. */expect(p.evidence!.some(e=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('st-')){/* Five-street review (2026-12-19): photo- or panorama-dated playgrounds. */expect(p.evidence!.some(e=>/^(sp|pk|sh|ls|pi)-/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('kz-')){expect(p.evidence!.some(e=>/^(kw|kn|tx|dr|fz)-/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else if(p.id.startsWith('quarter-')){/* Академическая площадь quarter (2026-12-23). */expect(p.evidence!.some(e=>/^(aq|mv|kw|kn|tx|dr|fz)-/.test(e)),p.id).toBe(true);expect(p.from).toBeLessThanOrEqual(p.to!);}else{expect(p.from).toBe(2025);expect(p.to).toBe(2025);}expect(p.evidence!.length).toBeGreaterThan(0);}
  });
 });
 
@@ -108,14 +109,12 @@ describe('dense, dated forests with open path corridors',()=>{
    // Keep the independent exact distance oracle. A conservative road AABB
    // proves distant roads cannot violate2.4m clearance, avoiding millions of
    // unnecessary segment projections in this correctness test (not a benchmark).
-   const selectedRoads=roadsAt(data,year).map(r=>({r,x0:Math.min(...r.points.map(p=>p[0]))-r.width/2-2.4,x1:Math.max(...r.points.map(p=>p[0]))+r.width/2+2.4,z0:Math.min(...r.points.map(p=>p[1]))-r.width/2-2.4,z1:Math.max(...r.points.map(p=>p[1]))+r.width/2+2.4}));
-   for(const t of trees){const [x,z]=t.position,near=selectedRoads.filter(b=>x>=b.x0&&x<=b.x1&&z>=b.z0&&z<=b.z1).map(b=>b.r);expect(roadDistance(t.position,near)).toBeGreaterThanOrEqual(t.id.startsWith('tree-')?2.4:.65);}
-   const woods=landAt(data,year).filter(l=>['forest','wood'].includes(l.kind)),houses=snapshot(data,year).map(b=>{const points=[...b.footprint,...(b.entrances?.value.map(e=>e.position)??[])];return {b,x0:Math.min(...points.map(p=>p[0]))-4,x1:Math.max(...points.map(p=>p[0]))+4,z0:Math.min(...points.map(p=>p[1]))-4,z1:Math.max(...points.map(p=>p[1]))+4};});
-   for(const t of trees.filter(t=>t.id.startsWith('tree-'))){
-    expect(woods.some(l=>inLand(t.position,l))).toBe(true);
-    const [x,z]=t.position;
-    expect(houses.some(({b,x0,x1,z0,z1})=>x>=x0&&x<=x1&&z>=z0&&z<=z1&&(inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(x-e.position[0],z-e.position[1])<4)))).toBe(false);
-   }
+   const near=roadsNear(roadsAt(data,year),2.4),crowded=trees.filter(t=>roadDistance(t.position,near(t.position))<(t.id.startsWith('tree-')?2.4:.65));
+   expect(crowded.map(t=>t.id)).toEqual([]);
+   const woods=landAt(data,year).filter(l=>['forest','wood'].includes(l.kind)),houses=boxIndex(snapshot(data,year),b=>[...b.footprint,...(b.entrances?.value.map(e=>e.position)??[])],()=>4),woodAt=boxIndex(woods,l=>l.points);
+   const wild=trees.filter(t=>t.id.startsWith('tree-'));
+   expect(wild.filter(t=>!woodAt(t.position).some(l=>inLand(t.position,l))).map(t=>t.id)).toEqual([]);
+   expect(wild.filter(t=>houses(t.position).some(b=>inPolygon(t.position,b.footprint)||b.entrances?.value.some(e=>Math.hypot(t.position[0]-e.position[0],t.position[1]-e.position[1])<4))).map(t=>t.id)).toEqual([]);
   }
   // Includes surviving photo-based boulevard trees after route clearance.
   expect(counts).toEqual({1985:34389,2005:34319,2025:24730}); // Лес по сторонам улицы Летохова и двора насосной станции (2026-12-23). Лес между мкр В и старой картой (22 декабря, вечер): около 3,9 тыс. деревьев в каждой эпохе. Северное расширение до Десны (2026-12-22): леса клина, берега и поймы. Расширение леса за Октябрьским 22 декабря. Учтены проходы, площадки и посадки 21 декабря. Добавлены посадки пяти улиц по фото (2026-12-19). Посадки 1985 года после проверки габаритов и прореживания леса; +лес северо-восточного участка Октябрьского (2026-12-18).

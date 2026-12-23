@@ -53,6 +53,11 @@ class Clearances:
                 and all(_poly_dist(p,fp) >= margin for margin,fp in self.sites.near(p,8)))
 
 
+# Narrow row poplars; low, wide fruit trees.
+FORMS = {'poplar': ['broadleaf'], 'orchard': ['broadleaf']}
+CROWN = {'poplar': .72, 'orchard': 1.75}
+
+
 def plant(data, roads, plan, year=1985, prefix='g85-'):
     env = data['environment']
     limits = Clearances(data, roads, year)
@@ -68,8 +73,8 @@ def plant(data, roads, plan, year=1985, prefix='g85-'):
                 return False
             limits.occupy(p)
             h = round(size*rng.uniform(.78,1.22),2)
-            kind = rng.choice(plan['mix'][species])
-            radius = round(min(3.9,h*rng.uniform(.15,.23)) * (.76 if kind=='spruce' else 1),2)
+            kind = rng.choice(FORMS.get(species) or plan['mix'][species])
+            radius = round(min(3.9,h*rng.uniform(.15,.23)) * (.76 if kind=='spruce' else CROWN.get(species,1)),2)
             env['trees'].append(dict(id=key,position=p,height=h,species=kind,crownRadius=radius,**dated))
             return True
 

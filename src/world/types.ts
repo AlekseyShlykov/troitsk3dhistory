@@ -90,6 +90,8 @@ export interface Building {
   siteModel?:Attribute<import('../buildings/site-model').SiteModel>;
   /** Address model whose parts may differ by displayed era. */
   eraModel?:Attribute<import('../buildings/era-model').EraModel>;
+  /** One of five original small-house models fitted to the outline, with dated colours. */
+  cottage?:Attribute<import('../buildings/cottage').Cottage>;
   /** Hipped roof over an otherwise procedural shell (corners pick the rectangle
    * an irregular outline approximates). Rise/overhang are panorama estimates. */
   pitchedRoof?:Attribute<{from:number;rise:number;overhang:number;color:string;corners?:[number,number,number,number]}>;
@@ -150,9 +152,17 @@ export interface BusStop {
   id:string;name:string;position:Point;platformPoint:Point;yaw:number;width:number;depth:number;height:number;
   platformWidth:number;platformDepth:number;platformOffset?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string;
 }
-export interface Fence {id:string;points:Point[];style:'picket'|'mesh'|'chain-link'|'solid-metal'|'concrete'|'po2';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];confidence:Confidence;evidence:string[];note:string}
+export interface Fence {id:string;points:Point[];style:'picket'|'rail'|'guard'|'mesh'|'chain-link'|'solid-metal'|'boards'|'concrete'|'po2';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];/** Colour of the brick or stone pillars between the panels. */pillars?:string;/** A plain wall instead of framed concrete panels. */smooth?:boolean;confidence:Confidence;evidence:string[];note:string}
 export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis'|'volleyball';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'solid'|'double'|'none';edges:boolean;confidence:Confidence;evidence:string[];note:string}
+/** River, its lower channel or a brook. `level` is an absolute height; a brook follows the ground,
+ * and for the weir it is the top of the crest. */
+export interface WaterBody {id:string;name:string;kind:'sheet'|'channel'|'stream'|'dam'|'pier'|'pipe';points:Point[];shore?:Point[];/** Outline that stops a walker, with the piers of that year cut out. */shores?:Record<string,Point[]>;/** L, R, E(nd), S(tart). */rails?:string;color?:string;roof?:{height:number;color:string};width?:number;level?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+/** A signal post faces the driver: `yaw` turns local +z towards the approaching traffic. */
+export interface TrafficLight {id:string;position:Point;yaw:number;arm:number;crossing:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
+export interface PowerTower {at:Point;kind:'anchor'|'suspension'|'none';pole?:Year[]}
+export interface PowerLine {id:string;name:string;voltage:35|110;towers:PowerTower[];years:Year[];confidence:Confidence;evidence:string[];note:string}
+export interface LightRun {route:string;years:number[];style:string;sides:string;start:number;step:number;offset:number;basis:string}
 export interface Crossing {id:string;position:Point;yaw:number;length:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Hedge {id:string;points:Point[];kind:'hedge'|'shrubs';dense?:boolean;rail?:boolean;width:number;height:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface WorldData {
@@ -175,6 +185,10 @@ export interface WorldData {
     /** Road paint read from panoramas, per route and era. */
     roadMarkings?:RoadMarking[];
     crossings?:Crossing[];
+    /** Lamp lines recorded with a quarter's own ground data. */
+    lightRuns?:LightRun[];
+    water?:WaterBody[];trafficLights?:TrafficLight[];
+    powerLines?:PowerLine[];
   };
 }
 export interface Settings {

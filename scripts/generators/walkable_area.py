@@ -213,12 +213,13 @@ def apply_walkable_area(data):
     return rings
 
 
-def apply_gates(data, root):
+def apply_gates(data, root, replaced=()):
     """Inferred gates in fenced plots that otherwise could not be entered.
 
     Each gate is listed with its fence, segment and position along it in
     data/overrides/gates-2026-12-22.json. Positions are assumed (nearest to
     an existing path); widths are typical for a wicket or a checkpoint.
+    A fence in `replaced` was redrawn by a later quarter with its own openings.
     """
     path = root/'data/overrides/gates-2026-12-22.json'
     if not path.exists():
@@ -229,6 +230,8 @@ def apply_gates(data, root):
     for g in spec['gates']:
         f = fences.get(g['fence'])
         if f is None:
+            if g['fence'] in replaced:
+                continue
             raise KeyError('Gate on a missing fence: '+g['fence'])
         a, b = f['points'][g['segment']], f['points'][g['segment']+1]
         length = ((b[0]-a[0])**2+(b[1]-a[1])**2)**.5

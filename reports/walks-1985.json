@@ -1,16 +1,15 @@
 {
   "year": 1985,
   "summary": {
-    "route": 772,
+    "route": 1016,
+    "site": 204,
     "boundary": 32,
-    "site": 100,
-    "loop": 3,
+    "loop": 7,
     "forest-edge": 1,
-    "field-edge": 2,
-    "lawn": 1,
+    "field-edge": 1,
     "clearing": 1,
     "stair": 1,
-    "plots": 1
+    "riverbank": 1
   },
   "walkingOnlyComponents": [],
   "endpoints": {
@@ -27,12 +26,8 @@
       "route:osm-way-27950210"
     ],
     "osm-way-82106097": [
-      "route:osm-way-552204668",
-      "route:osm-way-82106113"
-    ],
-    "osm-way-82106113": [
-      "boundary",
-      "route:osm-way-27945831"
+      "route:osm-way-60220629",
+      "route:quarter-highway-physics-forest"
     ],
     "osm-way-138973016": [
       "route:osm-way-691939296",
@@ -168,7 +163,7 @@
     ],
     "osm-way-170568439": [
       "route:osm-way-170568434",
-      "route:osm-way-82106113"
+      "route:quarter-highway-forest-link-old"
     ],
     "osm-way-363627218": [
       "boundary",
@@ -490,10 +485,6 @@
       "route:osm-way-1353193818",
       "route:osm-way-968854949"
     ],
-    "osm-way-1297378930": [
-      "route:osm-way-1030368449",
-      "route:osm-way-1297378929"
-    ],
     "osm-way-144308377": [
       "route:osm-way-144308379",
       "site:osm-way-44104634"
@@ -616,35 +607,19 @@
     ],
     "osm-way-60220618": [
       "boundary",
-      "route:osm-way-1030368449"
+      "route:quarter-highway-link-forest-e-1985"
     ],
     "osm-way-82108891": [
       "route:osm-way-784240818",
       "boundary"
-    ],
-    "osm-way-552204668": [
-      "route:osm-way-60220629",
-      "route:osm-way-60220618"
     ],
     "osm-way-611458857": [
       "route:osm-way-60220629",
       "route:osm-way-97287434"
     ],
     "osm-way-611458861": [
-      "route:osm-way-82106113",
-      "route:osm-way-552204668"
-    ],
-    "osm-way-1030368449": [
-      "route:osm-way-1297378930",
-      "route:osm-way-60220618"
-    ],
-    "osm-way-1297378682": [
-      "route:osm-way-1297378683",
-      "route:osm-way-552204668"
-    ],
-    "osm-way-1297378683": [
-      "boundary",
-      "route:osm-way-1297378682"
+      "route:quarter-highway-forest-link-old",
+      "route:osm-way-1163613395"
     ],
     "osm-way-41292263": [
       "route:osm-way-144316937",
@@ -1118,10 +1093,6 @@
       "route:osm-way-1123304543",
       "boundary"
     ],
-    "osm-way-1297378929": [
-      "route:osm-way-1297378930",
-      "route:osm-way-47450231"
-    ],
     "osm-way-1456485533": [
       "route:osm-way-514592519",
       "route:osm-way-144319259"
@@ -1131,7 +1102,7 @@
       "boundary"
     ],
     "osm-way-145207127": [
-      "route:osm-way-892392877",
+      "route:quarter-highway-pocket-izmiran-e-85",
       "route:osm-way-145207129"
     ],
     "osm-way-145210725": [
@@ -1140,7 +1111,7 @@
     ],
     "osm-way-145210734": [
       "route:osm-way-521778921",
-      "route:osm-way-694526066"
+      "route:osm-way-701020332"
     ],
     "osm-way-521778919": [
       "route:osm-way-144335101",
@@ -1152,71 +1123,15 @@
     ],
     "osm-way-521778921": [
       "route:osm-way-144324777",
-      "route:osm-way-541951532"
+      "route:quarter-highway-shoulder-l-85"
     ],
     "osm-way-685480308": [
-      "route:osm-way-1297378931",
-      "route:osm-way-701020331"
-    ],
-    "osm-way-694526066": [
-      "route:osm-way-145210734",
-      "route:osm-way-892392877"
-    ],
-    "osm-way-694526067": [
-      "route:osm-way-694526066",
-      "route:osm-way-694526068"
-    ],
-    "osm-way-694526068": [
-      "route:osm-way-694526067",
-      "route:osm-way-694526067"
-    ],
-    "osm-way-701020331": [
-      "route:osm-way-1297378931",
-      "route:osm-way-892392878"
+      "boundary",
+      "route:quarter-highway-shoulder-r-85"
     ],
     "osm-way-701020332": [
       "route:osm-way-145210734",
-      "route:osm-way-1297378931"
-    ],
-    "osm-way-892392872": [
-      "boundary",
-      "route:osm-way-694526066"
-    ],
-    "osm-way-892392873": [
-      "boundary",
-      "route:osm-way-892392874"
-    ],
-    "osm-way-892392874": [
-      "route:osm-way-892392873",
-      "route:osm-way-892392875"
-    ],
-    "osm-way-892392875": [
-      "route:osm-way-892392874",
-      "route:osm-way-892392876"
-    ],
-    "osm-way-892392876": [
-      "route:osm-way-892392875",
-      "route:osm-way-892392877"
-    ],
-    "osm-way-892392877": [
-      "route:osm-way-892392876",
-      "route:osm-way-694526066"
-    ],
-    "osm-way-892392878": [
-      "route:osm-way-694526066",
-      "route:osm-way-701020331"
-    ],
-    "osm-way-1030368452": [
-      "route:osm-way-1030368453",
-      "route:osm-way-892392878"
-    ],
-    "osm-way-1030368453": [
-      "route:osm-way-1030368452",
-      "route:osm-way-892392878"
-    ],
-    "osm-way-1297378931": [
-      "route:osm-way-47450231",
-      "route:osm-way-701020331"
+      "route:quarter-highway-shoulder-r-85"
     ],
     "osm-way-39623057": [
       "field-edge:kw-usgs-1984",
@@ -1234,13 +1149,21 @@
       "route:osm-way-47651699",
       "route:osm-way-40422159"
     ],
+    "osm-way-44880004": [
+      "route:osm-way-31651429",
+      "route:osm-way-27945795"
+    ],
     "osm-way-46876801": [
-      "boundary",
+      "route:osm-way-46876811",
       "route:osm-way-288347379"
     ],
     "osm-way-47651699": [
       "route:osm-way-287982685",
       "route:osm-way-28069265"
+    ],
+    "osm-way-47651706": [
+      "route:osm-way-47651713",
+      "route:osm-way-46876799"
     ],
     "osm-way-47651709": [
       "route:osm-way-27945813",
@@ -1259,8 +1182,8 @@
       "route:osm-way-27945813"
     ],
     "osm-way-49418408": [
-      "route:osm-way-288347379",
-      "lawn:tx-ya10-p4"
+      "route:osm-way-46876801",
+      "route:osm-way-44880004"
     ],
     "osm-way-90924484": [
       "route:kz-wedge-north-join-0",
@@ -1276,30 +1199,34 @@
     ],
     "osm-way-153016726": [
       "route:osm-way-47943448",
-      "route:osm-way-27945813"
+      "route:quarter-west-plates-corner"
     ],
     "osm-way-287982685": [
       "route:osm-way-47651699",
       "route:osm-way-791047569"
     ],
     "osm-way-288090157": [
-      "route:osm-way-27945813",
+      "route:quarter-centre-west-walk",
       "route:osm-way-47651699"
     ],
     "osm-way-288090158": [
       "route:kz-wedge-north-join-6",
       "route:osm-way-46876808"
     ],
+    "osm-way-288114767": [
+      "route:osm-way-46876809",
+      "route:quarter-centre-exit34"
+    ],
     "osm-way-288347379": [
       "boundary",
       "route:osm-way-46876801"
     ],
     "osm-way-486539814": [
-      "route:kz-tekstilshchikov-join-2",
+      "route:kz-tekstilshchikov-join-0",
       "route:osm-way-46876801"
     ],
     "osm-way-791047569": [
-      "route:kz-wedge-north-join-8",
+      "route:quarter-centre-yard30",
       "route:osm-way-46876799"
     ],
     "osm-way-946477326": [
@@ -1309,6 +1236,30 @@
     "osm-way-971027757": [
       "boundary",
       "boundary"
+    ],
+    "osm-way-975062613": [
+      "route:quarter-parkovaya-p1-park",
+      "route:osm-way-975062617"
+    ],
+    "osm-way-975062615": [
+      "route:osm-way-975062614",
+      "route:osm-way-975062613"
+    ],
+    "osm-way-1188430013": [
+      "route:osm-way-44880004",
+      "route:quarter-parkovaya-a1-street"
+    ],
+    "osm-way-1408893427": [
+      "route:osm-way-27945795",
+      "route:osm-way-44880004"
+    ],
+    "osm-way-1408893949": [
+      "route:osm-way-1408893950",
+      "route:osm-way-44880004"
+    ],
+    "osm-way-1408893950": [
+      "route:osm-way-27945795",
+      "route:osm-way-288347379"
     ],
     "osm-way-96992615": [
       "route:osm-way-97003370",
@@ -1348,27 +1299,83 @@
     ],
     "osm-way-790904487": [
       "route:osm-way-790904489",
-      "route:osm-way-790904491"
+      "route:osm-way-790904488"
     ],
     "osm-way-790904488": [
       "route:osm-way-790904487",
-      "route:osm-way-791554902"
+      "route:osm-way-790904486"
     ],
     "osm-way-790904492": [
       "route:osm-way-790904489",
       "route:osm-way-790906692"
     ],
-    "osm-way-790906690": [
-      "route:osm-way-790904489",
-      "route:osm-way-790904492"
+    "osm-way-790906693": [
+      "site:quarter-west-space-court-0-1985",
+      "route:osm-way-790906692"
     ],
-    "osm-way-790906691": [
-      "route:osm-way-790906690",
-      "route:osm-way-790904489"
+    "osm-way-790906694": [
+      "route:osm-way-790906693",
+      "site:quarter-west-space-court-2-1985"
     ],
     "osm-way-1305539347": [
       "route:osm-way-96992664",
       "route:osm-way-96992619-scope-1"
+    ],
+    "osm-way-47463156": [
+      "site:quarter-factory-space-bank-spot-1985",
+      "route:quarter-factory-bank-link"
+    ],
+    "osm-way-240866529": [
+      "route:osm-way-31651430",
+      "site:osm-way-240866532"
+    ],
+    "osm-way-376728320": [
+      "route:osm-way-70839744",
+      "route:osm-way-1416716289"
+    ],
+    "osm-way-514871968": [
+      "route:osm-way-514871969",
+      "route:osm-way-49055870"
+    ],
+    "osm-way-553210764": [
+      "route:osm-way-49055869",
+      "route:osm-way-49055870"
+    ],
+    "osm-way-972100112": [
+      "loop",
+      "loop"
+    ],
+    "osm-way-972100114": [
+      "route:osm-way-972100112",
+      "route:osm-way-49416758"
+    ],
+    "osm-way-975062617": [
+      "route:osm-way-975062613",
+      "route:osm-way-975062614"
+    ],
+    "osm-way-975062618": [
+      "route:osm-way-27945797",
+      "route:osm-way-31651429"
+    ],
+    "osm-way-975062619": [
+      "route:osm-way-975062614",
+      "route:osm-way-27945797"
+    ],
+    "osm-way-1408893426": [
+      "route:osm-way-1416716290",
+      "route:osm-way-70839744"
+    ],
+    "osm-way-1416697276": [
+      "route:osm-way-972100112",
+      "route:osm-way-972100112"
+    ],
+    "osm-way-1416716289": [
+      "route:osm-way-376728320",
+      "route:osm-way-40001860"
+    ],
+    "osm-way-1416716290": [
+      "route:osm-way-40001856",
+      "route:osm-way-1408893426"
     ],
     "osm-way-49055864": [
       "route:osm-way-116043297",
@@ -1394,17 +1401,9 @@
       "route:osm-way-49055864",
       "route:osm-way-49055862"
     ],
-    "osm-way-514871968": [
-      "route:osm-way-514871969",
-      "route:osm-way-49055870"
-    ],
     "osm-way-514871969": [
       "route:osm-way-49055863",
       "route:osm-way-514871968"
-    ],
-    "osm-way-553210764": [
-      "route:osm-way-49055869",
-      "route:osm-way-49055870"
     ],
     "osm-way-1023933110": [
       "route:osm-way-49055862",
@@ -1626,13 +1625,9 @@
       "route:osm-way-41817311",
       "route:st-sportivnaya-path-2"
     ],
-    "kz-desna-road-path-18": [
-      "route:osm-way-46876804",
-      "route:osm-way-46876804"
-    ],
     "kz-desna-road-path-19": [
-      "route:osm-way-429089480",
-      "plots:dr-usgs1984"
+      "route:osm-way-46876804",
+      "route:osm-way-1231915436"
     ],
     "kz-desna-road-path-20": [
       "route:osm-way-47704413",
@@ -1644,7 +1639,7 @@
     ],
     "kz-desna-road-path-22": [
       "route:kz-desna-road-path-21",
-      "boundary"
+      "riverbank:dr-pv-2687576"
     ],
     "kz-desna-road-path-23": [
       "route:osm-way-47704413",
@@ -1656,15 +1651,15 @@
     ],
     "kz-tekstilshchikov-path-13": [
       "route:osm-way-27945797",
-      "boundary"
+      "route:osm-way-31651429"
     ],
     "kz-tekstilshchikov-path-16": [
       "route:osm-way-27950684",
-      "field-edge:tx-usgs-1984"
+      "site:quarter-parkovaya-space-barn-yard-1985"
     ],
     "kz-tekstilshchikov-path-21": [
       "route:osm-way-288347379",
-      "route:osm-way-288347379"
+      "site:quarter-parkovaya-space-mem-85-1985"
     ],
     "kz-wedge-north-path-29": [
       "route:osm-way-1160529460",
@@ -1679,8 +1674,8 @@
       "route:osm-way-47651713"
     ],
     "kz-wedge-north-path-35": [
-      "route:osm-way-46876799",
-      "route:osm-way-46876799"
+      "route:quarter-centre-yard30",
+      "route:quarter-centre-yard30"
     ],
     "kz-wedge-south-path-18": [
       "route:quarter-kur-pond-east",
@@ -1690,19 +1685,11 @@
       "route:osm-way-40422159",
       "route:osm-way-39623057"
     ],
-    "kz-wedge-south-path-21": [
-      "route:osm-way-47704414",
-      "route:osm-way-151856254"
-    ],
     "kz-tekstilshchikov-join-0": [
-      "boundary",
-      "route:osm-way-151856253"
-    ],
-    "kz-tekstilshchikov-join-2": [
       "route:osm-way-486539814",
       "route:osm-way-1167451621"
     ],
-    "kz-tekstilshchikov-join-4": [
+    "kz-tekstilshchikov-join-2": [
       "boundary",
       "boundary"
     ],
@@ -1721,14 +1708,6 @@
     "kz-wedge-north-join-6": [
       "route:osm-way-288090158",
       "route:osm-way-1207244997"
-    ],
-    "kz-wedge-north-join-8": [
-      "route:osm-way-791047569",
-      "route:osm-way-47463151"
-    ],
-    "kz-wedge-north-join-10": [
-      "route:osm-way-47651699",
-      "route:osm-way-47463151"
     ],
     "quarter-kur-pond-east": [
       "route:osm-way-1353174965",
@@ -1765,6 +1744,726 @@
     "quarter-towers-yard-1985": [
       "route:osm-way-28042518",
       "route:osm-way-47651697"
+    ],
+    "quarter-centre-yard30": [
+      "route:kz-wedge-north-path-35",
+      "route:osm-way-47463151"
+    ],
+    "quarter-centre-yard29": [
+      "route:osm-way-47463151",
+      "route:osm-way-47651699"
+    ],
+    "quarter-centre-west-walk": [
+      "route:osm-way-288090157",
+      "route:osm-way-47651713"
+    ],
+    "quarter-centre-oct-side-85": [
+      "route:osm-way-47704414",
+      "route:osm-way-46876811"
+    ],
+    "quarter-centre-oct-side-2": [
+      "route:osm-way-47704414",
+      "route:osm-way-112353900"
+    ],
+    "quarter-centre-side33": [
+      "route:osm-way-46876808",
+      "route:osm-way-46876809"
+    ],
+    "quarter-centre-intake-tower": [
+      "route:quarter-centre-intake",
+      "site:osm-way-801026263"
+    ],
+    "quarter-centre-school-in": [
+      "route:osm-way-27945813",
+      "site:quarter-centre-space-school-yard-old-1985"
+    ],
+    "quarter-centre-school-cut": [
+      "route:quarter-centre-west-walk",
+      "route:quarter-centre-school-east"
+    ],
+    "quarter-centre-track-old": [
+      "loop",
+      "loop"
+    ],
+    "quarter-centre-track-in": [
+      "route:osm-way-47943448",
+      "route:quarter-centre-track-old"
+    ],
+    "quarter-centre-n29-old": [
+      "route:osm-way-46876800",
+      "route:quarter-centre-yard29"
+    ],
+    "quarter-factory-old-bank-road-85": [
+      "route:osm-way-40001860",
+      "site:mv-factory-tank"
+    ],
+    "quarter-factory-weir-n": [
+      "route:quarter-factory-old-bank-road-85",
+      "route:quarter-factory-weir-crest"
+    ],
+    "quarter-factory-weir-crest": [
+      "route:quarter-factory-weir-n",
+      "site:mv-factory-weir-house"
+    ],
+    "quarter-factory-bank-link": [
+      "route:quarter-factory-old-bank-road-85",
+      "route:osm-way-47463156"
+    ],
+    "quarter-factory-office-walk": [
+      "route:quarter-factory-main-axis",
+      "site:quarter-apron-mv-factory-stair-0-30-1985"
+    ],
+    "quarter-factory-old-door-w": [
+      "route:quarter-factory-main-axis",
+      "site:quarter-factory-blind-osm-way-40606343-1985"
+    ],
+    "quarter-factory-old-door-main": [
+      "route:quarter-factory-main-axis",
+      "route:quarter-factory-main-axis"
+    ],
+    "quarter-factory-old-door-m": [
+      "route:quarter-factory-main-axis",
+      "site:quarter-factory-blind-osm-way-40606343-1985"
+    ],
+    "quarter-factory-zar-n-85": [
+      "route:osm-way-47513104",
+      "route:osm-way-44880001"
+    ],
+    "quarter-factory-school-front-85": [
+      "route:osm-way-695789512",
+      "route:quarter-factory-school-back-85"
+    ],
+    "quarter-factory-school-back-85": [
+      "route:quarter-factory-school-front-85",
+      "route:osm-way-695789512"
+    ],
+    "quarter-factory-school-south-05": [
+      "route:quarter-factory-school-front-85",
+      "route:osm-way-502708480"
+    ],
+    "quarter-factory-to-691709661-old": [
+      "route:osm-way-44880001",
+      "route:osm-way-44880001"
+    ],
+    "quarter-factory-to-691709660-old": [
+      "route:osm-way-44880001",
+      "route:osm-way-44880001"
+    ],
+    "quarter-factory-to-691709662-old": [
+      "route:osm-way-44880001",
+      "route:osm-way-44880001"
+    ],
+    "quarter-factory-to-691709663-old": [
+      "route:osm-way-44880001",
+      "site:osm-way-691709663"
+    ],
+    "quarter-factory-to-691709659-old": [
+      "route:osm-way-44880001",
+      "site:osm-way-691709659"
+    ],
+    "quarter-factory-to-vys-8-old": [
+      "route:osm-way-44880001",
+      "route:osm-way-44880001"
+    ],
+    "quarter-factory-to-vys-11-old": [
+      "route:osm-way-44880001",
+      "route:osm-way-44880001"
+    ],
+    "quarter-factory-to-691709635-old": [
+      "route:osm-way-47513104",
+      "site:osm-way-691709635"
+    ],
+    "quarter-factory-to-691709634-old": [
+      "route:osm-way-47513104",
+      "site:osm-way-691709634"
+    ],
+    "quarter-factory-to-691709637-old": [
+      "route:osm-way-47513104",
+      "route:osm-way-47513104"
+    ],
+    "quarter-factory-to-691709665-old": [
+      "route:osm-way-47513104",
+      "site:osm-way-691709665"
+    ],
+    "quarter-factory-to-691709666-old": [
+      "route:osm-way-47513104",
+      "site:osm-way-691709666"
+    ],
+    "quarter-factory-to-koms-13-old-old": [
+      "route:osm-way-47513104",
+      "site:mv-factory-koms-13-old"
+    ],
+    "quarter-factory-to-691709641-old": [
+      "route:osm-way-47513104",
+      "site:osm-way-691709641"
+    ],
+    "quarter-factory-to-722856261-old": [
+      "route:osm-way-44880001",
+      "site:osm-way-722856261"
+    ],
+    "quarter-factory-to-691709643-old": [
+      "route:osm-way-47513104",
+      "route:osm-way-47513104"
+    ],
+    "quarter-factory-to-722856269-old": [
+      "route:osm-way-47513104",
+      "site:osm-way-722856269"
+    ],
+    "quarter-factory-to-koms-10-old-old": [
+      "route:osm-way-47513104",
+      "site:mv-factory-koms-10-old"
+    ],
+    "quarter-factory-to-koms-8-old": [
+      "route:osm-way-47513104",
+      "site:mv-factory-koms-8"
+    ],
+    "quarter-factory-to-691709633-old": [
+      "route:osm-way-486545024",
+      "site:osm-way-691709633"
+    ],
+    "quarter-factory-to-koms-6-old-old": [
+      "route:osm-way-47513104",
+      "site:mv-factory-koms-6-old"
+    ],
+    "quarter-factory-to-722856266-old": [
+      "route:osm-way-47513104",
+      "route:osm-way-47513104"
+    ],
+    "quarter-factory-to-koms-4-old-old": [
+      "route:osm-way-47513104",
+      "site:mv-factory-koms-4-old"
+    ],
+    "quarter-factory-to-722856267-old": [
+      "route:osm-way-486545024",
+      "route:osm-way-486545024"
+    ],
+    "quarter-factory-to-per-8-old-old": [
+      "route:osm-way-486545024",
+      "route:quarter-factory-to-691709633-old"
+    ],
+    "quarter-highway-shoulder-l-85": [
+      "route:osm-way-541951531",
+      "boundary"
+    ],
+    "quarter-highway-shoulder-r-85": [
+      "route:osm-way-541951531",
+      "route:osm-way-541951534"
+    ],
+    "quarter-highway-physics-forest": [
+      "route:osm-way-27950210",
+      "route:osm-way-27945831"
+    ],
+    "quarter-highway-forest-link-old": [
+      "route:osm-way-170568439",
+      "route:quarter-highway-pocket-physics-w-85"
+    ],
+    "quarter-highway-link-forest-w-1985": [
+      "route:osm-way-60220629",
+      "route:quarter-highway-shoulder-l-85"
+    ],
+    "quarter-highway-link-forest-e-1985": [
+      "route:osm-way-60220618",
+      "route:quarter-highway-pocket-physics-e-85"
+    ],
+    "quarter-highway-town-path-85": [
+      "route:osm-way-60220629",
+      "route:osm-way-521778921"
+    ],
+    "quarter-highway-stop-path-izm": [
+      "route:quarter-highway-shoulder-l-85",
+      "route:osm-way-1114926089"
+    ],
+    "quarter-highway-stop-path-les": [
+      "route:quarter-highway-pocket-akadem-e-85",
+      "route:osm-way-151856257"
+    ],
+    "quarter-nagornaya-pp5-walk": [
+      "route:osm-way-516053069",
+      "route:quarter-nagornaya-pp5-lane"
+    ],
+    "quarter-nagornaya-kids-old": [
+      "route:osm-way-516053069",
+      "site:quarter-apron-new-dr-yasli-1960-7-214-1985"
+    ],
+    "quarter-nagornaya-slope-path": [
+      "route:osm-way-557692955",
+      "route:quarter-nagornaya-bank-path"
+    ],
+    "quarter-nagornaya-bank-path": [
+      "route:quarter-nagornaya-desna-track-85",
+      "route:osm-way-557692955"
+    ],
+    "quarter-nagornaya-desna-track-85": [
+      "route:osm-way-557692955",
+      "route:quarter-nagornaya-bank-path"
+    ],
+    "quarter-nagornaya-stage-walk": [
+      "route:osm-way-972100112",
+      "site:quarter-nagornaya-space-glade-85-1985"
+    ],
+    "quarter-nagornaya-stage-east": [
+      "route:osm-way-972100112",
+      "site:quarter-nagornaya-space-glade-85-1985"
+    ],
+    "quarter-nagornaya-park-school": [
+      "route:osm-way-972100112",
+      "route:osm-way-31651430"
+    ],
+    "quarter-nagornaya-baron-front": [
+      "route:osm-way-49416759",
+      "route:quarter-nagornaya-park-school"
+    ],
+    "quarter-north-house-85-1": [
+      "route:osm-way-516053069",
+      "site:new-dr-village-1"
+    ],
+    "quarter-north-house-85-2": [
+      "route:osm-way-516053069",
+      "site:new-dr-village-2"
+    ],
+    "quarter-north-house-85-3": [
+      "route:osm-way-516053069",
+      "route:osm-way-516053069"
+    ],
+    "quarter-north-house-85-4": [
+      "route:osm-way-516053069",
+      "site:new-dr-village-4"
+    ],
+    "quarter-north-house-85-5": [
+      "route:osm-way-516053069",
+      "site:new-dr-village-5"
+    ],
+    "quarter-north-house-85-6": [
+      "route:osm-way-516053069",
+      "route:osm-way-516053069"
+    ],
+    "quarter-parkovaya-shop-front-old": [
+      "site:quarter-parkovaya-space-shop-85-1985",
+      "route:osm-way-46876803"
+    ],
+    "quarter-parkovaya-p3-end-85": [
+      "route:osm-way-27945797",
+      "route:osm-way-486539814"
+    ],
+    "quarter-parkovaya-p4-south-85": [
+      "route:osm-way-27945797",
+      "route:quarter-parkovaya-p1-park"
+    ],
+    "quarter-parkovaya-p1-park": [
+      "route:osm-way-975062613",
+      "route:quarter-parkovaya-p4-south-85"
+    ],
+    "quarter-parkovaya-p3-walk": [
+      "route:osm-way-27945797",
+      "route:kz-tekstilshchikov-path-13"
+    ],
+    "quarter-parkovaya-p2-walk": [
+      "route:quarter-parkovaya-p32-85",
+      "route:osm-way-27945797"
+    ],
+    "quarter-parkovaya-p32-85": [
+      "route:osm-way-27945797",
+      "route:osm-way-486539814"
+    ],
+    "quarter-parkovaya-p6-n": [
+      "route:quarter-parkovaya-p1-corner",
+      "route:osm-way-27945797"
+    ],
+    "quarter-parkovaya-p1-corner": [
+      "route:osm-way-975062613",
+      "route:osm-way-31651429"
+    ],
+    "quarter-parkovaya-p6-e": [
+      "route:osm-way-27945797",
+      "route:osm-way-27945797"
+    ],
+    "quarter-parkovaya-yard-ring": [
+      "route:osm-way-975062619",
+      "route:osm-way-975062619"
+    ],
+    "quarter-parkovaya-waste-85": [
+      "route:osm-way-31651429",
+      "route:osm-way-486539814"
+    ],
+    "quarter-parkovaya-factory-row": [
+      "route:osm-way-486539814",
+      "route:osm-way-31651429"
+    ],
+    "quarter-parkovaya-kinder-gate": [
+      "route:osm-way-27950684",
+      "route:quarter-parkovaya-kinder-e"
+    ],
+    "quarter-parkovaya-kinder-n": [
+      "route:quarter-parkovaya-kinder-gate",
+      "route:quarter-parkovaya-kinder-s"
+    ],
+    "quarter-parkovaya-kinder-e": [
+      "route:quarter-parkovaya-kinder-gate",
+      "site:quarter-parkovaya-space-kinder-a-1985"
+    ],
+    "quarter-parkovaya-kinder-s": [
+      "route:quarter-parkovaya-kinder-e",
+      "route:quarter-parkovaya-kinder-n"
+    ],
+    "quarter-parkovaya-lane-n-05": [
+      "route:osm-way-31651429",
+      "route:osm-way-44880004"
+    ],
+    "quarter-parkovaya-a2-loop-05": [
+      "route:osm-way-288347379",
+      "route:quarter-parkovaya-a2-drive-05"
+    ],
+    "quarter-parkovaya-a2-north": [
+      "route:quarter-parkovaya-a2-loop-05",
+      "route:osm-way-44880004"
+    ],
+    "quarter-parkovaya-a2-drive-05": [
+      "route:quarter-parkovaya-a2-loop-05",
+      "route:osm-way-44880004"
+    ],
+    "quarter-parkovaya-a1-street": [
+      "route:osm-way-1188430013",
+      "route:osm-way-27950684"
+    ],
+    "quarter-parkovaya-mem-n": [
+      "site:quarter-parkovaya-space-mem-85-1985",
+      "route:osm-way-27945795"
+    ],
+    "quarter-private-loop-old": [
+      "route:osm-way-46876811",
+      "route:osm-way-112353900"
+    ],
+    "quarter-private-kommunar": [
+      "route:kz-tekstilshchikov-path-15",
+      "route:osm-way-112353900"
+    ],
+    "quarter-private-pn-0-door-5": [
+      "route:osm-way-151856253",
+      "site:osm-way-214705823"
+    ],
+    "quarter-private-pn-2-door-5": [
+      "route:osm-way-151856253",
+      "site:osm-way-214705849"
+    ],
+    "quarter-private-pn-1-door-85": [
+      "route:osm-way-151856253",
+      "site:osm-way-214705837"
+    ],
+    "quarter-private-ps-0-door-85": [
+      "route:osm-way-151856253",
+      "site:osm-way-214705841"
+    ],
+    "quarter-private-ps-2-door-85": [
+      "route:osm-way-151856253",
+      "site:mv-private-old-214705840"
+    ],
+    "quarter-private-ps-3-door-85": [
+      "route:osm-way-151856253",
+      "site:mv-private-old-214705824"
+    ],
+    "quarter-private-ps-4-door-85": [
+      "route:osm-way-151856253",
+      "site:osm-way-214705847"
+    ],
+    "quarter-private-ps-5-door-85": [
+      "route:osm-way-151856253",
+      "site:osm-way-214705843"
+    ],
+    "quarter-private-ps-8-door-85": [
+      "route:osm-way-151856253",
+      "site:mv-private-old-214705819"
+    ],
+    "quarter-private-m1n-0-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214705838"
+    ],
+    "quarter-private-m1n-1-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214705848"
+    ],
+    "quarter-private-m1n-2-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214705832"
+    ],
+    "quarter-private-m1n-3-door-85": [
+      "route:osm-way-46876811",
+      "site:mv-private-old-mich1-5"
+    ],
+    "quarter-private-m1n-4-door-85": [
+      "route:osm-way-46876811",
+      "site:mv-private-old-214705833"
+    ],
+    "quarter-private-m1n-5-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214705830"
+    ],
+    "quarter-private-m1n-7-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214705826"
+    ],
+    "quarter-private-m1s-1-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214702010"
+    ],
+    "quarter-private-m1s-2-door-85": [
+      "route:osm-way-46876811",
+      "site:mv-private-old-800802662"
+    ],
+    "quarter-private-m1s-3-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214702013"
+    ],
+    "quarter-private-m1s-4-door-85": [
+      "route:osm-way-46876811",
+      "site:mv-private-old-214702018"
+    ],
+    "quarter-private-m1s-5-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214702020"
+    ],
+    "quarter-private-m1s-6-door-85": [
+      "route:osm-way-46876811",
+      "site:osm-way-214702009"
+    ],
+    "quarter-private-m2n-0-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214702025"
+    ],
+    "quarter-private-m2n-1-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214702028"
+    ],
+    "quarter-private-m2n-2-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214702023"
+    ],
+    "quarter-private-m2n-3-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-214702029"
+    ],
+    "quarter-private-m2n-4-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214702008"
+    ],
+    "quarter-private-m2n-5-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-214702030"
+    ],
+    "quarter-private-m2n-6-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-214702027"
+    ],
+    "quarter-private-m2n-7-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214702017"
+    ],
+    "quarter-private-m2n-8-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214702015"
+    ],
+    "quarter-private-m2s-0-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-214697372"
+    ],
+    "quarter-private-m2s-1-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-214697380"
+    ],
+    "quarter-private-m2s-2-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-okt-33a"
+    ],
+    "quarter-private-m2s-3-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214697375"
+    ],
+    "quarter-private-m2s-4-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214697376"
+    ],
+    "quarter-private-m2s-5-door-85": [
+      "route:osm-way-112353900",
+      "site:mv-private-old-214697385"
+    ],
+    "quarter-private-m2s-8-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214697384"
+    ],
+    "quarter-private-m2s-10-door-85": [
+      "route:osm-way-112353900",
+      "site:osm-way-214697379"
+    ],
+    "quarter-private-rn-1-door-85": [
+      "route:osm-way-151856254",
+      "site:osm-way-214697383"
+    ],
+    "quarter-private-rn-2-door-85": [
+      "route:osm-way-151856254",
+      "site:mv-private-old-214697385"
+    ],
+    "quarter-private-rn-4-door-85": [
+      "route:osm-way-151856254",
+      "site:osm-way-214697384"
+    ],
+    "quarter-private-rn-6-door-85": [
+      "route:osm-way-151856254",
+      "site:quarter-private-space-rn-6-veg-1985"
+    ],
+    "quarter-private-rs-5-door-5": [
+      "route:osm-way-151856254",
+      "site:osm-way-214691074"
+    ],
+    "quarter-private-rs-1-door-85": [
+      "route:osm-way-151856254",
+      "site:mv-private-old-214691056"
+    ],
+    "quarter-private-rs-2-door-85": [
+      "route:osm-way-151856254",
+      "site:mv-private-rab-4-old"
+    ],
+    "quarter-private-pvn-1-door-85": [
+      "route:osm-way-151856199",
+      "site:osm-way-214691059"
+    ],
+    "quarter-private-pvn-2-door-85": [
+      "route:osm-way-151856199",
+      "site:mv-private-old-214691051"
+    ],
+    "quarter-private-pvn-3-door-85": [
+      "route:osm-way-151856199",
+      "site:mv-private-old-214691072"
+    ],
+    "quarter-private-pvn-4-door-85": [
+      "route:osm-way-151856199",
+      "site:osm-way-214691052"
+    ],
+    "quarter-private-pvs-0-door-85": [
+      "route:osm-way-151856199",
+      "site:osm-way-214687377"
+    ],
+    "quarter-private-pvs-1-door-85": [
+      "route:osm-way-151856199",
+      "site:osm-way-800802674"
+    ],
+    "quarter-private-pvs-2-door-85": [
+      "route:osm-way-151856199",
+      "site:mv-private-old-214687441"
+    ],
+    "quarter-private-pvs-3-door-85": [
+      "route:osm-way-151856199",
+      "site:osm-way-800802679"
+    ],
+    "quarter-private-pvs-4-door-85": [
+      "route:osm-way-151856199",
+      "site:mv-private-old-214687391"
+    ],
+    "quarter-private-pvs-5-door-85": [
+      "route:osm-way-151856199",
+      "site:mv-private-old-214687410"
+    ],
+    "quarter-private-pvs-6-door-85": [
+      "route:osm-way-151856199",
+      "site:osm-way-214687421"
+    ],
+    "quarter-private-sds-1-door-85": [
+      "boundary",
+      "boundary"
+    ],
+    "quarter-private-sds-3-door-85": [
+      "boundary",
+      "boundary"
+    ],
+    "quarter-private-sds-4-door-85": [
+      "boundary",
+      "boundary"
+    ],
+    "quarter-private-uch-0-door-85": [
+      "route:osm-way-46876801",
+      "site:osm-way-214705826"
+    ],
+    "quarter-private-uch-1-door-85": [
+      "route:osm-way-46876801",
+      "site:mv-private-old-214705821"
+    ],
+    "quarter-private-uch-2-door-85": [
+      "route:osm-way-46876801",
+      "site:osm-way-214705831"
+    ],
+    "quarter-private-uch-4-door-85": [
+      "route:osm-way-46876801",
+      "site:osm-way-214705822"
+    ],
+    "quarter-private-uch-5-door-85": [
+      "route:osm-way-46876801",
+      "site:mv-private-old-214705845"
+    ],
+    "quarter-west-plates-corner": [
+      "route:osm-way-40606292",
+      "route:osm-way-153016726"
+    ],
+    "quarter-west-shop-walk": [
+      "route:quarter-west-shop-walk-road",
+      "site:quarter-west-space-shop-yard-1985"
+    ],
+    "quarter-west-shop-walk-south": [
+      "route:osm-way-96992612",
+      "site:quarter-west-space-shop-yard-1985"
+    ],
+    "quarter-west-shop-walk-road": [
+      "route:osm-way-40606292",
+      "route:quarter-west-shop-walk"
+    ],
+    "quarter-west-yard-1-street": [
+      "route:osm-way-47521030",
+      "route:quarter-west-shop-drive"
+    ],
+    "quarter-west-west-11": [
+      "route:quarter-west-west-1",
+      "route:osm-way-790906692"
+    ],
+    "quarter-west-diag": [
+      "route:osm-way-790904492",
+      "route:quarter-west-west-1"
+    ],
+    "quarter-west-trail-11": [
+      "route:quarter-west-west-11",
+      "route:quarter-west-diag"
+    ],
+    "quarter-west-trail-shop": [
+      "route:quarter-west-shop-drive",
+      "route:osm-way-790904487"
+    ],
+    "quarter-west-link-11": [
+      "route:quarter-west-west-11",
+      "route:osm-way-790904486"
+    ],
+    "quarter-west-trail-8": [
+      "route:osm-way-790904490",
+      "route:osm-way-790904489"
+    ],
+    "quarter-west-walk-e7": [
+      "route:osm-way-790904490",
+      "route:quarter-west-walk-w7-1985"
+    ],
+    "quarter-west-walk-w7-1985": [
+      "route:osm-way-672827311",
+      "route:osm-way-96992612"
+    ],
+    "quarter-west-edge-1985": [
+      "route:osm-way-27950675",
+      "route:osm-way-97003370"
+    ],
+    "quarter-west-tp-1980": [
+      "site:quarter-west-space-tp-1980-1985",
+      "route:osm-way-790906692"
+    ],
+    "quarter-west-play-11": [
+      "route:quarter-west-link-11",
+      "site:quarter-west-space-play-11-1985"
+    ],
+    "quarter-west-stadium-1985": [
+      "route:osm-way-47943448",
+      "route:osm-way-28042518"
     ],
     "street-review-10-east-walk": [
       "route:osm-way-1139282802",

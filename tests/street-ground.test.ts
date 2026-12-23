@@ -121,8 +121,8 @@ describe('dated reviewed gardens, paths, parking and fleet',()=>{
   expect(snapshot(data,1985).some(b=>['osm-way-44104622','osm-way-44104623'].includes(b.id))).toBe(false);
  });
  it('uses the mapped modern car park, leaves its aisle open and does not invent an old completion date',()=>{
-  // 1985: only the paved pad with cars west of the shopping centre (PastVu 665494).
-  expect(parkingAt(data,1985).map(p=>p.id)).toEqual(['quarter-shops-lot-west-old-1985']);expect(parkingAt(data,2005)[0].evidence).toContain('owner-era-ground-grove-2026');expect(parkingAt(data,2005)[0].points).toEqual(parkingAt(data,2025)[0].points);const p=parkingAt(data,2025)[0];expect(p.evidence).toContain('osm-october2-parking');expect(parkingSlots(p)).toHaveLength(18);
+  // 1985: the paved pad with cars west of the shopping centre (PastVu 665494) and two yards of микрорайон В (aerial 1984; PastVu 619961, 2687595).
+  expect(parkingAt(data,1985).map(p=>p.id)).toEqual(['quarter-shops-lot-west-old-1985','quarter-centre-lot-yard33-1985-1985','quarter-centre-lot-yard34-1985-1985']);expect(parkingAt(data,2005)[0].evidence).toContain('owner-era-ground-grove-2026');expect(parkingAt(data,2005)[0].points).toEqual(parkingAt(data,2025)[0].points);const p=parkingAt(data,2025)[0];expect(p.evidence).toContain('osm-october2-parking');expect(parkingSlots(p)).toHaveLength(18);
   expect(parkingSlots(p).every(s=>s.spacing>2.8)).toBe(true);
  });
  const box=(p:[number,number][])=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))];

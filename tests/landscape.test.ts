@@ -13,9 +13,10 @@ import {buildingProfile} from '../src/buildings/profile';
 import {entranceDesign,entryRise} from '../src/buildings/entrance';
 import {snapshot} from '../src/timeline/snapshot';
 import raw from '../public/data/world.json';
+import {standingNear} from './helpers/near';
 import dem from '../public/data/elevation.json';
 import sourceDem from '../data/processed/geography/elevation-fabdem.json';
-import type {WorldData} from '../src/world/types';
+import type {WorldData,Year} from '../src/world/types';
 const data=raw as unknown as WorldData;
 
 describe('georeferenced elevation and visible ground',()=>{
@@ -54,7 +55,7 @@ describe('georeferenced elevation and visible ground',()=>{
 });
 describe('positive period-specific landscape evidence',()=>{
   it('keeps photographic trees and new west-side references within their evidenced periods',()=>{
-    const ids=new Set(data.evidence.map(e=>e.id));
+    const ids=new Set(data.evidence.map(e=>e.id)),standing=new Map([1985,2005,2025].map(y=>[y,standingNear(data.buildings,y as Year)]));
     expect(data.environment!.trees.length).toBeGreaterThanOrEqual(38);
     for(const tree of data.environment!.trees) {
       // sp-/pk-/sh-/ls-/pi-: five-street photo review 2026-12-19 (planted through the same zones).
@@ -65,12 +66,12 @@ describe('positive period-specific landscape evidence',()=>{
         expect(tree.confidence).toBe('inferred');
       }else if(tree.id.startsWith('g85-')){
         expect([tree.from,tree.to,tree.confidence]).toEqual([1985,1985,'inferred']);
-        expect(tree.evidence?.some(id=>id.startsWith('g85-')||/^(sp|pk|sh|ls|pi|dec21|kw|kn|tx|dr|fz|aq)-/.test(id)||id.startsWith('okt-pastvu-')||id.startsWith('okt-ne-')||id==='landsat-1985')).toBe(true);
+        expect(tree.evidence?.some(id=>id.startsWith('g85-')||/^(sp|pk|sh|ls|pi|dec21|kw|kn|tx|dr|fz|aq|mv)-/.test(id)||id.startsWith('okt-pastvu-')||id.startsWith('okt-ne-')||id==='landsat-1985')).toBe(true);
       }else if(tree.id.startsWith('g05-')||tree.id.startsWith('g25-')){
         // 2005 greenery pass and the Октябрьский NE review (2026-12-18): one era per planted tree.
         const year=tree.id.startsWith('g05-')?2005:2025;
         expect([tree.from,tree.to,tree.confidence]).toEqual([year,year,'inferred']);
-        expect(tree.evidence?.some(id=>id.startsWith('g05-')||/^(sp|pk|sh|ls|pi|dec21|kw|kn|tx|dr|fz|aq)-/.test(id)||id.startsWith('okt-ne-')),tree.id).toBe(true);
+        expect(tree.evidence?.some(id=>id.startsWith('g05-')||/^(sp|pk|sh|ls|pi|dec21|kw|kn|tx|dr|fz|aq|mv)-/.test(id)||id.startsWith('okt-ne-')),tree.id).toBe(true);
       }else if(tree.id.startsWith('c17-')){
         expect(tree.from).toBe(tree.to);
         expect(tree.evidence?.some(id=>id.startsWith('c17-'))).toBe(true);
@@ -120,9 +121,9 @@ describe('positive period-specific landscape evidence',()=>{
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
       }else{expect(tree.from).toBe(2025);expect(tree.to).toBe(2025);}
       expect(tree.evidence!.length).toBeGreaterThan(0);
-      for(const id of tree.evidence!)expect(ids.has(id),id).toBe(true);
+      expect(tree.evidence!.filter(id=>!ids.has(id))).toEqual([]);
       // Only houses standing in the tree's own period (demolished 1-515 houses predate 2025 trees).
-      expect(data.buildings.some(b=>stageAt(b,tree.from!)!=='absent'&&inPolygon(tree.position,b.footprint)),tree.id).toBe(false);
+      expect(standing.get(tree.from!)!(tree.position).some(b=>inPolygon(tree.position,b.footprint)),tree.id).toBe(false);
     }
     // TP 502 is shown in every era by owner statement; other manual references stay out of 1985.
     // School 1 outbuildings are dated by 1985 photographs (review 2026-12-15).
@@ -144,7 +145,7 @@ describe('positive period-specific landscape evidence',()=>{
     const cycle=data.roads.find(r=>r.id==='osm-way-144315521')!;
     expect(roadsAt(data,1985).some(r=>r.id===cycle.id)).toBe(false);
     expect(roadsAt(data,2025).some(r=>r.id===cycle.id)).toBe(true);
-    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>r.id.startsWith('district22-')?id.startsWith('district22-'):r.id.startsWith('review21-trail-')?id.startsWith('dec21-'):['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id)||/^(kw|kn|tx|dr|fz|gf|aq)-/.test(id))))).toBe(true);
+    expect(roadsAt(data,2005).every(r=>r.periods?.some(p=>p.year===2005&&p.evidence.some(id=>r.id.startsWith('district22-')?id.startsWith('district22-'):r.id.startsWith('review21-trail-')?id.startsWith('dec21-'):['municipal-2004','troitsk-plan-2002','sirenevy-2005-newspaper','owner-historical-access-2026','era-panorama-2010-review','owner-2005-paths-2026','owner-tower-path-continuity-2026','owner-era-ground-grove-2026','pastvu-school3-1977-1999','school3-panoramas-2010-2025','pastvu-school5-1978-2000','pastvu-market-1984-2000','owner-review-2026-12-15','okt-pastvu-2000','okt-ne-2000','okt-ne-2005-aerial'].includes(id)||/^(kw|kn|tx|dr|fz|gf|aq|mv)-/.test(id))))).toBe(true);
   });
   it('keeps the years different and preserves unknown historical footpath coverage',()=>{
     expect(roadsAt(data,2025).length).toBeGreaterThan(roadsAt(data,1985).length);

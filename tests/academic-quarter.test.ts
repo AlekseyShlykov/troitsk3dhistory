@@ -3,6 +3,7 @@ import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Scene} from '@babylonjs/core/scene';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import raw from '../public/data/world.json';
+import {standingNear} from './helpers/near';
 import type {Building,Point,WorldData,Year} from '../src/world/types';
 import {stageAt} from '../src/timeline/snapshot';
 import {fencesAt,landAt,landmarksAt,parkingAt,roadsAt,spacesAt} from '../src/timeline/environment';
@@ -11,6 +12,7 @@ import {crossingsAt,markingsAt} from '../src/environment/road-markings';
 import {eraBatches,eraGeometry,eraModelOf,eraPalette,expandParts,type EraPart} from '../src/buildings/era-model';
 import {footprintMesh} from '../src/buildings/generator';
 import {inPolygon,nearestOnSegment} from '../src/world/math';
+import {SpatialIndex,type Bounds} from '../src/world/spatial-index';
 
 // Owner request 2026-12-23: Академическая площадь 1–5, микрорайон В 16–23А and 37–42,
 // Курочкина 15–19, Летохова 1 and all the ground between them in 1985, 2005 and 2025.
@@ -55,7 +57,6 @@ describe('houses of the Академическая площадь quarter',()=>{
 
 describe('ground between the houses by era',()=>{
  const has=(y:Year,id:string)=>roadsAt(data,y).some(r=>r.id===id);
- const near=(p:Point,q:Point,r:number)=>Math.hypot(p[0]-q[0],p[1]-q[1])<r;
  it('lays the round square after 1985 and replaces it by the present plaza',()=>{
   expect(years.map(y=>has(y,'quarter-square-ring-out'))).toEqual([false,true,false]);
   const slabs=(y:Year)=>spacesAt(data,y).some(s=>inPolygon([842,1850],s.points)&&s.style==='slabs');
@@ -90,27 +91,31 @@ describe('ground between the houses by era',()=>{
    const t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/den,u=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/den;
    return t>0&&t<1&&u>0&&u<1?t:undefined;
   };
-  for(const y of years)for(const f of fencesAt(data,y).filter(f=>mine(f.id)))for(const r of roadsAt(data,y)){
-   for(let i=0;i+1<f.points.length;i++)for(let j=0;j+1<r.points.length;j++){
-    const t=cross(f.points[i],f.points[i+1],r.points[j],r.points[j+1]);if(t===undefined)continue;
+  const box=(a:Point,b:Point):Bounds=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])],shut:string[]=[];
+  for(const y of years){
+   const pieces=new SpatialIndex<{id:string;a:Point;b:Point}>();
+   for(const r of roadsAt(data,y))for(let j=0;j+1<r.points.length;j++)pieces.add({id:r.id,a:r.points[j],b:r.points[j+1]},box(r.points[j],r.points[j+1]));
+   for(const f of fencesAt(data,y).filter(f=>mine(f.id)))for(let i=0;i+1<f.points.length;i++)for(const r of pieces.query(box(f.points[i],f.points[i+1]))){
+    const t=cross(f.points[i],f.points[i+1],r.a,r.b);if(t===undefined)continue;
     const s=t*Math.hypot(f.points[i+1][0]-f.points[i][0],f.points[i+1][1]-f.points[i][1]);
-    expect(f.gaps?.some(g=>g.segment===i&&g.start-1<=s&&s<=g.end+1),y+' '+f.id+' '+r.id).toBe(true);
+    if(!f.gaps?.some(g=>g.segment===i&&g.start-1<=s&&s<=g.end+1))shut.push(y+' '+f.id+' '+r.id);
    }
   }
+  expect(shut).toEqual([]);
  });
  it('keeps walks out of houses and off the parked cars',()=>{
   for(const y of years){
-   const houses=data.buildings.filter(b=>stageAt(b,y)!=='absent'),lots=parkingAt(data,y).filter(p=>mine(p.id));
+   const houses=standingNear(data.buildings,y),lots=parkingAt(data,y).filter(p=>mine(p.id)),inside:string[]=[];
    for(const r of roadsAt(data,y).filter(r=>mine(r.id)))for(let i=0;i+1<r.points.length;i++){
     const a=r.points[i],b=r.points[i+1],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
     for(let k=0;k<=n;k++){
      const p:Point=[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n];
-     const home=houses.find(h=>near(p,h.footprint[0],150)&&inPolygon(p,h.footprint));
-     expect(home?.id,y+' '+r.id+' '+p.map(Math.round)).toBeUndefined();
+     const home=houses(p).find(h=>inPolygon(p,h.footprint));
+     if(home)inside.push(y+' '+r.id+' '+p.map(Math.round)+' '+home.id);
     }
    }
-   for(const lot of lots)for(const h of houses)if(near(lot.points[0],h.footprint[0],150))
-    expect(lot.points.some(p=>inPolygon(p,h.footprint)),y+' '+lot.id+' '+h.id).toBe(false);
+   for(const lot of lots)for(const p of lot.points)for(const h of houses(p))if(inPolygon(p,h.footprint))inside.push(y+' '+lot.id+' '+h.id);
+   expect(inside).toEqual([]);
   }
  });
  it('paints the zebras on their streets and stops the buses beside them',()=>{

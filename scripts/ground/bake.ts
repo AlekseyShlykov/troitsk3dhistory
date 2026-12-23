@@ -71,6 +71,9 @@ export function bake(data:WorldData,dem:Elevation,year:Year){
   lookup.clear();
   const terrain=terrainArrays(data.meta.bounds,mask,soil);
   console.log(year,'points',xyz.length/3,'faces',flags.length,'terrain',terrain.indices.length/3);
-  return {chunks,arrays:[new Float64Array(xyz),new Float64Array(terrain.positions),new Float32Array(uv),
+  // The GPU gets single-precision metres anyway: 1/4096 m keeps that accuracy at the
+  // far end of the map, and the zero low bits halve the download.
+  const grid=(v:number)=>Math.round(v*4096)/4096;
+  return {chunks,arrays:[Float64Array.from(xyz,grid),Float64Array.from(terrain.positions,grid),Float32Array.from(uv,grid),
     new Uint32Array(refs),new Uint32Array(terrain.indices),new Uint8Array(flags)]};
 }

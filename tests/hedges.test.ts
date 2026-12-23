@@ -16,13 +16,19 @@ describe('roadside hedges from the 2025 panorama review',()=>{
     expect([s.from,s.to,s.kind,s.confidence]).toEqual([1985,2025,'hedge','inferred']);
     continue;
    }
+   if(s.id.startsWith('quarter-')){
+    // Микрорайон В and the factory (2026-12-23): dated one by one in data/overrides/mkr-v-fabrika-2026-12-23.
+    expect([s.from,s.confidence]).toEqual([1985,'inferred']);
+    expect(s.evidence.every(id=>data.evidence.some(e=>e.id===id))).toBe(true);
+    continue;
+   }
    expect(s.id).toMatch(/^g85-/);
    // Clipped hedges along Школьная are photographed in 1985 (five-street review 2026-12-19).
    expect([s.from,s.to,s.kind,s.confidence]).toEqual([1985,1985,s.id.startsWith('g85-st-')?s.kind:'shrubs','inferred']);
    expect(['hedge','shrubs']).toContain(s.kind);
    expect(s.evidence.every(id=>data.evidence.some(e=>e.id===id))).toBe(true);
   }
-  const earlier=hedgesAt(data,2005).filter(h=>!h.id.startsWith('review21-'));
+  const earlier=hedgesAt(data,2005).filter(h=>!h.id.startsWith('review21-')&&!h.id.startsWith('quarter-'));
   for(const row of hedgesAt(data,2005).filter(h=>h.id.startsWith('review21-'))){
    expect(row.evidence.some(id=>id.startsWith('dec21-'))).toBe(true);
    expect(row.to).toBe(2025);
@@ -39,16 +45,16 @@ describe('roadside hedges from the 2025 panorama review',()=>{
   // 2005 greenery pass (2026-12-18): planted rows carry their own zone evidence and stay in 2005.
   const planted=earlier.filter(row=>row.id.startsWith('g05-'));
   expect(planted.length).toBeGreaterThanOrEqual(4);
-  for(const row of planted){expect([row.from,row.to]).toEqual([2005,2005]);expect(row.evidence.some(id=>id.startsWith('g05-')||id.startsWith('okt-')||/^(sp|pk|sh|ls|pi|kw|kn|tx|dr|fz|aq)-/.test(id)),row.id).toBe(true);} // + five-street review 2026-12-19
+  for(const row of planted){expect([row.from,row.to]).toEqual([2005,2005]);expect(row.evidence.some(id=>id.startsWith('g05-')||id.startsWith('okt-')||/^(sp|pk|sh|ls|pi|kw|kn|tx|dr|fz|aq|mv)-/.test(id)),row.id).toBe(true);} // + five-street review 2026-12-19
   expect(earlier.filter(row=>!post.includes(row)&&!admin.includes(row)&&!hospital.includes(row)&&!planted.includes(row)).map(row=>row.id).sort()).toEqual(['bath-front-shrubs-2005-0','bath-front-shrubs-2005-1',
    'market-lawn-hedge-2005-0','market-lawn-hedge-2005-1']);
   for(const row of post)expect(row.kind).toBe('shrubs');
   for(const row of earlier){expect(row.confidence).toBe('inferred');if(!admin.includes(row)&&!hospital.includes(row))expect(row.to).toBe(2005);}
   for(const x of h){expect(['hedge','shrubs']).toContain(x.kind);expect(x.evidence.length).toBeGreaterThan(0);for(const id of x.evidence)expect(data.evidence.some(e=>e.id===id),id).toBe(true);}
  });
- it('keeps hedges off the carriageways and paths',()=>{
-  const routes=roadsAt(data,2025).map(r=>({r,b:[Math.min(...r.points.map(p=>p[0]))-r.width,Math.min(...r.points.map(p=>p[1]))-r.width,Math.max(...r.points.map(p=>p[0]))+r.width,Math.max(...r.points.map(p=>p[1]))+r.width]}));
-  for(const x of hedgesAt(data,2025))for(const p of x.points)for(const {r,b} of routes){
+ for(const year of [1985,2005,2025] as const)it('keeps hedges off the carriageways and paths in '+year,()=>{
+  const routes=roadsAt(data,year).map(r=>({r,b:[Math.min(...r.points.map(p=>p[0]))-r.width,Math.min(...r.points.map(p=>p[1]))-r.width,Math.max(...r.points.map(p=>p[0]))+r.width,Math.max(...r.points.map(p=>p[1]))+r.width]}));
+  for(const x of hedgesAt(data,year))if(year===2025||x.id.startsWith('quarter-'))for(const p of x.points)for(const {r,b} of routes){
    if(p[0]<b[0]-1||p[0]>b[2]+1||p[1]<b[1]-1||p[1]>b[3]+1)continue;
    expect(r.points.slice(1).every((b,i)=>segDist(p,r.points[i],b)>=r.width/2+.4),`${x.id} on ${r.id}`).toBe(true);
   }

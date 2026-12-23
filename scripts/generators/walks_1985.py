@@ -40,19 +40,25 @@ def join_paths(data, review):
         route['periods'].remove(_period(route, 1985))
     for key, edit in review['alignments'].items():
         period = _period(source[key], 1985)
+        if period is None:
+            continue  # a later review took the walk out of 1985
         period.pop('connector', None)
         period.update(points=edit['points'], confidence='inferred', note=edit['basis'],
                       evidence=list(dict.fromkeys(period['evidence'] + edit['refs'])))
     roads = network(data)
     for edit in review['joins']:
         key, end, target = edit['id'], edit['end'], edit['target']
+        houses = dict(buildings(data))
+        if key not in roads or target not in roads and target not in houses:
+            print('1985 connection skipped, its walk is gone:', key, target)
+            continue
         route = roads[key]
         first = end == 'start'
         p = route['points'][0 if first else -1]
         if target in roads:
             line = roads[target]['points']
         else:
-            ring = dict(buildings(data))[target]
+            ring = houses[target]
             line = ring + [ring[0]]
         gap, q, _ = nearest(p, line)
         if gap > edit['limit'] or gap < .05:

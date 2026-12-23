@@ -31,8 +31,8 @@ describe('owner-requested1985/2005 path continuity',()=>{
    ...middle.filter(r=>walking.has(r.kind)&&r.id.startsWith('st-')&&!ids.has(r.id)).map(r=>r.id),
    // Курочкина–Десна review (2026-12-22): northern extension routes dated one by one from photographs.
    ...middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)&&r.points.every(p=>p[1]>1780)).map(r=>r.id),
-   // Академическая площадь (2026-12-23): the round square and the walk by the road came after 1985.
-   ...middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)&&(r.id.startsWith('quarter-')||r.id==='osm-way-47291298')&&!r.points.every(p=>p[1]>1780)).map(r=>r.id)
+   // Академическая площадь (2026-12-23): the round square and the walk by the road came after 1985; so did the restaurant at Калужское, 12.
+   ...middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)&&(r.id.startsWith('quarter-')||['osm-way-47291298','osm-way-694526067','osm-way-694526068'].includes(r.id))&&!r.points.every(p=>p[1]>1780)).map(r=>r.id)
   ];
   expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual([...new Set(later)].sort());
   expect(audit.added1985).toHaveLength(177+9+16); // +16 dated walks and dirt paths of the Академическая площадь quarter (2026-12-23); +15 forest trails and yard lines between мкр В and the old map (2026-12-22, evening); includes the 13 forest stretches added to 1985; +39 photographed 1985 routes and junction stubs of the 2026-12-22 review
@@ -73,6 +73,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
   const middle=new Map(roadsAt(data,2005).map(r=>[r.id,r]));
   for(const r of roadsAt(data,1985).filter(r=>walking.has(r.kind)&&r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-path-continuity-2026-12-11'))){
    const p=r.periods!.find(p=>p.year===1985)!;
+   if(p.evidence.some(id=>/^mv-/.test(id)))continue; // redrawn era by era with the highway and микрорайон В (2026-12-23)
    const edit=paths.alignments[r.id as keyof typeof paths.alignments];
    const offset=edge.oldStart[r.id.slice('osm-way-'.length) as keyof typeof edge.oldStart]??0;
    expect(designed(r,1985),r.id).toEqual(edit?.points??designed(middle.get(r.id)!,2005).slice(offset));

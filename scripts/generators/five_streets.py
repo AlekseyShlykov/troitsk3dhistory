@@ -3,7 +3,7 @@
 One spec per street: data/overrides/<layer>/<street>.json, with the matching
 sources in data/processed/evidence/<layer>/<street>.json, for each layer in
 LAYERS (the five streets of 2026-12-19; Курочкина–Б. Октябрьская, Текстильщиков
-and the road to the Desna of 2026-12-22).
+and the road to the Desna of 2026-12-22; planting of the quarters of 2026-12-23).
 Photographs, panoramas and imagery were viewed as references only. Positions
 are estimates (±5–15 m); anything without supporting evidence is skipped.
 """
@@ -14,7 +14,7 @@ import math
 from chronology import stage_at
 
 YEARS = (1985, 2005, 2025)
-LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22', 'academic-2026-12-23')
+LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22', 'academic-2026-12-23', 'mkr-v-fabrika-2026-12-23')
 FACADE = {'brick': 'brick', 'panel': 'panel', 'render': 'paint', 'paint': 'paint', 'siding': 'paint', 'stucco': 'paint'}
 
 

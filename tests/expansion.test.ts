@@ -3,6 +3,7 @@ import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
 import {Scene} from '@babylonjs/core/scene';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import raw from '../public/data/world.json';
+import {roadsNear} from './helpers/near';
 import dem from '../public/data/elevation.json';
 import {installElevation} from '../src/world/elevation';
 import {terrainHeight,seeded} from '../src/world/math';
@@ -69,8 +70,9 @@ describe('district expansion and evidence boundaries',()=>{
   const roads=roadsAt(data,2025),clear=roadClearance(roads),random=seeded(731),b=data.meta.bounds;
   const points:Point[]=Array.from({length:800},()=>[b[0]+random()*(b[2]-b[0]),b[1]+random()*(b[3]-b[1])]);
   for(const r of roads)for(const p of [r.points[0],r.points.at(-1)!])points.push(p);
-  // The full-city brute-force oracle dominates time; this is a correctness
-  // comparison, not a five-second benchmark of the indexed implementation.
-  for(const p of points)expect(clear(p)).toBe(roadDistance(p,roads)>=2.4);
+  // The exact distance is the oracle. A road whose grown bounding box misses the
+  // point is at least 2.4 m away, so leaving it out cannot change the answer.
+  const near=roadsNear(roads,2.4);
+  expect(points.filter(p=>clear(p)!==roadDistance(p,near(p))>=2.4)).toEqual([]);
  },15000);
 });

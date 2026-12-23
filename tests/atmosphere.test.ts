@@ -72,9 +72,11 @@ describe('lamp reconstruction',()=>{
     const list=lampLayout(data,year,()=>true),clear=roadClearance(roadsAt(data,year),.42);
     expect(list.length).toBeGreaterThan(30);
     expect(list.every(p=>clear(p.position))).toBe(true);
-    expect(list.some(p=>p.style==='paired')).toBe(year===2025);
-    expect(list.some(p=>p.style==='lantern')).toBe(year!==2025);
-    expect(list.some(p=>p.style==='reverse')).toBe(year!==2025); // 1985 twin-armed avenue poles (PastVu 1984)
+    // Runs read from photographs name their own poles; the rest follows the general plan of the era.
+    const runs=(data.environment!.lightRuns??[]).map(r=>'light-'+r.route+'-'),general=list.filter(p=>!runs.some(k=>p.id.startsWith(k)));
+    expect(general.some(p=>p.style==='paired')).toBe(year===2025);
+    expect(general.some(p=>p.style==='lantern')).toBe(year!==2025);
+    expect(general.some(p=>p.style==='reverse')).toBe(year!==2025); // 1985 twin-armed avenue poles (PastVu 1984)
     expect(list).toEqual(lampLayout(data,year,()=>true));
     expect(lampLayout(data,year,()=>false)).toEqual([]);
   });

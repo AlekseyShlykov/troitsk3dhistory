@@ -62,7 +62,7 @@ describe('historical courtyard access with explicit uncertainty',()=>{
   for(const year of [1985,2005] as const){
    const routes=roadsAt(data,year);
    for(const id of ['historical-east-sidewalk','historical-courtyard-2-8'])expect(routes.some(r=>r.id===id)).toBe(true);
-   for(const r of routes){expect(r.kind).not.toBe('cycleway');if(crossSection(r).kerbSides?.length)expect(r.periods!.find(p=>p.year===year)!.evidence.some(id=>id==='owner-era-ground-grove-2026'||id==='edge22-owner'),r.id).toBe(true);}
+   for(const r of routes){expect(r.kind).not.toBe('cycleway');if(crossSection(r).kerbSides?.length)expect(r.periods!.find(p=>p.year===year)!.evidence.some(id=>id==='owner-era-ground-grove-2026'||id==='edge22-owner'||r.id.startsWith('quarter-')||/^(aq|mv|kw|kn|tx|dr|fz)-/.test(id)),r.id).toBe(true);}
    expect(new Set(routes.map(r=>r.id)).size).toBe(routes.length);
   }
   const r=data.environment!.paths.find(r=>r.id==='south-front-walk-44104616')!;

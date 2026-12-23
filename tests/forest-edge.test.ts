@@ -41,7 +41,7 @@ describe('Лес у Октябрьского и покрытия дворов',(
    else if(isPedestrian(r)&&r.kind!=='steps')expect(sides.length,r.id).toBeGreaterThan(0);
   }
   expect(spacesAt(data,y).filter(s=>walkKerbs(s).length).length).toBeGreaterThan(30);
-  expect(sportsAt(data,y).some(s=>s.kind==='volleyball')).toBe(y===2025);
+  expect(sportsAt(data,y).some(s=>s.kind==='volleyball'&&!s.id.startsWith('quarter-'))).toBe(y===2025);
  });
  it('показывает технический корпус без квартир и сад только после открытия',()=>{
   const b=data.buildings.find(b=>b.osmId===44104633)!;

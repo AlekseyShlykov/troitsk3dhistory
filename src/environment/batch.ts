@@ -37,7 +37,7 @@ export class Batches {
     // Distant forest regions can be culled separately as the playable district
     // grows. Instance transforms, deterministic positions and density persist.
     // Partition dense batches once in finish(), including facade details.
-    const receive=!/^(loggia-|tower-(loggia|ground-window|arched-window|shopfront|service-door)|balcony-|panel-|building-|blank-gable|entry-|utility-|observed-transformer-|civic-(glazing|window|arched-|colour-cladding|roof-fascia)|bookshop-exterior-stair)/.test(key);
+    const receive=!/^(fence-|loggia-|tower-(loggia|ground-window|arched-window|shopfront|service-door)|balcony-|panel-|building-|blank-gable|entry-|utility-|observed-transformer-|civic-(glazing|window|arched-|colour-cladding|roof-fascia)|bookshop-exterior-stair)/.test(key);
     // Equal opaque trim with the same primitive and shadow rules can share a
     // batch across houses. Keep different materials even for identical labels.
     const trim=/^(entry-|tower-|loggia-|balcony-|building-|bench-|swing-|utility-)/.test(key);
