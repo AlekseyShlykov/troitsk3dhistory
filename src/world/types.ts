@@ -133,9 +133,9 @@ export interface TowerDetail {
   siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
-export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'rubber';rubberColor?:'blue'|'dark';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'rubber';rubberColor?:'blue'|'dark'|'red';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number;parallel?:boolean}[]}
-export interface Landmark {flowers?:boolean;treeHeight?:number;id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner';
+export interface Landmark {flowers?:boolean;treeHeight?:number;id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner'|'pond';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
   rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number;cap?:'flat'|'cone'}[];sand?:{s:number;d:number;r:number};benches?:{s:number;d:number;yaw:number;back:boolean}[];flowerbed?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}

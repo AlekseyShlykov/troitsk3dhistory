@@ -117,6 +117,19 @@ export function groundMaterial(scene:Scene,kind:'asphalt'|'ruts'|'path'|'paving'
   }
   t.update(false);return m;
 }
+/** Trodden earth of yards, sites and playgrounds. Unlike the trail texture it has no
+ * tread across the tile, so a wide polygon shows no furrows. Blobs wrap at the edges. */
+export function bareGround(scene:Scene) {
+  const m=material(scene,'bare-ground','#ffffff'),S=512,t=new DynamicTexture('bare-ground-albedo',S,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(1223);
+  c.fillStyle='#a8946f';c.fillRect(0,0,S,S);
+  const blob=(x:number,y:number,w:number,h:number)=>{for(const dx of [-S,0,S])for(const dy of [-S,0,S])if(x+dx+w>0&&x+dx-w<S&&y+dy+h>0&&y+dy-h<S){c.beginPath();c.ellipse(x+dx,y+dy,w,h,0,0,Math.PI*2);c.fill();}};
+  for(let i=0;i<260;i++){
+    const k=r();c.fillStyle=k<.4?'rgba(126,106,74,.10)':k<.72?'rgba(196,178,142,.11)':'rgba(112,116,66,.10)';
+    blob(r()*S,r()*S,14+r()*46,10+r()*34);
+  }
+  for(let i=0;i<9000;i++){c.fillStyle=r()<.5?'rgba(70,58,38,.20)':'rgba(236,220,186,.20)';c.fillRect(r()*S,r()*S,.6+r()*1.8,.6+r()*1.8);}
+  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.uScale=t.vScale=.4;t.update(false);m.diffuseTexture=t;return m;
+}
 /** Four-metre tile: one-metre concrete slabs before the 2007 renewal. */
 export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'bordered'){
   const m=noiseMaterial(scene,'plaza-'+style,style==='red-paving'?'#a58c76':style==='grey-pavers'?'#a4a39d':'#b0ada1',1,1985),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(2005);

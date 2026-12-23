@@ -5046,19 +5046,20 @@
   {
     "id": "osm-way-48491197",
     "address": "Академическая площадь, 4",
-    "stage": "complete",
+    "stage": "construction",
     "completed": {
-      "value": 2005,
+      "value": 2006,
       "confidence": "inferred",
       "evidence": [
-        "osm"
-      ]
+        "aq-pb-troitsk"
+      ],
+      "note": "PhotoBuildings указывает 2006 год, OSM — 2005. Для 2005 года показана стройка, год начала работ оценён."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ]
     }
   },
@@ -7899,6 +7900,415 @@
         "district22-722822",
         "district22-1619145",
         "district22-1594150"
+      ]
+    }
+  },
+  {
+    "id": "quarter-library-38",
+    "address": "микрорайон В, В38 · библиотека и магазины",
+    "stage": "complete",
+    "completed": {
+      "value": 1990,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "quarter-kns-old",
+    "address": "КНС у оврага",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Кирпичная насосная станция у пешеходного моста через овраг. Контур и высота оценочные.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1305275",
+        "aq-pv-1305276",
+        "aq-pv-665514",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-42b",
+    "address": "микрорайон В, 42Б",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Трёхэтажный корпус из жёлтого кирпича у восточного крыла торгового центра. В 1985 году его ещё не было; год постройки не установлен.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-862-2013",
+        "aq-ya25-869-1995",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-0",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-1",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-2",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-3",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-4",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-5",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-6",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-7",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-garages-8",
+    "address": "Металлические гаражи у грунтовой дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Металлические гаражи вдоль грунтовой дороги, на месте которой позже прошла улица Летохова. Положение взято с архивного аэроснимка около 2012–2013 годов, для 2005 года это предположение.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pavilion-0",
+    "address": "Академическая площадь · торговый павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Торговый ряд 2000 года. Форма крыш и порядок домиков видны на снимке, размеры оценочные. Для 2005 года сохранность ряда предполагается.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pavilion-1",
+    "address": "Академическая площадь · торговый павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Торговый ряд 2000 года. Форма крыш и порядок домиков видны на снимке, размеры оценочные. Для 2005 года сохранность ряда предполагается.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pavilion-2",
+    "address": "Академическая площадь · торговый павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Торговый ряд 2000 года. Форма крыш и порядок домиков видны на снимке, размеры оценочные. Для 2005 года сохранность ряда предполагается.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pavilion-3",
+    "address": "Академическая площадь · торговый павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Торговый ряд 2000 года. Форма крыш и порядок домиков видны на снимке, размеры оценочные. Для 2005 года сохранность ряда предполагается.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pavilion-4",
+    "address": "Академическая площадь · торговый павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Торговый ряд 2000 года. Форма крыш и порядок домиков видны на снимке, размеры оценочные. Для 2005 года сохранность ряда предполагается.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pavilion-5",
+    "address": "Академическая площадь · торговый павильон",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Торговый ряд 2000 года. Форма крыш и порядок домиков видны на снимке, размеры оценочные. Для 2005 года сохранность ряда предполагается.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-stage-2005",
+    "address": "Площадь салютов · сцена",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Сцена под белым навесом и две круглые кирпичные будки. Положение получено пересчётом перспективы снимка 1095740.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-cabin-2005-0",
+    "address": "Площадь салютов · круглая будка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Сцена под белым навесом и две круглые кирпичные будки. Положение получено пересчётом перспективы снимка 1095740.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ]
+    }
+  },
+  {
+    "id": "quarter-cabin-2005-1",
+    "address": "Площадь салютов · круглая будка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Сцена под белым навесом и две круглые кирпичные будки. Положение получено пересчётом перспективы снимка 1095740.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
       ]
     }
   }

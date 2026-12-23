@@ -75,12 +75,50 @@ export function fleetLayout(data:WorldData,buildings:Building[],year:Year,collid
  for(const c of candidates.sort((a,b)=>a.rank-b.rank)){if(vehicles.length>=period.limit)break;accept(c.id,c.position,c.yaw,{road:c.road});}
  return vehicles;
 }
+/** Car seen from beyond the next courtyard: the body stays exact, and each wheel (a separate
+ * part of 332 triangles, half of the whole model) becomes an eight-sided disc in its place. */
+export function distantVehicle(m:VehicleModel){
+ const parent:number[]=[],place=new Map<string,number>(),find=(i:number)=>{while(parent[i]!==i)i=parent[i]=parent[parent[i]];return i;};
+ const joint=Array.from({length:m.positions.length/3},(_,i)=>{
+  const key=m.positions.slice(i*3,i*3+3).map(v=>v.toFixed(3)).join();
+  if(!place.has(key)){place.set(key,parent.length);parent.push(parent.length);}
+  return place.get(key)!;
+ });
+ for(let i=0;i<m.indices.length;i+=3)for(const k of [1,2])parent[find(joint[m.indices[i+k]])]=find(joint[m.indices[i]]);
+ const parts=new Map<number,number[]>();
+ for(let i=0;i<m.indices.length;i++){const key=find(joint[m.indices[i]]);if(!parts.has(key))parts.set(key,[]);parts.get(key)!.push(m.indices[i]);}
+ const positions:number[]=[],uvs:number[]=[],indices:number[]=[];
+ const vertex=(p:number[],uv:number[])=>{positions.push(...p);uvs.push(...uv);return positions.length/3-1;};
+ for(const part of parts.values()){
+  const axes=[0,1,2].map(k=>{const v=part.map(i=>m.positions[i*3+k]);return v.reduce((b,x)=>[Math.min(b[0],x),Math.max(b[1],x)],[Infinity,-Infinity]);});
+  const size=axes.map(([a,b])=>b-a);
+  if(part.length<600||Math.max(...size)>1.2){
+   const copy=new Map<number,number>();
+   for(const i of part){if(!copy.has(i))copy.set(i,vertex(m.positions.slice(i*3,i*3+3),m.uvs.slice(i*2,i*2+2)));indices.push(copy.get(i)!);}
+   continue;
+  }
+  // Most used palette points of the wheel: the tyre, then the hub on its faces.
+  const used=new Map<string,number>();for(const i of part){const key=m.uvs[i*2]+' '+m.uvs[i*2+1];used.set(key,(used.get(key)??0)+1);}
+  const colours=[...used].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([key])=>key.split(' ').map(Number)),tyre=colours[0],hub=colours[1]??tyre;
+  const axle=size.indexOf(Math.min(...size)),[u,v]=[0,1,2].filter(k=>k!==axle);
+  const rim=(side:number,k:number)=>{const p=[0,0,0],a=k/8*Math.PI*2;p[axle]=axes[axle][side];p[u]=(axes[u][0]+axes[u][1])/2+Math.cos(a)*size[u]/2;p[v]=(axes[v][0]+axes[v][1])/2+Math.sin(a)*size[v]/2;return p;};
+  for(let k=0;k<8;k++){const q=[rim(0,k),rim(0,k+1),rim(1,k+1),rim(1,k)].map(p=>vertex(p,tyre));indices.push(q[0],q[1],q[2],q[0],q[2],q[3]);}
+  for(const side of [0,1]){const q=Array.from({length:8},(_,k)=>vertex(rim(side,k),hub));for(let k=1;k<7;k++)indices.push(q[0],q[k],q[k+1]);}
+ }
+ const normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
+ return {positions,uvs,indices,normals};
+}
+/** Whole wheels up to this distance from the edge of a group of cars. */
+const WHOLE_CAR=35,CAR_CELL=70;
+/** A car farther than this is under 16 pixels long and already in the haze. */
+const LAST_CAR=260;
 export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:VehicleAssets|undefined,meshes:Mesh[],collision:CollisionWorld,height:(x:number,z:number)=>number){
- const groups=new Map<string,{mesh:Mesh;matrices:number[]}>();
+ const groups=new Map<string,{mesh:Mesh;matrices:number[];model:VehicleModel}>(),light=new Map<string,ReturnType<typeof distantVehicle>>();
  for(const p of placements){const source=assets?.models.find(m=>m.id===p.model);if(!source)continue;
   const key=p.model+'/'+p.texture;
-  // A single bounds box for the fleet used to submit every car in the city.
-  const tile=key+'-cell-'+Math.floor(p.position[0]/210)+':'+Math.floor(p.position[1]/210);
+  // A single bounds box for the fleet used to submit every car in the city; small
+  // cells also let a parking lot in the next courtyard switch to the light model.
+  const tile=key+'-cell-'+Math.floor(p.position[0]/CAR_CELL)+':'+Math.floor(p.position[1]/CAR_CELL);
   let group=groups.get(tile);
   if(!group){
    const existing=scene.getMaterialByName('vehicle-'+key) as StandardMaterial|null;
@@ -88,11 +126,20 @@ export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:
    if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/vehicles/${p.texture}`,scene);mat.specularColor.set(.12,.12,.12);mat.backFaceCulling=false;
    if(p.model==='vaz-classic'){mat.diffuseTexture.updateSamplingMode(Texture.NEAREST_SAMPLINGMODE);mat.diffuseTexture.anisotropicFilteringLevel=2;}
    }
-   const mesh=new Mesh('vehicle-'+tile,scene),vd=new VertexData();Object.assign(vd,source);vd.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[]};groups.set(tile,group);meshes.push(mesh);}
+   const mesh=new Mesh('vehicle-'+tile,scene),vd=new VertexData();Object.assign(vd,source);vd.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[],model:source};groups.set(tile,group);meshes.push(mesh);}
   const y=height(...p.position),front:Point=[p.position[0]+Math.sin(p.yaw)*p.dimensions[2]*.3,p.position[1]+Math.cos(p.yaw)*p.dimensions[2]*.3],back:Point=[2*p.position[0]-front[0],2*p.position[1]-front[1]],pitch=-Math.atan2(height(...front)-height(...back),p.dimensions[2]*.6);
   const matrix=Matrix.Compose(Vector3.One(),Quaternion.RotationYawPitchRoll(p.yaw,pitch,0),new Vector3(p.position[0],y,p.position[1]));group.matrices.push(...matrix.asArray());
   collision.colliders.push({id:p.id,polygon:p.polygon,bottom:y,top:y+p.dimensions[1]});
  }
- for(const {mesh,matrices} of groups.values()){mesh.thinInstanceSetBuffer('matrix',new Float32Array(matrices),16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();}
+ for(const {mesh,matrices,model} of groups.values()){
+  const buffer=new Float32Array(matrices);mesh.thinInstanceSetBuffer('matrix',buffer,16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();
+  mesh.addLODLevel(LAST_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
+  if(model.indices.length<1500)continue;// the classic saloon is already a 92-triangle model
+  if(!light.has(model.id))light.set(model.id,distantVehicle(model));
+  const far=new Mesh(mesh.name+'-distant',scene),vd=new VertexData();Object.assign(vd,light.get(model.id));vd.applyToMesh(far);
+  far.material=mesh.material;far.isPickable=false;far.receiveShadows=false;
+  far.thinInstanceSetBuffer('matrix',buffer,16,true);far.thinInstanceRefreshBoundingInfo(true);far.freezeWorldMatrix();meshes.push(far);
+  mesh.addLODLevel(WHOLE_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);
+ }
  return {vehicles:placements.length,models:new Set([...groups.values()].map(g=>g.mesh.material)).size,source:assets?'CC0 imported templates':'procedural fallback'};
 }

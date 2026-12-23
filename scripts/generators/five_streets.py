@@ -14,7 +14,7 @@ import math
 from chronology import stage_at
 
 YEARS = (1985, 2005, 2025)
-LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22')
+LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22', 'academic-2026-12-23')
 FACADE = {'brick': 'brick', 'panel': 'panel', 'render': 'paint', 'paint': 'paint', 'siding': 'paint', 'stucco': 'paint'}
 
 

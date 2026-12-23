@@ -5,7 +5,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { CollisionWorld } from '../player/collision';
-import { entranceBrick, facadeMaterial, groundMaterial, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial,panelBalconyGlazing } from '../environment/materials';
+import { entranceBrick, facadeMaterial, groundMaterial,bareGround, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial,panelBalconyGlazing } from '../environment/materials';
 import { Batches } from '../environment/batch';
 import {bookshopSquare} from '../environment/bookshop-square';
 import {bookshopMaterials} from '../environment/bookshop-materials';
@@ -99,7 +99,7 @@ export class World {
       grass:grassMaterial(this.scene),
       pitch:noiseMaterial(this.scene,'stadium-turf','#448750',1),track:noiseMaterial(this.scene,'stadium-track','#ac6750',1),
       asphalt:groundMaterial(this.scene,'asphalt'),
-      path:groundMaterial(this.scene,'path'),ruts:groundMaterial(this.scene,'ruts'),
+      path:groundMaterial(this.scene,'path'),ruts:groundMaterial(this.scene,'ruts'),bare:bareGround(this.scene),
       sidewalk:groundMaterial(this.scene,'sidewalk'),
       paving:groundMaterial(this.scene,'paving'),cycleway:groundMaterial(this.scene,'cycleway'),
       curb:groundMaterial(this.scene,'curb'),trim:material(this.scene,'concrete-trim','#ceccbe'),
@@ -124,7 +124,7 @@ export class World {
       granite:noiseMaterial(this.scene,'memorial-granite','#9c8c86',1,511),bronze:material(this.scene,'memorial-bronze','#4b4537'),
       playRedRubber:noiseMaterial(this.scene,'playground-red-rubber','#ad5444',2,77),
       playBlueRubber:noiseMaterial(this.scene,'playground-blue-rubber','#4988a9',2,77),playRubber:noiseMaterial(this.scene,'playground-rubber','#3d4643',2,77),
-      water:material(this.scene,'fountain-water','#7aadb2'),
+      water:material(this.scene,'fountain-water','#7aadb2'),pond:material(this.scene,'pond-water','#33463f'),
       car0:material(this.scene,'car-cream','#bfb8a2'),car1:material(this.scene,'car-blue','#708283'),car2:material(this.scene,'car-charcoal','#777c76'),
       carGlass:material(this.scene,'car-windows','#516267'),rubber:material(this.scene,'rubber','#3b403a'),church:material(this.scene,'church-plaster','#dedcc8'),markings:noiseMaterial(this.scene,'road-marking','#e5e3d9',1,713),lampFrame:material(this.scene,'lamp-frame',year===2025?'#919a9b':'#686b67')
     };

@@ -1,7 +1,7 @@
 {
   "year": 1985,
   "summary": {
-    "route": 739,
+    "route": 772,
     "boundary": 32,
     "site": 100,
     "loop": 3,
@@ -10,8 +10,7 @@
     "lawn": 1,
     "clearing": 1,
     "stair": 1,
-    "plots": 1,
-    "yard": 1
+    "plots": 1
   },
   "walkingOnlyComponents": [],
   "endpoints": {
@@ -1231,13 +1230,33 @@
       "route:osm-way-49055869",
       "route:osm-way-49055868"
     ],
+    "osm-way-28069265": [
+      "route:osm-way-47651699",
+      "route:osm-way-40422159"
+    ],
     "osm-way-46876801": [
       "boundary",
       "route:osm-way-288347379"
     ],
+    "osm-way-47651699": [
+      "route:osm-way-287982685",
+      "route:osm-way-28069265"
+    ],
+    "osm-way-47651709": [
+      "route:osm-way-27945813",
+      "route:osm-way-27945813"
+    ],
+    "osm-way-47651710": [
+      "route:osm-way-47651709",
+      "route:osm-way-27945813"
+    ],
     "osm-way-47651713": [
       "route:kz-wedge-north-join-4",
       "route:osm-way-90924484"
+    ],
+    "osm-way-47943448": [
+      "route:osm-way-45774239",
+      "route:osm-way-27945813"
     ],
     "osm-way-49418408": [
       "route:osm-way-288347379",
@@ -1248,16 +1267,24 @@
       "route:kz-wedge-north-join-1"
     ],
     "osm-way-116043297": [
-      "route:osm-way-49055870",
+      "route:quarter-let-bridge-1985",
       "route:osm-way-49055864"
     ],
     "osm-way-136309225": [
       "route:osm-way-47704413",
       "boundary"
     ],
+    "osm-way-153016726": [
+      "route:osm-way-47943448",
+      "route:osm-way-27945813"
+    ],
     "osm-way-287982685": [
-      "route:kz-wedge-north-join-10",
+      "route:osm-way-47651699",
       "route:osm-way-791047569"
+    ],
+    "osm-way-288090157": [
+      "route:osm-way-27945813",
+      "route:osm-way-47651699"
     ],
     "osm-way-288090158": [
       "route:kz-wedge-north-join-6",
@@ -1274,6 +1301,10 @@
     "osm-way-791047569": [
       "route:kz-wedge-north-join-8",
       "route:osm-way-46876799"
+    ],
+    "osm-way-946477326": [
+      "route:osm-way-47651710",
+      "route:osm-way-47651698"
     ],
     "osm-way-971027757": [
       "boundary",
@@ -1353,7 +1384,7 @@
     ],
     "osm-way-49055870": [
       "route:osm-way-49055862",
-      "route:osm-way-116043297"
+      "route:quarter-let-bridge-1985"
     ],
     "osm-way-121549088": [
       "route:osm-way-49055864",
@@ -1652,16 +1683,12 @@
       "route:osm-way-46876799"
     ],
     "kz-wedge-south-path-18": [
-      "route:osm-way-28042400",
+      "route:quarter-kur-pond-east",
       "route:osm-way-40422159"
     ],
     "kz-wedge-south-path-19": [
       "route:osm-way-40422159",
       "route:osm-way-39623057"
-    ],
-    "kz-wedge-south-path-20": [
-      "route:osm-way-40422159",
-      "yard:kw-usgs-1984"
     ],
     "kz-wedge-south-path-21": [
       "route:osm-way-47704414",
@@ -1700,8 +1727,44 @@
       "route:osm-way-47463151"
     ],
     "kz-wedge-north-join-10": [
-      "route:osm-way-287982685",
+      "route:osm-way-47651699",
       "route:osm-way-47463151"
+    ],
+    "quarter-kur-pond-east": [
+      "route:osm-way-1353174965",
+      "route:kz-wedge-south-path-18"
+    ],
+    "quarter-let-bridge-1985": [
+      "route:osm-way-40422159",
+      "route:osm-way-116043297"
+    ],
+    "quarter-shops-kids-west": [
+      "route:osm-way-27945813",
+      "route:quarter-shops-kids-south"
+    ],
+    "quarter-shops-kids-south": [
+      "route:quarter-shops-kids-west",
+      "route:quarter-shops-kids-west"
+    ],
+    "quarter-shops-gsk-lane": [
+      "route:osm-way-229331272",
+      "route:osm-way-47704414"
+    ],
+    "quarter-square-field-track": [
+      "route:osm-way-27950594",
+      "route:osm-way-28042527"
+    ],
+    "quarter-square-field-west": [
+      "route:quarter-square-field-track",
+      "route:osm-way-27945813"
+    ],
+    "quarter-towers-west-16-1985": [
+      "route:osm-way-28042518",
+      "route:osm-way-28042518"
+    ],
+    "quarter-towers-yard-1985": [
+      "route:osm-way-28042518",
+      "route:osm-way-47651697"
     ],
     "street-review-10-east-walk": [
       "route:osm-way-1139282802",

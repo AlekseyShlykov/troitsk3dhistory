@@ -8952,9 +8952,9 @@
       "stage": "absent",
       "reason": "not-completed-by-year",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ],
-      "completed": 2008
+      "completed": 2009
     },
     {
       "id": "osm-way-153024267",
@@ -8963,9 +8963,9 @@
       "stage": "absent",
       "reason": "not-completed-by-year",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ],
-      "completed": 2008
+      "completed": 2009
     },
     {
       "id": "osm-way-153024267",
@@ -8974,9 +8974,9 @@
       "stage": "complete",
       "reason": "attributed-completion",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ],
-      "completed": 2008
+      "completed": 2009
     },
     {
       "id": "osm-way-214657846",
@@ -10813,20 +10813,20 @@
       "stage": "absent",
       "reason": "not-completed-by-year",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ],
-      "completed": 2005
+      "completed": 2006
     },
     {
       "id": "osm-way-48491197",
       "address": "Академическая площадь, 4",
       "year": 2005,
-      "stage": "complete",
+      "stage": "construction",
       "reason": "attributed-completion",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ],
-      "completed": 2005
+      "completed": 2006
     },
     {
       "id": "osm-way-48491197",
@@ -10835,9 +10835,9 @@
       "stage": "complete",
       "reason": "attributed-completion",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ],
-      "completed": 2005
+      "completed": 2006
     },
     {
       "id": "osm-way-49416760",
@@ -13166,7 +13166,8 @@
       "stage": "absent",
       "reason": "not-completed-by-year",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk",
+        "aq-ya10-803-1919"
       ],
       "completed": 2007
     },
@@ -13177,7 +13178,8 @@
       "stage": "absent",
       "reason": "not-completed-by-year",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk",
+        "aq-ya10-803-1919"
       ],
       "completed": 2007
     },
@@ -13188,7 +13190,8 @@
       "stage": "complete",
       "reason": "attributed-completion",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk",
+        "aq-ya10-803-1919"
       ],
       "completed": 2007
     },
@@ -16100,7 +16103,7 @@
       "evidence": [
         "osm-versions-2025"
       ],
-      "completed": null
+      "completed": 2024
     },
     {
       "id": "osm-way-1151933975",
@@ -16111,18 +16114,18 @@
       "evidence": [
         "osm-versions-2025"
       ],
-      "completed": null
+      "completed": 2024
     },
     {
       "id": "osm-way-1151933975",
       "address": "улица Профессора Летохова, 1",
       "year": 2025,
       "stage": "complete",
-      "reason": "contemporary-baseline",
+      "reason": "attributed-completion",
       "evidence": [
-        "osm-versions-2025"
+        "aq-mos-gymnasium"
       ],
-      "completed": null
+      "completed": 2024
     },
     {
       "id": "osm-way-1231917448",
@@ -20583,6 +20586,1069 @@
         "district22-722822",
         "district22-1619145",
         "district22-1594150"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-library-38",
+      "address": "микрорайон В, В38 · библиотека и магазины",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "not-completed-by-year",
+      "evidence": [
+        "osm"
+      ],
+      "completed": 1990
+    },
+    {
+      "id": "quarter-library-38",
+      "address": "микрорайон В, В38 · библиотека и магазины",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "attributed-completion",
+      "evidence": [
+        "osm"
+      ],
+      "completed": 1990
+    },
+    {
+      "id": "quarter-library-38",
+      "address": "микрорайон В, В38 · библиотека и магазины",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "attributed-completion",
+      "evidence": [
+        "osm"
+      ],
+      "completed": 1990
+    },
+    {
+      "id": "quarter-pharmacy",
+      "address": "микрорайон В · аптека и парикмахерская",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-759-1988",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pharmacy",
+      "address": "микрорайон В · аптека и парикмахерская",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-759-1988",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pharmacy",
+      "address": "микрорайон В · аптека и парикмахерская",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-kns-old",
+      "address": "КНС у оврага",
+      "year": 1985,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1305275",
+        "aq-pv-1305276",
+        "aq-pv-665514",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-kns-old",
+      "address": "КНС у оврага",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1305275",
+        "aq-pv-1305276",
+        "aq-pv-665514",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-kns-old",
+      "address": "КНС у оврага",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1305275",
+        "aq-pv-1305276",
+        "aq-pv-665514",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-kns-new",
+      "address": "Новая КНС у улицы Летохова",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-502-1943",
+        "aq-ya25-391-1928",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-kns-new",
+      "address": "Новая КНС у улицы Летохова",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-502-1943",
+        "aq-ya25-391-1928",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-kns-new",
+      "address": "Новая КНС у улицы Летохова",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-42-annex",
+      "address": "микрорайон В, В42 · западная пристройка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-776-1954",
+        "aq-ya25-735-1917",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-42-annex",
+      "address": "микрорайон В, В42 · западная пристройка",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-776-1954",
+        "aq-ya25-735-1917",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-42-annex",
+      "address": "микрорайон В, В42 · западная пристройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-42b",
+      "address": "микрорайон В, 42Б",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-862-2013",
+        "aq-ya25-869-1995",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-42b",
+      "address": "микрорайон В, 42Б",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-ya25-862-2013",
+        "aq-ya25-869-1995",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-42b",
+      "address": "микрорайон В, 42Б",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-guard",
+      "address": "Сторожка автостоянки",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-502-1943",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-guard",
+      "address": "Сторожка автостоянки",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-502-1943",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-guard",
+      "address": "Сторожка автостоянки",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-shed-1",
+      "address": "Академическая площадь, 1 · хозяйственная постройка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-775-1824",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-shed-1",
+      "address": "Академическая площадь, 1 · хозяйственная постройка",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya25-775-1824",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-shed-1",
+      "address": "Академическая площадь, 1 · хозяйственная постройка",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-0",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-0",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-0",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-1",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-1",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-1",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-2",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-2",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-2",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-3",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-3",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-3",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-4",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-4",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-4",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-5",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-5",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-5",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-6",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-6",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-6",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-7",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-7",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-7",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-8",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-8",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-garages-8",
+      "address": "Металлические гаражи у грунтовой дороги",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-wayback-2014",
+        "aq-owner-request"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-0",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-0",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-0",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-1",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-1",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-1",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-2",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-2",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-2",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-3",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-3",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-3",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-4",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-4",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-4",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-5",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-5",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pavilion-5",
+      "address": "Академическая площадь · торговый павильон",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pergola",
+      "address": "Академическая площадь · навес",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya26-813-1769",
+        "aq-ya26-818-1813",
+        "aq-ya26-830-1780",
+        "aq-ya26-830-1808",
+        "aq-ya25-823-1892",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pergola",
+      "address": "Академическая площадь · навес",
+      "year": 2005,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-ya26-813-1769",
+        "aq-ya26-818-1813",
+        "aq-ya26-830-1780",
+        "aq-ya26-830-1808",
+        "aq-ya25-823-1892",
+        "aq-esri-now"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-pergola",
+      "address": "Академическая площадь · навес",
+      "year": 2025,
+      "stage": "complete",
+      "reason": "contemporary-baseline",
+      "evidence": [
+        "osm-versions-2025"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-stage-2005",
+      "address": "Площадь салютов · сцена",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-stage-2005",
+      "address": "Площадь салютов · сцена",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-stage-2005",
+      "address": "Площадь салютов · сцена",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-cabin-2005-0",
+      "address": "Площадь салютов · круглая будка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-cabin-2005-0",
+      "address": "Площадь салютов · круглая будка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-cabin-2005-0",
+      "address": "Площадь салютов · круглая будка",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-cabin-2005-1",
+      "address": "Площадь салютов · круглая будка",
+      "year": 1985,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-cabin-2005-1",
+      "address": "Площадь салютов · круглая будка",
+      "year": 2005,
+      "stage": "complete",
+      "reason": "dated-observation",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
+      ],
+      "completed": null
+    },
+    {
+      "id": "quarter-cabin-2005-1",
+      "address": "Площадь салютов · круглая будка",
+      "year": 2025,
+      "stage": "absent",
+      "reason": "outside-observed-periods",
+      "evidence": [
+        "aq-pv-1095740",
+        "aq-pv-754106",
+        "aq-pv-1619145",
+        "aq-pv-2250663",
+        "aq-wayback-2014"
       ],
       "completed": null
     }

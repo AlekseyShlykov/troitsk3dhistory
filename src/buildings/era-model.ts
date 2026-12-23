@@ -1,5 +1,6 @@
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Scene } from '@babylonjs/core/scene';
 import earcut from 'earcut';
@@ -20,16 +21,36 @@ export type EraPart=(SitePart|
   /** Two-pitch roof with its ridge along s (gable ends at s[0] and s[1]). */
   {kind:'gable';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
   {kind:'hip';edge:number;s:Range;d:Range;y:number;rise:number;overhang:number;mat:string;solid?:boolean}|
-  {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[];duringConstruction?:boolean};
+  {kind:'arch-wall';edge:number;at:number;thickness:number;d:Range;y:Range;arch:{d:Range;spring:number};mat:string})&{eras?:number[];duringConstruction?:boolean;
+    /** Copies on a regular grid: storeys (dy) and bays (ds), so a tall facade stays a short record. */
+    repeat?:{count:number;dy?:number;ds?:number}[]};
 export interface EraModel extends Omit<SiteModel,'parts'> {parts:EraPart[]}
 
 export const eraModelOf=(b:Building)=>b.eraModel?.value as EraModel|undefined;
 const BASE_KINDS=new Set(['box','stairs','ramp','rail','beam','hole-wall','band','pane','column']);
 
+const REPEATABLE=new Set(['box','pane','column','stack','disc','rail']);
+const moved=(v:number|Range,by:number):number|Range=>typeof v==='number'?v+by:[v[0]+by,v[1]+by];
+/** Expand grid copies before any geometry, colliders or walkable tops are made. */
+export function expandParts(parts:EraPart[]):EraPart[]{
+  return parts.flatMap(part=>{
+    if(!part.repeat)return [part];
+    if(!REPEATABLE.has(part.kind))throw new Error('Cannot repeat '+part.kind);
+    const {repeat,...one}=part;let copies=[one as EraPart];
+    for(const {count,dy=0,ds=0} of repeat)copies=copies.flatMap(p=>Array.from({length:count},(_,k)=>{
+      if(p.kind==='rail')return {...p,points:p.points.map(([s,d,y])=>[s+k*ds,d,typeof y==='number'?y+k*dy:y])} as EraPart;
+      const q={...p} as EraPart&{s:number|Range;y?:number|Range;top?:number;d:number|Range};
+      q.s=moved(q.s,k*ds);if(q.y!==undefined)q.y=moved(q.y,k*dy);
+      return q as EraPart;
+    }));
+    return copies;
+  });
+}
+
 /** Geometry for one displayed year; parts without `eras` appear in every year. */
 export function eraGeometry(b:Building,year:Year,construction=false):SiteGeometry|undefined{
   const model=eraModelOf(b);if(!model)return;
-  const parts=model.parts.filter(p=>(!construction||p.duringConstruction)&&(!p.eras||p.eras.includes(year)));
+  const parts=expandParts(model.parts.filter(p=>(!construction||p.duringConstruction)&&(!p.eras||p.eras.includes(year))));
   if(!parts.length&&construction)return;
   const base=parts.filter(p=>BASE_KINDS.has(p.kind)) as SitePart[];
   const g=siteGeometry({...b,siteModel:{value:{...model,parts:base},confidence:'inferred',evidence:[]}})!;
@@ -124,18 +145,47 @@ export function eraPalette(model:EraModel,year:Year){
   const key=keys.find(k=>k>=year)??keys.at(-1)!;return model.palettes[String(key)];
 }
 
+interface Buffer {p:number[];n:number[];uv:number[];i:number[]}
+/** Every quad is a bar or an edge no wider than this. */
+const THIN=.14;
+export const thinParts=(g:Buffer)=>{
+  if(g.p.length%12)return false;
+  const side=(a:number,b:number)=>Math.hypot(g.p[a]-g.p[b],g.p[a+1]-g.p[b+1],g.p[a+2]-g.p[b+2]);
+  for(let k=0;k<g.p.length;k+=12)if(Math.min(side(k,k+3),side(k+3,k+6))>THIN)return false;
+  return true;
+};
+/** One mesh per surface pattern: plain paint, metal and concrete of one house differ only in
+ * tint, so they share a white canvas and carry the tint in the vertices. Each separate mesh
+ * costs a draw call, and those, not triangles, limit the frame rate. */
+export function eraBatches(geometry:SiteGeometry,palette:Record<string,SiteFinish>,label:string){
+  const out=new Map<string,{finish:SiteFinish;name:string;thin:boolean;g:Buffer&{c?:number[]}}>();
+  for(const [key,g] of geometry.buffers){
+    const finish=palette[key] as SiteFinish|undefined;if(!finish)throw new Error(`Era palette lacks ${key} for ${label}`);
+    const thin=thinParts(g),plain=['paint','metal','concrete'].includes(finish.finish)&&Object.keys(finish).every(k=>k==='finish'||k==='color');
+    if(!plain){out.set(key,{finish,name:key,thin,g});continue;}
+    const name=finish.finish+(thin?'-thin':''),group='plain '+name;
+    if(!out.has(group))out.set(group,{finish:{finish:finish.finish,color:'#ffffff'},name,thin,g:{p:[],n:[],uv:[],i:[],c:[]}});
+    const to=out.get(group)!.g,start=to.p.length/3,tint=Color3.FromHexString(finish.color);
+    // Loops, not push(...): a facade easily exceeds the argument limit.
+    for(const v of g.p)to.p.push(v);for(const v of g.n)to.n.push(v);for(const v of g.uv)to.uv.push(v);for(const v of g.i)to.i.push(start+v);
+    for(let k=0;k<g.p.length;k+=3)to.c!.push(tint.r,tint.g,tint.b,1);
+  }
+  return [...out.values()];
+}
+
 export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],construction=false){
   const model=eraModelOf(b),geometry=eraGeometry(b,year,construction);if(!model||!geometry)return;
   const palette=eraPalette(model,year);
-  for(const [key,g] of geometry.buffers){
-    const finish=palette[key] as SiteFinish|undefined;if(!finish)throw new Error(`Era palette lacks ${key} for ${b.id} ${year}`);
+  for(const {finish,name,g,thin} of eraBatches(geometry,palette,b.id+' '+year)){
     // Identical finishes can share a canvas and GPU texture across the whole
     // scene. Include the complete recipe so dated signs and tints stay distinct.
-    const name='era-finish-'+JSON.stringify(finish);
-    const mat=scene.getMaterialByName(name) as StandardMaterial|null??finishMaterial(scene,name,finish);
-    const mesh=new Mesh(`era-${b.id}-${key}`,scene),vd=new VertexData();
-    vd.positions=g.p;vd.normals=g.n;vd.uvs=g.uv;vd.indices=g.i;vd.applyToMesh(mesh);
+    const recipe='era-finish-'+JSON.stringify(finish);
+    const mat=scene.getMaterialByName(recipe) as StandardMaterial|null??finishMaterial(scene,recipe,finish);
+    const mesh=new Mesh(`era-${b.id}-${name}`,scene),vd=new VertexData();
+    vd.positions=g.p;vd.normals=g.n;vd.uvs=g.uv;vd.indices=g.i;if(g.c)vd.colors=g.c;vd.applyToMesh(mesh);
     mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=['concrete','stone','grating'].includes(finish.finish);mesh.metadata={buildingId:b.id,eraModel:model.basis};mesh.freezeWorldMatrix();meshes.push(mesh);
+    // Same cut-off as the other window trim: at 170 m these bars are under half a pixel wide.
+    if(thin)mesh.addLODLevel(170+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
   }
   return geometry;
 }

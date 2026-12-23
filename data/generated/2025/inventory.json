@@ -4913,17 +4913,18 @@
     "address": "Академическая площадь, 3",
     "stage": "complete",
     "completed": {
-      "value": 2008,
+      "value": 2009,
       "confidence": "inferred",
       "evidence": [
-        "osm"
-      ]
+        "aq-pb-troitsk"
+      ],
+      "note": "PhotoBuildings указывает 2009 год, OSM — 2008. В 2005 году на этом месте были луг и детская площадка."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ]
     }
   },
@@ -5937,17 +5938,18 @@
     "address": "Академическая площадь, 4",
     "stage": "complete",
     "completed": {
-      "value": 2005,
+      "value": 2006,
       "confidence": "inferred",
       "evidence": [
-        "osm"
-      ]
+        "aq-pb-troitsk"
+      ],
+      "note": "PhotoBuildings указывает 2006 год, OSM — 2005. Для 2005 года показана стройка, год начала работ оценён."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk"
       ]
     }
   },
@@ -7161,14 +7163,17 @@
       "value": 2007,
       "confidence": "inferred",
       "evidence": [
-        "osm"
-      ]
+        "aq-pb-troitsk",
+        "aq-ya10-803-1919"
+      ],
+      "note": "Год по каталогу PhotoBuildings. На панораме 2010 года дом уже стоит."
     },
     "presence": {
       "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
       "confidence": "inferred",
       "evidence": [
-        "osm"
+        "aq-pb-troitsk",
+        "aq-ya10-803-1919"
       ]
     }
   },
@@ -8665,9 +8670,12 @@
     "address": "улица Профессора Летохова, 1",
     "stage": "complete",
     "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
+      "value": 2024,
+      "confidence": "inferred",
+      "evidence": [
+        "aq-mos-gymnasium"
+      ],
+      "note": "Занятия начались 1 сентября 2024 года."
     },
     "presence": {
       "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
@@ -9822,6 +9830,158 @@
         "edge22-sad-photo"
       ],
       "note": "Три этажа по публикации об открытии. Цвет стен, вход и шаг проёмов оценочные."
+    }
+  },
+  {
+    "id": "quarter-library-38",
+    "address": "микрорайон В, В38 · библиотека и магазины",
+    "stage": "complete",
+    "completed": {
+      "value": 1990,
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    },
+    "presence": {
+      "value": "Historical display requires an attributed completion date or a dated positive observation. Unresolved historical existence is withheld, not asserted absent.",
+      "confidence": "inferred",
+      "evidence": [
+        "osm"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pharmacy",
+    "address": "микрорайон В · аптека и парикмахерская",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Двухэтажный кирпичный дом у В-40. Контур снят с аэроснимка, на исторических снимках не найден.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-759-1988",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-kns-new",
+    "address": "Новая КНС у улицы Летохова",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Ярко-красный корпус на строительной площадке. Контур оценён по аэроснимку и панораме.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-502-1943",
+        "aq-ya25-391-1928",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-42-annex",
+    "address": "микрорайон В, В42 · западная пристройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Двухэтажная пристройка из рыжего кирпича с синими окнами. На панораме 2010 года её ещё нет, год постройки не установлен.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-776-1954",
+        "aq-ya25-735-1917",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-42b",
+    "address": "микрорайон В, 42Б",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Трёхэтажный корпус из жёлтого кирпича у восточного крыла торгового центра. В 1985 году его ещё не было; год постройки не установлен.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-862-2013",
+        "aq-ya25-869-1995",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-guard",
+    "address": "Сторожка автостоянки",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Сторожка с красной крышей на охраняемой стоянке, контур снят с аэроснимка.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-502-1943",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-shed-1",
+    "address": "Академическая площадь, 1 · хозяйственная постройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Низкая бежевая постройка во дворе, контур снят с аэроснимка.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya25-775-1824",
+        "aq-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "quarter-pergola",
+    "address": "Академическая площадь · навес",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинный навес вдоль автобусной полосы. Положение снято с текущего аэроснимка, высота и шаг стоек оценочные.",
+      "confidence": "unknown",
+      "evidence": [
+        "aq-ya26-813-1769",
+        "aq-ya26-818-1813",
+        "aq-ya26-830-1780",
+        "aq-ya26-830-1808",
+        "aq-ya25-823-1892",
+        "aq-esri-now"
+      ]
     }
   }
 ]

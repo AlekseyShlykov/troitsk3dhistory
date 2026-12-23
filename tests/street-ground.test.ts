@@ -121,14 +121,21 @@ describe('dated reviewed gardens, paths, parking and fleet',()=>{
   expect(snapshot(data,1985).some(b=>['osm-way-44104622','osm-way-44104623'].includes(b.id))).toBe(false);
  });
  it('uses the mapped modern car park, leaves its aisle open and does not invent an old completion date',()=>{
-  expect(parkingAt(data,1985)).toEqual([]);expect(parkingAt(data,2005)[0].evidence).toContain('owner-era-ground-grove-2026');expect(parkingAt(data,2005)[0].points).toEqual(parkingAt(data,2025)[0].points);const p=parkingAt(data,2025)[0];expect(p.evidence).toContain('osm-october2-parking');expect(parkingSlots(p)).toHaveLength(18);
+  // 1985: only the paved pad with cars west of the shopping centre (PastVu 665494).
+  expect(parkingAt(data,1985).map(p=>p.id)).toEqual(['quarter-shops-lot-west-old-1985']);expect(parkingAt(data,2005)[0].evidence).toContain('owner-era-ground-grove-2026');expect(parkingAt(data,2005)[0].points).toEqual(parkingAt(data,2025)[0].points);const p=parkingAt(data,2025)[0];expect(p.evidence).toContain('osm-october2-parking');expect(parkingSlots(p)).toHaveLength(18);
   expect(parkingSlots(p).every(s=>s.spacing>2.8)).toBe(true);
  });
+ const box=(p:[number,number][])=>[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))];
  it('populates eras deterministically with increasing density and keeps entire cars out of pedestrian corridors',()=>{
   const counts=[];
   for(const y of [1985,2005,2025] as const){const houses=snapshot(data,y),cars=fleetLayout(data,houses,y);counts.push(cars.length);expect(cars).toEqual(fleetLayout(data,houses,y));expect(cars.length).toBeGreaterThan(0);
    const ped=roadsAt(data,y).filter(r=>['footway','path','pedestrian','cycleway','steps'].includes(r.kind));
-   for(const c of cars){if(y===1985)expect(c.model).toBe('vaz-classic');for(const r of ped)for(let i=1;i<r.points.length;i++){const a=r.points[i-1],b=r.points[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<.001)continue;const poly=vehiclePolygon([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.atan2(b[0]-a[0],b[1]-a[1]),r.width,len);expect(polygonsOverlap(c.polygon,poly),c.id+' intersects '+r.id).toBe(false);}}
+   const strips=ped.flatMap(r=>r.points.slice(1).flatMap((b,k)=>{const a=r.points[k],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<.001)return [];const poly=vehiclePolygon([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.atan2(b[0]-a[0],b[1]-a[1]),r.width,len);return [{id:r.id,poly,box:box(poly)}];}));
+   for(const c of cars){
+    if(y===1985)expect(c.model).toBe('vaz-classic');const q=box(c.polygon);
+    // Shapes with separate bounding boxes cannot overlap; every remaining pair is compared exactly.
+    for(const s of strips)if(s.box[0]<=q[2]&&s.box[2]>=q[0]&&s.box[1]<=q[3]&&s.box[3]>=q[1]&&polygonsOverlap(c.polygon,s.poly))throw new Error(c.id+' intersects '+s.id);
+   }
   }
   expect(counts[0]).toBeLessThan(counts[1]);expect(counts[1]).toBeLessThan(counts[2]);console.log('Fleet counts',counts);
  },90000); // larger network after the Kaluzhskoe strip (2026-12-09) and the gap forest (2026-12-22)

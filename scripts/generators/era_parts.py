@@ -86,6 +86,29 @@ def legend(color, text, width, ink=None, plain=False):
     return f
 
 
+def face_signs(data):
+    """Lettering reads left to right from the street for either winding of a footprint.
+
+    Returns the ids whose authored `flipU` disagreed with their own footprint.
+    """
+    turned = []
+    for b in data['buildings']:
+        flip = signed_area(b['footprint']) < 0
+
+        def visit(node):
+            if isinstance(node, list):
+                return sum(visit(v) for v in node)
+            if not isinstance(node, dict):
+                return 0
+            if node.get('finish') == 'sign' and node.get('legend') and bool(node.get('flipU')) != flip:
+                node['flipU'] = flip
+                return 1
+            return sum(visit(v) for v in node.values())
+        if any([visit((b.get(k) or {}).get('value')) for k in ('eraModel', 'siteModel')]):
+            turned.append(b['id'])
+    return turned
+
+
 def segment_outline(c, half, spring, rise, n=14):
     """Segmental arch outline in the facade (s, y) plane."""
     R = (rise*rise+half*half)/(2*rise)

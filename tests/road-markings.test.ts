@@ -11,7 +11,7 @@ describe('panorama-reviewed road paint',()=>{
   for(const n of ['Солнечная улица','Октябрьский проспект','Центральная улица','Калужское шоссе'])expect(named(2025).has(n),n).toBe(true);
   expect(named(2005).has('Октябрьский проспект')).toBe(true);
   expect(markingsAt(data,1985)).toHaveLength(0);
-  for(const m of markingsAt(data,2025)){expect(roadsAt(data,2025).some(r=>r.id===m.route),m.route).toBe(true);expect(m.evidence).toContain('road-marking-panoramas-2026');}
+  for(const m of markingsAt(data,2025)){expect(roadsAt(data,2025).some(r=>r.id===m.route),m.route).toBe(true);expect(m.evidence.some(e=>e==='road-marking-panoramas-2026'||e.startsWith('aq-')),m.route).toBe(true);}
  });
  it('places OSM zebra crossings on vehicle roads',()=>{
   expect(crossingsAt(data,2025).length).toBeGreaterThan(20);

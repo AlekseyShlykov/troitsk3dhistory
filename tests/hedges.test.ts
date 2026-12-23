@@ -39,7 +39,7 @@ describe('roadside hedges from the 2025 panorama review',()=>{
   // 2005 greenery pass (2026-12-18): planted rows carry their own zone evidence and stay in 2005.
   const planted=earlier.filter(row=>row.id.startsWith('g05-'));
   expect(planted.length).toBeGreaterThanOrEqual(4);
-  for(const row of planted){expect([row.from,row.to]).toEqual([2005,2005]);expect(row.evidence.some(id=>id.startsWith('g05-')||id.startsWith('okt-')||/^(sp|pk|sh|ls|pi|kw|kn|tx|dr|fz)-/.test(id)),row.id).toBe(true);} // + five-street review 2026-12-19
+  for(const row of planted){expect([row.from,row.to]).toEqual([2005,2005]);expect(row.evidence.some(id=>id.startsWith('g05-')||id.startsWith('okt-')||/^(sp|pk|sh|ls|pi|kw|kn|tx|dr|fz|aq)-/.test(id)),row.id).toBe(true);} // + five-street review 2026-12-19
   expect(earlier.filter(row=>!post.includes(row)&&!admin.includes(row)&&!hospital.includes(row)&&!planted.includes(row)).map(row=>row.id).sort()).toEqual(['bath-front-shrubs-2005-0','bath-front-shrubs-2005-1',
    'market-lawn-hedge-2005-0','market-lawn-hedge-2005-1']);
   for(const row of post)expect(row.kind).toBe('shrubs');

@@ -36,7 +36,8 @@ describe('October4-derived towers and supplied low panel model',()=>{
   }finally{scene.dispose();engine.dispose();}
  });
  it('uses the existing October4 generator for every modern16-floor tower without backdating it',()=>{
-  const towers=data.buildings.filter(b=>b.floors.value===16&&b.appearance);expect(towers).toHaveLength(11);
+  // В‑37 and В‑38 carry their own façades (2026-12-23).
+  const towers=data.buildings.filter(b=>b.floors.value===16&&b.appearance&&!b.address.startsWith('микрорайон В'));expect(towers).toHaveLength(11);
   for(const b of towers){
    const detail=towerDetailAt(b,2025)!;expect(detail.basis).toBe('october4');expect(detail.loggias!.bays).toBe(5);
    expect(detail.loggias!.edges).toEqual(b.appearance!.value.balconyEdges);

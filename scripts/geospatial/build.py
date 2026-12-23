@@ -30,6 +30,9 @@ from chronology import apply_building_chronology
 from five_streets import apply_street_buildings, apply_street_routes, apply_street_environment, apply_street_clearings
 from walkable_area import apply_walkable_area, apply_gates
 from gap_forest import apply_gap_forest, apply_gap_buildings, apply_gap_routes
+from quarter_buildings import apply_quarter_buildings
+from era_parts import face_signs
+from quarter_site import apply_quarter_routes, apply_quarter_environment, apply_quarter_woods, apply_quarter_paint
 from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_network2005, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
 ORIGIN = CONFIG['origin']
@@ -370,6 +373,7 @@ def main():
     if scope:apply_gap_buildings(data, ROOT)
     if scope:edge = apply_edge_buildings(data, ROOT, local)
     if scope:district22 = apply_facades(data, ROOT)
+    if scope:quarter = apply_quarter_buildings(data, ROOT)
     apply_building_chronology(data, ROOT)
     apply_historical_access(data, ROOT)
     reviewed_surfaces=ROOT/'data/overrides/era-surface-review.json'
@@ -395,6 +399,7 @@ def main():
     if scope:apply_oktyabrsky_network2005(data, ROOT)
     if scope:apply_street_routes(data, ROOT)
     if scope:apply_gap_routes(data, ROOT)
+    if scope:apply_quarter_routes(data, ROOT)
     print('2005 woodland carried back:', apply_forest_2005(data, ROOT))
     print('1985 forest on later Октябрьский sites:', apply_forest_1985_sites(data, ROOT))
     apply_street_ground(data, ROOT)
@@ -464,15 +469,19 @@ def main():
     if scope:apply_sites(data, ROOT)
     if scope:apply_forest_edge(data, *edge)
     if scope:apply_district_sites(data,district22)
+    if scope:apply_quarter_environment(data, ROOT, quarter)
     if scope:apply_1985(data, ROOT);apply_2005(data, ROOT);apply_2025(data, ROOT)
     if scope:plant_sites(data, ROOT)
     if scope:apply_street_clearings(data, ROOT)
+    if scope:apply_quarter_woods(data, ROOT)
     if scope:apply_gap_forest(data, ROOT)
     audit_path_continuity(data, ROOT)
     if scope:apply_gates(data, ROOT);apply_walkable_area(data)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():
         spec=json.loads(paint.read_text());data['environment']['roadMarkings']=spec['markings'];data['environment']['crossings']=spec['crossings']
+    if scope:apply_quarter_paint(data, ROOT)
+    print('Mirrored signs turned:', face_signs(data))
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:
         geo['features'].append(dict(type='Feature', id=b['id'], properties=dict(address=b['address'], floors=b['floors']['value'], completed=b['completed']['value']), geometry=dict(type='Polygon', coordinates=[b['footprint']+[b['footprint'][0]]])))

@@ -33,7 +33,7 @@ describe('modern frontage and fences',()=>{
    'pastvu-sirenevy1-1977-2000','d16-2603971'];
   // 2026-12-19 five-street review (Спортивная, Пушковых, Школьная, Лесная, Пионерская): per-photo evidence ids.
   reviewed.push('dec21-court');
-  const streetReview=/^(sp|pk|sh|ls|pi|kw|kn|tx|dr|fz|kz)-/; // + Курочкина–Desna review 2026-12-22
+  const streetReview=/^(sp|pk|sh|ls|pi|kw|kn|tx|dr|fz|kz|aq)-/; // + Курочкина–Desna review 2026-12-22, Академическая площадь 2026-12-23
   for(const y of [1985,2005] as const)for(const f of fencesAt(data,y).filter(f=>f.style!=='po2'&&!f.id.startsWith('school-fence-')))expect(f.evidence.some(e=>reviewed.includes(e)||streetReview.test(e)),f.id).toBe(true);
   expect(sportsAt(data,1985).map(s=>[s.id,s.historic])).toEqual([['school3-field-1985',true]]);
   expect(sportsAt(data,2005).map(s=>s.id).sort()).toEqual(['review21-central14-tennis','school5-gravel-field-2005','sport-447227601']);

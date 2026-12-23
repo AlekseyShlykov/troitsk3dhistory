@@ -200,7 +200,7 @@ def descents(buildings, env, config):
             p['d'] = [.12,6.83]
     parts.append(box(edge,[s-1.6,s+1.6],[0,.11],[-1.2,2.1],'brick',id='edge-vestibule'))
     keys = {p['mat'] for p in parts}
-    palettes = {year:{k:pal[k] for k in keys} for year,pal in src['palettes'].items()}
+    palettes = {year:{k:pal[k] for k in sorted(keys)} for year,pal in src['palettes'].items()}
     b['siteModel'] = attr(dict(basis='october4-side-entry',entranceEdges=[],parts=parts,palettes=palettes),
                           refs,'Боковой спуск с правого края. Размеры по аналогии с Сиреневым 10.')
     for row in b['towerDetail']['value']['groundFloors']:

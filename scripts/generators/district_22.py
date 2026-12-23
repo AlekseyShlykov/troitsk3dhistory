@@ -365,33 +365,6 @@ def academic(buildings):
         drum(6,1.8,-4.4,12.28,13.67,5.95,6.3,'glass'),drum(6,1.8,-4.4,13.67,14.13,6.5,6.5,'gold')])
     facade(b,'academic-centre',refs('af','centre'),'#dda94d',parts,12.59,extra=dict(
         gold=finish('metal','#e2b254'),shop=dict(legend('#edc474','АКАДЕМИЧЕСКИЙ',14.4,'#136c41',True),flipU=False,letterHeight=87)))
-    b = buildings['153024267']
-    f = Frame(b['footprint'])
-    parts = []
-    h = b['height']['value']
-    for i in range(len(f.fp)):
-        l = f.length(i)
-        parts.extend([box(i,[0,l],[0,.24],[h-.8,h+.26],'red'),
-                      box(i,[0,l],[0,.14],[-.4,.54],'base')])
-        if l<14:
-            continue
-        # Wide bays of stacked pale loggias. Ordinary windows use the
-        # building batch rather than a separate mesh per apartment.
-        n = int(l/3.12)
-        for j in range(1,n-1,5):
-            u = (j+.5)*l/n
-            parts.append(box(i,[u-1.6,u+1.6],[0,.92],[h/17,h+.41],'cream'))
-            for floor in range(1,17):
-                y = floor*h/17
-                parts.extend([pane(i,[u-1.42,u+1.42],[y+.92,y+2.63],4,.95),
-                    box(i,[u-1.64,u+1.64],[.9,1.04],[y+.05,y+.28],'red')])
-        if i in (5,6,12,2):
-            for j in range(1,n,6):
-                u = (j+.5)*l/n
-                parts.extend([pane(i,[u-1.3,u+1.3],[.08,2.49],3,.14),
-                              box(i,[u-1.78,u+1.78],[0,1.7],[2.5,2.72],'steel')])
-    facade(b,'academic-residential',refs('af','ai','as','ts'),'#ca7651',parts,
-           material='brick',columns=True,extra=dict(red=finish('brick','#a64932')))
     for key,colour,storeys in [('791298787','#a4563f',4),('41292266','#a9533c',3),
         ('214642210','#cec6b6',5),('214657846','#d3cbbb',2),('214657848','#c9c4b8',2),
         ('214672567','#b7b09e',2),('214687414','#b59c83',2),('791858701','#d2c2a8',1),

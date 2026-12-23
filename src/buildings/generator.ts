@@ -17,8 +17,15 @@ import {towerDetailAt,towerDetails} from './tower';
 import {panelDetails} from './panel';
 import {passageCut,passageOf,renderPassage} from './passage';
 
+/** Two triangles of a wall quad (a-low, b-low, b-high, a-high) whose normals face
+ * the street for either winding of the footprint. */
+export function wallQuad(points:Point[]){
+  const area=points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1];},0);
+  return area>0?(k:number)=>[k,k+1,k+2,k,k+2,k+3]:(k:number)=>[k,k+2,k+1,k,k+3,k+2];
+}
+
 export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
-  const points=b.footprint;
+  const points=b.footprint,face4=wallQuad(points);
   // A coarse DEM's highest corner is not a surveyed finished-floor level. Local
   // cuts beside a building lower only its exposed foundation, never its floors.
   const {base,bottom}=buildingDatum(b);
@@ -44,7 +51,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
       const quad=(material:StandardMaterial,y0:number,y1:number,t0:number,t1:number)=>{
         if(!groups.has(material))groups.set(material,{p:[],i:[],uv:[]});const g=groups.get(material)!,start=g.p.length/3;
         const q0=[a[0]+(p[0]-a[0])*t0,a[1]+(p[1]-a[1])*t0],q1=[a[0]+(p[0]-a[0])*t1,a[1]+(p[1]-a[1])*t1];
-        g.p.push(q0[0],base+y0,q0[1],q1[0],base+y0,q1[1],q1[0],base+y1,q1[1],q0[0],base+y1,q0[1]);g.i.push(start,start+2,start+1,start,start+3,start+2);
+        g.p.push(q0[0],base+y0,q0[1],q1[0],base+y0,q1[1],q1[0],base+y1,q1[1],q0[0],base+y1,q0[1]);g.i.push(...face4(start));
         g.uv.push(t0*len/2.7,y0/2.7,t1*len/2.7,y0/2.7,t1*len/2.7,y1/2.7,t0*len/2.7,y1/2.7);
       };
       const face=(material:StandardMaterial,y0:number,y1:number)=>{
@@ -62,7 +69,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
         if(cut&&y0<passageTop&&fraction+half>cut[0]&&fraction-half<cut[1])continue;
         if(!groups.has(panelPane))groups.set(panelPane,{p:[],i:[],uv:[]});const g=groups.get(panelPane)!,start=g.p.length/3;
         for(const [f,y] of [[fraction-half,y0],[fraction+half,y0],[fraction+half,y1],[fraction-half,y1]])g.p.push(a[0]+(p[0]-a[0])*f+nx*.018,base+y,a[1]+(p[1]-a[1])*f+nz*.018);
-        g.i.push(start,start+2,start+1,start,start+3,start+2);
+        g.i.push(...face4(start));
         g.uv.push(...(panelActive?[0,0,1,0,1,1,0,1]:[26/512,29/512,105/512,29/512,105/512,104/512,26/512,104/512]));
       }
       continue;
@@ -81,7 +88,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
         const q0=[a[0]+(p[0]-a[0])*t0,a[1]+(p[1]-a[1])*t0],q1=[a[0]+(p[0]-a[0])*t1,a[1]+(p[1]-a[1])*t1],start=positions.length/3;
         positions.push(q0[0],base+levels[floor],q0[1],q1[0],base+levels[floor],q1[1],q1[0],base+levels[floor+1],q1[1],q0[0],base+levels[floor+1],q0[1]);
         uvs.push(bays/4*t0,v0,bays/4*t1,v0,bays/4*t1,v1,bays/4*t0,v1);
-        indices.push(start,start+2,start+1,start,start+3,start+2);
+        indices.push(...face4(start));
       }
     }
   }

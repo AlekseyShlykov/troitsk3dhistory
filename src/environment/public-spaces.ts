@@ -1,4 +1,5 @@
 import earcut from 'earcut';
+import {pondLevel,pondMesh,pondShore} from './pond';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
@@ -102,7 +103,11 @@ export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<str
   const at=(s:number,h:number,d:number)=>{const p=landmarkPoint(l,s,d);return new Vector3(p[0],ground+h,p[1]);};
   const box=(key:string,mat:StandardMaterial,s:number,h:number,d:number,w:number,height:number,depth:number)=>batch.add('landmark-'+key,'box',mat,at(s,h,d),new Vector3(w,height,depth),yaw);
   const solid=(id:string,points:Point[],height:number)=>collision.colliders.push({id:l.id+'-'+id,polygon:points,bottom:ground,top:ground+height});
-  if(l.kind==='circle-stair'){
+  if(l.kind==='pond'&&l.points){
+    const shore=pondShore(l),y=pondLevel(l);
+    meshes.push(pondMesh(scene,l,m.pond));
+    collision.colliders.push({id:l.id,polygon:shore,bottom:y-3,top:y+1.2});
+  }else if(l.kind==='circle-stair'){
     meshes.push(circleWall(scene,l,m.entryBrick));
     collision.colliders.push(circleCollider(l));
     for(const q of stairGround(l).filter(q=>q.minimumApproachHeight===undefined)){

@@ -1,0 +1,421 @@
+"""Территория между домами: Академическая площадь, В16–21, В37–42, Курочкина 15–19, Летохова.
+
+Owner request 2026-12-23: the ground between these houses as it was in 1985,
+2005 and 2025. The specs are data/overrides/academic-2026-12-23/*.json, one
+per part of the quarter; the evidence is the same register as for the houses
+(data/processed/evidence/academic-quarter-2026-12-23.json).
+
+Planting zones and clearings of the same files are read by five_streets.py.
+Everything here is `inferred`: lines were read off aerial images, plans and
+panoramas (±2–5 m in 2025, ±5–15 m in 2005 and 1985), never surveyed.
+"""
+import copy
+import json
+import math
+
+from five_streets import WALKING, YEARS, _cross, _inside, _runs
+from network_backfill import DEFAULT_PEDESTRIAN, DEFAULT_ROAD, PEDESTRIAN_KINDS
+from walks_1985 import buildings as standing
+
+LAYER = 'academic-2026-12-23'
+KERBS = {'road': DEFAULT_ROAD, 'walk': DEFAULT_PEDESTRIAN}
+
+
+def _specs(root):
+    return [json.loads(p.read_text()) for p in sorted((root/'data/overrides'/LAYER).glob('*.json'))]
+
+
+def _refs(spec, row, eras):
+    if row.get('refs'):
+        return list(row['refs'])
+    return list(dict.fromkeys(ref for y in eras for ref in spec['refs'][str(y)]))
+
+
+def _note(spec, row, eras):
+    own = row.get('note')
+    base = ' '.join(dict.fromkeys(spec['notes'][str(y)] for y in eras))
+    return spec['street']+': '+(own+' ' if own else '')+base
+
+
+def _dated(spec, row, eras):
+    return {'from': eras[0], 'to': eras[-1], 'confidence': 'inferred',
+            'evidence': _refs(spec, row, eras), 'note': _note(spec, row, eras)}
+
+
+def _section(kind, sides=None):
+    if kind == 'none':
+        return dict(copy.deepcopy(DEFAULT_ROAD), kerbSides=[], vergeWidth=0, vergeBlend=0)
+    section = copy.deepcopy(KERBS[kind])
+    if sides is not None:
+        section['kerbSides'] = sides
+    return section
+
+
+# --- Roads and walks -------------------------------------------------------
+def apply_quarter_routes(data, root):
+    """After every earlier street pass: era geometry, width, surface and kerbs."""
+    env = data['environment']
+    routes = {r['id']: r for r in data['roads']+env['paths']}
+    counts = dict(edited=0, removed=0, added=0)
+    for spec in _specs(root):
+        for row in spec.get('roads', []):
+            for key in row['ids']:
+                r = routes[key]
+                for year in row['eras']:
+                    old = next((p for p in r['periods'] if p['year'] == year), None)
+                    if row.get('remove'):
+                        if old:
+                            r['periods'].remove(old)
+                            counts['removed'] += 1
+                        continue
+                    if old is None:
+                        old = dict(year=year, confidence='inferred', evidence=[])
+                        r['periods'].append(old)
+                    for k in ('points', 'width', 'surface'):
+                        if row.get(k) is not None:
+                            old[k] = copy.deepcopy(row[k])
+                    if row.get('kerbs'):
+                        old['crossSection'] = _section(row['kerbs'], row.get('kerbSides'))
+                    old['confidence'] = 'inferred'
+                    old['evidence'] = list(dict.fromkeys(old.get('evidence', [])+_refs(spec, row, [year])))
+                    old['note'] = (old.get('note', '')+' '+_note(spec, row, [year])).strip()
+                    counts['edited'] += 1
+                if row.get('points') and not row.get('remove') and all(p['year'] in row['eras'] for p in r['periods']):
+                    # Every period now has this line: the base geometry (minimap, geojson) follows it.
+                    r['points'] = copy.deepcopy(row['points'])
+        for row in spec.get('routes', []):
+            periods = []
+            for year in row['eras']:
+                p = dict(year=year, confidence='inferred', evidence=_refs(spec, row, [year]), note=_note(spec, row, [year]))
+                kerbs = row.get('kerbs', 'walk' if row['kind'] in PEDESTRIAN_KINDS else 'road')
+                if row.get('surface', 'asphalt') not in ('dirt', 'ground', 'grass'):
+                    p['crossSection'] = _section(kerbs, row.get('kerbSides'))
+                periods.append(p)
+            path = dict(id='quarter-%s-%s' % (spec['tag'], row['key']), name=row.get('name', ''), kind=row['kind'],
+                        width=row['width'], points=row['points'], surface=row.get('surface', 'asphalt'), sidewalk=None, periods=periods)
+            assert path['id'] not in routes, path['id']
+            env['paths'].append(path)
+            routes[path['id']] = path
+            counts['added'] += 1
+    counts['joined'] = _join_ends(data, root)
+    print('Quarter routes:', counts)
+
+
+def _join_ends(data, root, reach=7.5):
+    """A walk of this layer that stops just short of a street or another walk runs up to it.
+
+    Ends on a paved space, in a building's zone or behind a wall are left alone;
+    a row's own `reach` lengthens the search where the photographs show the line going on.
+    """
+    env = data['environment']
+    lines = {r['id']: r for r in data['roads']+env['paths']}
+    rows = [(key, row) for spec in _specs(root) for row in spec.get('roads', []) if not row.get('remove') for key in row['ids']]
+    rows += [('quarter-%s-%s' % (spec['tag'], row['key']), row) for spec in _specs(root) for row in spec.get('routes', [])]
+    paved = [(row['points'], row['eras']) for spec in _specs(root) for k in ('spaces', 'lots') for row in spec.get(k, []) if row.get('points')]
+    joined = 0
+    for year in YEARS:
+        net = {}
+        for key, r in lines.items():
+            p = next((p for p in r['periods'] if p['year'] == year), None)
+            if p:
+                net[key] = (r, p, p.get('points') or r['points'], p.get('width') or r['width'])
+        walls = [ring for _, ring in standing(data, year)]
+        for key, row in rows:
+            if year not in row['eras'] or key not in net or net[key][0]['kind'] not in PEDESTRIAN_KINDS:
+                continue
+            r, p, line, width = net[key]
+            if math.dist(line[0], line[-1]) < .05:
+                continue
+            for end in (0, -1):
+                q = line[end]
+                if any(_inside(q, ring) or _gap(q, ring+[ring[0]])[0] < 1 for ring, eras in paved if year in eras):
+                    continue
+                gap, spot, half = min(((g-w/2, at, w/2) for other, (_, _, pts, w) in net.items() if other != key
+                                       for g, at in [_gap(q, pts)]), key=lambda v: v[0])
+                if not .05 < gap <= row.get('reach', reach):
+                    continue
+                # Just inside the edge of a street, the axis of a walk.
+                k = (gap+min(half, .35))/(gap+half)
+                goal = [round(q[i]+(spot[i]-q[i])*k, 3) for i in (0, 1)]
+                if any(_cross(q, goal, a, b) is not None for ring in walls for a, b in zip(ring, ring[1:]+ring[:1])):
+                    continue
+                line = [goal]+line if end == 0 else line+[goal]
+                joined += 1
+            if line is not net[key][2]:
+                p['points'] = [list(q) for q in line]
+                net[key] = (r, p, line, width)
+    return joined
+
+
+def _gap(p, line):
+    best = (math.inf, None)
+    for a, b in zip(line, line[1:]):
+        dx, dz = b[0]-a[0], b[1]-a[1]
+        t = max(0, min(1, ((p[0]-a[0])*dx+(p[1]-a[1])*dz)/((dx*dx+dz*dz) or 1e-9)))
+        q = (a[0]+dx*t, a[1]+dz*t)
+        best = min(best, (math.dist(p, q), q))
+    return best
+
+
+# --- Everything standing or lying between the routes -----------------------
+def _trim(items, key, eras):
+    """Take the given eras away from one dated item; keep the other eras."""
+    out, hit = [], False
+    for item in items:
+        if item['id'] != key:
+            out.append(item)
+            continue
+        hit = True
+        left = [y for y in YEARS if item['from'] <= y <= item['to'] and y not in eras]
+        for k, run in enumerate(_runs(left)):
+            c = copy.deepcopy(item)
+            c['from'], c['to'] = run[0], run[-1]
+            if k:
+                c['id'] += '-%d' % run[0]
+            out.append(c)
+    assert hit, 'Nothing to remove: '+key
+    return out
+
+
+def _parking(spec, row, key, eras):
+    return dict(id=key, name=spec['street']+' · '+row.get('name', 'парковка'), points=row['points'], style=row.get('style', 'asphalt'),
+                lift=.035, kerbs=row.get('kerbs', []),
+                rows=[dict(start=r[0], end=r[1], inset=r[2], count=r[3], **({'parallel': True} if len(r) > 4 else {})) for r in row.get('rows', [])],
+                **_dated(spec, row, eras))
+
+
+def _grow(fp, d):
+    """Offset ring of a footprint (mitred, clamped)."""
+    area = sum(a[0]*b[1]-a[1]*b[0] for a, b in zip(fp, fp[1:]+fp[:1]))
+    s = 1 if area > 0 else -1
+    out = []
+    for i, p in enumerate(fp):
+        a, b = fp[i-1], fp[(i+1) % len(fp)]
+        n = []
+        for u, v in ((a, p), (p, b)):
+            L = math.dist(u, v) or 1
+            n.append((s*(v[1]-u[1])/L, -s*(v[0]-u[0])/L))
+        mx, mz = n[0][0]+n[1][0], n[0][1]+n[1][1]
+        k = d/max(.35, (mx*mx+mz*mz)/2)
+        out.append([round(p[0]+mx*k, 2), round(p[1]+mz*k, 2)])
+    return out
+
+
+def _open_crossings(fence, data):
+    """A gate-sized opening wherever a walk of the same era crosses the fence line
+    (inferred, like in five_streets.py, but with the line the walk has in that era)."""
+    years = [y for y in YEARS if fence['from'] <= y <= fence['to']]
+    gaps = list(fence.get('gaps') or [])
+    known = len(gaps)
+    for r in data['roads']+data['environment']['paths']:
+        if r['kind'] not in WALKING:
+            continue
+        for p in r.get('periods') or []:
+            if p['year'] not in years:
+                continue
+            width = max(3.0, min(9.0, (p.get('width') or r['width'])+1.5))
+            pts = p.get('points') or r['points']
+            for k, (a, b) in enumerate(zip(fence['points'], fence['points'][1:])):
+                length = math.dist(a, b)
+                for c, d in zip(pts, pts[1:]):
+                    t = _cross(a, b, c, d)
+                    if t is None or any(g['segment'] == k and g['start']-1 <= t*length <= g['end']+1 for g in gaps):
+                        continue
+                    gaps.append(dict(segment=k, start=round(max(0, t*length-width/2), 2), end=round(min(length, t*length+width/2), 2)))
+    if len(gaps) > known:
+        fence['gaps'] = gaps
+        fence['note'] += ' Проёмы там, где через линию проходят дорожки той же эпохи, оценочные.'
+
+
+def _reach(point, normal, year, data, limit=17):
+    """Distance from a porch to the nearest walk, drive or parking of the era."""
+    lines = []
+    for r in data['roads']+data['environment']['paths']:
+        p = next((p for p in r.get('periods') or [] if p['year'] == year), None)
+        if p:
+            pts = p.get('points') or r['points']
+            half = (p.get('width') or r['width'])/2
+            lines += [(half, a, b) for a, b in zip(pts, pts[1:]) if min(math.dist(point, a), math.dist(point, b)) < 90 or math.dist(a, b) > 60]
+    lots = [p['points'] for p in data['environment']['parkingAreas'] if p['from'] <= year <= p['to'] and math.dist(p['points'][0], point) < 200]
+    d = .4
+    while d < limit:
+        q = (point[0]+normal[0]*d, point[1]+normal[1]*d)
+        for half, a, b in lines:
+            dx, dz = b[0]-a[0], b[1]-a[1]
+            t = max(0, min(1, ((q[0]-a[0])*dx+(q[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
+            if math.dist(q, (a[0]+dx*t, a[1]+dz*t)) < half:
+                return d+.25
+        if any(_inside(q, lot) for lot in lots):
+            return d+.25
+        d += .25
+    return None
+
+
+def _add_land(data, spec, late):
+    """`late` woods join the outlines of five_streets.py, which skips an area that is already wooded."""
+    for row in spec.get('land', []):
+        if bool(row.get('late')) == late:
+            data['land'].append(dict(id='quarter-%s-land-%s' % (spec['tag'], row['key']), kind=row['kind'], points=row['points'], holes=row.get('holes', []),
+                                     periods=[dict(year=y, confidence='inferred', evidence=_refs(spec, row, [y]), note=_note(spec, row, [y])) for y in row['eras']]))
+
+
+def apply_quarter_woods(data, root):
+    """After apply_street_clearings, which adds the dated woods: glades and new outlines."""
+    for spec in _specs(root):
+        _add_land(data, spec, late=True)
+        for row in spec.get('landHoles', []):
+            for key in row['ids']:
+                land = next(l for l in data['land'] if l['id'] == key)
+                if row.get('eras'):  # the other eras keep the outline without the hole
+                    other = copy.deepcopy(land)
+                    other['id'] += '-'+row['key']
+                    other['periods'] = [p for p in land['periods'] if p['year'] in row['eras']]
+                    land['periods'] = [p for p in land['periods'] if p['year'] not in row['eras']]
+                    if not other['periods']:
+                        continue
+                    if land['periods']:
+                        data['land'].append(other)
+                        land = other
+                    else:
+                        land['periods'] = other['periods']
+                if row.get('points'):
+                    land['points'] = row['points']
+                land.setdefault('holes', []).extend(copy.deepcopy(row.get('holes', [])))
+                for p in land['periods']:
+                    p['note'] = (p.get('note', '')+' '+spec['street']+': '+row['note']).strip()
+
+
+def apply_quarter_environment(data, root, quarter):
+    """After every other site pass, before the planting."""
+    env = data['environment']
+    for spec in _specs(root):
+        tag = 'quarter-'+spec['tag']
+        for row in spec.get('remove', []):
+            for key in row['ids']:
+                if row['collection'] == 'land':
+                    land = next(l for l in data['land'] if l['id'] == key)
+                    land['periods'] = [p for p in land['periods'] if p['year'] not in row['eras']]
+                else:
+                    env[row['collection']] = _trim(env[row['collection']], key, row['eras'])
+        _add_land(data, spec, late=False)
+        for row in spec.get('lots', []):
+            for run in _runs(row['eras']):
+                env['parkingAreas'].append(_parking(spec, row, '%s-lot-%s-%d' % (tag, row['key'], run[0]), run))
+        for row in spec.get('spaces', []):
+            for run in _runs(row['eras']):
+                env['spaces'].append(dict(id='%s-space-%s-%d' % (tag, row['key'], run[0]), name=spec['street']+' · '+row.get('name', 'площадка'),
+                                          points=row['points'], style=row['style'], lift=row.get('lift', .035),
+                                          **({'rubberColor': row['rubberColor']} if row.get('rubberColor') else {}), **_dated(spec, row, run)))
+        for row in spec.get('fences', []):
+            for run in _runs(row['eras']):
+                f = dict(id='%s-fence-%s-%d' % (tag, row['key'], run[0]), points=row['points'], style=row['style'], height=row['height'],
+                         color=row['color'], **_dated(spec, row, run))
+                if row.get('gaps'):
+                    f['gaps'] = [dict(segment=g[0], start=g[1], end=g[2]) for g in row['gaps']]
+                _open_crossings(f, data)
+                env['fences'].append(f)
+        for row in spec.get('hedges', []):
+            for run in _runs(row['eras']):
+                env['hedges'].append(dict(id='%s-hedge-%s-%d' % (tag, row['key'], run[0]), points=row['points'], kind=row.get('kind', 'hedge'),
+                                          dense=True, width=row.get('width', 1.0), height=row['height'], **_dated(spec, row, run)))
+        for row in spec.get('objects', []):
+            extra = {k: row[k] for k in ('width', 'depth', 'color') if k in row}
+            for run in _runs(row['eras']):
+                for i, (x, z, *yaw) in enumerate(row['at']):
+                    env['objects'].append(dict(id='%s-%s-%s-%d-%d' % (tag, row['kind'], row['key'], run[0], i), kind=row['kind'], position=[x, z],
+                                               yaw=yaw[0] if yaw else row.get('yaw', 0), **extra, **_dated(spec, row, run)))
+        for row in spec.get('landmarks', []):
+            extra = {k: row[k] for k in ('width', 'depth', 'height', 'flowers', 'treeHeight', 'variant', 'points') if k in row}
+            for run in _runs(row['eras']):
+                for i, (x, z, *yaw) in enumerate(row['at']):
+                    env['landmarks'].append(dict(id='%s-%s-%s-%d-%d' % (tag, row['kind'], row['key'], run[0], i), kind=row['kind'], position=[x, z],
+                                                 yaw=yaw[0] if yaw else 0, **extra, **_dated(spec, row, run)))
+        for row in spec.get('beds', []):  # raised beds: regular polygon round each centre
+            n, r = row.get('sides', 10), row['radius']
+            for run in _runs(row['eras']):
+                for i, (x, z) in enumerate(row['at']):
+                    pts = [[round(x+r*math.cos(k*math.tau/n), 2), round(z+r*math.sin(k*math.tau/n), 2)] for k in range(n)]
+                    env['landmarks'].append(dict(id='%s-bed-%s-%d-%d' % (tag, row['key'], run[0], i), kind='planter', position=[x, z], points=pts,
+                                                 height=row.get('height', .3), **({'treeHeight': row['treeHeight']} if row.get('treeHeight') else {}), **_dated(spec, row, run)))
+        for row in spec.get('stops', []):
+            for run in _runs(row['eras']):
+                env['busStops'].append(dict(id='%s-stop-%s-%d' % (tag, row['key'], run[0]), name=row['name'], position=row['position'], platformPoint=row['position'],
+                                            yaw=row['yaw'], width=row.get('width', 4.8), depth=1.8, height=2.5, platformWidth=row.get('platformWidth', 12),
+                                            platformDepth=row.get('platformDepth', 3.6), platformOffset=row.get('platformOffset', .6), shelter=row['shelter'],
+                                            yellowBay=row.get('yellowBay', False), **_dated(spec, row, run)))
+        for row in spec.get('sports', []):
+            for run in _runs(row['eras']):
+                env['sports'].append(dict(id='%s-sport-%s-%d' % (tag, row['key'], run[0]), name=spec['street']+' · '+row['name'], points=row['points'],
+                                          kind=row['kind'], track=False, **({'historic': True} if row.get('historic') else {}), **_dated(spec, row, run)))
+        for row in spec.get('blindAreas', []):
+            homes = {b['id']: b for b in data['buildings']}
+            for key in row['ids']:
+                for run in _runs(row['eras']):
+                    env['spaces'].append(dict(id='%s-blind-%s-%d' % (tag, key, run[0]), name=spec['street']+' · отмостка', points=_grow(homes[key]['footprint'], row.get('width', .95)),
+                                              style=row.get('style', 'asphalt'), lift=.05, **_dated(spec, row, run)))
+        for row in spec.get('ponds', []):
+            for run in _runs(row['eras']):
+                x, z = (sum(p[i] for p in row['points'])/len(row['points']) for i in (0, 1))
+                dated = _dated(spec, row, run)
+                env['landmarks'].append(dict(id='%s-pond-%s-%d' % (tag, row['key'], run[0]), kind='pond', position=[round(x, 1), round(z, 1)],
+                                             points=row['points'], elevation=row.get('level', .15), **dated))
+                env['terrainCuts'].append(dict(id='%s-pond-cut-%s-%d' % (tag, row['key'], run[0]), corridors=copy.deepcopy(row['corridors']), **dated))
+    _porch_aprons(data, root, quarter)
+
+
+def _porch_aprons(data, root, quarter):
+    """Paved links from each authored porch to the drive or walk of its era."""
+    env = data['environment']
+    conf = json.loads((root/'data/overrides/academic-quarter-2026-12-23.json').read_text())['refs']
+    ref = {y: conf['towers'][:1]+conf['square2025'][:1] for y in YEARS}
+    n = 0
+    benches = {home for spec in _specs(root) for home in spec.get('porchBenches', [])}
+    for frame, home, (edge, s, width, depth, length, eras) in quarter[1]['aprons']:
+        building = next(b for b in data['buildings'] if b['id'] == home)
+        evidence = (building.get('eraModel') or {}).get('evidence') or ref[2025]
+        done = building['completed']['value']
+        done = done if isinstance(done, (int, float)) else 1900
+        dates = building.get('observedPeriods', list(YEARS))
+        for year in sorted(eras):
+            if year not in dates or year < done:
+                continue
+            _, _, normal = frame.axes(edge)
+            far = _reach(frame.at(edge, s, depth), normal, year, data) or length
+            pts = [frame.at(edge, s-width/2, depth-.15), frame.at(edge, s+width/2, depth-.15),
+                   frame.at(edge, s+width/2, depth+far), frame.at(edge, s-width/2, depth+far)]
+            env['spaces'].append({'id': 'quarter-apron-%s-%d-%d-%d' % (home, edge, round(s*10), year), 'name': 'Подход к подъезду', 'points': pts,
+                                  'style': 'asphalt', 'approach': True, 'lift': .06, 'from': year, 'to': year, 'confidence': 'inferred',
+                                  'evidence': evidence, 'note': 'Дорожка от крыльца до ближайшего проезда или тротуара той же эпохи; длина оценочная.'})
+            n += 1
+            if home in benches and far > 2.2:  # one bench beside the walk, its long side along it
+                x, z = frame.at(edge, s-width/2-.8, depth+min(1.7, far/2))
+                env['objects'].append({'id': 'quarter-porch-bench-%s-%d-%d-%d' % (home, edge, round(s*10), year), 'kind': 'bench', 'position': [round(x, 3), round(z, 3)],
+                                       'yaw': round(math.atan2(-normal[1], normal[0]), 3), 'from': year, 'to': year, 'confidence': 'inferred', 'evidence': evidence,
+                                       'note': 'Скамейка у подъезда; сторона и точное место предполагаются.'})
+    print('Quarter porch links:', n)
+
+
+def apply_quarter_paint(data, root):
+    """After road-markings.json: centre lines and zebras of the quarter.
+    A crossing names its route and a point near it; the zebra takes the width and direction the route has there."""
+    env = data['environment']
+    routes = {r['id']: r for r in data['roads']+env['paths']}
+    for spec in _specs(root):
+        for row in spec.get('markings', []):
+            for run in _runs(row['eras']):
+                env['roadMarkings'].append(dict(route=row['route'], center=row['center'], edges=row.get('edges', False), **_dated(spec, row, run)))
+        for row in spec.get('crossings', []):
+            r = routes[row['route']]
+            for run in _runs(row['eras']):
+                p = next(p for p in r['periods'] if p['year'] == run[-1])
+                pts, (x, z) = p.get('points') or r['points'], row['at']
+                best = None
+                for a, b in zip(pts, pts[1:]):
+                    dx, dz = b[0]-a[0], b[1]-a[1]
+                    t = max(0, min(1, ((x-a[0])*dx+(z-a[1])*dz)/((dx*dx+dz*dz) or 1)))
+                    q = (a[0]+dx*t, a[1]+dz*t)
+                    if best is None or math.dist(q, (x, z)) < best[0]:
+                        best = (math.dist(q, (x, z)), q, math.atan2(dx, dz))
+                assert best[0] < 6, row
+                env['crossings'].append(dict(id='quarter-crossing-%s-%d' % (row['key'], run[0]), position=[round(best[1][0], 2), round(best[1][1], 2)],
+                                             yaw=round(best[2], 4), length=round((p.get('width') or r['width'])-.4, 1), **_dated(spec, row, run)))

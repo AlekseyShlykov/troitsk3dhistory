@@ -13,6 +13,10 @@
 | Место | 1985 | 2005 | 2025 |
 |---|---|---|---|
 | Академическая площадь | [Поле](https://buildtounderstand.dev/troitsk3dhistory/?view=academic1985) | [Павильоны](https://buildtounderstand.dev/troitsk3dhistory/?view=academic2005) | [Торговый центр](https://buildtounderstand.dev/troitsk3dhistory/?view=academic) |
+| Торговый центр, микрорайон В, 42 | [Терраса](https://buildtounderstand.dev/troitsk3dhistory/?view=shops1985) | [Рынок рядом](https://buildtounderstand.dev/troitsk3dhistory/?view=shops2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=shops2025) |
+| Башни микрорайона В | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=towers1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=towers2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=towers2025) |
+| Курочкина, 15–19 | [Пруд](https://buildtounderstand.dev/troitsk3dhistory/?view=kurochkina1985) | [Новые дома](https://buildtounderstand.dev/troitsk3dhistory/?view=kurochkina2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=kurochkina2025) |
+| Улица Летохова | [Лес](https://buildtounderstand.dev/troitsk3dhistory/?view=letokhova1985) | [Гаражи](https://buildtounderstand.dev/troitsk3dhistory/?view=letokhova2005) | [Гимназия](https://buildtounderstand.dev/troitsk3dhistory/?view=letokhova2025) |
 | Лес за Октябрьским проспектом | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23-1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23-2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=trail23) |
 | Книжник, сквозной проход | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=books2025) |
 | Проход с Центральной на площадь | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=arcade2025) |

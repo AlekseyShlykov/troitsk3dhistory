@@ -54,7 +54,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
     }
     for(const space of spacesAt(data,year)){
       if(space.style==='rubber'||space.style==='sand'){
-        layer(space.id,spaceGround(space),space.style==='sand'?'path':space.rubberColor==='blue'?'playBlueRubber':'playRubber',9);
+        layer(space.id,spaceGround(space),space.style==='sand'?'bare':space.rubberColor==='blue'?'playBlueRubber':space.rubberColor==='red'?'playRedRubber':'playRubber',9);
         continue;
       }
       if(space.id==='bookshop-plaza-'+year&&square){
