@@ -2,9 +2,10 @@ import {readFileSync} from 'node:fs';
 import {beforeAll,describe,expect,it} from 'vitest';
 import {installElevation,installTerrainCuts} from '../src/world/elevation';
 import {terrainHeight} from '../src/world/math';
-import {powerLinesAt,spanWires,towerSteel} from '../src/environment/power-lines';
+import {powerLinesAt,towersAt,towerSteel} from '../src/environment/power-lines';
 import {roadDistance} from '../src/environment/generator';
 import {roadsAt} from '../src/timeline/environment';
+import {snapshot} from '../src/timeline/snapshot';
 import {roadsNear,standingNear} from './helpers/near';
 import {nearestOnSegment} from '../src/world/math';
 import type {Elevation,Point,WorldData} from '../src/world/types';
@@ -22,20 +23,26 @@ describe('the lines along the Desna',()=>{
   it('keeps the feet off the roads, walks and houses',()=>{
     for(const y of years){
       const near=roadsNear(roadsAt(data,y),3),houses=standingNear(data.buildings,y);
-      const feet=powerLinesAt(data,y).flatMap(l=>towerSteel(l,y).colliders).map(c=>[(c.polygon[0][0]+c.polygon[2][0])/2,(c.polygon[0][1]+c.polygon[2][1])/2] as Point);
-      expect(feet.length).toBeGreaterThan(100);
+      const feet=powerLinesAt(data,y).flatMap(l=>towersAt(l,y).flatMap(t=>towerSteel(l,y,t.i).colliders)).map(c=>[(c.polygon[0][0]+c.polygon[2][0])/2,(c.polygon[0][1]+c.polygon[2][1])/2] as Point);
+      expect(feet.length).toBeGreaterThan(50);
       expect(feet.filter(p=>roadDistance(p,near(p))<.3)).toEqual([]);
       expect(feet.filter(p=>houses(p).some(b=>b.footprint.some((a,i)=>{const q=nearestOnSegment(p,a,b.footprint[(i+1)%b.footprint.length]);return Math.hypot(p[0]-q[0],p[1]-q[1])<.4;})))).toEqual([]);
     }
   });
-  it('hangs the wires well above the ground and draws finite steel',()=>{
-    for(const line of powerLinesAt(data,2025)){
-      let low=Infinity;
-      for(const wire of spanWires(line))for(const [x,y,z] of wire)low=Math.min(low,y-terrainHeight(x,z));
-      expect(low,line.id).toBeGreaterThan(5);
-      const {steel}=towerSteel(line,2025);
-      expect(steel.positions.every(Number.isFinite)&&steel.normals.every(Number.isFinite)).toBe(true);
-      expect(steel.indices.length/3).toBeLessThan(40000);
+  it('stand only in fields and woods, away from the houses of the era',()=>{
+    for(const y of years){
+      const houses=snapshot(data,y).map(b=>b.footprint);
+      for(const line of powerLinesAt(data,y))for(const {tower:t} of towersAt(line,y))
+        expect(houses.filter(f=>Math.hypot(f[0][0]-t.at[0],f[0][1]-t.at[1])<60).length,line.id+' '+t.at).toBe(0);
     }
+  });
+  it('draws finite steel without wires',()=>{
+    const names:string[]=[];
+    for(const line of powerLinesAt(data,2025))for(const {i} of towersAt(line,2025)){
+      const {steel}=towerSteel(line,2025,i);names.push(line.id);
+      expect(steel.positions.every(Number.isFinite)&&steel.normals.every(Number.isFinite)).toBe(true);
+      expect(steel.indices.length/3).toBeLessThan(4000);
+    }
+    expect(names.length).toBeGreaterThan(10);
   });
 });

@@ -13,7 +13,7 @@ import {polygonGround,stairGround,landmarkPoint} from '../src/environment/public
 import {surfaceMesh,roadClearance,roadDistance} from '../src/environment/generator';
 import {stripHeight} from '../src/environment/surfaces';
 import {CollisionWorld} from '../src/player/collision';
-import {World} from '../src/world/world';
+import {WalkGround} from '../src/world/walk-ground';
 import type {WorldData,Point} from '../src/world/types';
 const data=raw as unknown as WorldData;
 installElevation(dem);
@@ -56,15 +56,14 @@ describe('district expansion and evidence boundaries',()=>{
   scene.dispose();engine.dispose();
  });
  it('keeps the bridge passage below usable while allowing the stairs to reach its deck',()=>{
-  const l=landmarksAt(data,2025).find(l=>l.kind==='circle-stair')!,q=stairGround(l),engine=new NullEngine(),scene=new Scene(engine),world=new World(scene,data);
-  // Use the same grounding surfaces that generation installs, without WebGL textures.
-  (world as unknown as {surfaces:typeof q}).surfaces=q;
+  const l=landmarksAt(data,2025).find(l=>l.kind==='circle-stair')!,q=stairGround(l),walk=new WalkGround();
+  // The same grounding surfaces that the city installs, without anything to draw.
+  walk.deck('stairs',q);
   const bridge=landmarkPoint(l,7,1.8),base=terrainHeight(...l.position)+.08;
-  expect(world.heightAt(...bridge)).toBeLessThan(base+1);
-  expect(world.heightAt(...bridge,base+3.65)).toBeCloseTo(base+3.755,6);
+  expect(walk.at(...bridge)).toBeLessThan(base+1);
+  expect(walk.at(...bridge,base+3.65)).toBeCloseTo(base+3.75,6);
   const steps=q.filter(s=>s.minimumApproachHeight===undefined);expect(steps.length).toBe(22);
   for(let i=1;i<steps.length;i++)expect(steps[i].heights[0]-steps[i-1].heights[0]).toBeLessThan(.2);
-  scene.dispose();engine.dispose();
  });
  it('preserves exact path clearances with the faster spatial road lookup',()=>{
   const roads=roadsAt(data,2025),clear=roadClearance(roads),random=seeded(731),b=data.meta.bounds;

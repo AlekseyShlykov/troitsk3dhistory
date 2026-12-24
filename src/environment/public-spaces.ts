@@ -6,8 +6,9 @@ import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {Scene} from '@babylonjs/core/scene';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {Batches} from './batch';
-import type {Collider,CollisionWorld} from '../player/collision';
-import {terrainHeight} from '../world/math';
+import type {Collider,Solids} from '../player/collision';
+import {polygonTester,terrainHeight} from '../world/math';
+import {elevation} from '../world/elevation';
 import type {Landmark,Point,PublicSpace} from '../world/types';
 import {stripQuads,type GroundStrip} from './surfaces';
 export {spacesAt,landmarksAt} from '../timeline/environment';
@@ -25,6 +26,47 @@ export function polygonGround(points:Point[],lift:number):GroundStrip[]{
     const q=[a,c,b,b];out.push({points:q,heights:q.map(p=>terrainHeight(...p)+lift),bounds:[Math.min(a[0],b[0],c[0]),Math.min(a[1],b[1],c[1]),Math.max(a[0],b[0],c[0]),Math.max(a[1],b[1],c[1])]});
   };
   for(let i=0;i<indices.length;i+=3)triangle(points[indices[i]],points[indices[i+1]],points[indices[i+2]]);
+  return out;
+}
+/** A field of many hectares lies exactly on the elevation grid: whole triangles of the
+ * grid inside it, and those on its edge clipped by the outline. */
+export function fieldGround(points:Point[],lift:number):GroundStrip[]{
+  const grid=elevation();if(!grid)return polygonGround(points,lift);
+  const out:GroundStrip[]=[],{x0,z0,step}=grid,inside=polygonTester(points);
+  const add=(a:Point,b:Point,c:Point)=>{
+    if((b[0]-a[0])*(c[1]-a[1])<(b[1]-a[1])*(c[0]-a[0]))[b,c]=[c,b];
+    const q=[a,c,b,b];out.push({points:q,heights:q.map(p=>terrainHeight(...p)+lift),bounds:[Math.min(a[0],b[0],c[0]),Math.min(a[1],b[1],c[1]),Math.max(a[0],b[0],c[0]),Math.max(a[1],b[1],c[1])]});
+  };
+  /** The outline cut by the three sides of a triangle of the grid. */
+  const clip=(t:Point[])=>{
+    let ring=points;
+    for(let i=0;i<3&&ring.length;i++){
+      const a=t[i],b=t[(i+1)%3],side=(p:Point)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),next:Point[]=[];
+      ring.forEach((p,k)=>{
+        const q=ring[(k+1)%ring.length],u=side(p),v=side(q);
+        if(u>=0)next.push(p);
+        if(u>=0!==v>=0){const s=u/(u-v);next.push([p[0]+(q[0]-p[0])*s,p[1]+(q[1]-p[1])*s]);}
+      });
+      ring=next;
+    }
+    if(ring.length<3)return;
+    const idx=earcut(ring.flat());
+    for(let i=0;i<idx.length;i+=3){
+      const [a,b,c]=[ring[idx[i]],ring[idx[i+1]],ring[idx[i+2]]];
+      if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))>.02)add(a,b,c);
+    }
+  };
+  const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]);
+  for(let j=Math.floor((Math.min(...zs)-z0)/step);z0+j*step<Math.max(...zs);j++)for(let i=Math.floor((Math.min(...xs)-x0)/step);x0+i*step<Math.max(...xs);i++){
+    const at=(di:number,dj:number):Point=>[x0+(i+di)*step,z0+(j+dj)*step],corners=[at(0,0),at(1,0),at(0,1),at(1,1)];
+    const box=[...at(0,0),...at(1,1)],touched=points.some((p,k)=>{
+      const q=points[(k+1)%points.length];
+      return Math.max(p[0],q[0])>=box[0]&&Math.min(p[0],q[0])<=box[2]&&Math.max(p[1],q[1])>=box[1]&&Math.min(p[1],q[1])<=box[3];
+    });
+    const [a,b,c,d]=corners;
+    if(touched){clip([a,b,c]);clip([b,d,c]);}
+    else if(inside(at(.5,.5))){add(a,b,c);add(b,d,c);}
+  }
   return out;
 }
 /** Approach polygons have no centreline. Only border their two long sides,
@@ -98,7 +140,7 @@ export function circleWall(scene:Scene,l:Landmark,mat:StandardMaterial){
   for(const ring of rings){for(let j=0;j<ring.length;j++){const a=start+j,b=start+(j+1)%ring.length;idx.push(a,n+a,b,b,n+a,n+b);}start+=ring.length;}
   const mesh=new Mesh(l.id+'-aperture',scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(p,idx,normals);vd.positions=p;vd.indices=idx;vd.normals=normals;vd.uvs=uv;vd.applyToMesh(mesh);mesh.material=mat;mat.backFaceCulling=false;mesh.isPickable=false;mesh.receiveShadows=true;mesh.freezeWorldMatrix();return mesh;
 }
-export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<string,StandardMaterial>,collision:CollisionWorld,meshes:Mesh[],footing?:number){
+export function renderLandmark(scene:Scene,l:Landmark,batch:Batches,m:Record<string,StandardMaterial>,collision:Solids,meshes:Mesh[],footing?:number){
   const ground=footing??terrainHeight(...l.position)+.08,yaw=l.yaw??0;
   const at=(s:number,h:number,d:number)=>{const p=landmarkPoint(l,s,d);return new Vector3(p[0],ground+h,p[1]);};
   const box=(key:string,mat:StandardMaterial,s:number,h:number,d:number,w:number,height:number,depth:number)=>batch.add('landmark-'+key,'box',mat,at(s,h,d),new Vector3(w,height,depth),yaw);

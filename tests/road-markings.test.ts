@@ -16,7 +16,7 @@ describe('panorama-reviewed road paint',()=>{
   // Photographs of 1978–1981 show a worn dashed line on Калужское шоссе; the town streets have none.
   expect([...named(1985)]).toEqual(['Калужское шоссе']);
   expect(markingsAt(data,1985).every(m=>m.center==='dashed'&&!m.edges)).toBe(true);
-  for(const m of markingsAt(data,2025)){expect(roadsAt(data,2025).some(r=>r.id===m.route),m.route).toBe(true);expect(m.evidence.some(e=>e==='road-marking-panoramas-2026'||/^(aq|mv|in)-/.test(e)),m.route).toBe(true);}
+  for(const m of markingsAt(data,2025)){expect(roadsAt(data,2025).some(r=>r.id===m.route),m.route).toBe(true);expect(m.evidence.some(e=>e==='road-marking-panoramas-2026'||/^(aq|mv|in|gd)-/.test(e)),m.route).toBe(true);}
  });
  it('places OSM zebra crossings on vehicle roads',()=>{
   expect(crossingsAt(data,2025).length).toBeGreaterThan(20);

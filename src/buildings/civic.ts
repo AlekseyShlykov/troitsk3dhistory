@@ -1,7 +1,7 @@
 import type {Scene} from '@babylonjs/core/scene';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
-import {material} from '../environment/materials';
+import {paint} from '../environment/materials';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {Building,Year} from '../world/types';
 import type {Batches} from '../environment/batch';
@@ -16,9 +16,9 @@ import {passageCut,passageOf} from './passage';
 export function civicDetails(scene:Scene,b:Building,base:number,height:number,year:Year,batch:Batches,m:Record<string,StandardMaterial>,meshes:Mesh[]){
   const spec=b.civic!.value,book=spec.kind==='bookshop';
   if(year<spec.from)return;
-  const frame=spec.frameColor?material(scene,'civic-frame-'+b.id,spec.frameColor):m.trim;
+  const frame=spec.frameColor?paint(scene,'civic-frame-'+b.id,spec.frameColor):m.trim;
   const trimColor=spec.historicBefore&&year<spec.historicBefore?spec.historicTrimColor:spec.trimColor;
-  const trim=trimColor?material(scene,'civic-trim-'+b.id,trimColor):m.trim;
+  const trim=trimColor?paint(scene,'civic-trim-'+b.id+trimColor,trimColor):m.trim;
   const vault=spec.vault&&year>=spec.vault.from?spec.vault:undefined;
   for(const [i,a] of b.footprint.entries()){
     const p=b.footprint[(i+1)%b.footprint.length],dx=p[0]-a[0],dz=p[1]-a[1],len=Math.hypot(dx,dz),[nx,nz]=outwardNormal(b.footprint,i),yaw=Math.atan2(dx,dz)+Math.PI/2;
@@ -36,7 +36,7 @@ export function civicDetails(scene:Scene,b:Building,base:number,height:number,ye
     if(spec.blankEdges?.includes(i)||vault?.edge===i||book&&!spec.glazedEdges.includes(i))continue;
     const cut=passageCut(b,i),passageTop=passageOf(b)?.height??0;
     const face=spec.faces?.find(f=>f.edge===i),count=face?.bays??Math.max(1,Math.floor(len/(spec.bayWidth??(book?2.3:3.3))));
-    for(const panel of spec.panels?.filter(p=>p.edge===i)??[]){const paint=material(scene,'civic-cladding-'+b.id+'-'+i+'-'+panel.fraction,panel.color);box('colour-cladding',paint,panel.fraction,height/2,panel.width,height-.3,.09);}
+    for(const panel of spec.panels?.filter(p=>p.edge===i)??[]){const cladding=paint(scene,'civic-cladding-'+b.id+'-'+i+'-'+panel.fraction,panel.color);box('colour-cladding',cladding,panel.fraction,height/2,panel.width,height-.3,.09);}
     for(let j=0;j<count;j++){
       const f=(j+.5)/count;
       const floors=book||spec.upperRotunda?1:b.floors.value;

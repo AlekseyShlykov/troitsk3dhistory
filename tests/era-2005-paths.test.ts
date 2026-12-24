@@ -20,7 +20,7 @@ describe('owner-stated 2005 path network',()=>{
   // The institute walk, approaches and field paths have independent dates.
   // Lines along Калужское шоссе that the review of its two sides withdrew: 2005 had one carriageway (2026-12-23).
   // Routes of the institutes, Физическая, Научная and Черенкова are dated by the aerials of 1984 and 2004–2007 (2026-12-24).
-  const dated=(r:{periods?:{evidence:string[]}[]})=>r.periods?.some(p=>p.evidence.some(id=>/^in-/.test(id)));
+  const dated=(r:{periods?:{evidence:string[]}[]})=>r.periods?.some(p=>p.evidence.some(id=>/^(in|gd)-/.test(id)));
   const gap=new Set([...west.elements.map(e=>'osm-way-'+e.id),...highway.roads.filter(r=>'remove' in r).flatMap(r=>r.ids)]);
   const ids=(year:1985|2005|2025)=>new Set(roadsAt(data,year).filter(r=>r.points.some(p=>p[1]<1790)&&!gap.has(r.id.split('-scope-')[0])&&!r.id.startsWith('gf-')&&!r.id.startsWith('district22-')&&!r.id.startsWith('quarter-')&&!dated(r)).map(r=>r.id));
   const y2005=ids(2005),y2025=ids(2025);
@@ -30,7 +30,7 @@ describe('owner-stated 2005 path network',()=>{
   for(const id of spec.include)expect(all2005.has(id),id).toBe(!junction.modernOnly.includes(Number(id.split('-').at(-1)))&&!later.has(id));
   // Owner-stated 1985 backfill (2026-12-08) is separate; the historical 1985 set is unchanged.
   const backfill=(r:{periods?:{year:number;evidence:string[]}[]})=>r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-1985-paths-2026');
-  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('district22-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105'&&!r.id.startsWith('st-')&&!r.periods?.find(p=>p.year===1985)?.evidence.some(id=>/^(kw|kn|tx|dr|fz|gf|aq|mv|in)-/.test(id)))).toHaveLength(95); // −6 now dated by the satellite image of 1984 (2026-12-24); 2026-12-22 review routes are dated by their own photographs; // +13 лесных троп с продолжениями по просекам (22 декабря). st-: 8 photo-dated paths of the five-street review (2026-12-19); +Пушковых, Лесная and the Пионерская field road dated by 1977–86 photos and the 1984 aerial; removed the modern split at the southern junction; +Октябрьский NE stretch (PastVu 1984); +4 avenue ways, the turn north and its exit to Большая Октябрьская (aerial 1984, 2026-12-18)
+  expect(roadsAt(data,1985).filter(r=>!backfill(r)&&!r.id.startsWith('district22-')&&!r.id.startsWith('street-review-')&&!r.id.startsWith('grove-october8-sirenevy15-')&&r.id!=='osm-way-144338105'&&!r.id.startsWith('st-')&&!r.periods?.find(p=>p.year===1985)?.evidence.some(id=>/^(kw|kn|tx|dr|fz|gf|aq|mv|in|gd)-/.test(id)))).toHaveLength(94); // −1 re-dated with Городская (2026-12-24); −6 now dated by the satellite image of 1984 (2026-12-24); 2026-12-22 review routes are dated by their own photographs; // +13 лесных троп с продолжениями по просекам (22 декабря). st-: 8 photo-dated paths of the five-street review (2026-12-19); +Пушковых, Лесная and the Пионерская field road dated by 1977–86 photos and the 1984 aerial; removed the modern split at the southern junction; +Октябрьский NE stretch (PastVu 1984); +4 avenue ways, the turn north and its exit to Большая Октябрьская (aerial 1984, 2026-12-18)
   // +school field path, School 5 approach (dated photos) and the owner forest link (2026-12-15); +Kindergarten 3 east gate walk and Kindergarten 6 drive, loop and wicket path (photos 1975–1987, 2026-12-16)
   expect(roadsAt(data,1985).filter(r=>r.id.startsWith('street-review-'))).toHaveLength(4);
  });

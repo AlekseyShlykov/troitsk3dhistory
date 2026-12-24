@@ -62,8 +62,14 @@ export function constructionFrame(scene:Scene,b:Building,year:Year,batches:Batch
  return {meshes:[mesh],walls:[mesh],base,height:profile.bodyHeight};
 }
 
+type Crane={position:Point;height:number;yaw:number};
+export function craneSolid(id:string,{position:[x,z],height,yaw}:Crane){
+ const base=terrainHeight(x,z),c=Math.cos(yaw),s=Math.sin(yaw);
+ const polygon=[[-1.9,-1.9],[1.9,-1.9],[1.9,1.9],[-1.9,1.9]].map(([u,v]):Point=>[x+u*c+v*s,z-u*s+v*c]);
+ return {id,polygon,bottom:base-.1,top:base+height};
+}
 /** Static lattice crane. Reuse thin-instance batches for the diagonal braces. */
-export function towerCrane(id:string,crane:{position:Point;height:number;yaw:number},batch:Batches,m:Record<string,StandardMaterial>){
+export function towerCrane(crane:Crane,batch:Batches,m:Record<string,StandardMaterial>){
  const {position:[x,z],height:h,yaw}=crane,base=terrainHeight(x,z);
  const at=(s:number,y:number,d:number)=>new Vector3(x+s*Math.cos(yaw)+d*Math.sin(yaw),base+y,z-s*Math.sin(yaw)+d*Math.cos(yaw));
  const block=(mat:StandardMaterial,s:number,y:number,d:number,w:number,t:number,l:number)=>
@@ -92,6 +98,4 @@ export function towerCrane(id:string,crane:{position:Point;height:number;yaw:num
  for(const end of [-7,20])beam(at(0,h+6,0),at(0,h+1.55,end),.06,m.metal);
  block(m.metal,0,h-2.7,15,.05,5.4,.05);
  block(m.oxide,0,h-5.6,15,.34,.45,.32);
- const polygon:Point[]=[[-1.9,-1.9],[1.9,-1.9],[1.9,1.9],[-1.9,1.9]].map(([u,v])=>{const p=at(u,0,v);return [p.x,p.z];});
- return {id,polygon,bottom:base-.1,top:base+h};
 }

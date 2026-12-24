@@ -138,7 +138,7 @@ def main():
     if supplement.exists():elements+=building_relations(json.loads(supplement.read_text())['elements'])
     expansion=CONFIG.get('expansion')
     scope=[local(*p) for p in expansion['polygonWgs84']] if expansion else []
-    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json','mkr-v-west-2025.json','mkr-v-fabrika-2025.json','institutes-2025.json']:
+    for name in ['expansion-2025.json','yubileynaya-2025.json','yubileynaya-east-2025.json','pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json','mkr-v-west-2025.json','mkr-v-fabrika-2025.json','institutes-2025.json','gorodskaya-2025.json']:
         extension=ROOT/'data/raw/osm'/name
         if expansion and extension.exists():
             extra=json.loads(extension.read_text())['elements']
@@ -146,7 +146,7 @@ def main():
                 # Southern extract supplies fences/paths; new buildings in this
                 # request are limited to the north frontage, not the institute.
                 extra=[e for e in extra if 'building' not in e.get('tags',{}) or not e.get('geometry') or sum(p['lat'] for p in e['geometry'])/len(e['geometry'])>=55.4715]
-            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json','mkr-v-west-2025.json','mkr-v-fabrika-2025.json','institutes-2025.json'):
+            if name in ('pushkovykh-2025.json','kaluzhskoe-2025.json','oktyabrsky-ne-2025.json','kurochkina-2025.json','mkr-v-west-2025.json','mkr-v-fabrika-2025.json','institutes-2025.json','gorodskaya-2025.json'):
                 # The bbox extract also catches the large eastern forest and the
                 # industrial zone; keep landuse/natural areas whose centre lies in scope.
                 def inside(q,poly):
@@ -503,7 +503,6 @@ def main():
     processed=condition(json.loads(terrain.read_text()),buildings,{**CONFIG['terrainProcessing'], **grading})
     if scope:shape_terrain(processed, ROOT)
     (ROOT/'public/data/elevation.json').write_text(json.dumps(processed,separators=(',',':')))
-    (ROOT / 'data/processed/historical/world.json').write_text(json.dumps(data, ensure_ascii=False, indent=2))
     (ROOT / 'data/processed/geography/local.geojson').write_text(json.dumps(geo, ensure_ascii=False))
     with (ROOT / 'reports/building_inventory.csv').open('w') as f:
         writer = csv.writer(f,lineterminator='\n')

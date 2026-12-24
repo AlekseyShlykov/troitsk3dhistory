@@ -3,7 +3,8 @@
 Owner request 2026-12-23. The rows are data/overrides/mkr-v-fabrika-houses-2026-12-23/<part>.json
 (format: docs/facade-spec.md): `houses` are drawn by facade_spec.py, `cottages`
 name one of five small-house models of src/buildings/cottage.ts, `garageRows`
-are long sheds with a gate per bay. Everything is `inferred`; photographs and
+are long sheds with a gate per bay, `drop` leaves out mapped sheds that nobody
+sees from a street. Everything is `inferred`; photographs and
 panoramas were viewed for comparison only.
 """
 import json
@@ -12,7 +13,7 @@ import math
 from era_parts import attr, reference_building
 from facade_spec import apply_facades
 
-FOLDERS = ('mkr-v-fabrika-houses-2026-12-23', 'institutes-houses-2026-12-24')
+FOLDERS = ('mkr-v-fabrika-houses-2026-12-23', 'institutes-houses-2026-12-24', 'gorodskaya-houses-2026-12-24')
 YEARS = (1985, 2005, 2025)
 COTTAGES = {'A': (1, 4.6), 'B': (1, 4.7), 'C': (2, 6.0), 'D': (2, 7.6), 'E': (1, 2.8)}
 COTTAGE_NOTE = 'Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.'
@@ -155,5 +156,12 @@ def apply_town_houses(data, root):
             _cottage(data, by, row, _refs(groups, row, part))
         count['houses'] += len(spec.get('houses', []))
         count['cottages'] += len(spec.get('cottages', []))
+        gone = set(spec.get('drop', []))
+        assert gone <= set(by) and not gone & set(seen), '%s drops unknown or described houses' % part
+        if gone:
+            data['buildings'][:] = [b for b in data['buildings'] if b['id'] not in gone]
+            for i in gone:
+                del by[i]
+            count['dropped'] = count.get('dropped', 0)+len(gone)
     print('Town houses:', count)
     return aprons

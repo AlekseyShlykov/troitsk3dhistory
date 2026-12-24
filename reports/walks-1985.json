@@ -1,14 +1,15 @@
 {
   "year": 1985,
   "summary": {
-    "route": 1130,
-    "site": 217,
+    "route": 1214,
+    "site": 233,
     "loop": 9,
-    "boundary": 34,
+    "boundary": 26,
     "forest-edge": 1,
-    "field-edge": 1,
-    "clearing": 2,
+    "field-edge": 8,
+    "clearing": 4,
     "stair": 1,
+    "yard": 1,
     "riverbank": 1
   },
   "walkingOnlyComponents": [],
@@ -1099,7 +1100,7 @@
     ],
     "osm-way-45855029": [
       "route:osm-way-28042573",
-      "boundary"
+      "route:osm-way-683658846"
     ],
     "osm-way-145207127": [
       "route:quarter-highway-pocket-izmiran-e-85",
@@ -1107,7 +1108,7 @@
     ],
     "osm-way-145210725": [
       "route:osm-way-45855029",
-      "boundary"
+      "route:osm-way-683658846"
     ],
     "osm-way-145210734": [
       "route:osm-way-521778921",
@@ -1144,6 +1145,10 @@
     "osm-way-553210730": [
       "route:osm-way-49055869",
       "route:osm-way-49055868"
+    ],
+    "osm-way-702236696": [
+      "clearing:gd-usgs-1984",
+      "route:osm-way-214672521"
     ],
     "osm-way-28069265": [
       "route:osm-way-47651699",
@@ -1218,7 +1223,7 @@
       "route:quarter-centre-exit34"
     ],
     "osm-way-288347379": [
-      "boundary",
+      "route:osm-way-486545024",
       "route:osm-way-46876801"
     ],
     "osm-way-486539814": [
@@ -1318,7 +1323,7 @@
       "route:osm-way-96992619"
     ],
     "osm-way-47463156": [
-      "site:quarter-factory-space-bank-spot-1985",
+      "route:quarter-za-beach-lane-85",
       "route:quarter-factory-bank-link"
     ],
     "osm-way-240866529": [
@@ -1440,6 +1445,18 @@
     "osm-way-1023933110": [
       "route:osm-way-49055862",
       "route:osm-way-49055868"
+    ],
+    "osm-way-44880002": [
+      "route:osm-way-47513104",
+      "route:osm-way-691689070"
+    ],
+    "osm-way-691689069": [
+      "route:osm-way-691689070",
+      "route:osm-way-44880003"
+    ],
+    "osm-way-691689070": [
+      "route:osm-way-44880002",
+      "route:osm-way-691689069"
     ],
     "if-trail-west-ride": [
       "route:osm-way-85608716",
@@ -1695,7 +1712,7 @@
     ],
     "kz-desna-road-path-22": [
       "route:kz-desna-road-path-21",
-      "riverbank:dr-pv-2687576"
+      "route:quarter-za-west-road-85"
     ],
     "kz-desna-road-path-23": [
       "route:osm-way-47704413",
@@ -1744,10 +1761,6 @@
     "kz-tekstilshchikov-join-0": [
       "route:osm-way-486539814",
       "route:osm-way-1167451621"
-    ],
-    "kz-tekstilshchikov-join-2": [
-      "boundary",
-      "boundary"
     ],
     "kz-wedge-north-join-0": [
       "route:osm-way-90924484",
@@ -1851,7 +1864,7 @@
     ],
     "quarter-factory-old-bank-road-85": [
       "route:osm-way-40001860",
-      "site:mv-factory-tank"
+      "route:quarter-za-yard-lane"
     ],
     "quarter-factory-weir-n": [
       "route:quarter-factory-old-bank-road-85",
@@ -1999,11 +2012,11 @@
     ],
     "quarter-highway-shoulder-l-85": [
       "route:osm-way-139070954",
-      "boundary"
+      "route:quarter-tr-shoulder-l-85"
     ],
     "quarter-highway-shoulder-r-85": [
       "route:osm-way-541951531",
-      "route:osm-way-541951534"
+      "route:quarter-tr-shoulder-r-85"
     ],
     "quarter-highway-physics-forest": [
       "route:osm-way-27950210",
@@ -2422,16 +2435,16 @@
       "site:osm-way-214687421"
     ],
     "quarter-private-sds-1-door-85": [
-      "boundary",
-      "boundary"
+      "route:osm-way-391333615",
+      "site:mv-private-old-sad-s2"
     ],
     "quarter-private-sds-3-door-85": [
-      "boundary",
-      "boundary"
+      "route:osm-way-391333615",
+      "site:mv-private-old-sad-s4"
     ],
     "quarter-private-sds-4-door-85": [
-      "boundary",
-      "boundary"
+      "route:quarter-private-sadovaya-old",
+      "site:mv-private-old-sad-9"
     ],
     "quarter-private-uch-0-door-85": [
       "route:osm-way-46876801",
@@ -2728,6 +2741,198 @@
     "quarter-solnechny-trail-85": [
       "route:quarter-solnechny-b2-85",
       "route:osm-way-47521029"
+    ],
+    "quarter-go-track-85": [
+      "route:osm-way-486545024",
+      "route:quarter-go-track-85-e"
+    ],
+    "quarter-go-track-85-e": [
+      "route:quarter-go-track-85",
+      "route:quarter-va-old-85"
+    ],
+    "quarter-go-school-e-85": [
+      "route:osm-way-502708480",
+      "route:quarter-go-school-n-85"
+    ],
+    "quarter-go-school-n-85": [
+      "route:quarter-go-school-e-85",
+      "route:osm-way-47513104"
+    ],
+    "quarter-go-bogorodskoe-85": [
+      "route:osm-way-47513104",
+      "route:quarter-go-ravine-n-85"
+    ],
+    "quarter-go-ravine-n-85": [
+      "route:quarter-go-school-n-85",
+      "route:quarter-go-bogorodskoe-85"
+    ],
+    "quarter-go-field-s-85": [
+      "route:quarter-go-school-e-85",
+      "route:quarter-go-ravine-s-85"
+    ],
+    "quarter-go-ravine-e-85": [
+      "route:quarter-go-field-s-85",
+      "site:quarter-go-space-farm-yard-1985"
+    ],
+    "quarter-go-ravine-s-85": [
+      "route:quarter-go-field-s-85",
+      "route:quarter-go-track-85"
+    ],
+    "quarter-tr-shoulder-l-85": [
+      "route:quarter-highway-shoulder-l-85",
+      "route:quarter-va-shoulder-l-85"
+    ],
+    "quarter-tr-shoulder-r-85": [
+      "route:quarter-highway-shoulder-r-85",
+      "route:quarter-va-shoulder-r-85"
+    ],
+    "quarter-tr-fence-walk": [
+      "route:osm-way-692384204",
+      "route:quarter-tr-har-85"
+    ],
+    "quarter-tr-gate-walk-e1": [
+      "route:quarter-tr-nw-85",
+      "route:osm-way-692384204"
+    ],
+    "quarter-tr-field-a": [
+      "field-edge:gd-usgs-1984",
+      "route:osm-way-27945871"
+    ],
+    "quarter-tr-field-b": [
+      "clearing:gd-usgs-1984",
+      "route:quarter-tr-field-a"
+    ],
+    "quarter-tr-garage-85": [
+      "yard:gd-usgs-1984",
+      "route:osm-way-683658846"
+    ],
+    "quarter-va-shoulder-l-85": [
+      "route:quarter-tr-shoulder-l-85",
+      "boundary"
+    ],
+    "quarter-va-shoulder-r-85": [
+      "route:quarter-tr-shoulder-r-85",
+      "boundary"
+    ],
+    "quarter-va-field-85-e": [
+      "route:quarter-va-field-85",
+      "boundary"
+    ],
+    "quarter-va-field-85-n": [
+      "route:quarter-va-shoulder-r-85",
+      "boundary"
+    ],
+    "quarter-va-gate-595563317a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563317"
+    ],
+    "quarter-va-gate-595563321a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563321"
+    ],
+    "quarter-va-gate-595563318a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563318"
+    ],
+    "quarter-va-gate-595563319a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563319"
+    ],
+    "quarter-va-gate-595563328a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563328"
+    ],
+    "quarter-va-gate-e8a": [
+      "route:quarter-va-old-85",
+      "site:gd-vatutinki-e8"
+    ],
+    "quarter-va-gate-e9a": [
+      "route:quarter-va-old-85",
+      "route:quarter-va-gate-595563328a"
+    ],
+    "quarter-va-gate-595563327a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563327"
+    ],
+    "quarter-va-gate-595563326a": [
+      "route:quarter-va-old-85",
+      "route:quarter-va-gate-595563327a"
+    ],
+    "quarter-va-gate-595563322a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-595563322"
+    ],
+    "quarter-va-gate-595563331a": [
+      "route:quarter-va-old-85",
+      "route:quarter-va-shoulder-l-85"
+    ],
+    "quarter-va-gate-w6a": [
+      "route:osm-way-1163497945",
+      "site:gd-vatutinki-w6"
+    ],
+    "quarter-va-gate-w7a": [
+      "route:quarter-va-old-85",
+      "route:osm-way-1163497945"
+    ],
+    "quarter-va-gate-k1a": [
+      "route:quarter-va-old-85",
+      "site:gd-vatutinki-k1"
+    ],
+    "quarter-va-gate-w20a": [
+      "route:quarter-va-old-85",
+      "site:gd-vatutinki-w20"
+    ],
+    "quarter-va-way-956409419a": [
+      "route:quarter-va-old-85",
+      "site:osm-way-956409419"
+    ],
+    "quarter-vi-field-n": [
+      "route:osm-way-790914489",
+      "route:quarter-vi-field-w"
+    ],
+    "quarter-vi-field-w": [
+      "route:quarter-vi-field-n",
+      "site:quarter-gw-space-field-south-85-1985"
+    ],
+    "quarter-vi-field-foot": [
+      "field-edge:gd-usgs-1984",
+      "route:quarter-vi-field-s"
+    ],
+    "quarter-vi-field-c": [
+      "field-edge:gd-usgs-1984",
+      "site:quarter-gw-space-field-south-85-1985"
+    ],
+    "quarter-vi-field-e": [
+      "field-edge:gd-usgs-1984",
+      "field-edge:gd-usgs-1984"
+    ],
+    "quarter-vi-field-s": [
+      "field-edge:gd-usgs-1984",
+      "route:quarter-vi-field-foot"
+    ],
+    "quarter-za-north-track-85": [
+      "route:quarter-za-zarechnaya-85",
+      "field-edge:gd-usgs-1984"
+    ],
+    "quarter-za-beach-lane-85": [
+      "route:osm-way-47463154",
+      "route:osm-way-47463156"
+    ],
+    "quarter-za-bank-path-85": [
+      "route:quarter-za-beach-lane-85",
+      "riverbank:gd-pv-1012372"
+    ],
+    "quarter-za-bank-steps-85": [
+      "route:osm-way-47463154",
+      "route:quarter-za-bank-path-85"
+    ],
+    "quarter-za-bank-end-85": [
+      "route:osm-way-47463154",
+      "route:quarter-za-bank-path-85"
+    ],
+    "quarter-za-west-road-85": [
+      "route:kz-desna-road-path-22",
+      "route:osm-way-124650341-scope-1"
     ],
     "street-review-10-east-walk": [
       "route:osm-way-1139282802",

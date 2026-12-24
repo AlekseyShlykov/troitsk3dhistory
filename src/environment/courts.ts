@@ -3,7 +3,7 @@ import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial'
 import {terrainHeight} from '../world/math';
 import type {Point,WorldData,Year} from '../world/types';
 import type {Batches} from './batch';
-import type {CollisionWorld} from '../player/collision';
+import type {Solids} from '../player/collision';
 import type {GroundStrip} from './surfaces';
 
 export {courtsAt} from '../timeline/environment';
@@ -43,7 +43,7 @@ export function courtRamp(points:Point[],soil=terrainHeight):GroundStrip {
   const top=courtSurface(points).heights[0];return {points:p,heights:[soil(...p[0])+.035,soil(...p[1])+.035,top,top],bounds:[Math.min(...p.map(p=>p[0])),Math.min(...p.map(p=>p[1])),Math.max(...p.map(p=>p[0])),Math.max(...p.map(p=>p[1]))]};
 }
 /** Summer rink: the project always shows summer, so no winter ice. */
-export function hockeyCourt(points:Point[],batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,style:'wood-low'|'modern'='modern',boardHeight=.8) {
+export function hockeyCourt(points:Point[],batches:Batches,mats:Record<string,StandardMaterial>,collision:Solids,style:'wood-low'|'modern'='modern',boardHeight=.8) {
   const origin:Point=[(points[0][0]+points[2][0])/2,(points[0][1]+points[2][1])/2];
   const width=Math.hypot(points[1][0]-points[0][0],points[1][1]-points[0][1]),length=Math.hypot(points[2][0]-points[1][0],points[2][1]-points[1][1]);
   const ux:Point=[(points[1][0]-points[0][0])/width,(points[1][1]-points[0][1])/width],uz:Point=[(points[2][0]-points[1][0])/length,(points[2][1]-points[1][1])/length];

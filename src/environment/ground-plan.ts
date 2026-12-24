@@ -7,7 +7,7 @@ import {parkingGround,parkingKerbs} from './parking';
 import {sportsGround,trackGround} from './sports';
 import {courtSurface,courtRamp,courtApron} from './courts';
 import {stopsAt,stopPlatform} from './stops';
-import {spaceGround,planterGround,walkKerbs,playSurface} from './public-spaces';
+import {fieldGround,spaceGround,planterGround,walkKerbs,playSurface} from './public-spaces';
 import {lawnHeight} from './lawn';
 import {streetGround} from './street-ground';
 import {boulevardRoutes,boulevardPaving} from './sirenevy-boulevard';
@@ -53,6 +53,7 @@ export function groundPlan(data:WorldData,year:Year,buildings:Building[],sites:M
       layer(o.id,playSurface(o.position,o.width??8,o.depth??5,o.yaw??0),o.color==='red'?'playRedRubber':'playRubber',9);
     }
     for(const space of spacesAt(data,year)){
+      if(space.style==='field'){layer(space.id,fieldGround(space.points,.012),'field',1);continue;}
       if(space.style==='rubber'||space.style==='sand'){
         layer(space.id,spaceGround(space),space.style==='sand'?'bare':space.rubberColor==='blue'?'playBlueRubber':space.rubberColor==='red'?'playRedRubber':'playRubber',9);
         continue;

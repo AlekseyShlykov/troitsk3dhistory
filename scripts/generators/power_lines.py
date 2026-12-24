@@ -1,14 +1,20 @@
-"""Воздушные линии электропередачи вдоль поймы Десны (owner request 2026-12-23).
+"""Опоры линий электропередачи в поле и в лесу (owner requests 2026-12-23 and 2026-12-24).
 
 data/overrides/power-lines-2026-12-23.json holds the mapped tower positions, the
 voltage and the years. A tower is `anchor` where the line turns or where a
 photograph shows the heavy type, otherwise `suspension`; `none` marks a bend that
 the map draws without a tower.
+
+The owner wants the pylons only in woods and fields: a tower is drawn in the eras
+in which no building stands within CLEAR metres of it. Wires are not drawn at all.
 """
 import json
 import math
 
+from chronology import stage_at
+
 YEARS = (1985, 2005, 2025)
+CLEAR = 70
 
 
 def _turn(a, b, c):
@@ -22,6 +28,13 @@ def _off(p, a, b):
     t = max(0, min(1, ((p[0]-a[0])*dx+(p[1]-a[1])*dz)/((dx*dx+dz*dz) or 1)))
     q = (a[0]+dx*t, a[1]+dz*t)
     return math.dist(p, q), q, t
+
+
+def _open_years(at, houses):
+    """Eras in which the place is a field, a meadow or a wood."""
+    def near(ring):
+        return min(_off(at, a, b)[0] for a, b in zip(ring, ring[1:]+ring[:1])) < CLEAR
+    return [y for y in YEARS if not any(near(b['footprint']) for b in houses[y] if math.dist(at, b['footprint'][0]) < CLEAR+120)]
 
 
 def _corners(towers, i, reach):
@@ -68,7 +81,7 @@ def _open_fences(fences, lines):
     count = 0
     for line in lines:
         for t in line['towers']:
-            if t['kind'] == 'none':
+            if t['kind'] == 'none' or not t['years']:
                 continue
             r = REACH[line['voltage']][t['kind']]*1.42
             for f in fences:
@@ -93,6 +106,7 @@ def apply_power_lines(data, root):
         return
     spec, known = json.loads(p.read_text()), {e['id'] for e in data['evidence']}
     lines, moved = [], 0
+    houses = {y: [b for b in data['buildings'] if stage_at(b, y) != 'absent'] for y in YEARS}
     routes = [(p.get('width') or r['width'], p.get('points') or r['points']) for r in data['roads']+data['environment']['paths'] for p in r.get('periods') or []]
     for row in spec['lines']:
         assert row['voltage'] in (35, 110) and not set(row['evidence'])-known, row['key']
@@ -105,9 +119,9 @@ def apply_power_lines(data, root):
             assert kind in ('anchor', 'suspension', 'none')
             at = t['at'] if kind == 'none' else _beside_roads(t['at'], _corners(row['towers'], i, REACH[row['voltage']][kind]), routes)
             moved += at != t['at']
-            towers.append(dict(at=at, kind=kind, **({'pole': t['pole']} if t.get('pole') else {})))
+            towers.append(dict(at=at, kind=kind, years=[] if kind == 'none' else _open_years(t['at'], houses), **({'pole': t['pole']} if t.get('pole') else {})))
         lines.append(dict(id='power-'+row['key'], name=row['name'], voltage=row['voltage'], towers=towers,
                           years=row.get('eras', list(YEARS)), confidence='inferred', evidence=row['evidence'], note=spec['note']))
     data['environment']['powerLines'] = lines
     gaps = _open_fences(data['environment']['fences'], lines)
-    print('Power lines:', len(lines), 'towers:', sum(t['kind'] != 'none' for l in lines for t in l['towers']), 'moved off a path:', moved, 'fence gaps:', gaps)
+    print('Power lines:', len(lines), 'towers:', {y: sum(y in t['years'] for l in lines for t in l['towers']) for y in YEARS}, 'moved off a path:', moved, 'fence gaps:', gaps)

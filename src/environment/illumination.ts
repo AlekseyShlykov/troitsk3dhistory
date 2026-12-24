@@ -6,20 +6,29 @@ import type {UniformBuffer} from '@babylonjs/core/Materials/uniformBuffer';
 import type {Scene} from '@babylonjs/core/scene';
 import type {World} from '../world/world';
 import {seeded} from '../world/math';
+import type {Point} from '../world/types';
 
 export interface Lighting {night:number;wet:number;day:number;modern:number;windows:number}
 
-/** Two metres per texel. R is direct lamp falloff, G soft building contact.
- * Shared by every paved surface, with one upload per city rebuild. */
+const TEXELS=1024,HALF=TEXELS;
+/** Two metres per texel. R is direct lamp falloff, G soft building contact. Shared by every
+ * paved surface. The map covers two kilometres around the walker and is painted anew when
+ * they have left its middle, long before its edge comes out of the haze. */
 export function streetMap(scene:Scene){
-  const map=new DynamicTexture('street-illumination',1024,scene,true);
+  const map=new DynamicTexture('street-illumination',TEXELS,scene,true);
   map.wrapU=map.wrapV=Texture.CLAMP_ADDRESSMODE;
   const c=map.getContext() as CanvasRenderingContext2D;
-  function paint(world:World){
-    c.fillStyle='#000';c.fillRect(0,0,1024,1024);
-    c.save();c.translate(256,320);c.scale(.5,.5);
+  /** Corner of the map in metres. */
+  const corner:Point=[Infinity,Infinity];
+  const away=([x,z]:Point)=>Math.max(Math.abs(x-corner[0]-HALF),Math.abs(z-corner[1]-HALF))>HALF-724;
+  function paint(world:World,at:Point){
+    corner[0]=Math.round(at[0]/64)*64-HALF;corner[1]=Math.round(at[1]/64)*64-HALF;
+    const [x0,z0]=corner,inside=([x,z]:Point,pad:number)=>x>x0-pad&&x<x0+2*HALF+pad&&z>z0-pad&&z<z0+2*HALF+pad;
+    c.fillStyle='#000';c.fillRect(0,0,TEXELS,TEXELS);
+    c.save();c.scale(.5,.5);c.translate(-x0,-z0);
     c.lineJoin='round';
     for(const b of world.buildings){
+      if(!inside(b.footprint[0],200))continue;
       c.beginPath();for(const [x,z] of b.footprint)c.lineTo(x,z);c.closePath();
       for(const [w,g] of [[15,35],[8,85],[4,175]]){
         c.lineWidth=w;c.strokeStyle='rgb(0,'+g+',0)';c.stroke();
@@ -27,32 +36,34 @@ export function streetMap(scene:Scene){
     }
     c.globalCompositeOperation='lighten';
     for(const {x,z,radius} of world.lightSources){
+      if(!inside([x,z],radius))continue;
       const gradient=c.createRadialGradient(x,z,0,x,z,radius);
       gradient.addColorStop(0,'#ff0000');gradient.addColorStop(.4,'#a40000');gradient.addColorStop(1,'#000');
       c.fillStyle=gradient;c.fillRect(x-radius,z-radius,radius*2,radius*2);
     }
     c.restore();map.update(false);
   }
-  return {map,paint};
+  return {map,paint,corner,away};
 }
 
 class SurfaceLighting extends MaterialPluginBase{
-  constructor(m:StandardMaterial,private light:Lighting,private map:DynamicTexture,private sheen:number){
+  constructor(m:StandardMaterial,private light:Lighting,private street:StreetMap,private sheen:number){
     super(m,'StreetLighting',200,{},true,true);
   }
   getClassName(){return 'StreetLighting';}
-  getUniforms(){return {ubo:[{name:'streetState',size:4,type:'vec4'}],fragment:'#ifndef UNIFORMBUFFERS\nuniform vec4 streetState;\n#endif'};}
+  getUniforms(){return {ubo:[{name:'streetState',size:4,type:'vec4'},{name:'streetCorner',size:2,type:'vec2'}],fragment:'#ifndef UNIFORMBUFFERS\nuniform vec4 streetState;uniform vec2 streetCorner;\n#endif'};}
   getSamplers(samplers:string[]){samplers.push('streetMap');}
   bindForSubMesh(u:UniformBuffer){
     u.updateFloat4('streetState',this.light.night,this.light.wet*this.sheen,this.light.day,this.light.modern);
-    u.setTexture('streetMap',this.map);
+    u.updateFloat2('streetCorner',this.street.corner[0],this.street.corner[1]);
+    u.setTexture('streetMap',this.street.map);
   }
   getCustomCode(stage:string):Record<string,string>|null{
     if(stage!=='fragment')return null;
     return {
       CUSTOM_FRAGMENT_DEFINITIONS:'uniform sampler2D streetMap;',
       CUSTOM_FRAGMENT_BEFORE_FOG:`
-        vec2 coverage=texture2D(streetMap,(vPositionW.xz+vec2(512.,640.))/2048.).rg;
+        vec2 coverage=texture2D(streetMap,(vPositionW.xz-streetCorner)/2048.).rg;
         float wet=streetState.y;
         float pool=coverage.r*streetState.x;
         vec3 bulb=mix(vec3(1.,.57,.23),vec3(1.,.81,.53),streetState.w);
@@ -109,15 +120,15 @@ class RoomLighting extends MaterialPluginBase{
   }
 }
 
-export function lightSurfaces(world:World,light:Lighting,map:DynamicTexture){
-  for(const mat of world.scene.materials as StandardMaterial[]){
-    const n=mat.name;
-    if(/^(ground-|plaza-|summer-grass|gravel-footpath|road-marking)/.test(n)){
-      new SurfaceLighting(mat,light,map,/grass|gravel/.test(n)?.14:/curb|paving|slabs/.test(n)?.58:1);
-    }
-    if(n==='balcony-glass'||n.startsWith('panel-balcony-glazing-'))new RoomLighting(mat,light,false);
-    else if(mat.emissiveTexture?.name.startsWith('lit-'))new RoomLighting(mat,light,true);
+export type StreetMap=ReturnType<typeof streetMap>;
+/** Lamp pools and rain on what is paved, lit rooms behind the glass. Before the material is first drawn. */
+export function lightSurface(mat:StandardMaterial,light:Lighting,street:StreetMap){
+  const n=mat.name;
+  if(/^(ground-|plaza-|summer-grass|gravel-footpath|road-marking)/.test(n)){
+    new SurfaceLighting(mat,light,street,/grass|gravel/.test(n)?.14:/curb|paving|slabs/.test(n)?.58:1);
   }
+  if(n==='balcony-glass'||n.startsWith('panel-balcony-glazing-'))new RoomLighting(mat,light,false);
+  else if(mat.emissiveTexture?.name.startsWith('lit-'))new RoomLighting(mat,light,true);
 }
 
 /** Hand-drawn masks follow the diffuse atlas, including dark frames. */

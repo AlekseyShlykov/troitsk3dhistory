@@ -3,18 +3,30 @@ import {resolveSurfaces,SurfaceMask,subtractSurface} from '../src/environment/su
 import {stripQuads,stripHeight,type GroundStrip} from '../src/environment/surfaces';
 import {installElevation} from '../src/world/elevation';
 import type {Point} from '../src/world/types';
-import type {WorldData} from '../src/world/types';
-import {World} from '../src/world/world';
-import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
-import {Scene} from '@babylonjs/core/scene';
+import {WalkGround} from '../src/world/walk-ground';
+import {fieldGround} from '../src/environment/public-spaces';
+import {inPolygon,terrainHeight} from '../src/world/math';
 const flat={source:'test',url:'',sourceResolutionMetres:10,verticalDatum:'test',x0:-30,z0:-30,step:10,columns:7,rows:7,reference:0,min:0,max:0,heights:Array(49).fill(0)};
 installElevation(flat);
 const contains=(q:GroundStrip,p:Point)=>stripHeight(q,...p)!==null;
 describe('one physical surface at road intersections',()=>{
  it('grounds on the visible road after underlying grass has been cut away',()=>{
-  const engine=new NullEngine(),scene=new Scene(engine),world=new World(scene,{meta:{bounds:[-30,-30,30,30]}} as WorldData);
-  Reflect.set(world,'surfaces',[{points:[[-2,-2],[2,-2],[-2,2],[2,2]],heights:[-.4,-.4,-.4,-.4],bounds:[-2,-2,2,2]}]);
-  expect(world.heightAt(0,0)).toBeCloseTo(-.395,6);expect(world.heightAt(8,8)).toBeCloseTo(.005,6);scene.dispose();engine.dispose();
+  const walk=new WalkGround();
+  walk.deck('road',[{points:[[-2,-2],[2,-2],[-2,2],[2,2]],heights:[-.4,-.4,-.4,-.4],bounds:[-2,-2,2,2]}]);
+  expect(walk.at(0,0)).toBeCloseTo(-.4,6);expect(walk.at(8,8)).toBeCloseTo(0,6);
+  walk.undeck('road');expect(walk.at(0,0)).toBeCloseTo(0,6);
+ });
+ it('lays a ploughed field exactly on the relief, up to a concave outline',()=>{
+  installElevation({...flat,heights:Array.from({length:49},(_,i)=>Math.sin(i*1.7)*2)});
+  const outline:Point[]=[[-24,-22],[21,-17],[3,2],[23,24],[-19,17]],field=fieldGround(outline,.01);
+  const shoelace=(p:Point[])=>Math.abs(p.reduce((n,a,i)=>{const b=p[(i+1)%p.length];return n+a[0]*b[1]-b[0]*a[1];},0))/2;
+  expect(field.reduce((n,q)=>n+shoelace(q.points.slice(0,3)),0)).toBeCloseTo(shoelace(outline),0);
+  for(let x=-28.3;x<29;x+=1.7)for(let z=-28.1;z<29;z+=1.9){
+   const heights=field.map(q=>stripHeight(q,x,z)).filter((h):h is number=>h!==null);
+   if(inPolygon([x,z],outline))expect(heights[0]).toBeCloseTo(terrainHeight(x,z)+.01,6);
+   else expect(heights.length).toBe(0);
+  }
+  installElevation(flat);
  });
  it('removes overlaps and grass under every route without erasing junctions',()=>{
   const roads=[{id:'car',quads:stripQuads([[-12,0],[12,0]],5,.035),material:'asphalt',priority:20},{id:'walk',quads:stripQuads([[0,-12],[0,12]],2,.15),material:'walk',priority:50},{id:'grass-apron',quads:stripQuads([[-12,0],[12,0]],12,.01),material:'grass',priority:0}];

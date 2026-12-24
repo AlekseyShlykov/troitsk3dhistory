@@ -2086,24 +2086,6 @@
     }
   },
   {
-    "id": "osm-way-126082746",
-    "address": "Троицк, производственный корпус ТРИНИТИ",
-    "stage": "complete",
-    "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
-    },
-    "presence": {
-      "value": "Контур и место сняты с аэроснимков. За лесом с шоссе не виден, фасад условный. Для 1985 года облик предположительно тот же.",
-      "confidence": "inferred",
-      "evidence": [
-        "mv-esri-now",
-        "mv-esri-2014"
-      ]
-    }
-  },
-  {
     "id": "osm-way-145207115",
     "address": "Калужское шоссе, дом у АЗС",
     "stage": "complete",
@@ -2415,6 +2397,26 @@
     }
   },
   {
+    "id": "osm-way-214641261",
+    "address": "Калужское шоссе, 4 · корпус у северной ограды",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Корпус у границы с ИЗМИРАН, есть на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-269193517",
     "address": "Калужское шоссе, 14 (столовая и конференц-зал ИФВД)",
     "stage": "complete",
@@ -2566,6 +2568,23 @@
     }
   },
   {
+    "id": "osm-way-214652706",
+    "address": "ТРИНИТИ, лабораторный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-214657846",
     "address": "Unidentified building",
     "stage": "complete",
@@ -2617,6 +2636,26 @@
     }
   },
   {
+    "id": "osm-way-214657850",
+    "address": "ТРИНИТИ, корпус между аллеями",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Большой корпус 66 на 45 метров у главной аллеи; на снимке 1984 года виден его восточный край. Высота и фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-791298787",
     "address": "Октябрьский проспект, 18",
     "stage": "complete",
@@ -2647,6 +2686,26 @@
       "confidence": "unknown",
       "evidence": [
         "osm-versions-2025"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672567",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
       ]
     }
   },
@@ -3526,10 +3585,13 @@
       "evidence": []
     },
     "presence": {
-      "value": "Only current mapped presence evidenced; older absence is unknown. Not carried into 1985/2005 without dated evidence.",
-      "confidence": "unknown",
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
       "evidence": [
-        "osm-versions-2025"
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
       ]
     }
   },
@@ -4997,6 +5059,26 @@
     }
   },
   {
+    "id": "osm-way-214687374",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
     "id": "osm-way-214687380",
     "address": "Садовая улица, 3",
     "stage": "complete",
@@ -5032,6 +5114,26 @@
         "mv-esri-now",
         "mv-esri-2014",
         "kw-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687436",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
       ]
     }
   },
@@ -5722,6 +5824,25 @@
         "mv-esri-now",
         "mv-esri-2014",
         "mv-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-691709647",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом старого посёлка: крыша видна на перечисленных снимках, отделка предположительна. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
       ]
     }
   },
@@ -6796,6 +6917,1772 @@
         "in-etomesto-2007",
         "in-esri-now",
         "in-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082729",
+    "address": "улица Пушковых, 12с103",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Шестиэтажный лабораторный корпус из красного кирпича: сплошные ленты окон, одно узкое окно на этаж в торце, пожарная лестница, надстройка на крыше – по фото 1989 года. Выносная лестничная башня видна сверху. На снимке 1984 года корпус ещё без крыши, поэтому в 1985 году окна показаны тёмными проёмами.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082731",
+    "address": "ТРИНИТИ, корпус у ворот № 4",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Высокий зал к северо-востоку от центрального корпуса, стоит на снимке 1984 года. Высота по тени, фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082733",
+    "address": "ТРИНИТИ, корпус 1 токамака",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Высокий белый зал, на снимке 1984 года уже под крышей; высота 20–22 м по длине тени. Тёмная низкая пристройка вдоль северо-восточной стены видна сверху. Лента окон наверху и ворота предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082734",
+    "address": "ТРИНИТИ, корпус 2 токамака",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Высокий зал у юго-восточной дороги, стоит на снимке 1984 года; в 2024–2025 годах крышу меняют. Высота по тени, фасады предположительно по образцу соседних.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082738",
+    "address": "ТРИНИТИ, корпус у восточной дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Высокий зал у восточной границы, стоит на снимке 1984 года. Высота по тени, фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082740",
+    "address": "ТРИНИТИ, экспериментальный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Самый большой корпус, 23 тысячи м² под одной плоской крышей с шестью полосами световых фонарей; стоит уже на снимке 1984 года. На фото 1980 года в глубине видна такая же длинная низкая стена: светлый низ, тёмная лента окон и белый карниз. Высота около 11 м по тени, число и места ворот предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-661322",
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082744",
+    "address": "ТРИНИТИ, производственный двор, длинный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на снимке 1984 года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-126082745",
+    "address": "ТРИНИТИ, южный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Корпус 60 на 51 метр с рёбрами на крыше, стоит уже в 1984 году. Высота по тени, фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-145207988",
+    "address": "ТРИНИТИ, производственный двор, цех",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на снимке 1984 года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-145207989",
+    "address": "ТРИНИТИ, производственный двор, цех у леса",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на снимке 1984 года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214641256",
+    "address": "ТРИНИТИ, склад у юго-восточной дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652703",
+    "address": "ТРИНИТИ, лабораторный корпус с залом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652704",
+    "address": "ТРИНИТИ, корпус у внутренней дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652705",
+    "address": "ТРИНИТИ, административный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Пятиэтажный корпус в белой плитке с квадратными окнами и остеклённым двухэтажным вестибюлем справа – по двум фото 1994 года; на них же глухое белое крыло справа. Задняя сторона предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "mv-pv-1534651",
+        "mv-pv-1787897",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652707",
+    "address": "ТРИНИТИ, склад",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652708",
+    "address": "ТРИНИТИ, мастерские",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652709",
+    "address": "ТРИНИТИ, конференц-зал",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинная глухая белая стена с тёмным цоколем правее вестибюля – по фото 1994 года; остальные стены предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "mv-pv-1534651",
+        "mv-pv-1787897",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652710",
+    "address": "ТРИНИТИ, корпус у южного въезда",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652711",
+    "address": "ТРИНИТИ, гаражный ряд",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652712",
+    "address": "ТРИНИТИ, склад",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214652713",
+    "address": "ТРИНИТИ, корпус у южной ограды",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Снимок сверху этот участок не показывает, корпус взят с плана OSM; старая площадка магнитной лаборатории и филиала ИАЭ построена до 1985 года, поэтому показан во все три года. Этажность и фасады предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214653755",
+    "address": "ТРИНИТИ, автобаза",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимках 1984 и 2004–2007 годов здание стоит, на текущем снимке на его месте голый песок; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214653756",
+    "address": "ТРИНИТИ, сарай автобазы",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимках 1984 и 2004–2007 годов здание стоит, на текущем снимке на его месте голый песок; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214653758",
+    "address": "ТРИНИТИ, боксы автобазы",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимках 1984 и 2004–2007 годов здание стоит, на текущем снимке на его месте голый песок; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214654540",
+    "address": "ТРИНИТИ, мастерская автобазы",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимках 1984 и 2004–2007 годов здание стоит, на текущем снимке на его месте голый песок; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214654546",
+    "address": "ТРИНИТИ, склад автобазы",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимках 1984 и 2004–2007 годов здание стоит, на текущем снимке на его месте голый песок; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214658473",
+    "address": "улица Пушковых, 12с72",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214658475",
+    "address": "ТРИНИТИ, склад у дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214658477",
+    "address": "ТРИНИТИ, длинный склад",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на всех трёх снимках, на текущем – новая светлая металлическая крыша; стены предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214658480",
+    "address": "ТРИНИТИ, насосная",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672528",
+    "address": "ТРИНИТИ, хозяйственная постройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Небольшая постройка в полосе у северо-западной ограды, видна сверху во все три года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672530",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672535",
+    "address": "ТРИНИТИ, хозяйственная постройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Небольшая постройка в полосе у северо-западной ограды, видна сверху во все три года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672536",
+    "address": "ТРИНИТИ, хозяйственная постройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Небольшая постройка в полосе у северо-западной ограды, видна сверху во все три года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672539",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672543",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672551",
+    "address": "Большая Октябрьская улица, 55/10с2",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672559",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672561",
+    "address": "ТРИНИТИ, хозяйственная постройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Небольшая постройка в полосе у северо-западной ограды, видна сверху во все три года; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672570",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214672580",
+    "address": "ТРИНИТИ, служебный корпус у лаборатории",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Небольшой уступчатый корпус у северо-западной ограды, стоит на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687368",
+    "address": "Зелёная улица, 13А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687369",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687373",
+    "address": "Садовая улица, 10",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687375",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687392",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687395",
+    "address": "Большая Октябрьская улица, 51А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687396",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687407",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687416",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687422",
+    "address": "Садовая улица, 16",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687423",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687427",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-214687431",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и цвет крыши по аэроснимкам; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-221738007",
+    "address": "улица Старые Ватутинки, дом у склада",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом старой деревни; светлая крыша видна на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-osm",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-221738470",
+    "address": "улица Старые Ватутинки, дом у склада",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом старой деревни у шоссе; светлые крыши усадьбы видны на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-osm",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-287800531",
+    "address": "ТРИНИТИ, склад у ворот",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинный узкий навес-склад у северных ворот, виден на всех трёх снимках; стены предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-287994049",
+    "address": "ТРИНИТИ, станция газоснабжения",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Здание у шаровых газгольдеров, есть на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-287994050",
+    "address": "ТРИНИТИ, компрессорная",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинное здание перед газгольдерами, есть на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-287994051",
+    "address": "ТРИНИТИ, криогенная станция",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Есть на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563312",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам; на снимке 1984 года длинный дом со светлой крышей. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563313",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563317",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563318",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563319",
+    "address": "Ватутинки II, 14",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563321",
+    "address": "Ватутинки, 10/2",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563322",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом за остановкой: в 2010 году голубоватая крыша, на снимке 2024 года красноватая. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984",
+        "gd-ya10-2228-2656"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563326",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563327",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563328",
+    "address": "Ватутинки, 16",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563331",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом у остановки, на аэроснимке 2024 года зелёная четырёхскатная крыша. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-595563351",
+    "address": "Ватутинки, 9",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-609660586",
+    "address": "ТРИНИТИ, корпус у южной дороги",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит уже в 1984 году; высота по тени, фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-609660588",
+    "address": "ТРИНИТИ, длинный склад",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинный низкий склад стоял уже в 1984 году, на снимке 2004–2007 годов крыша рваная, сейчас рыжая. Стены предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-609660589",
+    "address": "ТРИНИТИ, криогенный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Есть на всех трёх снимках; высота по тени, фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-691709644",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом старого посёлка: крыша видна на перечисленных снимках, отделка предположительна. К 2024 году снесён. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-691709648",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом старого посёлка: крыша видна на перечисленных снимках, отделка предположительна. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-691709656",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-esri-2014",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-691709657",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-esri-2014",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-693038117",
+    "address": "Заречная улица, 8",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Старый длинный дом под серой металлической кровлей; в 1984 году крыша на том же месте. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "mv-ya25-1018-3010",
+        "mv-ya12-1007-3029",
+        "gd-esri-now",
+        "gd-esri-2014",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-693038122",
+    "address": "Заречная улица, 17",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "mv-ya12-1007-3029",
+        "gd-esri-now",
+        "gd-esri-2014",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-693038123",
+    "address": "Заречная улица, 6",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Кирпичный дом с мансардой под металлом. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "mv-ya25-1018-3010",
+        "mv-ya12-1034-2986",
+        "gd-esri-now",
+        "gd-esri-2014",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-956409419",
+    "address": "Ватутинки, 3А",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Небольшое хозяйственное здание во дворе у перекрёстка: стоит на снимках 1984, 2014 и 2024 годов; окна условные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-osm",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984",
+        "gd-ya25-2201-2587"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-1050098836",
+    "address": "Старая силосная башня",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Широкая круглая башня без крыши: тёмный провал кольца на снимке 1984 года, светлая оштукатуренная стена на фотографиях 1982 и 1999 годов, верх виден над гаражами на панорамах 2010 и 2025 годов. Высота около 10 м, предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-pv-973148",
+        "gd-pv-2441513",
+        "gd-ya10-1858-2646",
+        "gd-ya25-1923-2658",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-1252380046",
+    "address": "Unidentified building",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-esri-2014",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "osm-way-1280798337",
+    "address": "Индустриальная улица · хозяйственный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стоит на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
       ]
     }
   },
@@ -9077,24 +10964,6 @@
         "mv-ya25-1484-847",
         "mv-ya25-1528-923",
         "mv-ya10-1609-1015"
-      ]
-    }
-  },
-  {
-    "id": "osm-way-126082736",
-    "address": "Троицк, производственный корпус ТРИНИТИ",
-    "stage": "complete",
-    "completed": {
-      "value": null,
-      "confidence": "unknown",
-      "evidence": []
-    },
-    "presence": {
-      "value": "Контур и место сняты с аэроснимков. За лесом с шоссе не виден, фасад условный. Для 1985 года облик предположительно тот же.",
-      "confidence": "inferred",
-      "evidence": [
-        "mv-esri-now",
-        "mv-esri-2014"
       ]
     }
   },
@@ -13582,6 +15451,2687 @@
       "confidence": "inferred",
       "evidence": [
         "in-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-w",
+    "address": "Ферма, западный коровник",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Ферма у Ватутинок на снимке 1984 года: место и размеры по крыше, стены и ворота предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-e",
+    "address": "Ферма, восточный коровник",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Ферма у Ватутинок на снимке 1984 года: место и размеры по крыше, стены и ворота предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-x",
+    "address": "Ферма, поперечный корпус",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Ферма у Ватутинок на снимке 1984 года: место и размеры по крыше, стены и ворота предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-watertower",
+    "address": "Водонапорная башня фермы",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Стальная башня с баком и лестницей по панораме 2025 года; светлая на аэроснимке 2014 года, пятно на снимке 1984 года читается как она же, предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-esri-2014",
+        "gd-ya25-1985-2911"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-school-shop",
+    "address": "Комсомольский проспект, 3 (мастерские школы)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинная постройка с белой крышей и глубокой тенью во дворе школы на снимке 1984 года, к 2004–2007 годам её уже нет; назначение и фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-hut-a",
+    "address": "Ферма, сарай",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-hut-b",
+    "address": "Ферма, сарай",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-hut-c",
+    "address": "Ферма, сарай",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-farm-hut-d",
+    "address": "Ферма, сарай",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-gorodskaya-field-hut",
+    "address": "Сарай у оврага",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Маленькая светлая крыша у оврага на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-t14-1985",
+    "address": "ТРИНИТИ, центральный корпус Т-14, стройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимке 1984 года стоят только стены квадратной коробки 45 на 45 метров без крыши, внутри тень; высота около 16 м. Колонны и балки внутри, проём для машин предположительны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-tank-1",
+    "address": "ТРИНИТИ, шаровой газгольдер 1",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Один из четырёх шаровых газгольдеров поперечником около 14 метров, есть на всех трёх аэроснимках; опоры и лестница предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-tank-2",
+    "address": "ТРИНИТИ, шаровой газгольдер 2",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Один из четырёх шаровых газгольдеров поперечником около 14 метров, есть на всех трёх аэроснимках; опоры и лестница предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-tank-3",
+    "address": "ТРИНИТИ, шаровой газгольдер 3",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Один из четырёх шаровых газгольдеров поперечником около 14 метров, есть на всех трёх аэроснимках; опоры и лестница предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-tank-4",
+    "address": "ТРИНИТИ, шаровой газгольдер 4",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Один из четырёх шаровых газгольдеров поперечником около 14 метров, есть на всех трёх аэроснимках; опоры и лестница предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-pipe-b-0",
+    "address": "ТРИНИТИ, трубопровод на эстакаде",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Серебристая труба на стойках видна на фото 1989 года (около шести метров над землёй, с линзовыми компенсаторами) и на аэроснимках; шаг стоек и точное сечение предположительны. В 1984 году стояла только эта северная часть.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-pipe-b-1",
+    "address": "ТРИНИТИ, трубопровод на эстакаде",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Серебристая труба на стойках видна на фото 1989 года (около шести метров над землёй, с линзовыми компенсаторами) и на аэроснимках; шаг стоек и точное сечение предположительны. В 1984 году стояла только эта северная часть.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-pipe-b-2",
+    "address": "ТРИНИТИ, трубопровод на эстакаде",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Серебристая труба на стойках видна на фото 1989 года (около шести метров над землёй, с линзовыми компенсаторами) и на аэроснимках; шаг стоек и точное сечение предположительны. В 1984 году стояла только эта северная часть.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-pipe-b-3",
+    "address": "ТРИНИТИ, трубопровод на эстакаде",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Серебристая труба на стойках видна на фото 1989 года (около шести метров над землёй, с линзовыми компенсаторами) и на аэроснимках; шаг стоек и точное сечение предположительны. В 1984 году стояла только эта северная часть.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-pipe-b-4",
+    "address": "ТРИНИТИ, трубопровод на эстакаде",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Серебристая труба на стойках видна на фото 1989 года (около шести метров над землёй, с линзовыми компенсаторами) и на аэроснимках; шаг стоек и точное сечение предположительны. В 1984 году стояла только эта северная часть.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-pipe-b-5",
+    "address": "ТРИНИТИ, трубопровод на эстакаде",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Серебристая труба на стойках видна на фото 1989 года (около шести метров над землёй, с линзовыми компенсаторами) и на аэроснимках; шаг стоек и точное сечение предположительны. В 1984 году стояла только эта северная часть.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-2442868",
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-crane-1",
+    "address": "ТРИНИТИ, башенный кран",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Башенный кран у центрального корпуса есть на фото 1987 года; в 1984 году коробка уже росла, место крана предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-928457",
+        "gd-pv-2442868",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-crane-2",
+    "address": "ТРИНИТИ, башенный кран",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Башенный кран у лабораторного корпуса виден на фото 1989 года, на снимке 1984 года здесь площадка с материалами; место приблизительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-928457",
+        "gd-pv-2442868",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-wagon-0",
+    "address": "ТРИНИТИ, вагончики строителей",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлые бытовки с тёмным низом перед стройкой по фото 1987 года; место перенесено на свободный участок у дороги, точное положение неизвестно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-928457"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-wagon-1",
+    "address": "ТРИНИТИ, вагончики строителей",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлые бытовки с тёмным низом перед стройкой по фото 1987 года; место перенесено на свободный участок у дороги, точное положение неизвестно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-928457"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-wagon-2",
+    "address": "ТРИНИТИ, вагончики строителей",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлые бытовки с тёмным низом перед стройкой по фото 1987 года; место перенесено на свободный участок у дороги, точное положение неизвестно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-928457"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-wagon-3",
+    "address": "ТРИНИТИ, вагончики строителей",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлые бытовки с тёмным низом перед стройкой по фото 1987 года; место перенесено на свободный участок у дороги, точное положение неизвестно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-pv-928457"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-found-0",
+    "address": "ТРИНИТИ, фундамент стройки",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Два прямоугольных фундамента друг за другом видны на снимке 1984 года; здание так и не построили. Высота стенок предположительна.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-found-1",
+    "address": "ТРИНИТИ, фундамент стройки",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Два прямоугольных фундамента друг за другом видны на снимке 1984 года; здание так и не построили. Высота стенок предположительна.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-yard-85",
+    "address": "ТРИНИТИ, производственный двор, цех",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Постройка с белой крышей есть только на снимке 1984 года; фасад предположителен.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gate-4-85",
+    "address": "Филиал ИАЭ имени Курчатова, проходная",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "На снимке 1984 года у ворот светлое пятно небольшой постройки; вид предположителен. До 1991 года институт был филиалом Института атомной энергии имени Курчатова.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gate-4-store",
+    "address": "Филиал ИАЭ имени Курчатова, склад у ворот",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прямоугольная постройка внутри ограды на снимке 1984 года, позже её нет; фасад предположителен.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-long-old",
+    "address": "ТРИНИТИ, длинный склад у ограды",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинная постройка видна на снимках 1984 и 2004–2007 годов, сейчас её нет; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-shed-1144",
+    "address": "Индустриальная улица · склад",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Не отмечен в OSM, но виден на всех трёх снимках; фасады предположительно.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007",
+        "gd-esri-now",
+        "gd-osm"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-found-w",
+    "address": "Поле у Индустриальной улицы · фундамент",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинный ленточный фундамент с ячейками лежит посреди поля на снимке 1984 года; позже здесь гаражи.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-field-shed",
+    "address": "Поле у Индустриальной улицы · навес",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Длинная постройка со светлой крышей есть только на снимке 1984 года; фасад предположителен.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "mv-triniti-garages-old-0",
+    "address": "Гаражи",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Первые металлические гаражи у южной дороги на снимке 1984 года; число боксов и цвета условные. Ряд по снимкам; число и цвет ворот оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "mv-triniti-garages-old-1",
+    "address": "Гаражи",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Первые металлические гаражи у южной дороги на снимке 1984 года; число боксов и цвета условные. Ряд по снимкам; число и цвет ворот оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "mv-triniti-garages-old-2",
+    "address": "Гаражи",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Первые металлические гаражи у южной дороги на снимке 1984 года; число боксов и цвета условные. Ряд по снимкам; число и цвет ворот оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "mv-triniti-garages-old-3",
+    "address": "Гаражи",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Первые металлические гаражи у южной дороги на снимке 1984 года; число боксов и цвета условные. Ряд по снимкам; число и цвет ворот оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "mv-triniti-garages-old-4",
+    "address": "Гаражи",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Первые металлические гаражи у южной дороги на снимке 1984 года; число боксов и цвета условные. Ряд по снимкам; число и цвет ворот оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-0",
+    "address": "Садовая улица, 49/12 (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-1",
+    "address": "Садовая улица, 14 (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года и ещё стоит в 2004–2007 годах; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-2",
+    "address": "улица Новостройка, 27/18 (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года и ещё стоит в 2004–2007 годах; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-3",
+    "address": "Зелёная улица (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года и ещё стоит в 2004–2007 годах; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-4",
+    "address": "Зелёная улица, 11А (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-5",
+    "address": "Большая Октябрьская улица, 51А (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года и ещё стоит в 2004–2007 годах; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-6",
+    "address": "Зелёная улица (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-7",
+    "address": "Зелёная улица, 3 (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года и ещё стоит в 2004–2007 годах; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-8",
+    "address": "Зелёная улица, 6 (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-9",
+    "address": "Зелёная улица, 8 (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-10",
+    "address": "Большая Октябрьская улица, 57А (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-11",
+    "address": "Зелёная улица, 4А (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-old-12",
+    "address": "Садовая улица (прежний дом)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний небольшой дом виден на снимке 1984 года; размер ±1 м, стены условные. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-0",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-1",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-2",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-3",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-4",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-5",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-6",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-7",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-triniti-gone-8",
+    "address": "Садовая улица · снесённый дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Дом с огородом к северу от Садовой улицы есть на снимке 1984 года; до 2005 года участки снесены под застройку Академической площади. Размер ±1 м, вид условный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-e8",
+    "address": "Старые Ватутинки, прежний дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-e9",
+    "address": "Старые Ватутинки, прежний дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-w5",
+    "address": "Старые Ватутинки, дом без номера на карте",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-w6",
+    "address": "Старые Ватутинки, дом без номера на карте",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Место, размер и крыша по аэроснимкам этих лет; стены и окна условные, по типовой модели. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-esri-now",
+        "gd-ya25-2289-2796",
+        "gd-ya25-2348-2985",
+        "gd-ya25-2242-2672",
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-w7",
+    "address": "Старые Ватутинки, прежний дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний дом у остановки, на его месте теперь кирпичный дом. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984",
+        "gd-ya15-2256-2732"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-k1",
+    "address": "Старые Ватутинки, прежний дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний дом с ржавой четырёхскатной крышей на панораме 2015 года, на его месте теперь строится двухэтажное здание. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-etomesto-2007",
+        "gd-esri-2014",
+        "gd-ya10-2282-2801",
+        "gd-ya10-2335-2942",
+        "gd-usgs-1984",
+        "gd-ya15-2209-2637"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-p1",
+    "address": "Усадьба в поле у Ватутинок",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Усадьба в поле восточнее шоссе; её место теперь занято новой дорогой. Небольшой дом виден на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-p2",
+    "address": "Старые Ватутинки, хозяйственная постройка",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Усадьба в поле восточнее шоссе; её место теперь занято новой дорогой. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vatutinki-w20",
+    "address": "Старые Ватутинки, прежний дом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Прежний дом с четырёхскатной крышей на панораме 2015 года, позже перестроен. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-ya15-2256-2732",
+        "gd-ya15-2239-2685",
+        "gd-ya10-2228-2656",
+        "gd-etomesto-2007",
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vishnevye-yard85",
+    "address": "Калужское шоссе, усадьба у деревни Ватутинки",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлое здание во дворе у шоссе видно на снимке 1984 года; назначение, высота и фасад предположительные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vishnevye-v85a",
+    "address": "Ватутинки, дом у шоссе",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года; материал стен предположительный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vishnevye-v85b",
+    "address": "Ватутинки, дом у шоссе",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года; материал стен предположительный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vishnevye-v85c",
+    "address": "Ватутинки, дом у шоссе",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Светлая крыша на снимке 1984 года; материал стен предположительный. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vishnevye-v85d",
+    "address": "Ватутинки, сарай за огородом",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Маленькая светлая крыша на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-vishnevye-v85e",
+    "address": "Ватутинки, сарай у шоссе",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Маленькая светлая крыша на снимке 1984 года. Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-yard-85",
+    "address": "Берег Десны, хозяйственный корпус (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Крупное светлое здание внутри ограды рядом с круглым резервуаром, спутниковый снимок 1984 года; назначение и фасады неизвестны.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-low-84",
+    "address": "Заречная улица, кирпичное одноэтажное здание (снесено)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Старый одноэтажный дом из красного кирпича с пологой шиферной крышей у развилки, панорама 2012 года; размеры по снимкам 1984 и 2004–2007 годов.",
+      "confidence": "inferred",
+      "evidence": [
+        "mv-ya12-1077-2922",
+        "mv-ya12-1062-2941",
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-z5c",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-ya",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-yc",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-ye",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-yf",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-yg",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-yh",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-yi",
+    "address": "Заречная улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-shed84",
+    "address": "Заречная улица, длинный сарай (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-gh",
+    "address": "Богородская улица (снесён)",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h1",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h7",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h12",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h14",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h18",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h21",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h28",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h29",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h36",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h40",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984",
+        "gd-etomesto-2007"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h45",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h46",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h47",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h48",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h49",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h50",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h51",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h52",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h53",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h54",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h55",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h56",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h57",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h58",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h59",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h60",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h61",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h62",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h63",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h64",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h65",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h66",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h67",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h68",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h69",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h70",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h71",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h72",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h73",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h74",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h75",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h76",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h77",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h78",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h79",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h80",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h81",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h82",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h83",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h84",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h85",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h86",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h87",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h88",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h89",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h90",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h91",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h92",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h93",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h94",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h95",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
+      ]
+    }
+  },
+  {
+    "id": "gd-zarechye-h96",
+    "address": "Садовый участок у Десны",
+    "stage": "complete",
+    "completed": {
+      "value": null,
+      "confidence": "unknown",
+      "evidence": []
+    },
+    "presence": {
+      "value": "Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.",
+      "confidence": "inferred",
+      "evidence": [
+        "gd-usgs-1984"
       ]
     }
   }

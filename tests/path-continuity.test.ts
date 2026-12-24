@@ -26,7 +26,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
    'osm-way-1123917266','osm-way-1135652233','osm-way-1135652234','osm-way-691704719','osm-way-691704721',
    'pool17-gate-walk','s11a-entry-walk','school3-stadium-alley',...Object.keys(paths.withhold),
    // Courtyards of Октябрьский 19–31 (1996–2003) and the ТРИНИТИ/АТС grounds: forest or unproven in 1985 (2026-12-18).
-   ...middle.filter(r=>walking.has(r.kind)&&oktyabrsky.network2005.ways.includes(r.id)&&!['osm-way-49055863','osm-way-553210730'].includes(r.id)).map(r=>r.id),
+   ...middle.filter(r=>walking.has(r.kind)&&oktyabrsky.network2005.ways.includes(r.id)&&!['osm-way-49055863','osm-way-553210730','osm-way-702236696'].includes(r.id)).map(r=>r.id),
    // Five-street review (2026-12-19): paths photographed only in 2005/2025 (st-<street>-path-*).
    ...middle.filter(r=>walking.has(r.kind)&&r.id.startsWith('st-')&&!ids.has(r.id)).map(r=>r.id),
    // Курочкина–Десна review (2026-12-22): northern extension routes dated one by one from photographs.
@@ -36,15 +36,15 @@ describe('owner-requested1985/2005 path continuity',()=>{
    ...middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)&&(r.id.startsWith('quarter-')||['osm-way-47291298','osm-way-694526067','osm-way-694526068','osm-way-170565944','osm-way-553210766','osm-way-854669670'].includes(r.id))&&!r.points.every(p=>p[1]>1780)).map(r=>r.id)
   ];
   expect(middle.filter(r=>walking.has(r.kind)&&!ids.has(r.id)).map(r=>r.id).sort()).toEqual([...new Set(later)].sort());
-  expect(audit.added1985).toHaveLength(177+9+16+260); // +259 from мкр В to the Desna, by the highway, the institutes and in the forest (2026-12-23, 2026-12-24); +16 dated walks and dirt paths of the Академическая площадь quarter (2026-12-23); +15 forest trails and yard lines between мкр В and the old map (2026-12-22, evening); includes the 13 forest stretches added to 1985; +39 photographed 1985 routes and junction stubs of the 2026-12-22 review
-  expect(old).toHaveLength(432+9+16+241); // +240 of the same two reviews; +15 between мкр В and the old map (2026-12-22, evening); including the new inferred woodland paths; +39 routes and junction stubs of the 2026-12-22 northern review
+  expect(audit.added1985).toHaveLength(177+9+16+260+51); // +51 from Городская to the garages, ТРИНИТИ and Заречье (2026-12-24); +259 from мкр В to the Desna, by the highway, the institutes and in the forest (2026-12-23, 2026-12-24); +16 dated walks and dirt paths of the Академическая площадь quarter (2026-12-23); +15 forest trails and yard lines between мкр В and the old map (2026-12-22, evening); includes the 13 forest stretches added to 1985; +39 photographed 1985 routes and junction stubs of the 2026-12-22 review
+  expect(old).toHaveLength(432+9+16+241+51); // +51 of the review of 2026-12-24, third part; +240 of the same two reviews; +15 between мкр В and the old map (2026-12-22, evening); including the new inferred woodland paths; +39 routes and junction stubs of the 2026-12-22 northern review
   expect(Object.keys(survey.endpoints).sort()).toEqual([...ids].sort());
   expect(Object.values(survey.endpoints).flat()).not.toContain('unresolved');
   expect(survey.walkingOnlyComponents).toEqual([]);
   expect(survey.endpoints['kg1-g3-walk']).toEqual(['route:osm-way-27945833','route:kg1-loop']);
   expect(survey.endpoints['osm-way-691939293']).toEqual(['route:osm-way-144338116','route:osm-way-144338109']);
-  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(454+8+38+408+sites.trails2005.length); // the reviews of 2026-12-23 and 2026-12-24; +38 walks of the Академическая площадь quarter (2026-12-23); // +24 between мкр В and the old map (2026-12-22, evening); 11 previously unmapped forest sections; +30 northern routes (2026-12-22)
-  expect(roadsAt(data,2025)).toHaveLength(1079+14+28+900); // +900 of the same two reviews; +40 −12 replaced lines of the Академическая площадь quarter (2026-12-23); // +59 between мкр В and the old map (2026-12-22, evening); 11 forest sections and 6 local approaches; +250 northern extension routes (2026-12-22)
+  expect(middle.filter(r=>walking.has(r.kind))).toHaveLength(454+8+38+408+57+sites.trails2005.length); // +57 of the review of 2026-12-24, third part; the reviews of 2026-12-23 and 2026-12-24; +38 walks of the Академическая площадь quarter (2026-12-23); // +24 between мкр В and the old map (2026-12-22, evening); 11 previously unmapped forest sections; +30 northern routes (2026-12-22)
+  expect(roadsAt(data,2025)).toHaveLength(1079+14+28+900+334); // +334 Городская, ТРИНИТИ and Заречье (2026-12-24); +900 of the same two reviews; +40 −12 replaced lines of the Академическая площадь quarter (2026-12-23); // +59 between мкр В and the old map (2026-12-22, evening); 11 forest sections and 6 local approaches; +250 northern extension routes (2026-12-22)
  });
  it('checks the full 1985 walk network against fences, buildings and open passages',()=>{
   const fences=new CollisionWorld(),houses=new CollisionWorld();
@@ -74,7 +74,7 @@ describe('owner-requested1985/2005 path continuity',()=>{
   const middle=new Map(roadsAt(data,2005).map(r=>[r.id,r]));
   for(const r of roadsAt(data,1985).filter(r=>walking.has(r.kind)&&r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-path-continuity-2026-12-11'))){
    const p=r.periods!.find(p=>p.year===1985)!;
-   if(p.evidence.some(id=>/^(mv|in)-/.test(id)))continue; // redrawn era by era with the highway, микрорайон В (2026-12-23) and the institutes (2026-12-24)
+   if(p.evidence.some(id=>/^(mv|in|gd)-/.test(id)))continue; // redrawn era by era with the highway, микрорайон В (2026-12-23) and the institutes (2026-12-24)
    const edit=paths.alignments[r.id as keyof typeof paths.alignments];
    const offset=edge.oldStart[r.id.slice('osm-way-'.length) as keyof typeof edge.oldStart]??0;
    expect(designed(r,1985),r.id).toEqual(edit?.points??designed(middle.get(r.id)!,2005).slice(offset));

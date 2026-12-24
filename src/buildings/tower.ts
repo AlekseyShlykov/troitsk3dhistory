@@ -4,7 +4,7 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { Scene } from '@babylonjs/core/scene';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from '../environment/batch';
-import { latticeGlazing, loggiaCladding,material, muralMaterial, wallMaterial } from '../environment/materials';
+import { latticeGlazing, loggiaCladding, material, muralMaterial, paint, sharedWall, wallMaterial } from '../environment/materials';
 import { hash, originalTerrainHeight, outwardNormal, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, TowerDetail, Year } from '../world/types';
 import { buildingProfile } from './profile';
@@ -159,7 +159,7 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
   // Low lean-to annex: profiled painted sheet walls, painted plinth, shingle roof.
   for(const [n,x] of (spec.annexes??[]).entries()){
     const f=edgeFrame(points,x.edge,base),s0=x.start*f.length,s1=x.end*f.length,w=s1-s0,mid=(s0+s1)/2,centre=f.at(mid,0,x.depth/2),ground=terrainHeight(centre.x,centre.z)-base;
-    const walls=wallMaterial(scene,'metal',x.wallColor),roof=material(scene,'annex-shingle-'+x.roofColor,x.roofColor),plinthMat=x.muralBase?muralMaterial(scene):m.trim,top=ground+x.height;
+    const walls=sharedWall(scene,'metal',x.wallColor),roof=paint(scene,'annex-shingle-'+x.roofColor,x.roofColor),plinthMat=x.muralBase?muralMaterial(scene):m.trim,top=ground+x.height;
     add('tower-annex-walls',walls,f.at(mid,(ground+top)/2,x.depth-.06),new Vector3(w,top-ground,.12),f.yaw);
     for(const s of [s0+.06,s1-.06])add('tower-annex-walls',walls,f.at(s,(ground+top)/2,x.depth/2),new Vector3(.12,top-ground,x.depth),f.yaw);
     add('tower-annex-plinths',plinthMat,f.at(mid,ground+.3,x.depth+.02),new Vector3(w+.1,.62,.14),f.yaw);
@@ -169,7 +169,7 @@ export function towerDetails(scene:Scene,b:Building,base:number,height:number,ba
     const c=[f.at(s0-o,top+x.roofRise,0),f.at(s1+o,top+x.roofRise,0),f.at(s1+o,top-.08,x.depth+o),f.at(s0-o,top-.08,x.depth+o)];
     vd.positions=c.flatMap(v=>v.asArray());vd.indices=[0,2,1,0,3,2];const normals:number[]=[];VertexData.ComputeNormals(vd.positions,vd.indices,normals);vd.normals=normals;vd.uvs=[0,0,w/1.5,0,w/1.5,x.depth/1.5,0,x.depth/1.5];
     vd.applyToMesh(r);roof.backFaceCulling=false;r.material=roof;r.isPickable=false;r.receiveShadows=true;meshes.push(r);
-    const trim=material(scene,'annex-red-trim','#a3342c'),edgeBeam=(p:Vector3,q:Vector3)=>{const v=q.subtract(p),l=Math.hypot(v.x,v.z);batch.add('tower-annex-roof-trim-'+trim.name,'box',trim,p.add(q).scale(.5),new Vector3(.1,.1,v.length()),Math.atan2(v.x,v.z),-Math.atan2(v.y,l));};
+    const trim=paint(scene,'annex-red-trim','#a3342c'),edgeBeam=(p:Vector3,q:Vector3)=>{const v=q.subtract(p),l=Math.hypot(v.x,v.z);batch.add('tower-annex-roof-trim-'+trim.name,'box',trim,p.add(q).scale(.5),new Vector3(.1,.1,v.length()),Math.atan2(v.x,v.z),-Math.atan2(v.y,l));};
     edgeBeam(c[3],c[2]);edgeBeam(c[0],c[3]);edgeBeam(c[1],c[2]);
   }
 

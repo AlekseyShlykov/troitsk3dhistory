@@ -37,6 +37,10 @@
 | Сиреневый бульвар у горки | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=sirenevy2025) |
 | Почта, Сиреневый бульвар, 15 | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=post2025) |
 | Центральная, 28 | [Стройка](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-1985) | [ЗАГС](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2005) | [Галерея](https://buildtounderstand.dev/troitsk3dhistory/?view=central28-2025) |
+| Городская улица | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=gorodskaya1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=gorodskaya2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=gorodskaya2025) |
+| Старое Калужское шоссе | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=oldhighway1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=oldhighway2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=oldhighway2025) |
+| Зона отдыха «Заречье» | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=zarechye1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=zarechye2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=zarechye2025) |
+| ТРИНИТИ | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=triniti1985) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=triniti2005) | [Открыть](https://buildtounderstand.dev/troitsk3dhistory/?view=triniti2025) |
 
 **От Школьной до леса** · [площадка у Пионерской, 1](https://buildtounderstand.dev/troitsk3dhistory/?view=pioneer1) · [технический корпус у дома 21](https://buildtounderstand.dev/troitsk3dhistory/?view=tech21) · [волейбольная площадка](https://buildtounderstand.dev/troitsk3dhistory/?view=volley21) · [двор у 29А](https://buildtounderstand.dev/troitsk3dhistory/?view=play29) · [двор у 31](https://buildtounderstand.dev/troitsk3dhistory/?view=play31) · [вход в лес](https://buildtounderstand.dev/troitsk3dhistory/?view=forest23)
 
@@ -58,7 +62,7 @@
 
 Состав зданий, дороги, площадки, фонари и озеленение зависят от года. Для [Солнечной, 10–14](reports/solnechnaya-yards.md) и [Центральной, 28](reports/central28_eras.md) отдельно восстановлены входы и фасады разных лет. Там, где источников не хватает, используется современная модель. Часть деталей восстановлена по соседним годам. Например, панорама 2010 года даёт лишь приблизительное представление о состоянии улицы в 2005-м.
 
-Узнать, как устроена реконструкция, можно в материалах о [микрорайоне В, фабрике и Калужском шоссе](reports/mkr-v-fabrika-2026-12-23.md), [институтах и лесе до «Лесной»](reports/institutes-2026-12-24.md), [дворах Солнечной](reports/sun-courts-2026-12-17.md), [южной развилке и соседних домах](reports/district_review_2026-12-16.md), [площади](reports/bookshop_square_review.md), [бульваре](reports/sirenevy_boulevard.md) и на [схеме освещения](https://buildtounderstand.dev/troitsk3dhistory/reports/street-lighting.html).
+Узнать, как устроена реконструкция, можно в материалах о [микрорайоне В, фабрике и Калужском шоссе](reports/mkr-v-fabrika-2026-12-23.md), [институтах и лесе до «Лесной»](reports/institutes-2026-12-24.md), [Городской улице, Калужском шоссе и «Заречье»](reports/gorodskaya-2026-12-24.md), [дворах Солнечной](reports/sun-courts-2026-12-17.md), [южной развилке и соседних домах](reports/district_review_2026-12-16.md), [площади](reports/bookshop_square_review.md), [бульваре](reports/sirenevy_boulevard.md) и на [схеме освещения](https://buildtounderstand.dev/troitsk3dhistory/reports/street-lighting.html).
 
 ## Управление
 

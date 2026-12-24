@@ -1,4 +1,4 @@
-import {GroundLoader,digest} from './environment/ground-loader';
+import {GroundLoader,digest,groundStamp} from './environment/ground-loader';
 import {LocalShadows} from './environment/local-shadows';
 import {VisibleMeshes} from './world/visible-meshes';
 import {MultiPick,CreatePickingRay} from '@babylonjs/core/Culling/ray.core';
@@ -29,7 +29,7 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import '@babylonjs/core/Rendering/edgesRenderer';
 import '@babylonjs/core/Rendering/outlineRenderer';
-import { World } from './world/world';
+import { World, type Progress } from './world/world';
 import { Player, movementConfig } from './player/controller';
 import { Input } from './player/input';
 import { OrbitCamera } from './camera/orbit';
@@ -70,29 +70,35 @@ async function start() {
   const read=async(name:string,message:string)=>{
     const response=await fetch(import.meta.env.BASE_URL+'data/'+name+'.json');
     if(!response.ok)throw Error(message);
-    const text=await response.text();
-    return {value:JSON.parse(text),hash:await digest(text)};
+    // Counting the checksum of forty megabytes goes on beside the parsing.
+    const bytes=await response.arrayBuffer(),hash=digest(bytes);
+    return {value:JSON.parse(new TextDecoder().decode(bytes)),hash:await hash};
   };
   let referenceError:unknown;
   const referenceRequest:Promise<Capture|undefined>=referenceId&&/^[a-f0-9-]{36}$/.test(referenceId)
     ?photosRequest('/'+referenceId).then(r=>r.reference.capture).catch(error=>{referenceError=error;})
     :Promise.resolve(undefined);
-  const [city,elevation,mapEdits,view,capture]=await Promise.all([
+  let loadedAssets=0;
+  const asset=async<T>(task:Promise<T>)=>{const result=await task;loading.update(4+20*++loadedAssets/6,'Загружаем модели и текстуры…');return result;};
+  const assets=Promise.all([asset(loadImportedPanels()),asset(loadLowPanel()),asset(loadVehicles()),asset(loadSurfaceTextures()),asset(document.fonts.load('16px "PT Sans"')),asset(loadFenceAsset())]);
+  const city=Promise.all([
     read('world','Не удалось загрузить карту города. Обновите страницу.'),
     read('elevation','Не удалось загрузить рельеф города. Обновите страницу.'),
-    loadMapEdits(import.meta.env.BASE_URL),
-    viewId?loadReferences().then(c=>c.views.find(v=>v.id===viewId)):undefined,referenceRequest
-  ]);
-  const data:WorldData=city.value,dem:Elevation=elevation.value,settings=loadSettings(),datasetHash=city.hash;
-  const initialYear=capture?.gameYear??view?.year??DEFAULT_YEAR;
-  const grounds=new GroundLoader(datasetHash,elevation.hash,JSON.stringify(mapEdits));
-  const initialGround=grounds.get(initialYear);
-  const pristine=pristineOf(data);applyMapEdits(data,pristine,mapEdits);
-  await loading.stage(8,'Загружаем рельеф…');installElevation(dem);
-  await loading.stage(12,'Загружаем модели и текстуры…');
-  let loadedAssets=0;
-  const asset=async<T>(task:Promise<T>)=>{const result=await task;loading.update(12+13*++loadedAssets/6,'Загружаем модели и текстуры…');return result;};
-  const [panelAssets,lowPanelAsset,vehicleAssets]=await Promise.all([asset(loadImportedPanels()),asset(loadLowPanel()),asset(loadVehicles()),asset(loadSurfaceTextures()),asset(document.fonts.load('16px "PT Sans"')),asset(loadFenceAsset())]);
+    loadMapEdits(import.meta.env.BASE_URL)
+  ]).then(([world,elevation,mapEdits])=>{
+    const data:WorldData=world.value,dem:Elevation=elevation.value,pristine=pristineOf(data);
+    const stamp=groundStamp(world.hash,elevation.hash,JSON.stringify(mapEdits));
+    applyMapEdits(data,pristine,mapEdits);installElevation(dem);
+    return {data,dem,pristine,mapEdits,stamp,datasetHash:world.hash};
+  });
+  // Ask for the ground of the usual year at once; it is checked against the map when both are here.
+  const grounds=new GroundLoader(city);
+  if(!viewId&&!referenceId)grounds.prefetch(DEFAULT_YEAR);
+  const [{data,dem,pristine,mapEdits,datasetHash},view,capture]=await Promise.all([city,
+    viewId?loadReferences().then(c=>c.views.find(v=>v.id===viewId)):undefined,referenceRequest]);
+  const settings=loadSettings(),initialYear=capture?.gameYear??view?.year??DEFAULT_YEAR;
+  grounds.prefetch(initialYear);
+  const [panels,lowPanel,vehicleAssets]=await assets;
   await loading.stage(26,'Готовим город…');
   const engine=new Engine(canvas,true,{stencil:true,preserveDrawingBuffer:false,powerPreference:'high-performance'},false);
   engine.renderEvenInBackground=false;
@@ -112,20 +118,23 @@ async function start() {
   sun.shadowMinZ=1;sun.shadowMaxZ=220;sun.orthoLeft=-80;sun.orthoRight=80;sun.orthoTop=80;sun.orthoBottom=-80;sun.autoUpdateExtends=false;
   const shadow=new ShadowGenerator(1024,sun);shadow.usePercentageCloserFiltering=true;shadow.filteringQuality=ShadowGenerator.QUALITY_LOW;shadow.bias=.0015;shadow.normalBias=.12;shadow.forceBackFacesOnly=true;shadow.setDarkness(.24);
   const climate=readClimate(),atmosphere=createAtmosphere(scene,sun,ambient,shadow,climate);
-  const world=new World(scene,data,panelAssets,lowPanelAsset,vehicleAssets);
+  const world=new World(scene,data,{panels,lowPanel},vehicleAssets);atmosphere.adopt(world);
+  world.onTrouble=()=>toast('Нет связи с сайтом. Дальняя часть города появится, когда связь вернётся.');
   // Install teardown before any long generation/import await, including a reload
   // while the progress screen is still visible.
   let engineDisposed=false;const startupAbort=new AbortController();
   window.addEventListener('pagehide',()=>{if(!engineDisposed){engineDisposed=true;startupAbort.abort();world.dispose();scene.dispose();engine.dispose();}},{once:true});
   window.addEventListener('pageshow',event=>{if(event.persisted&&engineDisposed)location.reload();});
   const player=new Player(scene,world.collision,(x,z,y)=>world.heightAt(x,z,y));
-  const [playerMeshes,packed]=await Promise.all([player.load(),initialGround]);
+  const character=player.load();
+  // The walk starts where the link points; only that part of the city is built.
+  const startAt:Point=capture?[capture.position[0],capture.position[2]]:view?.position??data.meta.spawn;
+  await world.open(initialYear,settings,startAt,grounds.get(initialYear),async(progress,message)=>loading.update(27+progress*63,message),startupAbort.signal);
   if(startupAbort.signal.aborted)return;
-  world.useGround(packed);
-  await world.generateAsync(initialYear,settings,(progress,message)=>loading.stage(27+progress*63,message),startupAbort.signal);
+  const playerMeshes=await character;
   if(startupAbort.signal.aborted)return;
   await loading.stage(92,'Готовим персонажа…');
-  player.teleport(data.meta.spawn);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
+  player.teleport(startAt);player.heading=data.meta.heading;player.root.rotation.y=player.heading;
   const orbit=new OrbitCamera(scene,world.collision);orbit.yaw=data.meta.heading;orbit.desiredDistance=settings.distance;
   const input=new Input(canvas,shortcut),map=new MapView($<HTMLCanvasElement>('#minimap'),data,dem),ambience=new Ambience(),radio=new Radio(import.meta.env.BASE_URL+'audio/radio/',text=>toast(text));
   const comments=new CommentsPanel($('#place-comments'));
@@ -141,19 +150,19 @@ async function start() {
   const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
   let year:Year=initialYear,switching=false,mapExpanded=false,inspected:Building|undefined,selectedPlace:CommentPlace|undefined,lastMapUpdate=0,lastUIUpdate=0,disposed=false,starting=true;
   let elapsed=0,frames=0,switches=0,lastSwitch=0;
-  let localShadows:LocalShadows,lastShadowMeshes:unknown,lastShadowQuality='';
+  let localShadows:LocalShadows,lastShadowQuality='',seenVersion=-1;
   function configure() {
     const resolution=settings.quality==='low'?1.8:settings.quality==='high'?1:1.3;
     engine.setHardwareScalingLevel(resolution);
-    if(!localShadows||lastShadowMeshes!==world.meshes||lastShadowQuality!==settings.quality){localShadows=new LocalShadows(shadow,sun,world.shadowMeshes(),playerMeshes,settings.quality==='high');lastShadowMeshes=world.meshes;lastShadowQuality=settings.quality;}
+    if(lastShadowQuality!==settings.quality){localShadows=new LocalShadows(shadow,sun,world,playerMeshes,settings.quality==='high');lastShadowQuality=settings.quality;}
     sun.setEnabled(true);
     if(scene.shadowsEnabled!==settings.shadows){
       // The old PCF program expects a depth-comparison sampler. Reusing it
       // after the shadow map is unbound triggers INVALID_OPERATION on ANGLE.
       for(const mat of scene.materials)mat.allowShaderHotSwapping=false;
-      scene.shadowsEnabled=settings.shadows;
+      scene.shadowsEnabled=settings.shadows;world.thaw();
     }
-    atmosphere.configure(world,settings.renderDistance);
+    atmosphere.configure(world,settings.renderDistance,player.position);
     ambience.volume(settings.volume);radio.volume(settings.volume);
   }
   configure();
@@ -185,42 +194,55 @@ async function start() {
     }
   }
   syncTimeline();
-  async function changeYear(next:Year) {
-    if(next===year||switching||starting)return;
-    switching=true;input.clear();$('#time-transition').classList.add('traveling');
-    const start=performance.now();
+  /** Show how far the building has come over the last picture, then go on from the same place. */
+  async function underCover(first:string,work:(progress:Progress)=>Promise<void>){
+    switching=true;input.clear();
     const transition=$('#time-transition');
-    transition.textContent='Загружаем карту · '+next;
-    transition.removeAttribute('aria-hidden');
-    try {
-      const [prepared]=await Promise.all([grounds.get(next),new Promise(resolve=>setTimeout(resolve,100))]);
-      if(disposed)return;
-      world.useGround(prepared);
-      const position=player.position;
-      let lastPaint=performance.now();
-      await world.generateAsync(next,settings,async(progress,message)=>{
-        if(progress===1||performance.now()-lastPaint<180)return;
-        transition.textContent=next+' · '+message+' '+Math.round(progress*100)+'%';
-        await new Promise(resolve=>setTimeout(resolve,16));
-        lastPaint=performance.now();
-      },startupAbort.signal);
-      if(disposed)return;
+    transition.classList.add('traveling');transition.textContent=first;transition.removeAttribute('aria-hidden');
+    try{
+      await new Promise(resolve=>setTimeout(resolve,100));
+      await work(async(progress,message)=>{if(progress<1)transition.textContent=message+' '+Math.round(progress*100)+'%';});
+    }finally{
+      transition.classList.remove('traveling');transition.setAttribute('aria-hidden','true');switching=false;previous=performance.now();
+    }
+  }
+  /** Step aside when a wall of this year stands where the walker is. */
+  function standFree(){
+    const flying=player.flight.active,y=player.root.position.y;
+    if(world.collision.isFree(player.position,flying ? .32 : movementConfig.radius,flying?y:-Infinity,flying?y+1.75:Infinity))return true;
+    player.teleport(world.collision.safePosition(player.position));return false;
+  }
+  /** Build the city anew where the walker stands: another year, or the same one after a change. */
+  function rebuild(next:Year){
+    const start=performance.now();
+    return underCover('Загружаем карту · '+next,async progress=>{
+      const opened=await world.open(next,settings,player.position,grounds.get(next),(value,message)=>progress(value,next+' · '+message),startupAbort.signal);
+      if(disposed||!opened)return;
       year=next;
-      if(!world.collision.isFree(position,player.flight.active ? .32 : movementConfig.radius,player.flight.active?player.root.position.y:-Infinity,player.flight.active?player.root.position.y+1.75:Infinity)) {
-        const safe=world.collision.safePosition(position);player.teleport(safe);toast('Это место изменилось. Вы на ближайшем свободном участке.');
-      } else if(!player.flight.active)player.root.position.y=world.heightAt(...position,player.root.position.y);
+      if(!standFree())toast('Это место изменилось. Вы на ближайшем свободном участке.');
+      else if(!player.flight.active)player.root.position.y=world.heightAt(...player.position,player.root.position.y);
       configure();switches++;lastSwitch=performance.now()-start;
       syncTimeline();
       if(selectedPlace){const b=world.buildings.find(b=>b.id===selectedPlace!.buildingId);inspect(b||undefined,selectedPlace);}
       updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
-    } finally {
-      transition.classList.remove('traveling');transition.setAttribute('aria-hidden','true');switching=false;previous=performance.now();
-    }
+    });
+  }
+  async function changeYear(next:Year) {
+    if(next===year||switching||starting)return;
+    await rebuild(next);
+  }
+  /** Set the walker down somewhere else, once that part of the city is there. */
+  async function travel(p:Point){
+    const place=()=>{player.teleport(p);orbit.update(1,player.root.position,[0,0,0],settings,true);};
+    place();
+    if(switching||!world.away(p,settings.renderDistance))return;
+    await underCover('Идём на новое место…',progress=>world.arrive(p,settings.renderDistance,progress,startupAbort.signal));
+    if(!disposed)place();
   }
   // Finished meshes live on the graphics card only: build them again when it was reset.
-  engine.onContextRestoredObservable.add(()=>{if(starting||switching||disposed)return;world.generate(year,settings);configure();});
+  engine.onContextRestoredObservable.add(()=>{if(starting||switching||disposed)return;void rebuild(year);});
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
-    grounds.invalidate();world.useGround();applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);configure();player.teleport(player.position);toast('Правки карты применены');canvas.focus();
+    grounds.invalidate();applyMapEdits(data,pristine,mapEdits);editor.toggle(false);void rebuild(year).then(()=>{toast('Правки карты применены');canvas.focus();});
   },(buildingId,modelYear)=>{input.clear();input.release();modelProposals.open(buildingId,modelYear);});
   document.body.append(editor.root);
   function shortcut(code:string) {
@@ -247,7 +269,7 @@ async function start() {
     let hover:number|undefined;
     button.onpointerenter=event=>{
       if(event.pointerType==='mouse')hover=window.setTimeout(()=>{
-        if(next!==year&&!starting&&!switching)void grounds.get(next);
+        if(next!==year&&!starting&&!switching)grounds.prefetch(next);
       },300);
     };
     button.onpointerleave=()=>clearTimeout(hover);
@@ -313,8 +335,8 @@ async function start() {
     syncForm();saveSettings(settings);
     if(key!=='vegetation')configure();
   });
-  form.addEventListener('change',e=>{if((e.target as HTMLInputElement).name==='vegetation'){world.generate(year,settings);player.teleport(player.position);configure();}});
-  $('#reset-position').onclick=()=>{player.teleport(data.meta.spawn);orbit.update(1,player.root.position,[0,0,0],settings,true);toast('Back on Solnechnaya Street.');$<HTMLDialogElement>('#settings-dialog').close();};
+  form.addEventListener('change',e=>{if((e.target as HTMLInputElement).name==='vegetation')void rebuild(year);});
+  $('#reset-position').onclick=()=>{void travel(data.meta.spawn);toast('Back on Solnechnaya Street.');$<HTMLDialogElement>('#settings-dialog').close();};
   syncForm();orbit.update(1,player.root.position,[0,0,0],settings,true);map.draw(world.buildings,player.position,orbit.yaw);
   let previous=performance.now(),accumulator=0;
   document.addEventListener('visibilitychange',()=>{previous=performance.now();});
@@ -338,8 +360,11 @@ async function start() {
     const sunAngle=atmosphere.tick(dt,settings.renderDistance,starting||document.hidden?0:realDt);
     if(climate.cycle)climateUI.syncClock();
     localShadows.update(player.root.position,sunAngle);
+    // Streets ahead are built a little every frame, faster when one is already due.
+    world.stream(player.position,settings.renderDistance,world.pending&&world.urgency(player.position)<settings.renderDistance*.85?11:5);
+    if(world.version!==seenVersion){seenVersion=world.version;if(!starting)standFree();}
     ambience.update(dt,player.speed,year,climate.weather==='rain',atmosphere.light.day);
-    if(now-lastMapUpdate>200){map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);lastMapUpdate=now;}
+    if(now-lastMapUpdate>200){atmosphere.follow(world,player.position);map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);lastMapUpdate=now;}
     if(now-lastUIUpdate>600){
       const [lon,lat]=localToGeo(...player.position,data.meta.origin);$('#coordinates').textContent=lat.toFixed(4)+'° N · '+lon.toFixed(4)+'° E';
       updatePlaceLabel();updateRun();
@@ -349,23 +374,23 @@ async function start() {
   });
   window.addEventListener('resize',()=>engine.resize());
   window.addEventListener('pagehide',()=>{saveClimate(climate);disposed=true;comments.close();ambience.dispose();radio.dispose();});
-  const state=()=>({ready:!starting,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
+  const state=()=>({ready:!starting&&!switching,settled:!starting&&!switching&&!world.pending,sectors:world.sectors,year,position:player.position,y:player.root.position.y,heading:player.heading,speed:player.speed,grounded:player.grounded,
     flying:player.flight.active,flight:{mode:player.flight.mode,blend:player.flight.blend},animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
     radio:{on:radio.on,tracks:radio.tracks.length,current:radio.current},pointerLocked:document.pointerLockElement===canvas,
-    buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),fleet:world.fleetStats,shadows:{...localShadows.stats},collision:{...world.collision.metrics},groundTimings:world.groundTimings,trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
+    buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),fleet:world.fleetStats,shadows:{...localShadows.stats},collision:{...world.collision.metrics},trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
     activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+indexCount(m)/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,
     character:{skeletons:scene.skeletons.length,bones:scene.skeletons.reduce((n,s)=>n+s.bones.length,0),skinnedMeshes:playerMeshes.filter(m=>m.skeleton).length},
     atmosphere:{...climate,...atmosphere.light,lamps:world.lampCount,sources:world.lightSources.length},
     settings:{...settings},free:world.collision.isFree(player.position,movementConfig.radius,player.flight.active?player.root.position.y:-Infinity,player.flight.active?player.root.position.y+movementConfig.height:Infinity),mapExpanded,research:world.research});
   // Explicit test API for reproducible browser interaction and regression evidence.
-  (window as unknown as {__SOLNECHNAYA__:unknown}).__SOLNECHNAYA__={state,setYear:changeYear,editor,dismissIntro:()=>intro.skip(),teleport:(p:Point)=>{player.teleport(p);orbit.update(1,player.root.position,[0,0,0],settings,true);},
+  (window as unknown as {__SOLNECHNAYA__:unknown}).__SOLNECHNAYA__={state,setYear:changeYear,editor,dismissIntro:()=>intro.skip(),teleport:travel,
     setCamera:(yaw:number,pitch:number,distance=orbit.desiredDistance)=>{orbit.yaw=yaw;orbit.pitch=pitch;orbit.desiredDistance=distance;orbit.update(1,player.root.position,[0,0,0],settings,true);},
     streetLamps:()=>world.lamps,
     /** QA: what the camera sees at a canvas pixel (mesh, material, point). */
     scene,ray:(x:number,y:number)=>{const r=CreatePickingRay(scene,x,y,Matrix.Identity(),scene.activeCamera);return {origin:r.origin.asArray(),direction:r.direction.asArray()};},
     pick:(x:number,y:number)=>{const r=MultiPick(scene,x,y,m=>m.isVisible)??[];return r.map(h=>({mesh:h.pickedMesh?.name,material:h.pickedMesh?.material?.name,point:h.pickedPoint?.asArray(),normal:h.getNormal(true)?.asArray()}));},
-    inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.colliders,buildingPresentation:(id:string)=>world.buildingDiagnostics(id),vehicles:()=>world.fleetPlacements,groundAt:(x:number,z:number)=>world.groundAt(x,z),
+    inspect:(id:string)=>inspect(world.buildings.find(b=>b.id===id)),data,colliders:()=>world.collision.all(),buildingPresentation:(id:string)=>world.buildingDiagnostics(id),vehicles:()=>world.fleetPlacements,groundAt:(x:number,z:number)=>world.groundAt(x,z),
     diagnostics:()=>({renderer:engine.getGlInfo(),frameMs:instrumentation.frameTimeCounter.current,renderMs:instrumentation.renderTimeCounter.current,activeMeshMs:instrumentation.activeMeshesEvaluationTimeCounter.current,memory:(performance as Performance&{memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null})};
   await loading.stage(96,'Открываем прогулку…');
   if(view&&!capture){

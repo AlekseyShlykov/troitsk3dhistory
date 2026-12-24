@@ -1,11 +1,11 @@
 import type {Scene} from '@babylonjs/core/scene';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
-import type {CollisionWorld} from '../player/collision';
+import type {Solids} from '../player/collision';
 import type {Point,TrafficLight,WorldData,Year} from '../world/types';
 import {terrainHeight} from '../world/math';
 import type {Batches} from './batch';
-import {color,material} from './materials';
+import {color,paint} from './materials';
 
 export const trafficLightsAt=(data:WorldData,year:Year)=>(data.environment?.trafficLights??[]).filter(t=>t.from<=year&&t.to>=year);
 
@@ -14,11 +14,11 @@ export const isGreen=(t:TrafficLight)=>Math.abs(Math.sin(t.yaw))>.7;
 
 /** Grey post with a three-lamp head for the driver and a two-lamp head for the
  * walker across the road; on the highway a second head hangs over the lane. */
-export function renderTrafficLights(scene:Scene,items:TrafficLight[],batches:Batches,collision:CollisionWorld){
+export function renderTrafficLights(scene:Scene,items:TrafficLight[],batches:Batches,collision:Solids){
   if(!items.length)return;
-  const steel=material(scene,'signal-post','#767d80'),body=material(scene,'signal-body','#1d2022'),plate=material(scene,'signal-plate','#e4e6e2');
+  const steel=paint(scene,'signal-post','#767d80'),body=paint(scene,'signal-body','#1d2022'),plate=paint(scene,'signal-plate','#e4e6e2');
   const lamp=(name:string,off:string,on:string)=>{
-    const dark=material(scene,'signal-'+name+'-off',off),lit=material(scene,'signal-'+name+'-on',on);lit.emissiveColor=color(on).scale(.75);return {dark,lit};
+    const dark=paint(scene,'signal-'+name+'-off',off),lit=paint(scene,'signal-'+name+'-on',on);lit.emissiveColor=color(on).scale(.75);return {dark,lit};
   };
   const red=lamp('red','#5a1f1c','#ff3b2c'),amber=lamp('amber','#5c4518','#ffb52e'),green=lamp('green','#1c4a35','#35e08a');
   for(const t of items){

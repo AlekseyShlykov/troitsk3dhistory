@@ -1,4 +1,5 @@
-import {placeInstances,shareShape} from '../world/upload';
+import {placeInstances,Shapes,weld} from '../world/upload';
+import {SECTOR} from './sector';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
@@ -6,7 +7,7 @@ import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {Matrix,Quaternion,Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {Scene} from '@babylonjs/core/scene';
 import type {Building,Point,WorldData,Year} from '../world/types';
-import type {Collider,CollisionWorld} from '../player/collision';
+import type {Collider,Solids} from '../player/collision';
 import {hash,inPolygon,nearestOnSegment,terrainHeight} from '../world/math';
 import {roadsAt,spacesAt} from '../timeline/environment';
 import {isPedestrian} from './surfaces';
@@ -17,6 +18,9 @@ export interface VehicleModel {id:string;dimensions:number[];positions:number[];
 export interface VehicleAssets {schemaVersion:1;models:VehicleModel[]}
 export interface FleetPolicy {seed:number;periods:{year:Year;limit:number;models:{id:string;texture:string;weight:number}[]}[];note:string}
 export interface VehiclePlacement {id:string;model:string;texture:string;position:Point;yaw:number;polygon:Point[];dimensions:number[];road?:string;parking?:string}
+/** A placement without what follows from its model and place. */
+export type ParkedCar=Omit<VehiclePlacement,'polygon'|'dimensions'>;
+export function placedCar(car:ParkedCar):VehiclePlacement{const d=vehicleDimensions[car.model];return {...car,dimensions:d,polygon:vehiclePolygon(car.position,car.yaw,d[0],d[2])};}
 export const vehicleDimensions:Record<string,number[]>={'vaz-classic':[1.61,1.44,4.07],sedan:[1.78,1.48,4.5],hatchback:[1.78,1.48,4.1],suv:[1.88,1.76,4.65],van:[1.94,1.95,4.9]};
 export async function loadVehicles():Promise<VehicleAssets|undefined>{
  try{const response=await fetch(`${import.meta.env.BASE_URL}assets/vehicles/models.json`);if(!response.ok)throw new Error('HTTP '+response.status);
@@ -109,18 +113,27 @@ export function distantVehicle(m:VehicleModel){
  const normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
  return {positions,uvs,indices,normals};
 }
+/** Car on the far side of a yard: corners closer than a hand's breadth fall together. */
+export function hazyVehicle(m:VehicleModel){
+ const near=distantVehicle(m),step=.22,positions=near.positions.map(v=>Math.round(v/step)*step),indices:number[]=[],seen=new Set<string>();
+ const at=(i:number)=>positions.slice(i*3,i*3+3).join();
+ for(let i=0;i<near.indices.length;i+=3){
+  const face=near.indices.slice(i,i+3),corners=face.map(at),key=corners.slice().sort().join('|');
+  if(new Set(corners).size===3&&!seen.has(key)){seen.add(key);indices.push(...face);}
+ }
+ const joint=weld({positions,uvs:near.uvs,indices,normals:positions.map(()=>0)});
+ VertexData.ComputeNormals(joint.positions,joint.indices,joint.normals);
+ return joint;
+}
 /** Whole wheels up to this distance from the edge of a group of cars. */
-const WHOLE_CAR=35,CAR_CELL=70;
+const WHOLE_CAR=35,HAZY_CAR=110,CAR_CELL=SECTOR/3;
 /** A car farther than this is under 16 pixels long and already in the haze. */
 const LAST_CAR=260;
-export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:VehicleAssets|undefined,meshes:Mesh[],collision:CollisionWorld,height:(x:number,z:number)=>number){
- const groups=new Map<string,{mesh:Mesh;matrices:number[];model:VehicleModel}>(),shapes=new Map<string,Mesh>();
+export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:VehicleAssets,meshes:Mesh[],collision:Solids,height:(x:number,z:number)=>number,shapes=new Shapes(scene)){
+ const groups=new Map<string,{mesh:Mesh;matrices:number[];model:VehicleModel}>();
  /** One copy of each model on the graphics card, however many places it is parked in. */
- const shapeOf=(name:string,id:string,data:()=>object)=>{
-  const made=shapes.get(id);if(made)return shareShape(made,name);
-  const mesh=new Mesh(name,scene),vd=new VertexData();Object.assign(vd,data());vd.applyToMesh(mesh);shapes.set(id,mesh);return mesh;
- };
- for(const p of placements){const source=assets?.models.find(m=>m.id===p.model);if(!source)continue;
+ const shapeOf=(name:string,id:string,data:()=>object)=>shapes.copy('vehicle-'+id,name,()=>{const mesh=new Mesh(id,scene),vd=new VertexData();Object.assign(vd,data());vd.applyToMesh(mesh);return mesh;});
+ for(const p of placements){const source=assets.models.find(m=>m.id===p.model);if(!source)continue;
   const key=p.model+'/'+p.texture;
   // A single bounds box for the fleet used to submit every car in the city; small
   // cells also let a parking lot in the next courtyard switch to the light model.
@@ -132,7 +145,7 @@ export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:
    if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/vehicles/${p.texture}`,scene);mat.specularColor.set(.12,.12,.12);mat.backFaceCulling=false;
    if(p.model==='vaz-classic'){mat.diffuseTexture.updateSamplingMode(Texture.NEAREST_SAMPLINGMODE);mat.diffuseTexture.anisotropicFilteringLevel=2;}
    }
-   const mesh=shapeOf('vehicle-'+tile,p.model,()=>source);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[],model:source};groups.set(tile,group);meshes.push(mesh);}
+   const mesh=shapeOf('vehicle-'+tile,p.model,()=>weld({...source,normals:source.normals!}));mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[],model:source};groups.set(tile,group);meshes.push(mesh);}
   const y=height(...p.position),front:Point=[p.position[0]+Math.sin(p.yaw)*p.dimensions[2]*.3,p.position[1]+Math.cos(p.yaw)*p.dimensions[2]*.3],back:Point=[2*p.position[0]-front[0],2*p.position[1]-front[1]],pitch=-Math.atan2(height(...front)-height(...back),p.dimensions[2]*.6);
   const matrix=Matrix.Compose(Vector3.One(),Quaternion.RotationYawPitchRoll(p.yaw,pitch,0),new Vector3(p.position[0],y,p.position[1]));group.matrices.push(...matrix.asArray());
   collision.colliders.push({id:p.id,polygon:p.polygon,bottom:y,top:y+p.dimensions[1]});
@@ -141,10 +154,11 @@ export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:
   const buffer=new Float32Array(matrices);placeInstances(mesh,buffer);mesh.freezeWorldMatrix();
   mesh.addLODLevel(LAST_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
   if(model.indices.length<1500)continue;// the classic saloon is already a 92-triangle model
-  const far=shapeOf(mesh.name+'-distant',model.id+'-distant',()=>distantVehicle(model));
-  far.material=mesh.material;far.isPickable=false;far.receiveShadows=false;
-  placeInstances(far,buffer);far.freezeWorldMatrix();meshes.push(far);
-  mesh.addLODLevel(WHOLE_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);
+  for(const [suffix,from,shape] of [['-distant',WHOLE_CAR,distantVehicle],['-hazy',HAZY_CAR,hazyVehicle]] as const){
+   const far=shapeOf(mesh.name+suffix,model.id+suffix,()=>shape===hazyVehicle?hazyVehicle(model):weld(shape(model)));
+   far.material=mesh.material;far.isPickable=false;far.receiveShadows=false;
+   placeInstances(far,buffer);far.freezeWorldMatrix();meshes.push(far);
+   mesh.addLODLevel(from+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);
+  }
  }
- return {vehicles:placements.length,models:new Set([...groups.values()].map(g=>g.mesh.material)).size,source:assets?'CC0 imported templates':'procedural fallback'};
 }

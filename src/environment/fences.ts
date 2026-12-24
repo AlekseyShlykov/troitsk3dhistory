@@ -9,10 +9,12 @@ import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {Scene} from '@babylonjs/core/scene';
 import type {Fence,Point,WorldData,Year} from '../world/types';
-import type {CollisionWorld} from '../player/collision';
+import type {Solids} from '../player/collision';
 import {Batches} from './batch';
 import {terrainHeight} from '../world/math';
-import {material} from './materials';
+import {material,named,paint} from './materials';
+import {SECTOR} from './sector';
+import {fadeBeyond,placeInstances,Shapes} from '../world/upload';
 export {fencesAt} from '../timeline/environment';
 /** Subtract explicitly recorded entrances; never close a path with a full ring. */
 export function fenceRuns(f:Fence){
@@ -32,10 +34,9 @@ export function fenceColliders(f:Fence){return fenceRuns(f).map((r,i)=>{
 
 /** Original texture of the standard Soviet PO-2 fence panel: a framed slab
  * with a 5x4 grid of truncated pyramids, shaded for an upper-left light. */
-const po2Cache=new Map<Scene,StandardMaterial>();
-function po2Material(scene:Scene,color:string){
- const key=scene.uid+color;const hit=po2Cache.get(scene);if(hit&&scene.materials.includes(hit))return hit;
- const m=material(scene,'fence-po2-'+key,'#ffffff'),tex=new DynamicTexture('fence-po2-relief',{width:512,height:256},scene,true),c=tex.getContext() as CanvasRenderingContext2D;
+const po2Material=(scene:Scene,color:string)=>named(scene,'fence-po2-'+color,()=>castPanel(scene,color));
+function castPanel(scene:Scene,color:string){
+ const m=material(scene,'fence-po2-'+color,'#ffffff'),tex=new DynamicTexture('fence-po2-relief',{width:512,height:256},scene,true),c=tex.getContext() as CanvasRenderingContext2D;
  c.fillStyle=color;c.fillRect(0,0,512,256);
  const frame=14,cols=5,rows=4,w=(512-2*frame)/cols,h=(256-2*frame-18)/rows;
  c.fillStyle='rgba(255,255,255,.10)';c.fillRect(0,0,512,frame);c.fillStyle='rgba(0,0,0,.10)';c.fillRect(0,256-frame-18,512,frame+18);
@@ -51,7 +52,7 @@ function po2Material(scene:Scene,color:string){
  // Weathering: deterministic stains along the base and joints.
  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let k=0;k<70;k++){c.fillStyle=`rgba(90,80,60,${.05+rnd()*.08})`;const x=rnd()*512,y=180+rnd()*76;c.beginPath();c.ellipse(x,y,4+rnd()*14,2+rnd()*8,0,0,Math.PI*2);c.fill();}
- tex.update(false);m.diffuseTexture=tex;po2Cache.set(scene,m);return m;
+ tex.update(false);m.diffuseTexture=tex;return m;
 }
 
 /** Adapted CC BY 4.0 'Fence PO-2' by Pryp (Sketchfab). Positions are (u,v,w):
@@ -65,13 +66,17 @@ export async function loadFenceAsset(){
  }catch(error){console.warn('PO-2 fence model unavailable; using the procedural panel.',error);}
 }
 export const useFenceAsset=(a?:FenceAsset)=>{fenceAsset=a;};
-const PANEL=3;
-/** Own geometry per mesh: thin-instance matrices live in the geometry's
- * vertex buffers, so clones sharing geometry would overwrite each other. */
-function po2Mesh(scene:Scene,a:FenceAsset,m:StandardMaterial,name:string){
- const mesh=new Mesh(name,scene),vd=new VertexData(),normals:number[]=[];
+const PANEL=3,PO2_CELL=SECTOR/3;
+function po2Shape(scene:Scene,a:FenceAsset){
+ const mesh=new Mesh('fence-po2',scene),vd=new VertexData(),normals:number[]=[];
  VertexData.ComputeNormals(a.positions,a.indices,normals);vd.positions=a.positions;vd.indices=a.indices;vd.normals=normals;vd.uvs=a.uvs;vd.applyToMesh(mesh);
- mesh.material=m;mesh.isPickable=false;mesh.receiveShadows=true;return mesh;
+ return mesh;
+}
+/** The distant slab. The bottom 0.75 m of the 2.75 m source is buried: it keeps
+ * the full width, thickness, top and slope of a panel at the same anchors. */
+function slabShape(scene:Scene){
+ const mesh=new Mesh('fence-po2-slab',scene),slab=CreateBoxVertexData({width:1,height:.82,depth:.16});
+ slab.transform(Matrix.Translation(.5,.59,0));slab.applyToMesh(mesh);return mesh;
 }
 /** Tall grey or painted concrete is cast in panels; low parapets, brick and retaining walls stay plain. */
 export function isFramed(f:Fence){
@@ -83,13 +88,13 @@ export function po2Tint(color:string){
  const [r,g,b]=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
  return Math.max(r,g,b)-Math.min(r,g,b)>40?color:'';
 }
-function po2ModelMaterial(scene:Scene,a:FenceAsset,tint=''){
+const po2ModelMaterial=(scene:Scene,a:FenceAsset,tint='')=>named(scene,'fence-po2-model'+tint,()=>{
  const m=new StandardMaterial('fence-po2-model'+tint,scene);m.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/fences/${a.texture}`,scene,true,false,Texture.BILINEAR_SAMPLINGMODE);m.specularColor.set(.05,.05,.05);m.backFaceCulling=false;
  // Typical Troitsk PO-2 panels are whitewashed: lift the source's dark concrete.
  m.diffuseColor.set(1.75,1.75,1.7);m.emissiveColor.set(.12,.12,.12);
  if(tint){const c=Color3.FromHexString(tint);m.diffuseColor.set(c.r*2.3,c.g*2.3,c.b*2.3);m.emissiveColor.set(c.r*.14,c.g*.14,c.b*.14);}
  return m;
-}
+});
 /** Ribs of a profiled steel sheet, one every 118 mm of a 2.6 m panel. The grey
  * strip is shared; the paint of the fence comes from the material. */
 function profiledSheet(scene:Scene){
@@ -106,10 +111,8 @@ function framedPanel(scene:Scene){
  for(let k=0;k<60;k++){c.fillStyle=`rgba(80,74,62,${.03+rnd()*.06})`;c.beginPath();c.ellipse(rnd()*256,120+rnd()*72,4+rnd()*16,2+rnd()*9,0,0,Math.PI*2);c.fill();}
  tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;tex.anisotropicFilteringLevel=4;tex.update(false);return tex;
 }
-export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:CollisionWorld,meshes:Mesh[]){
- const mats=new Map<string,StandardMaterial>();
- let ribs:DynamicTexture|undefined,frame:DynamicTexture|undefined;
- const get=(f:Fence)=>{const key=f.style+f.color;if(!mats.has(key)){
+export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Solids,meshes:Mesh[],shapes=new Shapes(scene)){
+ const get=(f:Fence)=>{const key=f.style+f.color;return named(scene,'fence-'+key,()=>{
   const m=material(scene,'fence-'+key,f.color);
   if(f.style==='mesh'||f.style==='chain-link'){
    const tex=new DynamicTexture('original-wire-'+key,128,scene,true),c=tex.getContext() as CanvasRenderingContext2D;
@@ -118,15 +121,18 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Coll
    else for(let d=0;d<=128;d+=32){c.moveTo(d,0);c.lineTo(d,128);c.moveTo(0,d);c.lineTo(128,d);}
    c.stroke();tex.hasAlpha=true;tex.wrapU=tex.wrapV=Texture.WRAP_ADDRESSMODE;tex.anisotropicFilteringLevel=4;tex.update(false);m.diffuseTexture=tex;m.useAlphaFromDiffuseTexture=true;m.transparencyMode=StandardMaterial.MATERIAL_ALPHATEST;m.alphaCutOff=.3;m.backFaceCulling=false;
   }
-  if(f.style==='solid-metal')m.diffuseTexture=ribs??=profiledSheet(scene);
-  if(f.style==='concrete')m.diffuseTexture=frame??=framedPanel(scene);
-  mats.set(key,m);
- }return mats.get(key)!;};
+  if(f.style==='solid-metal')m.diffuseTexture=profiledSheet(scene);
+  if(f.style==='concrete')m.diffuseTexture=framedPanel(scene);
+  return m;
+ });};
  const white=Batches.paint(scene,'fence-paint'),tints=new Map<string,Color3>();
  const tintOf=(hex:string)=>{let c=tints.get(hex);if(!c)tints.set(hex,c=Batches.tint(hex));return c;};
  const po2Matrices:{m:Matrix;tint:string}[]=[];
+ const wires=new Map<StandardMaterial,{pos:number[];uv:number[];idx:number[]}>();
  for(const f of fs){
-  const tint=tintOf(f.color),wire=get(f.style==='solid-metal'||f.style==='concrete'?{...f,color:'#808080'}:f),pos:number[]=[],uv:number[]=[],idx:number[]=[];
+  const tint=tintOf(f.color),wire=get(f.style==='solid-metal'||f.style==='concrete'?{...f,color:'#808080'}:f);
+  let net=wires.get(wire);if(!net)wires.set(wire,net={pos:[],uv:[],idx:[]});
+  const {pos,uv,idx}=net;
   for(const {a,b} of fenceRuns(f)){
    const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),at=(s:number,h:number)=>{const x=a[0]+dx*s/len,z=a[1]+dz*s/len;return new Vector3(x,terrainHeight(x,z)+h,z);},count=Math.max(1,Math.ceil(len/2.6));
    if(f.pillars){
@@ -172,28 +178,25 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Coll
     }
    }
   }
-  if(pos.length){const mesh=new Mesh(f.id+'-wire',scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(pos,idx,normals);vd.positions=pos;vd.indices=idx;vd.normals=normals;vd.uvs=uv;vd.applyToMesh(mesh);mesh.material=wire;mesh.isPickable=false;mesh.receiveShadows=false;mesh.freezeWorldMatrix();meshes.push(mesh);}
   collision.colliders.push(...fenceColliders(f));
  }
+ // Netting of one kind in one mesh, whoever it belongs to.
+ for(const [wire,{pos,uv,idx}] of wires)if(pos.length){
+  const mesh=new Mesh(wire.name+'-wire',scene),vd=new VertexData(),normals:number[]=[];VertexData.ComputeNormals(pos,idx,normals);
+  vd.positions=pos;vd.indices=idx;vd.normals=normals;vd.uvs=uv;vd.applyToMesh(mesh);
+  mesh.material=wire;mesh.isPickable=false;mesh.receiveShadows=false;mesh.freezeWorldMatrix();fadeBeyond(mesh,280);meshes.push(mesh);
+ }
  if(po2Matrices.length&&fenceAsset){
-  // One thin-instance mesh per 90 m cell so off-screen fence runs are culled.
+  // One thin-instance mesh per 96 m cell so off-screen fence runs are culled.
   const cells=new Map<string,{tint:string;list:Matrix[]}>();
-  for(const {m,tint} of po2Matrices){const t=m.getTranslation(),key=Math.floor(t.x/90)+':'+Math.floor(t.z/90)+tint;if(!cells.has(key))cells.set(key,{tint,list:[]});cells.get(key)!.list.push(m);}
-  const paints=new Map<string,[StandardMaterial,StandardMaterial]>();let n=0;
-  const paintOf=(tint:string)=>{if(!paints.has(tint))paints.set(tint,[po2ModelMaterial(scene,fenceAsset!,tint),tint?material(scene,'fence-po2-far'+tint,tint):po2Material(scene,'#c7c5bc')]);return paints.get(tint)!;};
-  // The bottom 0.75 m of the 2.75 m source is buried. The distant slab
-  // preserves its full width, thickness, top and slope at the same anchors.
-  const slab=CreateBoxVertexData({width:1,height:.82,depth:.16});
-  slab.transform(Matrix.Translation(.5,.59,0));
-  for(const {list,tint} of cells.values()){
-   const [near,distant]=paintOf(tint),mesh=po2Mesh(scene,fenceAsset,near,'fence-po2-model-'+n++);
-   const buf=new Float32Array(list.length*16);list.forEach((m,i)=>m.copyToArray(buf,i*16));mesh.thinInstanceSetBuffer('matrix',buf,16,true);mesh.thinInstanceRefreshBoundingInfo(false);mesh.freezeWorldMatrix();meshes.push(mesh);
-   const far=new Mesh(mesh.name+'-distant',scene);
-   slab.applyToMesh(far);far.material=distant;far.isPickable=false;far.receiveShadows=true;
-   far.thinInstanceSetBuffer('matrix',buf,16,true);far.thinInstanceRefreshBoundingInfo(false);
-   far.freezeWorldMatrix();meshes.push(far);
-   mesh.addLODLevel(110+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);
+  for(const {m,tint} of po2Matrices){const t=m.getTranslation(),key=Math.floor(t.x/PO2_CELL)+':'+Math.floor(t.z/PO2_CELL)+tint;if(!cells.has(key))cells.set(key,{tint,list:[]});cells.get(key)!.list.push(m);}
+  const paintOf=(tint:string)=>[po2ModelMaterial(scene,fenceAsset!,tint),tint?paint(scene,'fence-po2-far'+tint,tint):po2Material(scene,'#c7c5bc')];
+  for(const [key,{list,tint}] of cells){
+   const buffer=new Float32Array(list.length*16);list.forEach((m,i)=>m.copyToArray(buffer,i*16));
+   const place=(mesh:Mesh,coat:StandardMaterial)=>{mesh.material=coat;mesh.isPickable=false;mesh.receiveShadows=true;placeInstances(mesh,buffer);mesh.freezeWorldMatrix();meshes.push(mesh);return mesh;};
+   const [near,distant]=paintOf(tint),label='fence-po2-model-'+key;
+   const mesh=place(shapes.copy('po2',label,()=>po2Shape(scene,fenceAsset!)),near);
+   mesh.addLODLevel(110+mesh.getBoundingInfo().boundingSphere.radiusWorld,place(shapes.copy('po2-slab',label+'-distant',()=>slabShape(scene)),distant));
   }
  }
-
 }

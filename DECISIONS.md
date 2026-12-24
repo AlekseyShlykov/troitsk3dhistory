@@ -23,3 +23,12 @@
 - The user corrected the low-building target to the two volumes north/northeast of 12 (OSM 1139282793/1139282794). The western Vel pavilion remains important and is additionally modelled; the ventilation enclosure is an extra photo detail, not the requested second building. Metric details and hidden utility elevations remain inferred.
 - 38 photographic tree placements have explicit 2025-only intervals. Older photos showing clearance or forest do not prove modern planting positions or the existence of every current footpath.
 - Keep the authorized development server on 127.0.0.1:5173 running at handoff. QA uses a temporary production preview on 4173 and closes it.
+
+## 2026-12-24 The city by sectors, and what a frame costs
+
+- The city no longer stands in memory as a whole. The build resolves the ground of each year once and writes it by 288 m squares; the browser keeps the squares within the drawing distance (500 m), builds the next ones a few milliseconds a frame and drops those left behind. Anything that needs the whole city (layout of cars, lamps, trees) is computed in the build and stored in `plan.bin`.
+- On the reference machine (Iris Plus 655) a frame is limited by vertices, not by pixels and hardly by draw calls. With one triangle left in every mesh the graphics card needs 2.6 ms instead of 21; with six times fewer pixels it still needs 17. So corners are shared wherever shape, colour and direction agree: lawn (in the build), roads and kerbs (while a sector is assembled), cars and distant crowns.
+- Draw calls limit the script instead. Small batches of a sector are therefore not cut up for culling, and details thinner than a pixel there (kerbs, road paint, fence posts) are hidden by the sector beyond 230 m.
+- Nothing in a sector may take longer than one frame: tall houses, roofs, roads and lawns are separate steps.
+- Overhead wires are not drawn. Pylons stay only in woods and fields.
+- The northern border of the map follows the back walls of the garage cooperatives «Витязь» (Комсомольский проезд, 5А) and «Десна» (304), as the owner asked. «Изумрудный» is outside.

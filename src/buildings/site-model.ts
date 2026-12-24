@@ -69,16 +69,18 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
   const base=buildingDatum(b).base,buffers=new Map<string,Buffers>(),surfaces:GroundStrip[]=[],colliders:SiteCollider[]=[];
   const buf=(mat:string)=>{let g=buffers.get(mat);if(!g){g={p:[],n:[],uv:[],i:[]};buffers.set(mat,g);}return g;};
   const quad=(mat:string,c:V[],n:V,uv:number[])=>{const g=buf(mat),o=g.p.length/3;for(const v of c){g.p.push(...v);g.n.push(...n);}g.uv.push(...uv);g.i.push(o,o+1,o+2,o,o+2,o+3);};
-  /** Oriented box from an origin corner and three edge vectors (u,v,w), metric UVs. */
+  /** Oriented box from an origin corner and three edge vectors (u,v,w), metric UVs. A tall
+   * facade has thousands of them, so the numbers go straight to their place. */
+  const corners=new Float64Array(24);
   const solid=(mat:string,o:V,u:V,v:V,w:V)=>{
-    const lu=len(u),lv=len(v),lw=len(w),P=(a:number,b:number,c:number):V=>[o[0]+u[0]*a+v[0]*b+w[0]*c,o[1]+u[1]*a+v[1]*b+w[1]*c,o[2]+u[2]*a+v[2]*b+w[2]*c];
-    const nu=norm(u),nv=norm(v),nw=norm(w),neg=(a:V):V=>[-a[0],-a[1],-a[2]];
-    quad(mat,[P(0,0,1),P(1,0,1),P(1,1,1),P(0,1,1)],nw,[0,0,lu,0,lu,lv,0,lv]);
-    quad(mat,[P(1,0,0),P(0,0,0),P(0,1,0),P(1,1,0)],neg(nw),[0,0,lu,0,lu,lv,0,lv]);
-    quad(mat,[P(1,0,1),P(1,0,0),P(1,1,0),P(1,1,1)],nu,[0,0,lw,0,lw,lv,0,lv]);
-    quad(mat,[P(0,0,0),P(0,0,1),P(0,1,1),P(0,1,0)],neg(nu),[0,0,lw,0,lw,lv,0,lv]);
-    quad(mat,[P(0,1,1),P(1,1,1),P(1,1,0),P(0,1,0)],nv,[0,0,lu,0,lu,lw,0,lw]);
-    quad(mat,[P(0,0,0),P(1,0,0),P(1,0,1),P(0,0,1)],neg(nv),[0,0,lu,0,lu,lw,0,lw]);
+    const lu=len(u),lv=len(v),lw=len(w),nu=norm(u),nv=norm(v),nw=norm(w),{p,n,uv,i}=buf(mat);
+    for(let k=0;k<8;k++)for(let j=0;j<3;j++)corners[k*3+j]=o[j]+u[j]*(k&1)+v[j]*(k>>1&1)+w[j]*(k>>2);
+    // Corner numbers count along u, v and w: 1, 2 and 4.
+    for(const [a,b,c,d,way,sign,across,up] of [[4,5,7,6,nw,1,lu,lv],[1,0,2,3,nw,-1,lu,lv],[5,1,3,7,nu,1,lw,lv],[0,4,6,2,nu,-1,lw,lv],[6,7,3,2,nv,1,lu,lw],[0,1,5,4,nv,-1,lu,lw]] as const){
+      const at=p.length/3,x=way[0]*sign,y=way[1]*sign,z=way[2]*sign;
+      p.push(corners[a*3],corners[a*3+1],corners[a*3+2],corners[b*3],corners[b*3+1],corners[b*3+2],corners[c*3],corners[c*3+1],corners[c*3+2],corners[d*3],corners[d*3+1],corners[d*3+2]);
+      n.push(x,y,z,x,y,z,x,y,z,x,y,z);uv.push(0,0,across,0,across,up,0,up);i.push(at,at+1,at+2,at,at+2,at+3);
+    }
   };
   const strip=(q:Point[],h:number[]):GroundStrip=>({points:q,heights:h,bounds:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]});
   for(const [index,part] of model.parts.entries()){

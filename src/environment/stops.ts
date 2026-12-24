@@ -2,7 +2,7 @@ import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {BusStop,Point,WorldData,Year} from '../world/types';
 import type {Batches} from './batch';
-import type {CollisionWorld} from '../player/collision';
+import type {Solids} from '../player/collision';
 import {terrainHeight} from '../world/math';
 import {stripQuads,type GroundStrip} from './surfaces';
 
@@ -14,7 +14,7 @@ export function stopPoint(stop:BusStop,s:number,d:number):Point {
 export function stopPlatform(stop:BusStop):GroundStrip[] {
   return stripQuads([stopPoint(stop,-stop.platformWidth/2,stop.platformOffset??.5),stopPoint(stop,stop.platformWidth/2,stop.platformOffset??.5)],stop.platformDepth,.14);
 }
-export function busShelter(stop:BusStop,batch:Batches,m:Record<string,StandardMaterial>,collision:CollisionWorld) {
+export function busShelter(stop:BusStop,batch:Batches,m:Record<string,StandardMaterial>,collision:Solids) {
   const {width:w,depth:d,height:h,yaw}=stop;
   const floor=terrainHeight(...stop.position)+.14;
   const at=(s:number,y:number,z:number)=>{const p=stopPoint(stop,s,z);return new Vector3(p[0],floor+y,p[1]);};

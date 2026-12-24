@@ -45,6 +45,9 @@ describe('hand-over of finished meshes to the graphics card',()=>{
     const count=first.getTotalIndices();first.isPickable=second.isPickable=false;
     releaseArrays([first,second]);
     expect(indexCount(first)).toBe(count);expect(indexCount(second)).toBe(count);
+    // The last copy to leave must not take the vertices of the model with it.
+    const users=(mesh:typeof first)=>['position','normal','uv'].map(kind=>mesh.geometry!.getVertexBuffer(kind)!.getBuffer()!.references);
+    expect(users(first)).toEqual([2,2,2]);const third=shareShape(first,'car-again');expect(users(first)).toEqual([3,3,3]);third.dispose();expect(users(first)).toEqual([2,2,2]);
     first.dispose();expect(second.getVertexBuffer('position')).toBeTruthy();expect(second.getTotalVertices()).toBeGreaterThan(0);
     scene.dispose();engine.dispose();
   });

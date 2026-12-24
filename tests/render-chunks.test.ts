@@ -18,7 +18,7 @@ describe('resident static geometry with local render bounds',()=>{
    batch.add('observed-trunks-'+species,'cylinder',species==='birch'?birch:bark,Vector3.Zero(),Vector3.One());
   }
   // Two sparse cells west of zero and two dense cells to the east.
-  for(const x of [-150,-30,30,150])for(let i=0;i<(x<0?10:100);i++){
+  for(const x of [-140,-30,30,150])for(let i=0;i<(x<0?10:100);i++){
    batch.add('canopy-1','sphere',bark,new Vector3(x,10,i%12),Vector3.One());
   }
   batch.finish();
@@ -41,13 +41,13 @@ describe('resident static geometry with local render bounds',()=>{
  it('keeps rows of different paint in one batch, each instance with its own colour',()=>{
   const engine=new NullEngine(),scene=new Scene(engine),meshes:Mesh[]=[],batch=new Batches(scene,meshes),white=new StandardMaterial('fence-paint',scene);
   const green=Color3.FromHexString('#2f6e4a'),grey=Color3.FromHexString('#808080');
-  for(let i=0;i<300;i++)batch.add('fence-posts','box',white,new Vector3(i<150?-400:400,1,i%10),Vector3.One(),0,0,i%3?green:grey);
+  for(let i=0;i<1200;i++)batch.add('fence-posts','box',white,new Vector3(i<600?-400:400,1,i%10),Vector3.One(),0,0,i%3?green:grey);
   batch.finish();
-  expect(meshes.map(m=>m.thinInstanceCount)).toEqual([150,150]);
+  expect(meshes.map(m=>m.thinInstanceCount)).toEqual([600,600]);
   for(const mesh of meshes){
    const colours=mesh.getVertexBuffer(VertexBuffer.ColorInstanceKind)!.getData() as Float32Array;
-   expect(colours.length).toBe(150*4);
-   for(let i=0;i<150;i++)expect(colours[i*4]).toBeCloseTo(i%3?green.r:grey.r,5);
+   expect(colours.length).toBe(600*4);
+   for(let i=0;i<600;i++)expect(colours[i*4]).toBeCloseTo(i%3?green.r:grey.r,5);
   }
   scene.dispose();engine.dispose();
  });
@@ -57,8 +57,10 @@ describe('resident static geometry with local render bounds',()=>{
  });
  it('retains every instance with independent GPU matrix bindings per spatial batch',()=>{
   const engine=new NullEngine(),scene=new Scene(engine),meshes:Mesh[]=[],batch=new Batches(scene,meshes),mat=new StandardMaterial('trim',scene);
-  for(let i=0;i<300;i++)batch.add('windows','box',mat,new Vector3(i<180?-400:400,4,i%10),Vector3.One());
-  batch.finish();expect(meshes).toHaveLength(2);expect(meshes.reduce((n,m)=>n+m.thinInstanceCount,0)).toBe(300);expect(meshes[0].geometry===meshes[1].geometry).toBe(false);
+  // A few hundred boxes are cheaper in one draw call than cut up for culling.
+  for(let i=0;i<300;i++)batch.add('sills','box',mat,new Vector3(i<180?-400:400,4,i%10),Vector3.One());
+  for(let i=0;i<1300;i++)batch.add('windows','box',mat,new Vector3(i<700?-400:400,4,i%10),Vector3.One());
+  batch.finish();expect(meshes.map(m=>m.thinInstanceCount)).toEqual([300,700,600]);meshes.shift();expect(meshes[0].geometry===meshes[1].geometry).toBe(false);
   expect(meshes[0].getVerticesData('position')).toEqual(meshes[1].getVerticesData('position'));
   for(const [i,mesh] of meshes.entries()){const buffer=mesh.getVertexBuffer('world0')!.getData() as Float32Array;expect(buffer).toBeInstanceOf(Float32Array);expect(buffer.length).toBe(mesh.thinInstanceCount*16);expect(buffer[12]).toBe(i===0?-400:400);}
   expect(meshes[0].getVertexBuffer('world0')).not.toBe(meshes[1].getVertexBuffer('world0'));

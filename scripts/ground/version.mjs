@@ -3,13 +3,16 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 // Key generated geometry by *inputs*, not a mutable "latest" link. Browsers
 // still holding an older JS bundle can fall back to the local generator.
+/** Files that decide how the city is drawn, not where anything lies or stands. */
+const onlyDrawn=new Set(['world.ts','houses.ts','city-materials.ts','upload.ts','visible-meshes.ts','ground-loader.ts','batch.ts','materials.ts','bookshop-materials.ts',
+  'illumination.ts','atmosphere.ts','local-shadows.ts','sky.ts','precipitation.ts','climate.ts']);
 export function groundVersion(){
   const hash=createHash('sha256').update(readFileSync('package-lock.json'));
   const visit=dir=>{
     for(const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
       const path=join(dir,entry.name);
       if(entry.isDirectory())visit(path);
-      else if(!['world.ts','packed-ground.ts','ground-loader.ts','batch.ts','materials.ts','illumination.ts'].includes(entry.name)&&/\.(ts|mjs|json)$/.test(path))hash.update(readFileSync(path));
+      else if(!onlyDrawn.has(entry.name)&&/\.(ts|mjs|json)$/.test(path))hash.update(readFileSync(path));
     }
   };
   for(const dir of ['src/buildings','src/environment','src/world','src/timeline','src/editor','scripts/ground','data/overrides'])visit(dir);

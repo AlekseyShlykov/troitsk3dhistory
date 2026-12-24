@@ -1,4 +1,3 @@
-import {chunkGround} from './mesh-chunks';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
@@ -8,6 +7,7 @@ import {stopPoint,stopsAt} from './stops';
 import {parkingAt} from './parking';
 import {nearestOnSegment} from '../world/math';
 import {isPedestrian} from './surfaces';
+import {fadeBeyond,uploadCompact} from '../world/upload';
 import {yellowCrossings} from '../../data/overrides/crossing-paint.json';
 
 export const markingsAt=(data:WorldData,year:Year)=>(data.environment?.roadMarkings??[]).filter(m=>year>=m.from&&year<=m.to);
@@ -26,22 +26,11 @@ export function dashSpans(start:number,length:number){
   return spans;
 }
 
-export function paintGeometry(data:WorldData,year:Year,ground:(x:number,z:number)=>number){
-  const roads=roadsAt(data,year).filter(r=>!isPedestrian(r)),routes=new Map(roads.map(r=>[r.id,r]));
-  const positions:number[]=[],indices:number[]=[],colors:number[]=[],normals:number[]=[],uvs:number[]=[];
-  // Sample both sides of every strip, including ramps and pitched parking areas.
-  function stripe(x:number,z:number,ux:number,uz:number,length:number,width:number,yellow=false){
-    const steps=Math.ceil(length/1.5);
-    for(let i=0;i<=steps;i++){
-      const n=positions.length/3,along=length*i/steps;
-      for(const side of [-.5,.5]){
-        const px=x+ux*along-uz*side*width,pz=z+uz*along+ux*side*width;
-        positions.push(px,ground(px,pz)+.009,pz);normals.push(0,1,0);uvs.push(px/2,pz/2);
-        if(yellow)colors.push(.98,.72,.21,1);else colors.push(.94,.93,.86,1);
-      }
-      if(i)indices.push(n-2,n,n-1,n-1,n,n+1);
-    }
-  }
+/** One strip of paint: its start, direction, length and width. */
+export interface Stripe {x:number;z:number;ux:number;uz:number;length:number;width:number;yellow:boolean}
+export function roadPaint(data:WorldData,year:Year){
+  const roads=roadsAt(data,year).filter(r=>!isPedestrian(r)),routes=new Map(roads.map(r=>[r.id,r])),stripes:Stripe[]=[];
+  const stripe=(x:number,z:number,ux:number,uz:number,length:number,width:number,yellow=false)=>{stripes.push({x,z,ux,uz,length,width,yellow});};
   const crossings=crossingsAt(data,year);
   for(const m of markingsAt(data,year)){
     const road=routes.get(m.route);if(!road||road.trafficIsland)continue;
@@ -115,14 +104,32 @@ export function paintGeometry(data:WorldData,year:Year,ground:(x:number,z:number
     const ux=-dz/len*Math.sign(row.inset),uz=dx/len*Math.sign(row.inset);
     for(let i=0;i<=row.count;i++)stripe(row.start[0]+dx*i/row.count+ux*.175,row.start[1]+dz*i/row.count+uz*.175,ux,uz,4.35,.075);
   }
-  return {positions,indices,colors,normals,uvs};
+  return stripes;
 }
 
-export function renderRoadMarkings(data:WorldData,year:Year,paint:StandardMaterial,ground:(x:number,z:number)=>number,meshes:Mesh[]){
-  const geometry=paintGeometry(data,year,ground);
-  if(!geometry.indices.length)return;
-  const mesh=new Mesh('road-marking-network',paint.getScene()),vd=new VertexData();
-  Object.assign(vd,geometry);vd.applyToMesh(mesh);
+/** Paint that follows the ground: both sides of every strip are sampled, ramps and pitched parking included. */
+export function stripeGeometry(stripes:Stripe[],ground:(x:number,z:number)=>number){
+  const positions:number[]=[],indices:number[]=[],colors:number[]=[],normals:number[]=[],uvs:number[]=[];
+  for(const {x,z,ux,uz,length,width,yellow} of stripes){
+    const steps=Math.ceil(length/1.5);
+    for(let i=0;i<=steps;i++){
+      const n=positions.length/3,along=length*i/steps;
+      for(const side of [-.5,.5]){
+        const px=x+ux*along-uz*side*width,pz=z+uz*along+ux*side*width;
+        positions.push(px,ground(px,pz)+.009,pz);normals.push(0,1,0);uvs.push(px/2,pz/2);
+        if(yellow)colors.push(.98,.72,.21,1);else colors.push(.94,.93,.86,1);
+      }
+      if(i)indices.push(n-2,n,n-1,n-1,n,n+1);
+    }
+  }
+  return {positions,indices,colors,normals,uvs};
+}
+export const paintGeometry=(data:WorldData,year:Year,ground:(x:number,z:number)=>number)=>stripeGeometry(roadPaint(data,year),ground);
+
+export function renderRoadMarkings(stripes:Stripe[],paint:StandardMaterial,ground:(x:number,z:number)=>number,meshes:Mesh[],place:string){
+  if(!stripes.length)return;
+  const mesh=new Mesh('road-marking-network-cell-'+place,paint.getScene()),vd=new VertexData();
+  Object.assign(vd,stripeGeometry(stripes,ground));uploadCompact(mesh,vd,true);
   mesh.material=paint;paint.zOffset=-1;mesh.receiveShadows=true;mesh.isPickable=false;
-  mesh.freezeWorldMatrix();meshes.push(...chunkGround(mesh,160));
+  mesh.freezeWorldMatrix();fadeBeyond(mesh,230);meshes.push(mesh);
 }

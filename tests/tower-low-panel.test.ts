@@ -32,6 +32,7 @@ describe('October4-derived towers and supplied low panel model',()=>{
    const batch=new Batches(scene,meshes),mat=new StandardMaterial('test',scene);
    batch.add('tower-loggia-parapets','box',mat,Vector3.Zero(),Vector3.One());
    batch.add('tower-site-walls','box',mat,Vector3.Zero(),Vector3.One());
+   batch.finish();
    expect(meshes[0].receiveShadows).toBe(false);expect(meshes[1].receiveShadows).toBe(true);
   }finally{scene.dispose();engine.dispose();}
  });

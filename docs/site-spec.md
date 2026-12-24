@@ -1,6 +1,6 @@
 # Territory between the houses as data
 
-One JSON file per part in `data/overrides/mkr-v-fabrika-2026-12-23/` (same format as `academic-2026-12-23/`, which
+One JSON file per part in `data/overrides/mkr-v-fabrika-2026-12-23/` and `gorodskaya-2026-12-24/` (same format as `academic-2026-12-23/`, which
 holds five finished examples). Generator: `scripts/generators/quarter_site.py`; planting: `five_streets.py`, `greenery_1985.py`.
 
 Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; every row lists the ones it is valid for.
@@ -22,7 +22,7 @@ Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; 
 
 - `roads` edits routes that exist: `{"ids": ["osm-way-123"], "eras": [2005, 1985], "points": […], "width": 6, "surface": "asphalt", "kerbs": "road"}`.
   A route imported from OSM has only the 2025 period. **Listing an earlier era gives it to that era**; `"remove": true` takes it away.
-  `points`, `width`, `surface` are optional; give `points` when the line differs in that era.
+  `points`, `width`, `surface` are optional; give `points` when the line differs in that era. `name` replaces the name of the route in every era.
 - `routes` adds new ones: `{"key": "yard-9", "kind": "footway", "eras": […], "width": 1.8, "surface": "asphalt", "points": […]}`.
   `kind`: carriageways `secondary tertiary residential service`; walks `footway pedestrian steps path track cycleway`.
 - `surface`: `asphalt paving_stones concrete concrete:plates gravel compacted dirt ground`.
@@ -35,7 +35,7 @@ Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; 
 - `lots` parking: `{"key": "…", "name": "…", "eras": […], "points": polygon, "kerbs": [[0,1,2,3]], "rows": [[[x,z],[x,z], inset, count]]}`.
   Cars stand along the line from→to, moved `inset` metres to its left (negative = right); 2.6 m per car; add a 5th element `1` for parallel parking (6.3 m per car).
   `kerbs` lists chains of polygon vertices with a raised kerb. A lot overlaps the edge of its road by ~.7 m so that no grass strip remains.
-- `spaces`: `style` = `slabs worn-slabs red-paving grey-pavers asphalt sand rubber` (`sand` = bare trodden ground; `rubber` with `rubberColor` `red blue dark`).
+- `spaces`: `style` = `slabs worn-slabs red-paving grey-pavers asphalt sand field rubber` (`sand` = bare trodden ground; `field` = ploughed land, flush with the grass and without a kerb; `rubber` with `rubberColor` `red blue dark`).
 - `sports`: `{"key","name","kind": "football basketball tennis volleyball","eras","points": 4 corners}`; the goals stand on sides 0–1 and 2–3. `"historic": true` = a trodden field with old goals and no lines.
 - `blindAreas`: `{"ids": ["osm-way-…"], "eras": […], "width": 1}` paved strip round houses.
 - `land`: `{"key","kind": "wood grass park","eras","points"}`; `clearings` `{"eras","points"}` keep trees out of a polygon; `landHoles` cut an existing wood (`ids`, `key`, `eras`, `holes`, `note`).
@@ -45,6 +45,7 @@ Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; 
 
 - `fences`: `{"key","eras","style","height","color","points","gaps": [[segment, start, end]]}`; `style` = `picket` (metal or wooden pickets), `rail` (two horizontal tubes or planks between posts), `guard` (steel road guard beam), `boards` (solid wooden boards),
   `solid-metal` (profiled sheet), `mesh` (welded panels), `chain-link` (рабица), `concrete` (flat slabs), `po2` (concrete with a diamond relief).
+  `"openDrives": true` at the top of a file opens its fences wherever a drive or a street crosses them, or a route only touches the line; without it only walks do. `gaps` stay for gates that nothing leads through.
   `pillars` (a colour) sets brick or stone pillars between the panels; `smooth: true` turns `concrete` into a plain wall without panel frames.
   The build opens a gate where a walk or road of the same era crosses the line.
 - `hedges`: `{"key","eras","kind": "hedge"/"shrubs","height","width","points"}`.

@@ -2,7 +2,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Scene } from '@babylonjs/core/scene';
 import type { Batches } from './batch';
-import type { CollisionWorld } from '../player/collision';
+import type { Solids } from '../player/collision';
 import { material,noiseMaterial } from './materials';
 import { terrainHeight, seeded, hash } from '../world/math';
 import type { Hedge, Point } from '../world/types';
@@ -16,7 +16,7 @@ function mats(scene:Scene){
   if(!m||m.some(x=>!scene.materials.includes(x))){m=[noiseMaterial(scene,'hedge-leaves-dark','#3f6a35',3,611),noiseMaterial(scene,'hedge-leaves-light','#5a8a42',3,612)];cache.set(scene,m);}
   return m;
 }
-export function renderHedge(scene:Scene,h:Hedge,batch:Batches,collision:CollisionWorld){
+export function renderHedge(scene:Scene,h:Hedge,batch:Batches,collision:Solids){
   const palette=mats(scene),[dark,light]=palette,random=seeded(hash(h.id));
   const rail=h.rail?(palette[2]??=material(scene,'garden-rail','#526d64')):undefined;
   for(let i=0;i+1<h.points.length;i++){

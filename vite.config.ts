@@ -86,8 +86,8 @@ function mapEditsPlugin(): Plugin {
 
 const version=groundVersion();
 export default defineConfig(({ mode,command }) => ({
-  define:{'import.meta.env.VITE_GROUND_PREFIX':JSON.stringify(command==='build'?'ground/'+version+'-':
-    existsSync('.local/ground/'+version+'/2025.bin')?'.local/ground/'+version+'/':'')},
+  define:{'import.meta.env.VITE_GROUND_PREFIX':JSON.stringify(command==='build'?'ground/'+version+'/':
+    existsSync('.local/ground/'+version+'/2025/plan.bin')?'.local/ground/'+version+'/':'')},
   // A forced rebuild changes Vite's browserHash even for the same graph.
   // Give that explicit operation fresh lazy-module URLs too.
   cacheDir: `.local/${mode === 'test' ? 'vitest' : 'vite'}-${dependencyCacheKey}${mode !== 'test' && process.argv.includes('--force') ? '-force-' + Date.now().toString(36) : ''}`,

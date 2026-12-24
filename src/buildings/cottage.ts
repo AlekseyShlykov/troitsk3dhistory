@@ -334,15 +334,15 @@ function surfaceMaterial(scene:Scene,surface:CottageSurface){
   return m;
 }
 
-/** Streets of small houses are merged by 120 m cells, so a cell costs at most two draw calls. */
+/** The small houses of a sector are merged, so all of them cost at most two draw calls. */
 export class CottageBatches{
   private cells=new Map<string,{surface:CottageSurface;g:CottageBuffer;ids:string[]}>();
   constructor(private scene:Scene,private meshes:Mesh[]){}
   add(b:Building,year:Year){
-    const [x,z]=b.footprint[0],geometry=cottageGeometry(b,year);
+    const geometry=cottageGeometry(b,year);
     for(const surface of ['lines','brick'] as const){
       const g=geometry[surface];if(!g.i.length)continue;
-      const key=`${surface}-${Math.floor(x/120)}:${Math.floor(z/120)}`;
+      const key=surface;
       let cell=this.cells.get(key);if(!cell)this.cells.set(key,cell={surface,g:blank(),ids:[]});
       const to=cell.g,start=to.p.length/3;cell.ids.push(b.id);
       for(const v of g.p)to.p.push(v);for(const v of g.n)to.n.push(v);for(const v of g.uv)to.uv.push(v);for(const v of g.c)to.c.push(v);for(const v of g.i)to.i.push(start+v);

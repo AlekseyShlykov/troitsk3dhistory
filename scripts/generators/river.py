@@ -166,7 +166,7 @@ def _decks(spec, dated):
     for y in (1985, 2005, 2025):
         shore = spec['pond']['points']
         for row in spec.get('piers', []):
-            if y in row['eras'] and 'S' not in row['rails']:
+            if y in row['eras'] and 'S' not in row['rails'] and not row.get('afloat'):
                 shore = _notch(shore, row, isle)
         shores[str(y)] = shore
     return items, shores

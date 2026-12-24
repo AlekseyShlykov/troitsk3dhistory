@@ -3,8 +3,10 @@
 One JSON file per part of the town in `data/overrides/mkr-v-fabrika-houses-2026-12-23/`:
 
 ```json
-{"refs": {"v3": ["mv-ya25-300-2310", "mv-pv-660137"]}, "houses": [ {…}, {…} ], "cottages": [ … ], "garageRows": [ … ]}
+{"refs": {"v3": ["mv-ya25-300-2310", "mv-pv-660137"]}, "houses": [ {…}, {…} ], "cottages": [ … ], "garageRows": [ … ], "drop": [ … ]}
 ```
+
+`drop` lists mapped sheds and duplicates that leave the world altogether: only small things that nobody sees from a street, or a second outline of the same house. No row may describe a dropped house.
 
 `refs` names groups of evidence ids; a row uses them as `"refs": ["v3"]` or lists ids directly.
 Generator: `scripts/generators/facade_spec.py`. Everything is original geometry; photographs are viewed only.

@@ -21,6 +21,10 @@ export const color=(hex:string)=>Color3.FromHexString(hex);
 export function material(scene:Scene,name:string,hex:string) {
   const m=new StandardMaterial(name,scene);m.diffuseColor=color(hex);m.specularColor.set(.035,.035,.035);return m;
 }
+/** The material of this name, made on first use. The city is built sector by sector:
+ * what looks the same everywhere must stay one material and one texture. */
+export const named=(scene:Scene,name:string,make:()=>StandardMaterial)=>scene.getMaterialByName(name) as StandardMaterial|null??make();
+export const paint=(scene:Scene,name:string,hex:string)=>named(scene,name,()=>material(scene,name,hex));
 export function noiseMaterial(scene:Scene,name:string,base:string,scale:number,seed=31) {
   const m=material(scene,name,'#ffffff'),texture=new DynamicTexture(name+'-grain',256,scene,true);
   const ctx=texture.getContext() as CanvasRenderingContext2D,random=seeded(seed);
@@ -125,6 +129,20 @@ export function groundMaterial(scene:Scene,kind:'asphalt'|'ruts'|'path'|'paving'
     c.fillStyle='rgba(46,50,44,.40)';for(let i=0;i<4;i++)c.fillRect(i*64,0,1.4,256);
   }
   t.update(false);return m;
+}
+/** Rows of a low crop with soil between them: ten metres a tile. */
+export function fieldMaterial(scene:Scene){
+  const m=material(scene,'field-rows','#ffffff'),S=512,t=new DynamicTexture('field-rows-albedo',S,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(1984),rows=32,h=S/rows;
+  c.fillStyle='#83764f';c.fillRect(0,0,S,S);
+  for(let i=0;i<rows;i++){
+    const y=i*h;
+    c.fillStyle='rgba(74,60,40,.34)';c.fillRect(0,y,S,h*.3);
+    for(let k=0;k<170;k++){
+      const v=r();c.fillStyle=v<.5?'rgba(112,124,66,.55)':v<.8?'rgba(146,140,86,.5)':'rgba(176,160,108,.45)';
+      const x=r()*S,w=2+r()*7;for(const dx of [0,-S])c.fillRect(x+dx,y+h*(.32+r()*.5),w,1.2+r()*2.6);
+    }
+  }
+  t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.uScale=t.vScale=.4;t.update(false);m.diffuseTexture=t;return m;
 }
 /** Trodden earth of yards, sites and playgrounds. Unlike the trail texture it has no
  * tread across the tile, so a wide polygon shows no furrows. Blobs wrap at the edges. */
@@ -346,7 +364,8 @@ export function leafSpray(scene:Scene,variant:number) {
 
 /** Teal shopfront glazing with white diagonal (diamond) mullions. One texture
  * tile is one 2.4 m bay; authored from 2025 public views, no source pixels. */
-export function latticeGlazing(scene:Scene){
+export const latticeGlazing=(scene:Scene)=>named(scene,'lattice-shopfront-glazing',()=>makeLattice(scene));
+function makeLattice(scene:Scene){
   const m=material(scene,'lattice-shopfront-glazing','#ffffff'),t=new DynamicTexture('lattice-shopfront',256,scene,true),c=t.getContext() as CanvasRenderingContext2D;
   const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#4f8f96');g.addColorStop(1,'#2f6c74');c.fillStyle=g;c.fillRect(0,0,256,256);
   c.fillStyle='rgba(222,236,232,.28)';c.beginPath();c.moveTo(128,20);c.lineTo(236,128);c.lineTo(128,236);c.lineTo(20,128);c.closePath();c.fill();
@@ -355,7 +374,8 @@ export function latticeGlazing(scene:Scene){
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.update(false);m.diffuseTexture=t;m.specularColor.set(.25,.25,.25);return m;
 }
 /** Painted circles on a low annex plinth (original authored pattern). */
-export function muralMaterial(scene:Scene){
+export const muralMaterial=(scene:Scene)=>named(scene,'painted-mural-plinth',()=>makeMural(scene));
+function makeMural(scene:Scene){
   const m=material(scene,'painted-mural-plinth','#ffffff'),t=new DynamicTexture('painted-mural',256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(404);
   c.fillStyle='#c98f63';c.fillRect(0,0,256,256);
   const colors=['#d9473e','#3a78b5','#e9c650','#5ba06b','#f0ede0','#8e4fa0','#e48a3a'];
@@ -363,7 +383,8 @@ export function muralMaterial(scene:Scene){
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.update(false);m.diffuseTexture=t;return m;
 }
 /** Original sign plate texture; generic wording only (no logos reproduced). */
-export function signMaterial(scene:Scene,name:string,text:string,background:string,foreground:string){
+export const signMaterial=(scene:Scene,name:string,text:string,background:string,foreground:string)=>named(scene,'sign-'+name,()=>makeSign(scene,name,text,background,foreground));
+function makeSign(scene:Scene,name:string,text:string,background:string,foreground:string){
   const m=material(scene,'sign-'+name,'#ffffff'),t=new DynamicTexture('sign-text-'+name,{width:512,height:128},scene,true),c=t.getContext() as CanvasRenderingContext2D;
   c.fillStyle=background;c.fillRect(0,0,512,128);c.fillStyle=foreground;c.textAlign='center';c.textBaseline='middle';
   let size=64;c.font=`bold ${size}px sans-serif`;while(c.measureText(text).width>470&&size>20){size-=4;c.font=`bold ${size}px sans-serif`;}

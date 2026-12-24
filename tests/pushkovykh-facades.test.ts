@@ -14,9 +14,10 @@ installElevation(dem as never);
 const data=raw as unknown as WorldData,get=(id:string)=>data.buildings.find(b=>b.id===id)!;
 describe('Pushkovykh facade review on both sides',()=>{
  it('covers every address while explicitly retaining obscured and unavailable targets',()=>{
-  const addresses=data.buildings.filter(b=>b.address.startsWith('улица Пушковых,')).map(b=>b.id).sort();
-  expect(review.buildings.map(b=>b.id).sort()).toEqual(addresses);
-  expect(addresses).toHaveLength(14);
+  const addresses=data.buildings.filter(b=>b.address.startsWith('улица Пушковых,')&&!/, 12(с\d+)?$/.test(b.address)).map(b=>b.id).sort();
+  // No 12 is the ТРИНИТИ estate, reviewed as a whole on 2026-12-24.
+  expect(review.buildings.map(b=>b.id).filter(id=>id!=='osm-way-214641261'&&id!=='osm-way-214641255').sort()).toEqual(addresses);
+  expect(addresses).toHaveLength(13);
   for(const row of review.buildings){
    expect(row.exactAllSideCountsVerified).toBe(false);
    for(const v of row.views){

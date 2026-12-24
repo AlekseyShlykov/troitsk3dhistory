@@ -1,13 +1,12 @@
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
-import {CreateLineSystem} from '@babylonjs/core/Meshes/Builders/linesBuilder';
-import {Color3} from '@babylonjs/core/Maths/math.color';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import type {Scene} from '@babylonjs/core/scene';
-import type {Collider,CollisionWorld} from '../player/collision';
+import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import type {Collider,Solids} from '../player/collision';
 import type {Point,PowerLine,PowerTower,WorldData,Year} from '../world/types';
 import {terrainHeight} from '../world/math';
-import {material} from './materials';
+import {paint} from './materials';
 
 type V=[number,number,number];
 /** Typical double-circuit towers: cross-arm heights and half-lengths ("barrel" outline). */
@@ -25,23 +24,6 @@ export function towerAcross(line:PowerLine,i:number):Point{
   const u=unit(a,b),v=unit(b,c),x=u[0]+v[0],z=u[1]+v[1],d=Math.hypot(x,z)||1;
   return [-z/d,x/d];
 }
-/** Six conductors and the ground wire, in the same order on every tower. */
-export function wirePoints(line:PowerLine,i:number):V[]{
-  const t=line.towers[i],[nx,nz]=towerAcross(line,i),y=terrainHeight(...t.at),k=typeOf(line,t);
-  return [...k.arms.flatMap(([h,half])=>[1,-1].map(s=>[t.at[0]+nx*half*s,y+h-k.string,t.at[1]+nz*half*s] as V)),[t.at[0],y+k.top,t.at[1]]];
-}
-export function spanWires(line:PowerLine,steps=10):V[][]{
-  const out:V[][]=[];
-  for(let i=1;i<line.towers.length;i++){
-    const a=wirePoints(line,i-1),b=wirePoints(line,i),[p,q]=[line.towers[i-1].at,line.towers[i].at],length=Math.hypot(q[0]-p[0],q[1]-p[1]);
-    a.forEach((s,w)=>{
-      const e=b[w],sag=Math.min(line.voltage===110?6:4.6,length*length/(w===6?9000:6500));
-      out.push(Array.from({length:steps+1},(_,k)=>{const t=k/steps;return [s[0]+(e[0]-s[0])*t,s[1]+(e[1]-s[1])*t-4*sag*t*(1-t),s[2]+(e[2]-s[2])*t] as V;}));
-    });
-  }
-  return out;
-}
-
 class Steel{
   positions:number[]=[];normals:number[]=[];indices:number[]=[];
   /** A bar with `sides` faces, optionally tapered. */
@@ -69,41 +51,38 @@ class Steel{
     return half;
   }
 }
-/** Steel of one line in an era, and small colliders at the feet. */
-export function towerSteel(line:PowerLine,year:Year){
-  const steel=new Steel(),colliders:Collider[]=[];
-  line.towers.forEach((t,i)=>{
-    if(t.kind==='none')return;
-    const y=terrainHeight(...t.at),across=towerAcross(line,i),k=typeOf(line,t),pole=t.pole?.includes(year),peak:V=[t.at[0],y+k.top,t.at[1]];
-    const point=(s:number,h:number,along=0):V=>[t.at[0]+across[0]*s-across[1]*along,y+h,t.at[1]+across[1]*s+across[0]*along];
-    const foot=(s:number,along:number,r:number)=>{const [x,,z]=point(s,0,along),g=terrainHeight(x,z);colliders.push({id:`${line.id}-${i}-${s}-${along}`,polygon:[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],bottom:g-1,top:g+4});};
-    if(pole){steel.bar([t.at[0],y-.4,t.at[1]],peak,.42,.13,8);foot(0,0,.42);}
-    else{
-      const half=steel.lattice(t.at,y,across,k.base,k.waist,k.arms[0][0],k.top,t.kind==='anchor'?.11:.075);
-      for(const s of [-1,1])for(const a of [-1,1]){const w=half(0);foot(w*s,w*a,.22);const [x,,z]=point(w*s,0,w*a),g=terrainHeight(x,z);steel.bar([x,g-.5,z],[x,Math.max(g,y)+.35,z],.3,.24,4);}
-    }
-    for(const [h,reach] of k.arms)for(const s of [-1,1]){
-      const w=pole?.2:k.waist*.8,tip=point(reach*s,h);
-      if(pole){steel.bar(point(w*s,h-.1),tip,.12,.05,4);continue;}
-      for(const a of [-1,1]){steel.bar(point(w*s,h,w*a),tip,.055);steel.bar(point(w*s,h+1.15,w*a),tip,.045);}
-      steel.bar(point((w+reach)/2*s,h,w*.45),point((w+reach)/2*s,h,-w*.45),.035);
-    }
-    // Insulator strings hang under suspension arms.
-    if(k.string)for(const [h,reach] of k.arms)for(const s of [-1,1])steel.bar(point(reach*s,h),point(reach*s,h-k.string),.07);
-  });
+/** Towers of a line that stand in the open in this era: between houses they are left out (owner request). */
+export const towersAt=(line:PowerLine,year:Year)=>line.towers.map((tower,i)=>({tower,i})).filter(t=>t.tower.kind!=='none'&&t.tower.years.includes(year));
+/** Steel of one tower in an era, and small colliders at its feet. */
+export function towerSteel(line:PowerLine,year:Year,i:number){
+  const steel=new Steel(),colliders:Collider[]=[],t=line.towers[i];
+  const y=terrainHeight(...t.at),across=towerAcross(line,i),k=typeOf(line,t),pole=t.pole?.includes(year),peak:V=[t.at[0],y+k.top,t.at[1]];
+  const point=(s:number,h:number,along=0):V=>[t.at[0]+across[0]*s-across[1]*along,y+h,t.at[1]+across[1]*s+across[0]*along];
+  const foot=(s:number,along:number,r:number)=>{const [x,,z]=point(s,0,along),g=terrainHeight(x,z);colliders.push({id:`${line.id}-${i}-${s}-${along}`,polygon:[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],bottom:g-1,top:g+4});};
+  if(pole){steel.bar([t.at[0],y-.4,t.at[1]],peak,.42,.13,8);foot(0,0,.42);}
+  else{
+    const half=steel.lattice(t.at,y,across,k.base,k.waist,k.arms[0][0],k.top,t.kind==='anchor'?.11:.075);
+    for(const s of [-1,1])for(const a of [-1,1]){const w=half(0);foot(w*s,w*a,.22);const [x,,z]=point(w*s,0,w*a),g=terrainHeight(x,z);steel.bar([x,g-.5,z],[x,Math.max(g,y)+.35,z],.3,.24,4);}
+  }
+  for(const [h,reach] of k.arms)for(const s of [-1,1]){
+    const w=pole?.2:k.waist*.8,tip=point(reach*s,h);
+    if(pole){steel.bar(point(w*s,h-.1),tip,.12,.05,4);continue;}
+    for(const a of [-1,1]){steel.bar(point(w*s,h,w*a),tip,.055);steel.bar(point(w*s,h+1.15,w*a),tip,.045);}
+    steel.bar(point((w+reach)/2*s,h,w*.45),point((w+reach)/2*s,h,-w*.45),.035);
+  }
+  // Insulator strings hang under suspension arms.
+  if(k.string)for(const [h,reach] of k.arms)for(const s of [-1,1])steel.bar(point(reach*s,h),point(reach*s,h-k.string),.07);
   return {steel,colliders};
 }
 
-function mesh(scene:Scene,name:string,steel:Steel,color:string,meshes:Mesh[]){
+function mesh(scene:Scene,name:string,steel:Steel,coat:StandardMaterial,meshes:Mesh[]){
   const m=new Mesh(name,scene),d=new VertexData();d.positions=steel.positions;d.normals=steel.normals;d.indices=steel.indices;d.applyToMesh(m);
-  const paint=material(scene,'power-steel-'+color,color);paint.backFaceCulling=false;m.material=paint;m.isPickable=false;m.receiveShadows=false;m.freezeWorldMatrix();meshes.push(m);
+  m.material=coat;m.isPickable=false;m.receiveShadows=false;m.freezeWorldMatrix();meshes.push(m);
 }
-export function renderPowerLines(scene:Scene,lines:PowerLine[],year:Year,collision:CollisionWorld,meshes:Mesh[]){
-  for(const line of lines){
-    const {steel,colliders}=towerSteel(line,year);
-    // The panoramas of 2024–2025 show fresh blue paint on the 110 kV towers, those of 2010 and 2018 bare grey steel.
-    mesh(scene,line.id,steel,year===2025&&line.voltage===110?'#4a6aa0':'#666b6c',meshes);collision.colliders.push(...colliders);
-    const wires=CreateLineSystem(line.id+'-wires',{lines:spanWires(line).map(w=>w.map(p=>new Vector3(...p)))},scene);
-    wires.color=Color3.FromHexString('#3c4145');wires.alpha=.75;wires.isPickable=false;wires.freezeWorldMatrix();meshes.push(wires);
-  }
+/** One pylon alone: the wires took too much of the sky over the town. */
+export function renderTower(scene:Scene,line:PowerLine,i:number,year:Year,collision:Solids,meshes:Mesh[]){
+  const {steel,colliders}=towerSteel(line,year,i);
+  // The panoramas of 2024–2025 show fresh blue paint on the 110 kV towers, those of 2010 and 2018 bare grey steel.
+  const color=year===2025&&line.voltage===110?'#4a6aa0':'#666b6c',coat=paint(scene,'power-steel-'+color,color);coat.backFaceCulling=false;
+  mesh(scene,line.id+'-'+i,steel,coat,meshes);collision.colliders.push(...colliders);
 }

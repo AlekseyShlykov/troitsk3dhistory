@@ -19,7 +19,7 @@ from five_streets import WALKING, YEARS, _cross, _inside, _runs
 from network_backfill import DEFAULT_PEDESTRIAN, DEFAULT_ROAD, PEDESTRIAN_KINDS
 from walks_1985 import buildings as standing
 
-LAYERS = ('academic-2026-12-23', 'mkr-v-fabrika-2026-12-23', 'institutes-2026-12-24')
+LAYERS = ('academic-2026-12-23', 'mkr-v-fabrika-2026-12-23', 'institutes-2026-12-24', 'gorodskaya-2026-12-24')
 KERBS = {'road': DEFAULT_ROAD, 'walk': DEFAULT_PEDESTRIAN}
 
 
@@ -85,6 +85,8 @@ def apply_quarter_routes(data, root):
         for row in spec.get('roads', []):
             for key in row['ids']:
                 r = routes[key]
+                if row.get('name'):  # the street that a regional road follows here
+                    r['name'] = row['name']
                 for year in row['eras']:
                     old = next((p for p in r['periods'] if p['year'] == year), None)
                     if row.get('remove'):
@@ -245,35 +247,70 @@ def _grow(fp, d):
     return out
 
 
-def _open_crossings(fence, data):
+def _meets(a, b, pts, touch):
+    """Metres along the fence segment a-b where the route `pts` goes through it. With
+    `touch` also where a route ends at the line or passes right by one of its posts."""
+    length = math.dist(a, b)
+    at = [t*length for t in (_cross(a, b, c, d) for c, d in zip(pts, pts[1:])) if t is not None]
+    if touch and length and not at:
+        for end in (pts[0], pts[-1]):
+            t = max(0, min(1, ((end[0]-a[0])*(b[0]-a[0])+(end[1]-a[1])*(b[1]-a[1]))/length**2))
+            if math.dist(end, (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t)) < touch:
+                at.append(t*length)
+        for post, here in ((a, 0), (b, length)):
+            if min(_segment_gap(post, c, d) for c, d in zip(pts, pts[1:])) < touch:
+                at.append(here)
+    return at
+
+
+def _segment_gap(p, a, b):
+    span = (b[0]-a[0])**2+(b[1]-a[1])**2 or 1
+    t = max(0, min(1, ((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/span))
+    return math.dist(p, (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t))
+
+
+def _open_crossings(fence, data, every=False):
     """A gate-sized opening wherever a walk of the same era crosses the fence line
-    (inferred, like in five_streets.py, but with the line the walk has in that era)."""
+    (inferred, like in five_streets.py, but with the line the walk has in that era).
+    `every` opens it for drives and streets too, and where a route only reaches the line."""
     years = [y for y in YEARS if fence['from'] <= y <= fence['to']]
     gaps = list(fence.get('gaps') or [])
     known = len(gaps)
-    xs, zs = zip(*fence['points'])
-    box = min(xs), min(zs), max(xs), max(zs)
+    line = fence['points']
+    lengths, ring = [math.dist(a, b) for a, b in zip(line, line[1:])], line[0] == line[-1]
+    xs, zs = zip(*line)
+    box = min(xs)-1, min(zs)-1, max(xs)+1, max(zs)+1
     for r in data['roads']+data['environment']['paths']:
-        if r['kind'] not in WALKING:
+        if r['kind'] not in WALKING and not every:
             continue
         for p in r.get('periods') or []:
             if p['year'] not in years:
                 continue
-            width = max(3.0, min(9.0, (p.get('width') or r['width'])+1.5))
+            wide = p.get('width') or r['width']
+            if every and wide < 1:  # a line that only carries lamps
+                continue
+            width = max(3.0, min(9.0, wide+1.5)) if r['kind'] in WALKING else wide+2
             pts = p.get('points') or r['points']
             if (max(q[0] for q in pts) < box[0] or min(q[0] for q in pts) > box[2]
                     or max(q[1] for q in pts) < box[1] or min(q[1] for q in pts) > box[3]):
                 continue
-            for k, (a, b) in enumerate(zip(fence['points'], fence['points'][1:])):
-                length = math.dist(a, b)
-                for c, d in zip(pts, pts[1:]):
-                    t = _cross(a, b, c, d)
-                    if t is None or any(g['segment'] == k and g['start']-1 <= t*length <= g['end']+1 for g in gaps):
+            for k, (a, b) in enumerate(zip(line, line[1:])):
+                for here in _meets(a, b, pts, .5 if every else 0):
+                    if any(g['segment'] == k and g['start']-1 <= here <= g['end']+1 and (not every or (g['start'] == 0 or g['start']+.6 <= here) and (here <= g['end']-.6 or g['end'] >= lengths[k]-.05)) for g in gaps):
                         continue
-                    gaps.append(dict(segment=k, start=round(max(0, t*length-width/2), 2), end=round(min(length, t*length+width/2), 2)))
+                    half = width/2
+                    gaps.append(dict(segment=k, start=round(max(0, here-half), 2), end=round(min(lengths[k], here+half), 2)))
+                    if not every:
+                        continue
+                    # Near a corner the opening goes on round it.
+                    before, after = (k-1) % len(lengths) if ring else k-1, (k+1) % len(lengths) if ring else k+1
+                    if here < half and before >= 0:
+                        gaps.append(dict(segment=before, start=round(max(0, lengths[before]-half+here), 2), end=round(lengths[before], 2)))
+                    if here > lengths[k]-half and after < len(lengths):
+                        gaps.append(dict(segment=after, start=0, end=round(min(lengths[after], here+half-lengths[k]), 2)))
     if len(gaps) > known:
         fence['gaps'] = gaps
-        fence['note'] += ' Проёмы там, где через линию проходят дорожки той же эпохи, оценочные.'
+        fence['note'] += ' Проёмы там, где через линию проходят дорожки%s той же эпохи, оценочные.' % (' и проезды' if every else '')
 
 
 def _network(year, data):
@@ -380,7 +417,7 @@ def apply_quarter_environment(data, root, quarter):
                 if row.get('gaps'):
                     f['gaps'] = [dict(segment=g[0], start=g[1], end=g[2]) for g in row['gaps']]
                 f.update({k: row[k] for k in ('pillars', 'smooth') if row.get(k)})
-                _open_crossings(f, data)
+                _open_crossings(f, data, spec.get('openDrives', False))
                 env['fences'].append(f)
         for row in spec.get('hedges', []):
             for run in _runs(row['eras']):

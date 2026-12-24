@@ -45,8 +45,9 @@ describe('the Desna',()=>{
   it('lets a walker onto the piers and over the footbridge of each year',()=>{
     for(const year of [1985,2005,2025] as const){
       const water=waterAt(data,year),solids=water.flatMap(w=>waterColliders(w,year)).filter(s=>s.id==='desna-pond');
-      const piers=water.filter(w=>w.kind==='pier'&&!w.rails!.includes('S'));
-      expect(piers.map(p=>p.id)).toEqual(year===1985?['desna-jetty-85']:year===2005?['desna-pier-north']:['desna-bridge','desna-pier-south','desna-pier-red','desna-pier-north']);
+      // The raft and the staging by the islet lie off the bank on the image of 2004–2007.
+      const piers=water.filter(w=>w.kind==='pier'&&!w.rails!.includes('S')&&!['desna-raft-05','desna-jetty-05-a'].includes(w.id));
+      expect(piers.map(p=>p.id)).toEqual(year===1985?['desna-jetty-85']:year===2005?['desna-pier-north','desna-beach-deck-05','desna-jetty-05-b','desna-jetty-05-c','desna-jetty-05-d']:['desna-bridge','desna-pier-south','desna-pier-red','desna-pier-north','desna-beach-deck','desna-beach-deck-2','desna-north-platform','desna-north-jetty']);
       for(const w of piers){
         const y=w.level!-dem.reference,[a,b]=w.points;
         // The bank covers the start of the deck, so there is no step up.

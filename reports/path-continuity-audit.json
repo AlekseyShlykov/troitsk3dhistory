@@ -2,63 +2,63 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 1055,
-      "walkingRoutes": 698,
-      "walkingMetres": 86763.17,
+      "routes": 1145,
+      "walkingRoutes": 749,
+      "walkingMetres": 98177.17,
       "kinds": {
-        "secondary": 31,
-        "service": 251,
+        "secondary": 34,
+        "service": 273,
         "pedestrian": 3,
         "tertiary": 19,
-        "footway": 454,
-        "path": 213,
+        "footway": 473,
+        "path": 234,
         "bridleway": 2,
-        "residential": 39,
-        "trunk": 6,
-        "track": 26,
+        "residential": 47,
+        "trunk": 8,
+        "track": 37,
         "living_street": 6,
-        "unclassified": 5
-      }
-    },
-    "2005": {
-      "routes": 1494,
-      "walkingRoutes": 916,
-      "walkingMetres": 91074.51,
-      "kinds": {
-        "secondary": 31,
-        "service": 449,
-        "pedestrian": 3,
-        "tertiary": 18,
-        "footway": 627,
-        "path": 259,
-        "bridleway": 2,
-        "residential": 58,
-        "trunk": 6,
-        "track": 25,
-        "living_street": 7,
         "unclassified": 9
       }
     },
-    "2025": {
-      "routes": 2021,
-      "walkingRoutes": 1169,
-      "walkingMetres": 114182.38,
+    "2005": {
+      "routes": 1646,
+      "walkingRoutes": 973,
+      "walkingMetres": 99856.33,
       "kinds": {
-        "secondary": 48,
-        "service": 669,
+        "secondary": 35,
+        "service": 498,
+        "pedestrian": 3,
+        "tertiary": 18,
+        "footway": 651,
+        "path": 274,
+        "bridleway": 2,
+        "residential": 81,
+        "trunk": 8,
+        "track": 43,
+        "living_street": 7,
+        "unclassified": 26
+      }
+    },
+    "2025": {
+      "routes": 2355,
+      "walkingRoutes": 1261,
+      "walkingMetres": 124337.31,
+      "kinds": {
+        "secondary": 64,
+        "service": 845,
         "pedestrian": 6,
         "tertiary": 31,
-        "footway": 928,
+        "footway": 1010,
         "cycleway": 9,
-        "path": 204,
+        "path": 209,
         "bridleway": 2,
-        "residential": 66,
-        "track": 27,
-        "secondary_link": 2,
+        "residential": 91,
+        "track": 32,
+        "secondary_link": 6,
         "living_street": 10,
-        "unclassified": 11,
+        "unclassified": 27,
         "tertiary_link": 1,
-        "trunk": 5,
+        "trunk": 10,
         "steps": 2
       }
     }
@@ -90,7 +90,6 @@
     "kz-desna-road-path-23",
     "kz-fences-path-1",
     "kz-tekstilshchikov-join-0",
-    "kz-tekstilshchikov-join-2",
     "kz-tekstilshchikov-path-13",
     "kz-tekstilshchikov-path-16",
     "kz-tekstilshchikov-path-21",
@@ -188,6 +187,7 @@
     "osm-way-288347379",
     "osm-way-376728320",
     "osm-way-39623057",
+    "osm-way-44880002",
     "osm-way-44880004",
     "osm-way-454280143",
     "osm-way-46876801",
@@ -244,12 +244,15 @@
     "osm-way-689863437",
     "osm-way-689863439",
     "osm-way-689863440",
+    "osm-way-691689069",
+    "osm-way-691689070",
     "osm-way-691939290",
     "osm-way-691939295",
     "osm-way-691939296",
     "osm-way-691939297",
     "osm-way-693746230",
     "osm-way-701020332",
+    "osm-way-702236696",
     "osm-way-790904487",
     "osm-way-790904488",
     "osm-way-790904492",
@@ -348,6 +351,15 @@
     "quarter-fian-p9",
     "quarter-fian-west-walk",
     "quarter-fian-wicket-s-85",
+    "quarter-go-bogorodskoe-85",
+    "quarter-go-field-s-85",
+    "quarter-go-ravine-e-85",
+    "quarter-go-ravine-n-85",
+    "quarter-go-ravine-s-85",
+    "quarter-go-school-e-85",
+    "quarter-go-school-n-85",
+    "quarter-go-track-85",
+    "quarter-go-track-85-e",
     "quarter-highway-forest-link-old",
     "quarter-highway-link-forest-e-1985",
     "quarter-highway-link-forest-w-1985",
@@ -501,6 +513,39 @@
     "quarter-square-field-west",
     "quarter-towers-west-16-1985",
     "quarter-towers-yard-1985",
+    "quarter-tr-fence-walk",
+    "quarter-tr-field-a",
+    "quarter-tr-field-b",
+    "quarter-tr-garage-85",
+    "quarter-tr-gate-walk-e1",
+    "quarter-tr-shoulder-l-85",
+    "quarter-tr-shoulder-r-85",
+    "quarter-va-field-85-e",
+    "quarter-va-field-85-n",
+    "quarter-va-gate-595563317a",
+    "quarter-va-gate-595563318a",
+    "quarter-va-gate-595563319a",
+    "quarter-va-gate-595563321a",
+    "quarter-va-gate-595563322a",
+    "quarter-va-gate-595563326a",
+    "quarter-va-gate-595563327a",
+    "quarter-va-gate-595563328a",
+    "quarter-va-gate-595563331a",
+    "quarter-va-gate-e8a",
+    "quarter-va-gate-e9a",
+    "quarter-va-gate-k1a",
+    "quarter-va-gate-w20a",
+    "quarter-va-gate-w6a",
+    "quarter-va-gate-w7a",
+    "quarter-va-shoulder-l-85",
+    "quarter-va-shoulder-r-85",
+    "quarter-va-way-956409419a",
+    "quarter-vi-field-c",
+    "quarter-vi-field-e",
+    "quarter-vi-field-foot",
+    "quarter-vi-field-n",
+    "quarter-vi-field-s",
+    "quarter-vi-field-w",
     "quarter-west-diag",
     "quarter-west-edge-1985",
     "quarter-west-link-11",
@@ -518,6 +563,12 @@
     "quarter-west-walk-w7-1985",
     "quarter-west-west-11",
     "quarter-west-yard-1-street",
+    "quarter-za-bank-end-85",
+    "quarter-za-bank-path-85",
+    "quarter-za-bank-steps-85",
+    "quarter-za-beach-lane-85",
+    "quarter-za-north-track-85",
+    "quarter-za-west-road-85",
     "school3-field-path-1985",
     "school5-avenue-approach",
     "st-pionerskaya-path-2",
@@ -909,25 +960,6 @@
       }
     },
     {
-      "id": "osm-way-702236696",
-      "kind": "path",
-      "metres": 43.387,
-      "present1985": false,
-      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
-      "coverage": {
-        "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
       "id": "osm-way-41292267",
       "kind": "footway",
       "metres": 100.069,
@@ -1126,8 +1158,8 @@
       "coverage": {
         "1985": {
           "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.1429
+          "within3m": 0.1429,
+          "within6m": 0.2857
         },
         "2025": {
           "within1m": 1.0,
@@ -1536,6 +1568,25 @@
       }
     },
     {
+      "id": "osm-way-792723207",
+      "kind": "footway",
+      "metres": 195.369,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1667,
+          "within3m": 0.5833,
+          "within6m": 0.7708
+        },
+        "2025": {
+          "within1m": 0.9792,
+          "within3m": 0.9896,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
       "id": "gf-trail-field-track-centre",
       "kind": "path",
       "metres": 214.996,
@@ -1817,25 +1868,6 @@
           "within1m": 0.4,
           "within3m": 1.0,
           "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "kz-tekstilshchikov-join-3",
-      "kind": "footway",
-      "metres": 13.331,
-      "present1985": false,
-      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 0.1429,
-          "within3m": 0.4286,
-          "within6m": 0.7143
         }
       }
     },
@@ -2621,38 +2653,38 @@
     {
       "id": "quarter-highway-shoulder-l-05",
       "kind": "path",
-      "metres": 2147.959,
+      "metres": 2146.511,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0066,
+          "within1m": 0.0057,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
           "within1m": 0.0009,
           "within3m": 0.0028,
-          "within6m": 0.0066
+          "within6m": 0.0047
         }
       }
     },
     {
       "id": "quarter-highway-shoulder-r-05",
       "kind": "path",
-      "metres": 2147.679,
+      "metres": 2146.231,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0048,
+          "within1m": 0.0038,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
           "within1m": 0.001,
           "within3m": 0.0029,
-          "within6m": 0.363
+          "within6m": 0.3634
         }
       }
     },
@@ -4773,9 +4805,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.2,
+          "within3m": 0.7,
+          "within6m": 0.9
         },
         "2025": {
           "within1m": 1.0,
@@ -4794,7 +4826,7 @@
         "1985": {
           "within1m": 0.0,
           "within3m": 0.0,
-          "within6m": 0.0
+          "within6m": 0.3333
         },
         "2025": {
           "within1m": 1.0,
@@ -7669,6 +7701,747 @@
           "within1m": 0.04,
           "within3m": 0.1,
           "within6m": 0.16
+        }
+      }
+    },
+    {
+      "id": "quarter-go-school-s-05",
+      "kind": "path",
+      "metres": 153.835,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1053,
+          "within3m": 0.1447,
+          "within6m": 0.2237
+        },
+        "2025": {
+          "within1m": 0.1053,
+          "within3m": 0.1447,
+          "within6m": 0.2105
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-shoulder-l-05",
+      "kind": "path",
+      "metres": 667.222,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.003,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.287
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-shoulder-r-05",
+      "kind": "path",
+      "metres": 668.139,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.003,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.2333
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-t14-walk",
+      "kind": "footway",
+      "metres": 76.888,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-lab-walk",
+      "kind": "footway",
+      "metres": 196.907,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-gate-walk-n",
+      "kind": "footway",
+      "metres": 9.586,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2,
+          "within3m": 0.4,
+          "within6m": 0.6
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-gate-walk-e2",
+      "kind": "footway",
+      "metres": 14.544,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-ind-walk",
+      "kind": "footway",
+      "metres": 271.584,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0073,
+          "within3m": 0.0219,
+          "within6m": 0.0438
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-a",
+      "kind": "track",
+      "metres": 111.906,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0179,
+          "within3m": 0.0536,
+          "within6m": 0.25
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0714
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-b",
+      "kind": "track",
+      "metres": 77.528,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.5263,
+          "within3m": 0.7368,
+          "within6m": 0.8684
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-c",
+      "kind": "track",
+      "metres": 104.784,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.02,
+          "within3m": 0.04,
+          "within6m": 0.08
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-d",
+      "kind": "track",
+      "metres": 108.491,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0556,
+          "within3m": 0.1296,
+          "within6m": 0.3148
+        },
+        "2025": {
+          "within1m": 0.0185,
+          "within3m": 0.0556,
+          "within6m": 0.0926
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-e",
+      "kind": "track",
+      "metres": 106.32,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0566,
+          "within3m": 0.1698,
+          "within6m": 0.3585
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-g",
+      "kind": "track",
+      "metres": 106.171,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0196,
+          "within3m": 0.0588,
+          "within6m": 0.098
+        },
+        "2025": {
+          "within1m": 0.0392,
+          "within3m": 0.098,
+          "within6m": 0.4706
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-h",
+      "kind": "track",
+      "metres": 62.748,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0667,
+          "within3m": 0.1333,
+          "within6m": 0.2
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-n",
+      "kind": "track",
+      "metres": 24.957,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1538,
+          "within3m": 0.3077,
+          "within6m": 0.5385
+        },
+        "2025": {
+          "within1m": 0.0769,
+          "within3m": 0.2308,
+          "within6m": 0.3846
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-w",
+      "kind": "track",
+      "metres": 42.632,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0952,
+          "within3m": 0.2381,
+          "within6m": 0.4286
+        },
+        "2025": {
+          "within1m": 0.0476,
+          "within3m": 0.0952,
+          "within6m": 0.1905
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-x",
+      "kind": "track",
+      "metres": 68.515,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0303,
+          "within3m": 0.7273,
+          "within6m": 0.9697
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-v",
+      "kind": "track",
+      "metres": 78.964,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0513,
+          "within3m": 0.1538,
+          "within6m": 0.3077
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-west",
+      "kind": "track",
+      "metres": 102.63,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-west2",
+      "kind": "track",
+      "metres": 31.968,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-west3",
+      "kind": "track",
+      "metres": 37.806,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-out",
+      "kind": "track",
+      "metres": 55.574,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-gate",
+      "kind": "track",
+      "metres": 14.0,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.125
+        }
+      }
+    },
+    {
+      "id": "quarter-va-shoulder-l-05",
+      "kind": "path",
+      "metres": 922.8,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0532,
+          "within3m": 0.5011,
+          "within6m": 0.867
+        }
+      }
+    },
+    {
+      "id": "quarter-va-shoulder-r-05",
+      "kind": "path",
+      "metres": 922.795,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.5211,
+          "within3m": 0.8226,
+          "within6m": 0.8537
+        }
+      }
+    },
+    {
+      "id": "quarter-va-field-05-n",
+      "kind": "track",
+      "metres": 486.988,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1464,
+          "within3m": 0.6234,
+          "within6m": 0.795
+        },
+        "2025": {
+          "within1m": 0.0042,
+          "within3m": 0.0753,
+          "within6m": 0.3556
+        }
+      }
+    },
+    {
+      "id": "quarter-va-field-05-s",
+      "kind": "track",
+      "metres": 347.765,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0117,
+          "within6m": 0.0234
+        },
+        "2025": {
+          "within1m": 0.0351,
+          "within3m": 0.1111,
+          "within6m": 0.1696
+        }
+      }
+    },
+    {
+      "id": "quarter-va-field-05-a",
+      "kind": "path",
+      "metres": 16.78,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.2222,
+          "within3m": 0.4444,
+          "within6m": 0.5556
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563314a",
+      "kind": "footway",
+      "metres": 43.84,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0455,
+          "within3m": 0.1364,
+          "within6m": 0.2727
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-1265722690a",
+      "kind": "footway",
+      "metres": 31.784,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0625,
+          "within3m": 0.1875,
+          "within6m": 0.375
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-way-595563330a",
+      "kind": "footway",
+      "metres": 21.184,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.4,
+          "within6m": 0.9
+        },
+        "2025": {
+          "within1m": 0.9,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-vi-k4-tail",
+      "kind": "path",
+      "metres": 37.19,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-zarechnaya-path-05",
+      "kind": "path",
+      "metres": 388.899,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.026
+        },
+        "2025": {
+          "within1m": 0.1042,
+          "within3m": 0.9844,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-beach-lane-05",
+      "kind": "path",
+      "metres": 159.211,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8701,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-bank-path-05",
+      "kind": "path",
+      "metres": 547.235,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1541,
+          "within3m": 0.3985,
+          "within6m": 0.8158
+        },
+        "2025": {
+          "within1m": 0.218,
+          "within3m": 0.6617,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-bank-steps-05",
+      "kind": "path",
+      "metres": 45.919,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.087,
+          "within3m": 0.2174,
+          "within6m": 0.3913
+        }
+      }
+    },
+    {
+      "id": "quarter-za-west-road-05",
+      "kind": "path",
+      "metres": 67.159,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0606,
+          "within3m": 0.1212,
+          "within6m": 0.2424
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-west-path-05",
+      "kind": "path",
+      "metres": 152.754,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.6267,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
         }
       }
     },
@@ -13149,14 +13922,14 @@
     {
       "id": "osm-way-45855029",
       "kind": "path",
-      "metres": 276.821,
+      "metres": 315.237,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.8971,
-          "within3m": 0.9044,
-          "within6m": 0.9191
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         },
         "2025": {
           "within1m": 1.0,
@@ -13187,7 +13960,7 @@
     {
       "id": "osm-way-145210725",
       "kind": "path",
-      "metres": 69.954,
+      "metres": 77.411,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -13587,13 +14360,13 @@
       "id": "osm-way-702236696",
       "kind": "path",
       "metres": 43.387,
-      "present1985": false,
-      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "present1985": true,
+      "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         },
         "2025": {
           "within1m": 1.0,
@@ -14143,8 +14916,8 @@
       "coverage": {
         "1985": {
           "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.1429
+          "within3m": 0.1429,
+          "within6m": 0.2857
         },
         "2025": {
           "within1m": 1.0,
@@ -14156,19 +14929,19 @@
     {
       "id": "osm-way-288347379",
       "kind": "footway",
-      "metres": 491.12,
+      "metres": 1023.995,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.9253,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.3161,
+          "within3m": 0.5964,
+          "within6m": 0.9881
         },
         "2025": {
-          "within1m": 0.9253,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.7018,
+          "within3m": 0.8449,
+          "within6m": 0.8489
         }
       }
     },
@@ -14517,7 +15290,7 @@
     {
       "id": "osm-way-1408893950",
       "kind": "footway",
-      "metres": 60.008,
+      "metres": 61.938,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -14527,7 +15300,7 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.9655,
           "within3m": 1.0,
           "within6m": 1.0
         }
@@ -15574,6 +16347,82 @@
         "2025": {
           "within1m": 1.0,
           "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-44880002",
+      "kind": "footway",
+      "metres": 19.603,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-691689069",
+      "kind": "footway",
+      "metres": 28.754,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-691689070",
+      "kind": "footway",
+      "metres": 12.461,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-792723207",
+      "kind": "footway",
+      "metres": 195.369,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1667,
+          "within3m": 0.5833,
+          "within6m": 0.7708
+        },
+        "2025": {
+          "within1m": 0.9792,
+          "within3m": 0.9896,
           "within6m": 1.0
         }
       }
@@ -16816,7 +17665,7 @@
     {
       "id": "kz-tekstilshchikov-path-21",
       "kind": "footway",
-      "metres": 12.085,
+      "metres": 13.029,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -16905,25 +17754,6 @@
           "within1m": 0.4,
           "within3m": 1.0,
           "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "kz-tekstilshchikov-join-3",
-      "kind": "footway",
-      "metres": 13.331,
-      "present1985": false,
-      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 0.1429,
-          "within3m": 0.4286,
-          "within6m": 0.7143
         }
       }
     },
@@ -17992,25 +18822,6 @@
       }
     },
     {
-      "id": "quarter-factory-school-south-05",
-      "kind": "footway",
-      "metres": 161.997,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 0.1392,
-          "within3m": 0.2405,
-          "within6m": 0.3038
-        }
-      }
-    },
-    {
       "id": "quarter-factory-to-691709661-old",
       "kind": "path",
       "metres": 12.94,
@@ -18602,38 +19413,38 @@
     {
       "id": "quarter-highway-shoulder-l-05",
       "kind": "path",
-      "metres": 2147.959,
+      "metres": 2146.511,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0066,
+          "within1m": 0.0057,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
           "within1m": 0.0009,
           "within3m": 0.0028,
-          "within6m": 0.0066
+          "within6m": 0.0047
         }
       }
     },
     {
       "id": "quarter-highway-shoulder-r-05",
       "kind": "path",
-      "metres": 2147.679,
+      "metres": 2146.231,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0048,
+          "within1m": 0.0038,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
           "within1m": 0.001,
           "within3m": 0.0029,
-          "within6m": 0.363
+          "within6m": 0.3634
         }
       }
     },
@@ -21267,9 +22078,9 @@
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0,
-          "within3m": 0.0,
-          "within6m": 0.0
+          "within1m": 0.2,
+          "within3m": 0.7,
+          "within6m": 0.9
         },
         "2025": {
           "within1m": 1.0,
@@ -21288,7 +22099,7 @@
         "1985": {
           "within1m": 0.0,
           "within3m": 0.0,
-          "within6m": 0.0
+          "within6m": 0.3333
         },
         "2025": {
           "within1m": 1.0,
@@ -24733,6 +25544,1051 @@
           "within1m": 0.04,
           "within3m": 0.1,
           "within6m": 0.16
+        }
+      }
+    },
+    {
+      "id": "quarter-go-school-s-05",
+      "kind": "path",
+      "metres": 153.835,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1053,
+          "within3m": 0.1447,
+          "within6m": 0.2237
+        },
+        "2025": {
+          "within1m": 0.1053,
+          "within3m": 0.1447,
+          "within6m": 0.2105
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-shoulder-l-05",
+      "kind": "path",
+      "metres": 667.222,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.003,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.287
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-shoulder-r-05",
+      "kind": "path",
+      "metres": 668.139,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.003,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.2333
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-fence-walk",
+      "kind": "path",
+      "metres": 294.962,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.6414,
+          "within3m": 0.8966,
+          "within6m": 0.931
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-t14-walk",
+      "kind": "footway",
+      "metres": 76.888,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-lab-walk",
+      "kind": "footway",
+      "metres": 196.907,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-gate-walk-n",
+      "kind": "footway",
+      "metres": 9.586,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.2,
+          "within3m": 0.4,
+          "within6m": 0.6
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-gate-walk-e2",
+      "kind": "footway",
+      "metres": 14.544,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-ind-walk",
+      "kind": "footway",
+      "metres": 271.584,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0073,
+          "within3m": 0.0219,
+          "within6m": 0.0438
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-a",
+      "kind": "track",
+      "metres": 111.906,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0179,
+          "within3m": 0.0536,
+          "within6m": 0.25
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0714
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-b",
+      "kind": "track",
+      "metres": 77.528,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.5263,
+          "within3m": 0.7368,
+          "within6m": 0.8684
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-c",
+      "kind": "track",
+      "metres": 104.784,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.02,
+          "within3m": 0.04,
+          "within6m": 0.08
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-d",
+      "kind": "track",
+      "metres": 108.491,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0556,
+          "within3m": 0.1296,
+          "within6m": 0.3148
+        },
+        "2025": {
+          "within1m": 0.0185,
+          "within3m": 0.0556,
+          "within6m": 0.0926
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-e",
+      "kind": "track",
+      "metres": 106.32,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0566,
+          "within3m": 0.1698,
+          "within6m": 0.3585
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-g",
+      "kind": "track",
+      "metres": 106.171,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0196,
+          "within3m": 0.0588,
+          "within6m": 0.098
+        },
+        "2025": {
+          "within1m": 0.0392,
+          "within3m": 0.098,
+          "within6m": 0.4706
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-h",
+      "kind": "track",
+      "metres": 62.748,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0667,
+          "within3m": 0.1333,
+          "within6m": 0.2
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-n",
+      "kind": "track",
+      "metres": 24.957,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1538,
+          "within3m": 0.3077,
+          "within6m": 0.5385
+        },
+        "2025": {
+          "within1m": 0.0769,
+          "within3m": 0.2308,
+          "within6m": 0.3846
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-w",
+      "kind": "track",
+      "metres": 42.632,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0952,
+          "within3m": 0.2381,
+          "within6m": 0.4286
+        },
+        "2025": {
+          "within1m": 0.0476,
+          "within3m": 0.0952,
+          "within6m": 0.1905
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-x",
+      "kind": "track",
+      "metres": 68.515,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0303,
+          "within3m": 0.7273,
+          "within6m": 0.9697
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-v",
+      "kind": "track",
+      "metres": 78.964,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0513,
+          "within3m": 0.1538,
+          "within6m": 0.3077
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-west",
+      "kind": "track",
+      "metres": 102.63,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-west2",
+      "kind": "track",
+      "metres": 31.968,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-west3",
+      "kind": "track",
+      "metres": 37.806,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-out",
+      "kind": "track",
+      "metres": 55.574,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-tr-town-gate",
+      "kind": "track",
+      "metres": 14.0,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.125
+        }
+      }
+    },
+    {
+      "id": "quarter-va-shoulder-l-05",
+      "kind": "path",
+      "metres": 922.8,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0532,
+          "within3m": 0.5011,
+          "within6m": 0.867
+        }
+      }
+    },
+    {
+      "id": "quarter-va-shoulder-r-05",
+      "kind": "path",
+      "metres": 922.795,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.5211,
+          "within3m": 0.8226,
+          "within6m": 0.8537
+        }
+      }
+    },
+    {
+      "id": "quarter-va-field-05-n",
+      "kind": "track",
+      "metres": 486.988,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1464,
+          "within3m": 0.6234,
+          "within6m": 0.795
+        },
+        "2025": {
+          "within1m": 0.0042,
+          "within3m": 0.0753,
+          "within6m": 0.3556
+        }
+      }
+    },
+    {
+      "id": "quarter-va-field-05-s",
+      "kind": "track",
+      "metres": 347.765,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0117,
+          "within6m": 0.0234
+        },
+        "2025": {
+          "within1m": 0.0351,
+          "within3m": 0.1111,
+          "within6m": 0.1696
+        }
+      }
+    },
+    {
+      "id": "quarter-va-field-05-a",
+      "kind": "path",
+      "metres": 16.78,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.2222,
+          "within3m": 0.4444,
+          "within6m": 0.5556
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563314a",
+      "kind": "footway",
+      "metres": 43.84,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0455,
+          "within3m": 0.1364,
+          "within6m": 0.2727
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-1265722690a",
+      "kind": "footway",
+      "metres": 31.784,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0625,
+          "within3m": 0.1875,
+          "within6m": 0.375
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563317a",
+      "kind": "footway",
+      "metres": 34.356,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563321a",
+      "kind": "footway",
+      "metres": 24.948,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563318a",
+      "kind": "footway",
+      "metres": 24.155,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0769,
+          "within3m": 0.2308,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563319a",
+      "kind": "footway",
+      "metres": 24.088,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0769,
+          "within3m": 0.2308,
+          "within6m": 0.4615
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563328a",
+      "kind": "footway",
+      "metres": 38.372,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563327a",
+      "kind": "footway",
+      "metres": 35.975,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0556,
+          "within3m": 0.2222,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563326a",
+      "kind": "footway",
+      "metres": 28.202,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8667,
+          "within3m": 0.9333,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563322a",
+      "kind": "footway",
+      "metres": 22.709,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-595563331a",
+      "kind": "footway",
+      "metres": 24.361,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.9167,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-w6a",
+      "kind": "footway",
+      "metres": 35.434,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-w7a",
+      "kind": "footway",
+      "metres": 23.76,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8333,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-k1a",
+      "kind": "footway",
+      "metres": 20.132,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0909,
+          "within3m": 0.2727,
+          "within6m": 0.8182
+        }
+      }
+    },
+    {
+      "id": "quarter-va-gate-w20a",
+      "kind": "footway",
+      "metres": 25.216,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0769,
+          "within3m": 0.7692,
+          "within6m": 0.9231
+        }
+      }
+    },
+    {
+      "id": "quarter-va-way-595563330a",
+      "kind": "footway",
+      "metres": 21.184,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.4,
+          "within6m": 0.9
+        },
+        "2025": {
+          "within1m": 0.9,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-va-way-956409419a",
+      "kind": "footway",
+      "metres": 21.145,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-vi-k4-tail",
+      "kind": "path",
+      "metres": 37.19,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-zarechnaya-path-05",
+      "kind": "path",
+      "metres": 388.899,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.026
+        },
+        "2025": {
+          "within1m": 0.1042,
+          "within3m": 0.9844,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-beach-lane-05",
+      "kind": "path",
+      "metres": 159.211,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.8701,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-bank-path-05",
+      "kind": "path",
+      "metres": 547.235,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1541,
+          "within3m": 0.3985,
+          "within6m": 0.8158
+        },
+        "2025": {
+          "within1m": 0.218,
+          "within3m": 0.6617,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-bank-steps-05",
+      "kind": "path",
+      "metres": 45.919,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.087,
+          "within3m": 0.2174,
+          "within6m": 0.3913
+        }
+      }
+    },
+    {
+      "id": "quarter-za-bank-end-85",
+      "kind": "path",
+      "metres": 58.42,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.3571,
+          "within3m": 0.6429,
+          "within6m": 0.8214
+        }
+      }
+    },
+    {
+      "id": "quarter-za-west-road-05",
+      "kind": "path",
+      "metres": 67.159,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0606,
+          "within3m": 0.1212,
+          "within6m": 0.2424
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-za-west-path-05",
+      "kind": "path",
+      "metres": 152.754,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.6267,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
         }
       }
     },

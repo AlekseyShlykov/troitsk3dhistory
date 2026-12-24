@@ -181,10 +181,10 @@ describe('façade helpers',()=>{
    const b=building(id),geometry=eraGeometry(b,2025)!,palette=eraPalette(eraModelOf(b)!,2025),batches=eraBatches(geometry,palette,id);
    const before=[...geometry.buffers.values()];
    expect(batches.reduce((n,x)=>n+x.g.i.length,0)).toBe(before.reduce((n,g)=>n+g.i.length,0));
-   expect(batches.length).toBeLessThan(before.length);
-   for(const {g} of batches){
+   expect(new Set(batches.map(x=>JSON.stringify(x.finish)+x.thin)).size).toBeLessThan(before.length);
+   for(const {g,tint,finish} of batches){
     expect(Math.max(...[0].concat(g.i.slice(0,9000)))).toBeLessThan(g.p.length/3);
-    if(g.c)expect(g.c.length/4).toBe(g.p.length/3);
+    if(tint)expect(finish.color).toBe('#ffffff');
    }
   }
  });

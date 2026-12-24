@@ -9,12 +9,13 @@ import type {World} from '../world/world';
 import {advanceHour,daylight,windowActivity,type Climate} from './climate';
 import {createSky} from './sky';
 import {rainStreaks,halos} from './precipitation';
-import {lightSurfaces,streetMap} from './illumination';
+import {lightSurface,streetMap} from './illumination';
+import type {Point} from '../world/types';
 
 export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:HemisphericLight,shadow:ShadowGenerator,climate:Climate){
   const sky=createSky(scene),rain=rainStreaks(scene),atlas=streetMap(scene);
   const light={night:0,wet:0,day:1,modern:1,windows:0};
-  let glow:ReturnType<typeof halos>,lastMeshes:World['meshes']|undefined;
+  let glow:ReturnType<typeof halos>,shown:World['lightSources']|undefined;
   let diffuser:StandardMaterial;
   let elapsed=0,refreshIn=0,angle=-1;
   function refresh(range:number){
@@ -52,14 +53,16 @@ export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:Hemisp
     rain.mesh.isVisible=!!wet;
     rain.mat.setFloat('intensity',1).setColor3('tint',new Color3(.52+.3*day,.64+.24*day,.83+.14*day));
   }
-  function configure(world:World,range:number){
-    if(lastMeshes!==world.meshes){
-      lastMeshes=world.meshes;
+  /** Materials take the light of the hour from the moment they are made. */
+  const adopt=(world:World)=>{world.onMaterial=m=>lightSurface(m,light,atlas);};
+  /** Every opened year brings its own lamps. */
+  function configure(world:World,range:number,at:Point){
+    if(shown!==world.lightSources){
+      shown=world.lightSources;
       glow?.mesh.dispose(false,true);
       glow=halos(scene,world.lightSources);
       light.modern=world.year===2025?1:0;
-      atlas.paint(world);
-      lightSurfaces(world,light,atlas.map);
+      atlas.paint(world,at);
       diffuser=scene.getMaterialByName('lamp-diffuser') as StandardMaterial;
     }
     refresh(range);
@@ -75,5 +78,7 @@ export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:Hemisp
     if(rain.mesh.isVisible)rain.mat.setFloat('seconds',elapsed).setVector3('eye',scene.activeCamera!.position);
     return angle;
   }
-  return {configure,tick,refresh,light};
+  /** Keep the map of lamp pools around the walker. */
+  function follow(world:World,at:Point){if(shown&&atlas.away(at))atlas.paint(world,at);}
+  return {adopt,configure,follow,tick,refresh,light};
 }

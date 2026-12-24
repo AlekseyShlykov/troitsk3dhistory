@@ -1,334 +1,380 @@
-import {chunkGround} from '../environment/mesh-chunks';
-import {SpatialIndex} from './spatial-index';
-import { Scene } from '@babylonjs/core/scene';
-import { Mesh } from '@babylonjs/core/Meshes/mesh';
-import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
-import { CollisionWorld } from '../player/collision';
-import { entranceBrick, facadeMaterial, groundMaterial,bareGround, grassMaterial,leafSpray, loggiaCladding, material, noiseMaterial,wallMaterial,plazaMaterial,panelBalconyGlazing } from '../environment/materials';
-import { Batches } from '../environment/batch';
-import {bookshopSquare} from '../environment/bookshop-square';
-import {bookshopMaterials} from '../environment/bookshop-materials';
-import {renderBookshop} from '../environment/render-bookshop';
-import { makeTerrain, surfaceMesh, streetFurniture, vegetation } from '../environment/generator';
-import {stripHeight,type GroundStrip} from '../environment/surfaces';
-import { church, details, footprintMesh } from '../buildings/generator';
-import {hippedRoofGeometry} from '../buildings/civic-roof';
-import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
-import { center, hash, terrainHeight } from './math';
-import { installTerrainCuts } from './elevation';
-import { terrainCutsAt } from '../timeline/environment';
-import { stageAt } from '../timeline/snapshot';
-import {BUILDING_MODEL_YEAR,buildingModelsAt,buildingFinishAt} from '../buildings/presentation';
+import type {Scene} from '@babylonjs/core/scene';
+import type {Mesh} from '@babylonjs/core/Meshes/mesh';
+import type {AbstractMesh} from '@babylonjs/core/Meshes/abstractMesh';
+import type {Material} from '@babylonjs/core/Materials/material';
+import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
+import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {BuildingGeometryCache} from '../buildings/geometry-cache';
-import type { Building, Entrance, Confidence, Settings, WorldData, Year } from './types';
-import { DEFAULT_YEAR } from './types';
-import { confidenceColors } from './confidence';
-import { roadsAt, landAt } from '../timeline/environment';
-import {courtsAt,hockeyCourt} from '../environment/courts';
-import { buildingDatum,buildingProfile,collisionFootprint } from '../buildings/profile';
-import {CottageBatches} from '../buildings/cottage';
-import {StillGeometry} from '../buildings/still-geometry';
-import {civicVolumeColliders} from '../buildings/civic-profile';
-import {constructionFrame,frameAt,towerCrane} from '../buildings/construction';
-import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
-import { towerColliders,towerDetailAt } from '../buildings/tower';
-import { renderSiteModel,siteGeometry } from '../buildings/site-model';
-import { renderEraModel } from '../buildings/era-model';
-import { passageColliders } from '../buildings/passage';
-import { renderPlayObject,playObjectGround } from '../environment/play-objects';
-import { renderHedge } from '../environment/hedges';
-import { renderRoadMarkings } from '../environment/road-markings';
-import { hedgesAt } from '../timeline/environment';
-import {stopsAt,busShelter} from '../environment/stops';
-import {renderWater,waterAt} from '../environment/water';
-import {powerLinesAt,renderPowerLines} from '../environment/power-lines';
-import {renderTrafficLights,trafficLightsAt} from '../environment/traffic-lights';
-import {renderFences} from '../environment/fences';
-import {sportsDetails} from '../environment/sports';
-import {fencesAt,sportsAt} from '../timeline/environment';
+import {entranceDesign,entranceSurface} from '../buildings/entrance';
+import {BUILDING_MODEL_YEAR,buildingModelsAt} from '../buildings/presentation';
+import {Batches} from '../environment/batch';
+import {bookshopMaterials} from '../environment/bookshop-materials';
+import {plantSeen,plantWood,seenTrees,streetFurniture,woodTrees} from '../environment/generator';
+import type {EraGround} from '../environment/ground-loader';
 import {lawnHeight} from '../environment/lawn';
-import {groundPlan} from '../environment/ground-plan';
-import {addTerrain,addPaving,type PackedGround,type PackedHeights} from '../environment/packed-ground';
-import {sirenevyBoulevard} from '../environment/sirenevy-boulevard';
+import {material,named,plazaMaterial} from '../environment/materials';
+import {addPaving,addTerrain,pavingHeights,type PackedGround} from '../environment/packed-ground';
+import {renderBookshop} from '../environment/render-bookshop';
+import {renderRoadMarkings,roadPaint} from '../environment/road-markings';
+import {grow,rectDistance,sectorKey,sectorRect,SECTOR,type Rect} from '../environment/sector';
+import {lampLights,streetLights,type LightSource,type StandingLamp} from '../environment/street-lights';
+import {placedCar,renderVehicles,type VehicleAssets,type VehiclePlacement} from '../environment/vehicles';
+import {CollisionWorld,type Collider} from '../player/collision';
+import {landAt,landmarksAt,roadsAt,terrainCutsAt} from '../timeline/environment';
+import {cityMaterials} from './city-materials';
+import {confidenceColors} from './confidence';
+import {buildProps,nothing,recorded,share,type Contents,type Part,type Workshop} from './contents';
+import {installTerrainCuts} from './elevation';
+import {HousePaint,HouseRow,type HouseAssets} from './houses';
+import {cityLayout,ensembles,type Layout} from './layout';
+import {center} from './math';
+import {SpatialIndex} from './spatial-index';
+import {fadeOf,quietly,releaseArrays,Shapes} from './upload';
+import {WalkGround} from './walk-ground';
+import type {Building,Confidence,Entrance,Point,Settings,WorldData,Year} from './types';
+import {DEFAULT_YEAR} from './types';
 
-import {GroundIndex} from '../environment/ground-index';
-import {streetLights,type LightSource} from '../environment/street-lights';
-import type {Lamp} from '../environment/lamp-layout';
-import {fleetLayout,renderVehicles,type VehicleAssets,type VehiclePlacement} from '../environment/vehicles';
-import {spacesAt,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
-import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
-import {quietly,releaseArrays} from './upload';
-import {importedLowPanel,lowPanelFor,type LowPanelAsset} from '../buildings/imported-low-panel';
+/** Built this much beyond the drawing distance, so that nothing appears in view. */
+const MARGIN=48;
+/** Kept this much longer: turning back must not build the same street again. */
+const KEEP=230;
+/** Ground is fetched this much ahead of being needed. */
+const AHEAD=200;
 
+/** A part of the city that is built and left behind as a whole. */
+interface Unit extends Part {
+  key:string;state:'away'|'building'|'ready';
+  /** Square sectors stand on their ground; long things and the boulevard bring their own heights. */
+  square:boolean;special?:(shop:Workshop)=>void;
+  meshes:Mesh[];casters:Mesh[];row?:HouseRow;
+  /** Fine detail, left out when it is farther than its range. */
+  thin:{mesh:Mesh;box:Rect;range:number;on:boolean}[];
+}
+export type Progress=(share:number,message:string)=>Promise<void>;
+const pause=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
+const around=(key:string)=>{const [i,j]=key.split(':').map(Number);return [-1,0,1].flatMap(a=>[-1,0,1].map(b=>(i+a)+':'+(j+b)));};
+/** What throws a shadow worth drawing: not the ground, glass, wire or leaves. */
+const castsShadow=(m:Mesh)=>{
+  const n=m.name;
+  return !m.isBlocked&&m.getTotalVertices()>0&&!/network|-wall-facade-|-wall-panel-window-pane|-wire$/.test(n)&&
+    !/^(street-light-|dem-relief|stop-glass-|civic-glazing|leaves-|civic-window)/.test(n)&&(!n.startsWith('panel-')||/^panel-balcony-(slabs|cheeks|parapets)/.test(n));
+};
+
+/** The city of one year around the walker. Sectors within the drawing distance exist, others are
+ * built a few milliseconds a frame as the walk goes on, and those left behind are given up. */
 export class World {
   readonly collision=new CollisionWorld();
   readonly buildingGeometry=new BuildingGeometryCache();
-  meshes:Mesh[]=[];buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
-  lightSources:LightSource[]=[];lamps:Lamp[]=[];lampCount=0;
+  buildings:Building[]=[];year:Year=DEFAULT_YEAR;switchMs=0;
+  lightSources:LightSource[]=[];lamps:StandingLamp[]=[];lampCount=0;
   treeCounts={forest:0,observed:0};
   fleetPlacements:VehiclePlacement[]=[];
   fleetStats={vehicles:0,models:0,source:'procedural fallback'};
-  importedBuildings:{id:string;sections:number;floors:number;asset:string}[]=[];
-  authoredTowers:{id:string;basis:string;floors:number;loggiaEdges:number[];bays:number}[]=[];
-  private materials:StandardMaterial[]=[];
-  private buildingMeshes=new Map<string,Mesh[]>();
+  research=false;
+  /** Changes whenever a sector comes or goes. */
+  version=0;
+  /** Called once for every material of the city before it is first drawn. */
+  onMaterial?:(m:StandardMaterial)=>void;
+  /** A sector's ground could not be fetched; it is tried again later. */
+  onTrouble?:(error:unknown)=>void;
+  private ground=new WalkGround();
+  private units=new Map<string,Unit>();
+  private queue:Unit[]=[];
+  private current?:{unit:Unit;steps:Generator<void,void>};
+  private packs=new Map<string,{open?:()=>PackedGround;pack?:PackedGround}>();
+  private era?:EraGround;
+  private focusAt?:[number,number,number];
+  private trash:Mesh[]=[];private untidy=false;
+  private mats:Record<string,StandardMaterial>={};
+  private squareFinish?:ReturnType<typeof bookshopMaterials>;
+  private paint:HousePaint;private shapes:Shapes;
+  private materials=new Set<StandardMaterial>();private fresh:StandardMaterial[]=[];private building=false;private thawed=0;
   private originalMaterials=new Map<Mesh,StandardMaterial>();
   private researchMaterials=new Map<Confidence,StandardMaterial>();
-  private surfaces:GroundStrip[]=[];
-  private prepared?:PackedGround;
-  private soil=terrainHeight;
-  private pavement?:PackedHeights;
-  useGround(ground?:PackedGround){this.prepared=ground;}
-  private groundIndex?:GroundIndex;
-  private entranceIndex=new SpatialIndex<{building:Building;entry:Entrance}>();
-  research=false;
-  groundTimings:Record<string,number>={};
-  constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset,private vehicleAssets?:VehicleAssets) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
-  generate(year:Year,settings:Settings) {
-    // Keep synchronous generation available to the editor and settings.
-    quietly(this.scene,()=>{for(const _ of this.generation(year,settings)){/* consume phase boundaries */}});
+  private entrances=new SpatialIndex<{building:Building;entry:Entrance}>();
+  constructor(readonly scene:Scene,readonly data:WorldData,private houses:HouseAssets={},private vehicles?:VehicleAssets){
+    this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;
+    this.paint=new HousePaint(scene);this.shapes=new Shapes(scene);
+    // Babylon can lazily create its default material during geometry merging. It belongs to
+    // the scene (and later character import), not to the city.
+    scene.onNewMaterialAddedObservable.add(m=>{if(this.building&&m.name!=='default material')this.fresh.push(m as StandardMaterial);});
   }
-  async generateAsync(year:Year,settings:Settings,onProgress:(value:number,message:string)=>Promise<void>,signal?:AbortSignal){
-    let final:{value:number;message:string}|undefined;
-    const steps=this.generation(year,settings);
-    for(let step=quietly(this.scene,()=>steps.next());!step.done;step=quietly(this.scene,()=>steps.next())){
-      const phase=step.value;
-      if(signal?.aborted){steps.return();return;}
-      if(phase.value===1)final=phase;else await onProgress(phase.value,phase.message);
-      if(signal?.aborted){steps.return();return;}
-    }
-    if(final)await onProgress(final.value,final.message);
-  }
-  private *generation(year:Year,settings:Settings){
+
+  /** Give up the city on display and build another year, or the same one anew, around `at`. */
+  async open(year:Year,settings:Settings,at:Point,ground:Promise<EraGround>,onProgress:Progress,signal?:AbortSignal){
     const start=performance.now();
-    yield {value:0,message:'Подготавливаем город…'};
-    this.disposeGeometry();this.year=year;this.collision.colliders=[];
-    // Babylon can lazily create this during geometry merging. It belongs to
-    // the scene (and later character import), not to one disposable era.
-    const materialStart=new Set([...this.scene.materials,this.scene.defaultMaterial]);
-    const mats:Record<string,StandardMaterial>={
-      grass:grassMaterial(this.scene),
-      pitch:noiseMaterial(this.scene,'stadium-turf','#448750',1),track:noiseMaterial(this.scene,'stadium-track','#ac6750',1),
-      asphalt:groundMaterial(this.scene,'asphalt'),
-      path:groundMaterial(this.scene,'path'),ruts:groundMaterial(this.scene,'ruts'),bare:bareGround(this.scene),
-      sidewalk:groundMaterial(this.scene,'sidewalk'),
-      paving:groundMaterial(this.scene,'paving'),cycleway:groundMaterial(this.scene,'cycleway'),
-      curb:groundMaterial(this.scene,'curb'),trim:material(this.scene,'concrete-trim','#ceccbe'),
-      stopRoof:material(this.scene,'shelter-flat-roof','#c9c9bd'),stopGlass:material(this.scene,'shelter-glass','#b3c2bd'),stopPaper:material(this.scene,'shelter-paper','#dfdfce'),
-      plinth:material(this.scene,'foundation','#8d8d7d'),roof:noiseMaterial(this.scene,'roof','#71776f',3),
-      rail:loggiaCladding(this.scene),balconyGlass:panelBalconyGlazing(this.scene),
-      panelJoint:material(this.scene,'panel-seam','#989d98'),panelFrame:material(this.scene,'panel-window-frame','#d9deda'),panelGlass:panelBalconyGlazing(this.scene),
-      panelTile:wallMaterial(this.scene,'cladding','#a99370'),gasPipe:material(this.scene,'14-gas-pipe','#d7a820'),
-      panelWarm:material(this.scene,'panel-occasional-warm-cladding','#aea7a0'),panelGlassWarm:panelBalconyGlazing(this.scene,true),
-      door:material(this.scene,'entrance-door','#4f625c'),
-      rinkBlue:material(this.scene,'rink-blue','#3678b9'),entryGray:material(this.scene,'entry-gray-metal','#929c9f'),entryWall:material(this.scene,'entry-white-surround','#dedfda'),
-      entryBrick:entranceBrick(this.scene),
-      utilityWhite:noiseMaterial(this.scene,'utility-white-brick','#d0d1c8',1),bin:material(this.scene,'green-wheelie-bin','#3d6b43'),
-      bark:noiseMaterial(this.scene,'rough-bark','#645b46',1),birch:noiseMaterial(this.scene,'birch-bark','#c7c9b6',1),
-      crown:noiseMaterial(this.scene,'leaf-crown','#d0d0d0',1,7),leaf0:noiseMaterial(this.scene,'leaf-ash','#657647',1,4),leaf1:noiseMaterial(this.scene,'leaf-linden','#75804d',1,7),leaf2:noiseMaterial(this.scene,'leaf-birch','#83905b',1,12),spruce:noiseMaterial(this.scene,'leaf-spruce','#4d5f3f',2,19),
-      spray0:leafSpray(this.scene,0),spray1:leafSpray(this.scene,1),spray2:leafSpray(this.scene,2),
-      metal:material(this.scene,'street-metal','#626b63'),light:material(this.scene,'lamp-diffuser','#d7d7b9'),
-      wood:noiseMaterial(this.scene,'bench-timber','#877357',1),oxide:material(this.scene,'soviet-paint','#8d6151'),play:material(this.scene,'playground-paint','#638c86'),
-      playYellow:material(this.scene,'playground-yellow','#dfc34e'),playRed:material(this.scene,'playground-red','#b54c3d'),
-      playBlue:material(this.scene,'playground-blue','#2f78bd'),playTeal:material(this.scene,'playground-teal','#3aa3a6'),playOrange:material(this.scene,'playground-orange','#df7a2c'),
-      playGreen:material(this.scene,'playground-fence-green','#2d6e48'),
-      granite:noiseMaterial(this.scene,'memorial-granite','#9c8c86',1,511),bronze:material(this.scene,'memorial-bronze','#4b4537'),
-      playRedRubber:noiseMaterial(this.scene,'playground-red-rubber','#ad5444',2,77),
-      playBlueRubber:noiseMaterial(this.scene,'playground-blue-rubber','#4988a9',2,77),playRubber:noiseMaterial(this.scene,'playground-rubber','#3d4643',2,77),
-      water:material(this.scene,'fountain-water','#7aadb2'),pond:material(this.scene,'pond-water','#33463f'),
-      car0:material(this.scene,'car-cream','#bfb8a2'),car1:material(this.scene,'car-blue','#708283'),car2:material(this.scene,'car-charcoal','#777c76'),
-      carGlass:material(this.scene,'car-windows','#516267'),rubber:material(this.scene,'rubber','#3b403a'),church:material(this.scene,'church-plaster','#dedcc8'),markings:noiseMaterial(this.scene,'road-marking','#e5e3d9',1,713),lampFrame:material(this.scene,'lamp-frame',year===2025?'#919a9b':'#686b67')
-    };
-    mats.balconyGlass.name='balcony-glass';
-    mats.balconyGlass.specularColor.set(.15,.17,.17);mats.balconyGlass.zOffset=-1;mats.carGlass.zOffset=-1;
-    mats.stopGlass.alpha=.22;mats.stopGlass.backFaceCulling=false;mats.stopGlass.specularColor.set(.28,.3,.3);
+    await onProgress(0,'Подготавливаем город…');
+    const era=await ground;
+    if(signal?.aborted)return false;
+    this.close();this.year=year;this.era=era;
     // Evidenced local earthworks (e.g. walled drive cuts) must exist before any
     // terrain-following geometry or grounding is generated for this period.
     installTerrainCuts(terrainCutsAt(this.data,year));
-    this.soil=lawnHeight(roadsAt(this.data,year));
-    this.buildings=buildingModelsAt(this.data,year);
-    const sites=new Map(this.buildings.filter(b=>stageAt(b,year)!=='construction'&&b.siteModel).map(b=>[b.id,siteGeometry(b)!]));
-    this.surfaces=[];this.groundIndex=undefined;this.pavement=undefined;
-    yield {value:.08,message:'Прокладываем дороги и тротуары…'};
-    const groundStart=performance.now();
-    const squareFinish=bookshopMaterials(this.scene,mats,year);
-    const boulevard=sirenevyBoulevard(year,landmarksAt(this.data,year));
-    const space=spacesAt(this.data,year).find(s=>s.id==='bookshop-plaza-'+year);
-    const square=space&&bookshopSquare(space,year);
-    const plazas=new Map<string,StandardMaterial>();
-    const getMaterial=(key:string)=>{
-      if(!key.startsWith('plaza:'))return squareFinish.get(key);
-      // The key also names the square; its look depends on the style alone.
-      const style=key.split(':')[1];
-      if(!plazas.has(style))plazas.set(style,plazaMaterial(this.scene,style as Parameters<typeof plazaMaterial>[1]));
-      return plazas.get(style)!;
-    };
-    const packed=this.prepared?.year===year?this.prepared:undefined;
-    this.groundTimings={prepared:packed?1:0,prepareMs:performance.now()-groundStart};
-    yield {value:.16,message:'Соединяем дороги и тротуары…'};
-    const resolveStart=performance.now();
-    const resolved=packed?undefined:groundPlan(this.data,year,this.buildings,sites,boulevard,square,this.soil);
-    this.groundTimings.resolveMs=performance.now()-resolveStart;
-    yield {value:.34,message:'Создаём рельеф…'};
-    const terrainStart=performance.now();
-    if(packed)addTerrain(this.scene,this.meshes,mats.grass,packed);
-    else this.meshes.push(...chunkGround(makeTerrain(this.scene,this.data.meta.bounds,mats.grass,resolved!.mask,this.soil)));
-    this.groundTimings.terrainMs=performance.now()-terrainStart;
-    yield {value:.55,message:'Оформляем дороги и газоны…'};
-    const meshStart=performance.now();
-    if(packed)this.pavement=addPaving(this.scene,this.meshes,packed,getMaterial);
-    else{
-      const roadGroups=new Map<StandardMaterial,Mesh[]>();
-      for(const item of resolved!.layers){
-        this.surfaces.push(...item.quads);
-        if(!item.quads.length)continue;
-        const material=getMaterial(item.material);
-        if(!roadGroups.has(material))roadGroups.set(material,[]);
-        roadGroups.get(material)!.push(surfaceMesh(this.scene,item.id,item.quads,material,item.solid));
-      }
-      for(const [mat,meshes] of roadGroups){
-        const merged=Mesh.MergeMeshes(meshes,true,true,undefined,false,false);
-        if(merged){merged.name=mat.name+'-network';merged.isPickable=false;merged.receiveShadows=true;merged.freezeWorldMatrix();this.meshes.push(...chunkGround(merged));}
-      }
+    this.ground.soil=lawnHeight(roadsAt(this.data,year));
+    this.step(()=>{
+      this.mats=cityMaterials(this.scene,year);
+      this.squareFinish=bookshopMaterials(this.scene,this.mats,year);
+    });
+    await onProgress(.08,'Прокладываем дороги и тротуары…');
+    const layout=era.layout??=await this.layOut(era,onProgress);
+    if(signal?.aborted)return false;
+    this.settleIn(year,settings.vegetation,layout);
+    await this.arrive(at,settings.renderDistance,onProgress,signal);
+    this.switchMs=performance.now()-start;
+    return !signal?.aborted;
+  }
+  /** Without a finished layout the whole ground is opened once to find where things stand. */
+  private async layOut(era:EraGround,onProgress:Progress):Promise<Layout>{
+    for(const key of era.sectors)this.pave(key,(await era.sector(key))());
+    const steps=cityLayout(this.scene,this.data,this.year,this.ground,!!this.vehicles);
+    for(let n=0;;n++){
+      const step=this.step(()=>steps.next());
+      if(step.done){for(const key of era.sectors)this.ground.unpave(key);return step.value;}
+      if(n%8===0)await onProgress(.1,'Расставляем деревья, фонари и автомобили…');
     }
-    for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark),...playObjectGround(landmark));
-    this.groundTimings.meshMs=performance.now()-meshStart;
-    // Free each part of the city as soon as it is on the graphics card: the peak while
-    // building, not the finished scene, is what a small machine runs out of.
-    let sent=0;const send=()=>{releaseArrays(this.meshes.slice(sent),mesh=>batches.owns(mesh));sent=this.meshes.length;};
-    const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>(),panes=new Map<string,StandardMaterial>();
-    this.collision.colliders.push(...boulevard.colliders);
-    renderBookshop(this.scene,boulevard,squareFinish,batches,'sirenevy-');
-    if(square){
-      this.surfaces.push(...square.decks);
-      this.collision.colliders.push(...square.colliders);
-      renderBookshop(this.scene,square,squareFinish,batches);
+  }
+  /** Share everything out by sectors. Nothing is drawn yet. */
+  private settleIn(year:Year,vegetation:number,layout:Layout){
+    const {data}=this;
+    this.buildings=buildingModelsAt(data,year);
+    const wood=woodTrees(data,layout.trees,vegetation),seen=seenTrees(data,year,layout.trees.withheld);
+    this.treeCounts={forest:wood.filter(t=>t.kind!==2).length,observed:seen.length};
+    this.lamps=layout.lamps;this.lightSources=[...layout.lamps.flatMap(lampLights),...layout.globes];
+    this.lampCount=this.lamps.length+landmarksAt(data,year).filter(l=>l.kind==='globe-lamp').length;
+    this.fleetPlacements=layout.cars.map(placedCar);
+    this.fleetStats={vehicles:this.fleetPlacements.length,models:new Set(this.fleetPlacements.map(c=>c.model+'/'+c.texture)).size,source:this.vehicles?'CC0 imported templates':'procedural fallback'};
+    const contents:Contents={...recorded(data,year,this.buildings),wood,seen,furniture:streetFurniture(data,year,!this.vehicles),lamps:layout.lamps,cars:this.fleetPlacements,stripes:roadPaint(data,year)};
+    const parts=share(contents);
+    for(const key of this.era!.sectors)if(!parts.has(key))parts.set(key,{contents:nothing(),reach:[...sectorRect(key)]});
+    for(const [key,part] of parts){
+      const square=!key.startsWith('long:');
+      if(this.era!.sectors.has(key)){const r=sectorRect(key);grow(part.reach,[r[0],r[1]]);grow(part.reach,[r[2],r[3]]);}
+      this.units.set(key,{...part,key,square,state:'away',meshes:[],casters:[],thin:[]});
     }
-    const modelYear=BUILDING_MODEL_YEAR;
-    let built=0;
-    const cottages=new CottageBatches(this.scene,this.meshes),still=new StillGeometry(this.scene,this.meshes);
-    yield {value:.67,message:'Строим дома…'};
-    for(const b of this.buildings) {
-      if(b.cottage){
-        cottages.add(b,year);
-        const {base,bottom}=buildingDatum(b);
-        this.collision.colliders.push({id:b.id,polygon:b.footprint,bottom,top:base+b.height.value+1});
-        built++;continue;
-      }
-      const c=center(b.footprint),stage=stageAt(b,year);
-      const appearance=b.appearance&&modelYear>=b.appearance.value.from?b.appearance.value:undefined;
-      const finish=buildingFinishAt(b,year),tint=finish.wallColor??appearance?.facadeColor??b.architecture?.value.facadeColor;
-      const key=finish.materialYear+'-'+finish.facade+'-'+hash(b.id)%3+'-'+(finish.wallColor??b.lowRise?.value.wallColor??tint??'');
-      const adapted=stage==='construction'?undefined:panelAssetFor(b,modelYear,this.panelAssets);
-      const lowAdapted=stage==='construction'?undefined:lowPanelFor(b,modelYear,this.lowPanelAsset);
-      const facade=()=>{if(!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',finish.wallColor??b.lowRise.value.wallColor):facadeMaterial(this.scene,finish.materialYear,finish.facade,hash(b.id)%3,tint));return facades.get(key)!;};
-      const pane=()=>{
-        const name=finish.materialYear+'-'+finish.facade+'-'+hash(b.id)%3;
-        if(!panes.has(name))panes.set(name,facadeMaterial(this.scene,finish.materialYear,finish.facade,hash(b.id)%3));
-        return panes.get(name)!;
-      };
-      let height=buildingProfile(b).bodyHeight,buildingBase=0;
-      if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
-      if(b.lowRise)height-=b.lowRise.value.roofHeight;
-      const fullFrame=stage==='construction'&&frameAt(b,year);
-      if(fullFrame)for(const [i,crane] of (fullFrame.cranes??[]).entries()){
-        this.collision.colliders.push(towerCrane(b.id+'-crane-'+i,crane,batches,mats));
-      }
-      if(stage==='construction'&&!fullFrame)height=Math.max(2,height*.35);
-      if(b.kind==='church') {
-        church(this.scene,b,mats.church,mats.roof,this.meshes,modelYear);height=b.height.value;
-      } else {
-        if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections*panelBlocks(b).length,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
-        if(lowAdapted)this.importedBuildings.push({id:b.id,sections:b.lowPanelAsset!.value.sections,floors:5,asset:'input-render-low-panel-adapted'});
-        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof,finish.wallColor,this.buildingGeometry):lowAdapted?importedLowPanel(this.scene,b,lowAdapted,finish.wallColor,this.buildingGeometry):footprintMesh(this.scene,b,facade,mats.roof,height,appearance?.blankEdges,modelYear,{panes:pane,still});
-        buildingBase=generated.base;
-        this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
-        for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
-        if(stage!=='construction'){
-          details(this.scene,b,generated.base,height,batches,mats,modelYear,this.meshes,!!adapted||!!lowAdapted);
-          const pitched=b.pitchedRoof?.value;
-          if(pitched&&modelYear>=pitched.from&&!adapted&&!lowAdapted){
-            const corners=pitched.corners?pitched.corners.map(i=>b.footprint[i]):b.footprint;
-            if(corners.length===4){
-              const g=hippedRoofGeometry(corners,generated.base+height,pitched.rise,pitched.overhang),roof=new Mesh('pitched-roof-'+b.id,this.scene),vd=new VertexData(),normals:number[]=[];
-              VertexData.ComputeNormals(g.positions,g.indices,normals);vd.positions=g.positions;vd.indices=g.indices;vd.normals=normals;vd.uvs=g.uvs;vd.applyToMesh(roof);
-              roof.material=(this.scene.getMaterialByName('pitched-roof-'+pitched.color) as StandardMaterial|null)??noiseMaterial(this.scene,'pitched-roof-'+pitched.color,pitched.color,2);
-              roof.isPickable=false;roof.receiveShadows=true;roof.freezeWorldMatrix();this.meshes.push(roof);
-            }
-          }
-          const tower=towerDetailAt(b,modelYear);
-          if(!adapted&&!lowAdapted&&tower?.basis&&tower.loggias)this.authoredTowers.push({id:b.id,basis:tower.basis,floors:b.floors.value,loggiaEdges:[...tower.loggias.edges],bays:tower.loggias.bays});
-        }
-      }
-      const collisionHeight=stage!=='construction'&&b.civic?.value.lowerHeight?Math.max(height,b.height.value):height;
-      const bottom=Math.min(...b.footprint.map(p=>terrainHeight(...p)))-.4;
-      const volumes=stage!=='construction'?civicVolumeColliders(b,buildingBase,bottom,height,modelYear):undefined;
-      // A through-passage splits the footprint collider in two around its strip.
-      this.collision.colliders.push(...(volumes??passageColliders(b,collisionFootprint(b,modelYear)).map((polygon,k)=>({id:k?b.id+'-'+k:b.id,polygon,bottom,top:fullFrame?buildingBase+height:Math.max(...b.footprint.map(p=>terrainHeight(...p)))+collisionHeight+2}))));
-      for(const [i,entry] of (b.entrances?.value??[]).entries()){const wall=serviceWall(b,entry,modelYear);if(wall)this.collision.colliders.push({id:b.id+'-service-wall-'+i,...wall});
-        if(stage!=='construction')for(const [k,solid] of entranceColliders(b,entry,modelYear).entries())this.collision.colliders.push({id:b.id+'-entry-solid-'+i+'-'+k,...solid});}
-      if(stage!=='construction')this.collision.colliders.push(...towerColliders(b,modelYear));
-      // Authored house/yard: shared geometry, finishes from the displayed year.
-      const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes,sites.get(b.id)):undefined;
-      if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
-      const era=renderEraModel(this.scene,b,year,still,stage==='construction');
-      if(era){this.surfaces.push(...era.surfaces);this.collision.colliders.push(...era.colliders);}
-      if(++built%24===0){send();yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};}
+    for(const {key,model,prefix} of ensembles(data,year)){
+      this.ground.deck(key,model.decks);
+      const reach:Rect=[Infinity,Infinity,-Infinity,-Infinity];
+      for(const p of model.parts){const r=Math.max(...p.size)/2;grow(reach,[p.at[0]-r,p.at[2]-r]);grow(reach,[p.at[0]+r,p.at[2]+r]);}
+      if(model.parts.length)this.units.set(key,{key,reach,contents:nothing(),square:false,state:'away',meshes:[],casters:[],thin:[],special:shop=>{
+        shop.colliders.push(...model.colliders);
+        renderBookshop(this.scene,model,this.squareFinish!,shop.batches,prefix);
+      }});
     }
-    still.finish();
-    for(const [id,walls] of cottages.finish()){
-      this.buildingMeshes.set(id,walls);
-      for(const wall of walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
-    }
-    for(const court of courtsAt(this.data,year))hockeyCourt(court.points,batches,mats,this.collision,court.style,court.boardHeight);
-    for(const stop of stopsAt(this.data,year))busShelter(stop,batches,mats,this.collision);
-    for(const landmark of landmarksAt(this.data,year)){
-      const footing=landmark.kind==='globe-lamp'?this.groundAt(...landmark.position):undefined;
-      renderLandmark(this.scene,landmark,batches,mats,this.collision,this.meshes,footing);
-      renderPlayObject(this.scene,landmark,batches,this.collision,year);
-    }
-    this.surfaces.push(...renderWater(this.scene,waterAt(this.data,year),year,batches,this.collision,this.meshes));
-    renderTrafficLights(this.scene,trafficLightsAt(this.data,year),batches,this.collision);
-    renderPowerLines(this.scene,powerLinesAt(this.data,year),year,this.collision,this.meshes);
-    for(const hedge of hedgesAt(this.data,year))renderHedge(this.scene,hedge,batches,this.collision);
-    for(const sport of sportsAt(this.data,year))sportsDetails(sport,batches,mats);
-    renderFences(this.scene,fencesAt(this.data,year),batches,this.collision,this.meshes);
-    this.entranceIndex=new SpatialIndex();
+    this.entrances=new SpatialIndex();
     for(const building of this.buildings)for(const entry of building.entrances?.value??[]){
       const d=entranceDesign(building,entry,BUILDING_MODEL_YEAR),r=Math.max(12,d.width+(d.sideRamp?.length??0),d.landingDepth+(d.straightRamp?.length??d.steps*d.tread),d.returnRamp?.outerEnd??0,d.returnRamp?.innerEnd??0)+2;
-      this.entranceIndex.add({building,entry},[entry.position[0]-r,entry.position[1]-r,entry.position[0]+r,entry.position[1]+r]);
+      this.entrances.add({building,entry},[entry.position[0]-r,entry.position[1]-r,entry.position[0]+r,entry.position[1]+r]);
     }
-    this.groundIndex=new GroundIndex(this.surfaces);
-    yield {value:.84,message:'Добавляем деревья и сады…'};
-    const trees=vegetation(this.data,this.buildings,year,settings.vegetation,batches,mats,this.collision,(x,z)=>this.groundAt(x,z),[...sites.values()].flatMap(s=>s.surfaces).concat(boulevard.layers.flatMap(l=>l.quads)));
-    this.treeCounts={forest:trees.filter(t=>t.id.startsWith('tree-')).length,observed:trees.filter(t=>!t.id.startsWith('tree-')).length};
-    yield {value:.94,message:'Расставляем фонари и автомобили…'};
-    streetFurniture(this.data,year,batches,mats,this.collision,!this.vehicleAssets,(x,z)=>this.groundAt(x,z));
-    const lighting=streetLights(this.scene,this.data,year,this.collision,(x,z)=>this.groundAt(x,z),mats.lampFrame,mats.light,this.meshes);
-    this.lightSources=lighting.sources;this.lamps=lighting.lamps;
-    this.lampCount=this.lamps.length+landmarksAt(this.data,year).filter(l=>l.kind==='globe-lamp').length;
-    this.fleetPlacements=this.vehicleAssets?fleetLayout(this.data,this.buildings,year,this.collision.colliders):[];
-    this.fleetStats=renderVehicles(this.scene,this.fleetPlacements,this.vehicleAssets,this.meshes,this.collision,(x,z)=>this.heightAt(x,z)-.005);
-    renderRoadMarkings(this.data,year,mats.markings,(x,z)=>this.groundAt(x,z),this.meshes);
-    batches.finish();releaseArrays(this.meshes);
-    this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
-    this.setResearch(this.research);
-    this.switchMs=performance.now()-start;
-    yield {value:1,message:'Город готов'};
   }
-  setResearch(on:boolean) {
+
+  /** Build everything within the drawing distance of a place before it is shown. */
+  async arrive(at:Point,distance:number,onProgress?:Progress,signal?:AbortSignal){
+    this.focus(at,distance);
+    const total=Math.max(1,this.pending),shown=performance.now();let last=shown;
+    while(this.pending){
+      if(signal?.aborted)return;
+      if(!this.work(24))await pause(12);
+      const now=performance.now();
+      if(now-last<120){await pause(0);continue;}
+      last=now;
+      if(this.focusAt)this.focus(at,distance);
+      await onProgress?.(.12+.87*(1-this.pending/total),this.pending>total*.55?'Строим дома…':'Добавляем деревья и сады…');
+      await pause(0);
+    }
+    await onProgress?.(1,'Город готов');
+  }
+  /** Call every frame: follows the walker and works for about `budget` milliseconds. */
+  stream(at:Point,distance:number,budget:number){
+    if(!this.era)return;
+    const f=this.focusAt;
+    if(!f||Math.hypot(at[0]-f[0],at[1]-f[1])>7||f[2]!==distance)this.focus(at,distance);
+    if(this.thawed&&!--this.thawed)for(const m of this.materials)this.freeze(m);
+    if(!this.work(budget))this.tidy(budget);
+  }
+  /** Sectors that should be on display and are not finished. */
+  get pending(){return this.queue.length+(this.current?1:0);}
+  /** Distance to the nearest place that should already be there. */
+  urgency([x,z]:Point){
+    let d=Infinity;
+    for(const u of this.current?[...this.queue,this.current.unit]:this.queue)d=Math.min(d,rectDistance(u.reach,x,z));
+    return d;
+  }
+  /** Whether something in view of a place is still to be built. */
+  away([x,z]:Point,distance:number){
+    for(const u of this.units.values())if(u.state!=='ready'&&rectDistance(u.reach,x,z)<distance)return true;
+    return false;
+  }
+  /** Take another look at what is near: queue what is missing, give up what is far behind. */
+  private focus([x,z]:Point,distance:number){
+    this.focusAt=[x,z,distance];
+    const near=distance+MARGIN,wanted:[number,Unit][]=[];
+    for(const u of this.units.values()){
+      const d=rectDistance(u.reach,x,z);
+      if(d<near){if(u.state==='away')wanted.push([d,u]);}
+      else if(d>near+KEEP&&u.state!=='away')this.leave(u);
+      if(u.square&&u.state==='away'&&d<near+AHEAD)this.fetchFor(u.key);
+    }
+    this.queue=wanted.sort((a,b)=>a[0]-b[0]).map(w=>w[1]);
+    for(const u of this.shown)this.thin(u);
+    const far=(key:string)=>rectDistance(sectorRect(key),x,z)>near+KEEP+SECTOR;
+    for(const key of [...this.ground.paved])if(far(key))this.ground.unpave(key);
+    for(const key of [...this.packs.keys()])if(far(key))this.packs.delete(key);
+  }
+  /** Leave out what is thinner than a pixel from here. */
+  private thin(u:Unit){
+    const f=this.focusAt;if(!f)return;
+    for(const t of u.thin){const near=rectDistance(t.box,f[0],f[1])<t.range;if(near!==t.on)t.mesh.setEnabled(t.on=near);}
+  }
+  /** Things near the edge of a sector stand on the paving of the next one. */
+  private fetchFor(sector:string){
+    for(const key of around(sector)){
+      if(!this.era!.sectors.has(key)||this.packs.has(key)||key!==sector&&this.ground.has(key))continue;
+      const entry:{open?:()=>PackedGround}={},era=this.era!;this.packs.set(key,entry);
+      era.sector(key).then(open=>{entry.open=open;},async error=>{
+        await pause(4000);if(this.packs.get(key)===entry){this.packs.delete(key);this.focusAt=undefined;}
+        this.onTrouble?.(error);
+      });
+    }
+  }
+  private arrived(u:Unit){
+    return !u.square||around(u.key).every(key=>{
+      if(!this.era!.sectors.has(key))return true;
+      const p=this.packs.get(key);return !!(p?.open||p?.pack)||key!==u.key&&this.ground.has(key);
+    });
+  }
+  /** Returns false when there is nothing to do, or everything waits for the network. */
+  private work(budget:number){
+    const end=performance.now()+budget;
+    do{
+      if(!this.current){
+        const i=this.queue.findIndex(u=>this.arrived(u));if(i<0)return false;
+        const [unit]=this.queue.splice(i,1);
+        unit.state='building';this.current={unit,steps:this.build(unit)};
+      }
+      const {unit,steps}=this.current;let done=true;
+      try{done=!!this.step(()=>steps.next()).done;}
+      catch(error){console.error('Sector '+unit.key+' is incomplete',error);}
+      if(done){this.current=undefined;unit.state='ready';}
+    }while(performance.now()<end);
+    return true;
+  }
+  /** One uninterrupted piece of building work; new materials are made ready for drawing after it. */
+  private step<T>(work:()=>T){
+    this.building=true;
+    try{return quietly(this.scene,work,false);}
+    finally{
+      this.building=false;
+      for(const m of this.fresh.splice(0)){this.materials.add(m);this.onMaterial?.(m);if(!this.thawed)this.freeze(m);}
+    }
+  }
+  /** Colours and textures of the city do not change: Babylon need not check them for every mesh of
+   * every frame. The lamps are the exception, they follow the clock. */
+  private freeze(m:StandardMaterial){if(m.name!=='lamp-diffuser')m.checkReadyOnlyOnce=true;}
+  /** After a change that needs other shaders, such as shadows switched on or off. */
+  thaw(){this.thawed=120;for(const m of this.materials)m.checkReadyOnlyOnce=false;}
+
+  private pave(key:string,pack:PackedGround){
+    const box:Rect=[Infinity,Infinity,-Infinity,-Infinity];
+    for(let i=0;i<pack.xyz.length;i+=3)grow(box,[pack.xyz[i],pack.xyz[i+2]]);
+    this.ground.pave(key,box,pavingHeights(pack));
+  }
+  private *build(u:Unit):Generator<void,void>{
+    const {scene,year,mats}=this,{contents:c,meshes}=u,colliders:Collider[]=[];
+    const batches=new Batches(scene,meshes,this.shapes),height=(x:number,z:number)=>this.heightAt(x,z)-.005;
+    const shop:Workshop={scene,batches,mats,shapes:this.shapes,meshes,colliders,tops:[],ground:(x,z)=>this.ground.at(x,z)};
+    // Free each piece as soon as it is on the graphics card.
+    let sent=0;const send=()=>{releaseArrays(meshes.slice(sent));sent=meshes.length;};
+    this.collision.add(u.key,colliders);
+    if(u.square){
+      for(const key of around(u.key)){
+        const p=this.packs.get(key);if(!p||this.ground.has(key)&&key!==u.key)continue;
+        if(!p.pack){p.pack=p.open!();yield;}
+        if(!this.ground.has(key)){this.pave(key,p.pack);yield;}
+      }
+      const own=this.packs.get(u.key)?.pack;
+      if(own){
+        for(const _ of addTerrain(scene,meshes,mats.grass,own)){send();yield;}
+        for(const _ of addPaving(scene,meshes,own,key=>this.groundFinish(key))){send();yield;}
+        this.packs.delete(u.key);
+      }
+    }
+    if(u.special){u.special(shop);send();yield;}
+    const row=u.row=new HouseRow(shop,year,this.paint,this.houses,this.buildingGeometry);
+    for(const b of c.buildings){for(const _ of row.adding(b))yield;send();yield;}
+    for(const _ of row.finishing()){send();yield;}
+    send();
+    for(const walls of row.walls.values())for(const wall of walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
+    yield;
+    for(const _ of buildProps(c,year,shop)){send();yield;}
+    // From here on lamps, cars and people stand on decks and steps as well.
+    if(!u.special)this.ground.deck(u.key,shop.tops);
+    let n=0;
+    for(const t of c.wood){plantWood(t,shop.ground(t.x,t.z),batches,mats,colliders);if(++n%60===0)yield;}
+    for(const t of c.seen){plantSeen(t,shop.ground(...t.position),batches,mats,colliders);if(++n%40===0)yield;}
+    for(const f of c.furniture)f.place(batches,mats,colliders,shop.ground);
+    yield;
+    if(c.lamps.length)streetLights(scene,c.lamps,mats.lampFrame,mats.light,colliders,meshes,u.key);
+    if(this.vehicles&&c.cars.length)renderVehicles(scene,c.cars,this.vehicles,meshes,shop,height,this.shapes);
+    renderRoadMarkings(c.stripes,mats.markings,shop.ground,meshes,u.key);
+    send();yield;
+    for(const _ of batches.finishing()){send();yield;}
+    send();
+    u.casters=meshes.filter(castsShadow);
+    for(const mesh of meshes){
+      const range=fadeOf(mesh);if(range===undefined)continue;
+      const {minimumWorld:a,maximumWorld:b}=mesh.getBoundingInfo().boundingBox;
+      u.thin.push({mesh,range,box:[a.x,a.z,b.x,b.z],on:true});
+    }
+    this.thin(u);
+    if(this.research)this.colour(u,true);
+    this.version++;
+  }
+  private groundFinish(key:string){
+    if(!key.startsWith('plaza:'))return this.squareFinish!.get(key);
+    // The key also names the square; its look depends on the style alone.
+    const style=key.split(':')[1] as Parameters<typeof plazaMaterial>[1];
+    return named(this.scene,'plaza-'+style,()=>plazaMaterial(this.scene,style));
+  }
+  private leave(u:Unit){
+    if(this.current?.unit===u){this.current.steps.return();this.current=undefined;}
+    for(const mesh of u.meshes){mesh.setEnabled(false);this.originalMaterials.delete(mesh);}
+    this.trash.push(...u.meshes);u.meshes=[];u.casters=[];u.thin=[];u.row=undefined;u.state='away';
+    this.collision.remove(u.key);if(!u.special)this.ground.undeck(u.key);this.version++;this.untidy=true;
+  }
+  /** Free time goes to disposing of what was left behind. */
+  private tidy(budget:number){
+    const end=performance.now()+budget/2;
+    while(this.trash.length&&performance.now()<end)this.trash.pop()!.dispose(false,false);
+    if(this.trash.length||!this.untidy||this.current)return;
+    this.untidy=false;this.sweep();
+  }
+  /** Materials and textures that nothing on display uses any more. */
+  private sweep(){
+    const used=new Set<Material|null>([...Object.values(this.mats),...this.originalMaterials.values(),...this.researchMaterials.values()]);
+    for(const mesh of this.scene.meshes)used.add(mesh.material);
+    const idle=[...this.materials].filter(m=>!used.has(m));if(!idle.length)return;
+    const gone=new Set<Material>(idle),needed=new Set<BaseTexture>();
+    for(const m of this.scene.materials)if(!gone.has(m))for(const t of m.getActiveTextures())needed.add(t);
+    for(const m of idle){
+      const own=m.getActiveTextures().filter(t=>!needed.has(t));
+      m.dispose(false,false);this.materials.delete(m);for(const t of own)t.dispose();
+    }
+    this.paint.keep(m=>this.materials.has(m));
+  }
+
+  setResearch(on:boolean){
     this.research=on;
-    for(const b of this.buildings) {
-      const meshes=this.buildingMeshes.get(b.id);if(!meshes)continue;
-      if(on) {
-        const confidence=b.completed.confidence;
-        if(!this.researchMaterials.has(confidence)) {
-          const m=material(this.scene,'research-'+confidence,confidenceColors[confidence]);m.alpha=.92;m.backFaceCulling=false;
-          this.researchMaterials.set(confidence,m);this.materials.push(m);
-        }
-        for(const mesh of meshes)mesh.material=this.researchMaterials.get(confidence)!;
-      } else for(const mesh of meshes)mesh.material=this.originalMaterials.get(mesh)!;
+    for(const u of this.units.values())if(u.state!=='away')this.colour(u,on);
+  }
+  private colour(u:Unit,on:boolean){
+    for(const b of u.contents.buildings)for(const mesh of u.row?.walls.get(b.id)??[]){
+      if(!on){mesh.material=this.originalMaterials.get(mesh)??mesh.material;continue;}
+      const confidence=b.completed.confidence;let m=this.researchMaterials.get(confidence);
+      if(!m){
+        m=material(this.scene,'research-'+confidence,confidenceColors[confidence]);m.alpha=.92;m.backFaceCulling=false;
+        this.researchMaterials.set(confidence,m);this.materials.add(m);
+      }
+      mesh.material=m;
     }
   }
   nearestBuilding(position:[number,number],max=30) {
@@ -339,37 +385,37 @@ export class World {
     }
     return nearest;
   }
-  groundAt(x:number,z:number,approachY?:number){
-    let surface=this.pavement?.height(x,z)??-Infinity;
-    for(const s of this.groundIndex?.at(x,z)??this.surfaces) {
-      // The overhead bridge is walkable from its stair, with a separate
-      // passage below. Ordinary road/curb/entrance grounding is unchanged.
-      if(s.minimumApproachHeight!==undefined&&(approachY??-Infinity)<s.minimumApproachHeight)continue;
-      const h=stripHeight(s,x,z);if(h!==null)surface=Math.max(surface,h);
-    }
-    // Grass was cut out under these surfaces. Its former coarse triangle can
-    // no longer lift the character above the road at a DEM diagonal crossing.
-    return Number.isFinite(surface)?surface:this.soil(x,z);
-  }
+  groundAt(x:number,z:number,approachY?:number){return this.ground.at(x,z,approachY);}
   heightAt(x:number,z:number,approachY?:number){
     let ground=this.groundAt(x,z,approachY)+.005;
-    for(const {building:b,entry} of this.entranceIndex.query([x,z,x,z])) {
+    for(const {building:b,entry} of this.entrances.at(x,z)) {
       const height=entranceSurface(b,entry,x,z,BUILDING_MODEL_YEAR);if(height!==null)ground=Math.max(ground,height+.005);
     }
     return ground;
   }
+  private get shown(){return [...this.units.values()].filter(u=>u.state!=='away');}
+  get meshes():Mesh[]{return this.shown.flatMap(u=>u.meshes);}
+  get sectors(){return {all:this.units.size,shown:this.shown.length,pending:this.pending,here:this.focusAt&&sectorKey(this.focusAt[0],this.focusAt[1])};}
+  get importedBuildings(){return this.shown.flatMap(u=>u.row?.imported??[]);}
+  get authoredTowers(){return this.shown.flatMap(u=>u.row?.towers??[]);}
   get coverage(){return {roads:roadsAt(this.data,this.year).length,footways:roadsAt(this.data,this.year).filter(r=>['footway','path','cycleway','pedestrian'].includes(r.kind)).length,forests:landAt(this.data,this.year).filter(l=>['forest','wood'].includes(l.kind)).length};}
   buildingDiagnostics(id:string){
     let shapeHash=2166136261;
-    const meshes=this.buildingMeshes.get(id)??[];
+    const meshes=this.shown.flatMap(u=>u.row?.walls.get(id)??[]);
     for(const mesh of meshes)for(const value of [...mesh.getVerticesData('position')??[],...mesh.getIndices()??[]])shapeHash=Math.imul(shapeHash^Math.round(value*10000),16777619)>>>0;
     return {shapeHash,meshes:meshes.length,materials:[...new Set(meshes.map(m=>m.material?.name))]};
   }
-  shadowMeshes():AbstractMesh[]{return this.meshes.filter(m=>!m.isBlocked&&m.getTotalVertices()>0&&!m.name.includes('network')&&!m.name.startsWith('street-light-')&&!m.name.startsWith('dem-relief')&&!m.name.includes('-wall-facade-')&&!m.name.includes('-wall-panel-window-pane')&&!m.name.startsWith('stop-glass-')&&!m.name.startsWith('civic-glazing')&&!m.name.endsWith('-wire')&&!m.name.startsWith('leaves-')&&!m.name.startsWith('civic-window')&&(!m.name.startsWith('panel-')||m.name.startsWith('panel-balcony-slabs')||m.name.startsWith('panel-balcony-cheeks')||m.name.startsWith('panel-balcony-parapets')));}
-  private disposeGeometry(){
-    for(const mesh of this.meshes)mesh.dispose(false,false);
-    for(const mat of this.materials)mat.dispose(false,true);
-    this.meshes=[];this.materials=[];this.importedBuildings=[];this.authoredTowers=[];this.buildingMeshes.clear();this.originalMaterials.clear();this.researchMaterials.clear();
+  /** Shadow casters whose sector comes within `range` metres of a place. */
+  *castersNear(x:number,z:number,range:number):Generator<AbstractMesh>{
+    for(const u of this.units.values())if(u.casters.length&&rectDistance(u.reach,x,z)<=range)yield* u.casters;
   }
-  dispose(){this.disposeGeometry();this.buildingGeometry.clear();this.prepared=undefined;this.pavement=undefined;this.groundIndex=undefined;this.surfaces=[];}
+  private close(){
+    this.current?.steps.return();this.current=undefined;this.queue=[];
+    for(const u of this.units.values()){for(const mesh of u.meshes)mesh.dispose(false,false);this.collision.remove(u.key);}
+    for(const mesh of this.trash)mesh.dispose(false,false);
+    for(const mat of this.materials)mat.dispose(false,true);
+    this.shapes.dispose();this.units.clear();this.packs.clear();this.ground.clear();this.trash=[];this.materials.clear();this.untidy=false;
+    this.originalMaterials.clear();this.researchMaterials.clear();this.paint=new HousePaint(this.scene);this.focusAt=undefined;this.era=undefined;this.version++;
+  }
+  dispose(){this.close();this.buildingGeometry.clear();}
 }

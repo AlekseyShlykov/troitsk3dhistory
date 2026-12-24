@@ -38,6 +38,11 @@ export function installTerrainCuts(list:TerrainCut[]){
     return {cut,box:[x0,z0,x1,z1] as [number,number,number,number],corridors};
   });
 }
+/** Look at the ground of another year for a moment; the year on display keeps its own cuts. */
+export function withTerrainCuts<T>(list:TerrainCut[],look:()=>T):T{
+  const shown=cuts;
+  try{installTerrainCuts(list);return look();}finally{cuts=shown;}
+}
 export const terrainCutBounds=()=>cuts.map(c=>c.box);
 /** Hard boundaries behind retaining walls cannot be interpolated across. */
 export const terrainCutExclusions=()=>cuts.flatMap(c=>c.cut.exclusions??[]);

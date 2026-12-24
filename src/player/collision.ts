@@ -1,9 +1,11 @@
-import { inPolygon, nearestOnSegment } from '../world/math';
+import { inPolygon, nearestOnSegment, polygonTester } from '../world/math';
 import {SpatialIndex,type Bounds} from '../world/spatial-index';
 import type { Point } from '../world/types';
 
 interface RoundOpening {center:Point;axis:Point;y:number;radius:number;halfDepth:number}
 export interface Collider { id: string; polygon: Point[]; bottom: number; top: number; opening?:RoundOpening }
+/** Whatever collects the solid parts of what is being built. */
+export interface Solids { colliders: Collider[] }
 
 function insideOpening(o:RoundOpening,x:number,z:number,r:number,bottom:number,top:number){
   const across=(x-o.center[0])*o.axis[0]+(z-o.center[1])*o.axis[1];
@@ -20,31 +22,56 @@ function throughOpening(o:RoundOpening,[x,y,z]:[number,number,number],dx:number,
   const a=(-half-start)/delta,b=(half-start)/delta;
   return fits(Math.max(0,Math.min(a,b)))&&fits(Math.min(1,Math.max(a,b)));
 }
+/** Colliders of one part of the city. The list may still grow while that part is being built. */
+class Group {
+  private index=new SpatialIndex<Collider>();private count=0;private box:Bounds=[Infinity,Infinity,-Infinity,-Infinity];
+  constructor(readonly colliders:Collider[]){}
+  current(list:Collider[]){return this.colliders===list&&this.count<=list.length;}
+  find([x0,z0,x1,z1]:Bounds,found:Collider[]){
+    const b=this.box;
+    for(;this.count<this.colliders.length;this.count++){
+      const c=this.colliders[this.count];let a0=Infinity,b0=Infinity,a1=-Infinity,b1=-Infinity;
+      for(const [x,z] of c.polygon){a0=Math.min(a0,x);b0=Math.min(b0,z);a1=Math.max(a1,x);b1=Math.max(b1,z);}
+      this.index.add(c,[a0,b0,a1,b1]);
+      b[0]=Math.min(b[0],a0);b[1]=Math.min(b[1],b0);b[2]=Math.max(b[2],a1);b[3]=Math.max(b[3],b1);
+    }
+    if(x0>b[2]||x1<b[0]||z0>b[3]||z1<b[1])return;
+    for(const c of this.index.query([x0,z0,x1,z1]))found.push(c);
+  }
+}
 export class CollisionWorld {
   colliders: Collider[]=[];
   bounds: [number,number,number,number]=[-500,-500,500,500];
   areas?:Point[][];
-  private areaBoxesFor?:Point[][];private areaBoxes:number[][]=[];
-  private indexed?:Collider[];private indexedCount=0;private index=new SpatialIndex<Collider>();
+  private areaTestsFor?:Point[][];private areaTests:{box:number[];inside:(p:Point)=>boolean}[]=[];
+  private own?:Group;private parts=new Map<string,Group>();
   readonly metrics={queries:0,candidates:0};
-  invalidate(){this.indexed=undefined;}
+  invalidate(){this.own=undefined;}
+  /** A sector brings its walls when it is built and takes them along when it is left behind. */
+  add(key:string,colliders:Collider[]){this.parts.set(key,new Group(colliders));}
+  remove(key:string){this.parts.delete(key);}
+  all():Collider[]{return [this.colliders,...[...this.parts.values()].map(p=>p.colliders)].flat();}
   private nearby(bounds:Bounds){
-    if(this.indexed!==this.colliders||this.indexedCount>this.colliders.length){this.index=new SpatialIndex<Collider>();this.indexed=this.colliders;this.indexedCount=0;}
-    for(;this.indexedCount<this.colliders.length;this.indexedCount++){const c=this.colliders[this.indexedCount],p=c.polygon;this.index.add(c,[Math.min(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[0])),Math.max(...p.map(v=>v[1]))]);}
-    const candidates=this.index.query(bounds);this.metrics.queries++;this.metrics.candidates+=candidates.size;return candidates;
+    if(!this.own?.current(this.colliders))this.own=new Group(this.colliders);
+    const candidates:Collider[]=[];
+    this.own.find(bounds,candidates);
+    for(const part of this.parts.values())part.find(bounds,candidates);
+    this.metrics.queries++;this.metrics.candidates+=candidates.length;return candidates;
   }
   isFree(p: Point,radius=.32,bottom=-Infinity,top=Infinity): boolean {
     if(p[0]<this.bounds[0]+radius||p[0]>this.bounds[2]-radius||p[1]<this.bounds[1]+radius||p[1]>this.bounds[3]-radius) return false;
     if(this.areas){
-      if(this.areaBoxesFor!==this.areas){this.areaBoxesFor=this.areas;this.areaBoxes=this.areas.map(a=>[Math.min(...a.map(v=>v[0])),Math.min(...a.map(v=>v[1])),Math.max(...a.map(v=>v[0])),Math.max(...a.map(v=>v[1]))]);}
-      const boxes=this.areaBoxes;
-      const covered=(x:number,z:number)=>this.areas!.some((area,i)=>{const b=boxes[i];return x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]&&inPolygon([x,z],area);});
+      if(this.areaTestsFor!==this.areas){
+        this.areaTestsFor=this.areas;
+        this.areaTests=this.areas.map(a=>({box:[Math.min(...a.map(v=>v[0])),Math.min(...a.map(v=>v[1])),Math.max(...a.map(v=>v[0])),Math.max(...a.map(v=>v[1]))],inside:polygonTester(a)}));
+      }
+      const covered=(x:number,z:number)=>this.areaTests.some(({box:b,inside})=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]&&inside([x,z]));
       if(!covered(...p))return false;
       // Sample the body perimeter against the union, so overlapping research
       // regions have no invisible seams when walking between them.
       for(let i=0;i<8;i++)if(!covered(p[0]+Math.cos(i*Math.PI/4)*radius,p[1]+Math.sin(i*Math.PI/4)*radius))return false;
     }
-    return ![...this.nearby([p[0]-radius,p[1]-radius,p[0]+radius,p[1]+radius])].some(c=>{
+    return !this.nearby([p[0]-radius,p[1]-radius,p[0]+radius,p[1]+radius]).some(c=>{
       if(c.top<bottom||c.bottom>top)return false;
       if(c.opening&&insideOpening(c.opening,...p,radius,bottom,top))return false;
       if(inPolygon(p,c.polygon)) return true;

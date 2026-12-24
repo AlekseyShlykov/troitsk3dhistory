@@ -2,7 +2,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Scene } from '@babylonjs/core/scene';
 import type { Batches } from './batch';
-import type { CollisionWorld } from '../player/collision';
+import type { Solids } from '../player/collision';
 import { material, noiseMaterial } from './materials';
 import { terrainHeight } from '../world/math';
 import type { Landmark, Point, Year } from '../world/types';
@@ -38,7 +38,7 @@ function mats(scene:Scene){
   return m;
 }
 
-export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:CollisionWorld,year:Year=2025){
+export function renderPlayObject(scene:Scene,l:Landmark,batch:Batches,collision:Solids,year:Year=2025){
   if(!PLAY_KINDS.has(l.kind))return;
   const base=mats(scene),m=year===2005?{...base,stone:base.brick,tile:base.brick}:base,yaw=l.yaw??0,ground=terrainHeight(...l.position);
   const P=(s:number,d:number):Point=>[l.position[0]+Math.cos(yaw)*s+Math.sin(yaw)*d,l.position[1]-Math.sin(yaw)*s+Math.cos(yaw)*d];

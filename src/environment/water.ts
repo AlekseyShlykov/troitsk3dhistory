@@ -8,10 +8,10 @@ import earcut from 'earcut';
 import {seeded,terrainHeight} from '../world/math';
 import {elevation} from '../world/elevation';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
-import type {CollisionWorld} from '../player/collision';
+import type {Solids} from '../player/collision';
 import type {Batches} from './batch';
 import type {GroundStrip} from './surfaces';
-import {material as plain} from './materials';
+import {paint as plain} from './materials';
 import type {Point,WaterBody,WorldData,Year} from '../world/types';
 
 export const waterAt=(data:WorldData,year:Year)=>(data.environment?.water??[]).filter(w=>w.from<=year&&w.to>=year);
@@ -91,7 +91,7 @@ export function damDeck(w:WaterBody):GroundStrip[]{
     return {points,heights:[y,y,y,y],bounds:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))]};
   });
 }
-function renderDam(scene:Scene,w:WaterBody,batches:Batches,collision:CollisionWorld){
+function renderDam(scene:Scene,w:WaterBody,batches:Batches,collision:Solids){
   const y=sceneLevel(w.level!),width=w.width!,concrete=plain(scene,'dam-concrete','#84827a'),steel=plain(scene,'dam-rail','#5d6a6e'),foam=plain(scene,'dam-foam','#c9d5d2');
   for(const [i,{a,b,length,yaw,spill}] of damPieces(w).entries()){
     const nx=-(b[1]-a[1])/length,nz=(b[0]-a[0])/length,at=(t:number,d:number,h:number)=>new Vector3(a[0]+(b[0]-a[0])*t+nx*d,h,a[1]+(b[1]-a[1])*t+nz*d);
@@ -139,7 +139,7 @@ function renderPier(scene:Scene,w:WaterBody,batches:Batches){
   }
 }
 /** The lagged pipe hangs above the water on low frames and goes down into either bank. */
-function renderPipe(scene:Scene,w:WaterBody,batches:Batches,collision:CollisionWorld){
+function renderPipe(scene:Scene,w:WaterBody,batches:Batches,collision:Solids){
   const y=sceneLevel(w.level!),d=w.width!,steel=plain(scene,'pond-pipe','#8b8074'),frame=plain(scene,'pier-pile','#5f584e');
   for(let i=1;i<w.points.length;i++){
     const [a,b]=[w.points[i-1],w.points[i]],length=Math.hypot(b[0]-a[0],b[1]-a[1]),yaw=-Math.atan2(b[1]-a[1],b[0]-a[0]),supports=Math.max(1,Math.round(length/7));
@@ -172,7 +172,7 @@ function riverMaterial(scene:Scene){
 }
 
 /** Returns walkable tops: the weir, the piers and the footbridge. */
-export function renderWater(scene:Scene,items:WaterBody[],year:Year,batches:Batches,collision:CollisionWorld,meshes:Mesh[]):GroundStrip[]{
+export function renderWater(scene:Scene,items:WaterBody[],year:Year,batches:Batches,collision:Solids,meshes:Mesh[]):GroundStrip[]{
   const tops:GroundStrip[]=[];
   for(const w of items){
     if(w.kind==='dam'){renderDam(scene,w,batches,collision);tops.push(...damDeck(w));continue;}

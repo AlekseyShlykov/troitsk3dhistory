@@ -3,7 +3,7 @@ import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {Scene} from '@babylonjs/core/scene';
 import {seeded} from '../world/math';
-import {color,material,noiseMaterial,signMaterial} from './materials';
+import {color,material,named,noiseMaterial,signMaterial} from './materials';
 
 type Paint=CanvasRenderingContext2D;
 type Random=()=>number;
@@ -134,21 +134,14 @@ function surface(scene:Scene,id:string){
 
 /** Created lazily, so the two older eras never allocate modern mosaic maps. */
 export function bookshopMaterials(scene:Scene,shared:Record<string,StandardMaterial>,year:number){
-  const cache=new Map<string,StandardMaterial>();
   const paints:Record<string,string>={stone:'#aba090',cap:'#844e44',slat:'#613a32',steel:'#27635a',
     blue:'#284c68',paper:'#d0d4c7',shadow:'#433e3e',petal:'#eee8d8',poppy:'#b23c31',lilac:'#875484',
     darkLeaf:'#41572c',gold:'#bf954f',silver:'#b7bcbe',slate:'#52616c',dial:'#e1d7bc',
     railPaint:year===1985?'#d5d4bd':'#53796a',spray:'#bce3e4',soffit:'#684639',pool:'#3f8f93',leaf0:'#697741',greenCoping:'#4f7a4a',soil:'#4a3a2e'};
   const tint=(key:string)=>paints[key]?color(paints[key]):
     ['metal','plinth','trim','oxide'].includes(key)?shared[key].diffuseColor:undefined;
-  const get=(key:string):StandardMaterial=>{
-    if(shared[key])return shared[key];
-    const hit=cache.get(key);if(hit)return hit;
-    const mat=key==='bookSign'?signMaterial(scene,'dom-knigi','ДОМ КНИГИ','#434639','#dbd385'):
-      key==='paint'?noiseMaterial(scene,'plaza-bookshop-paint','#ffffff',1):
-      paints[key]?noiseMaterial(scene,'plaza-bookshop-'+key,paints[key],1):surface(scene,key);
-    cache.set(key,mat);
-    return mat;
-  };
+  const get=(key:string):StandardMaterial=>shared[key]??(key==='bookSign'?signMaterial(scene,'dom-knigi','ДОМ КНИГИ','#434639','#dbd385'):
+    named(scene,'plaza-bookshop-'+key,()=>key==='paint'?noiseMaterial(scene,'plaza-bookshop-paint','#ffffff',1):
+      paints[key]?noiseMaterial(scene,'plaza-bookshop-'+key,paints[key],1):surface(scene,key)));
   return {get,tint};
 }

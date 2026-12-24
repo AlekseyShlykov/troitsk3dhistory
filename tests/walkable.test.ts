@@ -27,8 +27,10 @@ describe('доступная территория',()=>{
   for(const r of data.roads)for(const p of r.points)if(!covered(p))out.push(r.id);
   expect([...new Set(out)]).toEqual([]);
  });
- it('оставляет закрытой территорию ТРИНИТИ к востоку от Октябрьского',()=>{
-  // (1200,1900) opened with the Садовая and Вишнёвая houses (2026-12-23).
-  for(const p of [[850,1400],[1000,1500],[1150,1650]] as Point[])expect(covered(p),String(p)).toBe(false);
+ it('не оставляет закрытых мест между городом и Калужским шоссе',()=>{
+  // The grounds of ТРИНИТИ and the woods around them were closed until they were built (2026-12-24).
+  const out:string[]=[];
+  for(let x=700;x<1700;x+=50)for(let z=1200;z<2300;z+=50)if(!covered([x,z]))out.push(x+','+z);
+  expect(out).toEqual([]);
  });
 });

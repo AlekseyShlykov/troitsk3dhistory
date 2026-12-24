@@ -1,6 +1,6 @@
 import { inPolygon } from '../world/math';
 import { confidenceColors } from '../world/confidence';
-import type { Building, Elevation, Point, WorldData, Year } from '../world/types';
+import type { Building, Elevation, Point, Road, WorldData, Year } from '../world/types';
 import { DEFAULT_YEAR } from '../world/types';
 import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt} from '../timeline/environment';
@@ -37,23 +37,32 @@ export class MapView {
     this.scale=full||!player?Math.min(w/(b[2]-b[0]+30),h/(b[3]-b[1]+30)):Math.min(w,h)/230;
     this.cx=full||!player?(b[0]+b[2])/2:player[0];this.cz=full||!player?(b[1]+b[3])/2:player[1];
     const at=(p:Point)=>this.project(p);
-    if(!full&&player&&w>0&&h>0){
+    const key=[w,h,ratio,this.year,this.selected,this.research].join('/');
+    if(w>0&&h>0&&(full||!player)){
+      // The whole city keeps still beneath the arrow.
+      let whole=this.whole;
+      if(!whole||whole.key!==key||whole.buildings!==buildings||whole.roads!==this.data.roads){
+        const layer=whole?.layer??document.createElement('canvas');layer.width=w;layer.height=h;
+        this.base(layer.getContext('2d')!,buildings,ratio,full,at);
+        whole=this.whole={key,layer,buildings,roads:this.data.roads};
+      }
+      ctx.drawImage(whole.layer,0,0);
+    }else if(player&&w>0&&h>0){
       // A local overscan tile moves beneath the arrow. Repaint roads, woods
       // and buildings only on crossing its margin or changing the snapshot.
-      const key=[w,h,ratio,this.year,this.selected,this.research].join('/');
       let tile=this.tile;
-      if(!tile||tile.key!==key||tile.buildings!==buildings||
+      if(!tile||tile.key!==key||tile.buildings!==buildings||tile.roads!==this.data.roads||
           Math.abs(tile.x-this.cx)*this.scale>w/2||Math.abs(tile.z-this.cz)*this.scale>h/2){
         const layer=tile?.layer??document.createElement('canvas');
         layer.width=2*w;layer.height=2*h;
         this.base(layer.getContext('2d')!,buildings,ratio,false,p=>{
           const [x,y]=at(p);return [x+w/2,y+h/2];
         });
-        tile=this.tile={key,x:this.cx,z:this.cz,layer,buildings};
+        tile=this.tile={key,x:this.cx,z:this.cz,layer,buildings,roads:this.data.roads};
       }
       const left=w/2+(this.cx-tile.x)*this.scale,top=h/2-(this.cz-tile.z)*this.scale;
       ctx.drawImage(tile.layer,Math.round(left),Math.round(top),w,h,0,0,w,h);
-    }else this.base(ctx,buildings,ratio,full,at);
+    }
     if(player) {
       const p=at(player);ctx.save();ctx.translate(...p);ctx.rotate(yaw);
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,30*ratio,-Math.PI/2-.4,-Math.PI/2+.4);ctx.closePath();ctx.fillStyle='rgba(240,204,142,.13)';ctx.fill();
@@ -73,18 +82,34 @@ export class MapView {
     ctx.strokeStyle='#b5c1b0';ctx.lineWidth=ratio;ctx.beginPath();ctx.moveTo(14*ratio,h-18*ratio);ctx.lineTo(14*ratio+pixels,h-18*ratio);ctx.stroke();
     ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(metres+' м',14*ratio,h-24*ratio);
   }
-  private tile?:{layer:HTMLCanvasElement;x:number;z:number;key:string;buildings:Building[]};
+  private tile?:{layer:HTMLCanvasElement;x:number;z:number;key:string;buildings:Building[];roads:Road[]};
+  private whole?:{layer:HTMLCanvasElement;key:string;buildings:Building[];roads:Road[]};
+  private drawn?:{year:Year;roads:Road[];list:Road[]};
+  /** Roads of the year. The list is gathered again only when the year or the map changes. */
+  private get roads(){
+    const {data:{roads},year}=this;
+    if(this.drawn?.roads!==roads||this.drawn.year!==year)this.drawn={year,roads,list:roadsAt(this.data,year)};
+    return this.drawn.list;
+  }
   private base(ctx:CanvasRenderingContext2D,buildings:Building[],ratio:number,full:boolean,at:(p:Point)=>Point){
-    ctx.fillStyle='#1c302b';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);
+    const {width,height}=ctx.canvas;
+    /** Whether an outline can touch the picture. */
+    const seen=(points:Point[],margin=4*ratio)=>{
+      let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+      for(const p of points){const [x,y]=at(p);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+      return x1>=-margin&&y1>=-margin&&x0<=width+margin&&y0<=height+margin;
+    };
+    ctx.fillStyle='#1c302b';ctx.fillRect(0,0,width,height);
     if(this.relief&&this.dem) {
       const d=this.dem,p=at([d.x0,d.z0+(d.rows-1)*d.step]);
       ctx.imageSmoothingEnabled=true;ctx.drawImage(this.relief,...p,(d.columns-1)*d.step*this.scale,(d.rows-1)*d.step*this.scale);
     }
     for(const l of landAt(this.data,this.year)) {
-      if(!['forest','wood','grass','playground'].includes(l.kind))continue;
+      if(!['forest','wood','grass','playground'].includes(l.kind)||!seen(l.points))continue;
       ctx.beginPath();for(const ring of [l.points,...(l.holes??[])]){ring.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();}ctx.fillStyle=l.kind==='playground'?'#42534a':'#2d4437';ctx.fill('evenodd');
     }
-    for(const r of roadsAt(this.data,this.year)) {
+    for(const r of this.roads) {
+      if(!seen(r.points,r.width*this.scale+4*ratio))continue;
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
       ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
     }
@@ -96,8 +121,9 @@ export class MapView {
     }
     for(const court of courtsAt(this.data,this.year)){ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText('Хоккей',c[0],c[1]);}}
     for(const s of sportsAt(this.data,this.year)){ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=s.kind==='football'?'#4e8958':'#7e9291';ctx.fill();ctx.strokeStyle='#d9dcc9';ctx.lineWidth=ratio;ctx.stroke();}
-    for(const f of fencesAt(this.data,this.year)){ctx.beginPath();f.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.strokeStyle='#a0b995';ctx.lineWidth=ratio;ctx.stroke();}
+    for(const f of fencesAt(this.data,this.year)){if(!seen(f.points))continue;ctx.beginPath();f.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.strokeStyle='#a0b995';ctx.lineWidth=ratio;ctx.stroke();}
     for(const building of buildings) {
+      if(!seen(building.footprint))continue;
       ctx.beginPath();building.footprint.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();
       ctx.fillStyle=this.selected===building.id?'#f2c475':this.research?confidenceColors[building.completed.confidence]:'#b6baab';ctx.fill();
       if(this.selected===building.id){ctx.strokeStyle='#ffdf9d';ctx.lineWidth=2;ctx.stroke();}

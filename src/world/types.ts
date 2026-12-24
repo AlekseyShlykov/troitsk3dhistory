@@ -137,7 +137,7 @@ export interface TowerDetail {
   siteWalls?:{points:Point[];height:number;thickness:number;piers?:boolean;ledge?:{side:number;height:number;depth:number}}[];
   roofRoom?:{position:Point;width:number;depth:number;height:number;yaw:number};
 }
-export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'rubber';rubberColor?:'blue'|'dark'|'red';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
+export interface PublicSpace {id:string;name:string;points:Point[];from:Year;to:Year;style:'slabs'|'worn-slabs'|'red-paving'|'grey-pavers'|'asphalt'|'sand'|'field'|'rubber';rubberColor?:'blue'|'dark'|'red';bordered?:boolean;approach?:boolean;lift:number;confidence:Confidence;evidence:string[];note:string}
 export interface ParkingArea extends PublicSpace {kerbs?:number[][];rows:{start:Point;end:Point;inset:number;count:number;parallel?:boolean}[]}
 export interface Landmark {flowers?:boolean;treeHeight?:number;id:string;kind:'circle-stair'|'terrace'|'planter'|'square-fountain'|'globe-fountain'|'mns'|'kids-slide'|'brick-fort'|'sundial'|'cascade-fountain'|'plaza-bench'|'round-bench'|'globe-lamp'|'banner'|'pond';
   /** globe-lamp: 'twin' crossbar or 'stack' staggered pair; banner: bottom edge above ground. */
@@ -162,7 +162,7 @@ export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'so
 export interface WaterBody {id:string;name:string;kind:'sheet'|'channel'|'stream'|'dam'|'pier'|'pipe';points:Point[];shore?:Point[];/** Outline that stops a walker, with the piers of that year cut out. */shores?:Record<string,Point[]>;/** L, R, E(nd), S(tart). */rails?:string;color?:string;roof?:{height:number;color:string};width?:number;level?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 /** A signal post faces the driver: `yaw` turns local +z towards the approaching traffic. */
 export interface TrafficLight {id:string;position:Point;yaw:number;arm:number;crossing:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
-export interface PowerTower {at:Point;kind:'anchor'|'suspension'|'none';pole?:Year[]}
+export interface PowerTower {at:Point;kind:'anchor'|'suspension'|'none';years:Year[];pole?:Year[]}
 export interface PowerLine {id:string;name:string;voltage:35|110;towers:PowerTower[];years:Year[];confidence:Confidence;evidence:string[];note:string}
 export interface LightRun {route:string;years:number[];style:string;sides:string;start:number;step:number;offset:number;basis:string}
 export interface Crossing {id:string;position:Point;yaw:number;length:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}

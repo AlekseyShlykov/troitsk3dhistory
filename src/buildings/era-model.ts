@@ -55,11 +55,15 @@ export function eraGeometry(b:Building,year:Year,construction=false):SiteGeometr
   const g=siteGeometry({...b,siteModel:{value:{...model,parts:base},confidence:'inferred',evidence:[]}})!;
   const datum=buildingDatum(b).base;
   const buf=(mat:string)=>{let v=g.buffers.get(mat);if(!v){v={p:[],n:[],uv:[],i:[]};g.buffers.set(mat,v);}return v;};
-  const tri=(mat:string,a:number[],b:number[],c:number[],uv:number[]=[0,0,1,0,0,1])=>{
-    const v=buf(mat),o=v.p.length/3,u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
-    let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);
-    v.p.push(...a,...b,...c);v.n.push(...n,...n,...n);v.uv.push(...uv);v.i.push(o,o+1,o+2);
+  /** Three corners, or four of a flat facet, under one direction. */
+  const face=(mat:string,a:number[],b:number[],c:number[],d:number[]|undefined,uv:number[])=>{
+    const v=buf(mat),o=v.p.length/3,ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],wx=c[0]-a[0],wy=c[1]-a[1],wz=c[2]-a[2];
+    let x=uy*wz-uz*wy,y=uz*wx-ux*wz,z=ux*wy-uy*wx;const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;
+    v.p.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);v.n.push(x,y,z,x,y,z,x,y,z);v.i.push(o,o+1,o+2);
+    if(d){v.p.push(d[0],d[1],d[2]);v.n.push(x,y,z);v.i.push(o,o+2,o+3);}
+    for(let k=0;k<uv.length;k++)v.uv.push(uv[k]);
   };
+  const tri=(mat:string,a:number[],b:number[],c:number[],uv:number[]=[0,0,1,0,0,1])=>face(mat,a,b,c,undefined,uv);
   for(const part of parts){
     if(BASE_KINDS.has(part.kind))continue;
     const pts=b.footprint,a=pts[part.edge],q=pts[(part.edge+1)%pts.length],L=Math.hypot(q[0]-a[0],q[1]-a[1]),dx=(q[0]-a[0])/L,dz=(q[1]-a[1])/L,[nx,nz]=outwardNormal(pts,part.edge);
@@ -95,7 +99,7 @@ export function eraGeometry(b:Building,year:Year,construction=false):SiteGeometr
       const n=part.segments??24,[y0,y1]=part.y,[r0,r1]=part.r,c0=at(part.s,part.d,0),ring=(r:number,y:number)=>Array.from({length:n+1},(_,k)=>{const t=k/n*Math.PI*2;return [c0[0]+Math.cos(t)*r,datum+y,c0[2]+Math.sin(t)*r];});
       const lo=ring(r0,y0),hi=ring(r1,y1),C=2*Math.PI*Math.max(r0,r1);
       for(let k=0;k<n;k++){const u0=k/n*C,u1=(k+1)/n*C;
-        tri(part.mat,lo[k],hi[k+1],lo[k+1],[u0,y0,u1,y1,u1,y0]);tri(part.mat,lo[k],hi[k],hi[k+1],[u0,y0,u0,y1,u1,y1]);}
+        face(part.mat,lo[k],hi[k],hi[k+1],lo[k+1],[u0,y0,u0,y1,u1,y1,u1,y0]);}
       if(part.cap==='flat'){const top=[c0[0],datum+y1,c0[2]];for(let k=0;k<n;k++)tri(part.mat,top,hi[k+1],hi[k]);}
       if(part.cap==='open'){const inner=ring(r1*.82,y1),pit=ring(r1*.82,y1-1.5);
         for(let k=0;k<n;k++){tri(part.mat,hi[k],inner[k+1],hi[k+1]);tri(part.mat,hi[k],inner[k],inner[k+1]);
@@ -155,33 +159,25 @@ export const thinParts=(g:Buffer)=>{
 };
 /** One mesh per surface pattern: plain paint, metal and concrete of one house differ only in
  * tint, so they share a white canvas and carry the tint in the vertices. Each separate mesh
- * costs a draw call, and those, not triangles, limit the frame rate. */
+ * costs a draw call. */
 export function eraBatches(geometry:SiteGeometry,palette:Record<string,SiteFinish>,label:string){
-  const out=new Map<string,{finish:SiteFinish;name:string;thin:boolean;g:Buffer&{c?:number[]}}>();
-  for(const [key,g] of geometry.buffers){
+  return [...geometry.buffers].map(([key,g])=>{
     const finish=palette[key] as SiteFinish|undefined;if(!finish)throw new Error(`Era palette lacks ${key} for ${label}`);
     const thin=thinParts(g),plain=['paint','metal','concrete'].includes(finish.finish)&&Object.keys(finish).every(k=>k==='finish'||k==='color');
-    if(!plain){out.set(key,{finish,name:key,thin,g});continue;}
-    const name=finish.finish+(thin?'-thin':''),group='plain '+name;
-    if(!out.has(group))out.set(group,{finish:{finish:finish.finish,color:'#ffffff'},name,thin,g:{p:[],n:[],uv:[],i:[],c:[]}});
-    const to=out.get(group)!.g,start=to.p.length/3,tint=Color3.FromHexString(finish.color);
-    // Loops, not push(...): a facade easily exceeds the argument limit.
-    for(const v of g.p)to.p.push(v);for(const v of g.n)to.n.push(v);for(const v of g.uv)to.uv.push(v);for(const v of g.i)to.i.push(start+v);
-    for(let k=0;k<g.p.length;k+=3)to.c!.push(tint.r,tint.g,tint.b,1);
-  }
-  return [...out.values()];
+    return plain?{finish:{finish:finish.finish,color:'#ffffff'} as SiteFinish,name:finish.finish+(thin?'-thin':''),thin,g,tint:Color3.FromHexString(finish.color)}:{finish,name:key,thin,g};
+  });
 }
 
-export function renderEraModel(scene:Scene,b:Building,year:Year,still:StillGeometry,construction=false){
+export function* renderEraModel(scene:Scene,b:Building,year:Year,still:StillGeometry,construction=false):Generator<void,SiteGeometry|undefined>{
   const model=eraModelOf(b),geometry=eraGeometry(b,year,construction);if(!model||!geometry)return;
-  const palette=eraPalette(model,year);
-  for(const {finish,name,g,thin} of eraBatches(geometry,palette,b.id+' '+year)){
+  yield;
+  for(const {finish,name,g,thin,tint} of eraBatches(geometry,eraPalette(model,year),b.id+' '+year)){
     // Identical finishes can share a canvas and GPU texture across the whole
     // scene. Include the complete recipe so dated signs and tints stay distinct.
     const recipe='era-finish-'+JSON.stringify(finish);
     const mat=scene.getMaterialByName(recipe) as StandardMaterial|null??finishMaterial(scene,recipe,finish);
     // Same cut-off as the other window trim: at 170 m these bars are under half a pixel wide.
-    still.add('era-'+name,mat,g,['concrete','stone','grating'].includes(finish.finish),thin?170:0);
+    still.add('era-'+name,mat,g,['concrete','stone','grating'].includes(finish.finish),thin?170:0,tint);
   }
   return geometry;
 }
