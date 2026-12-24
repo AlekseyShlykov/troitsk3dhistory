@@ -7,6 +7,9 @@ trails and objects) are separate reviewed overrides with sources
 (data/overrides/gap-forest-2026-12-22.json, evidence in
 data/processed/evidence/gap-forest-2026-12-22.json). Forest tree positions stay
 procedural; only the dated outline is data.
+
+SPECS lists the areas in the order they are applied. The second one (2026-12-24)
+is the woodland round the institutes, west of the older map, and the ski loops.
 """
 import json
 import math
@@ -18,6 +21,18 @@ from walkable_area import Grid, _loops, _simplify, _area
 LON0, LAT0 = 37.2921, 55.4686
 CELL = 2.0
 YEARS = (1985, 2005, 2025)
+SPECS = (
+    dict(name='gap-forest-2026-12-22', osm='gap-forest-2025.json', extract='mkr-v-west-2025.json', prefix='gf-', yards=True),
+    dict(name='institutes-forest-2026-12-24', osm='institutes-forest-2025.json', extract='institutes-2025.json', prefix='if-', yards=False),
+)
+
+
+def _specs(root):
+    """(settings, reviewed spec, woodland extract) of every area that has data."""
+    for s in SPECS:
+        path = root/'data/overrides'/(s['name']+'.json')
+        if path.exists():
+            yield s, json.loads(path.read_text()), json.loads((root/'data/raw/osm'/s['osm']).read_text())
 
 
 def local(p):
@@ -100,7 +115,7 @@ def forest_outlines(data, osm, spec):
             g.line(r, pad)
         return g.mask.copy()
     main = raster(outer) & ~raster(inner)
-    young = raster([spec['youngStrip']['points']]) if spec.get('youngStrip') else np.zeros_like(main)
+    strips = [(y, raster([y['points']])) for y in spec.get('youngStrips', [spec['youngStrip']] if spec.get('youngStrip') else [])]
     rows = []
     for year in YEARS:
         existing = raster([l['points'] for l in data['land'] if l['kind'] in ('wood', 'forest') and len(l['points']) >= 3
@@ -110,12 +125,12 @@ def forest_outlines(data, osm, spec):
         meta = spec['woods'][str(year)]
         if meta['present']:
             stand = main & free
-            if year in spec.get('youngStrip', {}).get('eras', []):
-                strip = stand & young
-                stand &= ~young
-                y = spec['youngStrip']
-                rows += [(year, 'young', ring, dict(confidence=y['confidence'], evidence=y['evidence'], note=y['note']), False)
-                         for ring in _trace(g, strip)]
+            for y, young in strips:
+                if year in y['eras']:
+                    strip = stand & young
+                    stand &= ~young
+                    rows += [(year, y.get('key', 'young'), ring, dict(confidence=y['confidence'], evidence=y['evidence'], note=y['note']), False)
+                             for ring in _trace(g, strip)]
             rows += [(year, 'main', ring, meta, spec.get('stand') == 'mature') for ring in _trace(g, stand)]
         taken = main if meta['present'] else np.zeros_like(main)
         for x in spec.get('extraWoods', []):
@@ -125,7 +140,7 @@ def forest_outlines(data, osm, spec):
             corridor = lines([c['points'] for c in x.get('corridors', [])], x.get('corridorHalfWidth', 20)) if x.get('corridors') else np.zeros_like(main)
             m = shape & free & ~taken & ~corridor
             taken = taken | m
-            rows += [(year, x['key'], ring, x, False) for ring in _trace(g, m)]
+            rows += [(year, x['key'], ring, x, x.get('stand') == 'mature') for ring in _trace(g, m)]
     return rows
 
 
@@ -222,10 +237,11 @@ def _date_yards(data, root, skip):
 def apply_gap_buildings(data, root):
     """Era presence of the buildings in the forest and west of Курочкина that
     have no construction date in OSM, and the old ski lodge (2005)."""
-    path = root/'data/overrides/gap-forest-2026-12-22.json'
-    if not path.exists():
-        return
-    spec = json.loads(path.read_text())
+    for _, spec, _ in _specs(root):
+        _buildings(data, spec)
+
+
+def _buildings(data, spec):
     by_id = {b['id']: b for b in data['buildings']}
     for row in spec.get('buildings', []):
         b = by_id.get(row['id'])
@@ -252,35 +268,47 @@ def apply_gap_buildings(data, root):
 
 
 def apply_gap_forest(data, root):
-    path = root/'data/overrides/gap-forest-2026-12-22.json'
-    if not path.exists():
-        return
-    spec = json.loads(path.read_text())
-    osm = json.loads((root/'data/raw/osm/gap-forest-2025.json').read_text())
+    for s, spec, osm in _specs(root):
+        _forest(data, spec, osm, s['prefix'])
+
+
+def _forest(data, spec, osm, prefix):
     counters = {}
     for year, key, ring, meta, mature in forest_outlines(data, osm, spec):
         n = counters[(year, key)] = counters.get((year, key), -1)+1
-        row = dict(id='gf-wood-%s-%d-%d' % (key, year, n), kind='wood', points=ring,
+        row = dict(id='%swood-%s-%d-%d' % (prefix, key, year, n), kind='wood', points=ring,
                    periods=[dict(year=year, confidence=meta['confidence'], evidence=meta['evidence'], note=meta['note'])])
         if mature:
             row['stand'] = 'mature'
+            if spec.get('canopy'):
+                row['canopy'] = spec['canopy']
         data['land'].append(row)
+    mixed = spec.get('mixed')
+    if mixed:
+        for row in data['land']:
+            if row['id'] in mixed['land'] or row['id'].endswith('-2005') and row['id'][:-5] in mixed['land']:
+                row.update(stand='mature', canopy=mixed['canopy'])
 
 
 def apply_gap_routes(data, root):
     """Trails, yard driveways and furniture: with the other reviewed routes,
     before the 1985 walk audit and the 2005 woodland carry-back."""
-    path = root/'data/overrides/gap-forest-2026-12-22.json'
-    if not path.exists():
-        return
-    spec = json.loads(path.read_text())
-    osm = json.loads((root/'data/raw/osm/gap-forest-2025.json').read_text())
-    data['evidence'].extend(json.loads((root/'data/processed/evidence/gap-forest-2026-12-22.json').read_text()))
-    extract = {'osm-way-%d' % e['id'] for e in json.loads((root/'data/raw/osm/mkr-v-west-2025.json').read_text())['elements']}
+    for s, spec, osm in _specs(root):
+        _routes(data, root, s, spec, osm)
+
+
+def _routes(data, root, s, spec, osm):
+    prefix = s['prefix']
+    known = {e['id'] for e in data['evidence']}
+    data['evidence'].extend(e for e in json.loads((root/'data/processed/evidence'/(s['name']+'.json')).read_text()) if e['id'] not in known)
+    extract = {'osm-way-%d' % e['id'] for e in json.loads((root/'data/raw/osm'/s['extract']).read_text())['elements']}
     trail_ids = set()
     for t in spec['trails']:
         rid = 'osm-way-%d' % t['osmId']
         trail_ids.add(rid)
+        # A clipped remnant that touches no other trail is not worth a dead end in the wood.
+        if t.get('drop'):
+            data['roads'] = [r for r in data['roads'] if r['id'] not in t['drop']]
         pieces = [r for r in data['roads'] if r['id'] == rid or r['id'].startswith(rid+'-scope-')]
         way = osm['ways'].get(str(t['osmId']))
         evidence = ['osm-versions-2025']+t['evidence']
@@ -304,9 +332,10 @@ def apply_gap_routes(data, root):
                 # Reviewed earlier: add missing eras, never drop one.
                 have = {p['year'] for p in old['periods']}
                 old['periods'] += [p for p in new_periods if p['year'] not in have]
-    _date_yards(data, root, trail_ids)
+    if s['yards']:
+        _date_yards(data, root, trail_ids)
     for t in spec.get('newTrails', []):
-        r = _route('gf-trail-'+t['key'], '', t['points'], t['eras'], t['width'], t['confidence'], t['evidence'], t['note'])
+        r = _route(prefix+'trail-'+t['key'], '', t['points'], t['eras'], t['width'], t['confidence'], t['evidence'], t['note'])
         if r:
             data['roads'].append(r)
     objects = data['environment'].setdefault('objects', [])
@@ -325,7 +354,7 @@ def apply_gap_routes(data, root):
             total += L
         for i, (_, (x, z), (nx, nz), yaw) in enumerate(along):
             for kind, side, shift in f['items']:
-                objects.append(dict(id='gf-%s-%s-%d' % (f['key'], kind, i), kind=kind,
+                objects.append(dict(id='%s%s-%s-%d' % (prefix, f['key'], kind, i), kind=kind,
                                     position=[round(x+nx*side+(math.sin(yaw)*shift), 2), round(z+nz*side+(math.cos(yaw)*shift), 2)],
                                     yaw=round(yaw+(math.pi/2 if side > 0 else -math.pi/2), 3), **{'from': f['from'], 'to': f['to']},
                                     confidence='inferred', evidence=f['evidence'], note=f['note']))
@@ -339,6 +368,6 @@ def apply_gap_routes(data, root):
         if run:
             runs.append(run)
         for run in runs:
-            objects.append(dict(id='gf-%s-%d' % (o['key'], run[0]), kind=o['kind'], position=o['position'], yaw=o.get('yaw', 0),
+            objects.append(dict(id='%s%s-%d' % (prefix, o['key'], run[0]), kind=o['kind'], position=o['position'], yaw=o.get('yaw', 0),
                                 **{'from': run[0], 'to': run[-1]}, confidence=o.get('confidence', 'inferred'),
                                 evidence=o['evidence'], note=o['note']))

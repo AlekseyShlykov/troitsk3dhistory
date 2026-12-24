@@ -24,9 +24,9 @@ describe('Лес у Октябрьского и покрытия дворов',(
   city.areas=data.meta.playableAreas;
   for(const f of fencesAt(data,y))city.colliders.push(...fenceColliders(f));
   for(const b of snapshot(data,y))city.colliders.push({id:b.id,polygon:b.footprint,bottom:-50,top:100});
-  const forest=landAt(data,y).find(l=>l.stand==='mature')!;
-  expect(inLand([120,1350],forest)).toBe(true);
-  expect(inLand([404,1423],forest)).toBe(y!==2025);
+  const old=landAt(data,y).filter(l=>l.stand==='mature'),inOld=(p:[number,number])=>old.some(l=>inLand(p,l));
+  expect(inOld([120,1350])).toBe(true);
+  expect(inOld([404,1423])).toBe(y!==2025);
   for(const k of Object.keys(config.trails)){
    const r=roads.find(r=>r.id==='osm-way-'+k)!;
    expect(isUnpaved(r),k).toBe(true);

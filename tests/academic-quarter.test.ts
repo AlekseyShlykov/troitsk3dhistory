@@ -75,9 +75,9 @@ describe('ground between the houses by era',()=>{
   expect(data.buildings.filter(b=>b.id.startsWith('quarter-garages-')).every(b=>stageAt(b,2025)==='absent')).toBe(true);
  });
  it('keeps a pond by the towers in 1985 only, in a dug hollow',()=>{
-  const pond=(y:Year)=>landmarksAt(data,y).filter(l=>l.kind==='pond');
+  const pond=(y:Year)=>landmarksAt(data,y).filter(l=>l.kind==='pond'&&l.id.startsWith('quarter-kur-'));
   expect(years.map(y=>pond(y).length)).toEqual([1,0,0]);
-  expect(data.environment!.terrainCuts!.filter(c=>c.id.startsWith('quarter-')).map(c=>[c.from,c.to])).toEqual([[1985,1985]]);
+  expect(data.environment!.terrainCuts!.filter(c=>c.id.startsWith('quarter-kur-')).map(c=>[c.from,c.to])).toEqual([[1985,1985]]);
  });
  it('gives the 2025 drives between the houses kerbs',()=>{
   for(const id of ['osm-way-49054697','osm-way-28042518','osm-way-40422159','osm-way-47651698','osm-way-47651704','osm-way-46876798','osm-way-28069232','osm-way-48491196','osm-way-27945813']){

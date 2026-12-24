@@ -12,7 +12,7 @@ import math
 from era_parts import attr, reference_building
 from facade_spec import apply_facades
 
-FOLDER = 'mkr-v-fabrika-houses-2026-12-23'
+FOLDERS = ('mkr-v-fabrika-houses-2026-12-23', 'institutes-houses-2026-12-24')
 YEARS = (1985, 2005, 2025)
 COTTAGES = {'A': (1, 4.6), 'B': (1, 4.7), 'C': (2, 6.0), 'D': (2, 7.6), 'E': (1, 2.8)}
 COTTAGE_NOTE = 'Одна из пяти типовых моделей по контуру дома на карте; материал, цвет и размеры оценочные.'
@@ -20,8 +20,9 @@ GARAGE_NOTE = 'Ряд по снимкам; число и цвет ворот о�
 
 
 def _parts(root):
-    for p in sorted((root/'data/overrides'/FOLDER).glob('*.json')):
-        yield p.stem, json.loads(p.read_text())
+    for folder in FOLDERS:
+        for p in sorted((root/'data/overrides'/folder).glob('*.json')):
+            yield p.stem, json.loads(p.read_text())
 
 
 def _refs(groups, row, part):
@@ -112,6 +113,23 @@ def _garages(part, row):
             'edges': {'0': {'doors': gates}}, 'note': (row.get('note', '')+' '+GARAGE_NOTE).strip()}
 
 
+def _records(b):
+    """Municipal records of a house. A facade read from photographs must not replace them."""
+    doors = b.get('entrances')
+    cards = doors if doors and doors['value'] and 'yandex-entrance-cards-2026' in doors['evidence'] else None
+    return {'cards': cards, **{k: b.get(k) for k in ('floors', 'completed', 'stairwells')}}
+
+
+def _restore(b, old):
+    for key in ('floors', 'completed', 'stairwells'):
+        kept, now = old[key], b.get(key)
+        if kept and kept['confidence'] == 'verified' and (not now or now['value'] == kept['value']):
+            b[key] = kept
+    if old['cards']:
+        # The doors themselves are details of the facade; the numbers and points stay on record.
+        b['entranceCards'] = old['cards']
+
+
 def apply_town_houses(data, root):
     """After the houses of the academic quarter. Returns porch aprons for quarter_site.py."""
     by = {b['id']: b for b in data['buildings']}
@@ -128,8 +146,11 @@ def apply_town_houses(data, root):
         for r in rows+spec.get('cottages', []):
             assert r['id'] not in seen, '%s is described in %s and %s' % (r['id'], seen[r['id']], part)
             seen[r['id']] = part
+        records = {r['id']: _records(by[r['id']]) for r in rows if r['id'] in by}
         aprons += apply_facades(data, rows, lambda r: refs[id(r)])
         by.update((b['id'], b) for b in data['buildings'])
+        for i, old in records.items():
+            _restore(by[i], old)
         for row in spec.get('cottages', []):
             _cottage(data, by, row, _refs(groups, row, part))
         count['houses'] += len(spec.get('houses', []))

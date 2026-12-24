@@ -16,6 +16,7 @@ export async function loadSurfaceTextures() {
   }));
 }
 
+const grains=new Map<number,HTMLCanvasElement>();
 export const color=(hex:string)=>Color3.FromHexString(hex);
 export function material(scene:Scene,name:string,hex:string) {
   const m=new StandardMaterial(name,scene);m.diffuseColor=color(hex);m.specularColor.set(.035,.035,.035);return m;
@@ -24,10 +25,18 @@ export function noiseMaterial(scene:Scene,name:string,base:string,scale:number,s
   const m=material(scene,name,'#ffffff'),texture=new DynamicTexture(name+'-grain',256,scene,true);
   const ctx=texture.getContext() as CanvasRenderingContext2D,random=seeded(seed);
   ctx.fillStyle=base;ctx.fillRect(0,0,256,256);
-  for(let i=0;i<10000;i++) {
-    ctx.fillStyle=random()>.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.08)';
-    ctx.fillRect(random()*256,random()*256,random()*3+1,random()*3+1);
+  // Ten thousand grains are painted once per seed, not once per colour.
+  let layer=grains.get(seed);
+  if(!layer){
+    layer=document.createElement('canvas');layer.width=layer.height=256;
+    const grain=layer.getContext('2d')!;
+    for(let i=0;i<10000;i++) {
+      grain.fillStyle=random()>.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.08)';
+      grain.fillRect(random()*256,random()*256,random()*3+1,random()*3+1);
+    }
+    grains.set(seed,layer);
   }
+  ctx.drawImage(layer,0,0);
   texture.wrapU=texture.wrapV=Texture.WRAP_ADDRESSMODE;
   texture.update(false);texture.uScale=texture.vScale=scale;texture.anisotropicFilteringLevel=4;
   m.diffuseTexture=texture;return m;
@@ -202,16 +211,21 @@ class PaintedTiles {
   }
 }
 // 192 x 256² and 64 x 512² pixels, at most 112 MiB of RGBA data.
+const wallTextures=new WeakMap<Scene,Map<string,DynamicTexture>>(),sharedWalls=new WeakMap<Scene,Map<string,StandardMaterial>>();
 const wallPaint=new PaintedTiles(192),facadePaint=new PaintedTiles(64);
 
 /** Original reference-informed surfaces, with metric UVs; no panorama pixels. */
 export function wallMaterial(scene:Scene,finish:string,base:string) {
   const name='wall-'+finish+'-'+base,key=name+Boolean(panelSurface);
+  let textures=wallTextures.get(scene);if(!textures)wallTextures.set(scene,textures=new Map());
+  // Houses of one colour keep their own material but look at one texture.
+  const ready=textures.get(key);
+  if(ready?.getInternalTexture()){const m=material(scene,name,'#ffffff');m.diffuseTexture=ready;return m;}
   const image=wallPaint.get(key);
   if(image){
     const m=material(scene,name,'#ffffff'),t=new DynamicTexture(name+'-grain',image,scene,true);
     t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=4;
-    t.update(false);m.diffuseTexture=t;return m;
+    t.update(false);m.diffuseTexture=t;textures.set(key,t);return m;
   }
   const m=noiseMaterial(scene,'wall-'+finish+'-'+base,base,1,66),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D,r=seeded(92);
   if(finish==='cladding'||finish==='stucco') {
@@ -254,7 +268,15 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
   }else {
     c.strokeStyle='rgba(95,100,94,.2)';c.lineWidth=1.5;c.strokeRect(0,0,256,256);
   }
-  t.update(false);wallPaint.save(key,c.canvas);return m;
+  t.update(false);wallPaint.save(key,c.canvas);textures.set(key,t);return m;
+}
+/** One material per finish for trim that nobody repaints, so that equal trim shares a batch. */
+export function sharedWall(scene:Scene,finish:string,base:string){
+  let shared=sharedWalls.get(scene);if(!shared)sharedWalls.set(scene,shared=new Map());
+  const key=finish+base,ready=shared.get(key);if(ready)return ready;
+  const m=wallMaterial(scene,finish,base);shared.set(key,m);
+  m.onDisposeObservable.addOnce(()=>{shared.delete(key);});
+  return m;
 }
 /** A four-bay, four-floor atlas with actual frames, reveals, curtains and panel joints. */
 export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,overrideColor?:string) {

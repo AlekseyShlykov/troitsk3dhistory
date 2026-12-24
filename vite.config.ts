@@ -8,7 +8,9 @@ import type { Plugin } from 'vite';
 // trigger a new optimizer generation while an existing page is still loading.
 export const optimizedDependencies = [
   '@babylonjs/core/Animations/animationGroup',
+  '@babylonjs/core/Buffers/buffer',
   '@babylonjs/core/Cameras/freeCamera',
+  '@babylonjs/core/Culling/boundingInfo',
   '@babylonjs/core/Culling/ray.core',
   '@babylonjs/core/Engines/constants',
   '@babylonjs/core/Engines/engine',
@@ -32,8 +34,10 @@ export const optimizedDependencies = [
   '@babylonjs/core/Meshes/Builders/boxBuilder',
   '@babylonjs/core/Meshes/Builders/cylinderBuilder',
   '@babylonjs/core/Meshes/Builders/linesBuilder',
+  '@babylonjs/core/Meshes/Builders/polyhedronBuilder',
   '@babylonjs/core/Meshes/Builders/sphereBuilder',
   '@babylonjs/core/Meshes/abstractMesh',
+  '@babylonjs/core/Meshes/geometry',
   '@babylonjs/core/Meshes/mesh',
   '@babylonjs/core/Meshes/mesh.vertexData',
   '@babylonjs/core/Meshes/meshBuilder',

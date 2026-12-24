@@ -1,5 +1,6 @@
 import {GroundLoader,digest} from './environment/ground-loader';
 import {LocalShadows} from './environment/local-shadows';
+import {VisibleMeshes} from './world/visible-meshes';
 import {MultiPick,CreatePickingRay} from '@babylonjs/core/Culling/ray.core';
 import {Matrix} from '@babylonjs/core/Maths/math.vector';
 import {BUILDING_MODEL_YEAR} from './buildings/presentation';
@@ -53,6 +54,7 @@ import type { Building, Elevation, Point, WorldData, Year } from './world/types'
 import { DEFAULT_YEAR } from './world/types';
 import {loadImportedPanels} from './buildings/imported-panel';
 import {loadLowPanel} from './buildings/imported-low-panel';
+import {indexCount} from './world/upload';
 import {loadVehicles} from './environment/vehicles';
 
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
@@ -98,18 +100,8 @@ async function start() {
   // Reject static batches outside the camera before Babylon checks materials,
   // LOD and transforms. The engine still tests the box of each survivor.
   // Moving objects and the independent shadow render list keep their own rules.
-  const candidates={data:[] as Scene['meshes'],length:0};
-  scene.getActiveMeshCandidates=()=>{
-    const planes=scene.frustumPlanes;
-    if(scene.skipFrustumClipping||!planes?.length)return {data:scene.meshes,length:scene.meshes.length};
-    let count=0;
-    for(const mesh of scene.meshes){
-      if(!mesh.isWorldMatrixFrozen||mesh.alwaysSelectAsActiveMesh||mesh.getBoundingInfo().boundingSphere.isInFrustum(planes))
-        candidates.data[count++]=mesh;
-    }
-    candidates.data.length=candidates.length=count;
-    return candidates;
-  };
+  const visible=new VisibleMeshes(scene);
+  scene.getActiveMeshCandidates=()=>visible.collect();
   const instrumentation=new SceneInstrumentation(scene);instrumentation.captureFrameTime=true;instrumentation.captureRenderTime=true;instrumentation.captureActiveMeshesEvaluationTime=true;
 
   scene.fogMode=Scene.FOGMODE_LINEAR;scene.fogColor=new Color3(.77,.83,.79);scene.fogStart=100;scene.fogEnd=480;
@@ -225,6 +217,8 @@ async function start() {
       transition.classList.remove('traveling');transition.setAttribute('aria-hidden','true');switching=false;previous=performance.now();
     }
   }
+  // Finished meshes live on the graphics card only: build them again when it was reset.
+  engine.onContextRestoredObservable.add(()=>{if(starting||switching||disposed)return;world.generate(year,settings);configure();});
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
     grounds.invalidate();world.useGround();applyMapEdits(data,pristine,mapEdits);editor.toggle(false);world.generate(year,settings);configure();player.teleport(player.position);toast('Правки карты применены');canvas.focus();
   },(buildingId,modelYear)=>{input.clear();input.release();modelProposals.open(buildingId,modelYear);});
@@ -359,7 +353,7 @@ async function start() {
     flying:player.flight.active,flight:{mode:player.flight.mode,blend:player.flight.blend},animation:player.animation.debug,riding:player.riding,bike:player.bikeDebug,coverage:world.coverage,elevation:absoluteHeight(...player.position),runToggled:input.runToggled,camera:{yaw:orbit.yaw,pitch:orbit.pitch,desired:orbit.desiredDistance,actual:orbit.actualDistance,obstruction:orbit.obstruction},
     radio:{on:radio.on,tracks:radio.tracks.length,current:radio.current},pointerLocked:document.pointerLockElement===canvas,
     buildingModelYear:BUILDING_MODEL_YEAR,buildingGeometryCache:world.buildingGeometry.stats(),fleet:world.fleetStats,shadows:{...localShadows.stats},collision:{...world.collision.metrics},groundTimings:world.groundTimings,trees:world.treeCounts,buildingIds:world.buildings.map(b=>b.id),buildings:world.buildings.length,buildingModels:world.importedBuildings,towerModels:world.authoredTowers,meshes:scene.meshes.length,materials:scene.materials.length,textures:scene.textures.length,
-    activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+m.getTotalIndices()/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
+    activeMeshes:scene.getActiveMeshes().length,triangles:scene.meshes.reduce((sum,m)=>sum+indexCount(m)/3*Math.max(1,(m as MeshBuilderMesh).thinInstanceCount??1),0),
     drawCalls:instrumentation.drawCallsCounter.current,fps:engine.getFps(),frames,elapsed,switches,switchMs:lastSwitch,generationMs:world.switchMs,
     character:{skeletons:scene.skeletons.length,bones:scene.skeletons.reduce((n,s)=>n+s.bones.length,0),skinnedMeshes:playerMeshes.filter(m=>m.skeleton).length},
     atmosphere:{...climate,...atmosphere.light,lamps:world.lampCount,sources:world.lightSources.length},

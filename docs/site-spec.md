@@ -45,9 +45,10 @@ Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; 
 
 - `fences`: `{"key","eras","style","height","color","points","gaps": [[segment, start, end]]}`; `style` = `picket` (metal or wooden pickets), `rail` (two horizontal tubes or planks between posts), `guard` (steel road guard beam), `boards` (solid wooden boards),
   `solid-metal` (profiled sheet), `mesh` (welded panels), `chain-link` (рабица), `concrete` (flat slabs), `po2` (concrete with a diamond relief).
+  `pillars` (a colour) sets brick or stone pillars between the panels; `smooth: true` turns `concrete` into a plain wall without panel frames.
   The build opens a gate where a walk or road of the same era crosses the line.
 - `hedges`: `{"key","eras","kind": "hedge"/"shrubs","height","width","points"}`.
-- `objects`: `{"key","kind","eras","at": [[x, z, yaw], …],"width","depth","color"}`; `kind` = `bench bin lamp exercise outdoor-gym playground play-surface play-complex play-tower play-swing play-rocker play-ring play-arch play-climber play-carousel sign-board trail-barrier forest-swing monument`.
+- `objects`: `{"key","kind","eras","at": [[x, z, yaw], …],"width","depth","height","color"}` (`width`/`height`/`color` of a `sign-board` are of its board); `kind` = `bench bin lamp exercise outdoor-gym playground play-surface play-complex play-tower play-swing play-rocker play-ring play-arch play-climber play-carousel sign-board trail-barrier forest-swing monument`.
 - `landmarks`: `planter square-fountain plaza-bench round-bench globe-lamp banner terrace`; `beds`: round raised beds `{"key","eras","radius","sides","height","at"}`.
 - `stops`: bus stops `{"key","eras","name","position","yaw","shelter": "pole metal glass","platformWidth","platformDepth","yellowBay"}`; the back of the shelter is away from the road.
 - `porchBenches`: ids of houses with a bench beside every porch.
@@ -55,11 +56,13 @@ Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; 
 
 ## Road paint and light
 
-- `markings`: `{"route": id,"eras","center": "dashed solid double none","edges": true}` for one route (a new route is `quarter-<tag>-<key>`).
+- `markings`: `{"route": id,"eras","center": "dashed solid double median none","edges": true,"lanes": 4}` for one route (a new route is `quarter-<tag>-<key>`).
 - `crossings`: `{"key","route": id,"at": [x, z],"eras"}` a zebra across that road.
 - `lights`: `{"route": id,"eras","style": "avenue road twin globe paired lantern oval reverse","sides": "left right both","start": 8,"step": 28,"offset": 1.2}`.
 
 ## Planting (`greenery`)
 
 Per era: `{"refs": […], "note": "", "groves": [[x, z, rx, rz, count, mix, height]], "rows": [[x0, z0, x1, z1, step, mix, height, jitter]], "shrubs": [[x0, z0, x1, z1, height, dense 0/1, "shrubs"/"hedge"]], "singles": [{"position": [x, z], "species": "spruce birch broadleaf", "height": 12}]}`.
-`mix`: `yard lime wood fir birch birchwood poplar orchard` (`yard` = mixed yard trees, `orchard` = fruit trees 3–5 m). Trees keep clear of walls, walks and fences by themselves. Trees grow: 4–7 m in 1985, 9–13 m in 2005 and 13–18 m in 2025 for the same yard.
+`mix`: `yard lime wood fir birch birchwood poplar orchard` (`yard` = mixed yard trees, `orchard` = fruit trees 3–5 m). A row may carry a ninth number: its own trunk spacing in metres, for dense lines such as clipped firs (4.25 m by default). Trees keep clear of walls, walks and fences by themselves. Trees grow: 4–7 m in 1985, 9–13 m in 2005 and 13–18 m in 2025 for the same yard.
+
+Forests have their own files (`gap-forest-…`, `institutes-forest-…`). There `canopy` is `{"spruce": share of spruce 0–1, "height": factor on the crown height}` for the mature stands of the file, and `mixed` gives the same canopy to older woodland rows listed by id in `mixed.land`.

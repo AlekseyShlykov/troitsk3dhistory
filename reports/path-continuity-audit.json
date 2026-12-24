@@ -2,63 +2,63 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 883,
-      "walkingRoutes": 632,
-      "walkingMetres": 63189.77,
+      "routes": 1055,
+      "walkingRoutes": 698,
+      "walkingMetres": 86763.17,
       "kinds": {
         "secondary": 31,
-        "service": 152,
+        "service": 251,
         "pedestrian": 3,
-        "tertiary": 15,
-        "footway": 428,
-        "path": 188,
+        "tertiary": 19,
+        "footway": 454,
+        "path": 213,
         "bridleway": 2,
         "residential": 39,
-        "trunk": 5,
-        "track": 11,
+        "trunk": 6,
+        "track": 26,
         "living_street": 6,
-        "unclassified": 3
+        "unclassified": 5
       }
     },
     "2005": {
-      "routes": 1252,
-      "walkingRoutes": 797,
-      "walkingMetres": 68707.8,
+      "routes": 1494,
+      "walkingRoutes": 916,
+      "walkingMetres": 91074.51,
       "kinds": {
         "secondary": 31,
-        "service": 343,
+        "service": 449,
         "pedestrian": 3,
-        "tertiary": 16,
-        "footway": 539,
-        "path": 238,
+        "tertiary": 18,
+        "footway": 627,
+        "path": 259,
         "bridleway": 2,
-        "residential": 46,
-        "trunk": 5,
-        "track": 15,
+        "residential": 58,
+        "trunk": 6,
+        "track": 25,
         "living_street": 7,
-        "unclassified": 7
+        "unclassified": 9
       }
     },
     "2025": {
-      "routes": 1560,
-      "walkingRoutes": 941,
-      "walkingMetres": 81290.55,
+      "routes": 2021,
+      "walkingRoutes": 1169,
+      "walkingMetres": 114182.38,
       "kinds": {
         "secondary": 48,
-        "service": 469,
+        "service": 669,
         "pedestrian": 6,
-        "tertiary": 22,
-        "footway": 747,
-        "cycleway": 8,
-        "path": 170,
+        "tertiary": 31,
+        "footway": 928,
+        "cycleway": 9,
+        "path": 204,
         "bridleway": 2,
-        "residential": 50,
-        "track": 14,
+        "residential": 66,
+        "track": 27,
         "secondary_link": 2,
-        "living_street": 8,
-        "unclassified": 8,
+        "living_street": 10,
+        "unclassified": 11,
         "tertiary_link": 1,
-        "trunk": 3,
+        "trunk": 5,
         "steps": 2
       }
     }
@@ -74,6 +74,12 @@
     "district22-institute",
     "district22-institute-cross",
     "historic-sirenevy-north",
+    "if-trail-field-cross",
+    "if-trail-field-edge",
+    "if-trail-field-edge-north",
+    "if-trail-north-ride-link",
+    "if-trail-west-ride",
+    "if-trail-west-ride-gate",
     "kg1-g3-walk",
     "kg1-loop",
     "kg9-east-gate-walk",
@@ -165,7 +171,12 @@
     "osm-way-145210734",
     "osm-way-1456485533",
     "osm-way-147579581",
+    "osm-way-147579594",
+    "osm-way-147579594-scope-2",
+    "osm-way-147579601",
+    "osm-way-147614223",
     "osm-way-147614224",
+    "osm-way-147614225",
     "osm-way-153016726",
     "osm-way-170565939",
     "osm-way-240866529",
@@ -224,8 +235,10 @@
     "osm-way-525195671",
     "osm-way-553210730",
     "osm-way-553210764",
+    "osm-way-553210852",
     "osm-way-553210862",
     "osm-way-553210863",
+    "osm-way-553210875",
     "osm-way-606386444",
     "osm-way-611458866",
     "osm-way-689863437",
@@ -243,6 +256,8 @@
     "osm-way-790906693",
     "osm-way-790906694",
     "osm-way-791047569",
+    "osm-way-85608716",
+    "osm-way-85608716-scope-1",
     "osm-way-90924484",
     "osm-way-946477326",
     "osm-way-968854945",
@@ -250,7 +265,6 @@
     "osm-way-968854949",
     "osm-way-96992615",
     "osm-way-96992619",
-    "osm-way-96992619-scope-1",
     "osm-way-96992620",
     "osm-way-96992664",
     "osm-way-97003370",
@@ -312,6 +326,28 @@
     "quarter-factory-weir-crest",
     "quarter-factory-weir-n",
     "quarter-factory-zar-n-85",
+    "quarter-fian-boiler-door",
+    "quarter-fian-boiler-walk",
+    "quarter-fian-boiler-walk-b",
+    "quarter-fian-canteen-walk",
+    "quarter-fian-court-walk",
+    "quarter-fian-field-road",
+    "quarter-fian-gate-n-lane",
+    "quarter-fian-gate-n-walk",
+    "quarter-fian-gully-track",
+    "quarter-fian-krf-walk",
+    "quarter-fian-main-walk",
+    "quarter-fian-p1",
+    "quarter-fian-p10",
+    "quarter-fian-p2",
+    "quarter-fian-p3",
+    "quarter-fian-p4",
+    "quarter-fian-p5",
+    "quarter-fian-p6",
+    "quarter-fian-p7",
+    "quarter-fian-p9",
+    "quarter-fian-west-walk",
+    "quarter-fian-wicket-s-85",
     "quarter-highway-forest-link-old",
     "quarter-highway-link-forest-e-1985",
     "quarter-highway-link-forest-w-1985",
@@ -321,6 +357,24 @@
     "quarter-highway-stop-path-izm",
     "quarter-highway-stop-path-les",
     "quarter-highway-town-path-85",
+    "quarter-iyai-cut-85",
+    "quarter-iyai-fore-door",
+    "quarter-iyai-huts-85",
+    "quarter-iyai-old-path-85",
+    "quarter-iyai-s-613",
+    "quarter-iyai-sgate-85w",
+    "quarter-kaluga-farm-field-track",
+    "quarter-kaluga-farm-yard-road",
+    "quarter-kaluga-isan-bed-way",
+    "quarter-kaluga-isan-court-way",
+    "quarter-kaluga-isan-front-walk-85",
+    "quarter-kaluga-isan-hall-way",
+    "quarter-kaluga-isan-mid",
+    "quarter-kaluga-isan-path-85",
+    "quarter-kaluga-isan-to-hall",
+    "quarter-kaluga-shoulder-l-85",
+    "quarter-kaluga-shoulder-r-85",
+    "quarter-kaluga-track-north",
     "quarter-kur-pond-east",
     "quarter-let-bridge-1985",
     "quarter-nagornaya-bank-path",
@@ -332,6 +386,13 @@
     "quarter-nagornaya-slope-path",
     "quarter-nagornaya-stage-east",
     "quarter-nagornaya-stage-walk",
+    "quarter-nauchnye-d2-walk-85",
+    "quarter-nauchnye-d6-walk",
+    "quarter-nauchnye-dal-e-85",
+    "quarter-nauchnye-field-85",
+    "quarter-nauchnye-fiz-s-85",
+    "quarter-nauchnye-x-trail-85",
+    "quarter-nauchnye-y-trail-85",
     "quarter-north-house-85-1",
     "quarter-north-house-85-2",
     "quarter-north-house-85-3",
@@ -431,6 +492,11 @@
     "quarter-shops-gsk-lane",
     "quarter-shops-kids-south",
     "quarter-shops-kids-west",
+    "quarter-solnechny-fiz-85-n",
+    "quarter-solnechny-fiz-85-s",
+    "quarter-solnechny-glade-85",
+    "quarter-solnechny-loop-85",
+    "quarter-solnechny-trail-85",
     "quarter-square-field-track",
     "quarter-square-field-west",
     "quarter-towers-west-16-1985",
@@ -462,6 +528,25 @@
     "st-sportivnaya-path-3"
   ],
   "withheld1985": [
+    {
+      "id": "osm-way-170565944",
+      "kind": "footway",
+      "metres": 381.808,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0213,
+          "within3m": 0.0532,
+          "within6m": 0.0957
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
     {
       "id": "osm-way-694519275",
       "kind": "footway",
@@ -655,7 +740,7 @@
     {
       "id": "osm-way-40422160",
       "kind": "footway",
-      "metres": 309.565,
+      "metres": 380.964,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
@@ -1409,6 +1494,44 @@
           "within1m": 0.1613,
           "within3m": 0.4194,
           "within6m": 0.4839
+        }
+      }
+    },
+    {
+      "id": "osm-way-553210766",
+      "kind": "path",
+      "metres": 682.713,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0088,
+          "within3m": 0.0206,
+          "within6m": 0.0382
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-854669670",
+      "kind": "path",
+      "metres": 442.777,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0046,
+          "within3m": 0.0093,
+          "within6m": 0.0139
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
         }
       }
     },
@@ -2175,14 +2298,14 @@
     {
       "id": "quarter-square-bus-walk",
       "kind": "footway",
-      "metres": 158.155,
+      "metres": 155.405,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0128,
-          "within3m": 0.0385,
-          "within6m": 0.0513
+          "within1m": 0.0,
+          "within3m": 0.026,
+          "within6m": 0.039
         },
         "2025": {
           "within1m": 0.0,
@@ -2498,12 +2621,12 @@
     {
       "id": "quarter-highway-shoulder-l-05",
       "kind": "path",
-      "metres": 2149.408,
+      "metres": 2147.959,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0075,
+          "within1m": 0.0066,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -2517,19 +2640,19 @@
     {
       "id": "quarter-highway-shoulder-r-05",
       "kind": "path",
-      "metres": 2149.128,
+      "metres": 2147.679,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0057,
+          "within1m": 0.0048,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
           "within1m": 0.001,
           "within3m": 0.0029,
-          "within6m": 0.3627
+          "within6m": 0.363
         }
       }
     },
@@ -5897,6 +6020,1659 @@
       }
     },
     {
+      "id": "quarter-fian-acc-loop-late",
+      "kind": "path",
+      "metres": 114.114,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-canteen-w05",
+      "kind": "path",
+      "metres": 48.457,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-station-in",
+      "kind": "footway",
+      "metres": 5.099,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-kot-path",
+      "kind": "path",
+      "metres": 33.101,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-main-walk-05",
+      "kind": "footway",
+      "metres": 623.467,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9578,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-west-walk-05",
+      "kind": "path",
+      "metres": 106.877,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.4808,
+          "within3m": 0.75,
+          "within6m": 0.9423
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-gate-n-front",
+      "kind": "footway",
+      "metres": 34.918,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0556,
+          "within3m": 0.1111,
+          "within6m": 0.1667
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-wicket-s",
+      "kind": "footway",
+      "metres": 17.157,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.25,
+          "within3m": 0.625,
+          "within6m": 0.875
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p1-late",
+      "kind": "path",
+      "metres": 400.421,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.9949,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p3-05",
+      "kind": "path",
+      "metres": 252.111,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.008,
+          "within3m": 0.056,
+          "within6m": 0.104
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-field-road-05",
+      "kind": "path",
+      "metres": 936.945,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0022,
+          "within3m": 0.0065,
+          "within6m": 0.0215
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-field-hole",
+      "kind": "track",
+      "metres": 427.419,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0047,
+          "within3m": 0.0142,
+          "within6m": 0.0283
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-diag",
+      "kind": "path",
+      "metres": 102.856,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-old-path-05",
+      "kind": "path",
+      "metres": 745.732,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9672,
+          "within3m": 0.9863,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0055,
+          "within3m": 0.0164,
+          "within6m": 0.0355
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-west-walk",
+      "kind": "footway",
+      "metres": 54.537,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-mid-walk",
+      "kind": "footway",
+      "metres": 283.672,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-ring-walk",
+      "kind": "footway",
+      "metres": 31.158,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-w-624",
+      "kind": "footway",
+      "metres": 108.965,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-w-625",
+      "kind": "footway",
+      "metres": 98.73,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-w-lab",
+      "kind": "footway",
+      "metres": 24.356,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-gate-walk",
+      "kind": "footway",
+      "metres": 16.463,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.1111,
+          "within6m": 0.5556
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-gate-wicket",
+      "kind": "footway",
+      "metres": 49.481,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.2917
+        },
+        "2025": {
+          "within1m": 0.0833,
+          "within3m": 0.3333,
+          "within6m": 0.5417
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-gate-inner",
+      "kind": "footway",
+      "metres": 52.812,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0385,
+          "within3m": 0.1538,
+          "within6m": 0.2308
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-shoulder-l-05",
+      "kind": "path",
+      "metres": 1151.77,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.6362,
+          "within3m": 0.6933,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0019,
+          "within3m": 0.0057,
+          "within6m": 0.2514
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-shoulder-r-05",
+      "kind": "path",
+      "metres": 1151.396,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9847,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0019,
+          "within3m": 0.0076,
+          "within6m": 0.0363
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-phys-walk-05",
+      "kind": "footway",
+      "metres": 277.926,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.031,
+          "within3m": 0.0775,
+          "within6m": 0.1318
+        },
+        "2025": {
+          "within1m": 0.9922,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-isan-front-walk",
+      "kind": "footway",
+      "metres": 48.679,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1304,
+          "within3m": 0.8696,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-0",
+      "kind": "footway",
+      "metres": 8.932,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-2",
+      "kind": "footway",
+      "metres": 12.698,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-3",
+      "kind": "footway",
+      "metres": 10.271,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-4",
+      "kind": "footway",
+      "metres": 10.325,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-5",
+      "kind": "footway",
+      "metres": 12.399,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-6",
+      "kind": "footway",
+      "metres": 13.125,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-8",
+      "kind": "footway",
+      "metres": 10.818,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-9",
+      "kind": "footway",
+      "metres": 11.185,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-11",
+      "kind": "footway",
+      "metres": 15.381,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-14",
+      "kind": "footway",
+      "metres": 17.775,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-17",
+      "kind": "footway",
+      "metres": 9.413,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-18",
+      "kind": "footway",
+      "metres": 11.819,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.8333,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-20",
+      "kind": "footway",
+      "metres": 62.428,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0938,
+          "within3m": 0.1875,
+          "within6m": 0.25
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-21",
+      "kind": "footway",
+      "metres": 9.054,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-22",
+      "kind": "footway",
+      "metres": 7.575,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-25",
+      "kind": "footway",
+      "metres": 9.18,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-26",
+      "kind": "footway",
+      "metres": 14.959,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-31",
+      "kind": "footway",
+      "metres": 8.037,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-32",
+      "kind": "footway",
+      "metres": 10.619,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-33",
+      "kind": "footway",
+      "metres": 9.74,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-34",
+      "kind": "footway",
+      "metres": 11.579,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-35",
+      "kind": "footway",
+      "metres": 20.285,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-36",
+      "kind": "footway",
+      "metres": 11.275,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-38",
+      "kind": "footway",
+      "metres": 11.457,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-39",
+      "kind": "footway",
+      "metres": 13.023,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-40",
+      "kind": "footway",
+      "metres": 14.308,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-41",
+      "kind": "footway",
+      "metres": 13.708,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-42",
+      "kind": "footway",
+      "metres": 15.955,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-46",
+      "kind": "footway",
+      "metres": 10.631,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-47",
+      "kind": "footway",
+      "metres": 11.413,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-48",
+      "kind": "footway",
+      "metres": 13.631,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-49",
+      "kind": "footway",
+      "metres": 12.476,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-50",
+      "kind": "footway",
+      "metres": 13.429,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-51",
+      "kind": "footway",
+      "metres": 13.947,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-52",
+      "kind": "footway",
+      "metres": 17.395,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-53",
+      "kind": "footway",
+      "metres": 13.027,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-54",
+      "kind": "footway",
+      "metres": 11.21,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-55",
+      "kind": "footway",
+      "metres": 16.186,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-56",
+      "kind": "footway",
+      "metres": 18.858,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-57",
+      "kind": "footway",
+      "metres": 15.254,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-58",
+      "kind": "footway",
+      "metres": 17.603,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-66",
+      "kind": "footway",
+      "metres": 10.709,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-71",
+      "kind": "footway",
+      "metres": 15.751,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-72",
+      "kind": "footway",
+      "metres": 12.608,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-74",
+      "kind": "footway",
+      "metres": 15.969,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-76",
+      "kind": "footway",
+      "metres": 12.343,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-77",
+      "kind": "footway",
+      "metres": 15.688,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-78",
+      "kind": "footway",
+      "metres": 12.931,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-82",
+      "kind": "footway",
+      "metres": 14.095,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-86",
+      "kind": "footway",
+      "metres": 17.396,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-87",
+      "kind": "footway",
+      "metres": 15.877,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-89",
+      "kind": "footway",
+      "metres": 15.719,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-94",
+      "kind": "footway",
+      "metres": 13.268,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-95",
+      "kind": "footway",
+      "metres": 8.826,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-99",
+      "kind": "footway",
+      "metres": 12.165,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-100",
+      "kind": "footway",
+      "metres": 14.234,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-island-path",
+      "kind": "path",
+      "metres": 59.268,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.069,
+          "within3m": 0.2414,
+          "within6m": 0.4138
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-y-trail-05",
+      "kind": "track",
+      "metres": 117.844,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0175,
+          "within3m": 0.0526,
+          "within6m": 0.5088
+        },
+        "2025": {
+          "within1m": 0.0175,
+          "within3m": 0.0526,
+          "within6m": 0.1053
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-d2-walk",
+      "kind": "footway",
+      "metres": 25.013,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-solnechny-edge-05",
+      "kind": "track",
+      "metres": 105.006,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.04,
+          "within3m": 0.1,
+          "within6m": 0.16
+        }
+      }
+    },
+    {
       "id": "review21-trail-rink",
       "kind": "path",
       "metres": 59.756,
@@ -6745,6 +8521,25 @@
           "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-170565944",
+      "kind": "footway",
+      "metres": 381.808,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0213,
+          "within3m": 0.0532,
+          "within6m": 0.0957
         },
         "2025": {
           "within1m": 1.0,
@@ -7782,7 +9577,7 @@
     {
       "id": "osm-way-119365186",
       "kind": "footway",
-      "metres": 190.411,
+      "metres": 939.642,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -8998,7 +10793,7 @@
     {
       "id": "osm-way-82108891",
       "kind": "track",
-      "metres": 89.072,
+      "metres": 400.907,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -11582,7 +13377,7 @@
     {
       "id": "osm-way-40422160",
       "kind": "footway",
-      "metres": 309.565,
+      "metres": 380.964,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
@@ -12760,26 +14555,7 @@
     {
       "id": "osm-way-96992619",
       "kind": "track",
-      "metres": 565.582,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-96992619-scope-1",
-      "kind": "track",
-      "metres": 646.835,
+      "metres": 2090.387,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -12817,7 +14593,7 @@
     {
       "id": "osm-way-96992664",
       "kind": "track",
-      "metres": 929.363,
+      "metres": 1230.341,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -12855,7 +14631,7 @@
     {
       "id": "osm-way-147614224",
       "kind": "track",
-      "metres": 76.462,
+      "metres": 1860.12,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -13442,6 +15218,367 @@
       }
     },
     {
+      "id": "osm-way-49055864",
+      "kind": "footway",
+      "metres": 867.801,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-49055868",
+      "kind": "footway",
+      "metres": 732.957,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 0.8457,
+          "within3m": 0.8485,
+          "within6m": 0.8512
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-49055869",
+      "kind": "footway",
+      "metres": 534.564,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-49055870",
+      "kind": "footway",
+      "metres": 698.568,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-85608716",
+      "kind": "path",
+      "metres": 622.232,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-85608716-scope-1",
+      "kind": "path",
+      "metres": 1025.827,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-121549088",
+      "kind": "footway",
+      "metres": 72.122,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-147579594",
+      "kind": "track",
+      "metres": 948.934,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-147579594-scope-2",
+      "kind": "track",
+      "metres": 20.11,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-147579601",
+      "kind": "track",
+      "metres": 2966.358,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-147614223",
+      "kind": "track",
+      "metres": 92.167,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-147614225",
+      "kind": "track",
+      "metres": 73.402,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-454280143",
+      "kind": "footway",
+      "metres": 324.34,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-514871969",
+      "kind": "footway",
+      "metres": 1.989,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-553210766",
+      "kind": "path",
+      "metres": 682.713,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0088,
+          "within3m": 0.0206,
+          "within6m": 0.0382
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-553210852",
+      "kind": "track",
+      "metres": 67.174,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-553210875",
+      "kind": "path",
+      "metres": 162.249,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-854669670",
+      "kind": "path",
+      "metres": 442.777,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0046,
+          "within3m": 0.0093,
+          "within6m": 0.0139
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "osm-way-1023933110",
+      "kind": "path",
+      "metres": 259.135,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
       "id": "gf-trail-field-track-centre",
       "kind": "path",
       "metres": 214.996,
@@ -13461,9 +15598,9 @@
       }
     },
     {
-      "id": "osm-way-49055864",
+      "id": "if-trail-west-ride",
       "kind": "path",
-      "metres": 867.801,
+      "metres": 1127.722,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -13480,28 +15617,9 @@
       }
     },
     {
-      "id": "osm-way-49055868",
+      "id": "if-trail-west-ride-gate",
       "kind": "path",
-      "metres": 732.957,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 0.8457,
-          "within3m": 0.8485,
-          "within6m": 0.8512
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-49055869",
-      "kind": "path",
-      "metres": 534.564,
+      "metres": 53.944,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -13511,92 +15629,16 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
+          "within1m": 0.037,
+          "within3m": 0.0741,
+          "within6m": 0.1111
         }
       }
     },
     {
-      "id": "osm-way-49055870",
+      "id": "if-trail-north-ride-link",
       "kind": "path",
-      "metres": 698.568,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-121549088",
-      "kind": "path",
-      "metres": 72.122,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-454280143",
-      "kind": "path",
-      "metres": 324.34,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-514871969",
-      "kind": "path",
-      "metres": 1.989,
-      "present1985": true,
-      "reason1985": "present",
-      "coverage": {
-        "1985": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        },
-        "2025": {
-          "within1m": 1.0,
-          "within3m": 1.0,
-          "within6m": 1.0
-        }
-      }
-    },
-    {
-      "id": "osm-way-1023933110",
-      "kind": "path",
-      "metres": 259.135,
+      "metres": 57.554,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -15401,14 +17443,14 @@
     {
       "id": "quarter-square-bus-walk",
       "kind": "footway",
-      "metres": 158.155,
+      "metres": 155.405,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0128,
-          "within3m": 0.0385,
-          "within6m": 0.0513
+          "within1m": 0.0,
+          "within3m": 0.026,
+          "within6m": 0.039
         },
         "2025": {
           "within1m": 0.0,
@@ -16560,12 +18602,12 @@
     {
       "id": "quarter-highway-shoulder-l-05",
       "kind": "path",
-      "metres": 2149.408,
+      "metres": 2147.959,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0075,
+          "within1m": 0.0066,
           "within3m": 1.0,
           "within6m": 1.0
         },
@@ -16579,19 +18621,19 @@
     {
       "id": "quarter-highway-shoulder-r-05",
       "kind": "path",
-      "metres": 2149.128,
+      "metres": 2147.679,
       "present1985": false,
       "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
       "coverage": {
         "1985": {
-          "within1m": 0.0057,
+          "within1m": 0.0048,
           "within3m": 1.0,
           "within6m": 1.0
         },
         "2025": {
           "within1m": 0.001,
           "within3m": 0.0029,
-          "within6m": 0.3627
+          "within6m": 0.363
         }
       }
     },
@@ -20696,6 +22738,2001 @@
           "within1m": 1.0,
           "within3m": 1.0,
           "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-acc-loop-late",
+      "kind": "path",
+      "metres": 114.114,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-canteen-w05",
+      "kind": "path",
+      "metres": 48.457,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-canteen-walk",
+      "kind": "footway",
+      "metres": 23.308,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-krf-walk",
+      "kind": "footway",
+      "metres": 12.981,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-station-in",
+      "kind": "footway",
+      "metres": 5.099,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-kot-path",
+      "kind": "path",
+      "metres": 33.101,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-main-walk-05",
+      "kind": "footway",
+      "metres": 623.467,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9578,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-west-walk-05",
+      "kind": "path",
+      "metres": 106.877,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.4808,
+          "within3m": 0.75,
+          "within6m": 0.9423
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-gate-n-walk",
+      "kind": "footway",
+      "metres": 31.874,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.9412,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-gate-n-front",
+      "kind": "footway",
+      "metres": 34.918,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0556,
+          "within3m": 0.1111,
+          "within6m": 0.1667
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-wicket-s",
+      "kind": "footway",
+      "metres": 17.157,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.25,
+          "within3m": 0.625,
+          "within6m": 0.875
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p1-late",
+      "kind": "path",
+      "metres": 400.421,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.9949,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p2",
+      "kind": "path",
+      "metres": 188.982,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p3-05",
+      "kind": "path",
+      "metres": 252.111,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.008,
+          "within3m": 0.056,
+          "within6m": 0.104
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p5",
+      "kind": "path",
+      "metres": 243.72,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0085,
+          "within3m": 0.0169,
+          "within6m": 0.0254
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p10",
+      "kind": "path",
+      "metres": 115.85,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p6",
+      "kind": "path",
+      "metres": 69.451,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-p4",
+      "kind": "path",
+      "metres": 76.938,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0263,
+          "within3m": 0.0789,
+          "within6m": 0.1579
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-court-walk",
+      "kind": "path",
+      "metres": 36.005,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0588,
+          "within6m": 0.1176
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-field-road-05",
+      "kind": "path",
+      "metres": 936.945,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0022,
+          "within3m": 0.0065,
+          "within6m": 0.0215
+        }
+      }
+    },
+    {
+      "id": "quarter-fian-field-hole",
+      "kind": "track",
+      "metres": 427.419,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0047,
+          "within3m": 0.0142,
+          "within6m": 0.0283
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-diag",
+      "kind": "path",
+      "metres": 102.856,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-old-path-05",
+      "kind": "path",
+      "metres": 745.732,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9672,
+          "within3m": 0.9863,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0055,
+          "within3m": 0.0164,
+          "within6m": 0.0355
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-west-walk",
+      "kind": "footway",
+      "metres": 54.537,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-mid-walk",
+      "kind": "footway",
+      "metres": 283.672,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-ring-walk",
+      "kind": "footway",
+      "metres": 31.158,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-w-624",
+      "kind": "footway",
+      "metres": 108.965,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-w-625",
+      "kind": "footway",
+      "metres": 98.73,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-w-lab",
+      "kind": "footway",
+      "metres": 24.356,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-fore-door",
+      "kind": "footway",
+      "metres": 13.496,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-s-613",
+      "kind": "path",
+      "metres": 117.952,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-gate-walk",
+      "kind": "footway",
+      "metres": 16.463,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.1111,
+          "within6m": 0.5556
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-gate-wicket",
+      "kind": "footway",
+      "metres": 49.481,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.2917
+        },
+        "2025": {
+          "within1m": 0.0833,
+          "within3m": 0.3333,
+          "within6m": 0.5417
+        }
+      }
+    },
+    {
+      "id": "quarter-iyai-gate-inner",
+      "kind": "footway",
+      "metres": 52.812,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0385,
+          "within3m": 0.1538,
+          "within6m": 0.2308
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-shoulder-l-05",
+      "kind": "path",
+      "metres": 1151.77,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.6362,
+          "within3m": 0.6933,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0019,
+          "within3m": 0.0057,
+          "within6m": 0.2514
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-shoulder-r-05",
+      "kind": "path",
+      "metres": 1151.396,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.9847,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0019,
+          "within3m": 0.0076,
+          "within6m": 0.0363
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-farm-yard-road",
+      "kind": "track",
+      "metres": 77.036,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-farm-field-track",
+      "kind": "track",
+      "metres": 60.494,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-phys-walk-05",
+      "kind": "footway",
+      "metres": 277.926,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.031,
+          "within3m": 0.0775,
+          "within6m": 0.1318
+        },
+        "2025": {
+          "within1m": 0.9922,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-isan-mid",
+      "kind": "footway",
+      "metres": 87.238,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-isan-hall-way",
+      "kind": "footway",
+      "metres": 45.096,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-isan-to-hall",
+      "kind": "footway",
+      "metres": 37.327,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-isan-front-walk",
+      "kind": "footway",
+      "metres": 48.679,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.1304,
+          "within3m": 0.8696,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-isan-court-way",
+      "kind": "path",
+      "metres": 17.316,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-0",
+      "kind": "footway",
+      "metres": 8.932,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-2",
+      "kind": "footway",
+      "metres": 12.698,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-3",
+      "kind": "footway",
+      "metres": 10.271,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-4",
+      "kind": "footway",
+      "metres": 10.325,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-5",
+      "kind": "footway",
+      "metres": 12.399,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-6",
+      "kind": "footway",
+      "metres": 13.125,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-8",
+      "kind": "footway",
+      "metres": 10.818,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-9",
+      "kind": "footway",
+      "metres": 11.185,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-11",
+      "kind": "footway",
+      "metres": 15.381,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-14",
+      "kind": "footway",
+      "metres": 17.775,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-17",
+      "kind": "footway",
+      "metres": 9.413,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-18",
+      "kind": "footway",
+      "metres": 11.819,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.8333,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-20",
+      "kind": "footway",
+      "metres": 62.428,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.0938,
+          "within3m": 0.1875,
+          "within6m": 0.25
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-21",
+      "kind": "footway",
+      "metres": 9.054,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-22",
+      "kind": "footway",
+      "metres": 7.575,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-25",
+      "kind": "footway",
+      "metres": 9.18,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-26",
+      "kind": "footway",
+      "metres": 14.959,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-31",
+      "kind": "footway",
+      "metres": 8.037,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-32",
+      "kind": "footway",
+      "metres": 10.619,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-33",
+      "kind": "footway",
+      "metres": 9.74,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-34",
+      "kind": "footway",
+      "metres": 11.579,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-35",
+      "kind": "footway",
+      "metres": 20.285,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-36",
+      "kind": "footway",
+      "metres": 11.275,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-38",
+      "kind": "footway",
+      "metres": 11.457,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-39",
+      "kind": "footway",
+      "metres": 13.023,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-40",
+      "kind": "footway",
+      "metres": 14.308,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-41",
+      "kind": "footway",
+      "metres": 13.708,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-42",
+      "kind": "footway",
+      "metres": 15.955,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-46",
+      "kind": "footway",
+      "metres": 10.631,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-47",
+      "kind": "footway",
+      "metres": 11.413,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-48",
+      "kind": "footway",
+      "metres": 13.631,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-49",
+      "kind": "footway",
+      "metres": 12.476,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-50",
+      "kind": "footway",
+      "metres": 13.429,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-51",
+      "kind": "footway",
+      "metres": 13.947,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-52",
+      "kind": "footway",
+      "metres": 17.395,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-53",
+      "kind": "footway",
+      "metres": 13.027,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-54",
+      "kind": "footway",
+      "metres": 11.21,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-55",
+      "kind": "footway",
+      "metres": 16.186,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-56",
+      "kind": "footway",
+      "metres": 18.858,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-57",
+      "kind": "footway",
+      "metres": 15.254,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-58",
+      "kind": "footway",
+      "metres": 17.603,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-66",
+      "kind": "footway",
+      "metres": 10.709,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-71",
+      "kind": "footway",
+      "metres": 15.751,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-72",
+      "kind": "footway",
+      "metres": 12.608,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-74",
+      "kind": "footway",
+      "metres": 15.969,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-76",
+      "kind": "footway",
+      "metres": 12.343,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-77",
+      "kind": "footway",
+      "metres": 15.688,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-78",
+      "kind": "footway",
+      "metres": 12.931,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-82",
+      "kind": "footway",
+      "metres": 14.095,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-86",
+      "kind": "footway",
+      "metres": 17.396,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-87",
+      "kind": "footway",
+      "metres": 15.877,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-89",
+      "kind": "footway",
+      "metres": 15.719,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-94",
+      "kind": "footway",
+      "metres": 13.268,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-95",
+      "kind": "footway",
+      "metres": 8.826,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-99",
+      "kind": "footway",
+      "metres": 12.165,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-kaluga-drive-100",
+      "kind": "footway",
+      "metres": 14.234,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-island-path",
+      "kind": "path",
+      "metres": 59.268,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.069,
+          "within3m": 0.2414,
+          "within6m": 0.4138
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-y-trail-05",
+      "kind": "track",
+      "metres": 117.844,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0175,
+          "within3m": 0.0526,
+          "within6m": 0.5088
+        },
+        "2025": {
+          "within1m": 0.0175,
+          "within3m": 0.0526,
+          "within6m": 0.1053
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-d6-walk",
+      "kind": "footway",
+      "metres": 11.543,
+      "present1985": true,
+      "reason1985": "present",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-nauchnye-d2-walk",
+      "kind": "footway",
+      "metres": 25.013,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        },
+        "2025": {
+          "within1m": 1.0,
+          "within3m": 1.0,
+          "within6m": 1.0
+        }
+      }
+    },
+    {
+      "id": "quarter-solnechny-edge-05",
+      "kind": "track",
+      "metres": 105.006,
+      "present1985": false,
+      "reason1985": "separate historic corridor / physical conflict; see era_1985_paths.csv",
+      "coverage": {
+        "1985": {
+          "within1m": 0.0,
+          "within3m": 0.0,
+          "within6m": 0.0
+        },
+        "2025": {
+          "within1m": 0.04,
+          "within3m": 0.1,
+          "within6m": 0.16
         }
       }
     },

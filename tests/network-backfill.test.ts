@@ -9,7 +9,7 @@ const area=(p:[number,number][])=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.
 describe('owner-stated network and woodland backfill (2026-12-08)',()=>{
  it('carries most of the 2025 path network to 1985 but not routes of later districts',()=>{
   const y85=roadsAt(data,1985),y25=roadsAt(data,2025);
-  expect(y85.length/y25.length).toBeGreaterThan(.55);
+  expect(y85.length/y25.length).toBeGreaterThan(.5); // was .55: Солнечный and ФИАН added many streets and drives that are only contemporary (2026-12-24)
   expect(y85.filter(r=>r.periods?.find(p=>p.year===1985)?.evidence.includes('owner-1985-paths-2026')).length).toBeGreaterThan(200);
   expect(y85.some(r=>r.kind==='cycleway')).toBe(false);
  });

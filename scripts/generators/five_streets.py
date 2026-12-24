@@ -14,7 +14,8 @@ import math
 from chronology import stage_at
 
 YEARS = (1985, 2005, 2025)
-LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22', 'academic-2026-12-23', 'mkr-v-fabrika-2026-12-23')
+LAYERS = ('streets-2026-12-19', 'kurochkina-2026-12-22', 'academic-2026-12-23', 'mkr-v-fabrika-2026-12-23',
+          'institutes-2026-12-24')
 FACADE = {'brick': 'brick', 'panel': 'panel', 'render': 'paint', 'paint': 'paint', 'siding': 'paint', 'stucco': 'paint'}
 
 
@@ -391,10 +392,13 @@ def street_zones(root, year):
     zones = []
     for spec in _specs(root):
         g = (spec.get('greenery') or {}).get(str(year)) or {}
-        refs = g.get('refs') or spec.get('greeneryRefs', {}).get(str(year))
-        if not refs or not any(g.get(k) for k in ('groves', 'rows', 'shrubs', 'singles')):
+        if not any(g.get(k) for k in ('groves', 'rows', 'shrubs', 'singles')):
             continue
-        zones.append(dict(id='%s-%d' % (spec['id'], year), street=spec['street'], refs=refs, note=g.get('note', ''),
+        refs = g.get('refs') or spec.get('greeneryRefs', {}).get(str(year)) or (spec.get('refs') or {}).get(str(year))
+        if not refs:
+            raise ValueError('%s: planting of %d has no sources' % (spec['id'], year))
+        # The walkable outline follows the finished map, so it cannot judge these places yet.
+        zones.append(dict(id='%s-%d' % (spec['id'], year), street=spec['street'], refs=refs, anywhere=True, note=g.get('note', ''),
                           groves=g.get('groves', []), rows=g.get('rows', []), shrubs=g.get('shrubs', []),
                           singles=g.get('singles', [])))
     return zones

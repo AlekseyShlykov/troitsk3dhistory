@@ -1,3 +1,4 @@
+import {chunkGround} from './mesh-chunks';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
@@ -11,6 +12,9 @@ import {yellowCrossings} from '../../data/overrides/crossing-paint.json';
 
 export const markingsAt=(data:WorldData,year:Year)=>(data.environment?.roadMarkings??[]).filter(m=>year>=m.from&&year<=m.to);
 export const crossingsAt=(data:WorldData,year:Year)=>(data.environment?.crossings??[]).filter(c=>year>=c.from&&year<=c.to);
+
+/** Width of a flush painted median, metres; read off panoramas of Центральная. */
+const MEDIAN=2.9;
 
 /** Cumulative chainage keeps a partial dash on both sides of a map node. */
 export function dashSpans(start:number,length:number){
@@ -62,6 +66,20 @@ export function paintGeometry(data:WorldData,year:Year,ground:(x:number,z:number
       if(m.center==='dashed')for(const [s,t] of dashSpans(distance,length))line(0,s,t);
       else if(m.center==='solid')line(0,0,length);
       else if(m.center==='double')for(const side of [-1,1])line(side*.12,0,length,.1);
+      else if(m.center==='median'){
+        // A flush median between opposite lanes: two solid lines, slanted strokes between.
+        for(const side of [-1,1])line(side*MEDIAN/2,0,length);
+        for(let s=Math.ceil(distance/3.6)*3.6-distance;s<length-1.2;s+=3.6){
+          if(gaps.some(g=>s>g.s-3.4&&s<g.s+1.8))continue;
+          const run=.62,rise=Math.sqrt(1-run*run),long=MEDIAN/rise;
+          stripe(a[0]+ux*s+uz*MEDIAN/2,a[1]+uz*s-ux*MEDIAN/2,ux*run-uz*rise,uz*run+ux*rise,long,.35);
+        }
+      }
+      if(m.lanes)for(let k=1;k<m.lanes;k++){
+        if(k*2===m.lanes)continue;
+        const across=(road.width-(m.edges?.7:0))*(k/m.lanes-.5);
+        for(const [s,t] of dashSpans(distance,length))line(across,s,t);
+      }
       if(m.edges)for(const side of [-1,1])line(side*(road.width/2-.35),0,length,.15);
       distance+=length;
     }
@@ -106,5 +124,5 @@ export function renderRoadMarkings(data:WorldData,year:Year,paint:StandardMateri
   const mesh=new Mesh('road-marking-network',paint.getScene()),vd=new VertexData();
   Object.assign(vd,geometry);vd.applyToMesh(mesh);
   mesh.material=paint;paint.zOffset=-1;mesh.receiveShadows=true;mesh.isPickable=false;
-  mesh.freezeWorldMatrix();meshes.push(mesh);
+  mesh.freezeWorldMatrix();meshes.push(...chunkGround(mesh,160));
 }

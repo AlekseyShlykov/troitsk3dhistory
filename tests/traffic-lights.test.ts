@@ -16,7 +16,7 @@ describe('traffic lights',()=>{
     expect(trafficLightsAt(data,1985)).toEqual([]);
     for(const y of [2005,2025] as const){
       const list=trafficLightsAt(data,y);
-      expect(new Set(list.map(t=>t.id.replace(/-\d+-\d+$/,''))).size).toBe(y===2005?6:5);
+      expect(new Set(list.map(t=>t.id.replace(/-\d+-\d+$/,''))).size,String(y)).toBe(y===2025?7:6);
       for(const t of list){expect(t.confidence).toBe('inferred');expect(t.evidence.some(id=>known.get(id)?.kind==='panorama'),t.id).toBe(true);}
     }
   });

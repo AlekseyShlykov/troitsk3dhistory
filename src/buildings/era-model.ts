@@ -1,5 +1,3 @@
-import { Mesh } from '@babylonjs/core/Meshes/mesh';
-import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Scene } from '@babylonjs/core/scene';
@@ -7,6 +5,7 @@ import earcut from 'earcut';
 import { outwardNormal } from '../world/math';
 import type { Building, Year } from '../world/types';
 import { buildingDatum } from './profile';
+import type { StillGeometry } from './still-geometry';
 import { finishMaterial, siteGeometry, type SiteFinish, type SiteGeometry, type SiteModel, type SitePart } from './site-model';
 
 type Range=[number,number];
@@ -173,7 +172,7 @@ export function eraBatches(geometry:SiteGeometry,palette:Record<string,SiteFinis
   return [...out.values()];
 }
 
-export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],construction=false){
+export function renderEraModel(scene:Scene,b:Building,year:Year,still:StillGeometry,construction=false){
   const model=eraModelOf(b),geometry=eraGeometry(b,year,construction);if(!model||!geometry)return;
   const palette=eraPalette(model,year);
   for(const {finish,name,g,thin} of eraBatches(geometry,palette,b.id+' '+year)){
@@ -181,11 +180,8 @@ export function renderEraModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],co
     // scene. Include the complete recipe so dated signs and tints stay distinct.
     const recipe='era-finish-'+JSON.stringify(finish);
     const mat=scene.getMaterialByName(recipe) as StandardMaterial|null??finishMaterial(scene,recipe,finish);
-    const mesh=new Mesh(`era-${b.id}-${name}`,scene),vd=new VertexData();
-    vd.positions=g.p;vd.normals=g.n;vd.uvs=g.uv;vd.indices=g.i;if(g.c)vd.colors=g.c;vd.applyToMesh(mesh);
-    mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=['concrete','stone','grating'].includes(finish.finish);mesh.metadata={buildingId:b.id,eraModel:model.basis};mesh.freezeWorldMatrix();meshes.push(mesh);
     // Same cut-off as the other window trim: at 170 m these bars are under half a pixel wide.
-    if(thin)mesh.addLODLevel(170+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
+    still.add('era-'+name,mat,g,['concrete','stone','grating'].includes(finish.finish),thin?170:0);
   }
   return geometry;
 }

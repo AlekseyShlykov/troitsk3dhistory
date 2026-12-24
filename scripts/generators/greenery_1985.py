@@ -38,14 +38,14 @@ class Clearances:
     def occupy(self, p):
         self.cells.setdefault((p[0]//6,p[1]//6),[]).append(p)
 
-    def clear(self, p, shrub=False):
-        if not any(_inside(p, ring) for ring in self.areas):
+    def clear(self, p, shrub=False, gap=4.25, anywhere=False):
+        if not anywhere and not any(_inside(p, ring) for ring in self.areas):
             return False
         if not shrub and any(_inside(p, l['points']) and not any(_inside(p, h) for h in l.get('holes') or []) for l in self.woods):
             return False
         for i in range(-1,2):
             for j in range(-1,2):
-                if any(math.dist(p,q) < (1.15 if shrub else 4.25)
+                if any(math.dist(p,q) < (1.15 if shrub else gap)
                        for q in self.cells.get((p[0]//6+i,p[1]//6+j),())):
                     return False
         return (all(_seg_dist(p,a,b) >= half+1.55 for half,(a,b) in self.lines.near(p,14))
@@ -67,9 +67,9 @@ def plant(data, roads, plan, year=1985, prefix='g85-'):
                  'evidence':zone['refs'], 'note':zone.get('plantNote',
                  'Примерное размещение по группе, без привязки отдельных стволов.')}
 
-        def tree(key, point, species, size, rng):
+        def tree(key, point, species, size, rng, gap=4.25):
             p = [round(v,2) for v in point]
-            if not limits.clear(p):
+            if not limits.clear(p, gap=gap, anywhere=zone.get('anywhere')):
                 return False
             limits.occupy(p)
             h = round(size*rng.uniform(.78,1.22),2)
@@ -89,13 +89,14 @@ def plant(data, roads, plan, year=1985, prefix='g85-'):
                     n += 1
                     if n == count:
                         break
-        for i,(x,z,x1,z1,step,species,height,jitter) in enumerate(zone.get('rows',[])):
+        # A ninth number allows a planted row closer trunks than the usual 4.25 m.
+        for i,(x,z,x1,z1,step,species,height,jitter,*gap) in enumerate(zone.get('rows',[])):
             key = f'{name}-r{i}'
             rng = random.Random(key)
             n = max(1,round(math.hypot(x1-x,z1-z)/step))
             for j in range(n+1):
                 p = [v+(w-v)*j/n+rng.uniform(-jitter,jitter) for v,w in ((x,x1),(z,z1))]
-                tree(f'{key}-{j}',p,species,height,rng)
+                tree(f'{key}-{j}',p,species,height,rng,*gap)
         for i,(x,z,species,height) in enumerate((s['position'][0],s['position'][1],s['species'],s['height']) for s in zone.get('singles',[])):
             key = f'{name}-t{i}'
             rng = random.Random(key)
@@ -110,7 +111,7 @@ def plant(data, roads, plan, year=1985, prefix='g85-'):
             run = []
             for j in range(n+2):
                 p = [round(v+(w-v)*j/n,2) for v,w in ((x,x1),(z,z1))]
-                if j<=n and limits.clear(p,shrub=True):
+                if j<=n and limits.clear(p,shrub=True,anywhere=zone.get('anywhere')):
                     run.append(p)
                 else:
                     if len(run)>=9:

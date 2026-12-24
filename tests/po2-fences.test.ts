@@ -9,7 +9,12 @@ describe('PO-2 fences around institutes and the boiler house (owner 2026-12-09)'
  it('closes each territory with PO-2 panels and leaves gates where routes enter',()=>{
   // ЦКИТ (138973018) keeps PO-2 in 1985 only: its street side has bar panels on the 2010/2025 panoramas (2026-12-22).
   const po2=fencesAt(data,2025).filter(f=>f.style==='po2'&&f.id.startsWith('po2-fence-'));
-  expect(po2.map(f=>f.id).sort()).toEqual(['po2-fence-161888583','po2-fence-47028373']);
+  expect(po2.map(f=>f.id).sort()).toEqual(['po2-fence-47028373']);
+  // ИСАН (161888583) is drawn again with its gates and the later bar fence of the front (2026-12-24).
+  for(const year of [1985,2005,2025] as const){
+   const isan=fencesAt(data,year).filter(f=>f.id.startsWith('quarter-kaluga-fence-isan'));
+   expect(isan.length,String(year)).toBeGreaterThan(0);expect(isan.some(f=>f.gaps?.length),String(year)).toBe(true);
+  }
   // ИФВД and ИЗМИРАН: the side facing Калужское шоссе has bar panels on the 2010–2025 panoramas; the rest stays PO-2 (2026-12-23).
   for(const site of ['ifvd','izmiran'])expect(fencesAt(data,2025).filter(f=>f.style==='po2'&&f.id.startsWith('quarter-highway-fence-'+site)).length,site).toBeGreaterThan(0);
   expect(fencesAt(data,1985).some(f=>f.id==='po2-fence-138973018')).toBe(true);

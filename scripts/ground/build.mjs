@@ -7,6 +7,8 @@ import {groundVersion} from './version.mjs';
 const version=groundVersion(),dir='.local/ground/'+version;
 await fs.mkdir(dir,{recursive:true});
 await fs.mkdir('dist/ground',{recursive:true});
+// Type declaration beside the data, copied with the public files.
+await fs.rm('dist/data/world.d.json.ts',{force:true});
 // Use the same TypeScript, JSON imports and dependencies as the web app.
 // No WebSocket listener, browser, WebGL canvas or remote data source.
 const server=await createServer({configFile:false,server:{middlewareMode:true,ws:false,watch:null},optimizeDeps:{noDiscovery:true}});

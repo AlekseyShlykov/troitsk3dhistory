@@ -1,3 +1,4 @@
+import {chunkGround} from './mesh-chunks';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import type {Scene} from '@babylonjs/core/scene';
@@ -70,7 +71,7 @@ export function streetLights(scene:Scene,data:WorldData,year:Year,collision:Coll
     if(!geometry.indices.length)continue;
     const mesh=new Mesh(name,scene),vd=new VertexData();
     Object.assign(vd,geometry);vd.applyToMesh(mesh);mesh.material=material;material.backFaceCulling=false;
-    mesh.isPickable=false;mesh.freezeWorldMatrix();meshes.push(mesh);
+    mesh.isPickable=false;mesh.freezeWorldMatrix();meshes.push(...chunkGround(mesh,160));
   }
   // Existing square landmarks own their posts and collision.
   for(const l of landmarksAt(data,year))if(l.kind==='globe-lamp'){

@@ -16,7 +16,7 @@ describe('2026-12-08 panorama building audit',()=>{
   // Polyclinic: four storeys per the 2026-12-16 photo review (PastVu 1998, panoramas 2010–2025), not five.
   const floors={'osm-way-39621940':4,'osm-way-144327014':1,'osm-way-27950159':4,'osm-way-1265837301':2,'osm-way-144329570':1};
   for(const [id,n] of Object.entries(floors)){
-   const b=get(id);expect(b.floors.value,id).toBe(n);expect(b.floors.evidence.some(e=>e==='building-panorama-audit-2026'||/-panoramas-20\d\d-2025$/.test(e)),id).toBe(true);
+   const b=get(id);expect(b.floors.value,id).toBe(n);expect(b.floors.evidence.some(e=>e==='building-panorama-audit-2026'||/-panoramas-20\d\d-2025$/.test(e)||/^in-ya/.test(e)),id).toBe(true);
    expect(buildingProfile(b).levels.length).toBe(n+1);
   }
  });
@@ -26,6 +26,9 @@ describe('2026-12-08 panorama building audit',()=>{
    if(!patch.presencePeriods)continue;
    // 2026-12-16: the small outline at Сиреневый 11А is a phantom (no structure on any photograph) and is removed.
    if(id==='osm-way-694519272'){expect(data.buildings.some(b=>b.id===id)).toBe(false);continue;}
+   // Two houses are missing on the satellite image of 2004–2007: the restaurant on Физическая, still a forest, and Черенкова, 6с2,
+   // where the panorama of 2010 shows another, brick building (2026-12-24).
+   if(['osm-way-688136384','osm-way-1253353043'].includes(id)){expect(present,id).not.toContain(id);continue;}
    expect(present,id).toContain(id);
    const b=get(id);
    if(patch.presencePeriods[0].evidence.includes('owner-2005-low-rise-2026'))expect(b.floors.value,id).toBeLessThanOrEqual(3);

@@ -1,3 +1,4 @@
+import {placeInstances,shareShape} from '../world/upload';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
@@ -113,7 +114,12 @@ const WHOLE_CAR=35,CAR_CELL=70;
 /** A car farther than this is under 16 pixels long and already in the haze. */
 const LAST_CAR=260;
 export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:VehicleAssets|undefined,meshes:Mesh[],collision:CollisionWorld,height:(x:number,z:number)=>number){
- const groups=new Map<string,{mesh:Mesh;matrices:number[];model:VehicleModel}>(),light=new Map<string,ReturnType<typeof distantVehicle>>();
+ const groups=new Map<string,{mesh:Mesh;matrices:number[];model:VehicleModel}>(),shapes=new Map<string,Mesh>();
+ /** One copy of each model on the graphics card, however many places it is parked in. */
+ const shapeOf=(name:string,id:string,data:()=>object)=>{
+  const made=shapes.get(id);if(made)return shareShape(made,name);
+  const mesh=new Mesh(name,scene),vd=new VertexData();Object.assign(vd,data());vd.applyToMesh(mesh);shapes.set(id,mesh);return mesh;
+ };
  for(const p of placements){const source=assets?.models.find(m=>m.id===p.model);if(!source)continue;
   const key=p.model+'/'+p.texture;
   // A single bounds box for the fleet used to submit every car in the city; small
@@ -126,19 +132,18 @@ export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:
    if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/vehicles/${p.texture}`,scene);mat.specularColor.set(.12,.12,.12);mat.backFaceCulling=false;
    if(p.model==='vaz-classic'){mat.diffuseTexture.updateSamplingMode(Texture.NEAREST_SAMPLINGMODE);mat.diffuseTexture.anisotropicFilteringLevel=2;}
    }
-   const mesh=new Mesh('vehicle-'+tile,scene),vd=new VertexData();Object.assign(vd,source);vd.applyToMesh(mesh);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[],model:source};groups.set(tile,group);meshes.push(mesh);}
+   const mesh=shapeOf('vehicle-'+tile,p.model,()=>source);mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=true;group={mesh,matrices:[],model:source};groups.set(tile,group);meshes.push(mesh);}
   const y=height(...p.position),front:Point=[p.position[0]+Math.sin(p.yaw)*p.dimensions[2]*.3,p.position[1]+Math.cos(p.yaw)*p.dimensions[2]*.3],back:Point=[2*p.position[0]-front[0],2*p.position[1]-front[1]],pitch=-Math.atan2(height(...front)-height(...back),p.dimensions[2]*.6);
   const matrix=Matrix.Compose(Vector3.One(),Quaternion.RotationYawPitchRoll(p.yaw,pitch,0),new Vector3(p.position[0],y,p.position[1]));group.matrices.push(...matrix.asArray());
   collision.colliders.push({id:p.id,polygon:p.polygon,bottom:y,top:y+p.dimensions[1]});
  }
  for(const {mesh,matrices,model} of groups.values()){
-  const buffer=new Float32Array(matrices);mesh.thinInstanceSetBuffer('matrix',buffer,16,true);mesh.thinInstanceRefreshBoundingInfo(true);mesh.freezeWorldMatrix();
+  const buffer=new Float32Array(matrices);placeInstances(mesh,buffer);mesh.freezeWorldMatrix();
   mesh.addLODLevel(LAST_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
   if(model.indices.length<1500)continue;// the classic saloon is already a 92-triangle model
-  if(!light.has(model.id))light.set(model.id,distantVehicle(model));
-  const far=new Mesh(mesh.name+'-distant',scene),vd=new VertexData();Object.assign(vd,light.get(model.id));vd.applyToMesh(far);
+  const far=shapeOf(mesh.name+'-distant',model.id+'-distant',()=>distantVehicle(model));
   far.material=mesh.material;far.isPickable=false;far.receiveShadows=false;
-  far.thinInstanceSetBuffer('matrix',buffer,16,true);far.thinInstanceRefreshBoundingInfo(true);far.freezeWorldMatrix();meshes.push(far);
+  placeInstances(far,buffer);far.freezeWorldMatrix();meshes.push(far);
   mesh.addLODLevel(WHOLE_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);
  }
  return {vehicles:placements.length,models:new Set([...groups.values()].map(g=>g.mesh.material)).size,source:assets?'CC0 imported templates':'procedural fallback'};

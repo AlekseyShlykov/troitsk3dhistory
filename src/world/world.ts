@@ -28,6 +28,7 @@ import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt,hockeyCourt} from '../environment/courts';
 import { buildingDatum,buildingProfile,collisionFootprint } from '../buildings/profile';
 import {CottageBatches} from '../buildings/cottage';
+import {StillGeometry} from '../buildings/still-geometry';
 import {civicVolumeColliders} from '../buildings/civic-profile';
 import {constructionFrame,frameAt,towerCrane} from '../buildings/construction';
 import { entranceColliders,entranceSurface,entranceDesign,serviceWall } from '../buildings/entrance';
@@ -57,6 +58,7 @@ import type {Lamp} from '../environment/lamp-layout';
 import {fleetLayout,renderVehicles,type VehicleAssets,type VehiclePlacement} from '../environment/vehicles';
 import {spacesAt,landmarksAt,stairGround,renderLandmark} from '../environment/public-spaces';
 import {importedPanel,panelAssetFor,panelBlocks,type PanelAssets} from '../buildings/imported-panel';
+import {quietly,releaseArrays} from './upload';
 import {importedLowPanel,lowPanelFor,type LowPanelAsset} from '../buildings/imported-low-panel';
 
 export class World {
@@ -85,11 +87,17 @@ export class World {
   constructor(readonly scene:Scene,readonly data:WorldData,private panelAssets:PanelAssets={},private lowPanelAsset?:LowPanelAsset,private vehicleAssets?:VehicleAssets) {this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;}
   generate(year:Year,settings:Settings) {
     // Keep synchronous generation available to the editor and settings.
-    for(const _ of this.generation(year,settings)){/* consume phase boundaries */}
+    quietly(this.scene,()=>{for(const _ of this.generation(year,settings)){/* consume phase boundaries */}});
   }
   async generateAsync(year:Year,settings:Settings,onProgress:(value:number,message:string)=>Promise<void>,signal?:AbortSignal){
     let final:{value:number;message:string}|undefined;
-    for(const phase of this.generation(year,settings)){if(signal?.aborted)return;if(phase.value===1)final=phase;else await onProgress(phase.value,phase.message);if(signal?.aborted)return;}
+    const steps=this.generation(year,settings);
+    for(let step=quietly(this.scene,()=>steps.next());!step.done;step=quietly(this.scene,()=>steps.next())){
+      const phase=step.value;
+      if(signal?.aborted){steps.return();return;}
+      if(phase.value===1)final=phase;else await onProgress(phase.value,phase.message);
+      if(signal?.aborted){steps.return();return;}
+    }
     if(final)await onProgress(final.value,final.message);
   }
   private *generation(year:Year,settings:Settings){
@@ -118,7 +126,7 @@ export class World {
       entryBrick:entranceBrick(this.scene),
       utilityWhite:noiseMaterial(this.scene,'utility-white-brick','#d0d1c8',1),bin:material(this.scene,'green-wheelie-bin','#3d6b43'),
       bark:noiseMaterial(this.scene,'rough-bark','#645b46',1),birch:noiseMaterial(this.scene,'birch-bark','#c7c9b6',1),
-      leaf0:noiseMaterial(this.scene,'leaf-ash','#657647',1,4),leaf1:noiseMaterial(this.scene,'leaf-linden','#75804d',1,7),leaf2:noiseMaterial(this.scene,'leaf-birch','#83905b',1,12),
+      crown:noiseMaterial(this.scene,'leaf-crown','#d0d0d0',1,7),leaf0:noiseMaterial(this.scene,'leaf-ash','#657647',1,4),leaf1:noiseMaterial(this.scene,'leaf-linden','#75804d',1,7),leaf2:noiseMaterial(this.scene,'leaf-birch','#83905b',1,12),spruce:noiseMaterial(this.scene,'leaf-spruce','#4d5f3f',2,19),
       spray0:leafSpray(this.scene,0),spray1:leafSpray(this.scene,1),spray2:leafSpray(this.scene,2),
       metal:material(this.scene,'street-metal','#626b63'),light:material(this.scene,'lamp-diffuser','#d7d7b9'),
       wood:noiseMaterial(this.scene,'bench-timber','#877357',1),oxide:material(this.scene,'soviet-paint','#8d6151'),play:material(this.scene,'playground-paint','#638c86'),
@@ -151,8 +159,10 @@ export class World {
     const plazas=new Map<string,StandardMaterial>();
     const getMaterial=(key:string)=>{
       if(!key.startsWith('plaza:'))return squareFinish.get(key);
-      if(!plazas.has(key))plazas.set(key,plazaMaterial(this.scene,key.split(':')[1] as Parameters<typeof plazaMaterial>[1]));
-      return plazas.get(key)!;
+      // The key also names the square; its look depends on the style alone.
+      const style=key.split(':')[1];
+      if(!plazas.has(style))plazas.set(style,plazaMaterial(this.scene,style as Parameters<typeof plazaMaterial>[1]));
+      return plazas.get(style)!;
     };
     const packed=this.prepared?.year===year?this.prepared:undefined;
     this.groundTimings={prepared:packed?1:0,prepareMs:performance.now()-groundStart};
@@ -184,7 +194,10 @@ export class World {
     }
     for(const landmark of landmarksAt(this.data,year))this.surfaces.push(...stairGround(landmark),...playObjectGround(landmark));
     this.groundTimings.meshMs=performance.now()-meshStart;
-    const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>();
+    // Free each part of the city as soon as it is on the graphics card: the peak while
+    // building, not the finished scene, is what a small machine runs out of.
+    let sent=0;const send=()=>{releaseArrays(this.meshes.slice(sent),mesh=>batches.owns(mesh));sent=this.meshes.length;};
+    const batches=new Batches(this.scene,this.meshes),facades=new Map<string,StandardMaterial>(),panes=new Map<string,StandardMaterial>();
     this.collision.colliders.push(...boulevard.colliders);
     renderBookshop(this.scene,boulevard,squareFinish,batches,'sirenevy-');
     if(square){
@@ -194,7 +207,7 @@ export class World {
     }
     const modelYear=BUILDING_MODEL_YEAR;
     let built=0;
-    const cottages=new CottageBatches(this.scene,this.meshes);
+    const cottages=new CottageBatches(this.scene,this.meshes),still=new StillGeometry(this.scene,this.meshes);
     yield {value:.67,message:'Строим дома…'};
     for(const b of this.buildings) {
       if(b.cottage){
@@ -209,7 +222,12 @@ export class World {
       const key=finish.materialYear+'-'+finish.facade+'-'+hash(b.id)%3+'-'+(finish.wallColor??b.lowRise?.value.wallColor??tint??'');
       const adapted=stage==='construction'?undefined:panelAssetFor(b,modelYear,this.panelAssets);
       const lowAdapted=stage==='construction'?undefined:lowPanelFor(b,modelYear,this.lowPanelAsset);
-      if(!adapted&&!lowAdapted&&!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',finish.wallColor??b.lowRise.value.wallColor):facadeMaterial(this.scene,finish.materialYear,finish.facade,hash(b.id)%3,tint));
+      const facade=()=>{if(!facades.has(key))facades.set(key,b.lowRise?wallMaterial(this.scene,b.lowRise.value.kind==='shop'?'metal':'paint',finish.wallColor??b.lowRise.value.wallColor):facadeMaterial(this.scene,finish.materialYear,finish.facade,hash(b.id)%3,tint));return facades.get(key)!;};
+      const pane=()=>{
+        const name=finish.materialYear+'-'+finish.facade+'-'+hash(b.id)%3;
+        if(!panes.has(name))panes.set(name,facadeMaterial(this.scene,finish.materialYear,finish.facade,hash(b.id)%3));
+        return panes.get(name)!;
+      };
       let height=buildingProfile(b).bodyHeight,buildingBase=0;
       if(b.civic?.value.lowerHeight)height=b.civic.value.lowerHeight;
       if(b.lowRise)height-=b.lowRise.value.roofHeight;
@@ -223,7 +241,7 @@ export class World {
       } else {
         if(adapted)this.importedBuildings.push({id:b.id,sections:adapted.sections*panelBlocks(b).length,floors:adapted.floors,asset:'motoonoff-ii57-adapted'});
         if(lowAdapted)this.importedBuildings.push({id:b.id,sections:b.lowPanelAsset!.value.sections,floors:5,asset:'input-render-low-panel-adapted'});
-        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof,finish.wallColor,this.buildingGeometry):lowAdapted?importedLowPanel(this.scene,b,lowAdapted,finish.wallColor,this.buildingGeometry):footprintMesh(this.scene,b,facades.get(key)!,mats.roof,height,appearance?.blankEdges,modelYear);
+        const generated=fullFrame?constructionFrame(this.scene,b,year,batches,mats.trim):adapted?importedPanel(this.scene,b,adapted,mats.roof,finish.wallColor,this.buildingGeometry):lowAdapted?importedLowPanel(this.scene,b,lowAdapted,finish.wallColor,this.buildingGeometry):footprintMesh(this.scene,b,facade,mats.roof,height,appearance?.blankEdges,modelYear,{panes:pane,still});
         buildingBase=generated.base;
         this.meshes.push(...generated.meshes);this.buildingMeshes.set(b.id,generated.walls);
         for(const wall of generated.walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
@@ -254,10 +272,11 @@ export class World {
       // Authored house/yard: shared geometry, finishes from the displayed year.
       const site=stage!=='construction'?renderSiteModel(this.scene,b,year,this.meshes,sites.get(b.id)):undefined;
       if(site){this.surfaces.push(...site.surfaces);this.collision.colliders.push(...site.colliders);}
-      const era=renderEraModel(this.scene,b,year,this.meshes,stage==='construction');
+      const era=renderEraModel(this.scene,b,year,still,stage==='construction');
       if(era){this.surfaces.push(...era.surfaces);this.collision.colliders.push(...era.colliders);}
-      if(++built%24===0)yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};
+      if(++built%24===0){send();yield {value:.67+.15*built/this.buildings.length,message:`Строим дома… ${built} из ${this.buildings.length}`};}
     }
+    still.finish();
     for(const [id,walls] of cottages.finish()){
       this.buildingMeshes.set(id,walls);
       for(const wall of walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
@@ -292,7 +311,7 @@ export class World {
     this.fleetPlacements=this.vehicleAssets?fleetLayout(this.data,this.buildings,year,this.collision.colliders):[];
     this.fleetStats=renderVehicles(this.scene,this.fleetPlacements,this.vehicleAssets,this.meshes,this.collision,(x,z)=>this.heightAt(x,z)-.005);
     renderRoadMarkings(this.data,year,mats.markings,(x,z)=>this.groundAt(x,z),this.meshes);
-    batches.finish();
+    batches.finish();releaseArrays(this.meshes);
     this.materials=this.scene.materials.filter(m=>!materialStart.has(m)) as StandardMaterial[];
     this.setResearch(this.research);
     this.switchMs=performance.now()-start;

@@ -136,7 +136,8 @@ def main():
                     evidence=refs(o.get('evidence', [])), confidence=o.get('confidence', 'inferred'), note=o.get('note', ''))
                for o in src.get('objects', []) if o['kind'] in OBJECT_KINDS and o['key'] not in MANUAL['skipObjects']]
     spec = dict(note='Лес между микрорайоном «В» и старой частью карты. Создано scripts/collectors/gap_forest_2026_12_22.py из data/raw/research/gap-forest-2026-12-22/findings.json.',
-                box=BOX, standNote=w.get('stand', ''), stand='mature' if 'mature' in (w.get('stand') or '') else None, woods=woods, extraWoods=extra, openings=openings,
+                box=BOX, standNote=w.get('stand', ''), stand='mature' if 'mature' in (w.get('stand') or '') else None,
+                canopy=dict(spruce=.45, height=2.1), woods=woods, extraWoods=extra, openings=openings,
                 trails=trails, newTrails=new, objects=objects, youngStrip=MANUAL['youngStrip'],
                 buildings=MANUAL['buildings'], newBuildings=MANUAL['newBuildings'], furniture=MANUAL['furniture'],
                 photoCounts=src.get('photoCounts'))

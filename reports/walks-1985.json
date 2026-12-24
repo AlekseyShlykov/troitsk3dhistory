@@ -1,13 +1,13 @@
 {
   "year": 1985,
   "summary": {
-    "route": 1016,
-    "site": 204,
-    "boundary": 32,
-    "loop": 7,
+    "route": 1130,
+    "site": 217,
+    "loop": 9,
+    "boundary": 34,
     "forest-edge": 1,
     "field-edge": 1,
-    "clearing": 1,
+    "clearing": 2,
     "stair": 1,
     "riverbank": 1
   },
@@ -159,15 +159,15 @@
     ],
     "osm-way-170565939": [
       "route:osm-way-147579582",
-      "route:osm-way-49055865"
+      "route:osm-way-47521029"
     ],
     "osm-way-170568439": [
-      "route:osm-way-170568434",
+      "route:quarter-kaluga-track-north",
       "route:quarter-highway-forest-link-old"
     ],
     "osm-way-363627218": [
-      "boundary",
-      "boundary"
+      "route:owner-forest-link-west",
+      "route:quarter-solnechny-trail-85"
     ],
     "osm-way-430415420": [
       "route:osm-way-121549088",
@@ -182,7 +182,7 @@
       "route:osm-way-144315522"
     ],
     "osm-way-553210874": [
-      "boundary",
+      "route:owner-forest-link-west",
       "route:osm-way-430415420"
     ],
     "osm-way-606384229": [
@@ -375,7 +375,7 @@
     ],
     "osm-way-119365186": [
       "route:osm-way-49055862",
-      "boundary"
+      "route:osm-way-85608716-scope-1"
     ],
     "osm-way-138973008": [
       "route:osm-way-27945836",
@@ -611,7 +611,7 @@
     ],
     "osm-way-82108891": [
       "route:osm-way-784240818",
-      "boundary"
+      "route:osm-way-41901430"
     ],
     "osm-way-611458857": [
       "route:osm-way-60220629",
@@ -1087,11 +1087,11 @@
     ],
     "osm-way-1123304543": [
       "route:osm-way-968854949",
-      "route:osm-way-41817321"
+      "route:osm-way-553210730"
     ],
     "osm-way-1123304544": [
       "route:osm-way-1123304543",
-      "boundary"
+      "route:osm-way-553210730"
     ],
     "osm-way-1456485533": [
       "route:osm-way-514592519",
@@ -1263,23 +1263,19 @@
     ],
     "osm-way-96992615": [
       "route:osm-way-97003370",
-      "route:osm-way-96992619-scope-1"
+      "route:osm-way-96992619"
     ],
     "osm-way-96992619": [
-      "route:osm-way-96992619-scope-1",
-      "boundary"
-    ],
-    "osm-way-96992619-scope-1": [
-      "boundary",
-      "route:osm-way-96992619"
+      "loop",
+      "loop"
     ],
     "osm-way-96992620": [
       "route:osm-way-96992619",
-      "route:osm-way-96992619-scope-1"
+      "route:osm-way-96992619"
     ],
     "osm-way-96992664": [
-      "boundary",
-      "boundary"
+      "route:osm-way-96992619",
+      "route:osm-way-96992619"
     ],
     "osm-way-97003370": [
       "route:osm-way-553210705",
@@ -1287,7 +1283,7 @@
     ],
     "osm-way-147614224": [
       "route:osm-way-96992619",
-      "boundary"
+      "route:osm-way-96992619"
     ],
     "osm-way-553210862": [
       "route:osm-way-553210863",
@@ -1319,7 +1315,7 @@
     ],
     "osm-way-1305539347": [
       "route:osm-way-96992664",
-      "route:osm-way-96992619-scope-1"
+      "route:osm-way-96992619"
     ],
     "osm-way-47463156": [
       "site:quarter-factory-space-bank-spot-1985",
@@ -1393,9 +1389,37 @@
       "route:osm-way-49055862",
       "route:quarter-let-bridge-1985"
     ],
+    "osm-way-85608716": [
+      "boundary",
+      "boundary"
+    ],
+    "osm-way-85608716-scope-1": [
+      "boundary",
+      "route:osm-way-49055862"
+    ],
     "osm-way-121549088": [
       "route:osm-way-49055864",
       "route:osm-way-430415420"
+    ],
+    "osm-way-147579594": [
+      "route:osm-way-553210852",
+      "boundary"
+    ],
+    "osm-way-147579594-scope-2": [
+      "boundary",
+      "route:osm-way-147579594"
+    ],
+    "osm-way-147579601": [
+      "route:osm-way-147614225",
+      "route:osm-way-147579594"
+    ],
+    "osm-way-147614223": [
+      "route:osm-way-147614224",
+      "route:osm-way-96992619"
+    ],
+    "osm-way-147614225": [
+      "route:osm-way-147614224",
+      "route:osm-way-147579601"
     ],
     "osm-way-454280143": [
       "route:osm-way-49055864",
@@ -1405,9 +1429,41 @@
       "route:osm-way-49055863",
       "route:osm-way-514871968"
     ],
+    "osm-way-553210852": [
+      "route:osm-way-147579594",
+      "route:osm-way-147614224"
+    ],
+    "osm-way-553210875": [
+      "route:osm-way-85608716-scope-1",
+      "route:osm-way-119365186"
+    ],
     "osm-way-1023933110": [
       "route:osm-way-49055862",
       "route:osm-way-49055868"
+    ],
+    "if-trail-west-ride": [
+      "route:osm-way-85608716",
+      "route:if-trail-west-ride-gate"
+    ],
+    "if-trail-west-ride-gate": [
+      "route:if-trail-west-ride",
+      "clearing:in-usgs-1984"
+    ],
+    "if-trail-field-edge": [
+      "route:if-trail-field-cross",
+      "route:osm-way-486394290"
+    ],
+    "if-trail-field-edge-north": [
+      "route:osm-way-486394290",
+      "boundary"
+    ],
+    "if-trail-field-cross": [
+      "route:if-trail-field-edge",
+      "boundary"
+    ],
+    "if-trail-north-ride-link": [
+      "boundary",
+      "boundary"
     ],
     "historical-east-sidewalk": [
       "route:osm-way-47521029",
@@ -1578,8 +1634,8 @@
       "route:osm-way-27950188"
     ],
     "owner-forest-link-west": [
-      "boundary",
-      "boundary"
+      "route:osm-way-363627218",
+      "route:osm-way-553210874"
     ],
     "school5-avenue-approach": [
       "site:osm-relation-2611805",
@@ -1942,7 +1998,7 @@
       "route:quarter-factory-to-691709633-old"
     ],
     "quarter-highway-shoulder-l-85": [
-      "route:osm-way-541951531",
+      "route:osm-way-139070954",
       "boundary"
     ],
     "quarter-highway-shoulder-r-85": [
@@ -2464,6 +2520,214 @@
     "quarter-west-stadium-1985": [
       "route:osm-way-47943448",
       "route:osm-way-28042518"
+    ],
+    "quarter-fian-boiler-walk": [
+      "route:quarter-fian-boiler-n",
+      "route:osm-way-41901428"
+    ],
+    "quarter-fian-boiler-walk-b": [
+      "route:quarter-fian-boiler-walk",
+      "route:quarter-fian-boiler-e"
+    ],
+    "quarter-fian-boiler-door": [
+      "route:quarter-fian-boiler-walk-b",
+      "site:in-fian-boiler"
+    ],
+    "quarter-fian-canteen-walk": [
+      "route:osm-way-41901428",
+      "site:quarter-fian-space-canteen-yard-1985"
+    ],
+    "quarter-fian-krf-walk": [
+      "route:quarter-fian-krf-w",
+      "site:quarter-apron-osm-way-111618213-0-158-1985"
+    ],
+    "quarter-fian-main-walk": [
+      "route:osm-way-41901429",
+      "route:osm-way-41901428"
+    ],
+    "quarter-fian-west-walk": [
+      "route:quarter-fian-west-road",
+      "route:osm-way-86827823"
+    ],
+    "quarter-fian-gate-n-walk": [
+      "site:quarter-apron-osm-way-111616814-1-69-1985",
+      "route:quarter-fian-boiler-n"
+    ],
+    "quarter-fian-gate-n-lane": [
+      "route:quarter-solnechny-fiz-85",
+      "site:quarter-apron-osm-way-111616814-3-294-1985"
+    ],
+    "quarter-fian-wicket-s-85": [
+      "route:osm-way-86827823",
+      "route:osm-way-493722265"
+    ],
+    "quarter-fian-p1": [
+      "route:quarter-fian-boiler-w",
+      "route:quarter-fian-west-road"
+    ],
+    "quarter-fian-p2": [
+      "route:quarter-fian-p1",
+      "route:quarter-fian-p3"
+    ],
+    "quarter-fian-p3": [
+      "route:quarter-fian-west-road",
+      "route:quarter-fian-p4"
+    ],
+    "quarter-fian-p5": [
+      "route:quarter-fian-p4",
+      "route:osm-way-41901428"
+    ],
+    "quarter-fian-p9": [
+      "route:quarter-fian-p1",
+      "route:osm-way-41901428"
+    ],
+    "quarter-fian-p10": [
+      "route:osm-way-41901428",
+      "site:in-fian-okb-w"
+    ],
+    "quarter-fian-p6": [
+      "route:quarter-fian-p4",
+      "site:quarter-fian-space-pump-apron-1985"
+    ],
+    "quarter-fian-p7": [
+      "route:osm-way-41901427",
+      "route:quarter-fian-canteen-w"
+    ],
+    "quarter-fian-p4": [
+      "route:quarter-fian-p3",
+      "route:quarter-fian-p5"
+    ],
+    "quarter-fian-court-walk": [
+      "route:quarter-fian-acc-n",
+      "site:quarter-fian-space-tennis-b-1985"
+    ],
+    "quarter-fian-field-road": [
+      "route:osm-way-86827823",
+      "route:quarter-kaluga-fian-tri-s"
+    ],
+    "quarter-fian-gully-track": [
+      "route:quarter-fian-field-road",
+      "boundary"
+    ],
+    "quarter-iyai-old-path-85": [
+      "route:quarter-nauchnye-ring-85",
+      "route:osm-way-698040608"
+    ],
+    "quarter-iyai-cut-85": [
+      "route:quarter-iyai-gate-road-m85",
+      "route:quarter-iyai-south-road-85"
+    ],
+    "quarter-iyai-huts-85": [
+      "route:quarter-iyai-gate-road-w85",
+      "route:quarter-iyai-old-path-85"
+    ],
+    "quarter-iyai-fore-door": [
+      "route:quarter-iyai-fore-n",
+      "route:quarter-iyai-fore-n"
+    ],
+    "quarter-iyai-s-613": [
+      "route:osm-way-698040608",
+      "route:osm-way-1115164341"
+    ],
+    "quarter-iyai-sgate-85w": [
+      "route:quarter-iyai-sgate-85",
+      "route:osm-way-698040608"
+    ],
+    "quarter-kaluga-shoulder-l-85": [
+      "boundary",
+      "route:quarter-kaluga-old-85"
+    ],
+    "quarter-kaluga-shoulder-r-85": [
+      "boundary",
+      "route:quarter-kaluga-old-85"
+    ],
+    "quarter-kaluga-track-north": [
+      "route:osm-way-170568439",
+      "route:osm-way-139070954"
+    ],
+    "quarter-kaluga-farm-yard-road": [
+      "route:osm-way-243901328",
+      "boundary"
+    ],
+    "quarter-kaluga-farm-field-track": [
+      "boundary",
+      "boundary"
+    ],
+    "quarter-kaluga-isan-mid": [
+      "route:quarter-kaluga-isan-main",
+      "route:quarter-kaluga-isan-ring"
+    ],
+    "quarter-kaluga-isan-hall-way": [
+      "route:quarter-kaluga-isan-ring",
+      "route:quarter-kaluga-isan-to-hall"
+    ],
+    "quarter-kaluga-isan-to-hall": [
+      "route:quarter-kaluga-isan-south-way",
+      "route:quarter-kaluga-isan-hall-way"
+    ],
+    "quarter-kaluga-isan-path-85": [
+      "route:quarter-kaluga-isan-ring",
+      "route:quarter-kaluga-isan-mid"
+    ],
+    "quarter-kaluga-isan-front-walk-85": [
+      "route:osm-way-27950210",
+      "site:quarter-kaluga-space-isan-front-85-1985"
+    ],
+    "quarter-kaluga-isan-court-way": [
+      "route:quarter-kaluga-isan-ring",
+      "route:quarter-kaluga-isan-ring"
+    ],
+    "quarter-kaluga-isan-bed-way": [
+      "route:quarter-kaluga-isan-ring",
+      "route:quarter-kaluga-isan-ring"
+    ],
+    "quarter-nauchnye-dal-e-85": [
+      "route:quarter-nauchnye-main-85",
+      "route:osm-way-41901426"
+    ],
+    "quarter-nauchnye-y-trail-85": [
+      "route:quarter-nauchnye-x-trail-85",
+      "route:quarter-fian-p1"
+    ],
+    "quarter-nauchnye-x-trail-85": [
+      "route:quarter-fian-west-road",
+      "route:quarter-nauchnye-y-trail-85"
+    ],
+    "quarter-nauchnye-fiz-s-85": [
+      "route:quarter-solnechny-fiz-85-s",
+      "route:quarter-nauchnye-dal-e-85"
+    ],
+    "quarter-nauchnye-field-85": [
+      "site:quarter-nauchnye-space-base-yard-1985",
+      "route:quarter-fian-west-walk"
+    ],
+    "quarter-nauchnye-d6-walk": [
+      "site:quarter-nauchnye-space-east-yard-85-1985",
+      "site:quarter-nauchnye-space-east-yard-85-1985"
+    ],
+    "quarter-nauchnye-d2-walk-85": [
+      "site:quarter-apron-osm-way-1252733854-1-129-1985",
+      "route:osm-way-41901426"
+    ],
+    "quarter-solnechny-fiz-85-n": [
+      "route:quarter-solnechny-fiz-85",
+      "route:quarter-solnechny-fiz-85"
+    ],
+    "quarter-solnechny-fiz-85-s": [
+      "route:quarter-solnechny-fian-gate-85",
+      "route:quarter-solnechny-fiz-85"
+    ],
+    "quarter-solnechny-glade-85": [
+      "route:osm-way-39621964",
+      "route:quarter-solnechny-fiz-85-n"
+    ],
+    "quarter-solnechny-loop-85": [
+      "route:quarter-solnechny-a-85",
+      "route:quarter-solnechny-b-85"
+    ],
+    "quarter-solnechny-trail-85": [
+      "route:quarter-solnechny-b2-85",
+      "route:osm-way-47521029"
     ],
     "street-review-10-east-walk": [
       "route:osm-way-1139282802",

@@ -5,7 +5,7 @@ Owner requests 2026-12-23: the ground between these houses as it was in 1985,
 2005 and 2025. The specs are data/overrides/<layer>/*.json, one per part of a
 quarter, for each layer in LAYERS; the format is docs/site-spec.md. Evidence:
 data/processed/evidence/academic-quarter-2026-12-23.json for the first layer,
-data/processed/evidence/mkr-v-fabrika-2026-12-23/ for the second.
+data/processed/evidence/<layer>/ for the others.
 
 Planting zones and clearings of the same files are read by five_streets.py.
 Everything here is `inferred`: lines were read off aerial images, plans and
@@ -19,7 +19,7 @@ from five_streets import WALKING, YEARS, _cross, _inside, _runs
 from network_backfill import DEFAULT_PEDESTRIAN, DEFAULT_ROAD, PEDESTRIAN_KINDS
 from walks_1985 import buildings as standing
 
-LAYERS = ('academic-2026-12-23', 'mkr-v-fabrika-2026-12-23')
+LAYERS = ('academic-2026-12-23', 'mkr-v-fabrika-2026-12-23', 'institutes-2026-12-24')
 KERBS = {'road': DEFAULT_ROAD, 'walk': DEFAULT_PEDESTRIAN}
 
 
@@ -215,6 +215,8 @@ def _trim(items, key, eras):
             if k:
                 c['id'] += '-%d' % run[0]
             out.append(c)
+    if not hit and key.startswith('g85-'):
+        return out  # roadside trees of 1985 are laid out from the streets; a changed street may already have dropped one
     assert hit, 'Nothing to remove: '+key
     return out
 
@@ -385,7 +387,7 @@ def apply_quarter_environment(data, root, quarter):
                 env['hedges'].append(dict(id='%s-hedge-%s-%d' % (tag, row['key'], run[0]), points=row['points'], kind=row.get('kind', 'hedge'),
                                           dense=True, width=row.get('width', 1.0), height=row['height'], **_dated(spec, row, run)))
         for row in spec.get('objects', []):
-            extra = {k: row[k] for k in ('width', 'depth', 'color') if k in row}
+            extra = {k: row[k] for k in ('width', 'depth', 'height', 'color') if k in row}
             for run in _runs(row['eras']):
                 for i, (x, z, *yaw) in enumerate(row['at']):
                     env['objects'].append(dict(id='%s-%s-%s-%d-%d' % (tag, row['kind'], row['key'], run[0], i), kind=row['kind'], position=[x, z],
@@ -472,12 +474,15 @@ def apply_quarter_paint(data, root):
     A crossing names its route and a point near it; the zebra takes the width and direction the route has there."""
     env = data['environment']
     routes = {r['id']: r for r in data['roads']+env['paths']}
+    # A quarter that describes the paint of a street replaces the general reading of it in those years.
+    own = {(row['route'], y) for spec in _specs(root) for row in spec.get('markings', []) for y in row['eras']}
+    env['roadMarkings'] = _keep_years(env['roadMarkings'], lambda m, y: (m['route'], y) not in own)
     for spec in _specs(root):
         for row in spec.get('markings', []):
             if row['center'] == 'none' and not row.get('edges'):
                 continue  # the photographs show a bare carriageway
             for run in _runs(row['eras']):
-                env['roadMarkings'].append(dict(route=row['route'], center=row['center'], edges=row.get('edges', False), **_dated(spec, row, run)))
+                env['roadMarkings'].append(dict(route=row['route'], center=row['center'], edges=row.get('edges', False), **({'lanes': row['lanes']} if row.get('lanes') else {}), **_dated(spec, row, run)))
         for row in spec.get('crossings', []):
             r = routes[row['route']]
             for run in _runs(row['eras']):
@@ -497,39 +502,49 @@ def apply_quarter_paint(data, root):
     _clear_paint(env, routes)
 
 
+def _years(row):
+    return [y for y in (1985, 2005, 2025) if row['from'] <= y <= row['to']]
+
+
+def _keep_years(rows, valid):
+    out = []
+    for row in rows:
+        have = _years(row)
+        good = [y for y in have if valid(row, y)]
+        out += [row] if good == have else [dict(row, **{'from': run[0], 'to': run[-1]}) for run in _runs(good)]
+    return out
+
+
 CARRIAGEWAYS = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'service', 'unclassified', 'living_street', 'trunk_link', 'secondary_link'}
 
 
 def _clear_paint(env, routes):
     """Paint recorded before the quarters were redrawn: lines of a road that is gone in a
     year, and zebras that lost their carriageway or were redrawn beside it, leave that year."""
-    def years(row):
-        return [y for y in (1985, 2005, 2025) if row['from'] <= y <= row['to']]
-
-    def keep(rows, valid):
-        out = []
-        for row in rows:
-            have = years(row)
-            good = [y for y in have if valid(row, y)]
-            out += [row] if good == have else [dict(row, **{'from': run[0], 'to': run[-1]}) for run in _runs(good)]
-        return out
-
     lines = {}
     for r in routes.values():
         for p in r.get('periods') or []:
-            lines.setdefault(p['year'], {})[r['id']] = (r['kind'], p.get('points') or r['points'])
+            lines.setdefault(p['year'], {})[r['id']] = (r['kind'], p.get('points') or r['points'], p.get('width') or r['width'])
     before = len(env['roadMarkings']), len(env['crossings'])
-    env['roadMarkings'] = keep(env['roadMarkings'], lambda m, y: m['route'] in lines[y])
+    env['roadMarkings'] = _keep_years(env['roadMarkings'], lambda m, y: m['route'] in lines[y])
     drawn = [c for c in env['crossings'] if c['id'].startswith('quarter-crossing-')]
 
     def stands(c, y):
         if c in drawn:
             return True
-        if any(y in years(d) and math.dist(d['position'], c['position']) < 8 for d in drawn):
+        if any(y in _years(d) and math.dist(d['position'], c['position']) < 8 for d in drawn):
             return False
-        return any(_off_line(c['position'], a, b) < 2.5 for kind, pts in lines[y].values() if kind in CARRIAGEWAYS for a, b in zip(pts, pts[1:])
+        return any(_off_line(c['position'], a, b) < 2.5 for kind, pts, _ in lines[y].values() if kind in CARRIAGEWAYS for a, b in zip(pts, pts[1:])
                    if min(a[0], b[0])-3 < c['position'][0] < max(a[0], b[0])+3 and min(a[1], b[1])-3 < c['position'][1] < max(a[1], b[1])+3)
-    env['crossings'] = keep(env['crossings'], stands)
+    env['crossings'] = _keep_years(env['crossings'], stands)
+    # A zebra is as long as the carriageway is wide in the year it is drawn for.
+    for c in env['crossings']:
+        if c in drawn:
+            continue
+        near = [(_off_line(c['position'], a, b), w) for y in _years(c) for kind, pts, w in lines[y].values() if kind in CARRIAGEWAYS for a, b in zip(pts, pts[1:])
+                if min(a[0], b[0])-3 < c['position'][0] < max(a[0], b[0])+3 and min(a[1], b[1])-3 < c['position'][1] < max(a[1], b[1])+3]
+        if near and c['length'] > min(near)[1]:
+            c['length'] = round(min(near)[1]-.4, 1)
     print('Paint without its road left out:', before[0]-len(env['roadMarkings']), 'line rows,', before[1]-len(env['crossings']), 'zebras')
 
 

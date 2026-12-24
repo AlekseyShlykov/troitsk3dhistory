@@ -8,7 +8,8 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import earcut from 'earcut';
 import { center, hash, seeded, terrainHeight,outwardNormal,originalTerrainHeight } from '../world/math';
 import { Batches } from '../environment/batch';
-import { color, material, wallMaterial,panelWindowMaterial } from '../environment/materials';
+import type { StillGeometry } from './still-geometry';
+import { color, material, sharedWall, wallMaterial, panelWindowMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
 import { buildingProfile,buildingDatum } from './profile';
 import { renderEntrance } from './entrance';
@@ -24,7 +25,8 @@ export function wallQuad(points:Point[]){
   return area>0?(k:number)=>[k,k+1,k+2,k,k+2,k+3]:(k:number)=>[k,k+2,k+1,k,k+3,k+2];
 }
 
-export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025) {
+export function footprintMesh(scene:Scene,b:Building,wall:StandardMaterial|(()=>StandardMaterial),roofMat:StandardMaterial,height=b.height.value,blankEdges:number[]=[],year:Year=2025,shared?:{panes:()=>StandardMaterial;still:StillGeometry}) {
+  const facade=()=>typeof wall==='function'?wall():wall;
   const points=b.footprint,face4=wallQuad(points);
   // A coarse DEM's highest corner is not a surveyed finished-floor level. Local
   // cuts beside a building lower only its exposed foundation, never its floors.
@@ -35,7 +37,7 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
   const vLevels=[(bottom-base-profile.levels[0])/(profile.levels[1]-profile.levels[0])/4,0,...profile.levels.slice(1).map((_,i)=>(i+1)/4),b.floors.value/4+.001];
   const finishGroups=new Map<StandardMaterial,{p:number[];i:number[];uv:number[]}>(),finishMaterials=new Map<string,StandardMaterial>();
   const panelActive=year>=(b.panelDetail?.value.from??Infinity);
-  const panelPane=panelActive?(scene.getMaterialByName('panel-window-pane') as StandardMaterial|null??panelWindowMaterial(scene)):mat;
+  const panelPane=panelActive?(scene.getMaterialByName('panel-window-pane') as StandardMaterial|null??panelWindowMaterial(scene)):undefined;
   // Observed ground-floor openings replace the atlas row on those edges only.
   const tower=towerDetailAt(b,year),plainGround=new Set([...(tower?.groundFloors??[]).map(g=>g.edge),...(tower?.plinths??[]).map(p=>p.edge),...(b.siteModel?points.map((_,i)=>i):[])]);
   const finishMaterial=(finish:string,tint:string)=>{const key=finish+tint;if(!finishMaterials.has(key))finishMaterials.set(key,scene.getMaterialByName('wall-'+finish+'-'+tint) as StandardMaterial|null??wallMaterial(scene,finish,tint));return finishMaterials.get(key)!;};
@@ -67,7 +69,9 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
         if(column.skipGroundLow&&floor===0&&offset<1)continue;
         const fraction=column.fraction,y0=profile.levels[floor]*factor+offset,y1=Math.min(y0+column.height,profile.levels[floor+1]*factor-.12),half=column.width/2/len;
         if(cut&&y0<passageTop&&fraction+half>cut[0]&&fraction-half<cut[1])continue;
-        if(!groups.has(panelPane))groups.set(panelPane,{p:[],i:[],uv:[]});const g=groups.get(panelPane)!,start=g.p.length/3;
+        // Only the frame and the glass of the atlas show here, never the paint of the wall.
+        const pane=panelPane??shared?.panes()??facade();
+        if(!groups.has(pane))groups.set(pane,{p:[],i:[],uv:[]});const g=groups.get(pane)!,start=g.p.length/3;
         for(const [f,y] of [[fraction-half,y0],[fraction+half,y0],[fraction+half,y1],[fraction-half,y1]])g.p.push(a[0]+(p[0]-a[0])*f+nx*.018,base+y,a[1]+(p[1]-a[1])*f+nz*.018);
         g.i.push(...face4(start));
         g.uv.push(...(panelActive?[0,0,1,0,1,1,0,1]:[26/512,29/512,105/512,29/512,105/512,104/512,26/512,104/512]));
@@ -101,12 +105,16 @@ export function footprintMesh(scene:Scene,b:Building,mat:StandardMaterial,roofMa
     VertexData.ComputeNormals(positions,indices,normals);
     vd.positions=positions;vd.indices=indices;vd.normals=normals;vd.uvs=uvs;vd.applyToMesh(mesh);
   }
+  // The four-floor atlas is a large texture: paint it only for walls that show it.
+  const mat=positions.length?facade():roofMat;
   mat.backFaceCulling=false;mesh.material=mat;mesh.receiveShadows=true;
   mesh.metadata={buildingId:b.id};mesh.freezeWorldMatrix();
+  const top={p:points.flatMap(p=>[p[0],base+height,p[1]]),n:points.flatMap(()=>[0,1,0]),uv:points.flatMap(p=>[p[0]/20,p[1]/20]),i:earcut(points.flat())};
+  roofMat.backFaceCulling=false;
+  if(shared){shared.still.add('house-roofs',roofMat,top,true);return {meshes:[mesh,...extra],walls:[mesh,...extra],base,height};}
   const roof=new Mesh(b.id+'-roof',scene),rvd=new VertexData();
-  rvd.positions=points.flatMap(p=>[p[0],base+height,p[1]]);
-  rvd.indices=earcut(points.flat());rvd.normals=points.flatMap(()=>[0,1,0]);rvd.uvs=points.flatMap(p=>[p[0]/20,p[1]/20]);rvd.applyToMesh(roof);
-  roofMat.backFaceCulling=false;roof.material=roofMat;roof.isPickable=false;roof.receiveShadows=true;roof.freezeWorldMatrix();
+  rvd.positions=top.p;rvd.indices=top.i;rvd.normals=top.n;rvd.uvs=top.uv;rvd.applyToMesh(roof);
+  roof.material=roofMat;roof.isPickable=false;roof.receiveShadows=true;roof.freezeWorldMatrix();
   return {meshes:[mesh,roof,...extra],walls:[mesh,...extra],base,height};
 }
 
@@ -116,7 +124,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
   if(b.background||b.kind==='church'||b.floors.value<2)return;
   const random=seeded(hash(b.id)),points=b.footprint,c=center(points);
   const appearance=b.appearance&&year>=b.appearance.value.from?b.appearance.value:undefined;
-  const plinth=appearance?.plinthColor?wallMaterial(scene,'paint',appearance.plinthColor):mats.plinth;
+  const plinth=appearance?.plinthColor?sharedWall(scene,'paint',appearance.plinthColor):mats.plinth;
   const profile=buildingProfile(b);
   const eligible=points.map((a,i)=>({a,b:points[(i+1)%points.length],index:i})).filter(({a,b})=>Math.hypot(a[0]-b[0],a[1]-b[1])>10);
   const tower=towerDetailAt(b,year);

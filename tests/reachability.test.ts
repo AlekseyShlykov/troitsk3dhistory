@@ -68,12 +68,14 @@ it('к каждому дому и огороженному участку мож
       let dr=1e9;for(const r of roads)for(let t2=1;t2<r.points.length;t2++){const u=r.points[t2-1],v=r.points[t2];const L=(v[0]-u[0])**2+(v[1]-u[1])**2;const tt2=L?Math.max(0,Math.min(1,((p[0]-u[0])*(v[0]-u[0])+(p[1]-u[1])*(v[1]-u[1]))/L)):0;dr=Math.min(dr,Math.hypot(p[0]-u[0]-tt2*(v[0]-u[0]),p[1]-u[1]-tt2*(v[1]-u[1])));}
       const score=dr+(f.style==='po2'||f.style==='concrete'?0:0);
       if(!best||score<best.score-1e-6)best={score,fence:f.id,segment:sg,at:Math.round(at*10)/10,p};}}
-    big.push({area:tt*C*C,hasHouse,c:[Math.round(b[0]+sx/tt*C),Math.round(b[1]+sz/tt*C)],gate:best});}}
+    const fenced=members.some(k=>[1,-1,nx,-nx].some(d=>owner[k+d]>=0));
+    big.push({area:tt*C*C,hasHouse,fenced,c:[Math.round(b[0]+sx/tt*C),Math.round(b[1]+sz/tt*C)],gate:best});}}
   if(process.env.REACH_DUMP){const img=new Uint8Array(nx*nz);for(let k=0;k<nx*nz;k++)img[k]=blocked[k]?(play[k]?2:0):seen[k]?1:3;writeFileSync(process.env.REACH_DUMP+'-'+y+'.bin',img);}
   out[y]={nx,nz,reached:t,houses:houses.length,lost,unreachedAreas:big};
  }
  if(process.env.REACH_OUT)writeFileSync(process.env.REACH_OUT,JSON.stringify(out,null,1));
- for(const y of [1985,2005,2025]){const o=out[y] as {lost:unknown[];unreachedAreas:{hasHouse:boolean;c:number[]}[]};
+ for(const y of [1985,2005,2025]){const o=out[y] as {lost:unknown[];unreachedAreas:{hasHouse:boolean;fenced:boolean;c:number[]}[]};
   expect(o.lost,'houses without access '+y).toEqual([]);
-  expect(o.unreachedAreas.filter(a=>a.hasHouse).map(a=>a.c),'fenced plots without a gate '+y).toEqual([]);}
+  // A yard closed by house walls alone (a ring-shaped building, the slit behind garages) has no fence to open.
+  expect(o.unreachedAreas.filter(a=>a.hasHouse&&a.fenced).map(a=>a.c),'fenced plots without a gate '+y).toEqual([]);}
 },600000);

@@ -46,9 +46,10 @@ describe('attributed service-building volumes',()=>{
  it('removes the gatehouse floor fallback without inventing its construction year',()=>{
   const b=get(161888574);
   expect(b.floors.value).toBe(1);expect(b.floors.confidence).toBe('inferred');
-  expect(buildingProfile(b).bodyHeight).toBeCloseTo(3.25,5);
+  expect(buildingProfile(b).bodyHeight).toBeCloseTo(3.4,5);
   expect(b.completed.value).toBeNull();expect(b.completed.confidence).toBe('unknown');
-  expect(b.appearance!.value.from).toBe(2025);
+  // The facade is read from panoramas and held for every era; the house itself is on the satellite image of 1984.
+  expect(b.appearance!.value.from).toBe(1985);expect(b.appearance!.confidence).toBe('inferred');
  });
  it('dates the new parish school separately from its earlier wooden predecessor',()=>{
   const b=get(899470613),profile=buildingProfile(b);

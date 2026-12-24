@@ -1,3 +1,4 @@
+import {uploadCompact} from '../world/upload';
 import {rimDepth} from './lawn';
 import {terrainHeight} from '../world/math';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
@@ -57,7 +58,7 @@ export class PackedHeights {
 function tile(scene:Scene,name:string,mat:StandardMaterial,p:Float32Array,n:Float32Array,uv:Float32Array,idx:Uint16Array|Uint32Array,colors?:Float32Array){
   const mesh=new Mesh(name,scene),vd=new VertexData();
   vd.positions=p;vd.normals=n;vd.uvs=uv;vd.indices=idx;if(colors)vd.colors=colors;
-  vd.applyToMesh(mesh);mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;
+  uploadCompact(mesh,vd,true);mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;
   mesh.freezeWorldMatrix();return mesh;
 }
 

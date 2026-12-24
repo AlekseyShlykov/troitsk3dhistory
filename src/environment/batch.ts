@@ -3,8 +3,12 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
 import { Material } from '@babylonjs/core/Materials/material';
+import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import {Color3} from '@babylonjs/core/Maths/math.color';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
+import {CreatePolyhedronVertexData} from '@babylonjs/core/Meshes/Builders/polyhedronBuilder';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
+import {placeInstances,shareShape} from '../world/upload';
 
 /** Original low-poly segmental transom, with a real curved upper outline. */
 function archMesh(name:string,scene:Scene){
@@ -27,13 +31,43 @@ function panelWedge(name:string,scene:Scene){
   data.positions=positions;data.indices=indices;data.normals=normals;data.applyToMesh(mesh);return mesh;
 }
 
+/** From here on fog and size hide the facets of a crown, a cone or a trunk. */
+const FAR_WOOD=150;
+/** The same tree with a third of the triangles, for the far side of a wood. */
+function farShape(name:string,kind:string){
+  if(kind==='sphere'&&/^(observed-)?canopy-/.test(name)){
+    // A little larger than the round crown, so that the outline keeps its size.
+    const vd=CreatePolyhedronVertexData({type:3,size:.5}),positions=[...vd.positions!],colors:number[]=[];
+    for(let i=0;i<positions.length;i+=3){
+      const s=.54/Math.hypot(positions[i],positions[i+1],positions[i+2]);
+      for(let k=0;k<3;k++)positions[i+k]*=s;
+      const t=positions[i+1]+.5;colors.push(.59+.51*t,.74+.41*t,.83+.27*t,1);
+    }
+    vd.positions=positions;vd.normals=positions.map(v=>v/.54);vd.colors=colors;return vd;
+  }
+  const sides=kind==='cone'&&/^(canopy-spruce|observed-conifers)/.test(name)?5:kind==='cylinder'&&/^(tree-trunks|observed-trunks)/.test(name)?4:0;
+  if(!sides)return;
+  const vd=new VertexData(),p:number[]=[],n:number[]=[],uv:number[]=[],idx:number[]=[],top=kind==='cone'?0:.5;
+  for(let i=0;i<=sides;i++){
+    const a=i/sides*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
+    p.push(c*.5,-.5,s*.5,c*top,.5,s*top);n.push(c,kind==='cone'?.4:0,s,c,kind==='cone'?.4:0,s);uv.push(i/sides,0,i/sides,1);
+    if(i){const k=i*2;idx.push(k-2,k-1,k);if(top)idx.push(k-1,k+1,k);}
+  }
+  vd.positions=p;vd.normals=n;vd.uvs=uv;vd.indices=idx;return vd;
+}
+
 /** Thin-instance batches keep hundreds of windows/trees/props to a few draw calls. */
 export class Batches {
   private rotation=Quaternion.Identity();
   private matrix=Matrix.Identity();
-  private entries=new Map<string,{mesh:Mesh;matrices:number[];range:number}>();
+  private entries=new Map<string,{mesh:Mesh;kind:string;matrices:Float32Array;length:number;range:number;tints?:Float32Array}>();
+  private prototypes=new Set<Mesh>();
   constructor(private scene:Scene,readonly meshes:Mesh[]) {}
-  add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0) {
+  /** Paint for instances that bring their own colour. The light is clamped before that colour is
+   * applied, so half-grey under a doubled colour keeps sunlit faces as bright as plain paint. */
+  static paint(scene:Scene,name:string){const m=new StandardMaterial(name,scene);m.diffuseColor.set(.5,.5,.5);m.specularColor.set(.035,.035,.035);return m;}
+  static tint(hex:string){return Color3.FromHexString(hex).scale(2);}
+  add(key:string,kind:'box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right',mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0,tint?:Color3) {
     // Distant forest regions can be culled separately as the playable district
     // grows. Instance transforms, deterministic positions and density persist.
     // Partition dense batches once in finish(), including facade details.
@@ -44,10 +78,10 @@ export class Batches {
     // At 170 m even the wider 75 mm window trim spans less than half
     // a pixel at 1080p. Retain the actual glazing and structural openings.
     const range=/^civic-window-(surround|mullion)-/.test(key)?170:key.startsWith('leaves-')?110:trim&&/rail|mullion|frame|joint|sill|pipe|trim|handle|transom/.test(key)?130:
-      /^(entry-|bench-|swing-|play-)/.test(key)?205:0;
+      /^(entry-|bench-|swing-|play-|fence-pickets)/.test(key)?205:0;
     // Spruce and deciduous trunks share bark. Birch keeps its own material.
-    const label=key.startsWith('observed-trunks-')?'observed-trunks':trim&&mat.alpha===1?'trim':key;
-    const group=label+':'+kind+':'+mat.uniqueId+':'+receive+':'+range;
+    const label=/^observed-(trunks|canopy)-/.exec(key)?.[0]??(trim&&mat.alpha===1?'trim':key);
+    const group=label+':'+kind+':'+mat.uniqueId+':'+receive+':'+range+(tint?':tinted':'');
     let entry=this.entries.get(group);
     if(!entry) {
       const crown=kind==='sphere'&&/^(observed-)?canopy-/.test(key);
@@ -71,51 +105,74 @@ export class Batches {
       // Thin facade strips retain lighting and cast shadows onto walls/ground;
       // avoid unstable self-shadow comparison on their shallow coplanar faces.
       mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=receive;
-      entry={mesh,matrices:[],range};this.entries.set(group,entry);this.meshes.push(mesh);
+      entry={mesh,kind,matrices:new Float32Array(256),length:0,range};this.entries.set(group,entry);this.meshes.push(mesh);this.prototypes.add(mesh);
     }
     if(kind==='arch')mat.backFaceCulling=false;
     Quaternion.RotationYawPitchRollToRef(yaw,pitch,0,this.rotation);
     Matrix.ComposeToRef(scale,this.rotation,p,this.matrix);
-    const values=this.matrix.asArray();
-    for(let i=0;i<16;i++)entry.matrices.push(values[i]);
+    // Half a district of forest is over a million instances. Grow one typed
+    // buffer instead of boxing every matrix cell in a number array.
+    if(entry.length===entry.matrices.length){const grown=new Float32Array(entry.length*2);grown.set(entry.matrices);entry.matrices=grown;}
+    if(tint){
+      // Paint of one instance, so that rows of different colours stay one batch.
+      const at=entry.length/4;
+      if(!entry.tints||at===entry.tints.length){const grown=new Float32Array(entry.matrices.length/4);if(entry.tints)grown.set(entry.tints);entry.tints=grown;}
+      entry.tints.set([tint.r,tint.g,tint.b,1],at);
+    }
+    this.matrix.copyToArray(entry.matrices,entry.length);entry.length+=16;
   }
+  /** A mesh that finish() still copies from. */
+  owns(mesh:Mesh){return this.prototypes.has(mesh);}
   finish(){
-    for(const {mesh,matrices,range} of this.entries.values()) {
+    for(const entry of this.entries.values()) {
+      const {mesh,kind,matrices,length,range,tints}=entry,simple=range?undefined:farShape(mesh.name,kind);
       // Sparse rows used to allocate a draw call per species on nearly empty
       // tiles. Group them over a wider area. Keep fine culling in dense forest
       // and the original distance cut-off for transparent leaf detail.
       const sparse=/^(observed-(trunks|canopy|conifers)|canopy-shrub-clumps)/.test(mesh.name);
       const cell=range?120:sparse?240:96;
-      const groups=new Map<string,number[]>();
+      const groups=new Map<string,Float32Array>(),paints=new Map<string,Float32Array>();
       const populations=new Map<string,number>();
       const tileAt=(i:number,size:number)=>Math.floor(matrices[i+12]/size)+':'+Math.floor(matrices[i+14]/size);
       if(/^(tree-trunks-|canopy-\d)/.test(mesh.name)){
-        for(let i=0;i<matrices.length;i+=16){
+        for(let i=0;i<length;i+=16){
           const key=tileAt(i,192);
           populations.set(key,(populations.get(key)??0)+1);
         }
       }
-      if(matrices.length/16>128)for(let i=0;i<matrices.length;i+=16){
-        const district=populations.size?tileAt(i,192):'';
-        const key=district && populations.get(district)!<=160?'wide-'+district:tileAt(i,cell);
-        let values=groups.get(key);if(!values)groups.set(key,values=[]);for(let j=0;j<16;j++)values.push(matrices[i+j]);
-      }else groups.set('',matrices);
-      // Copy only the prototype's vertex channels. Mesh.clone also walks
-      // the scene to clone dependencies and shares geometry until detached.
-      const prototype=groups.size>1?VertexData.ExtractFromMesh(mesh):undefined;
-      let first=true;
+      if(length/16>128){
+        const keyOf=(i:number)=>{
+          const district=populations.size?tileAt(i,192):'';
+          return district&&populations.get(district)!<=160?'wide-'+district:tileAt(i,cell);
+        };
+        const sizes=new Map<string,number>(),filled=new Map<string,number>();
+        for(let i=0;i<length;i+=16){const key=keyOf(i);sizes.set(key,(sizes.get(key)??0)+16);}
+        for(let i=0;i<length;i+=16){
+          const key=keyOf(i);let values=groups.get(key);
+          if(!values){groups.set(key,values=new Float32Array(sizes.get(key)!));if(tints)paints.set(key,new Float32Array(sizes.get(key)!/4));}
+          const at=filled.get(key)??0;values.set(matrices.subarray(i,i+16),at);if(tints)paints.get(key)!.set(tints.subarray(i/4,i/4+4),at/4);filled.set(key,at+16);
+        }
+        entry.matrices=new Float32Array(0);entry.tints=undefined;
+      }else{groups.set('',matrices.slice(0,length));if(tints)paints.set('',tints.slice(0,length/4));}
+      let first=true,distant:Mesh|undefined;
       for(const [key,values] of groups){
-        const tile=first?mesh:new Mesh(mesh.name+'-cell-'+key,this.scene);
+        const tile=first?mesh:shareShape(mesh,mesh.name+'-cell-'+key);
         if(!first){
-          prototype!.applyToMesh(tile);
           tile.material=mesh.material;tile.isPickable=false;
           tile.receiveShadows=mesh.receiveShadows;this.meshes.push(tile);
         }
         first=false;
-        // Setting the matrix buffer already refreshes the instance bounds.
-        tile.thinInstanceSetBuffer('matrix',new Float32Array(values),16,true);
+        placeInstances(tile,values);
+        if(tints)tile.thinInstanceSetBuffer('color',paints.get(key)!,4,true);
         if(range)tile.addLODLevel(range+tile.getBoundingInfo().boundingSphere.radiusWorld,null);
         tile.freezeWorldMatrix();
+        if(simple){
+          const far:Mesh=distant?shareShape(distant,tile.name+'-far'):new Mesh(tile.name+'-far',this.scene);
+          if(!distant)simple.applyToMesh(distant=far);
+          far.material=mesh.material;far.isPickable=false;far.receiveShadows=mesh.receiveShadows;
+          placeInstances(far,values);if(tints)far.thinInstanceSetBuffer('color',paints.get(key)!,4,true);far.freezeWorldMatrix();this.meshes.push(far);
+          tile.addLODLevel(FAR_WOOD+tile.getBoundingInfo().boundingSphere.radiusWorld,far);
+        }
       }
     }
   }

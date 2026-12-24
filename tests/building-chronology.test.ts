@@ -21,9 +21,9 @@ describe('positive historical building presence',()=>{
   // +2026-12-08 owner presence in every era (Central 30A, TP 502, kindergartens, gymnasium) and the new TP 502 record.
   // Six temporary garages, plus the 1985 hospital frame or the 2005 post and sculpture.
   // Two contemporary sites stand in for the photographed Продукты and Ромашка stores.
-  expect(snapshot(data,1985)).toHaveLength(247);expect(snapshot(data,2005)).toHaveLength(456); // +1/+21/+8 Академическая площадь quarter: pump stations, garages, pavilions, 42Б, library wing (2026-12-23). +9/+27/+36 мкр В west of Курочкина and the ski base (2026-12-22, evening); +96/+103/+168 Курочкина–Десна review 2026-12-22
+  expect(snapshot(data,1985)).toHaveLength(680);expect(snapshot(data,2005)).toHaveLength(1367); // +433/+911/+917 мкр В, Нагорная, Парковая, factory, private streets, highway and the institutes (2026-12-23, 2026-12-24); +1/+21/+8 Академическая площадь quarter: pump stations, garages, pavilions, 42Б, library wing (2026-12-23). +9/+27/+36 мкр В west of Курочкина and the ski base (2026-12-22, evening); +96/+103/+168 Курочкина–Десна review 2026-12-22
   // +2026-12-19 five-street photo review
-  expect(snapshot(data,2025)).toHaveLength(555); // +8 Академическая площадь quarter (2026-12-23). +36 мкр В west of Курочкина and the forest (2026-12-22, evening). +Школьная 1 unfinished shell (2026-12-19). +25 Октябрьский NE (2026-12-18). 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
+  expect(snapshot(data,2025)).toHaveLength(1472); // see 2026-12-24 above; +8 Академическая площадь quarter (2026-12-23). +36 мкр В west of Курочкина and the forest (2026-12-22, evening). +Школьная 1 unfinished shell (2026-12-19). +25 Октябрьский NE (2026-12-18). 2026-12-16 Сиреневый 1: one-storey «Продукты» in 1985, south hall 2005/2025, 1Б pavilion 2005, 1В only 2025.
   // 2026-12-16 kindergartens and pool: Сиреневый 4/9 and Юбилейная 1 verandas, annexes, links, halls; pool, 11А/11Б kiosk and huts.
   // // +Центральная 28 stage 1985, Сиреневый 1 south annex 2005/2025, 1999 kiosk 2005;
   // 2026-12-16: polyclinic, administration, Сиреневый 8, children's clinic (site 1985), boiler halls/stacks; clinic yard huts, arch, plant sheds 2025.
@@ -57,15 +57,17 @@ describe('positive historical building presence',()=>{
   expect(stageAt(get(258625152),1985)).toBe('complete');expect(stageAt(get(258625152),2005)).toBe('complete');
   // Undated contemporary volumes stay out of 1985. In 2005 they appear only with a 2010/2012
   // panorama observation or the owner's low-rise statement, never from an invented date.
-  for(const id of [44104601,44104626,503207700,1139282793,1139282794,161888574,161888576]){
+  for(const id of [44104601,44104626,503207700,1139282793,1139282794]){
    // Central 30A is shown in every era by owner statement (2026-12-08).
    expect(stageAt(get(id),1985),id+' 1985').toBe(id===44104626?'complete':'absent');
    expect(stageAt(get(id),2025)).toBe('complete');expect(get(id).completed.value).toBeNull();
   }
-  for(const id of [503207700,161888576])expect(stageAt(get(id),2005),id+' 2005').toBe('absent');
-  for(const id of [44104601,44104626,1139282793,1139282794,161888574]){
+  for(const id of [503207700])expect(stageAt(get(id),2005),id+' 2005').toBe('absent');
+  // Both ИСАН houses are on the satellite image of 1984 and the aerial of 2004–2007 (2026-12-24).
+  for(const id of [161888574,161888576])for(const y of [1985,2005] as const)expect(stageAt(get(id),y),id+' '+y).toBe('complete');
+  for(const id of [44104601,44104626,1139282793,1139282794]){
    expect(stageAt(get(id),2005),id+' 2005').toBe('complete');
-   expect(get(id).presencePeriods!.find(p=>p.year===2005)!.evidence.some(e=>['building-panorama-audit-2026','owner-2005-low-rise-2026','owner-presence-all-eras-2026'].includes(e))).toBe(true);
+   expect(get(id).presencePeriods!.find(p=>p.year===2005)!.evidence.some(e=>['building-panorama-audit-2026','owner-2005-low-rise-2026','owner-presence-all-eras-2026','in-etomesto-2007'].includes(e))).toBe(true);
   }
   for(const id of [44104622,44104623,44104627,44104628,44104643])expect(stageAt(get(id),1985)).toBe('absent');
   // 2026-12-15: Центральная 28 stands in a 1984–85 PastVu view (completed 1987) → under construction in 1985.

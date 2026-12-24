@@ -36,6 +36,28 @@ export function inPolygon(p: Point, polygon: Point[]): boolean {
   }
   return inside;
 }
+/** The same test as inPolygon for a ring that is asked many times: only the edges
+ * that cross the band of the point are looked at. */
+export function polygonTester(polygon:Point[],band=16):(p:Point)=>boolean {
+  if(polygon.length<24)return p=>inPolygon(p,polygon);
+  const bands=new Map<number,number[]>();
+  for(let i=0,j=polygon.length-1;i<polygon.length;j=i++) {
+    const zi=polygon[i][1],zj=polygon[j][1];
+    if(zi===zj)continue;
+    for(let k=Math.floor(Math.min(zi,zj)/band);k<=Math.floor(Math.max(zi,zj)/band);k++){
+      let list=bands.get(k);if(!list)bands.set(k,list=[]);list.push(i,j);
+    }
+  }
+  return p=>{
+    const list=bands.get(Math.floor(p[1]/band));if(!list)return false;
+    let inside=false;
+    for(let n=0;n<list.length;n+=2) {
+      const [xi,zi]=polygon[list[n]],[xj,zj]=polygon[list[n+1]];
+      if((zi>p[1])!==(zj>p[1])&&p[0]<(xj-xi)*(p[1]-zi)/(zj-zi)+xi)inside=!inside;
+    }
+    return inside;
+  };
+}
 export const inLand=(p:Point,land:Pick<Land,'points'|'holes'>)=>inPolygon(p,land.points)&&!land.holes?.some(ring=>inPolygon(p,ring));
 /** Winding, unlike a centroid test, also works on concave building wings. */
 export function outwardNormal(points:Point[],edge:number):Point {

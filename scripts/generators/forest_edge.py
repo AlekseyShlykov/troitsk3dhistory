@@ -250,7 +250,11 @@ def apply_edge_buildings(data, root, local):
     geo = {int(k): [local(*v) for v in r['lonLat']] for k,r in records.items()}
     data['evidence'].extend(json.loads((root/'data/processed/evidence/forest-2026-12-22.json').read_text()))
     utility(data, cfg)
+    known = {b['id'] for b in data['buildings']}
     nursery(data, cfg, geo, records)
+    # The wider map boundary (2026-12-24) also imports this kindergarten; the authored model replaces that outline.
+    made = {b['id']: id(b) for b in data['buildings']}
+    data['buildings'] = [b for b in data['buildings'] if b['id'] not in known or made[b['id']] == id(b)]
     return cfg, geo
 
 

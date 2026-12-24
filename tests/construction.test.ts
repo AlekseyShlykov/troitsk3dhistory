@@ -58,6 +58,7 @@ describe('dated full-height construction',()=>{
   const road=roadsAt(data,2025).find(r=>r.id==='osm-way-1023933109')!;
   expect(designed(road,2025)).toEqual([[55.416,780.984],[91.019,769.897]]);
   for(const p of road.points)expect(inPolygon(p as Point,b.footprint)).toBe(false);
-  expect(data.roads.find(r=>r.id===road.id)!.points).toHaveLength(4);
+  // The full mapped run survives in the source record now that the area holds it.
+  expect(data.roads.find(r=>r.id===road.id)!.points).toHaveLength(6);
  });
 });

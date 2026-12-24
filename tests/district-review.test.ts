@@ -36,8 +36,11 @@ describe('southern junction and hospital district',()=>{
    expect(landAt(data,year).some(l=>l.id==='d16-grove')).toBe(year!==2025);
    expect(parkingAt(data,year).some(p=>p.id==='d16-shop-parking')).toBe(year===2025);
    expect(b.filter(v=>v.id.startsWith('reference-metal-'))).toHaveLength(year===2025?0:6);
-   expect(road(year,139066859)?.surface).toBe(year===2025?'asphalt':'dirt');
-   if(year!==2025)expect(road(year,139066859)?.crossSection?.kerbSides).toEqual([]);
+   // Before the street a track ran between the garage rows, a few metres off its axis (aerials of 1984 and 2004–2007).
+   expect(road(year,139066859)?.surface).toBe(year===2025?'asphalt':undefined);
+   const track=roadsAt(data,year).filter(r=>/^quarter-solnechny-[ab]-?(85|05)$/.test(r.id));
+   expect(track.length>0).toBe(year!==2025);
+   for(const r of track)expect(r.crossSection?.kerbSides??[]).toEqual([]);
    expect(b.some(v=>v.id==='reference-gai')).toBe(year===2005);
    const hospital=b.find(v=>v.osmId===47450739)!;
    expect(hospital.constructionFrame?.value.cranes).toHaveLength(2);

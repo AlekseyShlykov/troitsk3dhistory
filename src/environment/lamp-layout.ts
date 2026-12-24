@@ -24,10 +24,10 @@ export function lampLayout(data:WorldData,year:Year,free:(p:Point)=>boolean){
   const result:Lamp[]=[];
   function place(l:Lamp,gap:number){
     const [x,z]=l.position;
-    if(data.environment?.removed_ids.includes(l.id)||!clear(l.position)||!free(l.position))return;
-    if(taken.some(p=>Math.hypot(x-p[0],z-p[1])<gap)||stops.some(s=>Math.hypot(x-s.platformPoint[0],z-s.platformPoint[1])<5))return;
-    if(parking.some(p=>inPolygon(l.position,p.points)))return;
-    taken.push(l.position);result.push(l);
+    if(data.environment?.removed_ids.includes(l.id)||!clear(l.position)||!free(l.position))return false;
+    if(taken.some(p=>Math.hypot(x-p[0],z-p[1])<gap)||stops.some(s=>Math.hypot(x-s.platformPoint[0],z-s.platformPoint[1])<5))return false;
+    if(parking.some(p=>inPolygon(l.position,p.points)))return false;
+    taken.push(l.position);result.push(l);return true;
   }
   for(const o of data.environment?.objects??[]){
     if(o.kind!=='lamp'||year<(o.from??0)||year>(o.to??Infinity))continue;
@@ -52,11 +52,15 @@ export function lampLayout(data:WorldData,year:Year,free:(p:Point)=>boolean){
       for(;station<at+length&&station<end;station+=run.step,index++){
         const sides=run.sides==='both'?[1,-1]:[run.sides==='left'||run.sides==='alternate'&&index%2===0?1:-1];
         for(const side of sides){
-          const offset=(road.width/2+run.offset)*side;
-          const position:Point=[a[0]+ux*(station-at)-uz*offset,a[1]+uz*(station-at)+ux*offset];
           const suffix=run.basis.startsWith('alley-')?run.basis+'-':'';
-          place({id:`light-${road.id}-${suffix}${index}-${side}`,style:lampStyle(run.style,year),position,
-            yaw:Math.atan2(uz*side,-ux*side),basis:run.basis},run.style==='globe'?12:9);
+          // A row seen in photographs stands behind the pavement when a walk
+          // or a parking bay takes the strip next to the kerb.
+          for(const back of own.has(run.route)?[0,1,2,3.2,4.4]:[0]){
+            const offset=(road.width/2+run.offset+back)*side;
+            const position:Point=[a[0]+ux*(station-at)-uz*offset,a[1]+uz*(station-at)+ux*offset];
+            if(place({id:`light-${road.id}-${suffix}${index}-${side}`,style:lampStyle(run.style,year),position,
+              yaw:Math.atan2(uz*side,-ux*side),basis:run.basis},run.style==='globe'?12:9))break;
+          }
         }
       }
       at+=length;

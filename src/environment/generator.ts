@@ -4,9 +4,10 @@ import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Batches } from './batch';
-import { hash, inLand, inPolygon, nearestOnSegment, seeded, terrainHeight } from '../world/math';
+import { hash, inPolygon, nearestOnSegment, polygonTester, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, Road, WorldData, Year } from '../world/types';
 import type { CollisionWorld } from '../player/collision';
 import { elevation, terrainCutBounds } from '../world/elevation';
@@ -219,6 +220,8 @@ export function pavingArrays(name:string,quads:GroundStrip[],solid=false,edgeBas
 
 export const FOREST_DENSITY_MULTIPLIER=1.75;
 
+// Ash, linden and birch crowns share one grain and differ in the colour of the instance.
+const CROWNS=['#657647','#75804d','#83905b'].map(hex=>Color3.FromHexString(hex).scale(255/208));
 export function vegetation(data:WorldData,buildings:Building[],year:Year,density:number,batches:Batches,mats:Record<string,StandardMaterial>,collision:CollisionWorld,ground=terrainHeight,siteWalks:GroundStrip[]=[]) {
   const random=seeded(data.meta.seed),bounds=data.meta.vegetationBounds??data.meta.bounds,expanded=data.meta.bounds;
   const originalDomain=[bounds[0]-100,bounds[1]-100,bounds[2]+100,bounds[3]+100];
@@ -235,7 +238,19 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const siteIndex=new SpatialIndex<Point[]>();
   for(const s of siteWalks){const ring=[s.points[0],s.points[1],s.points[3],s.points[2]];siteIndex.add(ring,[s.bounds[0]-.65,s.bounds[1]-.65,s.bounds[2]+.65,s.bounds[3]+.65]);}
   const clearSite=(p:Point)=>![...siteIndex.query([p[0],p[1],p[0],p[1]])].some(r=>inPolygon(p,r)||r.some((a,i)=>{const q=nearestOnSegment(p,a,r[(i+1)%r.length]);return Math.hypot(p[0]-q[0],p[1]-q[1])<.65;}));
-  const courtBounds=courts.map(c=>({c,b:box(c.points,'track' in c&&c.track?8:2)})),spaceBounds=spaces.map(s=>({s,b:box(s.points)})),lawnBounds=lawns.map(l=>({l,b:box(l.points)})),forestBounds=forestPolygons.map(l=>({l,b:box(l.points)}));
+  const courtBounds=courts.map(c=>({c,b:box(c.points,'track' in c&&c.track?8:2)})),spaceBounds=spaces.map(s=>({s,b:box(s.points)}));
+  // Woods and lawns are long outlines asked for every candidate: index them by
+  // cell and by band. The first match in list order stays the one that counts.
+  const areas=<T extends {points:Point[];holes?:Point[][]}>(list:T[])=>{
+    const index=new SpatialIndex<{l:T;b:number[];inside:(p:Point)=>boolean}>(48);
+    for(const l of list){
+      const ring=polygonTester(l.points),holes=(l.holes??[]).map(h=>polygonTester(h)),b=box(l.points);
+      index.add({l,b,inside:p=>ring(p)&&!holes.some(h=>h(p))},b as [number,number,number,number]);
+    }
+    return (x:number,z:number)=>index.at(x,z).find(a=>near(x,z,a.b)&&a.inside([x,z]));
+  };
+  // Where a reviewed stand lies over an older outline, the stand describes the trees.
+  const forestAt=areas([...forestPolygons].sort((a,b)=>Number(Boolean(b.canopy))-Number(Boolean(a.canopy)))),lawnAt=areas(lawns),spaceAt=areas(spaces as {points:Point[]}[]);
   const observedIndex=new SpatialIndex<typeof observed[number]>();for(const t of observed)observedIndex.add(t,[t.position[0]-2.5,t.position[1]-2.5,t.position[0]+2.5,t.position[1]+2.5]);
   // Keep the original stream intact; append a separate deterministic stream
   // over the same district. Dated masks/holes, not the current-year forest,
@@ -243,7 +258,9 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
   const originalCount=14400+extendedCount,denseRandom=seeded(data.meta.seed^0x5f3759df);
   const extraCount=Math.ceil((extendedCount||14400)*(FOREST_DENSITY_MULTIPLIER-1));
   const buildingIds=new Set(buildings.map(b=>b.id));
-  const structures=collision.colliders.filter(c=>buildingIds.has(c.id)||buildings.some(b=>c.id.startsWith(b.id+'-'))).map(c=>({
+  // Colliders of a house carry its id, alone or before a dash.
+  const ofBuilding=(id:string)=>{for(let i=id.indexOf('-');i>=0;i=id.indexOf('-',i+1))if(buildingIds.has(id.slice(0,i)))return true;return buildingIds.has(id);};
+  const structures=collision.colliders.filter(c=>ofBuilding(c.id)).map(c=>({
     polygon:c.polygon,bounds:[Math.min(...c.polygon.map(p=>p[0]))-1,Math.min(...c.polygon.map(p=>p[1]))-1,Math.max(...c.polygon.map(p=>p[0]))+1,Math.max(...c.polygon.map(p=>p[1]))+1]
   }));
   const houses=new SpatialIndex<Building>(),solids=new SpatialIndex<typeof structures[number]>();
@@ -260,9 +277,10 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
     const size=6+rng()*6,rotation=rng()*Math.PI*2,variant=Math.floor(rng()*3),accept=rng();
     if(!extra&&i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
     if(accept>density)continue;
+    const forest=forestAt(x,z);
+    if(!forest||spaceAt(x,z)||lawnAt(x,z))continue;
     const court=courtBounds.some(({c,b:bounds})=>near(x,z,bounds)&&(inPolygon([x,z],c.points)||c.points.some((a,i)=>{const b=c.points[(i+1)%c.points.length],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<('track' in c&&c.track?8:2);})));
-    const forest=!court&&!spaceBounds.some(({s,b})=>near(x,z,b)&&inPolygon([x,z],s.points))&&!lawnBounds.some(({l,b})=>near(x,z,b)&&inLand([x,z],l))&&forestBounds.find(({l,b})=>near(x,z,b)&&inLand([x,z],l));
-    if(!forest)continue;
+    if(court)continue;
     // Large mature crowns occupy more ground. Keep the base sample and
     // skip infill there, without changing the seed stream outside this stand.
     const mature=forest.l.stand==='mature';
@@ -273,16 +291,24 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
       // No extra trunk colliders, and the same clearance as a mature tree.
       const h=size*.24,y=ground(x,z);
       const p=new Vector3(x,y+h*.42,z);
-      batches.add('canopy-'+variant,'sphere',mats['leaf'+variant],p,new Vector3(h*1.25,h,h),rotation);
+      batches.add('canopy-0','sphere',mats.crown,p,new Vector3(h*1.25,h,h),rotation,0,CROWNS[variant]);
       for(let j=0;j<2;j++)batches.add('leaves-'+variant,'plane',mats['spray'+variant],p,new Vector3(h*1.6,h*1.4,1),rotation+j*Math.PI/2);
       continue;
     }
-    const h=size*age*(mature?1.54:1),y=ground(x,z),id='tree-'+i;
-    batches.add('tree-trunks-'+variant,'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
+    const tall=mature?forest.l.canopy:undefined,h=size*age*(tall?.height??(mature?1.54:1)),y=ground(x,z),id='tree-'+i;
+    if(tall&&seeded(i*71+9)()<tall.spruce){
+      // Four stacked cones and a trunk; no leaf planes, so a mixed wood is lighter to draw.
+      const wide=h*(.15+.05*seeded(i*37+5)());
+      batches.add('tree-trunks-bark','cylinder',mats.bark,new Vector3(x,y+h*.4,z),new Vector3(h*.02,h*.8,h*.02),rotation);
+      for(let j=0;j<4;j++){const d=wide*(2.15-j*.44);batches.add('canopy-spruce','cone',mats.spruce,new Vector3(x,y+h*(.33+j*.166),z),new Vector3(d,h*.36,d),rotation+j);}
+      collision.colliders.push({id,polygon:[[x-.15,z-.15],[x+.15,z-.15],[x+.15,z+.15],[x-.15,z+.15]],bottom:y,top:y+h*.72});
+      trees.push({id,position:[x,z],size:h});continue;
+    }
+    batches.add('tree-trunks-'+(variant===0?'birch':'bark'),'cylinder',variant===0?mats.birch:mats.bark,new Vector3(x,y+h*.40,z),new Vector3(.22*age,h*.8,.22*age),rotation);
     const clusterRandom=seeded(i*43+4);
     for(let j=0;j<(mature?3:5);j++) {
       const angle=j*2.4,rad=j===0?0:h*.18,cy=y+h*(.62+clusterRandom()*.24);
-      batches.add('canopy-'+variant,'sphere',mats['leaf'+variant],new Vector3(x+Math.cos(angle)*rad,cy,z+Math.sin(angle)*rad),new Vector3(h*.35,h*(.34+clusterRandom()*.1),h*.34),rotation+j);
+      batches.add('canopy-0','sphere',mats.crown,new Vector3(x+Math.cos(angle)*rad,cy,z+Math.sin(angle)*rad),new Vector3(h*.35,h*(.34+clusterRandom()*.1),h*.34),rotation+j,0,CROWNS[variant]);
       // Several interleaved planes give irregular leafy edges around each cluster.
       for(let k=0;k<3;k++)batches.add('leaves-'+variant,'plane',mats['spray'+variant],new Vector3(x+Math.cos(angle)*rad,cy,z+Math.sin(angle)*rad),new Vector3(h*.52,h*.55,1),rotation+k*Math.PI/3,Math.sin(j)*.3);
     }
@@ -322,7 +348,7 @@ export function vegetation(data:WorldData,buildings:Building[],year:Year,density
           const cy=y+h*(i===0?.81:.57+rand()*.15);
           const center=new Vector3(x+off*Math.cos(angle),cy,z+off*Math.sin(angle));
           const size=width*(.94+rand()*.22);
-          batches.add('canopy-'+variant,'sphere',mats['leaf'+variant],center,new Vector3(size,h*(birch?.42:.37),size*.94),angle);
+          batches.add('canopy-0','sphere',mats.crown,center,new Vector3(size,h*(birch?.42:.37),size*.94),angle,0,CROWNS[variant]);
           batches.add('leaves-'+variant,'plane',mats['spray'+variant],center,new Vector3(size*1.52,h*.56,1),angle+.55,(rand()-.5)*.8);
         }
       }
@@ -412,6 +438,7 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       const c=Math.cos(yaw),s=Math.sin(yaw),r=2.1,polygon:Point[]=[[-r,-r],[r,-r],[r,r],[-r,r]].map(([px,pz])=>[x+px*c+pz*s,z-px*s+pz*c]);
       collision.colliders.push({id:object.id,polygon,bottom:y,top:y+2.9});
     } else if(object.kind.startsWith('play-')||object.kind==='sign-board'||object.kind==='trail-barrier'||object.kind==='forest-swing'||object.kind==='outdoor-gym') {
+      if(object.kind==='sign-board'&&object.color)mats['paint-'+object.color]??=painted(mats.trim,object.color);
       playEquipment(object,x,y,z,yaw,batches,mats);
     } else if(object.kind==='fence') {
       const length=object.length??4,green=object.color==='green';
@@ -430,6 +457,9 @@ export function streetFurniture(data:WorldData,year:Year,batches:Batches,mats:Re
       collision.colliders.push({id:object.id,polygon,bottom:y,top:y+height});
     }
   }
+}
+function painted(base:StandardMaterial,color:string){
+  const m=base.clone('sign-'+color);m.diffuseColor=Color3.FromHexString(color);return m;
 }
 function bench(batch:Batches,mats:Record<string,StandardMaterial>,x:number,z:number,yaw:number,ground=terrainHeight) {
   const y=ground(x,z);
@@ -551,6 +581,10 @@ function playEquipment(o:EnvObject,x:number,y:number,z:number,yaw:number,b:Batch
     for(let i=0;i<9;i++)box('barrier',i%2?m.playRed:m.trim,(i-4)*.45,.95,0,.45,.12,.1);
     box('barrier-plate',m.trim,.25,.76,0,.62,.34,.06);
   } else if(o.kind==='sign-board'){
-    for(const a of [-.45,.45])post(m.metal,a,0,1.9,.05);box('sign-boards',m.trim,0,1.45,0,1.0,.85,.04);
+    // `width` and `height` are of the board itself, its foot stands 0.9 m over the ground.
+    const w=o.width??1,h=o.height??(w>2?1.5:.85),foot=o.height||w>2?.9:1.025,legs=Math.max(1,Math.round(w/2.2));
+    for(let i=0;i<=legs;i++)post(m.metal,-w*.45+w*.9*i/legs,0,foot+h+.02,.05);
+    box('sign-boards',m.trim,0,foot+h/2,0,w,h,.04);
+    if(o.color)box('sign-boards-'+o.color,m['paint-'+o.color],0,foot+h/2,0,w-.16,h-.16,.07);
   }
 }

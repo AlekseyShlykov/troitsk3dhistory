@@ -66,6 +66,8 @@ export interface Building {
   tags: Record<string, string>; background?: boolean;
   architecture?: Attribute<{bayWidth?:number;floorHeight?:number;balconyEvery?:number;balconyDepth?:number;facadeColor?:string}>;
   entrances?:Attribute<Entrance[]>;
+  /** Numbered entrances from public cards when the doors are drawn as facade details. */
+  entranceCards?:Attribute<Entrance[]>;
   stairwells?:Attribute<number>;
   entranceDesign?:Attribute<EntranceDesign>;
   appearance?:Attribute<{from:number;facadeColor:string;balconyEdges:number[];balconyEvery:number;balconyWidth:number;balconyDepth:number;glazedShare?:number;roofRooms?:boolean;bands?:boolean;pairedBalconies?:boolean;blankEdges?:number[];balconyColumns?:{edge:number;fractions:number[];width?:number;shapes?:('rectangular'|'slope-left'|'slope-right')[]}[];plinthColor?:string;plinthHeight?:number}>;
@@ -142,7 +144,7 @@ export interface Landmark {flowers?:boolean;treeHeight?:number;id:string;kind:'c
   variant?:'twin'|'stack';elevation?:number;tiers?:number;
   rings?:{s:number;d:number;r:number;from:number;to:number;h:number}[];towers?:{s:number;d:number;r:number;h:number;cap?:'flat'|'cone'}[];sand?:{s:number;d:number;r:number};benches?:{s:number;d:number;yaw:number;back:boolean}[];flowerbed?:{s:number;d:number;r:number};position:Point;points?:Point[];yaw?:number;width?:number;depth?:number;height?:number;radius?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
 export interface Road { trafficIsland?:boolean;id: string; name: string; kind: string; width: number; points: Point[]; surface?: string; periods?:RoadPeriod[];sidewalk?:string;geometryNote?:string;crossSection?:CrossSection }
-export interface Land { id: string; kind: string; stand?:'mature'; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
+export interface Land { id: string; kind: string; stand?:'mature'; /** Share of spruce and height factor of an old mixed wood. */ canopy?:{spruce:number;height:number}; points: Point[];holes?:Point[][];periods?:PeriodEvidence[] }
 export interface Evidence {
   id: string; title: string; url: string; kind: string; license: string;
   status: string; notes: string; accessed: string;
@@ -154,7 +156,7 @@ export interface BusStop {
 }
 export interface Fence {id:string;points:Point[];style:'picket'|'rail'|'guard'|'mesh'|'chain-link'|'solid-metal'|'boards'|'concrete'|'po2';height:number;color:string;from:Year;to:Year;gaps?:{segment:number;start:number;end:number}[];/** Colour of the brick or stone pillars between the panels. */pillars?:string;/** A plain wall instead of framed concrete panels. */smooth?:boolean;confidence:Confidence;evidence:string[];note:string}
 export interface SportsArea {id:string;name:string;points:Point[];kind:'football'|'basketball'|'tennis'|'volleyball';track?:boolean;historic?:boolean;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
-export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'solid'|'double'|'none';edges:boolean;confidence:Confidence;evidence:string[];note:string}
+export interface RoadMarking {route:string;from:Year;to:Year;center:'dashed'|'solid'|'double'|'median'|'none';edges:boolean;/** All lanes of both directions; draws the broken lines between them. */lanes?:number;confidence:Confidence;evidence:string[];note:string}
 /** River, its lower channel or a brook. `level` is an absolute height; a brook follows the ground,
  * and for the weir it is the top of the crest. */
 export interface WaterBody {id:string;name:string;kind:'sheet'|'channel'|'stream'|'dam'|'pier'|'pipe';points:Point[];shore?:Point[];/** Outline that stops a walker, with the piers of that year cut out. */shores?:Record<string,Point[]>;/** L, R, E(nd), S(tart). */rails?:string;color?:string;roof?:{height:number;color:string};width?:number;level?:number;from:Year;to:Year;confidence:Confidence;evidence:string[];note:string}
@@ -176,7 +178,7 @@ export interface WorldData {
     spaces?:PublicSpace[];landmarks?:Landmark[];
     busStops?:BusStop[];
     trees: {id:string;position:Point;sourcePosition?:Point;height:number;from?:number;to?:number;species?:'spruce'|'birch'|'broadleaf';crownRadius?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
-    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board'|'trail-barrier'|'forest-swing'|'outdoor-gym'|'monument';width?:number;depth?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
+    objects: {id:string;kind:'bench'|'fence'|'garage'|'bin'|'lamp'|'exercise'|'playground'|'play-surface'|'play-complex'|'play-tower'|'play-swing'|'play-rocker'|'play-ring'|'play-arch'|'play-climber'|'play-carousel'|'sign-board'|'trail-barrier'|'forest-swing'|'outdoor-gym'|'monument';width?:number;depth?:number;height?:number;color?:string;position:Point;yaw?:number;from?:number;to?:number;length?:number;confidence?:Confidence;evidence?:string[];note?:string}[];
     courts?: {id:string;name:string;points:Point[];from:Year;to:Year;style?:'wood-low'|'modern';boardHeight?:number;confidence:Confidence;evidence:string[];note:string}[];
     paths: (Road&{from?:number;to?:number})[]; removed_ids:string[];
     terrainCuts?:TerrainCut[];
