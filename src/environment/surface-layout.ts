@@ -67,6 +67,10 @@ export function splitSurfaceAtLine(q:GroundStrip,a:Point,b:Point):GroundStrip[]{
  }
  return result;
 }
+function inside(p:Point[],x:number,z:number){
+ const sign=area(p)>=0?1:-1;
+ return p.every((a,i)=>{const b=p[(i+1)%p.length];return sign*((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]))>=-EPS;});
+}
 /** Broad phase is shared by road overlap resolution and terrain grass holes. */
 export class SurfaceMask {
  private cell=12;private buckets=new Map<string,{p:Point[];b:number[];priority:number;q:GroundStrip}[]>();
@@ -127,6 +131,11 @@ export class SurfaceMask {
   return false;
  }
  private each(b:number[],fn:(key:string)=>void){for(let x=Math.floor(b[0]/this.cell);x<=Math.floor(b[2]/this.cell);x++)for(let z=Math.floor(b[1]/this.cell);z<=Math.floor(b[3]/this.cell);z++)fn(x+':'+z);}
+ /** Whether any of the surfaces lies at this place. */
+ covers([x,z]:Point){
+  const c=this.cell;
+  return !!this.buckets.get(Math.floor(x/c)+':'+Math.floor(z/c))?.some(({p,b})=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]&&inside(p,x,z));
+ }
  cut(q:GroundStrip,abovePriority=-Infinity):GroundStrip[]{
   if(!convex(q))return triangles(q).flatMap(tri=>this.cut(tri,abovePriority));
   const original=ring(q),seen=new Set<object>();let pieces=[{p:original,b:q.bounds}],changed=false;

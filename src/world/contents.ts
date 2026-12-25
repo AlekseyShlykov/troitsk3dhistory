@@ -2,7 +2,7 @@ import type {Scene} from '@babylonjs/core/scene';
 import type {Mesh} from '@babylonjs/core/Meshes/mesh';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {hockeyCourt} from '../environment/courts';
-import {renderFences} from '../environment/fences';
+import {fencesInSteps} from '../environment/fences';
 import {renderHedge} from '../environment/hedges';
 import {playObjectGround,renderPlayObject} from '../environment/play-objects';
 import {powerLinesAt,renderTower,towersAt} from '../environment/power-lines';
@@ -86,6 +86,6 @@ export function* buildProps(c:Contents,year:Year,shop:Workshop){
   for(const hedge of c.hedges)renderHedge(scene,hedge,batches,shop);
   yield;
   for(const sport of c.sports)sportsDetails(sport,batches,mats);
-  if(c.fences.length){yield;renderFences(scene,c.fences,batches,shop,meshes,shapes);}
+  if(c.fences.length){yield;yield* fencesInSteps(scene,c.fences,batches,shop,meshes,shapes);}
   yield;
 }

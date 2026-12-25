@@ -12,7 +12,7 @@ import type {Fence,Point,WorldData,Year} from '../world/types';
 import type {Solids} from '../player/collision';
 import {Batches} from './batch';
 import {terrainHeight} from '../world/math';
-import {material,named,paint} from './materials';
+import {material,named} from './materials';
 import {SECTOR} from './sector';
 import {fadeBeyond,placeInstances,Shapes} from '../world/upload';
 export {fencesAt} from '../timeline/environment';
@@ -72,11 +72,20 @@ function po2Shape(scene:Scene,a:FenceAsset){
  VertexData.ComputeNormals(a.positions,a.indices,normals);vd.positions=a.positions;vd.indices=a.indices;vd.normals=normals;vd.uvs=a.uvs;vd.applyToMesh(mesh);
  return mesh;
 }
-/** The distant slab. The bottom 0.75 m of the 2.75 m source is buried: it keeps
- * the full width, thickness, top and slope of a panel at the same anchors. */
-function slabShape(scene:Scene){
+/** The distant slab. The bottom of the source is buried: it keeps the full width,
+ * thickness, top and slope of a panel at the same anchors, and wears a picture of
+ * the model (back | front, `scripts/assets/fence_po2_far.py`), so that nothing
+ * changes along a fence that is seen to its end. */
+export function slabShape(scene:Scene){
  const mesh=new Mesh('fence-po2-slab',scene),slab=CreateBoxVertexData({width:1,height:.82,depth:.16});
- slab.transform(Matrix.Translation(.5,.59,0));slab.applyToMesh(mesh);return mesh;
+ slab.transform(Matrix.Translation(.5,.59,0));
+ const p=slab.positions!,n=slab.normals!,uv=slab.uvs!;
+ for(let i=0;i<p.length/3;i++){
+  const x=p[i*3],y=p[i*3+1],front=n[i*3+2]>.5;
+  // Top and ends show the plain rim of the panel.
+  uv[i*2]=Math.abs(n[i*3+2])>.5?(front?.5:0)+.004+x*.492:.51+.012*(p[i*3+2]>0?1:0);uv[i*2+1]=1-y;
+ }
+ slab.applyToMesh(mesh);return mesh;
 }
 /** Tall grey or painted concrete is cast in panels; low parapets, brick and retaining walls stay plain. */
 export function isFramed(f:Fence){
@@ -88,8 +97,12 @@ export function po2Tint(color:string){
  const [r,g,b]=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
  return Math.max(r,g,b)-Math.min(r,g,b)>40?color:'';
 }
-const po2ModelMaterial=(scene:Scene,a:FenceAsset,tint='')=>named(scene,'fence-po2-model'+tint,()=>{
- const m=new StandardMaterial('fence-po2-model'+tint,scene);m.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/fences/${a.texture}`,scene,true,false,Texture.BILINEAR_SAMPLINGMODE);m.specularColor.set(.05,.05,.05);m.backFaceCulling=false;
+const FAR_PANEL='po2-far.webp';
+const po2ModelMaterial=(scene:Scene,picture:string,tint='')=>named(scene,'fence-po2-'+picture+tint,()=>{
+ const far=picture===FAR_PANEL,m=new StandardMaterial('fence-po2-'+(far?'distant':'model')+tint,scene);
+ // With smaller copies of the picture the concrete stays calm at a distance and along the fence.
+ const skin=new Texture(`${import.meta.env.BASE_URL}assets/fences/${picture}`,scene,false,false,Texture.TRILINEAR_SAMPLINGMODE);skin.anisotropicFilteringLevel=8;if(far)skin.wrapU=skin.wrapV=Texture.CLAMP_ADDRESSMODE;
+ m.diffuseTexture=skin;m.specularColor.set(.05,.05,.05);m.backFaceCulling=false;
  // Typical Troitsk PO-2 panels are whitewashed: lift the source's dark concrete.
  m.diffuseColor.set(1.75,1.75,1.7);m.emissiveColor.set(.12,.12,.12);
  if(tint){const c=Color3.FromHexString(tint);m.diffuseColor.set(c.r*2.3,c.g*2.3,c.b*2.3);m.emissiveColor.set(c.r*.14,c.g*.14,c.b*.14);}
@@ -111,7 +124,10 @@ function framedPanel(scene:Scene){
  for(let k=0;k<60;k++){c.fillStyle=`rgba(80,74,62,${.03+rnd()*.06})`;c.beginPath();c.ellipse(rnd()*256,120+rnd()*72,4+rnd()*16,2+rnd()*9,0,0,Math.PI*2);c.fill();}
  tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;tex.anisotropicFilteringLevel=4;tex.update(false);return tex;
 }
-export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Solids,meshes:Mesh[],shapes=new Shapes(scene)){
+export function renderFences(...told:Parameters<typeof fencesInSteps>){for(const _ of fencesInSteps(...told));}
+/** Fences of a street, some hundred parts a step. */
+export function* fencesInSteps(scene:Scene,fs:Fence[],batch:Batches,collision:Solids,meshes:Mesh[],shapes=new Shapes(scene)):Generator<void,void>{
+ let done=0;
  const get=(f:Fence)=>{const key=f.style+f.color;return named(scene,'fence-'+key,()=>{
   const m=material(scene,'fence-'+key,f.color);
   if(f.style==='mesh'||f.style==='chain-link'){
@@ -134,6 +150,8 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Soli
   let net=wires.get(wire);if(!net)wires.set(wire,net={pos:[],uv:[],idx:[]});
   const {pos,uv,idx}=net;
   for(const {a,b} of fenceRuns(f)){
+   const parts={picket:8,boards:7,rail:1.2,guard:1.6}[f.style as string]??1;
+   if((done+=1+parts*Math.hypot(b[0]-a[0],b[1]-a[1]))>500){done=0;yield;}
    const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),at=(s:number,h:number)=>{const x=a[0]+dx*s/len,z=a[1]+dz*s/len;return new Vector3(x,terrainHeight(x,z)+h,z);},count=Math.max(1,Math.ceil(len/2.6));
    if(f.pillars){
     const stone=tintOf(f.pillars),n=Math.max(1,Math.round(len/3.4));
@@ -190,7 +208,7 @@ export function renderFences(scene:Scene,fs:Fence[],batch:Batches,collision:Soli
   // One thin-instance mesh per 96 m cell so off-screen fence runs are culled.
   const cells=new Map<string,{tint:string;list:Matrix[]}>();
   for(const {m,tint} of po2Matrices){const t=m.getTranslation(),key=Math.floor(t.x/PO2_CELL)+':'+Math.floor(t.z/PO2_CELL)+tint;if(!cells.has(key))cells.set(key,{tint,list:[]});cells.get(key)!.list.push(m);}
-  const paintOf=(tint:string)=>[po2ModelMaterial(scene,fenceAsset!,tint),tint?paint(scene,'fence-po2-far'+tint,tint):po2Material(scene,'#c7c5bc')];
+  const paintOf=(tint:string)=>[fenceAsset!.texture,FAR_PANEL].map(picture=>po2ModelMaterial(scene,picture,tint));
   for(const [key,{list,tint}] of cells){
    const buffer=new Float32Array(list.length*16);list.forEach((m,i)=>m.copyToArray(buffer,i*16));
    const place=(mesh:Mesh,coat:StandardMaterial)=>{mesh.material=coat;mesh.isPickable=false;mesh.receiveShadows=true;placeInstances(mesh,buffer);mesh.freezeWorldMatrix();meshes.push(mesh);return mesh;};

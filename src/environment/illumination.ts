@@ -1,9 +1,12 @@
 import {MaterialPluginBase} from '@babylonjs/core/Materials/materialPluginBase';
 import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
+import {RawTexture} from '@babylonjs/core/Materials/Textures/rawTexture';
+import {Constants} from '@babylonjs/core/Engines/constants';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {UniformBuffer} from '@babylonjs/core/Materials/uniformBuffer';
 import type {Scene} from '@babylonjs/core/scene';
+import type {Engine} from '@babylonjs/core/Engines/engine';
 import type {World} from '../world/world';
 import {seeded} from '../world/math';
 import type {Point} from '../world/types';
@@ -16,35 +19,55 @@ const TEXELS=1024,HALF=TEXELS;
  * paved surface. The map covers two kilometres around the walker and is painted anew when
  * they have left its middle, long before its edge comes out of the haze. */
 export function streetMap(scene:Scene){
-  const map=new DynamicTexture('street-illumination',TEXELS,scene,true);
-  map.wrapU=map.wrapV=Texture.CLAMP_ADDRESSMODE;
-  const c=map.getContext() as CanvasRenderingContext2D;
-  /** Corner of the map in metres. */
-  const corner:Point=[Infinity,Infinity];
-  const away=([x,z]:Point)=>Math.max(Math.abs(x-corner[0]-HALF),Math.abs(z-corner[1]-HALF))>HALF-724;
-  function paint(world:World,at:Point){
-    corner[0]=Math.round(at[0]/64)*64-HALF;corner[1]=Math.round(at[1]/64)*64-HALF;
-    const [x0,z0]=corner,inside=([x,z]:Point,pad:number)=>x>x0-pad&&x<x0+2*HALF+pad&&z>z0-pad&&z<z0+2*HALF+pad;
+  // Painted by the processor and sent over by strips: the browser would keep a canvas of its own on
+  // the graphics card and stop everything for half a second to read it back.
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=TEXELS;
+  const c=canvas.getContext('2d',{willReadFrequently:true}) as CanvasRenderingContext2D;
+  const layer=()=>{
+    const t=new RawTexture(null,TEXELS,TEXELS,Constants.TEXTUREFORMAT_RGBA,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);
+    t.name='street-illumination';t.wrapU=t.wrapV=Texture.CLAMP_ADDRESSMODE;return t;
+  };
+  let spare:RawTexture|undefined,job:Generator<void,void>|undefined;
+  /** What is shown, and the corner of it in metres. */
+  const shown={map:layer(),corner:[Infinity,Infinity] as Point};
+  const away=([x,z]:Point)=>Math.max(Math.abs(x-shown.corner[0]-HALF),Math.abs(z-shown.corner[1]-HALF))>HALF-724;
+  function* painting(buildings:World['buildings'],lights:World['lightSources'],at:Point):Generator<void,void>{
+    const x0=Math.round(at[0]/64)*64-HALF,z0=Math.round(at[1]/64)*64-HALF,inside=([x,z]:Point,pad:number)=>x>x0-pad&&x<x0+2*HALF+pad&&z>z0-pad&&z<z0+2*HALF+pad;
+    c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';
     c.fillStyle='#000';c.fillRect(0,0,TEXELS,TEXELS);
-    c.save();c.scale(.5,.5);c.translate(-x0,-z0);
-    c.lineJoin='round';
-    for(const b of world.buildings){
+    c.setTransform(.5,0,0,.5,-x0/2,-z0/2);c.lineJoin='round';let n=0;
+    for(const b of buildings){
       if(!inside(b.footprint[0],200))continue;
       c.beginPath();for(const [x,z] of b.footprint)c.lineTo(x,z);c.closePath();
       for(const [w,g] of [[15,35],[8,85],[4,175]]){
         c.lineWidth=w;c.strokeStyle='rgb(0,'+g+',0)';c.stroke();
       }
+      if(++n%16===0)yield;
     }
     c.globalCompositeOperation='lighten';
-    for(const {x,z,radius} of world.lightSources){
+    for(const {x,z,radius} of lights){
       if(!inside([x,z],radius))continue;
       const gradient=c.createRadialGradient(x,z,0,x,z,radius);
       gradient.addColorStop(0,'#ff0000');gradient.addColorStop(.4,'#a40000');gradient.addColorStop(1,'#000');
       c.fillStyle=gradient;c.fillRect(x-radius,z-radius,radius*2,radius*2);
+      if(++n%32===0)yield;
     }
-    c.restore();map.update(false);
+    const next=spare??layer(),engine=scene.getEngine() as Engine,ROWS=64;
+    for(let y=0;y<TEXELS;y+=ROWS){
+      const {data}=c.getImageData(0,y,TEXELS,ROWS);yield;
+      engine.updateTextureData(next.getInternalTexture()!,new Uint8Array(data.buffer),0,y,TEXELS,ROWS,0,0,y+ROWS===TEXELS);yield;
+    }
+    spare=shown.map;shown.map=next;shown.corner=[x0,z0];
   }
-  return {map,paint,corner,away};
+  /** All at once, behind a cover. */
+  function paint(world:World,at:Point){job=undefined;for(const _ of painting(world.buildings,world.lightSources,at)){/* to the end */}}
+  /** Keep the map around the walker: `budget` milliseconds of painting a frame when they have come far. */
+  function follow(world:World,at:Point,budget:number){
+    if(!job&&away(at))job=painting(world.buildings,world.lightSources,at);
+    if(!job)return;
+    for(const end=performance.now()+budget;performance.now()<end;)if(job.next().done){job=undefined;return;}
+  }
+  return {shown,paint,follow};
 }
 
 class SurfaceLighting extends MaterialPluginBase{
@@ -56,8 +79,8 @@ class SurfaceLighting extends MaterialPluginBase{
   getSamplers(samplers:string[]){samplers.push('streetMap');}
   bindForSubMesh(u:UniformBuffer){
     u.updateFloat4('streetState',this.light.night,this.light.wet*this.sheen,this.light.day,this.light.modern);
-    u.updateFloat2('streetCorner',this.street.corner[0],this.street.corner[1]);
-    u.setTexture('streetMap',this.street.map);
+    u.updateFloat2('streetCorner',this.street.shown.corner[0],this.street.shown.corner[1]);
+    u.setTexture('streetMap',this.street.shown.map);
   }
   getCustomCode(stage:string):Record<string,string>|null{
     if(stage!=='fragment')return null;

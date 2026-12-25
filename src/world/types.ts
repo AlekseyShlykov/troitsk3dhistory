@@ -11,6 +11,8 @@ export interface Elevation {
 export interface PeriodEvidence {year:Year;confidence:Confidence;evidence:string[];note?:string}
 export interface CrossSection {
   lift?:number;kerbSides?:('left'|'right')[];kerbWidth?:number;kerbLift?:number;
+  /** No kerb where hard paving goes on beyond it: between two lanes, along a car park. A side: there only. */
+  kerbsYield?:boolean|'left'|'right';
   /** Short, inferred flush transition where a raised approach meets a drive. */
   endLift?:number;endKerbLift?:number;taperLength?:number;flare?:number;
   /** Inferred soil grading outside an attributed kerb, clipped by all paving. */

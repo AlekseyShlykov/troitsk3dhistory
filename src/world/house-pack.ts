@@ -45,12 +45,19 @@ export function encode(values:Int32Array,stride:number){
   return {planes,bytes};
 }
 export function decode(bytes:Uint8Array,count:number,stride:number,planes:number){
+  const steps=decoding(bytes,count,stride,planes);
+  for(;;){const {done,value}=steps.next();if(done)return value;}
+}
+/** So many numbers are unfolded in a step: a millisecond or two. */
+const STEP=48000;
+function* decoding(bytes:Uint8Array,count:number,stride:number,planes:number):Generator<void,Int32Array>{
   const out=new Int32Array(count),rows=count/stride,second=count,third=2*count,fourth=3*count;
-  if(planes)for(let c=0;c<stride;c++){
-    let last=0,k=c*rows;const end=k+rows;let i=c;
+  if(planes)for(let c=0;c<stride;c++)for(let row=0,last=0;row<rows;){
+    let k=c*rows+row,i=c+row*stride;row=Math.min(rows,row+STEP);const end=c*rows+row;
     if(planes===1)for(;k<end;k++,i+=stride){const x=bytes[k];out[i]=last=(x>>>1^-(x&1))+last|0;}
     else if(planes===2)for(;k<end;k++,i+=stride){const x=bytes[k]|bytes[k+second]<<8;out[i]=last=(x>>>1^-(x&1))+last|0;}
     else for(;k<end;k++,i+=stride){const x=bytes[k]|bytes[k+second]<<8|bytes[k+third]<<16|(planes>3?bytes[k+fourth]<<24:0);out[i]=last=(x>>>1^-(x&1))+last|0;}
+    if(rows>STEP/4)yield;
   }
   return out;
 }
@@ -126,7 +133,7 @@ export function openHouses(bytes:Uint8Array,year:Year,key:string):HousePack{
 /** Unfold the numbers of a pack, a column a step. */
 export function* unfold({packed,columns}:HousePack):Generator<void,Int32Array[]>{
   const places:Int32Array[]=[];
-  for(const [i,{count,planes}] of columns.entries()){places.push(decode(packed[i],count,STRIDES[i],planes));if(count>50000)yield;}
+  for(const [i,{count,planes}] of columns.entries()){places.push(yield* decoding(packed[i],count,STRIDES[i],planes));if(count>12000)yield;}
   return places;
 }
 /** Give a fresh paint the changes that were noted down. */

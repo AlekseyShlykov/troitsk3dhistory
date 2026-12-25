@@ -39,6 +39,14 @@ describe('the picture on a graphics card that cannot keep up',()=>{
     // Fast enough only while soft: few changes in five minutes.
     const edge=new Resolution(1),late=(s:number)=>s<1.15?26:16.7;play(edge,20,late);expect(play(edge,300,late)).toBeLessThan(16);
   });
+  it('does not make a new canvas again and again on the way',()=>{
+    const r=new Resolution(1),steps:number[]=[];
+    for(let t=0,i=0;t<120;i++){const ms=8+30/r.scale**2+(i%7===0?6:0);t+=ms/1000;if(r.update(ms,false,false))steps.push(t);}
+    expect(steps.length).toBeLessThanOrEqual(2);expect(r.scale).toBeGreaterThan(1.2);
+    // There is time again: the sharp picture comes back at a stop, not on the move.
+    for(let t=0;t<60;t+=.012)expect(r.update(12,false,false)).toBe(false);
+    play(r,60,()=>12);expect(r.scale).toBe(1);
+  });
   it('does not judge by pauses, hidden pages or streets being built',()=>{
     const r=new Resolution(1);for(let i=0;i<2000;i++)r.update(60,true);for(let i=0;i<100;i++)r.update(900);expect(r.scale).toBe(1);
   });

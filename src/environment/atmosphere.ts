@@ -78,7 +78,7 @@ export function createAtmosphere(scene:Scene,sun:DirectionalLight,ambient:Hemisp
     if(rain.mesh.isVisible)rain.mat.setFloat('seconds',elapsed).setVector3('eye',scene.activeCamera!.position);
     return angle;
   }
-  /** Keep the map of lamp pools around the walker. */
-  function follow(world:World,at:Point){if(shown&&atlas.away(at))atlas.paint(world,at);}
+  /** Keep the map of lamp pools around the walker. Call every frame. */
+  function follow(world:World,at:Point,budget:number){if(shown)atlas.follow(world,at,budget);}
   return {adopt,configure,follow,tick,refresh,light};
 }

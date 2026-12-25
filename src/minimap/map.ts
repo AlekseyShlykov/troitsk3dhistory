@@ -6,7 +6,11 @@ import { roadsAt, landAt } from '../timeline/environment';
 import {courtsAt} from '../timeline/environment';
 import {parkingAt} from '../timeline/environment';
 import {isPedestrian,isUnpaved} from '../environment/surfaces';
+import {rectOf,type Rect} from '../environment/sector';
 import {sportsAt,fencesAt,spacesAt} from '../timeline/environment';
+
+type Lists={land:ReturnType<typeof landAt>;roads:Road[];parking:ReturnType<typeof parkingAt>;spaces:ReturnType<typeof spacesAt>;courts:ReturnType<typeof courtsAt>;sports:ReturnType<typeof sportsAt>;fences:ReturnType<typeof fencesAt>};
+interface Tile {layer:HTMLCanvasElement;x:number;z:number;key:string;buildings:Building[];roads:Road[]}
 
 // Canvas2D only; no map tiles, runtime API key, or backend required.
 export class MapView {
@@ -43,23 +47,26 @@ export class MapView {
       let whole=this.whole;
       if(!whole||whole.key!==key||whole.buildings!==buildings||whole.roads!==this.data.roads){
         const layer=whole?.layer??document.createElement('canvas');layer.width=w;layer.height=h;
-        this.base(layer.getContext('2d')!,buildings,ratio,full,at);
+        for(const _ of this.base(layer.getContext('2d')!,buildings,ratio,full,at)){/* at once */}
         whole=this.whole={key,layer,buildings,roads:this.data.roads};
       }
       ctx.drawImage(whole.layer,0,0);
     }else if(player&&w>0&&h>0){
-      // A local overscan tile moves beneath the arrow. Repaint roads, woods
-      // and buildings only on crossing its margin or changing the snapshot.
-      let tile=this.tile;
-      if(!tile||tile.key!==key||tile.buildings!==buildings||tile.roads!==this.data.roads||
-          Math.abs(tile.x-this.cx)*this.scale>w/2||Math.abs(tile.z-this.cz)*this.scale>h/2){
-        const layer=tile?.layer??document.createElement('canvas');
-        layer.width=2*w;layer.height=2*h;
-        this.base(layer.getContext('2d')!,buildings,ratio,false,p=>{
-          const [x,y]=at(p);return [x+w/2,y+h/2];
-        });
-        tile=this.tile={key,x:this.cx,z:this.cz,layer,buildings,roads:this.data.roads};
+      // A local overscan tile moves beneath the arrow. Roads, woods and buildings are painted again
+      // a little every frame, well before the walker comes to its margin; `work` goes on with it.
+      const fits=(t?:Tile):t is Tile=>!!t&&t.key===key&&t.buildings===buildings&&t.roads===this.data.roads;
+      const off=(t:Tile)=>Math.max(Math.abs(t.x-this.cx)*this.scale/w,Math.abs(t.z-this.cz)*this.scale/h);
+      if(this.next&&(!fits(this.next)||off(this.next)>.45))this.next=undefined;
+      if(!this.next&&(!fits(this.tile)||off(this.tile)>.22)){
+        const layer=this.spare??document.createElement('canvas');this.spare=undefined;
+        if(layer.width!==2*w||layer.height!==2*h){layer.width=2*w;layer.height=2*h;}
+        const {cx,cz,scale}=this;
+        this.next={key,x:cx,z:cz,layer,buildings,roads:this.data.roads,
+          steps:this.base(layer.getContext('2d')!,buildings,ratio,false,([x,z])=>[w+(x-cx)*scale,h-(z-cz)*scale])};
       }
+      // Without a picture for this place there is nothing to show meanwhile.
+      if(this.next&&(!fits(this.tile)||off(this.tile)>.5))this.work(Infinity);
+      const tile=this.tile!;
       const left=w/2+(this.cx-tile.x)*this.scale,top=h/2-(this.cz-tile.z)*this.scale;
       ctx.drawImage(tile.layer,Math.round(left),Math.round(top),w,h,0,0,w,h);
     }
@@ -82,48 +89,67 @@ export class MapView {
     ctx.strokeStyle='#b5c1b0';ctx.lineWidth=ratio;ctx.beginPath();ctx.moveTo(14*ratio,h-18*ratio);ctx.lineTo(14*ratio+pixels,h-18*ratio);ctx.stroke();
     ctx.textAlign='left';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText(metres+' м',14*ratio,h-24*ratio);
   }
-  private tile?:{layer:HTMLCanvasElement;x:number;z:number;key:string;buildings:Building[];roads:Road[]};
-  private whole?:{layer:HTMLCanvasElement;key:string;buildings:Building[];roads:Road[]};
-  private drawn?:{year:Year;roads:Road[];list:Road[]};
-  /** Roads of the year. The list is gathered again only when the year or the map changes. */
-  private get roads(){
-    const {data:{roads},year}=this;
-    if(this.drawn?.roads!==roads||this.drawn.year!==year)this.drawn={year,roads,list:roadsAt(this.data,year)};
-    return this.drawn.list;
+  /** Go on painting the surroundings for about `budget` milliseconds. Call every frame. */
+  work(budget:number){
+    const {next}=this;if(!next)return;
+    for(const end=performance.now()+budget;!next.steps.next().done;)if(performance.now()>=end)return;
+    this.spare=this.tile?.layer;this.tile=next;this.next=undefined;
   }
-  private base(ctx:CanvasRenderingContext2D,buildings:Building[],ratio:number,full:boolean,at:(p:Point)=>Point){
-    const {width,height}=ctx.canvas;
+  private tile?:Tile;private next?:Tile&{steps:Generator<void,void>};private spare?:HTMLCanvasElement;
+  private whole?:{layer:HTMLCanvasElement;key:string;buildings:Building[];roads:Road[]};
+  private drawn?:{year:Year;roads:Road[];lists:Lists};
+  /** What is on the map in the year. It is gathered again only when the year or the map changes. */
+  private get lists(){
+    const {data,data:{roads},year}=this;
+    if(this.drawn?.roads!==roads||this.drawn.year!==year)this.drawn={year,roads,lists:{
+      land:landAt(data,year).filter(l=>['forest','wood','grass','playground'].includes(l.kind)),roads:roadsAt(data,year),
+      parking:parkingAt(data,year),spaces:spacesAt(data,year),courts:courtsAt(data,year),sports:sportsAt(data,year),fences:fencesAt(data,year)}};
+    return this.drawn.lists;
+  }
+  private boxes=new WeakMap<Point[],Rect>();
+  /** One step for every few outlines. The caller's place must not change on the way. */
+  private *base(ctx:CanvasRenderingContext2D,buildings:Building[],ratio:number,full:boolean,at:(p:Point)=>Point):Generator<void,void>{
+    const {width,height}=ctx.canvas,{lists,scale,year}=this;let n=0;
     /** Whether an outline can touch the picture. */
     const seen=(points:Point[],margin=4*ratio)=>{
-      let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
-      for(const p of points){const [x,y]=at(p);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+      let box=this.boxes.get(points);if(!box)this.boxes.set(points,box=rectOf(points));
+      const [x0,y1]=at([box[0],box[1]]),[x1,y0]=at([box[2],box[3]]);
       return x1>=-margin&&y1>=-margin&&x0<=width+margin&&y0<=height+margin;
     };
+    ctx.setLineDash([]);
     ctx.fillStyle='#1c302b';ctx.fillRect(0,0,width,height);
     if(this.relief&&this.dem) {
       const d=this.dem,p=at([d.x0,d.z0+(d.rows-1)*d.step]);
-      ctx.imageSmoothingEnabled=true;ctx.drawImage(this.relief,...p,(d.columns-1)*d.step*this.scale,(d.rows-1)*d.step*this.scale);
+      ctx.imageSmoothingEnabled=true;ctx.drawImage(this.relief,...p,(d.columns-1)*d.step*scale,(d.rows-1)*d.step*scale);yield;
     }
-    for(const l of landAt(this.data,this.year)) {
-      if(!['forest','wood','grass','playground'].includes(l.kind)||!seen(l.points))continue;
+    for(const l of lists.land) {
+      if(!seen(l.points))continue;
       ctx.beginPath();for(const ring of [l.points,...(l.holes??[])]){ring.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();}ctx.fillStyle=l.kind==='playground'?'#42534a':'#2d4437';ctx.fill('evenodd');
+      if(++n%12===0)yield;
     }
-    for(const r of this.roads) {
-      if(!seen(r.points,r.width*this.scale+4*ratio))continue;
+    for(const r of lists.roads) {
+      if(!seen(r.points,r.width*scale+4*ratio))continue;
       ctx.beginPath();r.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});
-      ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*this.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle=isUnpaved(r)?'#c4a46e':r.kind==='cycleway'?'#ba7d70':isPedestrian(r)?'#e1cfaa':'#7f8d96';ctx.lineWidth=Math.max(1,r.width*scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(isUnpaved(r)?[3*ratio,2*ratio]:[]);ctx.stroke();ctx.setLineDash([]);
+      if(++n%12===0)yield;
     }
-    for(const p of parkingAt(this.data,this.year)){
+    yield;
+    for(const p of lists.parking){
+      if(!seen(p.points))continue;
       ctx.beginPath();p.points.forEach((v,i)=>{const q=at(v);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#74818a';ctx.fill();if(full){const c=at(p.points.reduce((a,v)=>[a[0]+v[0]/p.points.length,a[1]+v[1]/p.points.length],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.font=`${10*ratio}px "PT Sans"`;ctx.textAlign='center';ctx.fillText('P',...c);}
     }
-    for(const s of spacesAt(this.data,this.year)){
-      ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=this.year===2025?'#b49a7b':'#aaa89b';ctx.fill();
+    for(const s of lists.spaces){
+      if(!seen(s.points))continue;
+      ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=year===2025?'#b49a7b':'#aaa89b';ctx.fill();
     }
-    for(const court of courtsAt(this.data,this.year)){ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText('Хоккей',c[0],c[1]);}}
-    for(const s of sportsAt(this.data,this.year)){ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=s.kind==='football'?'#4e8958':'#7e9291';ctx.fill();ctx.strokeStyle='#d9dcc9';ctx.lineWidth=ratio;ctx.stroke();}
-    for(const f of fencesAt(this.data,this.year)){if(!seen(f.points))continue;ctx.beginPath();f.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.strokeStyle='#a0b995';ctx.lineWidth=ratio;ctx.stroke();}
+    yield;
+    for(const court of lists.courts){if(!seen(court.points))continue;ctx.beginPath();court.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle='#657c80';ctx.fill();ctx.strokeStyle='#86b8d4';ctx.lineWidth=1.5*ratio;ctx.stroke();if(full){const c=at(court.points.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0] as Point));ctx.fillStyle='#f0e6cf';ctx.textAlign='center';ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillText('Хоккей',c[0],c[1]);}}
+    for(const s of lists.sports){if(!seen(s.points))continue;ctx.beginPath();s.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.fillStyle=s.kind==='football'?'#4e8958':'#7e9291';ctx.fill();ctx.strokeStyle='#d9dcc9';ctx.lineWidth=ratio;ctx.stroke();}
+    for(const f of lists.fences){if(!seen(f.points))continue;if(++n%25===0)yield;ctx.beginPath();f.points.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.strokeStyle='#a0b995';ctx.lineWidth=ratio;ctx.stroke();}
+    yield;
     for(const building of buildings) {
       if(!seen(building.footprint))continue;
+      if(++n%12===0)yield;
       ctx.beginPath();building.footprint.forEach((p,i)=>{const q=at(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();
       ctx.fillStyle=this.selected===building.id?'#f2c475':this.research?confidenceColors[building.completed.confidence]:'#b6baab';ctx.fill();
       if(this.selected===building.id){ctx.strokeStyle='#ffdf9d';ctx.lineWidth=2;ctx.stroke();}

@@ -24,6 +24,17 @@
 - 38 photographic tree placements have explicit 2025-only intervals. Older photos showing clearance or forest do not prove modern planting positions or the existence of every current footpath.
 - Keep the authorized development server on 127.0.0.1:5173 running at handoff. QA uses a temporary production preview on 4173 and closes it.
 
+## 2026-12-25 A steady bar, an even ride, kerbs and woods of the institutes
+
+- The loading bar does not show reports of finished work as they come. `SteadyProgress` (`src/ui/steady-progress.ts`) moves it at the speed at which the rest should be done, learnt from the last times on this device, and slows down instead of stopping. The strip is a compositor animation planned five seconds ahead, so it moves even while the page works. It reaches the end only with the work. The page itself shows a creeping strip before any script has arrived.
+- A change of the year uses the same path as the start: files near the walker are asked for at once, by the plan, before the city data are parsed; closing the old year, preparing the new one and building go in steps of 24 ms. When the walker has rested for four seconds, `YearsAhead` puts the near files of the other two years into the HTTP cache (not with "save data").
+- Shadows are read as an ordinary texture with our own blend of four cells (`src/environment/soft-shadows.ts`). The depth comparison of the hardware cost 9 ms a frame on Iris Plus 655 for the same picture. The module replaces one function of a Babylon shader and stops with an error if Babylon changes it.
+- Panels over the picture have no blurred background (`tests/overlay.test.ts`). `backdrop-filter` made the browser blur the picture again in every frame: the same ride went at 42-45 frames a second with it and at 57-58 without, at a higher sharpness too.
+- Everything that used to happen in one frame while riding is cut up: the map of lamp light (a software canvas, uploaded by strips into a second texture), the base of the minimap, unpacking of houses, wall paints, fences, requests for files. A new canvas size is chosen on the way at most once in a while, otherwise at a stop.
+- Distant PO-2 panels wear a picture of the model itself (`scripts/assets/fence_po2_far.py`), so a fence looks the same to its end for 12 triangles a panel.
+- Kerbs follow the owner's rule for every hard way (`scripts/generators/kerbs.py`), applied last. Where photographs were read as "no raised kerb", the stone lies almost level with the asphalt and the note says that it is the rule and not an observation. A way that had one kerb has two. `kerbsYield` leaves the stone out where asphalt goes on beyond it.
+- Woods on the grounds of ТРИНИТИ, ФИАН and ИЯИ follow the owner's correction (`scripts/generators/institute_woods.py`): what stands in 2025 stood in 2005 and 1985 too, with a wider edge each time. Places read as open on the photographs of 1984 and 2004–2007 (houses, yards, garden plots, ponds) stay open.
+
 ## 2026-12-25 Finished houses, lean data, haze and sharpness
 
 - The build runs the same `HouseRow` generator that the browser has and writes its result by parts of the city (`scripts/houses/build.mjs`, `src/world/house-pack.ts`). There is one description of a house, not two: the generator stays in the game for an edited map, for a missing file and for development. Places are whole 1/4096 m.

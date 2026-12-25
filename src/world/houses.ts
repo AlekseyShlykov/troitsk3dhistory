@@ -78,13 +78,15 @@ export class HouseRow{
     for(const {bytes,meshes:shapes} of packedBlocks(pack,places)){
      const upload=uploadBlock(scene,bytes);yield;
      for(const {mesh:m,...shape} of shapes){
-      const mesh=new Mesh(m.name,scene);upload(mesh,shape);
+      const known=scene.materials.length,mesh=new Mesh(m.name,scene);upload(mesh,shape);
       mesh.material=paint(m.paint);mesh.receiveShadows=Boolean(m.receive);mesh.isPickable=Boolean(m.pick);
       if(m.meta)mesh.metadata=m.meta;if(m.fade)fadeBeyond(mesh,m.fade);
       mesh.freezeWorldMatrix();meshes.push(mesh);made.push(mesh);
-      if(made.length%12===0)yield;
+      // A new paint is a wall of windows drawn by hand: one of them is a step of its own.
+      if(made.length%12===0||scene.materials.length>known)yield;
      }
     }
+    for(const n of new Set(pack.batches.map(b=>b.paint))){const known=scene.materials.length;paint(n);if(scene.materials.length>known)yield;}
     for(const [id,walls] of pack.walls)this.walls.set(id,walls.map(n=>made[n]));
     yield* placeTrim(pack,places,paint,shop.batches);
     shop.colliders.push(...pack.colliders);shop.tops.push(...pack.tops);

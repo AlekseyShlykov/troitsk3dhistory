@@ -14,6 +14,7 @@ export const optimizedDependencies = [
   '@babylonjs/core/Culling/ray.core',
   '@babylonjs/core/Engines/constants',
   '@babylonjs/core/Engines/engine',
+  '@babylonjs/core/Engines/shaderStore',
   '@babylonjs/core/Instrumentation/sceneInstrumentation',
   '@babylonjs/core/Lights/Shadows/shadowGenerator',
   '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent',
@@ -46,6 +47,7 @@ export const optimizedDependencies = [
   '@babylonjs/core/Rendering/edgesRenderer',
   '@babylonjs/core/Rendering/outlineRenderer',
   '@babylonjs/core/Rendering/renderingGroup',
+  '@babylonjs/core/Shaders/ShadersInclude/shadowsFragmentFunctions',
   '@babylonjs/core/scene',
   '@babylonjs/loaders/glTF',
   'earcut'
@@ -84,9 +86,11 @@ function mapEditsPlugin(): Plugin {
   };
 }
 
-const version=groundVersion(),houses=houseVersion();
+const version=groundVersion(),houses=houseVersion(),spawn=/"spawn":\s*(\[[^\]]+\])/.exec(readFileSync('public/data/world.json','utf8'))![1];
 export default defineConfig(({ mode,command }) => ({
-  define:{'import.meta.env.VITE_GROUND_PREFIX':JSON.stringify(command==='build'?'ground/'+version+'/':
+  // Where the walk begins: its surroundings are asked for before the map of the city is here.
+  define:{'import.meta.env.VITE_SPAWN':JSON.stringify(spawn),
+    'import.meta.env.VITE_GROUND_PREFIX':JSON.stringify(command==='build'?'ground/'+version+'/':
     existsSync('.local/ground/'+version+'/2025/plan.bin')?'.local/ground/'+version+'/':''),
     'import.meta.env.VITE_HOUSES_PREFIX':JSON.stringify(command==='build'?'houses/'+houses+'/':
     existsSync('.local/houses/'+houses+'/2025/plan.bin')?'.local/houses/'+houses+'/':''),

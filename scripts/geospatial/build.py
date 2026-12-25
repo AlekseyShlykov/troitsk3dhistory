@@ -36,6 +36,8 @@ from river import apply_river, shape_terrain
 from power_lines import apply_power_lines
 from traffic_signals import apply_traffic_signals
 from era_parts import face_signs
+from kerbs import apply_kerbs
+from institute_woods import apply_institute_woods
 from quarter_site import apply_quarter_routes, apply_quarter_environment, apply_quarter_woods, apply_quarter_paint, replaced_fences
 from oktyabrsky_review import apply_oktyabrsky_buildings, apply_oktyabrsky_avenue, apply_oktyabrsky_network2005, apply_oktyabrsky_environment
 CONFIG = json.loads((ROOT / 'data/project.json').read_text())
@@ -479,13 +481,14 @@ def main():
     if scope:plant_sites(data, ROOT)
     if scope:apply_street_clearings(data, ROOT)
     if scope:apply_quarter_woods(data, ROOT)
-    if scope:apply_gap_forest(data, ROOT)
+    if scope:apply_gap_forest(data, ROOT);print('Woods of the institutes, ha:', apply_institute_woods(data, ROOT))
     audit_path_continuity(data, ROOT)
     if scope:apply_gates(data, ROOT, replaced_fences(ROOT));apply_walkable_area(data)
     paint=ROOT/'data/overrides/road-markings.json'
     if paint.exists():
         spec=json.loads(paint.read_text());data['environment']['roadMarkings']=spec['markings'];data['environment']['crossings']=spec['crossings']
     if scope:apply_quarter_paint(data, ROOT);apply_river(data, ROOT);apply_power_lines(data, ROOT);apply_traffic_signals(data, ROOT)
+    if scope:print('Kerbs by the rule of hard surfaces:', apply_kerbs(data, reviewed))
     print('Mirrored signs turned:', face_signs(data))
     geo = {'type': 'FeatureCollection', 'name': 'solnechnaya-local-metres', 'origin': ORIGIN, 'features': []}
     for b in buildings:

@@ -23,10 +23,11 @@ export function saveClimate(c:Climate){
 }
 function smooth(x:number){const v=clamp(x,0,1);return v*v*(3-2*v);}
 
-/** Summer household routine, independent of the street-lamp photocycle.
+/** Summer household routine, independent of the street-lamp photocycle: rooms are dark from
+ * eight in the morning till the light goes in the evening.
  * A window has a stable rank. Only thresholds change as residents wake or sleep. */
 const occupancy=[[0,.235],[1,.155],[2,.095],[3,.062],[4,.042],[5.7,.036],
-  [6,.052],[6.5,.136],[7.25,.25],[8,.17],[9,0],[18,0],[20,.125],[22,.40],[23,.332],[24,.235]];
+  [6,.052],[6.4,.136],[7,.25],[8,0],[19,0],[20.25,.14],[22,.40],[23,.332],[24,.235]];
 export function windowActivity(hour:number){
   const h=((hour%24)+24)%24;
   const i=occupancy.findIndex(([end])=>end>h);

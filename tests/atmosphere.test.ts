@@ -45,7 +45,13 @@ describe('independent summer clock',()=>{
     expect(windowActivity(5)).toBeGreaterThan(0);
     expect(windowActivity(6)).toBeGreaterThan(windowActivity(5.8));
     expect(windowActivity(7)).toBeGreaterThan(windowActivity(6));
-    expect(windowActivity(12)).toBe(0);
+    expect(windowActivity(7.5)).toBeGreaterThan(0);
+  });
+  it('leaves every window dark by day, from eight in the morning till dusk',()=>{
+    for(let i=8*60;i<=19*60;i++)expect(windowActivity(i/60)).toBe(0);
+    // The first lamps in the rooms come on as the daylight goes.
+    for(let h=0;h<24;h+=.125)if(h>12&&windowActivity(h)>.01)expect(daylight(h,'sunny').day).toBeLessThan(.6);
+    expect(windowActivity(21)).toBeGreaterThan(.2);
   });
   it('keeps sunrise, lamps and rainfall independent of the historical year',()=>{
     for(const weather of weatherTypes){

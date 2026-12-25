@@ -9,7 +9,7 @@ import {entranceDesign,entranceSurface} from '../buildings/entrance';
 import {BUILDING_MODEL_YEAR,buildingModelsAt} from '../buildings/presentation';
 import {Batches} from '../environment/batch';
 import {bookshopMaterials} from '../environment/bookshop-materials';
-import {plantSeen,plantWood,seenTrees,streetFurniture,woodTrees} from '../environment/generator';
+import {plantSeen,plantWood,seenTrees,streetFurniture,woodTreesInSteps} from '../environment/generator';
 import type {EraGround} from '../environment/ground-loader';
 import {lawnHeight} from '../environment/lawn';
 import {material,named,plazaMaterial} from '../environment/materials';
@@ -21,7 +21,7 @@ import {lampLights,streetLights,type LightSource,type StandingLamp} from '../env
 import {placedCar,renderVehicles,type VehicleAssets,type VehiclePlacement} from '../environment/vehicles';
 import {CollisionWorld,type Collider} from '../player/collision';
 import {landAt,landmarksAt,roadsAt,terrainCutsAt} from '../timeline/environment';
-import {cityMaterials} from './city-materials';
+import {cityPaint} from './city-materials';
 import {confidenceColors} from './confidence';
 import {buildProps,nothing,recorded,share,type Contents,type Part,type Workshop} from './contents';
 import {installTerrainCuts} from './elevation';
@@ -36,7 +36,7 @@ import type {Building,Confidence,Entrance,Point,Settings,WorldData,Year} from '.
 import {DEFAULT_YEAR} from './types';
 
 /** Built this much beyond the drawing distance, so that nothing appears in view. */
-const MARGIN=48;
+export const MARGIN=48;
 /** Kept this much longer: turning back must not build the same street again. */
 const KEEP=230;
 /** The walk begins when this much around it stands; the rest comes out of the haze by and by. */
@@ -55,6 +55,8 @@ interface Unit extends Part {
   /** Fine detail, left out when it is farther than its range. */
   thin:{mesh:Mesh;box:Rect;range:number;on:boolean}[];
 }
+/** Opening a year works this many milliseconds at a time; then the page may draw and answer. */
+const STRETCH=24;
 export type Progress=(share:number,message:string)=>Promise<void>;
 const pause=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
 /** Let the browser draw and answer, then go on at once: a timer would wait four milliseconds each time. */
@@ -88,11 +90,15 @@ export class World {
   private ground=new WalkGround();
   private units=new Map<string,Unit>();
   private queue:Unit[]=[];
+  /** Whose files are still to be asked for, the nearest last. */
+  private wanted:Unit[]=[];
   private current?:{unit:Unit;steps:Generator<void,void>};
   private packs=new Map<string,{open?:()=>PackedGround;pack?:PackedGround}>();
   private era?:EraGround;
   private focusAt?:[number,number,number];
   private trash:Mesh[]=[];private untidy=false;
+  /** Meshes whose shaders are still to be asked for, while a place is made ready. */
+  private fresh?:Mesh[];
   private mats:Record<string,StandardMaterial>={};
   private squareFinish?:ReturnType<typeof bookshopMaterials>;
   private paint:HousePaint;private shapes:Shapes;private models:HouseAssets={};
@@ -111,22 +117,35 @@ export class World {
     await onProgress(0,'Подготавливаем город…');
     const era=await ground;
     if(signal?.aborted)return false;
-    this.close();this.year=year;this.era=era;
+    const steadily=async(steps:Generator<void,void>,from:number,to:number,message:string)=>{
+      await onProgress(from,message);let n=0;
+      for(let until=performance.now()+STRETCH;!steps.next().done;)if(performance.now()>until){
+        await onProgress(from+(to-from)*(1-.9**++n),message);await breathe();
+        if(signal?.aborted)return false;
+        until=performance.now()+STRETCH;
+      }
+      return true;
+    };
+    if(!await steadily(this.closing(),.02,.05,'Подготавливаем город…'))return false;
+    this.year=year;this.era=era;
+    if(!await steadily(this.preparing(year),.05,.09,'Прокладываем дороги и тротуары…'))return false;
+    const layout=era.layout??=await this.layOut(era,onProgress);
+    if(signal?.aborted||!await steadily(this.settling(year,settings.vegetation,layout),.09,.15,'Соединяем дороги и тротуары…'))return false;
+    await this.arrive(at,Math.min(NEAR,settings.renderDistance),onProgress,signal,.15);
+    this.switchMs=performance.now()-start;
+    return !signal?.aborted;
+  }
+  /** Ground levels and paint of a year. */
+  private *preparing(year:Year):Generator<void,void>{
     // Evidenced local earthworks (e.g. walled drive cuts) must exist before any
     // terrain-following geometry or grounding is generated for this period.
     installTerrainCuts(terrainCutsAt(this.data,year));
-    this.ground.soil=lawnHeight(roadsAt(this.data,year));
-    this.step(()=>{
-      this.mats=cityMaterials(this.scene,year);
-      this.squareFinish=bookshopMaterials(this.scene,this.mats,year);
-    });
-    await onProgress(.08,'Прокладываем дороги и тротуары…');
-    const layout=era.layout??=await this.layOut(era,onProgress);
-    if(signal?.aborted)return false;
-    this.settleIn(year,settings.vegetation,layout);
-    await this.arrive(at,Math.min(NEAR,settings.renderDistance),onProgress,signal);
-    this.switchMs=performance.now()-start;
-    return !signal?.aborted;
+    const roads=roadsAt(this.data,year);yield;
+    this.ground.soil=lawnHeight(roads);yield;
+    const paint=cityPaint(this.scene,year);
+    while(!this.step(()=>{const {done,value}=paint.next();if(done)this.mats=value;return done;}))yield;
+    yield;
+    this.step(()=>{this.squareFinish=bookshopMaterials(this.scene,this.mats,year);});
   }
   /** Without a finished layout the whole ground is opened once to find where things stand. */
   private async layOut(era:EraGround,onProgress:Progress):Promise<Layout>{
@@ -139,17 +158,20 @@ export class World {
     }
   }
   /** Share everything out by sectors. Nothing is drawn yet. */
-  private settleIn(year:Year,vegetation:number,layout:Layout){
+  private *settling(year:Year,vegetation:number,layout:Layout):Generator<void,void>{
     const {data}=this;
-    this.buildings=buildingModelsAt(data,year);
-    const wood=woodTrees(data,layout.trees,vegetation),seen=seenTrees(data,year,layout.trees.withheld);
+    this.buildings=buildingModelsAt(data,year);yield;
+    const wood=yield* woodTreesInSteps(data,layout.trees,vegetation),seen=seenTrees(data,year,layout.trees.withheld);yield;
     this.treeCounts={forest:wood.filter(t=>t.kind!==2).length,observed:seen.length};
     this.lamps=layout.lamps;this.lightSources=[...layout.lamps.flatMap(lampLights),...layout.globes];
     this.lampCount=this.lamps.length+landmarksAt(data,year).filter(l=>l.kind==='globe-lamp').length;
     this.fleetPlacements=layout.cars.map(placedCar);
     this.fleetStats={vehicles:this.fleetPlacements.length,models:new Set(this.fleetPlacements.map(c=>c.model+'/'+c.texture)).size,source:this.vehicles?'CC0 imported templates':'procedural fallback'};
-    const contents:Contents={...recorded(data,year,this.buildings),wood,seen,furniture:streetFurniture(data,year,!this.vehicles),lamps:layout.lamps,cars:this.fleetPlacements,stripes:roadPaint(data,year)};
-    const parts=share(contents);
+    yield;
+    const furniture=streetFurniture(data,year,!this.vehicles);yield;
+    const stripes=roadPaint(data,year);yield;
+    const contents:Contents={...recorded(data,year,this.buildings),wood,seen,furniture,lamps:layout.lamps,cars:this.fleetPlacements,stripes};yield;
+    const parts=share(contents);yield;
     for(const key of this.era!.sectors)if(!parts.has(key))parts.set(key,{contents:nothing(),reach:[...sectorRect(key)]});
     for(const [key,part] of parts){
       const square=!key.startsWith('long:');
@@ -165,6 +187,7 @@ export class World {
         renderBookshop(this.scene,model,this.squareFinish!,shop.batches,prefix);
       }});
     }
+    yield;
     this.entrances=new SpatialIndex();
     for(const building of this.buildings)for(const entry of building.entrances?.value??[]){
       const d=entranceDesign(building,entry,BUILDING_MODEL_YEAR),r=Math.max(12,d.width+(d.sideRamp?.length??0),d.landingDepth+(d.straightRamp?.length??d.steps*d.tread),d.returnRamp?.outerEnd??0,d.returnRamp?.innerEnd??0)+2;
@@ -172,21 +195,37 @@ export class World {
     }
   }
 
-  /** Build everything within the drawing distance of a place before it is shown. */
-  async arrive(at:Point,distance:number,onProgress?:Progress,signal?:AbortSignal){
+  /** Build everything within the drawing distance of a place before it is shown.
+   * `from`: the share of the whole work that is behind already. */
+  async arrive(at:Point,distance:number,onProgress?:Progress,signal?:AbortSignal,from=0){
     this.focus(at,distance);
-    const total=Math.max(1,this.pending),shown=performance.now();let last=shown;
+    const due=this.queue.concat(this.current?.unit??[]),total=Math.max(1,due.length);let last=performance.now();
+    this.fresh=[];
     while(this.pending){
       if(signal?.aborted)return;
-      if(!this.work(24))await pause(12);
+      if(!this.work(STRETCH)&&!this.warm(8))await pause(8);
       const now=performance.now();
-      if(now-last<120){await breathe();continue;}
+      if(now-last<90){await breathe();continue;}
       last=now;
+      // A part that has come over the network but is not built yet counts for a third.
+      const share=due.reduce((n,u)=>n+(u.state==='ready'?1:u.state==='building'||this.arrived(u)?.35:0),0)/total;
       if(this.focusAt)this.focus(at,distance);
-      await onProgress?.(.12+.87*(1-this.pending/total),this.pending>total*.55?'Строим дома…':'Добавляем деревья и сады…');
+      await onProgress?.(from+(.99-from)*share,this.pending>total*.55?'Строим дома…':'Добавляем деревья и сады…');
       await breathe();
     }
+    while(this.warm(STRETCH)&&!signal?.aborted)await breathe();
+    this.fresh=undefined;
     await onProgress?.(1,'Город готов');
+  }
+  /** Have the shaders of new meshes made while the rest is still built or on its way: they are
+   * compiled beside the page, and the first picture need not wait for them. */
+  private warm(budget:number){
+    const list=this.fresh,end=performance.now()+budget;if(!list?.length)return false;
+    do{
+      const mesh=list.pop()!;
+      if(!mesh.isDisposed()&&mesh.isEnabled())mesh.isReady(true);
+    }while(list.length&&performance.now()<end);
+    return true;
   }
   /** Call every frame: follows the walker and works for about `budget` milliseconds. */
   stream(at:Point,distance:number,budget:number){
@@ -220,7 +259,7 @@ export class World {
       if(u.state==='away'&&d<near+AHEAD)ahead.push([d,u]);
     }
     // The nearest first: they decide when the walk can begin.
-    for(const [,u] of ahead.sort((a,b)=>a[0]-b[0])){if(u.square)this.fetchFor(u.key);this.fetchHouses(u);}
+    this.wanted=ahead.sort((a,b)=>b[0]-a[0]).map(w=>w[1]);
     this.queue=wanted.sort((a,b)=>a[0]-b[0]).map(w=>w[1]);
     for(const u of this.shown)this.thin(u);
     const far=(key:string)=>rectDistance(sectorRect(key),x,z)>near+KEEP+SECTOR;
@@ -265,7 +304,9 @@ export class World {
   }
   /** Returns false when there is nothing to do, or everything waits for the network. */
   private work(budget:number){
-    const end=performance.now()+budget;
+    const end=performance.now()+budget,painted=this.scene.textures.length;
+    // Asking for a file takes the browser a millisecond or two, and a new row of squares wants twenty.
+    for(let u;(u=this.wanted.pop());){if(u.state!=='away')continue;if(u.square)this.fetchFor(u.key);this.fetchHouses(u);if(performance.now()-end>-budget*.6)break;}
     do{
       if(!this.current){
         const i=this.queue.findIndex(u=>this.arrived(u));if(i<0)return false;
@@ -275,8 +316,9 @@ export class World {
       const {unit,steps}=this.current;let done=true;
       try{done=!!this.step(()=>steps.next()).done;}
       catch(error){console.error('Sector '+unit.key+' is incomplete',error);}
-      if(done){this.current=undefined;unit.state='ready';}
-    }while(performance.now()<end);
+      if(done){this.current=undefined;unit.state='ready';this.fresh?.push(...unit.meshes);}
+      // Textures are paid for later, on the graphics card: a few of them are enough for one frame.
+    }while(performance.now()<end&&(budget>=STRETCH||this.scene.textures.length<painted+4));
     return true;
   }
   /** One uninterrupted piece of building work; new materials are made ready for drawing after it. */
@@ -285,14 +327,17 @@ export class World {
     // and nobody knows who made it. Its number tells at once.
     const before=this.scene.getUniqueId();
     try{return quietly(this.scene,work,false);}
-    finally{
+    finally{quietly(this.scene,()=>{
       for(const m of this.scene.materials as StandardMaterial[]){
         // Babylon can lazily create its default material during geometry merging. It belongs to
         // the scene (and later character import), not to the city.
         if(m.uniqueId<before||m.name==='default material')continue;
         this.materials.add(m);this.onMaterial?.(m);if(!this.thawed)this.freeze(m);
+        // The first question for its place on the wall makes Babylon look through every mesh for
+        // others that wear this texture. Nobody does yet: ask while that is held back.
+        for(const t of m.getActiveTextures())t.getTextureMatrix();
       }
-    }
+    },false);}
   }
   /** Colours and textures of the city do not change: Babylon need not check them for every mesh of
    * every frame. The lamps are the exception, they follow the clock. */
@@ -438,13 +483,15 @@ export class World {
   *castersNear(x:number,z:number,range:number):Generator<AbstractMesh>{
     for(const u of this.units.values())if(u.casters.length&&rectDistance(u.reach,x,z)<=range)yield* u.casters;
   }
-  private close(){
-    this.current?.steps.return();this.current=undefined;this.queue=[];
-    for(const u of this.units.values()){for(const mesh of u.meshes)mesh.dispose(false,false);this.collision.remove(u.key);}
-    for(const mesh of this.trash)mesh.dispose(false,false);
-    for(const mat of this.materials)mat.dispose(false,true);
+  /** Give up everything on display. Between the steps the city is neither the old nor the new one. */
+  private *closing():Generator<void,void>{
+    this.current?.steps.return();this.current=undefined;this.queue=[];this.wanted=[];
+    for(const u of this.units.values()){for(const mesh of u.meshes)mesh.dispose(false,false);this.collision.remove(u.key);yield;}
+    let n=0;
+    for(const mesh of this.trash){mesh.dispose(false,false);if(++n%50===0)yield;}
+    for(const mat of this.materials){mat.dispose(false,true);if(++n%20===0)yield;}
     this.shapes.dispose();this.units.clear();this.packs.clear();this.ground.clear();this.trash=[];this.materials.clear();this.untidy=false;
     this.originalMaterials.clear();this.researchMaterials.clear();this.paint=new HousePaint(this.scene);this.focusAt=undefined;this.era=undefined;this.version++;
   }
-  dispose(){this.close();this.buildingGeometry.clear();}
+  dispose(){for(const _ of this.closing()){/* all at once */}this.buildingGeometry.clear();}
 }

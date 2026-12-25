@@ -2,7 +2,9 @@ import {describe,it,expect} from 'vitest';
 import raw from '../public/data/world.json';
 import type {WorldData} from '../src/world/types';
 import {fencesAt} from '../src/timeline/environment';
-import {fenceRuns} from '../src/environment/fences';
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {Scene} from '@babylonjs/core/scene';
+import {fenceRuns,slabShape} from '../src/environment/fences';
 
 const data=raw as unknown as WorldData;
 describe('PO-2 fences around institutes and the boiler house (owner 2026-12-09)',()=>{
@@ -47,5 +49,22 @@ describe('metal bar fences around schools and kindergartens (owner 2026-12-09)',
   // 2026-12-22: the same pale grey-green rod fence in 1985 and 2005 (owner; PastVu 1079402, 2000).
   expect(fencesAt(data,2005).find(f=>f.id==='school5-rod-fence-2005')?.color).toBe('#9eab98');
   expect(fencesAt(data,2025).find(f=>f.id==='school5-panel-fence-2025')?.color).toBe('#a9adab');
+ });
+});
+describe('a PO-2 fence seen to its end',()=>{
+ it('runs along Октябрьский past ТРИНИТИ in every era',()=>{
+  for(const year of [1985,2005,2025] as const)expect(fencesAt(data,year).some(f=>f.style==='po2'&&f.points[0][0]===543.5&&f.points[0][1]===1074.4),String(year)).toBe(true);
+ });
+ it('wears the picture of the model on its distant panels',()=>{
+  const engine=new NullEngine(),scene=new Scene(engine);
+  try{
+   const slab=slabShape(scene),p=slab.getVerticesData('position')!,n=slab.getVerticesData('normal')!,uv=slab.getVerticesData('uv')!;
+   for(let i=0;i<p.length/3;i++){
+    const across=n[i*3+2];if(Math.abs(across)<.5)continue;
+    // Back on the left half, front on the right one, upright and not mirrored.
+    expect(uv[i*2]).toBeGreaterThanOrEqual(across>0?.5:0);expect(uv[i*2]).toBeLessThanOrEqual(across>0?1:.5);
+    expect(uv[i*2]-(across>0?.5:0)).toBeCloseTo(p[i*3]*.5,1);expect(uv[i*2+1]).toBeCloseTo(1-p[i*3+1],6);
+   }
+  }finally{scene.dispose();engine.dispose();}
  });
 });

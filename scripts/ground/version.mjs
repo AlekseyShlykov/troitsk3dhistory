@@ -5,9 +5,9 @@ import {join} from 'node:path';
 // still holding an older JS bundle can fall back to the local generator.
 /** Files that decide how the city is drawn, not where anything lies or stands. */
 const onlyDrawn=new Set(['world.ts','houses.ts','city-materials.ts','upload.ts','visible-meshes.ts','ground-loader.ts','batch.ts','materials.ts','bookshop-materials.ts',
-  'illumination.ts','atmosphere.ts','local-shadows.ts','sky.ts','precipitation.ts','climate.ts','house-pack.ts','resolution.ts','sight.ts']);
+  'illumination.ts','atmosphere.ts','local-shadows.ts','sky.ts','precipitation.ts','climate.ts','house-pack.ts','resolution.ts','sight.ts','soft-shadows.ts','years-ahead.ts']);
 /** Files that touch neither the ground nor the shape and paint of a house. */
-const notHouses=new Set(['world.ts','visible-meshes.ts','ground-loader.ts','atmosphere.ts','local-shadows.ts','sky.ts','precipitation.ts','climate.ts','resolution.ts','sight.ts']);
+const notHouses=new Set(['world.ts','visible-meshes.ts','ground-loader.ts','atmosphere.ts','local-shadows.ts','sky.ts','precipitation.ts','climate.ts','resolution.ts','sight.ts','soft-shadows.ts','years-ahead.ts']);
 export const groundVersion=()=>versionWithout(onlyDrawn,'scripts/ground');
 /** Finished houses follow the way they are painted as well. */
 export const houseVersion=()=>versionWithout(notHouses,'scripts/ground','scripts/houses','public/assets/buildings');

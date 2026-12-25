@@ -26,7 +26,7 @@ Coordinates are local metres `[x east, z north]`. Eras are 1985, 2005 and 2025; 
 - `routes` adds new ones: `{"key": "yard-9", "kind": "footway", "eras": […], "width": 1.8, "surface": "asphalt", "points": […]}`.
   `kind`: carriageways `secondary tertiary residential service`; walks `footway pedestrian steps path track cycleway`.
 - `surface`: `asphalt paving_stones concrete concrete:plates gravel compacted dirt ground`.
-- `kerbs`: `"road"` (raised kerb), `"walk"` (low edging), `"none"`; `kerbSides: [1]` / `[-1]` for one side only: 1 (or `"left"`) is the left edge seen from the first point of the route, -1 (or `"right"`) the right one. In `routes` also per era: `{"2005": "road"}`.
+- `kerbs`: `"road"` (raised kerb), `"walk"` (low edging), `"none"` (no raised kerb: the last pass, `scripts/generators/kerbs.py`, lays a stone almost level with the asphalt, and nothing on dirt); `kerbSides: [1]` / `[-1]` for the side whose kerb was seen (the last pass adds the other one, unless a house wall stands there): 1 (or `"left"`) is the left edge seen from the first point of the route, -1 (or `"right"`) the right one. In `routes` also per era: `{"2005": "road"}`.
 - Junctions: end a line **on** the axis of the other road, or within 7 m of it (the build closes gaps up to 7.5 m, `reach` extends that).
   A walk may not cross a house, and should run 1–3 m from its wall.
 

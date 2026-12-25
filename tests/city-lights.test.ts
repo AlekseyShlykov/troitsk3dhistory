@@ -14,7 +14,7 @@ import {windowActivity} from '../src/environment/climate';
 import raw from '../public/data/world.json';
 
 /** The parts of the city that this needs: how a piece of building work ends, and how a year is given up. */
-interface Works {step<T>(work:()=>T):T;close():void;sweep():void;mats:Record<string,StandardMaterial>;thaw():void}
+interface Works {step<T>(work:()=>T):T;closing():Generator<void>;sweep():void;mats:Record<string,StandardMaterial>;thaw():void}
 let engine:NullEngine,scene:Scene,world:World,works:Works;
 const light:Lighting={night:1,wet:0,day:0,modern:1,windows:.4};
 beforeEach(()=>{
@@ -31,7 +31,7 @@ describe('light of the hour on city materials',()=>{
     const [asphalt,windows,balcony,roof]=works.step(()=>{
       const list=['ground-asphalt','facade-2025-panel-0','balcony-glass','roof'].map(name=>new StandardMaterial(name,scene));
       // No canvas here: the name of the mask is what counts.
-      list[1].emissiveTexture={name:'lit-facade-2025-panel-0'} as DynamicTexture;
+      list[1].emissiveTexture={name:'lit-facade-2025-panel-0',getTextureMatrix(){}} as unknown as DynamicTexture;
       return list;
     });
     // No waiting: Babylon announces new materials only in a later task.
@@ -51,7 +51,7 @@ describe('light of the hour on city materials',()=>{
     const first=works.step(()=>new StandardMaterial('ground-asphalt',scene));
     works.step(()=>{});
     expect(plugins(first)).toEqual(['StreetLighting']);
-    works.close();
+    for(const _ of works.closing()){/* to the end */}
     expect(scene.materials).toContain(jacket);expect(scene.materials).not.toContain(first);
   });
   it('sweeps out what nothing on display uses',()=>{

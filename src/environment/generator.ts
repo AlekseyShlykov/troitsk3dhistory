@@ -231,7 +231,7 @@ export interface WoodTree {id:number;x:number;z:number;size:number;rotation:numb
 export interface Standing {at:number[];kind:WoodKind[];height:number[];withheld:string[]}
 
 /** Rejection sampling uses a fixed candidate sequence for all periods and settings. */
-function forestCandidates(data:WorldData,visit:(i:number,extra:boolean,x:number,z:number,size:number,rotation:number,variant:number,accept:number)=>void){
+function* forestCandidates(data:WorldData,visit:(i:number,extra:boolean,x:number,z:number,size:number,rotation:number,variant:number,accept:number)=>void):Generator<void,void>{
   const random=seeded(data.meta.seed),bounds=data.meta.vegetationBounds??data.meta.bounds,expanded=data.meta.bounds;
   const originalDomain=[bounds[0]-100,bounds[1]-100,bounds[2]+100,bounds[3]+100];
   const extendedCount=data.meta.vegetationBounds?Math.ceil(14400*(expanded[2]-expanded[0]+200)*(expanded[3]-expanded[1]+200)/((bounds[2]-bounds[0]+200)*(bounds[3]-bounds[1]+200))):0;
@@ -246,6 +246,7 @@ function forestCandidates(data:WorldData,visit:(i:number,extra:boolean,x:number,
     const size=6+rng()*6,rotation=rng()*Math.PI*2,variant=Math.floor(rng()*3),accept=rng();
     if(!extra&&i>=14400&&x>=originalDomain[0]&&x<=originalDomain[2]&&z>=originalDomain[1]&&z<=originalDomain[3])continue;
     visit(i,extra,x,z,size,rotation,variant,accept);
+    if(i%4000===0)yield;
   }
 }
 
@@ -288,7 +289,7 @@ export function standingTrees(data:WorldData,buildings:Building[],year:Year,wall
     const [x0,z0,x1,z1]=s.bounds;if(p[0]<x0||p[0]>x1||p[1]<z0||p[1]>z1)return false;
     return inPolygon(p,s.polygon)||s.polygon.some((a,i)=>{const q=nearestOnSegment(p,a,s.polygon[(i+1)%s.polygon.length]);return Math.hypot(p[0]-q[0],p[1]-q[1])<1;});
   });
-  forestCandidates(data,(i,extra,x,z,size,_rotation,_variant,accept)=>{
+  const candidates=forestCandidates(data,(i,extra,x,z,size,_rotation,_variant,accept)=>{
     if(accept>density)return;
     const forest=forestAt(x,z);
     if(!forest||spaceAt(x,z)||lawnAt(x,z))return;
@@ -304,6 +305,7 @@ export function standingTrees(data:WorldData,buildings:Building[],year:Year,wall
     standing.kind.push(scrub?2:tall&&seeded(i*71+9)()<tall.spruce?3:mature?1:0);
     standing.height.push(scrub?.24:tall?.height??(mature?1.54:1));
   });
+  for(const _ of candidates){/* all at once */}
   for(const tree of observed) {
     if(data.environment?.removed_ids.includes(tree.id))continue;
     // Photo-derived positions have metre-level uncertainty too. Preserve the
@@ -320,9 +322,13 @@ export function standingTrees(data:WorldData,buildings:Building[],year:Year,wall
 }
 
 /** The trees of the seeded wood at the chosen density, with everything needed to draw them. */
-export function woodTrees(data:WorldData,{at,kind,height}:Standing,density:number){
+export function woodTrees(data:WorldData,standing:Standing,density:number){
+  const steps=woodTreesInSteps(data,standing,density);
+  for(;;){const {done,value}=steps.next();if(done)return value;}
+}
+export function* woodTreesInSteps(data:WorldData,{at,kind,height}:Standing,density:number):Generator<void,WoodTree[]>{
   const trees:WoodTree[]=[];let next=0;
-  forestCandidates(data,(i,_extra,x,z,size,rotation,variant,accept)=>{
+  yield* forestCandidates(data,(i,_extra,x,z,size,rotation,variant,accept)=>{
     if(i!==at[next])return;
     if(accept<=density)trees.push({id:i,x,z,size,rotation,variant,kind:kind[next],height:size*height[next]});
     next++;
