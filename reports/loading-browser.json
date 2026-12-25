@@ -1,206 +1,127 @@
 {
-  "date": "2026-12-07T20:10:59.172Z",
-  "url": "http://localhost:5173",
+  "date": "2026-12-25T22:42:08.318Z",
+  "url": "http://127.0.0.1:4323/",
   "environment": {
-    "chrome": "158.0.8127.108",
+    "chrome": "159.0.8154.113",
     "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
     "memoryGiB": 8,
     "viewport": {
       "width": 1440,
       "height": 900
-    }
+    },
+    "mbit": 20
   },
   "checks": [
-    "Native progress bar advances monotonically from startup to100%",
-    "Browser paints intermediate progress during road, terrain, building and tree preparation",
-    "100% appears only after the application is initialized",
-    "Async startup preserves2025 geometry and resource counts",
-    "Spawn stays free and grounded",
+    "Start: the bar only moves forward and starts from the beginning",
+    "Start: the bar never stands still for long",
+    "Start: the figure says what the strip shows",
+    "Start: the page is never blocked for long",
+    "Start: 100% appears only after the application is initialized",
+    "Start: screen readers hear the real stages",
+    "Start: 2025 with a free and grounded spawn",
     "Walking works after loading",
-    "Synchronous era switching still preserves the dated scene",
-    "Returning to2025 preserves the initial resource counts",
-    "Failed loading keeps the explanation and never claims100%",
-    "Progress fits a narrow screen",
+    "To 2005: the bar only moves forward and starts from the beginning",
+    "To 2005: the bar never stands still for long",
+    "To 2005: the figure says what the strip shows",
+    "To 2005: the page is never blocked for long",
+    "To 2005: the walker stands free on the ground of that year",
+    "To 1985: the bar only moves forward and starts from the beginning",
+    "To 1985: the bar never stands still for long",
+    "To 1985: the figure says what the strip shows",
+    "To 1985: the page is never blocked for long",
+    "To 1985: the walker stands free on the ground of that year",
+    "To 2025: the bar only moves forward and starts from the beginning",
+    "To 2025: the bar never stands still for long",
+    "To 2025: the figure says what the strip shows",
+    "To 2025: the page is never blocked for long",
+    "To 2025: the walker stands free on the ground of that year",
+    "To 2025: the same houses and resources as before",
+    "The town grows from year to year",
+    "Start with a draft of the map: the bar only moves forward and starts from the beginning",
+    "Start with a draft of the map: the bar never stands still for long",
+    "Start with a draft of the map: the figure says what the strip shows",
+    "Start with a draft of the map: the page is never blocked for long",
+    "The wood and the walk of the draft appear during the walk",
+    "With the draft to 2005: the bar only moves forward and starts from the beginning",
+    "With the draft to 2005: the bar never stands still for long",
+    "With the draft to 2005: the figure says what the strip shows",
+    "With the draft to 2005: the page is never blocked for long",
+    "With the draft to 2005: the finished houses are there",
+    "With the draft to 2025: the bar only moves forward and starts from the beginning",
+    "With the draft to 2025: the bar never stands still for long",
+    "With the draft to 2025: the figure says what the strip shows",
+    "With the draft to 2025: the page is never blocked for long",
+    "With the draft to 2025: the finished houses are there",
+    "Failed loading keeps the explanation and never claims 100%",
+    "A failed loading can be tried again",
+    "The bar stops where it was after a failure",
+    "The bar fits a narrow screen",
     "No unhandled browser exceptions"
+  ],
+  "journeys": [
+    {
+      "name": "Start",
+      "ms": 11236,
+      "steps": 74,
+      "longestStandMs": 767,
+      "standAt": 0,
+      "longestTaskMs": 372
+    },
+    {
+      "name": "To 2005",
+      "ms": 4070,
+      "steps": 42,
+      "longestStandMs": 236,
+      "standAt": 53,
+      "longestTaskMs": 77
+    },
+    {
+      "name": "To 1985",
+      "ms": 2626,
+      "steps": 26,
+      "longestStandMs": 174,
+      "standAt": 17,
+      "longestTaskMs": 71
+    },
+    {
+      "name": "To 2025",
+      "ms": 3386,
+      "steps": 30,
+      "longestStandMs": 367,
+      "standAt": 33,
+      "longestTaskMs": 284
+    },
+    {
+      "name": "Start with a draft of the map",
+      "ms": 11394,
+      "steps": 73,
+      "longestStandMs": 694,
+      "standAt": 0,
+      "longestTaskMs": 366
+    },
+    {
+      "name": "With the draft to 2005",
+      "ms": 2998,
+      "steps": 29,
+      "longestStandMs": 219,
+      "standAt": 3,
+      "longestTaskMs": 96
+    },
+    {
+      "name": "With the draft to 2025",
+      "ms": 3387,
+      "steps": 31,
+      "longestStandMs": 445,
+      "standAt": 3,
+      "longestTaskMs": 152
+    }
   ],
   "errors": [],
   "success": true,
-  "readyMs": 32412,
-  "trace": [
-    {
-      "value": 0,
-      "message": "Подготавливаем город…",
-      "at": 396.5,
-      "ready": false
-    },
-    {
-      "value": 2,
-      "message": "Загружаем карту города…",
-      "at": 3398.300000011921,
-      "ready": false
-    },
-    {
-      "value": 8,
-      "message": "Загружаем рельеф…",
-      "at": 3732.5,
-      "ready": false
-    },
-    {
-      "value": 12,
-      "message": "Загружаем модели и текстуры…",
-      "at": 3782.900000035763,
-      "ready": false
-    },
-    {
-      "value": 15,
-      "message": "Загружаем модели и текстуры…",
-      "at": 3818.900000035763,
-      "ready": false
-    },
-    {
-      "value": 17,
-      "message": "Загружаем модели и текстуры…",
-      "at": 3983.5,
-      "ready": false
-    },
-    {
-      "value": 20,
-      "message": "Загружаем модели и текстуры…",
-      "at": 4004.2000000476837,
-      "ready": false
-    },
-    {
-      "value": 26,
-      "message": "Готовим город…",
-      "at": 4022.100000023842,
-      "ready": false
-    },
-    {
-      "value": 27,
-      "message": "Подготавливаем город…",
-      "at": 4167.200000047684,
-      "ready": false
-    },
-    {
-      "value": 32,
-      "message": "Прокладываем дороги и тротуары…",
-      "at": 4596.100000023842,
-      "ready": false
-    },
-    {
-      "value": 37,
-      "message": "Соединяем дороги и тротуары…",
-      "at": 6803.400000035763,
-      "ready": false
-    },
-    {
-      "value": 48,
-      "message": "Создаём рельеф…",
-      "at": 11631,
-      "ready": false
-    },
-    {
-      "value": 62,
-      "message": "Оформляем дороги и газоны…",
-      "at": 17316.900000035763,
-      "ready": false
-    },
-    {
-      "value": 69,
-      "message": "Строим дома…",
-      "at": 21396.30000001192,
-      "ready": false
-    },
-    {
-      "value": 71,
-      "message": "Строим дома… 24 из 152",
-      "at": 22026,
-      "ready": false
-    },
-    {
-      "value": 72,
-      "message": "Строим дома… 48 из 152",
-      "at": 22570.200000047684,
-      "ready": false
-    },
-    {
-      "value": 74,
-      "message": "Строим дома… 72 из 152",
-      "at": 22879.400000035763,
-      "ready": false
-    },
-    {
-      "value": 75,
-      "message": "Строим дома… 96 из 152",
-      "at": 23023.900000035763,
-      "ready": false
-    },
-    {
-      "value": 77,
-      "message": "Строим дома… 120 из 152",
-      "at": 23392,
-      "ready": false
-    },
-    {
-      "value": 78,
-      "message": "Строим дома… 144 из 152",
-      "at": 24068.100000023842,
-      "ready": false
-    },
-    {
-      "value": 80,
-      "message": "Добавляем деревья и сады…",
-      "at": 24419.900000035763,
-      "ready": false
-    },
-    {
-      "value": 86,
-      "message": "Расставляем фонари и автомобили…",
-      "at": 29227.5,
-      "ready": false
-    },
-    {
-      "value": 90,
-      "message": "Город готов",
-      "at": 29658.100000023842,
-      "ready": false
-    },
-    {
-      "value": 92,
-      "message": "Готовим персонажа…",
-      "at": 29686.400000035763,
-      "ready": false
-    },
-    {
-      "value": 96,
-      "message": "Открываем прогулку…",
-      "at": 30301.30000001192,
-      "ready": true
-    },
-    {
-      "value": 98,
-      "message": "Подготавливаем изображение…",
-      "at": 30428.80000001192,
-      "ready": true
-    },
-    {
-      "value": 99,
-      "message": "Подготавливаем изображение…",
-      "at": 31279.400000035763,
-      "ready": true
-    },
-    {
-      "value": 100,
-      "message": "Всё готово. Начинаем прогулку!",
-      "at": 31321.400000035763,
-      "ready": true
-    }
-  ],
   "performance": {
-    "generationMs": 25502,
-    "triangles": 8180485,
-    "drawCalls": 1686,
-    "wallFps": 16.5,
+    "generationMs": 4366,
+    "triangles": 10032708,
+    "drawCalls": 608,
     "settings": {
       "sensitivity": 1,
       "distance": 4.8,
@@ -208,12 +129,19 @@
       "renderDistance": 500,
       "shadows": true,
       "vegetation": 0.6,
-      "volume": 0.35
+      "volume": 0.35,
+      "adaptive": true
     },
     "renderer": {
       "vendor": "Google Inc. (Intel)",
       "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
       "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     }
-  }
+  },
+  "houses": [
+    923,
+    2157,
+    2723
+  ],
+  "draftShownMs": 14503
 }

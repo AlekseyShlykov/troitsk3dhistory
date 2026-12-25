@@ -1,7 +1,8 @@
-import type {Point,WorldData,Year} from '../world/types';
+import type {Elevation,Point,WorldData,Year} from '../world/types';
 import {openLayout,type Layout} from '../world/layout';
-import {withTerrainCuts} from '../world/elevation';
-import {terrainCutsAt} from '../timeline/environment';
+import {nearby,scopeOf,type Scope} from '../editor/edit-scope';
+import type {MapEdits} from '../editor/map-edits';
+import type {CityPatch,PatchJob} from '../world/patch-city';
 import type {PackedGround} from './packed-ground';
 import {openGround,unpack} from './ground-format';
 import {openHouses,type HousePack} from '../world/house-pack';
@@ -15,12 +16,13 @@ export async function digest(bytes:ArrayBuffer){
 export interface EraGround {
   /** Sectors that have ground. */
   sectors:Set<string>;
-  /** Only known when the build has made it; otherwise the game lays the city out itself. */
-  layout?:Layout;
+  layout:Layout;
   /** Bytes come at once from memory or later from the network; opening them is a short step of its own. */
   sector(key:string):Promise<()=>PackedGround>;
   /** Houses of a part of the city as the build has finished them, if it has. */
   houses?(part:string):Promise<()=>HousePack>|undefined;
+  /** Places that a draft of the map in this browser has changed. `same`: its ground and trees came out as they were. */
+  edited?:Scope&{same:boolean};
 }
 /** What the build tells about its finished houses. */
 export interface HousePlan {year:Year;stamp:string;parts:string[]}
@@ -33,37 +35,56 @@ export const groundStamp=(world:string,dem:string,edits:string)=>[world,dem,edit
 export const filesNear=(parts:Iterable<string>,[x,z]:Point,distance:number)=>[...parts].filter(key=>/^-?\d+:-?\d+$/.test(key))
   .map(key=>({key,d:rectDistance(sectorRect(key),x,z)})).filter(p=>p.d<distance).sort((a,b)=>a.d-b.d).map(p=>p.key);
 
-const wait=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+const wait=(ms:number)=>new Promise<undefined>(resolve=>setTimeout(resolve,ms));
+/** The site has been published anew while this page kept its older program. */
+export class Outdated extends Error{}
 async function gunzip(path:string,tries=3):Promise<ArrayBuffer>{
   for(let attempt=1;;attempt++)try{
     const res=await fetch(import.meta.env.BASE_URL+path,{signal:AbortSignal.timeout(60000),cache:'force-cache'});
+    if(res.status===404)throw new Outdated('Вышла новая версия города. Обновите страницу.');
     if(!res.ok||!res.body)throw Error('HTTP '+res.status);
     return await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  }catch(error){if(attempt>=tries)throw error;await wait(attempt*700);}
+  }catch(error){
+    if(error instanceof Outdated)throw error;
+    if(attempt>=tries)throw Error('Нет связи с сайтом. Проверьте интернет и попробуйте ещё раз.',{cause:error});
+    await wait(attempt*700);
+  }
 }
+/** Lay out a part of the city beside the page. It takes seconds for a square and minutes for
+ * everything: done by the page itself, that would freeze it. */
+function calculate(job:PatchJob):Promise<CityPatch>{
+  const worker=new Worker(new URL('../world/patch-worker.ts',import.meta.url),{type:'module'});
+  return new Promise<CityPatch>((resolve,reject)=>{
+    worker.onmessage=({data}:MessageEvent<{patch?:CityPatch;error?:string}>)=>data.patch?resolve(data.patch):reject(Error(data.error));
+    worker.onerror=event=>reject(Error(event.message||'The worker did not start'));
+    worker.postMessage(job);
+  }).finally(()=>worker.terminate());
+}
+export interface CityFiles {data:WorldData;stamp:string;dem:Elevation;/** Edits shown in this browser. */ mapEdits:MapEdits;/** Those the published city was made with. */ builtEdits:MapEdits}
 
-/** Finished ground comes sector by sector as the walk goes on. An edited map, or a missing or foreign
- * pack, is resolved in the browser instead: slower, but the same city. */
+/** Finished ground comes sector by sector as the walk goes on. Where the map was edited in this
+ * browser, only the squares around the edits are laid out anew, by a worker. */
 export class GroundLoader{
   private eras=new Map<Year,Promise<EraGround>>();
-  private edited=false;
+  /** Years with the places changed in this browser: on their way, and at hand. */
+  private drafts=new Map<Year,Promise<EraGround>>();private ready=new Map<Year,EraGround>();
   /** Files asked for before anyone needs them, by path. Each is handed out once. */
   private early=new Map<string,Promise<ArrayBuffer>>();
   /** What a year has near the place where the walk is to begin. */
   private first?:{year:Year;at:Point;distance:number};
   private parts=new Map<Year,{folder:string;keys:string[]}[]>();
-  constructor(private city:Promise<{data:WorldData;stamp:string}>){}
-  invalidate(){this.edited=true;this.eras.clear();this.early.clear();}
+  constructor(private city:Promise<CityFiles>,private work=calculate){}
+  /** The map was edited: the finished files stay, the changed places are laid out again. */
+  invalidate(){this.drafts.clear();this.ready.clear();if(!import.meta.env.VITE_GROUND_PREFIX)this.eras.clear();}
   /** Ask for a year and, without waiting for the map of the city, for what stands around the beginning of the walk. */
   begin(year:Year,at:Point,distance:number){this.first={year,at,distance};this.prefetch(year);}
   /** The walk is about to go on here in this year: ask for the nearest squares at once. */
   around(year:Year,at:Point,distance:number){
-    if(this.edited)return;
     for(const {folder,keys} of this.parts.get(year)??[])this.fetchEarly(folder,filesNear(keys,at,distance));
   }
   /** The same with time to spare: the browser keeps the files, not the page. Two at a time. */
   async store(year:Year,at:Point,distance:number,signal:AbortSignal){
-    if(this.edited||!import.meta.env.VITE_GROUND_PREFIX)return;
+    if(!import.meta.env.VITE_GROUND_PREFIX)return;
     await this.get(year);
     const paths=(this.parts.get(year)??[]).flatMap(({folder,keys})=>filesNear(keys,at,distance).map(key=>folder+fileOf(key)));
     const next=async()=>{for(let path=paths.shift();path&&!signal.aborted;path=paths.shift())
@@ -87,25 +108,43 @@ export class GroundLoader{
     if(this.first?.year===year)this.fetchEarly(folder,filesNear(keys,this.first.at,this.first.distance));
   }
   /** Fetch ahead only what is a short download. */
-  prefetch(year:Year){if(!this.edited&&import.meta.env.VITE_GROUND_PREFIX)void this.get(year).catch(()=>{/* asked again when needed */});}
-  get(year:Year){
+  prefetch(year:Year){if(import.meta.env.VITE_GROUND_PREFIX)void this.get(year).catch(()=>{/* asked again when needed */});}
+  /** A year as far as it is at hand. Nobody waits for a draft of the map: see `complete`. */
+  get(year:Year):Promise<EraGround>{
+    const ready=this.ready.get(year);if(ready)return Promise.resolve(ready);
     let era=this.eras.get(year);
     if(!era){
-      era=this.published(year).catch(async error=>{
-        console.warn('Resolving the ground in the browser',year,error);
-        return this.local(year);
-      });
-      this.eras.set(year,era);era.catch(()=>this.eras.delete(year));
+      const mine:Promise<EraGround>=era=import.meta.env.VITE_GROUND_PREFIX?this.published(year):this.whole(year);
+      this.eras.set(year,era);era.catch(()=>{if(this.eras.get(year)===mine)this.eras.delete(year);});
     }
     return era;
   }
+  /** The year with the places changed in this browser, which a worker lays out while the walk goes on. */
+  complete(year:Year):Promise<EraGround>{
+    let draft=this.drafts.get(year);
+    if(!draft){
+      const mine:Promise<EraGround>=draft=this.amended(year);this.drafts.set(year,draft);
+      draft.then(era=>{if(this.drafts.get(year)===mine)this.ready.set(year,era);},()=>{if(this.drafts.get(year)===mine)this.drafts.delete(year);});
+    }
+    return draft;
+  }
+  private async amended(year:Year):Promise<EraGround>{
+    const {data,dem,mapEdits,builtEdits}=await this.city,era=await this.get(year),scope=import.meta.env.VITE_GROUND_PREFIX?scopeOf(mapEdits.edits,builtEdits.edits,year):undefined;
+    return scope?this.patched(year,era,scope,data,dem):era;
+  }
+  private async patched(year:Year,era:EraGround,scope:Scope,data:WorldData,dem:Elevation):Promise<EraGround>{
+    const {sectors,layout}=await this.work({data:nearby(data,scope.areas),dem,year,patch:{scope,layout:era.layout}}),own=new Map(sectors);
+    const {at,kind,height}=layout.trees,was=era.layout.trees;
+    const same=!own.size&&at.length===was.at.length&&at.every((id,i)=>id===was.at[i]&&kind[i]===was.kind[i]&&height[i]===was.height[i]);
+    return {...era,sectors:new Set([...era.sectors,...own.keys()]),layout,edited:{...scope,same},
+      sector:async key=>{const s=own.get(key);return s?()=>openGround(year,key,s.chunks,s.columns):era.sector(key);}};
+  }
   private async published(year:Year):Promise<EraGround>{
-    if(this.edited)throw Error('The map was edited');
-    if(!import.meta.env.VITE_GROUND_PREFIX||!globalThis.DecompressionStream)throw Error('No finished ground');
+    if(!globalThis.DecompressionStream)throw Error('Этот браузер не умеет распаковывать город. Обновите браузер.');
     const ground=import.meta.env.VITE_GROUND_PREFIX+year+'/';
     const plan=gunzip(ground+'plan.bin').then(bytes=>{const file:EraFile=JSON.parse(new TextDecoder().decode(bytes));this.has(year,ground,file.sectors);return file;});
     const [file,houses,{stamp}]=await Promise.all([plan,this.houses(year),this.city]);
-    if(file.year!==year||file.stamp!==stamp)throw Error('Ground of another version');
+    if(file.year!==year||file.stamp!==stamp)throw new Outdated('Вышла новая версия города. Обновите страницу.');
     return {sectors:new Set(file.sectors),layout:openLayout(file.layout),
       sector:async key=>{const raw=new Uint8Array(await this.take(ground+fileOf(key)));return ()=>unpack(raw,year,key);},houses};
   }
@@ -120,9 +159,9 @@ export class GroundLoader{
       return part=>parts.has(part)?this.take(folder+fileOf(part)).then(raw=>()=>openHouses(new Uint8Array(raw),year,part)):undefined;
     }catch(error){console.warn('Building the houses in the browser',year,error);}
   }
-  private async local(year:Year):Promise<EraGround>{
-    const [{bakeGround},{data}]=await Promise.all([import('./ground-bake'),this.city]);
-    const {sectors}=withTerrainCuts(terrainCutsAt(data,year),()=>bakeGround(data,year));
-    return {sectors:new Set(sectors.keys()),sector:async key=>{const {chunks,columns}=sectors.get(key)!;return ()=>openGround(year,key,chunks,columns);}};
+  /** Only while developing without finished files: everything is laid out here, which takes minutes. */
+  private async whole(year:Year):Promise<EraGround>{
+    const {data,dem}=await this.city,{sectors,layout}=await this.work({data,dem,year}),all=new Map(sectors);
+    return {sectors:new Set(all.keys()),layout,sector:async key=>{const {chunks,columns}=all.get(key)!;return ()=>openGround(year,key,chunks,columns);}};
   }
 }

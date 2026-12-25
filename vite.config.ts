@@ -14,6 +14,7 @@ export const optimizedDependencies = [
   '@babylonjs/core/Culling/ray.core',
   '@babylonjs/core/Engines/constants',
   '@babylonjs/core/Engines/engine',
+  '@babylonjs/core/Engines/nullEngine',
   '@babylonjs/core/Engines/shaderStore',
   '@babylonjs/core/Instrumentation/sceneInstrumentation',
   '@babylonjs/core/Lights/Shadows/shadowGenerator',
@@ -23,6 +24,7 @@ export const optimizedDependencies = [
   '@babylonjs/core/Loading/sceneLoader',
   '@babylonjs/core/Materials/Textures/baseTexture',
   '@babylonjs/core/Materials/Textures/dynamicTexture',
+  '@babylonjs/core/Materials/Textures/internalTexture',
   '@babylonjs/core/Materials/Textures/rawTexture',
   '@babylonjs/core/Materials/Textures/texture',
   '@babylonjs/core/Materials/material',
@@ -103,6 +105,8 @@ export default defineConfig(({ mode,command }) => ({
   plugins: [mapEditsPlugin()],
   server:{proxy:{'/api/comments':'http://127.0.0.1:8787','/api/photos':'http://127.0.0.1:8787','/api/map-suggestions':'http://127.0.0.1:8787','/api/model-suggestions':'http://127.0.0.1:8787'}},
   preview:{proxy:{'/api/comments':'http://127.0.0.1:8787','/api/photos':'http://127.0.0.1:8787','/api/map-suggestions':'http://127.0.0.1:8787','/api/model-suggestions':'http://127.0.0.1:8787'}},
+  // Lays out again the places changed in the map editor; fetched only then.
+  worker:{format:'es'},
   build: {
     rollupOptions: {
       input: { game: 'index.html', research: 'research.html', photos:'photos.html', streetLighting:'reports/street-lighting.html' },

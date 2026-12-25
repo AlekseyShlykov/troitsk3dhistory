@@ -16,14 +16,14 @@ async function bake(year){
  const nothing=new Proxy(function(){},{get:(_,key)=>key===Symbol.toPrimitive?()=>0:nothing,apply:()=>nothing,set:()=>true});
  globalThis.document??={addEventListener(){},removeEventListener(){},createElement:()=>({width:1,height:1,style:{},getContext:()=>nothing})};
  try{
-  const load=path=>server.ssrLoadModule('/src/'+path),lib=path=>server.ssrLoadModule('@babylonjs/core/'+path);
+  const load=path=>server.ssrLoadModule('/src/'+path);
   const {groundStamp,fileOf}=await load('environment/ground-loader.ts'),{applyMapEdits,pristineOf}=await load('editor/map-edits.ts');
   const {installElevation,installTerrainCuts}=await load('world/elevation.ts'),{terrainCutsAt}=await load('timeline/environment.ts');
   const {buildingModelsAt}=await load('buildings/presentation.ts'),{nothing:empty,share}=await load('world/contents.ts');
   const {HousePaint,HouseRow}=await load('world/houses.ts'),{NotedBatches,packHouses,openHouses,unfold}=await load('world/house-pack.ts');
   const {cityMaterials}=await load('world/city-materials.ts'),{madeBy}=await load('environment/materials.ts'),{Shapes}=await load('world/upload.ts');
   const {BuildingGeometryCache}=await load('buildings/geometry-cache.ts');
-  const {NullEngine}=await lib('Engines/nullEngine'),{Scene}=await lib('scene'),{InternalTexture,InternalTextureSource}=await lib('Materials/Textures/internalTexture');
+  const {blindScene:stage}=await load('world/blind-scene.ts');
   const read=n=>fs.readFile('public/data/'+n+'.json','utf8'),digest=s=>createHash('sha256').update(s).digest('hex');
   const worldText=await read('world'),demText=await read('elevation'),edits=JSON.parse(await read('owner-map-edits'));
   const world=JSON.parse(worldText),stamp=groundStamp(digest(worldText),digest(demText),JSON.stringify(edits));
@@ -31,12 +31,6 @@ async function bake(year){
   const model=async path=>JSON.parse(await fs.readFile('public/assets/buildings/'+path+'.json','utf8'));
   const assets={panels:{3:await model('ii57/ii57-3sections-12floors'),5:await model('ii57/ii57-5sections-12floors')},lowPanel:await model('low-panel/five-floors')};
   const log=console.log;console.log=(...a)=>{if(!String(a[0]).startsWith("BJS - "))log(...a);};
-  const stage=()=>{
-   const engine=new NullEngine();
-   engine.createDynamicTexture=(width,height)=>Object.assign(new InternalTexture(engine,InternalTextureSource.Dynamic),{width,height,baseWidth:width,baseHeight:height,isReady:true});
-   engine.updateDynamicTexture=()=>{};
-   return new Scene(engine);
-  };
   const start=Date.now(),parts=[...share({...empty(),buildings:buildingModelsAt(world,year)})],list=[];let size=0,open=0,houses=0,meshes=0,most=['',0];
   // One bench for making paint anew: what a house changed in it shows against this.
   const bench=stage(),plain=cityMaterials(bench,year),fresh=made=>made[0]==='city'?plain[made[1]]:madeBy(bench,made);

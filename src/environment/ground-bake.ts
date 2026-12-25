@@ -9,7 +9,7 @@ import {lawnHeight} from './lawn';
 import {groundPlan} from './ground-plan';
 import {terrainArrays,pavingArrays} from './generator';
 import {GRID,SLOPE,type Columns} from './ground-format';
-import {CELL,SECTOR} from './sector';
+import {CELL,SECTOR,type Rect} from './sector';
 import type {Chunk} from './packed-ground';
 import type {WorldData,Year} from '../world/types';
 
@@ -44,9 +44,9 @@ export function weldLawn(positions:ArrayLike<number>,indices:ArrayLike<number>){
 }
 
 /** Resolve every road, walk and lawn of the city for one year and hand the result over by sectors.
- * The build does this once; the browser repeats it only after the map was edited in the game.
- * Elevation and the cuts of the year must be installed. */
-export function bakeGround(data:WorldData,year:Year){
+ * The build does this once; after an edit of the map a worker repeats it around the changed places.
+ * Elevation and the cuts of the year must be installed. `within`: the lawn is only wanted there. */
+export function bakeGround(data:WorldData,year:Year,within?:Rect[]){
   const buildings=buildingModelsAt(data,year);
   const sites=new Map(buildings.filter(b=>stageAt(b,year)!=='construction'&&b.siteModel).map(b=>[b.id,siteGeometry(b)!]));
   const boulevard=sirenevyBoulevard(year,landmarksAt(data,year));
@@ -89,7 +89,7 @@ export function bakeGround(data:WorldData,year:Year){
       t.vertices+=n;t.indices+=triangle?3:6;i+=triangle?3:6;v+=n;
     }
   }
-  const cut=terrainArrays(data.meta.bounds,mask,soil),{positions,indices}=weldLawn(cut.positions,cut.indices),normals=new Float32Array(positions.length);
+  const cut=terrainArrays(data.meta.bounds,mask,soil,within),{positions,indices}=weldLawn(cut.positions,cut.indices),normals=new Float32Array(positions.length);
   // Before the lawn is cut into sectors, so that slopes stay smooth across their edges.
   VertexData.ComputeNormals(positions,indices,normals);
   for(let i=0;i<indices.length;i+=3){

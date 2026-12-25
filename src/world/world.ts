@@ -27,7 +27,7 @@ import {buildProps,nothing,recorded,share,type Contents,type Part,type Workshop}
 import {installTerrainCuts} from './elevation';
 import type {HousePack} from './house-pack';
 import {HousePaint,HouseRow,type HouseAssets} from './houses';
-import {cityLayout,ensembles,type Layout} from './layout';
+import {ensembles,type Layout} from './layout';
 import {center} from './math';
 import {SpatialIndex} from './spatial-index';
 import {fadeOf,quietly,releaseArrays,Shapes} from './upload';
@@ -129,8 +129,7 @@ export class World {
     if(!await steadily(this.closing(),.02,.05,'Подготавливаем город…'))return false;
     this.year=year;this.era=era;
     if(!await steadily(this.preparing(year),.05,.09,'Прокладываем дороги и тротуары…'))return false;
-    const layout=era.layout??=await this.layOut(era,onProgress);
-    if(signal?.aborted||!await steadily(this.settling(year,settings.vegetation,layout),.09,.15,'Соединяем дороги и тротуары…'))return false;
+    if(!await steadily(this.settling(year,settings.vegetation,era.layout),.09,.15,'Соединяем дороги и тротуары…'))return false;
     await this.arrive(at,Math.min(NEAR,settings.renderDistance),onProgress,signal,.15);
     this.switchMs=performance.now()-start;
     return !signal?.aborted;
@@ -147,19 +146,23 @@ export class World {
     yield;
     this.step(()=>{this.squareFinish=bookshopMaterials(this.scene,this.mats,year);});
   }
-  /** Without a finished layout the whole ground is opened once to find where things stand. */
-  private async layOut(era:EraGround,onProgress:Progress):Promise<Layout>{
-    for(const key of era.sectors)this.pave(key,(await era.sector(key))());
-    const steps=cityLayout(this.scene,this.data,this.year,this.ground,!!this.vehicles);
-    for(let n=0;;n++){
-      const step=this.step(()=>steps.next());
-      if(step.done){for(const key of era.sectors)this.ground.unpave(key);return step.value;}
-      if(n%8===0)await onProgress(.1,'Расставляем деревья, фонари и автомобили…');
+  /** Take over the same year with some places changed. What stands elsewhere stays; the changed squares
+   * are built anew where they lie, a little at a time. False when another year came in between. */
+  async amend(era:EraGround,vegetation:number){
+    const was=this.era;if(!was||era===was)return false;
+    const edits=[was.edited,era.edited].filter(e=>!!e),everything:Rect=[-Infinity,-Infinity,Infinity,Infinity];
+    const changed=edits.length?edits.flatMap(e=>e.areas):[everything],squares=edits.length?edits.flatMap(e=>e.sectors):[...was.sectors,...era.sectors],year=this.year;this.era=era;
+    const steps=this.settling(year,vegetation,era.layout,changed);
+    for(let until=performance.now()+6;!steps.next().done;)if(performance.now()>until){
+      await pause(12);if(this.era!==era)return false;
+      until=performance.now()+6;
     }
+    for(const key of squares){this.packs.delete(key);this.ground.unpave(key);}
+    return true;
   }
-  /** Share everything out by sectors. Nothing is drawn yet. */
-  private *settling(year:Year,vegetation:number,layout:Layout):Generator<void,void>{
-    const {data}=this;
+  /** Share everything out by sectors. Nothing is drawn yet. `changed`: only there does anything differ from what stands. */
+  private *settling(year:Year,vegetation:number,layout:Layout,changed?:Rect[]):Generator<void,void>{
+    const {data}=this,units=new Map<string,Unit>();
     this.buildings=buildingModelsAt(data,year);yield;
     const wood=yield* woodTreesInSteps(data,layout.trees,vegetation),seen=seenTrees(data,year,layout.trees.withheld);yield;
     this.treeCounts={forest:wood.filter(t=>t.kind!==2).length,observed:seen.length};
@@ -176,18 +179,25 @@ export class World {
     for(const [key,part] of parts){
       const square=!key.startsWith('long:');
       if(this.era!.sectors.has(key)){const r=sectorRect(key);grow(part.reach,[r[0],r[1]]);grow(part.reach,[r[2],r[3]]);}
-      this.units.set(key,{...part,key,square,state:'away',meshes:[],casters:[],thin:[]});
+      units.set(key,{...part,key,square,state:'away',meshes:[],casters:[],thin:[]});
     }
     for(const {key,model,prefix} of ensembles(data,year)){
       this.ground.deck(key,model.decks);
       const reach:Rect=[Infinity,Infinity,-Infinity,-Infinity];
       for(const p of model.parts){const r=Math.max(...p.size)/2;grow(reach,[p.at[0]-r,p.at[2]-r]);grow(reach,[p.at[0]+r,p.at[2]+r]);}
-      if(model.parts.length)this.units.set(key,{key,reach,contents:nothing(),square:false,state:'away',meshes:[],casters:[],thin:[],special:shop=>{
+      if(model.parts.length)units.set(key,{key,reach,contents:nothing(),square:false,state:'away',meshes:[],casters:[],thin:[],special:shop=>{
         shop.colliders.push(...model.colliders);
         renderBookshop(this.scene,model,this.squareFinish!,shop.batches,prefix);
       }});
     }
     yield;
+    const touched=({reach:r}:Unit)=>changed!.some(a=>a[0]<=r[2]&&a[2]>=r[0]&&a[1]<=r[3]&&a[3]>=r[1]);
+    for(const [key,u] of this.units){
+      const next=units.get(key);
+      if(next&&!touched(u)&&!touched(next)){u.contents=next.contents;units.set(key,u);}
+      else if(u.state!=='away')this.leave(u);
+    }
+    this.units=units;this.queue=[];this.wanted=[];this.focusAt=undefined;
     this.entrances=new SpatialIndex();
     for(const building of this.buildings)for(const entry of building.entrances?.value??[]){
       const d=entranceDesign(building,entry,BUILDING_MODEL_YEAR),r=Math.max(12,d.width+(d.sideRamp?.length??0),d.landingDepth+(d.straightRamp?.length??d.steps*d.tread),d.returnRamp?.outerEnd??0,d.returnRamp?.innerEnd??0)+2;
@@ -262,9 +272,10 @@ export class World {
     this.wanted=ahead.sort((a,b)=>b[0]-a[0]).map(w=>w[1]);
     this.queue=wanted.sort((a,b)=>a[0]-b[0]).map(w=>w[1]);
     for(const u of this.shown)this.thin(u);
-    const far=(key:string)=>rectDistance(sectorRect(key),x,z)>near+KEEP+SECTOR;
-    for(const key of [...this.ground.paved])if(far(key))this.ground.unpave(key);
-    for(const key of [...this.packs.keys()])if(far(key))this.packs.delete(key);
+    const far=(key:string,more:number)=>rectDistance(sectorRect(key),x,z)>near+KEEP+more*SECTOR;
+    for(const key of [...this.ground.paved])if(far(key,1))this.ground.unpave(key);
+    // Squares ahead ask for their neighbours as well: those must not be given up only to be fetched again.
+    for(const key of [...this.packs.keys()])if(far(key,2))this.packs.delete(key);
   }
   /** Leave out what is thinner than a pixel from here. */
   private thin(u:Unit){

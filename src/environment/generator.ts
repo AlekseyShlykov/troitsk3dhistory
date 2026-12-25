@@ -26,7 +26,7 @@ export function makeTerrain(scene:Scene,bounds:number[],mat:StandardMaterial,mas
   mesh.material=mat;mesh.receiveShadows=true;mesh.isPickable=false;mesh.freezeWorldMatrix();return mesh;
 }
 
-export function terrainArrays(bounds:number[],mask?:SurfaceMask,soil=terrainHeight){
+export function terrainArrays(bounds:number[],mask?:SurfaceMask,soil=terrainHeight,within?:number[][]){
   const grid=elevation();if(!grid)throw new Error('Real elevation grid is required');
   const positions:number[]=[],indices:number[]=[],uvs:number[]=[];
   // Cells touched by an installed local cut are subdivided (0.5 m) with the same
@@ -39,9 +39,11 @@ export function terrainArrays(bounds:number[],mask?:SurfaceMask,soil=terrainHeig
   const i0=Math.min(0,Math.floor((bounds[0]-grid.x0)/grid.step)-1),j0=Math.min(0,Math.floor((bounds[1]-grid.z0)/grid.step)-1);
   const columns=Math.max(grid.columns,Math.ceil((bounds[2]-grid.x0)/grid.step)+2)-i0,rows=Math.max(grid.rows,Math.ceil((bounds[3]-grid.z0)/grid.step)+2)-j0;
   const fine=(i:number,j:number)=>{const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step;return boxes.some(([x0,z0,x1,z1])=>x+grid.step>=x0-pad&&x<=x1+pad&&z+grid.step>=z0-pad&&z<=z1+pad);};
+  // One cell more all around: the shading of the lawn looks at its neighbours.
+  const wanted=(i:number,j:number,more=1)=>{const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step,far=more*grid.step;return !within||within.some(([x0,z0,x1,z1])=>x+grid.step>=x0-far&&x<=x1+far&&z+grid.step>=z0-far&&z<=z1+far);};
   for(let j=0;j<rows;j++)for(let i=0;i<columns;i++) {
     const x=grid.x0+(i+i0)*grid.step,z=grid.z0+(j+j0)*grid.step;
-    positions.push(x,soil(x,z),z);uvs.push(x/2,z/2);
+    positions.push(x,wanted(i,j,2)?soil(x,z):0,z);uvs.push(x/2,z/2);
 
   }
   const bank=(p:Point,q:Point,y:number,h:number)=>{
@@ -68,7 +70,7 @@ export function terrainArrays(bounds:number[],mask?:SurfaceMask,soil=terrainHeig
       }
     }
   };
-  for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++)if(!fine(i,j)){const a=j*columns+i,b=a+1,c=a+columns,d=c+1;face(a,b,c);face(b,d,c);}
+  for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++)if(wanted(i,j)&&!fine(i,j)){const a=j*columns+i,b=a+1,c=a+columns,d=c+1;face(a,b,c);face(b,d,c);}
   // A half-metre triangle straddling a retaining wall can poke through
   // its masonry. Locate the step on both sloping edges and keep the steep
   // connecting face inside the wall. The two lawns stay at their own levels.
@@ -111,7 +113,7 @@ export function terrainArrays(bounds:number[],mask?:SurfaceMask,soil=terrainHeig
   };
   const n=Math.round(grid.step*2);
   for(let j=0;j<rows-1;j++)for(let i=0;i<columns-1;i++){
-    if(!fine(i,j))continue;
+    if(!wanted(i,j)||!fine(i,j))continue;
     const start=positions.length/3,x0=grid.x0+(i+i0)*grid.step,z0=grid.z0+(j+j0)*grid.step;
     for(let b=0;b<=n;b++)for(let a=0;a<=n;a++){const x=x0+a*grid.step/n,z=z0+b*grid.step/n;positions.push(x,soil(x,z),z);uvs.push(x/2,z/2);}
     for(let b=0;b<n;b++)for(let a=0;a<n;a++){const p=start+b*(n+1)+a,q=p+1,r=p+n+1,t=r+1;reliefFace(p,q,r);reliefFace(q,t,r);}

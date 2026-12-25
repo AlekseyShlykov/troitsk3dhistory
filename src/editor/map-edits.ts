@@ -16,12 +16,13 @@ export const emptyEdits=():MapEdits=>({version:1,note:'Owner corrections drawn i
 
 const isEdits=(x:unknown):x is MapEdits=>!!x&&typeof x==='object'&&(x as MapEdits).version===1&&Array.isArray((x as MapEdits).edits);
 
-/** Saved file first; an unsaved local draft (e.g. on a static host) wins if newer. */
-export async function loadMapEdits(base:string):Promise<MapEdits>{
+/** Saved file first; an unsaved local draft (e.g. on a static host) wins if newer.
+ * `built`: the edits that the published city was made with. */
+export async function loadMapEdits(base:string):Promise<{edits:MapEdits;built:MapEdits}>{
   let file=emptyEdits();
   try{const r=await fetch(`${base}data/owner-map-edits.json`,{cache:'no-store'});if(r.ok){const j=await r.json();if(isEdits(j))file=j;}}catch{/* optional file */}
-  try{const local=JSON.parse(localStorage.getItem(STORAGE_KEY)??'null');if(local?.unsaved&&isEdits(local.data)&&local.data.edits.length>=file.edits.length)return local.data;}catch{/* storage may be blocked */}
-  return file;
+  try{const local=JSON.parse(localStorage.getItem(STORAGE_KEY)??'null');if(local?.unsaved&&isEdits(local.data)&&local.data.edits.length>=file.edits.length)return {edits:local.data,built:file};}catch{/* storage may be blocked */}
+  return {edits:structuredClone(file),built:file};
 }
 
 /** Web visitors' edits are suggestions: stored on the API server for the

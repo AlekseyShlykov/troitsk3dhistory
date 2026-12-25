@@ -23,8 +23,7 @@ async function bake(year){
   const {applyMapEdits,pristineOf}=await load('editor/map-edits.ts'),{installElevation,installTerrainCuts}=await load('world/elevation.ts');
   const {roadsAt,terrainCutsAt}=await load('timeline/environment.ts'),{lawnHeight}=await load('environment/lawn.ts'),{pavingHeights}=await load('environment/packed-ground.ts');
   const {cityLayout,packLayout}=await load('world/layout.ts'),{WalkGround}=await load('world/walk-ground.ts');
-  const {NullEngine}=await server.ssrLoadModule('@babylonjs/core/Engines/nullEngine'),{Scene}=await server.ssrLoadModule('@babylonjs/core/scene');
-  const {InternalTexture,InternalTextureSource}=await server.ssrLoadModule('@babylonjs/core/Materials/Textures/internalTexture');
+  const {blindScene}=await load('world/blind-scene.ts');
   const read=n=>fs.readFile('public/data/'+n+'.json','utf8'),digest=s=>createHash('sha256').update(s).digest('hex');
   const worldText=await read('world'),demText=await read('elevation'),edits=JSON.parse(await read('owner-map-edits'));
   const world=JSON.parse(worldText),stamp=groundStamp(digest(worldText),digest(demText),JSON.stringify(edits));
@@ -48,14 +47,11 @@ async function bake(year){
    walk.pave(key,box,pavingHeights(ground));
   }
   lap('written');
-  const engine=new NullEngine();
-  // Painted textures are neither made nor needed without a screen.
-  engine.createDynamicTexture=(width,height)=>Object.assign(new InternalTexture(engine,InternalTextureSource.Dynamic),{width,height,baseWidth:width,baseHeight:height,isReady:true});
-  engine.updateDynamicTexture=()=>{};
-  const steps=cityLayout(new Scene(engine),world,year,walk);
+  const scene=blindScene();
+  const steps=cityLayout(scene,world,year,walk);
   let step;do step=steps.next();while(!step.done);
   const plan=gzipSync(JSON.stringify({year,stamp,sectors:index,layout:packLayout(step.value)}),{level:9});
-  engine.dispose();
+  scene.getEngine().dispose();
   await fs.writeFile(out+'/plan.tmp',plan);await fs.rename(out+'/plan.tmp',out+'/plan.bin');lap('laid out');
   console.log('Ground',year,index.length,'sectors',size,'bytes, plan',plan.length,'bytes,',step.value.trees.at.length,'trees',step.value.lamps.length,'lamps',step.value.cars.length,'cars');
  }finally{await server.close();}

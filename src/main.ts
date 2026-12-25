@@ -1,4 +1,4 @@
-import {GroundLoader,digest,groundStamp} from './environment/ground-loader';
+import {GroundLoader,Outdated,type EraGround,digest,groundStamp} from './environment/ground-loader';
 import {YearsAhead} from './environment/years-ahead';
 import {LocalShadows} from './environment/local-shadows';
 import {softShadows} from './environment/soft-shadows';
@@ -71,8 +71,12 @@ async function start() {
   await loading.stage(2,'Загружаем карту города…');
   if(!Engine.isSupported())throw new Error('Браузер не поддерживает WebGL. Включите аппаратное ускорение и обновите страницу.');
   const search=new URLSearchParams(location.search),viewId=search.get('view'),referenceId=search.get('reference');
+  // The build publishes the city without its notes, with the checksum of the whole.
+  const lean=import.meta.env.VITE_CITY_PREFIX as string;
   const fetched=async(path:string,message:string)=>{
-    const response=await fetch(import.meta.env.BASE_URL+path+'.json');if(!response.ok)throw Error(message);
+    // What has no version in its name is checked against the site: an old copy would not fit the finished files.
+    const response=await fetch(import.meta.env.BASE_URL+path+'.json',{cache:lean&&path.startsWith(lean)?'default':'no-cache'}).catch(()=>undefined);
+    if(!response?.ok)throw Error(message);
     return response;
   };
   const read=async(name:string,message:string)=>{
@@ -80,8 +84,7 @@ async function start() {
     const bytes=await (await fetched('data/'+name,message)).arrayBuffer(),hash=digest(bytes);
     return {value:JSON.parse(new TextDecoder().decode(bytes)),hash:await hash};
   };
-  // The build publishes the city without its notes, with the checksum of the whole.
-  const lean=import.meta.env.VITE_CITY_PREFIX as string,noCity='Не удалось загрузить карту города. Обновите страницу.';
+  const noCity='Не удалось загрузить карту города. Обновите страницу.';
   let notesApart=Boolean(lean);
   const readCity=async():Promise<{value:WorldData;hash:string}>=>{
     if(lean)try{const {digest:hash,world:value}=await (await fetched(lean+'city',noCity)).json();return {value,hash};}
@@ -100,11 +103,11 @@ async function start() {
     asset(readCity()),
     asset(read('elevation','Не удалось загрузить рельеф города. Обновите страницу.')),
     asset(loadMapEdits(import.meta.env.BASE_URL))
-  ]).then(([world,elevation,mapEdits])=>{
+  ]).then(([world,elevation,{edits:mapEdits,built:builtEdits}])=>{
     const data:WorldData=world.value,dem:Elevation=elevation.value,pristine=pristineOf(data);
-    const stamp=groundStamp(world.hash,elevation.hash,JSON.stringify(mapEdits));
+    const stamp=groundStamp(world.hash,elevation.hash,JSON.stringify(builtEdits));
     applyMapEdits(data,pristine,mapEdits);installElevation(dem);
-    return {data,dem,pristine,mapEdits,stamp,datasetHash:world.hash};
+    return {data,dem,pristine,mapEdits,builtEdits,stamp,datasetHash:world.hash};
   });
   // Ask for the ground of the usual year at once; it is checked against the map when both are here.
   const grounds=new GroundLoader(city);
@@ -237,11 +240,14 @@ async function start() {
     player.teleport(world.collision.safePosition(player.position));return false;
   }
   /** Build the city anew where the walker stands: another year, or the same one after a change. */
-  function rebuild(next:Year){
+  async function rebuild(next:Year){
     const start=performance.now();
-    return underCover('year',next+' год','Загружаем карту…',async progress=>{
+    // The city on display is only given up when the other one is at hand.
+    let ground:EraGround,trouble:unknown;
+    const work=underCover('year',next+' год','Загружаем карту…',async progress=>{
       sight.restart(settings.renderDistance);grounds.around(next,player.position,near);
-      const opened=await world.open(next,settings,player.position,grounds.get(next),progress,startupAbort.signal);
+      ground=await grounds.get(next).catch(error=>{trouble=error;throw error;});
+      const opened=await world.open(next,settings,player.position,Promise.resolve(ground),progress,startupAbort.signal);
       if(disposed||!opened)return;
       year=next;
       if(!standFree())toast('Это место изменилось. Вы на ближайшем свободном участке.');
@@ -251,6 +257,21 @@ async function start() {
       if(selectedPlace){const b=world.buildings.find(b=>b.id===selectedPlace!.buildingId);inspect(b||undefined,selectedPlace);}
       updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
     });
+    await work.catch(error=>{if(!trouble)throw error;});
+    if(trouble){console.warn('Year '+next,trouble);toast(trouble instanceof Outdated?trouble.message:`Не удалось загрузить ${next} год. Проверьте связь и попробуйте ещё раз.`);}
+    else void showEdits();
+  }
+  /** Edits of the map kept in this browser appear in their place while the walk goes on. */
+  async function showEdits(applied=false){
+    const shown=year;
+    try{
+      const era=await grounds.complete(shown);
+      if(disposed||switching||shown!==year||!applied&&(!era.edited||era.edited.same))return;
+      const changed=await world.amend(era,settings.vegetation);
+      if(!changed||disposed)return;
+      updateCoverage();map.draw(world.buildings,player.position,orbit.yaw,mapExpanded);
+      toast(applied?'Правки карты применены.':'Ваши правки карты показаны.');
+    }catch(error){console.warn('The edits of the map are not shown',shown,error);if(applied)toast('Не удалось показать правки. Попробуйте ещё раз.');}
   }
   async function changeYear(next:Year) {
     if(next===year||switching||starting)return;
@@ -267,7 +288,8 @@ async function start() {
   // Finished meshes live on the graphics card only: build them again when it was reset.
   engine.onContextRestoredObservable.add(()=>{if(starting||switching||disposed)return;void rebuild(year);});
   const editor=new MapEditor(data,pristine,mapEdits,()=>{
-    grounds.invalidate();applyMapEdits(data,pristine,mapEdits);editor.toggle(false);void rebuild(year).then(()=>{toast('Правки карты применены');canvas.focus();});
+    grounds.invalidate();applyMapEdits(data,pristine,mapEdits);editor.toggle(false);canvas.focus();
+    toast('Считаем правки. Они появятся на карте через несколько секунд.');void showEdits(true);
   },(buildingId,modelYear)=>{input.clear();input.release();modelProposals.open(buildingId,modelYear);});
   document.body.append(editor.root);
   function shortcut(code:string) {
@@ -440,9 +462,18 @@ async function start() {
   await loading.stage(92,'Подготавливаем изображение…');
   await firstViewReady(scene,(ready,total,paused)=>loading.update(92+7*(total&&ready/total),paused?'Ожидаем возвращения в игру…':'Подготавливаем изображение…'));
   await loading.complete();
-  setTimeout(()=>{$('#loading')?.remove();starting=false;intro.start();},600);canvas.focus();
+  setTimeout(()=>{$('#loading')?.remove();starting=false;intro.start();void showEdits();},600);canvas.focus();
 }
 type MeshBuilderMesh={thinInstanceCount?:number};
+/** The browser may keep the page of the last version for some minutes after a new one is out: ask
+ * the site for the new one, once. */
+function renew(){
+  try{
+    const last=Number(sessionStorage.getItem('troitsk-renewed'));if(Date.now()-last<120000)return false;
+    sessionStorage.setItem('troitsk-renewed',String(Date.now()));
+  }catch{return false;}
+  location.reload();return true;
+}
 void start().catch(error=>{
-  console.error(error);loading.fail(error);
+  console.error(error);if(!(error instanceof Outdated&&renew()))loading.fail(error);
 });

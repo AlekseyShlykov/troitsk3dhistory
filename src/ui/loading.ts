@@ -36,6 +36,7 @@ export class LoadingScreen {
     document.querySelector('#loading-label')!.textContent='Загрузка остановлена';
     this.message.textContent=error instanceof Error?error.message:String(error);
     this.native.setAttribute('aria-valuetext',`Загрузка остановлена на ${this.value}%`);
+    const retry=document.querySelector<HTMLButtonElement>('#loading-retry')!;retry.hidden=false;retry.onclick=()=>location.reload();
   }
 }
 

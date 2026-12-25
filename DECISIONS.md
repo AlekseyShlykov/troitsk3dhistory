@@ -59,3 +59,11 @@
 - Nothing in a sector may take longer than one frame: tall houses, roofs, roads and lawns are separate steps.
 - Overhead wires are not drawn. Pylons stay only in woods and fields.
 - The northern border of the map follows the back walls of the garage cooperatives «Витязь» (Комсомольский проезд, 5А) and «Десна» (304), as the owner asked. «Изумрудный» is outside.
+
+## 2026-12-25 Edits of the map in a browser never undo the finished city
+
+- The page itself no longer lays out ground, in any case. That takes minutes for the city, and a page that calculates cannot draw or answer. One forgotten outline in the map editor did this to every start of the owner's browser.
+- The stamp of the finished files is compared with the edits that were published, not with those of the visitor. A visitor's edits are laid over the finished city: `scopeOf` names the squares and places they change, `nearby` cuts the data to what stands within 60 m of them, and `patch-worker.ts` runs the code of the build on that. Without an edit the result is the same to the last bit, and a test keeps it so.
+- No start and no change of year waits for a draft. In a slowed-down background window a worker for one outline took nine seconds beside the loading. `GroundLoader.get` gives the finished year at once, `complete` adds the edits later, and `World.amend` exchanges only the units that touch the changed places.
+- A missing file means a new version of the site or no connection. Both are said openly; the game does not try to replace the build.
+- The bar may lead the finished work by about a third and creeps beyond that: a bar near its end promises that the wait is over. Strip and figure are both handed to the browser for ten seconds ahead, so that they agree even while the page is busy.
