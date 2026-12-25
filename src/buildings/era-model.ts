@@ -2,10 +2,11 @@ import { Color3 } from '@babylonjs/core/Maths/math.color';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Scene } from '@babylonjs/core/scene';
 import earcut from 'earcut';
-import { outwardNormal } from '../world/math';
+import { hash, outwardNormal } from '../world/math';
 import type { Building, Year } from '../world/types';
 import { buildingDatum } from './profile';
 import type { StillGeometry } from './still-geometry';
+import { paneTile, rankPanes } from './window-ranks';
 import { finishMaterial, siteGeometry, type SiteFinish, type SiteGeometry, type SiteModel, type SitePart } from './site-model';
 
 type Range=[number,number];
@@ -177,7 +178,8 @@ export function* renderEraModel(scene:Scene,b:Building,year:Year,still:StillGeom
     const recipe='era-finish-'+JSON.stringify(finish);
     const mat=scene.getMaterialByName(recipe) as StandardMaterial|null??finishMaterial(scene,recipe,finish);
     // Same cut-off as the other window trim: at 170 m these bars are under half a pixel wide.
-    still.add('era-'+name,mat,g,['concrete','stone','grating'].includes(finish.finish),thin?170:0,tint);
+    const panes=paneTile(mat);
+    still.add('era-'+name,mat,panes?{...g,uv:rankPanes(g.uv,hash(b.id+name),panes)}:g,['concrete','stone','grating'].includes(finish.finish),thin?170:0,tint);
   }
   return geometry;
 }

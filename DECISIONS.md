@@ -24,6 +24,12 @@
 - 38 photographic tree placements have explicit 2025-only intervals. Older photos showing clearance or forest do not prove modern planting positions or the existence of every current footpath.
 - Keep the authorized development server on 127.0.0.1:5173 running at handoff. QA uses a temporary production preview on 4173 and closes it.
 
+## 2026-12-25 Light of the hour on city materials
+
+- Materials made during a step of building work are collected by their number right after that step. Babylon's `onNewMaterialAddedObservable` fires in a later task, after the material may have been drawn and when nobody knows who made it. The night light, the skipped readiness checks and the clean-up of a year all hang on this list.
+- A window keeps its place in the order of going dark: walls with a painted atlas by atlas cell, authored openings by the cell that the house number gives them, merged glass (private houses, models from photographs) by whole texture repeats added to `u` (`src/buildings/window-ranks.ts`). Repeats do not change the picture and cost no vertex channel, mesh or draw call.
+- The share of lit windows is one curve for the whole town (`windowActivity`). It is a plausible routine, not a record.
+
 ## 2026-12-24 The city by sectors, and what a frame costs
 
 - The city no longer stands in memory as a whole. The build resolves the ground of each year once and writes it by 288 m squares; the browser keeps the squares within the drawing distance (500 m), builds the next ones a few milliseconds a frame and drops those left behind. Anything that needs the whole city (layout of cars, lamps, trees) is computed in the build and stored in `plan.bin`.

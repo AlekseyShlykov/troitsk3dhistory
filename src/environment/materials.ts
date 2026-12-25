@@ -201,7 +201,8 @@ export function panelWindowMaterial(scene:Scene) {
   c.fillStyle='rgba(209,222,215,.26)';c.fillRect(13,11,32,26);c.fillRect(72,14,17,38);
   c.fillStyle='#e2e5dc';c.fillRect(61,6,5,115);c.fillRect(8,72,112,4);
   c.fillStyle='#c6ccc5';c.fillRect(4,119,120,7);c.fillRect(2,0,3,128);c.fillRect(123,0,3,128);
-  t.update(false);m.diffuseTexture=t;m.specularColor.set(.08,.09,.09);m.backFaceCulling=false;return m;
+  // The number of a window is counted in repeats of its picture.
+  t.wrapU=Texture.WRAP_ADDRESSMODE;t.update(false);m.diffuseTexture=t;m.specularColor.set(.08,.09,.09);m.backFaceCulling=false;return m;
 }
 
 export function panelBalconyGlazing(scene:Scene,warm=false) {

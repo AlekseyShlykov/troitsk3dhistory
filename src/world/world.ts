@@ -88,16 +88,13 @@ export class World {
   private mats:Record<string,StandardMaterial>={};
   private squareFinish?:ReturnType<typeof bookshopMaterials>;
   private paint:HousePaint;private shapes:Shapes;
-  private materials=new Set<StandardMaterial>();private fresh:StandardMaterial[]=[];private building=false;private thawed=0;
+  private materials=new Set<StandardMaterial>();private thawed=0;
   private originalMaterials=new Map<Mesh,StandardMaterial>();
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private entrances=new SpatialIndex<{building:Building;entry:Entrance}>();
   constructor(readonly scene:Scene,readonly data:WorldData,private houses:HouseAssets={},private vehicles?:VehicleAssets){
     this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;
     this.paint=new HousePaint(scene);this.shapes=new Shapes(scene);
-    // Babylon can lazily create its default material during geometry merging. It belongs to
-    // the scene (and later character import), not to the city.
-    scene.onNewMaterialAddedObservable.add(m=>{if(this.building&&m.name!=='default material')this.fresh.push(m as StandardMaterial);});
   }
 
   /** Give up the city on display and build another year, or the same one anew, around `at`. */
@@ -260,11 +257,17 @@ export class World {
   }
   /** One uninterrupted piece of building work; new materials are made ready for drawing after it. */
   private step<T>(work:()=>T){
-    this.building=true;
+    // The scene announces a new material in a later task, when it may have been drawn already
+    // and nobody knows who made it. Its number tells at once.
+    const before=this.scene.getUniqueId();
     try{return quietly(this.scene,work,false);}
     finally{
-      this.building=false;
-      for(const m of this.fresh.splice(0)){this.materials.add(m);this.onMaterial?.(m);if(!this.thawed)this.freeze(m);}
+      for(const m of this.scene.materials as StandardMaterial[]){
+        // Babylon can lazily create its default material during geometry merging. It belongs to
+        // the scene (and later character import), not to the city.
+        if(m.uniqueId<before||m.name==='default material')continue;
+        this.materials.add(m);this.onMaterial?.(m);if(!this.thawed)this.freeze(m);
+      }
     }
   }
   /** Colours and textures of the city do not change: Babylon need not check them for every mesh of

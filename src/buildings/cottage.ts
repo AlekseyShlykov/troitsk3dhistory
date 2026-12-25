@@ -6,6 +6,7 @@ import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture'
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import type {Scene} from '@babylonjs/core/scene';
 import {hash,inPolygon,seeded} from '../world/math';
+import {rankShift,windowRank} from './window-ranks';
 import type {Building,Point,Year} from '../world/types';
 import {buildingDatum} from './profile';
 
@@ -124,15 +125,16 @@ export function cottageGeometry(b:Building,year:Year):CottageGeometry{
     else if(type==='render')face(points,[f.n[0],f.n[1],0],tint);
     else face(points,[f.n[0],f.n[1],0],tint,shape.map(([s,y])=>[s/4,y/PLANK[type]]));
   };
-  const plate=(k:Block,i:Side,s:[number,number],y:[number,number],d:number,tint:Color3)=>{
-    const f=side(k,i);face([f.at(s[0],y[0],d),f.at(s[1],y[0],d),f.at(s[1],y[1],d),f.at(s[0],y[1],d)],[f.n[0],f.n[1],0],tint);
+  const plate=(k:Block,i:Side,s:[number,number],y:[number,number],d:number,tint:Color3,uv?:[number,number][])=>{
+    const f=side(k,i);face([f.at(s[0],y[0],d),f.at(s[1],y[0],d),f.at(s[1],y[1],d),f.at(s[0],y[1],d)],[f.n[0],f.n[1],0],tint,uv);
   };
   const block=(k:Block,i:Side,s:[number,number],d:[number,number],y:[number,number],tint:Color3)=>{
     const f=side(k,i),p=f.at(s[0],0,d[0]),q=f.at(s[1],0,d[1]);
     box([Math.min(p[0],q[0]),Math.max(p[0],q[0])],[Math.min(p[1],q[1]),Math.max(p[1],q[1])],y,tint,'nsew t');
   };
+  const house=hash(b.id);let windows=0;
   const window=(k:Block,i:Side,s:number,sill:number,w=.95,h=1.35,carved=false,bars=1)=>{
-    const edge=carved?.16:.09;
+    const edge=carved?.16:.09,u=.5+rankShift(windowRank(house,windows++)),room:[number,number][]=[[u,.5],[u,.5],[u,.5],[u,.5]];
     plate(k,i,[s-w/2-edge,s+w/2+edge],[sill-edge,sill+h+edge*(carved?1.7:1)],.03,trim);
     if(carved){
       const f=side(k,i),y=sill+h+edge*1.7;
@@ -140,8 +142,8 @@ export function cottageGeometry(b:Building,year:Year):CottageGeometry{
     }
     // Panes between bars; the frame shows through as the lighter background.
     const cell=w/(bars+1);
-    for(let j=0;j<=bars;j++)plate(k,i,[s-w/2+j*cell+.035,s-w/2+(j+1)*cell-.035],[sill+.04,sill+h-(carved?.42:.04)],.045,GLASS);
-    if(carved)plate(k,i,[s-w/2+.035,s+w/2-.035],[sill+h-.36,sill+h-.04],.045,GLASS);
+    for(let j=0;j<=bars;j++)plate(k,i,[s-w/2+j*cell+.035,s-w/2+(j+1)*cell-.035],[sill+.04,sill+h-(carved?.42:.04)],.045,GLASS,room);
+    if(carved)plate(k,i,[s-w/2+.035,s+w/2-.035],[sill+h-.36,sill+h-.04],.045,GLASS,room);
   };
   const row=(k:Block,i:Side,sill:number,pitch:number,w:number,h:number,carved=false,skip?:[number,number])=>{
     const L=side(k,i).length,n=Math.max(1,Math.floor((L-.7)/pitch));

@@ -11,6 +11,7 @@ import { Batches } from '../environment/batch';
 import type { StillGeometry } from './still-geometry';
 import { color, material, named, paint, sharedWall, wallMaterial, panelWindowMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
+import { rankShift, windowRank } from './window-ranks';
 import { buildingProfile,buildingDatum } from './profile';
 import { renderEntrance } from './entrance';
 import {civicDetails} from './civic';
@@ -35,7 +36,7 @@ export function footprintMesh(scene:Scene,b:Building,wall:StandardMaterial|(()=>
   const profile=buildingProfile(b),factor=height/profile.bodyHeight;
   const levels=[bottom-base,...profile.levels.map(y=>y*factor),height];
   const vLevels=[(bottom-base-profile.levels[0])/(profile.levels[1]-profile.levels[0])/4,0,...profile.levels.slice(1).map((_,i)=>(i+1)/4),b.floors.value/4+.001];
-  const finishGroups=new Map<StandardMaterial,{p:number[];i:number[];uv:number[]}>(),finishMaterials=new Map<string,StandardMaterial>();
+  const house=hash(b.id),finishGroups=new Map<StandardMaterial,{p:number[];i:number[];uv:number[]}>(),finishMaterials=new Map<string,StandardMaterial>();
   const panelActive=year>=(b.panelDetail?.value.from??Infinity);
   const panelPane=panelActive?(scene.getMaterialByName('panel-window-pane') as StandardMaterial|null??panelWindowMaterial(scene)):undefined;
   // Observed ground-floor openings replace the atlas row on those edges only.
@@ -65,6 +66,7 @@ export function footprintMesh(scene:Scene,b:Building,wall:StandardMaterial|(()=>
       else if(brick){face(brick,bottom-base,finish.brickBase!);face(surface,finish.brickBase!,height);}else face(surface,bottom-base,height);
       const [nx,nz]=outwardNormal(points,i);
       const columns=windowLayout?.columns??(finish.windowColumns??[]).map(fraction=>({fraction,width:finish.windowWidth??1.4,height:finish.windowHeight??1.55,offsets:[.65],skipGroundLow:false}));
+      let index=i*1024;
       for(const column of columns)for(let floor=0;floor<b.floors.value;floor++)for(const offset of column.offsets){
         if(column.skipGroundLow&&floor===0&&offset<1)continue;
         const fraction=column.fraction,y0=profile.levels[floor]*factor+offset,y1=Math.min(y0+column.height,profile.levels[floor+1]*factor-.12),half=column.width/2/len;
@@ -74,7 +76,9 @@ export function footprintMesh(scene:Scene,b:Building,wall:StandardMaterial|(()=>
         if(!groups.has(pane))groups.set(pane,{p:[],i:[],uv:[]});const g=groups.get(pane)!,start=g.p.length/3;
         for(const [f,y] of [[fraction-half,y0],[fraction+half,y0],[fraction+half,y1],[fraction-half,y1]])g.p.push(a[0]+(p[0]-a[0])*f+nx*.018,base+y,a[1]+(p[1]-a[1])*f+nz*.018);
         g.i.push(...face4(start));
-        g.uv.push(...(panelActive?[0,0,1,0,1,1,0,1]:[26/512,29/512,105/512,29/512,105/512,104/512,26/512,104/512]));
+        // Sixteen windows share the atlas, each with its own curtains and its own bedtime.
+        const rank=windowRank(house,index++),room=panelActive?rankShift(rank):rank%4/4,storey=panelActive?0:(rank>>2)%4/4;
+        for(const [u,v] of panelActive?[[0,0],[1,0],[1,1],[0,1]]:[[26/512,29/512],[105/512,29/512],[105/512,104/512],[26/512,104/512]])g.uv.push(u+room,v+storey);
       }
       continue;
     }

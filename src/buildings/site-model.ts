@@ -9,6 +9,7 @@ import { color } from '../environment/materials';
 import type { GroundStrip } from '../environment/surfaces';
 import { hash, outwardNormal, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, Year } from '../world/types';
+import { paneTile, rankPanes } from './window-ranks';
 import { buildingDatum } from './profile';
 import { wallPieces } from './tower';
 
@@ -237,7 +238,7 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
   }else if(f.finish==='glass'||f.finish==='blinds'){
     const g=c.createLinearGradient(0,0,256,256);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.5,'rgba(0,0,0,.08)');g.addColorStop(1,'rgba(255,255,255,.12)');c.fillStyle=g;c.fillRect(0,0,256,256);
     if(f.finish==='blinds'){for(let x=0;x<256;x+=16){c.fillStyle='rgba(232,232,222,.55)';c.fillRect(x,0,12,256);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x+12,0,2,256);}c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,256,10);}
-    m.specularColor.set(.25,.27,.27);m.specularPower=48;
+    m.specularColor.set(.25,.27,.27);m.specularPower=48;m.metadata={panes:tile};
   }else if(f.finish==='concrete'){
     speck(9000,.06);c.fillStyle='rgba(50,50,45,.25)';for(let k=0;k<256;k+=128){c.fillRect(k,0,2,256);c.fillRect(0,k,256,2);}
   }else if(f.finish==='stone'){
@@ -284,8 +285,8 @@ export function renderSiteModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],p
   for(const [key,g] of geometry.buffers){
     const finish=palette[key]??fallback[key];if(!finish)throw new Error(`Site palette lacks ${key} for ${b.id} ${year}`);
     const name=`site-${b.id}-${year}-${key}`,mat=scene.getMaterialByName(name) as StandardMaterial|null??finishMaterial(scene,name,finish);
-    const mesh=new Mesh(`site-${b.id}-${key}`,scene),vd=new VertexData();
-    vd.positions=g.p;vd.normals=g.n;vd.uvs=g.uv;vd.indices=g.i;vd.applyToMesh(mesh);
+    const mesh=new Mesh(`site-${b.id}-${key}`,scene),vd=new VertexData(),panes=paneTile(mat);
+    vd.positions=g.p;vd.normals=g.n;vd.uvs=panes?rankPanes(g.uv,hash(b.id+key),panes):g.uv;vd.indices=g.i;vd.applyToMesh(mesh);
     // Thin coplanar facade layers show unstable shadow acne; only walkable
     // horizontal finishes (landings, steps, decks, copings) receive shadows.
     mesh.material=mat;mesh.isPickable=false;mesh.receiveShadows=['concrete','stone','grating'].includes(finish.finish);mesh.metadata={buildingId:b.id,siteModel:model.basis};mesh.freezeWorldMatrix();meshes.push(mesh);

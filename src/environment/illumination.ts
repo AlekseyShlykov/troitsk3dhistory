@@ -7,6 +7,7 @@ import type {Scene} from '@babylonjs/core/scene';
 import type {World} from '../world/world';
 import {seeded} from '../world/math';
 import type {Point} from '../world/types';
+import {FIRST,RANKS,REPEATS,paneTile} from '../buildings/window-ranks';
 
 export interface Lighting {night:number;wet:number;day:number;modern:number;windows:number}
 
@@ -120,6 +121,29 @@ class RoomLighting extends MaterialPluginBase{
   }
 }
 
+/** Windows of merged houses: each pane carries its number, see window-ranks.ts. */
+class PaneLighting extends MaterialPluginBase{
+  constructor(m:StandardMaterial,private light:Lighting){super(m,'PaneLighting',202,{},true,true);}
+  getClassName(){return 'PaneLighting';}
+  getUniforms(){return {ubo:[{name:'paneLight',size:2,type:'vec2'}],fragment:'#ifndef UNIFORMBUFFERS\nuniform vec2 paneLight;\n#endif'};}
+  bindForSubMesh(u:UniformBuffer){u.updateFloat2('paneLight',this.light.windows,.87-.28*this.light.day);}
+  getCustomCode(stage:string):Record<string,string>|null{
+    if(stage!=='fragment')return null;
+    return {CUSTOM_FRAGMENT_BEFORE_FOG:`
+      if(paneLight.x>0.){
+        float pane=floor(vDiffuseUV.x/${REPEATS}.)-${FIRST}.;
+        if(pane>=0.){
+          float rank=(mod(pane,${RANKS}.)+.5)/${RANKS}.;
+          // A long pane belongs to many rooms, about three metres each.
+          if(pane>=${RANKS}.)rank=fract(rank+.382*floor(mod(vDiffuseUV.x,${REPEATS}.)/1.5));
+          float onFraction=smoothstep(rank-.012,rank+.012,paneLight.x),tone=mod(pane,3.);
+          vec3 lamp=tone<1.?vec3(1.,.81,.55):tone<2.?vec3(.99,.65,.34):vec3(.80,.79,.67);
+          color.rgb+=lamp*onFraction*paneLight.y*(.42+.6*baseColor.rgb);
+        }
+      }`};
+  }
+}
+
 export type StreetMap=ReturnType<typeof streetMap>;
 /** Lamp pools and rain on what is paved, lit rooms behind the glass. Before the material is first drawn. */
 export function lightSurface(mat:StandardMaterial,light:Lighting,street:StreetMap){
@@ -129,6 +153,7 @@ export function lightSurface(mat:StandardMaterial,light:Lighting,street:StreetMa
   }
   if(n==='balcony-glass'||n.startsWith('panel-balcony-glazing-'))new RoomLighting(mat,light,false);
   else if(mat.emissiveTexture?.name.startsWith('lit-'))new RoomLighting(mat,light,true);
+  else if(n==='cottage-lines'||n==='panel-window-pane'||paneTile(mat))new PaneLighting(mat,light);
 }
 
 /** Hand-drawn masks follow the diffuse atlas, including dark frames. */
