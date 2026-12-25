@@ -24,6 +24,16 @@
 - 38 photographic tree placements have explicit 2025-only intervals. Older photos showing clearance or forest do not prove modern planting positions or the existence of every current footpath.
 - Keep the authorized development server on 127.0.0.1:5173 running at handoff. QA uses a temporary production preview on 4173 and closes it.
 
+## 2026-12-25 Finished houses, lean data, haze and sharpness
+
+- The build runs the same `HouseRow` generator that the browser has and writes its result by parts of the city (`scripts/houses/build.mjs`, `src/world/house-pack.ts`). There is one description of a house, not two: the generator stays in the game for an edited map, for a missing file and for development. Places are whole 1/4096 m.
+- Paint is not written down as pixels but as the name of its maker and what the maker was told (`maker`, `recipeOf`, `madeBy` in `src/environment/materials.ts`). Canvas pictures stay sharp, and the files hold geometry only. A new function that makes a material for houses must be wrapped in `maker`, otherwise the build stops with "No recipe".
+- Corners of many houses share one buffer of the graphics card. Thousands of small buffers took 1.5 s of the start.
+- The walk begins when 250 m stand (`NEAR`). The haze starts there and moves back only as far as the city behind it is ready (`src/world/sight.ts`), so nothing pops up in plain view.
+- Sharpness gives way only when that helps: each step is tried and taken back if frames did not get at least 5 % shorter (`src/environment/resolution.ts`). On a machine held up by the processor the picture stays sharp.
+- The game loads the city without notes and lists of sources (`scripts/city/lean.mjs`); they come with the first question about a house. `public/data/world.json` stays whole and published for the atlas and for anyone who reuses the data. The lean file carries the checksum of the whole, which ties ground, houses and comments to one version.
+- Originals of the pictures live in `assets/`; the site gets WebP made by `scripts/assets/compress-pictures.mjs`.
+
 ## 2026-12-25 Light of the hour on city materials
 
 - Materials made during a step of building work are collected by their number right after that step. Babylon's `onNewMaterialAddedObservable` fires in a later task, after the material may have been drawn and when nobody knows who made it. The night light, the skipped readiness checks and the clean-up of a year all hang on this list.

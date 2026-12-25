@@ -25,6 +25,7 @@ import {cityMaterials} from './city-materials';
 import {confidenceColors} from './confidence';
 import {buildProps,nothing,recorded,share,type Contents,type Part,type Workshop} from './contents';
 import {installTerrainCuts} from './elevation';
+import type {HousePack} from './house-pack';
 import {HousePaint,HouseRow,type HouseAssets} from './houses';
 import {cityLayout,ensembles,type Layout} from './layout';
 import {center} from './math';
@@ -38,6 +39,8 @@ import {DEFAULT_YEAR} from './types';
 const MARGIN=48;
 /** Kept this much longer: turning back must not build the same street again. */
 const KEEP=230;
+/** The walk begins when this much around it stands; the rest comes out of the haze by and by. */
+export const NEAR=250;
 /** Ground is fetched this much ahead of being needed. */
 const AHEAD=200;
 
@@ -47,11 +50,16 @@ interface Unit extends Part {
   /** Square sectors stand on their ground; long things and the boulevard bring their own heights. */
   square:boolean;special?:(shop:Workshop)=>void;
   meshes:Mesh[];casters:Mesh[];row?:HouseRow;
+  /** Its houses on their way. Opened, they are finished ones, or nothing when they are to be built here. */
+  houses?:{open?:()=>HousePack|undefined};
   /** Fine detail, left out when it is farther than its range. */
   thin:{mesh:Mesh;box:Rect;range:number;on:boolean}[];
 }
 export type Progress=(share:number,message:string)=>Promise<void>;
 const pause=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
+/** Let the browser draw and answer, then go on at once: a timer would wait four milliseconds each time. */
+const turns=typeof document!=='undefined'&&typeof MessageChannel!=='undefined'?new MessageChannel():undefined;
+const breathe=()=>turns?new Promise<void>(resolve=>{turns.port1.addEventListener('message',()=>resolve(),{once:true});turns.port1.start();turns.port2.postMessage(0);}):pause(0);
 const around=(key:string)=>{const [i,j]=key.split(':').map(Number);return [-1,0,1].flatMap(a=>[-1,0,1].map(b=>(i+a)+':'+(j+b)));};
 /** What throws a shadow worth drawing: not the ground, glass, wire or leaves. */
 const castsShadow=(m:Mesh)=>{
@@ -87,12 +95,12 @@ export class World {
   private trash:Mesh[]=[];private untidy=false;
   private mats:Record<string,StandardMaterial>={};
   private squareFinish?:ReturnType<typeof bookshopMaterials>;
-  private paint:HousePaint;private shapes:Shapes;
+  private paint:HousePaint;private shapes:Shapes;private models:HouseAssets={};
   private materials=new Set<StandardMaterial>();private thawed=0;
   private originalMaterials=new Map<Mesh,StandardMaterial>();
   private researchMaterials=new Map<Confidence,StandardMaterial>();
   private entrances=new SpatialIndex<{building:Building;entry:Entrance}>();
-  constructor(readonly scene:Scene,readonly data:WorldData,private houses:HouseAssets={},private vehicles?:VehicleAssets){
+  constructor(readonly scene:Scene,readonly data:WorldData,private houseModels:()=>Promise<HouseAssets>=async()=>({}),private vehicles?:VehicleAssets){
     this.collision.bounds=data.meta.bounds;this.collision.areas=data.meta.playableAreas;
     this.paint=new HousePaint(scene);this.shapes=new Shapes(scene);
   }
@@ -116,7 +124,7 @@ export class World {
     const layout=era.layout??=await this.layOut(era,onProgress);
     if(signal?.aborted)return false;
     this.settleIn(year,settings.vegetation,layout);
-    await this.arrive(at,settings.renderDistance,onProgress,signal);
+    await this.arrive(at,Math.min(NEAR,settings.renderDistance),onProgress,signal);
     this.switchMs=performance.now()-start;
     return !signal?.aborted;
   }
@@ -172,11 +180,11 @@ export class World {
       if(signal?.aborted)return;
       if(!this.work(24))await pause(12);
       const now=performance.now();
-      if(now-last<120){await pause(0);continue;}
+      if(now-last<120){await breathe();continue;}
       last=now;
       if(this.focusAt)this.focus(at,distance);
       await onProgress?.(.12+.87*(1-this.pending/total),this.pending>total*.55?'Строим дома…':'Добавляем деревья и сады…');
-      await pause(0);
+      await breathe();
     }
     await onProgress?.(1,'Город готов');
   }
@@ -204,13 +212,15 @@ export class World {
   /** Take another look at what is near: queue what is missing, give up what is far behind. */
   private focus([x,z]:Point,distance:number){
     this.focusAt=[x,z,distance];
-    const near=distance+MARGIN,wanted:[number,Unit][]=[];
+    const near=distance+MARGIN,wanted:[number,Unit][]=[],ahead:[number,Unit][]=[];
     for(const u of this.units.values()){
       const d=rectDistance(u.reach,x,z);
       if(d<near){if(u.state==='away')wanted.push([d,u]);}
       else if(d>near+KEEP&&u.state!=='away')this.leave(u);
-      if(u.square&&u.state==='away'&&d<near+AHEAD)this.fetchFor(u.key);
+      if(u.state==='away'&&d<near+AHEAD)ahead.push([d,u]);
     }
+    // The nearest first: they decide when the walk can begin.
+    for(const [,u] of ahead.sort((a,b)=>a[0]-b[0])){if(u.square)this.fetchFor(u.key);this.fetchHouses(u);}
     this.queue=wanted.sort((a,b)=>a[0]-b[0]).map(w=>w[1]);
     for(const u of this.shown)this.thin(u);
     const far=(key:string)=>rectDistance(sectorRect(key),x,z)>near+KEEP+SECTOR;
@@ -233,7 +243,21 @@ export class World {
       });
     }
   }
+  /** Houses that the build has finished come as a file. Any others are built here from their models. */
+  private fetchHouses(u:Unit){
+    if(u.houses||!u.contents.buildings.length)return;
+    const entry:Unit['houses']=u.houses={},ids=u.contents.buildings.map(b=>b.id).join();
+    const local=async():Promise<()=>HousePack|undefined>=>{this.models=await this.houseModels();return ()=>undefined;};
+    Promise.resolve(this.era!.houses?.(u.key)).then((open):(()=>HousePack|undefined)|Promise<()=>HousePack|undefined>=>open?()=>{
+      const pack=open();if(pack.ids.join()!==ids)throw Error('Other houses in '+u.key);
+      return pack;
+    }:local()).catch(error=>{console.warn('Houses of '+u.key+' are built in the browser',error);return local();}).then(open=>{entry.open=open;},async error=>{
+      await pause(4000);if(u.houses===entry){u.houses=undefined;this.focusAt=undefined;}
+      this.onTrouble?.(error);
+    });
+  }
   private arrived(u:Unit){
+    if(u.contents.buildings.length&&!u.houses?.open)return false;
     return !u.square||around(u.key).every(key=>{
       if(!this.era!.sectors.has(key))return true;
       const p=this.packs.get(key);return !!(p?.open||p?.pack)||key!==u.key&&this.ground.has(key);
@@ -302,8 +326,10 @@ export class World {
       }
     }
     if(u.special){u.special(shop);send();yield;}
-    const row=u.row=new HouseRow(shop,year,this.paint,this.houses,this.buildingGeometry);
-    for(const b of c.buildings){for(const _ of row.adding(b))yield;send();yield;}
+    const row=u.row=new HouseRow(shop,year,this.paint,this.models,this.buildingGeometry),finished=u.houses?.open?.();
+    if(finished)for(const _ of row.placing(finished)){send();yield;}
+    else for(const b of c.buildings){for(const _ of row.adding(b))yield;send();yield;}
+    u.houses=undefined;
     for(const _ of row.finishing()){send();yield;}
     send();
     for(const walls of row.walls.values())for(const wall of walls)this.originalMaterials.set(wall,wall.material as StandardMaterial);
@@ -341,7 +367,7 @@ export class World {
   private leave(u:Unit){
     if(this.current?.unit===u){this.current.steps.return();this.current=undefined;}
     for(const mesh of u.meshes){mesh.setEnabled(false);this.originalMaterials.delete(mesh);}
-    this.trash.push(...u.meshes);u.meshes=[];u.casters=[];u.thin=[];u.row=undefined;u.state='away';
+    this.trash.push(...u.meshes);u.meshes=[];u.casters=[];u.thin=[];u.row=undefined;u.houses=undefined;u.state='away';
     this.collision.remove(u.key);if(!u.special)this.ground.undeck(u.key);this.version++;this.untidy=true;
   }
   /** Free time goes to disposing of what was left behind. */

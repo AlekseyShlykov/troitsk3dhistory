@@ -66,7 +66,7 @@ const TRIANGLES:Partial<Record<Kind,number>>={box:12,plane:4,cone:18,cylinder:28
 const WHOLE=12000;
 /** Posts and rails a few centimetres thick, by the distance at which they become thinner than half a pixel. */
 const FADE:[RegExp,number][]=[[/^fence-(posts|rails)$/,230]];
-type Kind='box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right';
+export type Kind='box'|'sphere'|'cylinder'|'cone'|'plane'|'torus'|'arch'|'panel-wedge-left'|'panel-wedge-right'|'panel-slope-left'|'panel-slope-right';
 /** A crown is a dented ball with a cooler, denser underside; every other shape is the plain solid. */
 function shapeMesh(name:string,kind:Kind,crown:boolean,scene:Scene){
   const mesh=/^panel-(wedge|slope)-/.test(kind)?panelWedge(kind,scene):kind==='arch'?archMesh(name,scene):kind==='torus'?MeshBuilder.CreateTorus(name,{diameter:1,thickness:.1,tessellation:16},scene):kind==='plane'?MeshBuilder.CreatePlane(name,{size:1,sideOrientation:Mesh.DOUBLESIDE},scene):kind==='box'?MeshBuilder.CreateBox(name,{size:1},scene):kind==='cone'?MeshBuilder.CreateCylinder(name,{height:1,diameterTop:0,diameterBottom:1,tessellation:9},scene):kind==='cylinder'?MeshBuilder.CreateCylinder(name,{height:1,diameter:1,tessellation:7},scene):MeshBuilder.CreateSphere(name,{diameter:1,segments:crown?2:6},scene);
@@ -89,11 +89,12 @@ function shapeMesh(name:string,kind:Kind,crown:boolean,scene:Scene){
   return mesh;
 }
 
+interface Entry {name:string;kind:Kind;crown:boolean;material:Material;receive:boolean;matrices:Float32Array;length:number;range:number;tints?:Float32Array}
 /** Thin-instance batches keep hundreds of windows/trees/props to a few draw calls. */
 export class Batches {
   private rotation=Quaternion.Identity();
   private matrix=Matrix.Identity();
-  private entries=new Map<string,{name:string;kind:Kind;crown:boolean;material:Material;receive:boolean;matrices:Float32Array;length:number;range:number;tints?:Float32Array}>();
+  private entries=new Map<string,Entry>();
   constructor(private scene:Scene,readonly meshes:Mesh[],private shapes=new Shapes(scene)) {}
   /** Paint for instances that bring their own colour. The light is clamped before that colour is
    * applied, so half-grey under a doubled colour keeps sunlit faces as bright as plain paint. */
@@ -103,6 +104,18 @@ export class Batches {
   }
   static tint(hex:string){return Color3.FromHexString(hex).scale(2);}
   add(key:string,kind:Kind,mat:Material,p:Vector3,scale:Vector3,yaw=0,pitch=0,tint?:Color3) {
+    this.put(this.entryFor(key,kind,mat,Boolean(tint)),p,scale,yaw,pitch,tint);
+  }
+  /** Many pieces of one kind at once: `at` tells place, size, yaw and pitch of each, `paint` its tint. */
+  addPlaced(key:string,kind:Kind,mat:Material,count:number,at:(i:number,out:Float64Array)=>void,paint?:(i:number,out:Float64Array)=>void){
+    const entry=this.entryFor(key,kind,mat,Boolean(paint)),v=new Float64Array(8),c=new Float64Array(3),p=new Vector3(),scale=new Vector3(),tint=new Color3();
+    for(let i=0;i<count;i++){
+      at(i,v);p.set(v[0],v[1],v[2]);scale.set(v[3],v[4],v[5]);
+      if(paint){paint(i,c);tint.set(c[0],c[1],c[2]);}
+      this.put(entry,p,scale,v[6],v[7],paint?tint:undefined);
+    }
+  }
+  private entryFor(key:string,kind:Kind,mat:Material,tinted:boolean):Entry{
     // Distant forest regions can be culled separately as the playable district
     // grows. Instance transforms, deterministic positions and density persist.
     // Partition dense batches once in finish(), including facade details.
@@ -116,7 +129,7 @@ export class Batches {
       /^(entry-|bench-|swing-|play-|fence-pickets)/.test(key)?205:0;
     // Spruce and deciduous trunks share bark. Birch keeps its own material.
     const label=/^observed-(trunks|canopy)-/.exec(key)?.[0]??(trim&&mat.alpha===1?'trim':key);
-    const group=label+':'+kind+':'+mat.uniqueId+':'+receive+':'+range+(tint?':tinted':'');
+    const group=label+':'+kind+':'+mat.uniqueId+':'+receive+':'+range+(tinted?':tinted':'');
     let entry=this.entries.get(group);
     if(!entry) {
       // Thin facade strips retain lighting and cast shadows onto walls/ground;
@@ -125,6 +138,9 @@ export class Batches {
       this.entries.set(group,entry);
     }
     if(kind==='arch')mat.backFaceCulling=false;
+    return entry;
+  }
+  private put(entry:Entry,p:Vector3,scale:Vector3,yaw:number,pitch:number,tint?:Color3){
     Quaternion.RotationYawPitchRollToRef(yaw,pitch,0,this.rotation);
     Matrix.ComposeToRef(scale,this.rotation,p,this.matrix);
     // A sector of forest has tens of thousands of instances. Grow one typed

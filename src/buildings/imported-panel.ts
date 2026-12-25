@@ -7,7 +7,7 @@ import earcut from 'earcut';
 import {buildingDatum,buildingProfile} from './profile';
 import {apartmentWindows} from '../environment/illumination';
 import {hash,outwardNormal,seeded} from '../world/math';
-import {wallMaterial,panelWindowMaterial} from '../environment/materials';
+import {maker,wallMaterial,panelWindowMaterial} from '../environment/materials';
 
 /** Prepared derivatives retain their source attribution; original GLB is kept
  * separately. Coordinates here describe the source shell, not a city survey. */
@@ -170,14 +170,17 @@ export function windowAtlasUV(uvs:number[],indices:number[],seed:number){
   });
 }
 
+const CONCRETE='imported-ii57-concrete-',WINDOW='imported-ii57-window';
+const panelConcrete=maker('ii57-concrete',(scene,wallColor:string)=>{
+  const m=wallMaterial(scene,'panel-concrete',wallColor);m.name=CONCRETE+wallColor;m.backFaceCulling=false;return m;
+});
+const panelWindow=maker('ii57-window',scene=>{
+  const m=panelWindowMaterial(scene);m.name=WINDOW;apartmentWindows(m,357,true);return m;
+});
 export function importedPanel(scene:Scene,b:Building,asset:PanelAsset,roof:StandardMaterial,wallColor='#e0e3db',cache?:import('./geometry-cache').BuildingGeometryCache){
   const meshes:Mesh[]=[],walls:Mesh[]=[];
-  const materialName='imported-ii57-concrete-'+wallColor;
-  const concrete=scene.getMaterialByName(materialName) as StandardMaterial|null??wallMaterial(scene,'panel-concrete',wallColor);
-  concrete.name=materialName;concrete.backFaceCulling=false;
-  const glass=scene.getMaterialByName('imported-ii57-window') as StandardMaterial|null??panelWindowMaterial(scene);
-  glass.name='imported-ii57-window';
-  if(!glass.emissiveTexture)apartmentWindows(glass,357,true);
+  const concrete=scene.getMaterialByName(CONCRETE+wallColor) as StandardMaterial|null??panelConcrete(scene,wallColor);
+  const glass=scene.getMaterialByName(WINDOW) as StandardMaterial|null??panelWindow(scene);
   const signature=JSON.stringify(['ii57',asset.sections,b.id,b.footprint,buildingProfile(b),buildingDatum(b),b.modelAsset?.value,b.panelDetail?.value]);
   for(const [blockIndex,block] of panelBlocks(b).entries())for(const [partIndex,part] of [...panelShadowParts(asset),panelFoundation(b,asset)].entries()){
     const geometry=cache?cache.get(signature+':'+blockIndex+':'+partIndex,()=>panelGeometry(b,asset,part,block)):panelGeometry(b,asset,part,block);

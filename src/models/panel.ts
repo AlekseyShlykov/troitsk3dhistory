@@ -4,7 +4,7 @@ import {readModel,submitModel} from './client';
 export class ModelProposalPanel{
  private form:HTMLFormElement;private file:HTMLInputElement;private house:HTMLSelectElement;private year:HTMLSelectElement;private status:HTMLElement;private submit:HTMLButtonElement;
  private model='';private filename='';private requestId='';private busy=false;private saved=false;private reading=false;private version=0;
- constructor(readonly dialog:HTMLDialogElement,data:WorldData){
+ constructor(readonly dialog:HTMLDialogElement,private data:WorldData){
   dialog.innerHTML=`<button class="close-button" data-close aria-label="Закрыть предложение модели">×</button>
    <div class="eyebrow">ПОМОЧЬ ВОССТАНОВИТЬ ГОРОД</div><h2>Предложить 3D-модель дома</h2>
    <p>Загрузите свою версию дома. Владелец проверит модель, прежде чем добавить её на общую карту.</p>
@@ -25,7 +25,6 @@ export class ModelProposalPanel{
    </form>`;
   const q=<T extends HTMLElement>(s:string)=>dialog.querySelector<T>(s)!;
   this.form=q('#model-form');this.file=q('#model-file');this.house=q('#model-building');this.year=q('#model-year');this.status=q('#model-status');this.submit=q('#model-submit');
-  for(const b of [...data.buildings].sort((a,b)=>(a.address||a.name||a.id).localeCompare(b.address||b.name||b.id,'ru',{numeric:true}))){const option=document.createElement('option');option.value=b.id;option.textContent=b.address||b.name||b.id;this.house.append(option);}
   this.file.onchange=()=>void this.chooseFile();
   this.form.addEventListener('input',()=>{if(!this.busy){this.requestId=crypto.randomUUID();this.saved=false;this.submit.disabled=this.reading;this.submit.textContent='Отправить модель на проверку';}});
   this.form.onsubmit=e=>{e.preventDefault();void this.save();};
@@ -34,7 +33,14 @@ export class ModelProposalPanel{
   dialog.addEventListener('pointerdown',e=>{pressedOutside=e.target===dialog&&e.button===0&&outside(e);});
   dialog.addEventListener('click',e=>{if(pressedOutside&&e.target===dialog&&outside(e))dialog.close();pressedOutside=false;});
  }
+ /** Thousands of houses: sorted and listed when somebody asks for them, not while the game starts. */
+ private list(){
+  if(this.house.options.length)return;
+  const called=(b:WorldData['buildings'][number])=>b.address||b.name||b.id,inOrder=new Intl.Collator('ru',{numeric:true}).compare;
+  this.house.append(...this.data.buildings.map(b=>new Option(called(b),b.id)).sort((a,b)=>inOrder(a.text,b.text)));
+ }
  open(buildingId:string,year:Year){
+  this.list();
   // Reopening retains the file and request ID on a failed/in-flight upload.
   // A different house/year starts a distinct suggestion once sending ends.
   if(!this.busy&&(this.saved||this.house.value!==buildingId||Number(this.year.value)!==year||!this.requestId)){

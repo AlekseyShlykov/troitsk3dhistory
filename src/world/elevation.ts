@@ -54,8 +54,9 @@ export function cutDepth(x:number,z:number):number{
     let local=0;
     for(const k of c.corridors)for(const g of k.seg){
       const dx=g.b[0]-g.a[0],dz=g.b[1]-g.a[1],t=Math.max(0,Math.min(1,((x-g.a[0])*dx+(z-g.a[1])*dz)/(g.len*g.len||1)));
-      const px=g.a[0]+dx*t,pz=g.a[1]+dz*t,lateral=Math.hypot(x-px,z-pz);
-      if(lateral>k.halfWidth+k.blend)continue;
+      const px=x-g.a[0]-dx*t,pz=z-g.a[1]-dz*t,apart=px*px+pz*pz,reach=k.halfWidth+k.blend;
+      if(apart>reach*reach)continue;
+      const lateral=Math.sqrt(apart);
       // Side: +1 = left of travel direction.
       const side=dx*(z-g.a[1])-dz*(x-g.a[0])>0?1:-1,arc=g.s0+t*g.len;
       // Hardness 1 behind a retaining wall; it fades out past the wall end so

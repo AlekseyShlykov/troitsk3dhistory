@@ -27,6 +27,7 @@
 | Сборка данных и выбор эпохи | [scripts/geospatial/build.py](scripts/geospatial/build.py), [src/timeline](src/timeline) |
 | Здания, окружение и загрузка мира | [src/buildings](src/buildings), [src/environment](src/environment), [src/world](src/world) |
 | Подготовка поверхностей для трёх эпох | [Общие правила](src/environment/ground-plan.ts), [сборка](scripts/ground), [загрузка](src/environment/ground-loader.ts) |
+| Готовые дома и облегчённые данные для игры | [дома](scripts/houses/build.mjs), [их формат](src/world/house-pack.ts), [данные](scripts/city/lean.mjs) |
 | Движение и камера | [src/player](src/player), [src/camera](src/camera) |
 | Проверки и примеры воспроизводимых ракурсов | [tests](tests), [scripts/validation](scripts/validation) |
 

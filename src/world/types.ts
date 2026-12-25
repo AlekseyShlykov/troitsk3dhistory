@@ -196,6 +196,7 @@ export interface WorldData {
 export interface Settings {
   sensitivity: number; distance: number; quality: 'low' | 'medium' | 'high';
   renderDistance: number; shadows: boolean; vegetation: number; volume: number;
+  /** Draw fewer pixels while the graphics card cannot keep up. */ adaptive: boolean;
 }
 
 /** Local, evidenced earthwork below the coarse DEM (e.g. a walled drive cut).

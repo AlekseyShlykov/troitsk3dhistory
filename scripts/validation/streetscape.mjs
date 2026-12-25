@@ -31,7 +31,7 @@ try {
  await page.keyboard.press('m');await page.waitForTimeout(150);await page.screenshot({path:'reports/screenshots/path-map-legend.png'});
  check('Expanded map still works with the path legend',(await api()).mapExpanded);
  await page.keyboard.press('m');
- check('Original generated wall tile is served locally',(await page.request.get(report.url+'/assets/materials/weathered-panel-v1.png')).ok());
+ check('Original generated wall tile is served locally',(await page.request.get(report.url+'/assets/materials/weathered-panel-v1.webp')).ok());
  check('No runtime errors in streetscape views',report.errors.length===0);report.success=true;
 } catch(e){report.success=false;report.failure=String(e);console.error(e);process.exitCode=1;}
 finally{await browser.close();await fs.writeFile('reports/streetscape-results.json',JSON.stringify(report,null,2)+'\n');}

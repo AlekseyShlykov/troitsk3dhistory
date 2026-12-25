@@ -43,8 +43,9 @@ def main():
     data = b[bin0+v.get('byteOffset', 0):bin0+v.get('byteOffset', 0)+v['byteLength']]
     ext = 'jpg' if img['mimeType'] == 'image/jpeg' else 'png'
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT/f'po2-basecolor.{ext}').write_bytes(data)
-    asset = {'schemaVersion': 1, 'id': 'pryp-fence-po2', 'texture': f'po2-basecolor.{ext}', 'sourceSha256': hashlib.sha256(b).hexdigest(),
+    # The site gets this as WebP: run scripts/assets/compress-pictures.mjs afterwards.
+    (ROOT/f'assets/fences/po2-basecolor.{ext}').write_bytes(data)
+    asset = {'schemaVersion': 1, 'id': 'pryp-fence-po2', 'texture': 'po2-basecolor.webp', 'sourceSha256': hashlib.sha256(b).hexdigest(),
              'positions': positions, 'uvs': [round(c, 5) for t in uv for c in t], 'indices': idx}
     (OUT/'po2.json').write_text(json.dumps(asset, separators=(',', ':')))
     print(len(pos), 'vertices', len(idx)//3, 'triangles', ext, round((OUT/'po2.json').stat().st_size/1024), 'KiB')

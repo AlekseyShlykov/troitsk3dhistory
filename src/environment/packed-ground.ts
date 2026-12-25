@@ -127,12 +127,12 @@ function directions(p:Float32Array,indices:ArrayLike<number>){
   for(let i=0;i<indices.length;i+=3){
     const a=3*indices[i],b=3*indices[i+1],c=3*indices[i+2];
     const ux=p[a]-p[b],uy=p[a+1]-p[b+1],uz=p[a+2]-p[b+2],vx=p[c]-p[b],vy=p[c+1]-p[b+1],vz=p[c+2]-p[b+2];
-    let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;
+    let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.sqrt(x*x+y*y+z*z)||1;x/=l;y/=l;z/=l;
     for(let k=0,at=a;k<3;k++,at=k===1?b:c){sum[at]+=x;sum[at+1]+=y;sum[at+2]+=z;}
   }
   for(let i=0,k=0;i<sum.length;i+=3,k+=4){
-    const l=32767/(Math.hypot(sum[i],sum[i+1],sum[i+2])||1);
-    out[k]=Math.round(sum[i]*l);out[k+1]=Math.round(sum[i+1]*l);out[k+2]=Math.round(sum[i+2]*l);
+    const x=sum[i],y=sum[i+1],z=sum[i+2],l=32767/(Math.sqrt(x*x+y*y+z*z)||1);
+    out[k]=Math.round(x*l);out[k+1]=Math.round(y*l);out[k+2]=Math.round(z*l);
   }
   return out;
 }
@@ -176,7 +176,7 @@ export function* addPaving(scene:Scene,meshes:Mesh[],ground:PackedGround,getMate
         else if(to>=0&&Math.abs(tex[2*to]-tex[2*from]-length)>.05)to=-1;
         if(to<0)to=add(b,tex[2*from]+length);
         u+=2;
-        indices.set([from,from+1,to,to,from+1,to+1],t.i);t.i+=6;continue;
+        indices[t.i++]=from;indices[t.i++]=from+1;indices[t.i++]=to;indices[t.i++]=to;indices[t.i++]=from+1;indices[t.i++]=to+1;continue;
       }
       const count=code&1?3:4,scale=code&8?2:4;
       for(let k=0;k<count;k++){

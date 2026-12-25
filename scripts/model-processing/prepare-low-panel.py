@@ -68,10 +68,11 @@ def prepare():
     OUT.mkdir(parents=True,exist_ok=True)
     for i,image in enumerate(g['images']):
         v=g['bufferViews'][image['bufferView']];start=v.get('byteOffset',0)
-        (OUT/f'material-{i}.jpg').write_bytes(binary[start:start+v['byteLength']])
+        # The site gets these as WebP: run scripts/assets/compress-pictures.mjs afterwards.
+        (ROOT/f'assets/buildings/low-panel/material-{i}.jpg').write_bytes(binary[start:start+v['byteLength']])
     value=dict(schemaVersion=1,id='input-render-low-panel',floors=5,sections=2,width=50,depth=12,height=15,doors=doors,parts=parts)
     (OUT/'five-floors.json').write_text(json.dumps(value,separators=(',',':'))+'\n')
-    manifest=dict(source=hashlib.sha256(raw).hexdigest(),author=g['asset']['extras'],measuredDoorFractions=doors,triangles=sum(len(p['indices'])//3 for p in parts),outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.suffix in ['.json','.jpg']})
+    manifest=dict(source=hashlib.sha256(raw).hexdigest(),author=g['asset']['extras'],measuredDoorFractions=doors,triangles=sum(len(p['indices'])//3 for p in parts),outputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [OUT/'five-floors.json',*sorted((ROOT/'assets/buildings/low-panel').glob('material-*.jpg'))]})
     (ROOT/'assets/buildings/low-panel/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps({k:v for k,v in manifest.items() if k!='author'}))
 if __name__=='__main__':prepare()

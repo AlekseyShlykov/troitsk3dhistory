@@ -3,7 +3,7 @@ import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import type {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import type {Scene} from '@babylonjs/core/scene';
 import {seeded} from '../world/math';
-import {color,material,named,noiseMaterial,signMaterial} from './materials';
+import {color,grain,material,named,noiseMaterial,signMaterial} from './materials';
 
 type Paint=CanvasRenderingContext2D;
 type Random=()=>number;
@@ -100,6 +100,14 @@ function lining(ctx:Paint,r:Random){
   }
 }
 
+/** Every pixel a little lighter or darker, by up to a sixteenth. */
+function mineral(ctx:Paint,r:Random){
+  const pixels=ctx.createImageData(1024,1024),data=pixels.data;
+  // White lifts a middling grey less than black sinks it: hence the two weights.
+  for(let i=0;i<data.length;i+=4){const n=r()-.5;data[i]=data[i+1]=data[i+2]=n>0?255:0;data[i+3]=n>0?n*80:n*-56;}
+  ctx.putImageData(pixels,0,0);
+}
+
 function surface(scene:Scene,id:string){
   const size=id==='band'?128:['rubble','redBrick','facing','boards'].includes(id)?512:1024;
   const mat=material(scene,'plaza-bookshop-'+id,'#ffffff');
@@ -120,12 +128,7 @@ function surface(scene:Scene,id:string){
       tile(ctx,r,(i+(j%2)/2)*64,j*512/24,64,512/24,id==='redBrick'?'#a15942':'#a39689',2.2);
   }else pavers(ctx,r,id);
   // One inexpensive pass of fine aggregate, mipmapped with the actual pattern.
-  const pixels=ctx.getImageData(0,0,size,size),data=pixels.data;
-  for(let i=0;i<data.length;i+=4){
-    const n=(r()-.5)*(id==='aged'?33:20);
-    data[i]+=n;data[i+1]+=n;data[i+2]+=n;
-  }
-  ctx.putImageData(pixels,0,0);
+  ctx.globalAlpha=id==='aged'?1:.6;grain(ctx,1024,'aggregate-pixels',mineral,415);ctx.globalAlpha=1;
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;
   t.anisotropicFilteringLevel=['redBrick','facing','rubble','boards'].includes(id)?2:4;t.update(false);
   mat.diffuseTexture=t;

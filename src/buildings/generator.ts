@@ -4,12 +4,11 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import earcut from 'earcut';
 import { center, hash, seeded, terrainHeight,outwardNormal,originalTerrainHeight } from '../world/math';
 import { Batches } from '../environment/batch';
 import type { StillGeometry } from './still-geometry';
-import { color, material, named, paint, sharedWall, wallMaterial, panelWindowMaterial } from '../environment/materials';
+import { addressPlate, paint, sharedWall, wallMaterial, panelWindowMaterial } from '../environment/materials';
 import type { Building, Point, Year } from '../world/types';
 import { rankShift, windowRank } from './window-ranks';
 import { buildingProfile,buildingDatum } from './profile';
@@ -193,12 +192,7 @@ export function details(scene:Scene,b:Building,base:number,height:number,batches
     if((b.address.startsWith('Солнечная')||b.address.startsWith('Октябрьский'))&&!(year>=(entry.design?.observedFrom??0)&&entry.design?.canopy?.sign)&&!entry.noPlate) {
     const sign=MeshBuilder.CreatePlane('address-'+b.id+'-'+number,{width:2.7,height:.46,sideOrientation:Mesh.DOUBLESIDE},scene);
     const plate='address-plate-'+b.id+'-'+number;
-    sign.material=named(scene,plate,()=>{
-    const tex=new DynamicTexture('address-text-'+b.id+'-'+number,{width:512,height:96},scene,false),ctx=tex.getContext() as CanvasRenderingContext2D;
-    ctx.fillStyle=year===1985?'#234b61':'#28525c';ctx.fillRect(0,0,512,96);ctx.fillStyle='#f0ede3';ctx.textAlign='center';ctx.font='30px sans-serif';
-    ctx.font='26px sans-serif';ctx.fillText((b.address.startsWith('Октябрьский')?'ОКТЯБРЬСКИЙ ':'СОЛНЕЧНАЯ ')+(b.tags['addr:housenumber']??'')+(entry.label?' · '+entry.label:''),256,59);tex.update();
-    const mat=material(scene,plate,'#ffffff');mat.diffuseTexture=tex;mat.emissiveColor=color('#333333');return mat;
-    });
+    sign.material=addressPlate(scene,plate,(b.address.startsWith('Октябрьский')?'ОКТЯБРЬСКИЙ ':'СОЛНЕЧНАЯ ')+(b.tags['addr:housenumber']??'')+(entry.label?' · '+entry.label:''),year===1985?'#234b61':'#28525c');
     sign.position.set(mid[0]+nx*.24,doorY+3.1,mid[1]+nz*.24);sign.rotation.y=Math.atan2(nx,nz)+Math.PI;
     sign.isPickable=false;meshes.push(sign);
   }

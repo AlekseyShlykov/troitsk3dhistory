@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
-import {groundVersion} from './scripts/ground/version.mjs';
+import {cityVersion,groundVersion,houseVersion} from './scripts/ground/version.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 
@@ -84,10 +84,13 @@ function mapEditsPlugin(): Plugin {
   };
 }
 
-const version=groundVersion();
+const version=groundVersion(),houses=houseVersion();
 export default defineConfig(({ mode,command }) => ({
   define:{'import.meta.env.VITE_GROUND_PREFIX':JSON.stringify(command==='build'?'ground/'+version+'/':
-    existsSync('.local/ground/'+version+'/2025/plan.bin')?'.local/ground/'+version+'/':'')},
+    existsSync('.local/ground/'+version+'/2025/plan.bin')?'.local/ground/'+version+'/':''),
+    'import.meta.env.VITE_HOUSES_PREFIX':JSON.stringify(command==='build'?'houses/'+houses+'/':
+    existsSync('.local/houses/'+houses+'/2025/plan.bin')?'.local/houses/'+houses+'/':''),
+    'import.meta.env.VITE_CITY_PREFIX':JSON.stringify(command==='build'?'data/city/'+cityVersion()+'/':'')},
   // A forced rebuild changes Vite's browserHash even for the same graph.
   // Give that explicit operation fresh lazy-module URLs too.
   cacheDir: `.local/${mode === 'test' ? 'vitest' : 'vite'}-${dependencyCacheKey}${mode !== 'test' && process.argv.includes('--force') ? '-force-' + Date.now().toString(36) : ''}`,

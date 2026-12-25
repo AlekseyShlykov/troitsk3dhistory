@@ -14,9 +14,11 @@ import {renderSiteModel} from '../buildings/site-model';
 import {bodyHeight,buildingSolids} from '../buildings/solids';
 import {StillGeometry} from '../buildings/still-geometry';
 import {towerDetailAt} from '../buildings/tower';
-import {facadeMaterial,named,noiseMaterial,sharedWall} from '../environment/materials';
+import {facadeMaterial,madeBy,named,noiseMaterial,sharedWall} from '../environment/materials';
 import {stageAt} from '../timeline/snapshot';
+import {dress,packedBlocks,placeTrim,unfold,type HousePack,type Paint} from './house-pack';
 import {hash} from './math';
+import {fadeBeyond,uploadBlock} from './upload';
 import type {Workshop} from './contents';
 import type {Building,Year} from './types';
 
@@ -70,6 +72,24 @@ export class HouseRow{
     const {colliders,tops}=buildingSolids(b,year,site,era);
     shop.colliders.push(...colliders);shop.tops.push(...tops);
   }
+  /** Houses that the build has finished: paint them and set them down. */
+  *placing(pack:HousePack):Generator<void,void>{
+    const {shop}=this,{scene,mats,meshes}=shop,paint=(n:number)=>this.paint.mix(pack.paints[n],mats),made:Mesh[]=[],places=yield* unfold(pack);
+    for(const {bytes,meshes:shapes} of packedBlocks(pack,places)){
+     const upload=uploadBlock(scene,bytes);yield;
+     for(const {mesh:m,...shape} of shapes){
+      const mesh=new Mesh(m.name,scene);upload(mesh,shape);
+      mesh.material=paint(m.paint);mesh.receiveShadows=Boolean(m.receive);mesh.isPickable=Boolean(m.pick);
+      if(m.meta)mesh.metadata=m.meta;if(m.fade)fadeBeyond(mesh,m.fade);
+      mesh.freezeWorldMatrix();meshes.push(mesh);made.push(mesh);
+      if(made.length%12===0)yield;
+     }
+    }
+    for(const [id,walls] of pack.walls)this.walls.set(id,walls.map(n=>made[n]));
+    yield* placeTrim(pack,places,paint,shop.batches);
+    shop.colliders.push(...pack.colliders);shop.tops.push(...pack.tops);
+    this.imported=pack.imported;this.towers=pack.towers;
+  }
   *finishing(){
     yield* this.still.finishing();
     for(const [id,walls] of this.cottages.finish())this.walls.set(id,walls);
@@ -91,6 +111,11 @@ export class HousePaint{
   panes(b:Building,{materialYear:year,facade}:Finish){
     const variant=hash(b.id)%3;
     return this.atlas([year,facade,variant,'panes'].join('-'),()=>facadeMaterial(this.scene,year,facade,variant));
+  }
+  /** The paint of a finished house: one of the city's own, or mixed once from its recipe. */
+  mix({made,look}:Paint,city:Record<string,StandardMaterial>){
+    if(made[0]==='city')return dress(city[made[1] as string],look);
+    return this.atlas(JSON.stringify([made,look]),()=>dress(madeBy(this.scene,made),look));
   }
   /** Drop what the city has disposed of. */
   keep(alive:(m:StandardMaterial)=>boolean){for(const [key,m] of this.atlases)if(!alive(m))this.atlases.delete(key);}

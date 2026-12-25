@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "tsc --noEmit && vite build && node --max-old-space-size=4800 scripts/ground/build.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/city/build.mjs && node --max-old-space-size=4800 scripts/ground/build.mjs && node --max-old-space-size=4800 scripts/houses/build.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run --pool=threads --maxWorkers=1 && node --test server/validation.mjs server/models.validation.mjs",
     "data:collect": "python3 scripts/collectors/osm.py",

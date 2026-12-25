@@ -7,6 +7,7 @@ import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import type {Scene} from '@babylonjs/core/scene';
 import {hash,inPolygon,seeded} from '../world/math';
 import {rankShift,windowRank} from './window-ranks';
+import {maker} from '../environment/materials';
 import type {Building,Point,Year} from '../world/types';
 import {buildingDatum} from './profile';
 
@@ -315,7 +316,7 @@ export function cottageGeometry(b:Building,year:Year):CottageGeometry{
   return out;
 }
 
-function surfaceMaterial(scene:Scene,surface:CottageSurface){
+const surfaceMaterial=maker('cottage',(scene,surface:CottageSurface)=>{
   const name='cottage-'+surface,known=scene.getMaterialByName(name) as StandardMaterial|null;
   if(known)return known;
   const m=new StandardMaterial(name,scene),t=new DynamicTexture(name+'-texture',surface==='brick'?256:128,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(31);
@@ -334,7 +335,7 @@ function surfaceMaterial(scene:Scene,surface:CottageSurface){
   }
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=4;t.update(false);m.diffuseTexture=t;
   return m;
-}
+});
 
 /** The small houses of a sector are merged, so all of them cost at most two draw calls. */
 export class CottageBatches{

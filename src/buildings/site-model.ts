@@ -5,7 +5,7 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import type { Scene } from '@babylonjs/core/scene';
 import earcut from 'earcut';
-import { color } from '../environment/materials';
+import { color, grain, maker, specks } from '../environment/materials';
 import type { GroundStrip } from '../environment/surfaces';
 import { hash, outwardNormal, seeded, terrainHeight } from '../world/math';
 import type { Building, Point, Year } from '../world/types';
@@ -219,12 +219,12 @@ export function siteGeometry(b:Building):SiteGeometry|undefined{
 }
 
 /** Original procedural surfaces in metric tiles. No panorama/archive pixels. */
-export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
+export const finishMaterial=maker('finish',(scene,name:string,f:SiteFinish)=>{
   const m=new StandardMaterial(name,scene),t=new DynamicTexture(name+'-texture',f.legend?{width:1024,height:128}:256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(hash(name.replace(/-\d{4}-/,'-')));
   m.diffuseColor=color('#ffffff');m.specularColor.set(.04,.04,.04);m.backFaceCulling=false;
   const tile=f.tile??({brick:1,siding:1,frieze:.4,glass:2,blinds:1,paint:1,concrete:1,stone:.6,metal:1,ribs:1,grating:.5,sign:1} as const)[f.finish];
   c.fillStyle=f.color;c.fillRect(0,0,256,256);
-  const speck=(n:number,a:number)=>{for(let k=0;k<n;k++){c.fillStyle=r()>.5?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;c.fillRect(r()*256,r()*256,1+r()*2,1+r()*2);}};
+  const speck=(n:number,a:number)=>grain(c,256,'speck-'+n+'-'+a,specks(256,n,`rgba(255,255,255,${a})`,`rgba(0,0,0,${a})`,1,3),n,r(),r());
   if(f.finish==='brick'){
     for(let row=0;row<12;row++)for(let col=-1;col<5;col++){const x=col*64+(row%2)*32,y=row*256/12;c.fillStyle=`rgba(${r()>.5?'255,235,215':'60,25,15'},${r()*.12})`;c.fillRect(x+2,y+2,60,256/12-3);}
     c.fillStyle='rgba(214,196,168,.75)';for(let row=0;row<12;row++){const y=row*256/12;c.fillRect(0,y,256,2);for(let col=-1;col<5;col++)c.fillRect(col*64+(row%2)*32,y,2,256/12);}
@@ -242,7 +242,7 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
   }else if(f.finish==='concrete'){
     speck(9000,.06);c.fillStyle='rgba(50,50,45,.25)';for(let k=0;k<256;k+=128){c.fillRect(k,0,2,256);c.fillRect(0,k,256,2);}
   }else if(f.finish==='stone'){
-    for(let k=0;k<14000;k++){c.fillStyle=['rgba(255,255,255,.18)','rgba(0,0,0,.22)','rgba(120,110,100,.2)'][Math.floor(r()*3)];c.fillRect(r()*256,r()*256,1.4,1.4);}
+    grain(c,256,'stone',(c,r)=>{for(let k=0;k<14000;k++){c.fillStyle=['rgba(255,255,255,.18)','rgba(0,0,0,.22)','rgba(120,110,100,.2)'][Math.floor(r()*3)];c.fillRect(r()*256,r()*256,1.4,1.4);}},14,r(),r());
     c.fillStyle='rgba(30,28,26,.35)';c.fillRect(0,0,256,2);c.fillRect(0,0,2,256);
   }else if(f.finish==='metal'){
     for(let x=0;x<256;x+=6){c.fillStyle='rgba(255,255,255,.08)';c.fillRect(x,0,1,256);}speck(1500,.04);m.specularColor.set(.12,.12,.12);
@@ -276,7 +276,7 @@ export function finishMaterial(scene:Scene,name:string,f:SiteFinish){
   // Canvas rows run downwards; flipU for façades whose edge runs right-to-left seen from outside.
   if(f.legend){t.vScale=f.boardHeight?-1/f.boardHeight:-8/tile;if(f.flipU)t.uScale=-1/tile;}t.anisotropicFilteringLevel=4;t.update(false);m.diffuseTexture=t;
   return m;
-}
+});
 
 /** Same geometry in every present era; only the era palette changes materials. */
 export function renderSiteModel(scene:Scene,b:Building,year:Year,meshes:Mesh[],prepared?:SiteGeometry){

@@ -10,41 +10,61 @@ import type { Year } from '../world/types';
 let panelSurface:HTMLImageElement|undefined;
 const groundSurfaces=new Map<string,HTMLImageElement>();
 export async function loadSurfaceTextures() {
-  await Promise.all(['weathered-panel-v1.png','asphalt-v1.jpg','curb-v1.jpg','paving-v1.jpg','grass-v1.jpg'].map(async file=>{
-    const image=new Image();image.src=import.meta.env.BASE_URL+'assets/materials/'+file;await image.decode();
-    if(file==='weathered-panel-v1.png')panelSurface=image;else groundSurfaces.set(file.split('-')[0],image);
+  await Promise.all(['weathered-panel','asphalt','curb','paving','grass'].map(async name=>{
+    const image=new Image();image.src=import.meta.env.BASE_URL+'assets/materials/'+name+'-v1.webp';await image.decode();
+    if(name==='weathered-panel')panelSurface=image;else groundSurfaces.set(name,image);
   }));
 }
 
-const grains=new Map<number,HTMLCanvasElement>();
-export const color=(hex:string)=>Color3.FromHexString(hex);
-export function material(scene:Scene,name:string,hex:string) {
-  const m=new StandardMaterial(name,scene);m.diffuseColor=color(hex);m.specularColor.set(.035,.035,.035);return m;
+/** How a material was made: the name of its maker and what the maker was told. The build writes
+ * houses down with these, and the game mixes the same paint again from them. */
+export type Recipe=[maker:string,...told:unknown[]];
+type Make=(scene:Scene,...told:never[])=>StandardMaterial;
+const recipes=new WeakMap<object,Recipe>(),makers=new Map<string,Make>();
+/** A maker that others may be built on: the outermost one signs the material. */
+export function maker<T extends unknown[]>(name:string,make:(scene:Scene,...told:T)=>StandardMaterial){
+  const signed=(scene:Scene,...told:T)=>{const m=make(scene,...told);recipes.set(m,[name,...told]);return m;};
+  makers.set(name,signed as unknown as Make);return signed;
 }
+export const recipeOf=(m:object)=>recipes.get(m);
+export function madeBy(scene:Scene,[name,...told]:Recipe){
+  const make=makers.get(name);if(!make)throw Error('Unknown paint: '+name);
+  return make(scene,...told as never[]);
+}
+
+const grains=new Map<string,HTMLCanvasElement>();
+/** Fine grain is painted once and laid over every surface that has it: one picture costs
+ * a hundredth of the thousands of specks in it. Each surface may lay it down shifted. */
+export function grain(c:CanvasRenderingContext2D,size:number,key:string,draw:(c:CanvasRenderingContext2D,r:()=>number)=>void,seed=31,x=0,y=0){
+  let layer=grains.get(key);
+  if(!layer){
+    layer=document.createElement('canvas');layer.width=layer.height=size;
+    draw(layer.getContext('2d')!,seeded(seed));grains.set(key,layer);
+  }
+  const dx=Math.floor(x*size),dy=Math.floor(y*size);
+  for(const i of dx?[dx-size,dx]:[0])for(const j of dy?[dy-size,dy]:[0])c.drawImage(layer,i,j);
+}
+/** Light and dark specks in equal number, `least` to `most` pixels wide. */
+export const specks=(size:number,count:number,light:string,dark:string,least:number,most=least)=>(c:CanvasRenderingContext2D,r:()=>number)=>{
+  for(let i=0;i<count;i++){c.fillStyle=r()>.5?light:dark;c.fillRect(r()*size,r()*size,least+r()*(most-least),least+r()*(most-least));}
+};
+export const color=(hex:string)=>Color3.FromHexString(hex);
+export const material=maker('paint',(scene,name:string,hex:string)=>{
+  const m=new StandardMaterial(name,scene);m.diffuseColor=color(hex);m.specularColor.set(.035,.035,.035);return m;
+});
 /** The material of this name, made on first use. The city is built sector by sector:
  * what looks the same everywhere must stay one material and one texture. */
 export const named=(scene:Scene,name:string,make:()=>StandardMaterial)=>scene.getMaterialByName(name) as StandardMaterial|null??make();
 export const paint=(scene:Scene,name:string,hex:string)=>named(scene,name,()=>material(scene,name,hex));
-export function noiseMaterial(scene:Scene,name:string,base:string,scale:number,seed=31) {
+export const noiseMaterial=maker('noise',(scene,name:string,base:string,scale:number,seed:number=31)=>{
   const m=material(scene,name,'#ffffff'),texture=new DynamicTexture(name+'-grain',256,scene,true);
-  const ctx=texture.getContext() as CanvasRenderingContext2D,random=seeded(seed);
+  const ctx=texture.getContext() as CanvasRenderingContext2D;
   ctx.fillStyle=base;ctx.fillRect(0,0,256,256);
-  // Ten thousand grains are painted once per seed, not once per colour.
-  let layer=grains.get(seed);
-  if(!layer){
-    layer=document.createElement('canvas');layer.width=layer.height=256;
-    const grain=layer.getContext('2d')!;
-    for(let i=0;i<10000;i++) {
-      grain.fillStyle=random()>.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.08)';
-      grain.fillRect(random()*256,random()*256,random()*3+1,random()*3+1);
-    }
-    grains.set(seed,layer);
-  }
-  ctx.drawImage(layer,0,0);
+  grain(ctx,256,'noise-'+seed,specks(256,10000,'rgba(255,255,255,.07)','rgba(0,0,0,.08)',1,4),seed);
   texture.wrapU=texture.wrapV=Texture.WRAP_ADDRESSMODE;
   texture.update(false);texture.uScale=texture.vScale=scale;texture.anisotropicFilteringLevel=4;
   m.diffuseTexture=texture;return m;
-}
+});
 export function entranceBrick(scene:Scene) {
   const m=noiseMaterial(scene,'entry-red-brick','#ae7050',1),texture=m.diffuseTexture as DynamicTexture,ctx=texture.getContext() as CanvasRenderingContext2D;
   ctx.fillStyle='rgba(192,172,143,.65)';
@@ -184,15 +204,15 @@ export function plazaMaterial(scene:Scene,style:'slabs'|'worn-slabs'|'red-paving
   }
   t.anisotropicFilteringLevel=8;t.update(false);return m;
 }
-export function loggiaCladding(scene:Scene,base='#9caaa9') {
+export const loggiaCladding=maker('loggia',(scene,base:string='#9caaa9')=>{
   const m=noiseMaterial(scene,'ribbed-gray-loggia'+(base==='#9caaa9'?'':'-'+base),base,1,44),t=m.diffuseTexture as DynamicTexture,c=t.getContext() as CanvasRenderingContext2D;
   for(let x=0;x<256;x+=4){c.fillStyle='rgba(47,61,61,.19)';c.fillRect(x,0,1,256);c.fillStyle='rgba(230,235,228,.15)';c.fillRect(x+1,0,1,256);}
   t.uScale=3;t.update(false);return m;
-}
+});
 
 /** Original small painted-window textures for the II-57 module. No panorama
  * pixels are copied; the physical sill and concrete panels remain geometry. */
-export function panelWindowMaterial(scene:Scene) {
+export const panelWindowMaterial=maker('panel-window',scene=>{
   const m=material(scene,'panel-window-pane','#ffffff'),t=new DynamicTexture('panel-window-authored',128,scene,true),c=t.getContext() as CanvasRenderingContext2D;
   c.fillStyle='#d4d9d2';c.fillRect(0,0,128,128);
   c.fillStyle='#8d9994';c.fillRect(6,5,116,119);
@@ -203,7 +223,7 @@ export function panelWindowMaterial(scene:Scene) {
   c.fillStyle='#c6ccc5';c.fillRect(4,119,120,7);c.fillRect(2,0,3,128);c.fillRect(123,0,3,128);
   // The number of a window is counted in repeats of its picture.
   t.wrapU=Texture.WRAP_ADDRESSMODE;t.update(false);m.diffuseTexture=t;m.specularColor.set(.08,.09,.09);m.backFaceCulling=false;return m;
-}
+});
 
 export function panelBalconyGlazing(scene:Scene,warm=false) {
   const name=warm?'warm':'blue',m=material(scene,'panel-balcony-glazing-'+name,'#ffffff'),t=new DynamicTexture('panel-glazing-'+name,256,scene,true),c=t.getContext() as CanvasRenderingContext2D;
@@ -234,7 +254,7 @@ const wallTextures=new WeakMap<Scene,Map<string,DynamicTexture>>(),sharedWalls=n
 const wallPaint=new PaintedTiles(192),facadePaint=new PaintedTiles(64);
 
 /** Original reference-informed surfaces, with metric UVs; no panorama pixels. */
-export function wallMaterial(scene:Scene,finish:string,base:string) {
+export const wallMaterial=maker('wall',(scene,finish:string,base:string)=>{
   const name='wall-'+finish+'-'+base,key=name+Boolean(panelSurface);
   let textures=wallTextures.get(scene);if(!textures)wallTextures.set(scene,textures=new Map());
   // Houses of one colour keep their own material but look at one texture.
@@ -250,16 +270,16 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
   if(finish==='cladding'||finish==='stucco') {
     // Smooth civic finishes should not inherit the rough concrete grain.
     c.fillStyle=base;c.fillRect(0,0,256,256);
-    for(let i=0;i<7000;i++){c.fillStyle=r()>.5?'rgba(255,255,255,.025)':'rgba(0,0,0,.018)';c.fillRect(r()*256,r()*256,1,1);}
+    grain(c,256,'smooth-wall',specks(256,7000,'rgba(255,255,255,.025)','rgba(0,0,0,.018)',1),92);
     if(finish==='cladding'){
       c.fillStyle='rgba(72,74,67,.15)';for(let y=0;y<256;y+=32)c.fillRect(0,y,256,1);
       for(let x=0;x<256;x+=128)c.fillRect(x,0,1,256);
     }
   }else if(finish==='aggregate') {
-    for(let i=0;i<19000;i++){
+    grain(c,256,'aggregate',(c,r)=>{for(let i=0;i<19000;i++){
       c.fillStyle=['#b5bdc3','#626e7a','#d2d5d3','#8d9aa8'][Math.floor(r()*4)];c.globalAlpha=.3+r()*.3;
       c.fillRect(r()*256,r()*256,.8+r()*1.2,.8+r()*1.2);
-    }c.globalAlpha=1;
+    }},92);
     c.fillStyle='#8f8f80';c.fillRect(0,0,256,2);c.fillRect(0,0,2,256);
   }else if(finish==='brick'){
     c.fillStyle='rgba(213,189,157,.65)';
@@ -288,7 +308,7 @@ export function wallMaterial(scene:Scene,finish:string,base:string) {
     c.strokeStyle='rgba(95,100,94,.2)';c.lineWidth=1.5;c.strokeRect(0,0,256,256);
   }
   t.update(false);wallPaint.save(key,c.canvas);textures.set(key,t);return m;
-}
+});
 /** One material per finish for trim that nobody repaints, so that equal trim shares a batch. */
 export function sharedWall(scene:Scene,finish:string,base:string){
   let shared=sharedWalls.get(scene);if(!shared)sharedWalls.set(scene,shared=new Map());
@@ -298,7 +318,7 @@ export function sharedWall(scene:Scene,finish:string,base:string){
   return m;
 }
 /** A four-bay, four-floor atlas with actual frames, reveals, curtains and panel joints. */
-export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,overrideColor?:string) {
+export const facadeMaterial=maker('facade',(scene,year:Year,kind:string,variant:number,overrideColor?:string)=>{
   const m=material(scene,`facade-${year}-${kind}-${variant}`,'#ffffff');
   const key=JSON.stringify([year,kind,variant,overrideColor,Boolean(panelSurface)]),image=facadePaint.get(key);
   const texture=new DynamicTexture(m.name,image??512,scene,true);
@@ -341,14 +361,12 @@ export function facadeMaterial(scene:Scene,year:Year,kind:string,variant:number,
       if(random()>.45){ctx.fillStyle='rgba(215,217,205,.65)';ctx.fillRect(x+70,y+35,24,16+random()*28);}
     }
   }
-  for(let i=0;i<11000;i++) {
-    ctx.fillStyle=random()>.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.035)';ctx.fillRect(random()*512,random()*512,1.5,1.5);
-  }
+  grain(ctx,512,'facade',specks(512,11000,'rgba(255,255,255,.035)','rgba(0,0,0,.035)',1.5),412,random(),random());
   facadePaint.save(key,ctx.canvas);
   }
   texture.wrapU=texture.wrapV=Texture.WRAP_ADDRESSMODE;texture.anisotropicFilteringLevel=4;
   texture.update(false);m.diffuseTexture=texture;apartmentWindows(m,year+variant*33);return m;
-}
+});
 
 /** Original transparent leaf sprays soften canopy edges without a high polygon count. */
 export function leafSpray(scene:Scene,variant:number) {
@@ -366,29 +384,37 @@ export function leafSpray(scene:Scene,variant:number) {
 /** Teal shopfront glazing with white diagonal (diamond) mullions. One texture
  * tile is one 2.4 m bay; authored from 2025 public views, no source pixels. */
 export const latticeGlazing=(scene:Scene)=>named(scene,'lattice-shopfront-glazing',()=>makeLattice(scene));
-function makeLattice(scene:Scene){
+const makeLattice=maker('lattice',scene=>{
   const m=material(scene,'lattice-shopfront-glazing','#ffffff'),t=new DynamicTexture('lattice-shopfront',256,scene,true),c=t.getContext() as CanvasRenderingContext2D;
   const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#4f8f96');g.addColorStop(1,'#2f6c74');c.fillStyle=g;c.fillRect(0,0,256,256);
   c.fillStyle='rgba(222,236,232,.28)';c.beginPath();c.moveTo(128,20);c.lineTo(236,128);c.lineTo(128,236);c.lineTo(20,128);c.closePath();c.fill();
   c.strokeStyle='#e9ece6';c.lineWidth=7;c.beginPath();c.moveTo(0,0);c.lineTo(256,256);c.moveTo(256,0);c.lineTo(0,256);c.stroke();
   c.lineWidth=10;c.strokeRect(0,0,256,256);
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.anisotropicFilteringLevel=8;t.update(false);m.diffuseTexture=t;m.specularColor.set(.25,.25,.25);return m;
-}
+});
 /** Painted circles on a low annex plinth (original authored pattern). */
 export const muralMaterial=(scene:Scene)=>named(scene,'painted-mural-plinth',()=>makeMural(scene));
-function makeMural(scene:Scene){
+const makeMural=maker('mural',scene=>{
   const m=material(scene,'painted-mural-plinth','#ffffff'),t=new DynamicTexture('painted-mural',256,scene,true),c=t.getContext() as CanvasRenderingContext2D,r=seeded(404);
   c.fillStyle='#c98f63';c.fillRect(0,0,256,256);
   const colors=['#d9473e','#3a78b5','#e9c650','#5ba06b','#f0ede0','#8e4fa0','#e48a3a'];
   for(let i=0;i<46;i++){const x=r()*256,y=r()*256,rad=10+r()*26;for(let k=4;k>0;k--){c.fillStyle=colors[Math.floor(r()*colors.length)];c.beginPath();c.arc(x,y,rad*k/4,0,Math.PI*2);c.fill();}}
   t.wrapU=t.wrapV=Texture.WRAP_ADDRESSMODE;t.update(false);m.diffuseTexture=t;return m;
-}
+});
 /** Original sign plate texture; generic wording only (no logos reproduced). */
 export const signMaterial=(scene:Scene,name:string,text:string,background:string,foreground:string)=>named(scene,'sign-'+name,()=>makeSign(scene,name,text,background,foreground));
-function makeSign(scene:Scene,name:string,text:string,background:string,foreground:string){
+const makeSign=maker('sign',(scene,name:string,text:string,background:string,foreground:string)=>{
   const m=material(scene,'sign-'+name,'#ffffff'),t=new DynamicTexture('sign-text-'+name,{width:512,height:128},scene,true),c=t.getContext() as CanvasRenderingContext2D;
   c.fillStyle=background;c.fillRect(0,0,512,128);c.fillStyle=foreground;c.textAlign='center';c.textBaseline='middle';
   let size=64;c.font=`bold ${size}px sans-serif`;while(c.measureText(text).width>470&&size>20){size-=4;c.font=`bold ${size}px sans-serif`;}
   // Rotated sign planes sample this canvas upside down, so draw it inverted.
   c.save();c.translate(0,128);c.scale(1,-1);c.fillText(text,256,68);c.restore();t.update(false);m.diffuseTexture=t;m.emissiveColor=color('#3a3a3a');return m;
-}
+});
+/** Address plate over an entrance, original lettering. */
+export const addressPlate=(scene:Scene,plate:string,text:string,background:string)=>named(scene,plate,()=>makePlate(scene,plate,text,background));
+const makePlate=maker('address-plate',(scene,plate:string,text:string,background:string)=>{
+  const tex=new DynamicTexture(plate.replace('plate','text'),{width:512,height:96},scene,false),ctx=tex.getContext() as CanvasRenderingContext2D;
+  ctx.fillStyle=background;ctx.fillRect(0,0,512,96);ctx.fillStyle='#f0ede3';ctx.textAlign='center';
+  ctx.font='26px sans-serif';ctx.fillText(text,256,59);tex.update();
+  const mat=material(scene,plate,'#ffffff');mat.diffuseTexture=tex;mat.emissiveColor=color('#333333');return mat;
+});

@@ -83,9 +83,9 @@ export function fleetLayout(data:WorldData,buildings:Building[],year:Year,collid
 /** Car seen from beyond the next courtyard: the body stays exact, and each wheel (a separate
  * part of 332 triangles, half of the whole model) becomes an eight-sided disc in its place. */
 export function distantVehicle(m:VehicleModel){
- const parent:number[]=[],place=new Map<string,number>(),find=(i:number)=>{while(parent[i]!==i)i=parent[i]=parent[parent[i]];return i;};
+ const parent:number[]=[],place=new Map<number,number>(),find=(i:number)=>{while(parent[i]!==i)i=parent[i]=parent[parent[i]];return i;};
  const joint=Array.from({length:m.positions.length/3},(_,i)=>{
-  const key=m.positions.slice(i*3,i*3+3).map(v=>v.toFixed(3)).join();
+  const key=[0,1,2].reduce((n,k)=>n*131072+Math.round(m.positions[i*3+k]*1000)+65536,0);
   if(!place.has(key)){place.set(key,parent.length);parent.push(parent.length);}
   return place.get(key)!;
  });
@@ -114,8 +114,8 @@ export function distantVehicle(m:VehicleModel){
  return {positions,uvs,indices,normals};
 }
 /** Car on the far side of a yard: corners closer than a hand's breadth fall together. */
-export function hazyVehicle(m:VehicleModel){
- const near=distantVehicle(m),step=.22,positions=near.positions.map(v=>Math.round(v/step)*step),indices:number[]=[],seen=new Set<string>();
+export function hazyVehicle(m:VehicleModel,near=distantVehicle(m)){
+ const step=.22,positions=near.positions.map(v=>Math.round(v/step)*step),indices:number[]=[],seen=new Set<string>();
  const at=(i:number)=>positions.slice(i*3,i*3+3).join();
  for(let i=0;i<near.indices.length;i+=3){
   const face=near.indices.slice(i,i+3),corners=face.map(at),key=corners.slice().sort().join('|');
@@ -154,8 +154,9 @@ export function renderVehicles(scene:Scene,placements:VehiclePlacement[],assets:
   const buffer=new Float32Array(matrices);placeInstances(mesh,buffer);mesh.freezeWorldMatrix();
   mesh.addLODLevel(LAST_CAR+mesh.getBoundingInfo().boundingSphere.radiusWorld,null);
   if(model.indices.length<1500)continue;// the classic saloon is already a 92-triangle model
-  for(const [suffix,from,shape] of [['-distant',WHOLE_CAR,distantVehicle],['-hazy',HAZY_CAR,hazyVehicle]] as const){
-   const far=shapeOf(mesh.name+suffix,model.id+suffix,()=>shape===hazyVehicle?hazyVehicle(model):weld(shape(model)));
+  let light:ReturnType<typeof distantVehicle>|undefined;const near=()=>light??=distantVehicle(model);
+  for(const [suffix,from,shape] of [['-distant',WHOLE_CAR,()=>weld(near())],['-hazy',HAZY_CAR,()=>hazyVehicle(model,near())]] as const){
+   const far=shapeOf(mesh.name+suffix,model.id+suffix,shape);
    far.material=mesh.material;far.isPickable=false;far.receiveShadows=false;
    placeInstances(far,buffer);far.freezeWorldMatrix();meshes.push(far);
    mesh.addLODLevel(from+mesh.getBoundingInfo().boundingSphere.radiusWorld,far);

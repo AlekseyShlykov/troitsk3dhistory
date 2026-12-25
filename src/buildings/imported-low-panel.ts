@@ -5,7 +5,7 @@ import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {Color3} from '@babylonjs/core/Maths/math.color';
 import {buildingDatum,buildingProfile} from './profile';
-import {wallMaterial} from '../environment/materials';
+import {maker,wallMaterial} from '../environment/materials';
 import type {Building,Year} from '../world/types';
 
 export interface LowPanelAsset {
@@ -52,13 +52,17 @@ export function lowPanelGeometry(b:Building,asset:LowPanelAsset,part:LowPanelAss
  }
  const normals:number[]=[];VertexData.ComputeNormals(positions,indices,normals);return {positions,indices,normals,uvs};
 }
+const lowPanelPhoto=maker('low-panel',(scene,part:number,tint:string)=>{
+ const m=new StandardMaterial(`low-panel-${part}-${tint}`,scene);
+ m.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/buildings/low-panel/material-${part}.webp`,scene);
+ m.diffuseColor=Color3.FromHexString(tint);m.specularColor.set(.08,.08,.08);m.backFaceCulling=false;return m;
+});
 export function importedLowPanel(scene:Scene,b:Building,asset:LowPanelAsset,tint=b.lowPanelAsset!.value.tint,cache?:import('./geometry-cache').BuildingGeometryCache){
  const meshes:Mesh[]=[],walls:Mesh[]=[],binding=b.lowPanelAsset!.value;
  const signature=JSON.stringify(['low-panel',asset.id,b.id,b.footprint,buildingProfile(b),buildingDatum(b),binding.sections,binding.corners,binding.stairFractions]);
  for(let block=0;block<binding.sections/2;block++)for(const [i,part] of asset.parts.entries()){
   const name=`low-panel-${part.material}-${tint}`,existing=scene.getMaterialByName(name) as StandardMaterial|null;
-  const mat=existing??new StandardMaterial(name,scene);
-  if(!existing){mat.diffuseTexture=new Texture(`${import.meta.env.BASE_URL}assets/buildings/low-panel/material-${part.material}.jpg`,scene);mat.diffuseColor=Color3.FromHexString(tint);mat.specularColor.set(.08,.08,.08);mat.backFaceCulling=false;}
+  const mat=existing??lowPanelPhoto(scene,part.material,tint);
   const mesh=new Mesh(`${b.id}-imported-low-panel-${block}-${i}`,scene),vd=new VertexData();Object.assign(vd,cache?cache.get(signature+':'+block+':'+i,()=>lowPanelGeometry(b,asset,part,block)):lowPanelGeometry(b,asset,part,block));vd.applyToMesh(mesh);
   mesh.material=mat;mesh.receiveShadows=part.material!==0;mesh.metadata={buildingId:b.id,asset:'input-render-low-panel-adapted',floors:5,block};mesh.freezeWorldMatrix();meshes.push(mesh);walls.push(mesh);
  }
