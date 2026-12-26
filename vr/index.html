@@ -6,11 +6,10 @@
     <meta name="theme-color" content="#1c302b" />
     <meta name="description" content="Прогулка по Троицку 1985, 2005 и 2025 годов в очках виртуальной реальности." />
     <title>Троицк в VR · Прогулка во времени</title>
-    <link rel="icon" type="image/svg+xml" href="../troitsk.svg"/>
   </head>
   <body data-state="checking" class="vr">
-    <!-- The city lies one folder up, beside the ordinary page. -->
-    <script>document.head.append(Object.assign(document.createElement('base'),{href:'../'}));</script>
+    <!-- The city lies one folder up, beside the ordinary page. The icon is asked for late, when this already holds. -->
+    <script>document.head.append(Object.assign(document.createElement('base'),{href:'../'}),Object.assign(document.createElement('link'),{rel:'icon',type:'image/svg+xml',href:'troitsk.svg'}));</script>
     <canvas id="game" tabindex="0" aria-label="Троицк от первого лица. W, A, S и D — идти, мышь с нажатой кнопкой — осмотреться, щелчок по земле — перейти туда, M — меню."></canvas>
     <main class="vr-card" aria-live="polite">
       <h1>Троицк в VR</h1>

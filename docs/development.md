@@ -130,7 +130,7 @@ node scripts/validation/vr.mjs http://127.0.0.1:4173/ --out reports/vr-browser.j
 node scripts/validation/vr.mjs http://127.0.0.1:4173/ --one-pass
 ```
 
-The check puts a headset made of JavaScript (`scripts/validation/headset.js`) into Chrome: menu, jump, walking, turning, change of year, night, map, leaving, the picture of both eyes, and that both pages load the same city. `--one-pass` draws both eyes at once as a Quest does, on the processor and slowly. Set `SHOTS` to a folder to keep pictures. It cannot tell how fast or how comfortable a real headset is. In development the page is at `/vr/` of the dev server; a headset needs HTTPS or `localhost`.
+The check puts a headset made of JavaScript (`scripts/validation/headset.js`) into Chrome: menu, jump, walking, turning, change of year, night, map, leaving, the picture of both eyes, and that both pages load the same city. `--one-pass` draws both eyes at once as a Quest does, on the processor and slowly. Set `SHOTS` to a folder to keep pictures. Serve `dist/` from a subfolder, as GitHub Pages does: at the root of a server a path that leaves the site goes unnoticed. It cannot tell how fast or how comfortable a real headset is. In development the page is at `/vr/` of the dev server; a headset needs HTTPS or `localhost`.
 
 ## GitHub Pages
 

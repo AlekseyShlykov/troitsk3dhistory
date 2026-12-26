@@ -109,7 +109,9 @@ describe('one city for both pages',()=>{
   it('is built and published as a page beside the ordinary one',()=>{
     expect(read('vite.config.ts')).toContain('vr/index.html');
     // The city files lie one folder up.
-    expect(read('vr/index.html')).toContain("href:'../'");
+    const page=read('vr/index.html');expect(page).toContain("href:'../'");
+    // What the browser asks for after that would leave the site: two folders up.
+    expect(page).not.toMatch(/(href|src)="\.\.\//);
   });
   it('hands over the place in both directions',()=>{
     const place={year:1985 as const,at:[-120.4,310.2] as Point,heading:-1.25};expect(placeOf(linkTo(place))).toEqual(place);
