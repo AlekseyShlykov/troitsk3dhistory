@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c302b" />
+    <meta name="description" content="Прогулка по Троицку 1985, 2005 и 2025 годов в очках виртуальной реальности." />
+    <title>Троицк в VR · Прогулка во времени</title>
+    <link rel="icon" type="image/svg+xml" href="../troitsk.svg"/>
+  </head>
+  <body data-state="checking" class="vr">
+    <!-- The city lies one folder up, beside the ordinary page. -->
+    <script>document.head.append(Object.assign(document.createElement('base'),{href:'../'}));</script>
+    <canvas id="game" tabindex="0" aria-label="Троицк от первого лица. W, A, S и D — идти, мышь с нажатой кнопкой — осмотреться, щелчок по земле — перейти туда, M — меню."></canvas>
+    <main class="vr-card" aria-live="polite">
+      <h1>Троицк в VR</h1>
+      <p class="vr-lead">Прогулка по городу 1985, 2005 и 2025 годов от первого лица.</p>
+      <div class="vr-ready">
+        <button id="vr-enter" type="button" class="vr-main" hidden>Войти в VR</button>
+        <p id="vr-none" hidden>Очки не найдены. Подключите их или откройте эту страницу в браузере очков.</p>
+        <button id="vr-screen" type="button">Пройтись на экране</button>
+        <p id="vr-trouble" role="alert" hidden></p>
+      </div>
+      <div class="vr-absent">
+        <p>Откройте эту страницу в браузере очков: Meta Quest 3, Pico 4, Galaxy XR или Apple Vision Pro. Очки, подключённые к компьютеру, работают через Chrome и Edge.</p>
+        <p class="vr-address">buildtounderstand.dev/troitsk3dhistory/vr</p>
+        <button id="vr-look" type="button" class="vr-main">Пройтись на экране</button>
+      </div>
+      <dl class="vr-controls">
+        <dt>Левый стик</dt><dd>идти, с боковой кнопкой быстрее</dd>
+        <dt>Правый стик</dt><dd>поворот; от себя — прицелиться для прыжка</dd>
+        <dt>Курок</dt><dd>прыжок туда, куда светит луч</dd>
+        <dt>A, B, X, Y</dt><dd>меню: год, время, погода и карта</dd>
+        <dt>Без контроллеров</dt><dd>сведите пальцы, глядя на землю или на меню</dd>
+      </dl>
+      <p class="vr-links"><a id="vr-back" href="./">Обычная прогулка</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a></p>
+    </main>
+    <div id="loading" aria-busy="true" hidden><div class="loading-word">Троицк в VR</div><p id="loading-message" role="status">Подготавливаем город…</p><div class="loading-progress"><div class="loading-meta"><span id="loading-label">Загрузка города</span><output id="loading-percent" for="loading-progress"><span class="bar-figures" aria-hidden="true">0%
+1%
+2%
+3%
+4%
+5%
+6%
+7%
+8%
+9%
+10%
+11%
+12%
+13%
+14%
+15%</span></output></div><div class="bar-track"><progress id="loading-progress" max="100" value="0" aria-label="Загрузка города" aria-describedby="loading-message"></progress><span class="bar-strip" aria-hidden="true"></span></div></div><button id="loading-retry" type="button" hidden>Попробовать ещё раз</button></div>
+    <script type="module" src="/src/vr/main.ts"></script>
+  </body>
+</html>

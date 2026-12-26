@@ -121,6 +121,17 @@ python3 scripts/generators/reports.py
 
 QA starts a temporary production preview on port 4173 and closes it afterwards. Additional source-attribution smoke checks: `node scripts/validation/metadata.mjs`. Optional facade screenshots with the development server running: `node scripts/validation/facades.mjs`. Set `QA_URL` to use an existing server. It tests animation, 7 m/s running, authored clip progress, A/D camera following and rear view, independent mouse orbit, zoom, real-footprint collisions, camera obstruction/recovery, safe temporal relocation, fixed-location comparisons, 12 repeated switches, stable resource counts, UI, settings persistence and the independent atlas. It saves screenshots and measurements in `reports/`. See [performance](../reports/performance.md) for actual results and measurement limits.
 
+### The VR page
+
+`vr/index.html` with `src/vr/` is a second page over the same city files; `npm run build` makes both. There is nothing to do for it when the map changes.
+
+```bash
+node scripts/validation/vr.mjs http://127.0.0.1:4173/ --out reports/vr-browser.json
+node scripts/validation/vr.mjs http://127.0.0.1:4173/ --one-pass
+```
+
+The check puts a headset made of JavaScript (`scripts/validation/headset.js`) into Chrome: menu, jump, walking, turning, change of year, night, map, leaving, the picture of both eyes, and that both pages load the same city. `--one-pass` draws both eyes at once as a Quest does, on the processor and slowly. Set `SHOTS` to a folder to keep pictures. It cannot tell how fast or how comfortable a real headset is. In development the page is at `/vr/` of the dev server; a headset needs HTTPS or `localhost`.
+
 ## GitHub Pages
 
 The included `.github/workflows/pages.yml` runs tests and builds, then deploys `dist/` via GitHub Pages on pushes to main or manual dispatch. Actions are pinned to the revisions in the [official Vite deployment guide](https://vite.dev/guide/static-deploy.html#github-pages), checked 2026-11-27. Enable **Settings → Pages → Source → GitHub Actions** in the eventual repository. No remote repository or public deployment was created during local implementation.

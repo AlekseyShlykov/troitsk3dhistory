@@ -137,3 +137,8 @@
 /* Nothing moves behind a hidden cover. */
 #time-transition:not(.traveling) .bar-track::after{animation:none}
 #time-transition.traveling{pointer-events:auto;z-index:30}
+#vr-link,#photo-toggle{white-space:nowrap}
+#vr-link:not([hidden]){display:grid;place-items:center}
+#vr-link{padding:8px 12px;border:1px solid var(--gold);border-radius:4px;color:var(--ink);background:var(--gold);font-weight:700;text-decoration:none}
+@media(min-width:1101px){.masthead{grid-template-columns:minmax(160px,1fr) auto minmax(max-content,1fr)}}
+@media(max-width:750px){#vr-link{font-size:12px;padding:5px 8px}}

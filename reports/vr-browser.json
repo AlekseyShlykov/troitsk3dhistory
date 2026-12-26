@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-26",
+ "site": "local copy of dist",
+ "drawing": "two passes",
+ "note": "A headset made of JavaScript. No real headset has been tried.",
+ "results": [
+  {
+   "name": "enters the headset, eyes drawn in two passes",
+   "ok": true,
+   "seen": {
+    "loaded": 10.489,
+    "drawing": "two passes"
+   }
+  },
+  {
+   "name": "begins with the menu open",
+   "ok": true
+  },
+  {
+   "name": "asks for the floor and for 72 frames a second",
+   "ok": true
+  },
+  {
+   "name": "a button closes the menu",
+   "ok": true
+  },
+  {
+   "name": "both eyes see the street, each from its own place",
+   "ok": true,
+   "seen": {
+    "left": {
+     "mean": 113,
+     "spread": 34
+    },
+    "right": {
+     "mean": 114,
+     "spread": 35
+    },
+    "apart": 22.9
+   }
+  },
+  {
+   "name": "a jump ends where it was aimed",
+   "ok": true,
+   "seen": {
+    "metres": 6.84
+   }
+  },
+  {
+   "name": "the left stick walks",
+   "ok": true,
+   "seen": {
+    "speed": 2.6,
+    "metres": 11.42
+   }
+  },
+  {
+   "name": "the right stick turns by 30° on the spot",
+   "ok": true
+  },
+  {
+   "name": "another year opens on the same spot",
+   "ok": true,
+   "seen": {
+    "seconds": 10.5,
+    "left": {
+     "mean": 118,
+     "spread": 33
+    },
+    "right": {
+     "mean": 118,
+     "spread": 33
+    },
+    "apart": 17.8
+   }
+  },
+  {
+   "name": "night and rain",
+   "ok": true,
+   "seen": {
+    "left": {
+     "mean": 17,
+     "spread": 7
+    },
+    "right": {
+     "mean": 16,
+     "spread": 6
+    },
+    "apart": 2.2
+   }
+  },
+  {
+   "name": "the map leads to a far place",
+   "ok": true,
+   "seen": {
+    "metres": 1273
+   }
+  },
+  {
+   "name": "nothing is wrong on the graphics card",
+   "ok": true
+  },
+  {
+   "name": "leaving returns to the page and keeps the place",
+   "ok": true
+  },
+  {
+   "name": "the ordinary walk goes on from here",
+   "ok": true,
+   "seen": "#1985/875.9/943.6/0.24"
+  },
+  {
+   "name": "both pages take the city from the same files",
+   "ok": true,
+   "seen": [
+    "data/city/dc1d53ddc8e67b6121a6",
+    "data"
+   ]
+  },
+  {
+   "name": "without a headset the page says where to open it",
+   "ok": true
+  },
+  {
+   "name": "the walk can be tried on the screen, with the menu open",
+   "ok": true
+  },
+  {
+   "name": "a click on the ground jumps there",
+   "ok": true,
+   "seen": {
+    "metres": 5.19
+   }
+  },
+  {
+   "name": "no errors in the browser",
+   "ok": true
+  }
+ ]
+}

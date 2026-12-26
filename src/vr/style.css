@@ -1,0 +1,20 @@
+/* The page before and after the headset: one card over the city, or over plain green while there is no city yet. */
+body.vr{display:grid;place-items:center;min-height:100dvh;overflow:auto;background:radial-gradient(circle at 50% 30%,#29453b,#182b28 70%)}
+body.vr:is([data-state=checking],[data-state=absent]) #game{visibility:hidden}
+.vr-card{position:relative;z-index:2;width:min(560px,calc(100vw - 32px));margin:24px 0;padding:36px 40px 28px;border:1px solid #ffffff1f;border-radius:18px;background:#1a2f29f2;color:#f1f0e4;line-height:1.5}
+.vr-card h1{margin:0 0 8px;font-size:34px;line-height:1.2}
+.vr-card p{margin:0 0 16px}
+.vr-lead{color:#c5cfbf;font-size:18px}
+.vr-card button{display:block;width:100%;margin:0 0 12px;padding:15px 20px;border:1px solid var(--gold);border-radius:12px;background:none;color:var(--gold);font-size:18px}
+.vr-card button.vr-main{background:var(--gold);color:var(--ink);font-weight:700;font-size:20px}
+.vr-card button:hover{filter:brightness(1.1)}
+.vr-address{padding:12px 16px;border-radius:10px;background:#0f1e1a;color:var(--gold);font-size:18px;overflow-wrap:anywhere}
+#vr-none{color:#c5cfbf}
+#vr-trouble{color:#edb1a4}
+.vr-controls{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:24px 0;padding:20px 0 0;border-top:1px solid #ffffff1f;font-size:15px}
+.vr-controls dt{color:var(--gold)}
+.vr-controls dd{margin:0;color:#d5dccd}
+.vr-links{margin:0!important;color:#aebcab;font-size:14px}
+body.vr:is([data-state=checking],[data-state=loading],[data-state=walking]) .vr-card{display:none}
+body.vr[data-state=absent] .vr-ready,body.vr[data-state=ready] .vr-absent{display:none}
+@media(max-width:480px){.vr-card{padding:26px 22px 20px}.vr-controls{grid-template-columns:1fr;gap:2px}.vr-controls dd{margin-bottom:10px}}

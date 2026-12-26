@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-25T22:42:08.318Z",
-  "url": "http://127.0.0.1:4323/",
+  "date": "2026-12-26T00:02:49.365Z",
+  "url": "http://127.0.0.1:4323",
   "environment": {
     "chrome": "159.0.8154.113",
     "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
@@ -61,65 +61,65 @@
   "journeys": [
     {
       "name": "Start",
-      "ms": 11236,
-      "steps": 74,
-      "longestStandMs": 767,
+      "ms": 11397,
+      "steps": 73,
+      "longestStandMs": 649,
       "standAt": 0,
-      "longestTaskMs": 372
+      "longestTaskMs": 367
     },
     {
       "name": "To 2005",
-      "ms": 4070,
-      "steps": 42,
-      "longestStandMs": 236,
-      "standAt": 53,
-      "longestTaskMs": 77
+      "ms": 4077,
+      "steps": 40,
+      "longestStandMs": 208,
+      "standAt": 51,
+      "longestTaskMs": 92
     },
     {
       "name": "To 1985",
-      "ms": 2626,
-      "steps": 26,
-      "longestStandMs": 174,
-      "standAt": 17,
-      "longestTaskMs": 71
+      "ms": 2520,
+      "steps": 27,
+      "longestStandMs": 183,
+      "standAt": 2,
+      "longestTaskMs": 54
     },
     {
       "name": "To 2025",
-      "ms": 3386,
-      "steps": 30,
-      "longestStandMs": 367,
-      "standAt": 33,
-      "longestTaskMs": 284
+      "ms": 3556,
+      "steps": 32,
+      "longestStandMs": 315,
+      "standAt": 2,
+      "longestTaskMs": 150
     },
     {
       "name": "Start with a draft of the map",
-      "ms": 11394,
+      "ms": 12729,
       "steps": 73,
-      "longestStandMs": 694,
-      "standAt": 0,
-      "longestTaskMs": 366
+      "longestStandMs": 718,
+      "standAt": 35,
+      "longestTaskMs": 579
     },
     {
       "name": "With the draft to 2005",
-      "ms": 2998,
-      "steps": 29,
-      "longestStandMs": 219,
-      "standAt": 3,
-      "longestTaskMs": 96
+      "ms": 3388,
+      "steps": 32,
+      "longestStandMs": 274,
+      "standAt": 27,
+      "longestTaskMs": 118
     },
     {
       "name": "With the draft to 2025",
-      "ms": 3387,
-      "steps": 31,
-      "longestStandMs": 445,
-      "standAt": 3,
-      "longestTaskMs": 152
+      "ms": 3890,
+      "steps": 30,
+      "longestStandMs": 544,
+      "standAt": 2,
+      "longestTaskMs": 157
     }
   ],
   "errors": [],
   "success": true,
   "performance": {
-    "generationMs": 4366,
+    "generationMs": 4357,
     "triangles": 10032708,
     "drawCalls": 608,
     "settings": {
@@ -143,5 +143,5 @@
     2157,
     2723
   ],
-  "draftShownMs": 14503
+  "draftShownMs": 27451
 }

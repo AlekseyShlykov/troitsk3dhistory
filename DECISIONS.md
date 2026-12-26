@@ -67,3 +67,13 @@
 - No start and no change of year waits for a draft. In a slowed-down background window a worker for one outline took nine seconds beside the loading. `GroundLoader.get` gives the finished year at once, `complete` adds the edits later, and `World.amend` exchanges only the units that touch the changed places.
 - A missing file means a new version of the site or no connection. Both are said openly; the game does not try to replace the build.
 - The bar may lead the finished work by about a third and creeps beyond that: a bar near its end promises that the wait is over. Strip and figure are both handed to the browser for ten seconds ahead, so that they agree even while the page is busy.
+
+## 2026-12-26 The VR page
+
+- `/vr/` is a second page over the same city, not a second city. What loads the map, builds the scene, lights it and changes the year is shared by both pages (`src/app/`, `World`, `GroundLoader`). `src/vr/` holds only what a headset needs instead of the page and the figure. Whatever changes on the map reaches both with the same publication.
+- Babylon's ready-made XR experience, its teleportation and its GUI are not used. They would bring about as much code as the whole VR page and rules of their own for walls and floors; ours asks the same `CollisionWorld` and `heightAt` as the ordinary walk.
+- The visitor's room moves through the city, never the head. Its offset is always computed from the first reference space, so that small steps do not add up to an error.
+- Both eyes are drawn in one pass only with `OCULUS_multiview` (Quest) and uniform buffers. The plain `OVR_multiview2` has no smoothing, and wires and window frames would flicker; without uniform buffers (Babylon switches them off in some browsers) the right eye gets no matrix and stays empty. All others draw two passes with smoothing. `?one` and `?two` force the choice for tests.
+- Sky, rain and lamp halos are placed with the matrix of each eye. Before, they were stretched over the screen, which only works for one.
+- While the year changes, a curtain hides the city, because a picture that lags behind the head makes people sick. The headset goes on drawing the curtain, the sign and the hands.
+- The view distance follows the measured frame rate between 160 m and the chosen distance. It was made for headsets nobody here could try.

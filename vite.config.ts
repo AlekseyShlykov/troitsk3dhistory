@@ -10,8 +10,10 @@ export const optimizedDependencies = [
   '@babylonjs/core/Animations/animationGroup',
   '@babylonjs/core/Buffers/buffer',
   '@babylonjs/core/Cameras/freeCamera',
+  '@babylonjs/core/Cameras/camera','@babylonjs/core/Cameras/targetCamera',
   '@babylonjs/core/Culling/boundingInfo',
   '@babylonjs/core/Culling/ray.core',
+  '@babylonjs/core/Engines/Extensions/engine.multiview',
   '@babylonjs/core/Engines/constants',
   '@babylonjs/core/Engines/engine',
   '@babylonjs/core/Engines/nullEngine',
@@ -50,6 +52,10 @@ export const optimizedDependencies = [
   '@babylonjs/core/Rendering/outlineRenderer',
   '@babylonjs/core/Rendering/renderingGroup',
   '@babylonjs/core/Shaders/ShadersInclude/shadowsFragmentFunctions',
+  '@babylonjs/core/XR/features/Layers/WebXRProjectionLayer',
+  '@babylonjs/core/XR/webXRCamera',
+  '@babylonjs/core/XR/webXRManagedOutputCanvas',
+  '@babylonjs/core/XR/webXRSessionManager',
   '@babylonjs/core/scene',
   '@babylonjs/loaders/glTF',
   'earcut'
@@ -109,8 +115,8 @@ export default defineConfig(({ mode,command }) => ({
   worker:{format:'es'},
   build: {
     rollupOptions: {
-      input: { game: 'index.html', research: 'research.html', photos:'photos.html', streetLighting:'reports/street-lighting.html' },
-      output: { manualChunks: id => /node_modules\/@babylonjs\/(core|loaders)\//.test(id) ? 'babylon' : undefined }
+      input: { game: 'index.html', vr: 'vr/index.html', research: 'research.html', photos:'photos.html', streetLighting:'reports/street-lighting.html' },
+      output: { manualChunks: id => /node_modules\/@babylonjs\/core\/(XR\/|.*multiview)/i.test(id) ? 'headset' : /node_modules\/@babylonjs\/(core|loaders)\//.test(id) ? 'babylon' : undefined }
     },
     chunkSizeWarningLimit: 2400
   }

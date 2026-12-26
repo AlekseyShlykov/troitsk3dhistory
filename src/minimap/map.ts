@@ -18,7 +18,8 @@ export class MapView {
   year:Year=DEFAULT_YEAR;
   private relief?:HTMLCanvasElement;
   private scale=1;private cx=0;private cz=0;private w=0;private h=0;
-  constructor(readonly canvas:HTMLCanvasElement,readonly data:WorldData,readonly dem?:Elevation) {
+  /** `fixed`: size and scale of a map that is not on the page, such as the one inside a headset. */
+  constructor(readonly canvas:HTMLCanvasElement,readonly data:WorldData,readonly dem?:Elevation,private fixed?:{width:number;height:number;ratio:number}) {
     if(dem) {
       this.relief=document.createElement('canvas');this.relief.width=dem.columns;this.relief.height=dem.rows;
       const c=this.relief.getContext('2d')!,im=c.createImageData(dem.columns,dem.rows);
@@ -33,8 +34,8 @@ export class MapView {
     }
   }
   draw(buildings:Building[],player:Point|null=null,yaw=0,full=false) {
-    const rect=this.canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio,1.5);
-    const w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);
+    const {fixed}=this,rect=fixed?undefined:this.canvas.getBoundingClientRect(),ratio=fixed?.ratio??Math.min(devicePixelRatio,1.5);
+    const w=fixed?.width??Math.round(rect!.width*ratio),h=fixed?.height??Math.round(rect!.height*ratio);
     if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
     const ctx=this.canvas.getContext('2d')!;this.w=w;this.h=h;
     const b=this.data.meta.bounds;
@@ -76,7 +77,8 @@ export class MapView {
       ctx.beginPath();ctx.moveTo(0,-8*ratio);ctx.lineTo(-5*ratio,5*ratio);ctx.lineTo(0,2*ratio);ctx.lineTo(5*ratio,5*ratio);ctx.closePath();ctx.fillStyle='#efca8d';ctx.fill();ctx.restore();
     }
     ctx.fillStyle='#bdc8b8';ctx.font=`${12*ratio}px "PT Sans"`;ctx.textAlign='center';ctx.fillText('С',w-20*ratio,22*ratio);
-    if(full) {
+    // In a headset the whole city is as large as a sheet of paper: words would cover it.
+    if(full&&!this.fixed) {
       ctx.font=`${10*ratio}px "PT Sans"`;ctx.fillStyle='#f2e3c3';ctx.textAlign='center';
       for(const [title,p] of [['Октябрьский проспект',[115,580]],['Центральная улица',[650,220]],['Сиреневый · пешеходный',[300,420]],['Площадь у Книжника',[305,5]]] as [string,Point][]){const q=at(p);ctx.fillText(title,...q);}
       ctx.fillStyle='rgba(18,31,28,.88)';ctx.fillRect(10*ratio,8*ratio,178*ratio,70*ratio);
@@ -156,9 +158,11 @@ export class MapView {
     }
   }
   project(p:Point):Point{return [this.w/2+(p[0]-this.cx)*this.scale,this.h/2-(p[1]-this.cz)*this.scale];}
+  /** The place in the city under a point of the picture. */
+  placeAt(x:number,y:number):Point{return [this.cx+(x-this.w/2)/this.scale,this.cz-(y-this.h/2)/this.scale];}
   hit(clientX:number,clientY:number,buildings:Building[]) {
     const rect=this.canvas.getBoundingClientRect(),x=(clientX-rect.left)/rect.width*this.w,z=(clientY-rect.top)/rect.height*this.h;
-    const p:Point=[this.cx+(x-this.w/2)/this.scale,this.cz-(z-this.h/2)/this.scale];
+    const p=this.placeAt(x,z);
     return buildings.find(b=>inPolygon(p,b.footprint));
   }
 }

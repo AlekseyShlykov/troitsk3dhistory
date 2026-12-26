@@ -7,14 +7,24 @@ import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { RenderingGroup } from '@babylonjs/core/Rendering/renderingGroup';
 import {seeded} from '../world/math';
 
+/** `EYE` is the way from the city to the picture. A headset draws both eyes at once and asks which one a vertex is for. */
+export const bothEyes=`uniform mat4 viewProjection;
+    #ifdef MULTIVIEW
+    uniform mat4 viewProjectionR;
+    #define EYE (gl_ViewID_OVR==0u?viewProjection:viewProjectionR)
+    #else
+    #define EYE viewProjection
+    #endif
+    `;
+
 /** A small repeatable noise tile replaces six per-fragment cloud functions. */
 export function createSky(scene:Scene) {
   const rand=seeded(7005),pixels=Uint8Array.from({length:128*128},()=>rand()*256);
   const noise=RawTexture.CreateLuminanceTexture(pixels,128,128,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);
   noise.wrapU=noise.wrapV=Texture.WRAP_ADDRESSMODE;
   const mat=new ShaderMaterial('summer-sky-gradient',scene,{vertexSource:`precision highp float;
-    attribute vec3 position; uniform mat4 worldViewProjection; varying vec3 direction;
-    void main(){direction=position;gl_Position=worldViewProjection*vec4(position,1.0);gl_Position.z=gl_Position.w*.99999;}`,
+    attribute vec3 position; uniform mat4 world; ${bothEyes}varying vec3 direction;
+    void main(){direction=position;gl_Position=EYE*(world*vec4(position,1.0));gl_Position.z=gl_Position.w*.99999;}`,
     fragmentSource:`precision highp float;
     varying vec3 direction;
     uniform sampler2D noiseMap;
@@ -45,7 +55,7 @@ export function createSky(scene:Scene) {
         sky+=star*(1.-smoothstep(.04,.31,length(fract(p)-.5)))*(.55-day)*(1.-cover)*smoothstep(.05,.4,h);
       }
       gl_FragColor=vec4(sky,1.);
-    }`},{attributes:['position'],uniforms:['worldViewProjection','sunDirection','horizon','zenith','climate','drift'],samplers:['noiseMap']});
+    }`},{attributes:['position'],uniforms:['world','viewProjection','sunDirection','horizon','zenith','climate','drift'],samplers:['noiseMap']});
   mat.setTexture('noiseMap',noise);mat.disableDepthWrite=true;
   const sky=MeshBuilder.CreateSphere('sky-dome',{diameter:1600,segments:12,sideOrientation:Mesh.BACKSIDE},scene);
   sky.material=mat;sky.infiniteDistance=true;sky.alwaysSelectAsActiveMesh=true;sky.isPickable=false;
