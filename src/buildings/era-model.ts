@@ -109,7 +109,9 @@ export function eraGeometry(b:Building,year:Year,construction=false):SiteGeometr
     }else if(part.kind==='gable'){
       const o=part.overhang,[s0,s1]=[Math.min(...part.s)-o,Math.max(...part.s)+o],[d0,d1]=[Math.min(...part.d)-o,Math.max(...part.d)+o],dm=(d0+d1)/2,top=part.y+part.rise;
       const A=at(s0,d0,part.y),B=at(s1,d0,part.y),C=at(s1,d1,part.y),D=at(s0,d1,part.y),R0=at(s0,dm,top),R1=at(s1,dm,top);
-      const both=(a:number[],b:number[],c:number[])=>{const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);if(up>=0){tri(part.mat,a,b,c);tri(part.mat,a,c,b);}else{tri(part.mat,a,c,b);tri(part.mat,a,b,c);}};
+      // The underside lies just below and comes first, or it would cover the lit side: materials here draw both faces.
+      const low=(p:number[])=>[p[0],p[1]-.03,p[2]];
+      const both=(a:number[],b:number[],c:number[])=>{const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);if(up<0)[b,c]=[c,b];tri(part.mat,low(a),low(c),low(b));tri(part.mat,a,b,c);};
       both(A,B,R1);both(A,R1,R0);both(D,R0,R1);both(D,R1,C);
       if(part.solid)g.colliders.push({id:`${b.id}-era-gable-${part.edge}-${part.s[0]}`,polygon:[A,B,C,D].map(p=>[p[0],p[2]]),bottom:datum+part.y,top:datum+top});
     }else if(part.kind==='hip'){

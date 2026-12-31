@@ -41,7 +41,7 @@ describe('owner-stated 2005 path network',()=>{
  });
  it('reuses the 2025 geometry and records the owner statement',()=>{
   for(const r of roadsAt(data,2005).filter(r=>spec.include.includes(r.id))){
-   if(r.periods!.find(p=>p.year===2005)!.evidence.some(id=>/^(aq|mv|in)-/.test(id)))continue; // redrawn from panoramas of 2010–2012 and the aerial of 2004–2007
+   if(r.periods!.find(p=>p.year===2005)!.evidence.some(id=>/^(aq|mv|in)-|^kg1-west-fence/.test(id)))continue; // redrawn from panoramas of 2010–2012 and the aerial of 2004–2007, by the White House from photographs of about 1990 and 1998
    const p=r.periods!.find(p=>p.year===2005)!,modern=r.periods!.find(p=>p.year===2025);
    if(!modern)continue; // replaced in 2025 by the pavement along the rebuilt highway (2026-12-23)
    expect(p.evidence).toContain('owner-2005-paths-2026');expect(p.confidence).toBe('inferred');

@@ -6918,10 +6918,11 @@
       "id": "osm-way-92370796",
       "address": "Центральная улица, 5",
       "year": 1985,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "dated-observation",
       "evidence": [
-        "osm-versions-2025"
+        "pastvu-central5-1955-2000",
+        "github-issue-2-2026-12-30"
       ],
       "completed": null
     },
@@ -6932,7 +6933,8 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "owner-2005-low-rise-2026"
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
       ],
       "completed": null
     },
@@ -70328,7 +70330,9 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "pastvu-kg1-1975-1998"
+        "pastvu-kg1-1975-1998",
+        "kg1-west-fence-2026-12-31",
+        "github-issue-1-2026-12-30"
       ],
       "completed": null
     },
@@ -70339,7 +70343,9 @@
       "stage": "complete",
       "reason": "dated-observation",
       "evidence": [
-        "pastvu-kg1-1975-1998"
+        "pastvu-kg1-1975-1998",
+        "kg1-west-fence-2026-12-31",
+        "github-issue-1-2026-12-30"
       ],
       "completed": null
     },
@@ -70347,10 +70353,10 @@
       "id": "reference-kg1-shed",
       "address": "Юбилейная улица, 1 · сарай",
       "year": 2025,
-      "stage": "absent",
-      "reason": "outside-observed-periods",
+      "stage": "complete",
+      "reason": "contemporary-baseline",
       "evidence": [
-        "pastvu-kg1-1975-1998"
+        "osm-versions-2025"
       ],
       "completed": null
     },

@@ -1,0 +1,1671 @@
+{
+ "note": "Центральная улица 5 by era (scripts/generators/central5.py).",
+ "buildings": {
+  "osm-way-92370796": {
+   "observedPeriods": [
+    1985,
+    2005,
+    2025
+   ],
+   "presence": {
+    "value": "Standing by 1955 (PastVu 1092640 was taken from this house) and photographed in the 1960s and in 1977; still there on the panoramas of 2010–2025.",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ]
+   },
+   "presencePeriods": [
+    {
+     "year": 1985,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-central5-1955-2000",
+      "github-issue-2-2026-12-30"
+     ],
+     "note": "Seen in 1977 (PastVu 662502) and about 2000 (754108), so it stood in 1985; no photograph of 1985 itself is known."
+    },
+    {
+     "year": 2005,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-central5-1955-2000",
+      "central5-panoramas-2010-2025"
+     ],
+     "note": "Seen about 2000 (PastVu 754108) and on the 2010 panorama."
+    }
+   ],
+   "completed": {
+    "value": null,
+    "confidence": "unknown",
+    "evidence": [
+     "pastvu-central5-1955-2000"
+    ],
+    "note": "Unknown; standing by 1955 (PastVu 1092640)."
+   },
+   "floors": {
+    "value": 2,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Two storeys (PastVu 1485837, 662502; panoramas)."
+   },
+   "verticalProfile": {
+    "value": {
+     "floorHeights": [
+      3.1,
+      3.1
+     ],
+     "plinth": 0.5,
+     "roofSlab": 0.1,
+     "technicalHeight": 0
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Eaves about 6.6–6.8 m by the 2012 view."
+   },
+   "height": {
+    "value": 6.8,
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Eaves; ridge about 4 m higher (estimated)."
+   },
+   "facade": {
+    "value": "paint",
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Plaster until the siding seen from 2010; the colour of 1985 follows house No. 4 on a photograph of about 2000 and is a guess."
+   },
+   "architecture": {
+    "value": {
+     "facadeColor": "#dac689"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ]
+   },
+   "appearance": {
+    "value": {
+     "from": 1985,
+     "facadeColor": "#dac689",
+     "balconyEdges": [],
+     "balconyEvery": 0,
+     "balconyWidth": 0,
+     "balconyDepth": 0,
+     "blankEdges": [],
+     "plinthHeight": 0.5,
+     "plinthColor": "#5d3a36"
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ]
+   },
+   "wallFinishes": {
+    "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "finish": "cladding",
+      "color": "#dac689"
+     },
+     {
+      "from": 2005,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "finish": "cladding",
+      "color": "#ddcfa0"
+     },
+     {
+      "from": 1985,
+      "edges": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "finish": "paint",
+      "color": "#d3b06a"
+     }
+    ],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Plaster until the siding seen from 2010; the colour of 1985 follows house No. 4 on a photograph of about 2000 and is a guess."
+   },
+   "facadeWindows": {
+    "value": [],
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Openings authored in the era model."
+   },
+   "pitchedRoof": {
+    "value": {
+     "from": 1985,
+     "rise": 4.0,
+     "overhang": 0.45,
+     "color": "#8a9296",
+     "corners": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ],
+    "note": "Hipped main roof (aerial, 2012 and 2025 panoramas); the two gables are part of the era model. Rise estimated from the 2012 view."
+   },
+   "eraModel": {
+    "value": {
+     "basis": "central5-1955-2025",
+     "note": "Two-storey plastered house with a hipped roof, a street gable and a second gable on the long side; siding by 2010.",
+     "palettes": {
+      "1985": {
+       "glass": {
+        "finish": "glass",
+        "color": "#5f6e70"
+       },
+       "relief": {
+        "finish": "paint",
+        "color": "#e4dcc6"
+       },
+       "chimney": {
+        "finish": "brick",
+        "color": "#a9705a"
+       },
+       "wall": {
+        "finish": "paint",
+        "color": "#d3b06a"
+       },
+       "roof": {
+        "finish": "concrete",
+        "color": "#94958f"
+       },
+       "plinth": {
+        "finish": "concrete",
+        "color": "#8d8a82"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#d9d2c0"
+       },
+       "dormer": {
+        "finish": "paint",
+        "color": "#c9c2ae"
+       }
+      },
+      "2005": {
+       "glass": {
+        "finish": "glass",
+        "color": "#5f6e70"
+       },
+       "relief": {
+        "finish": "paint",
+        "color": "#e4dcc6"
+       },
+       "chimney": {
+        "finish": "brick",
+        "color": "#a9705a"
+       },
+       "wall": {
+        "finish": "paint",
+        "color": "#ddcfa0"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#94958f"
+       },
+       "plinth": {
+        "finish": "metal",
+        "color": "#6b4540"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f0eee6"
+       },
+       "dormer": {
+        "finish": "paint",
+        "color": "#d6d2c6"
+       }
+      },
+      "2025": {
+       "glass": {
+        "finish": "glass",
+        "color": "#5f6e70"
+       },
+       "relief": {
+        "finish": "paint",
+        "color": "#e4dcc6"
+       },
+       "chimney": {
+        "finish": "brick",
+        "color": "#a9705a"
+       },
+       "wall": {
+        "finish": "paint",
+        "color": "#dac689"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#8a9296"
+       },
+       "plinth": {
+        "finish": "metal",
+        "color": "#5d3a36"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#f4f4f1"
+       },
+       "dormer": {
+        "finish": "paint",
+        "color": "#d6d2c6"
+       }
+      }
+     },
+     "parts": [
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0,
+        17.478
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        0,
+        43.235
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 2,
+       "s": [
+        0,
+        13.895
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 3,
+       "s": [
+        0,
+        3.591
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "box",
+       "edge": 4,
+       "s": [
+        0,
+        43.241
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        0,
+        0.5
+       ],
+       "mat": "plinth"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.82,
+        3.98
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        2.82,
+        3.98
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.42,
+        7.58
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        6.42,
+        7.58
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        9.92,
+        11.08
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        9.92,
+        11.08
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        39.761,
+        40.921
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        39.761,
+        40.921
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        36.091,
+        38.091
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        36.091,
+        38.091
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        33.261,
+        34.421
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        33.261,
+        34.421
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        29.591,
+        31.591
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        29.591,
+        31.591
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        26.761,
+        27.921
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        26.761,
+        27.921
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        23.091,
+        25.091
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        23.091,
+        25.091
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        20.261,
+        21.421
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        20.261,
+        21.421
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        16.591,
+        18.591
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        16.591,
+        18.591
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        13.761,
+        14.921
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        13.761,
+        14.921
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        10.091,
+        12.091
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        10.091,
+        12.091
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        7.261,
+        8.421
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        7.261,
+        8.421
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        3.591,
+        5.591
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 4,
+       "s": [
+        3.591,
+        5.591
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.4,
+        4.4
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        2.4,
+        4.4
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.0,
+        8.0
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        6.0,
+        8.0
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        9.6,
+        11.6
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        9.6,
+        11.6
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        13.62,
+        14.78
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        13.62,
+        14.78
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        16.8,
+        18.8
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        16.8,
+        18.8
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        20.82,
+        21.98
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        20.82,
+        21.98
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        24.0,
+        26.0
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        24.0,
+        26.0
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        28.02,
+        29.18
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        28.02,
+        29.18
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        31.2,
+        33.2
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        31.2,
+        33.2
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        35.22,
+        36.38
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        35.22,
+        36.38
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        38.4,
+        40.4
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        38.4,
+        40.4
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 3
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.82,
+        3.98
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        2.82,
+        3.98
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        6.42,
+        7.58
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        6.42,
+        7.58
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        9.92,
+        11.08
+       ],
+       "y": [
+        1.05,
+        2.6
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "pane",
+       "edge": 2,
+       "s": [
+        9.92,
+        11.08
+       ],
+       "y": [
+        4.2,
+        5.75
+       ],
+       "d": 0.1,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 2
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 0,
+       "outline": [
+        [
+         0.02,
+         6.8
+        ],
+        [
+         13.4,
+         6.8
+        ],
+        [
+         6.7,
+         10.680000000000001
+        ]
+       ],
+       "d": [
+        -0.25,
+        0.02
+       ],
+       "mat": "wall"
+      },
+      {
+       "kind": "gable",
+       "edge": 4,
+       "s": [
+        34.04126696802486,
+        43.24126696802485
+       ],
+       "d": [
+        -13.4,
+        0
+       ],
+       "y": 6.8,
+       "rise": 4.0,
+       "overhang": 0.35,
+       "mat": "roof"
+      },
+      {
+       "kind": "disc",
+       "edge": 0,
+       "s": 6.7,
+       "y": 8.7,
+       "r": 0.38,
+       "depth": 0.05,
+       "d0": 0.02,
+       "mat": "relief",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 4,
+       "outline": [
+        [
+         33.74126696802485,
+         6.8
+        ],
+        [
+         39.74126696802485,
+         6.8
+        ],
+        [
+         36.74126696802485,
+         9.35
+        ]
+       ],
+       "d": [
+        -0.25,
+        0.02
+       ],
+       "mat": "wall"
+      },
+      {
+       "kind": "gable",
+       "edge": 0,
+       "s": [
+        0,
+        6.4
+       ],
+       "d": [
+        -9.5,
+        -3.5
+       ],
+       "y": 6.8,
+       "rise": 2.75,
+       "overhang": 0.35,
+       "mat": "roof"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        6.9,
+        8.3
+       ],
+       "d": [
+        -3.4,
+        -1.3
+       ],
+       "y": [
+        7.0,
+        8.9
+       ],
+       "mat": "dormer"
+      },
+      {
+       "kind": "pane",
+       "edge": 1,
+       "s": [
+        7.25,
+        7.95
+       ],
+       "y": [
+        7.8,
+        8.6
+       ],
+       "d": -1.27,
+       "glass": "glass",
+       "frame": "frame",
+       "divisions": 1
+      },
+      {
+       "kind": "gable",
+       "edge": 0,
+       "s": [
+        13.277805039535128,
+        16.177805039535126
+       ],
+       "d": [
+        -8.299999999999999,
+        -6.8999999999999995
+       ],
+       "y": 8.9,
+       "rise": 0.55,
+       "overhang": 0.2,
+       "mat": "roof"
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        11.5,
+        12.45
+       ],
+       "d": [
+        -4.6,
+        -4.0
+       ],
+       "y": [
+        8.0,
+        10.7
+       ],
+       "mat": "chimney",
+       "eras": [
+        1985
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 1,
+       "s": [
+        16.0,
+        16.95
+       ],
+       "d": [
+        -4.6,
+        -4.0
+       ],
+       "y": [
+        8.0,
+        10.7
+       ],
+       "mat": "chimney",
+       "eras": [
+        1985
+       ]
+      }
+     ]
+    },
+    "confidence": "inferred",
+    "evidence": [
+     "pastvu-central5-1955-2000",
+     "central5-panoramas-2010-2025"
+    ]
+   },
+   "presentationPeriods": [
+    {
+     "year": 1985,
+     "observedYear": 1977,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-central5-1955-2000",
+      "central5-panoramas-2010-2025"
+     ],
+     "note": "Plaster until the siding seen from 2010; the colour of 1985 follows house No. 4 on a photograph of about 2000 and is a guess.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4
+         ],
+         "finish": "paint",
+         "color": "#d3b06a"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ],
+       "note": "Plaster until the siding seen from 2010; the colour of 1985 follows house No. 4 on a photograph of about 2000 and is a guess."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#d3b06a",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.5,
+        "plinthColor": "#8d8a82"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ]
+      },
+      "architecture": {
+       "value": {
+        "facadeColor": "#d3b06a"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ]
+      },
+      "pitchedRoof": {
+       "value": {
+        "from": 1985,
+        "rise": 4.0,
+        "overhang": 0.45,
+        "color": "#94958f",
+        "corners": [
+         0,
+         1,
+         2,
+         4
+        ]
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ],
+       "note": "Hipped main roof (aerial, 2012 and 2025 panoramas); the two gables are part of the era model. Rise estimated from the 2012 view."
+      }
+     }
+    },
+    {
+     "year": 2005,
+     "observedYear": 2010,
+     "confidence": "inferred",
+     "evidence": [
+      "pastvu-central5-1955-2000",
+      "central5-panoramas-2010-2025"
+     ],
+     "note": "Plaster until the siding seen from 2010; the colour of 1985 follows house No. 4 on a photograph of about 2000 and is a guess.",
+     "model": {
+      "wallFinishes": {
+       "value": [
+        {
+         "from": 1985,
+         "edges": [
+          0,
+          1,
+          2,
+          3,
+          4
+         ],
+         "finish": "cladding",
+         "color": "#ddcfa0"
+        }
+       ],
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ],
+       "note": "Plaster until the siding seen from 2010; the colour of 1985 follows house No. 4 on a photograph of about 2000 and is a guess."
+      },
+      "appearance": {
+       "value": {
+        "from": 1985,
+        "facadeColor": "#ddcfa0",
+        "balconyEdges": [],
+        "balconyEvery": 0,
+        "balconyWidth": 0,
+        "balconyDepth": 0,
+        "blankEdges": [],
+        "plinthHeight": 0.5,
+        "plinthColor": "#6b4540"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ]
+      },
+      "architecture": {
+       "value": {
+        "facadeColor": "#ddcfa0"
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ]
+      },
+      "pitchedRoof": {
+       "value": {
+        "from": 1985,
+        "rise": 4.0,
+        "overhang": 0.45,
+        "color": "#94958f",
+        "corners": [
+         0,
+         1,
+         2,
+         4
+        ]
+       },
+       "confidence": "inferred",
+       "evidence": [
+        "pastvu-central5-1955-2000",
+        "central5-panoramas-2010-2025"
+       ],
+       "note": "Hipped main roof (aerial, 2012 and 2025 panoramas); the two gables are part of the era model. Rise estimated from the 2012 view."
+      }
+     }
+    }
+   ]
+  }
+ }
+}

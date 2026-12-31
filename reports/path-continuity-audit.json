@@ -2,12 +2,12 @@
   "basis": "Owner explicitly states1985 paths should almost match2005 and requests checking the mostly existing2025 network. No independent historical survey claimed.",
   "summary": {
     "1985": {
-      "routes": 1145,
+      "routes": 1146,
       "walkingRoutes": 749,
-      "walkingMetres": 98177.17,
+      "walkingMetres": 98186.86,
       "kinds": {
         "secondary": 34,
-        "service": 273,
+        "service": 274,
         "pedestrian": 3,
         "tertiary": 19,
         "footway": 473,
@@ -23,7 +23,7 @@
     "2005": {
       "routes": 1646,
       "walkingRoutes": 973,
-      "walkingMetres": 99856.33,
+      "walkingMetres": 99869.94,
       "kinds": {
         "secondary": 35,
         "service": 498,
@@ -42,7 +42,7 @@
     "2025": {
       "routes": 2355,
       "walkingRoutes": 1261,
-      "walkingMetres": 124337.31,
+      "walkingMetres": 124350.3,
       "kinds": {
         "secondary": 64,
         "service": 845,
@@ -10464,7 +10464,7 @@
     {
       "id": "osm-way-144324775",
       "kind": "footway",
-      "metres": 331.893,
+      "metres": 332.517,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
@@ -10474,7 +10474,7 @@
           "within6m": 1.0
         },
         "2025": {
-          "within1m": 1.0,
+          "within1m": 0.7358,
           "within3m": 1.0,
           "within6m": 1.0
         }
@@ -17494,12 +17494,12 @@
     {
       "id": "kg1-loop",
       "kind": "footway",
-      "metres": 110.002,
+      "metres": 122.994,
       "present1985": true,
       "reason1985": "present",
       "coverage": {
         "1985": {
-          "within1m": 0.8868,
+          "within1m": 0.8983,
           "within3m": 1.0,
           "within6m": 1.0
         },

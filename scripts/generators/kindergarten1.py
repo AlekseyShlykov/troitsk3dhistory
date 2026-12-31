@@ -6,6 +6,10 @@ Sources (reference only, no pixels redistributed):
   1641425 (1998).
 * Yandex panoramas 2010-05 (7 positions), 2015-06 (pre-renovation), 2018-08, 2021-10, 2024, 2025-07
   (30 position/year views); OSM territory way 858723798; Esri aerial.
+* GitHub issue #1 (2026-12-30): the fence always ran beside the White House with only trees between it and the path,
+  and the white store stands inside the plot along the fence. Checked with PastVu 1066781 (about 1990: white posts
+  beside the slab path), 1318444/1318445 (1985: store, fence and White House in one view), 1641425 (1998) and the
+  panoramas of 2015, 2021, 2024 and 2025. The OSM territory polygon stops about 13 m short of that line.
 * Registry and press: МАДОУ «ЦРР Детский сад №6» merged into «Успех» on 07.09.2015; trv-gorod.ru/?p=15878.
 The kindergarten stood by 1975 (it was missing from our 1985 data). Buff brick until the re-cladding
 between June 2015 and August 2018: white cassettes, beige wood-look panels and red portals.
@@ -29,7 +33,15 @@ TOP = round(PL+2*FH+.25+.1, 2)
 OLD, NEW = [1985, 2005], [2025]
 BRICK, WHITE, BEIGE, RED = '#c9a372', '#e2e3df', '#c8b490', '#b3262a'
 BEIGE_EDGES = [6, 7, 8, 14, 15, 16, 17, 18]
-FENCE = [[625.294, 479.921], [728.03, 393.103], [664.726, 322.693], [566.899, 413.752], [625.294, 479.921]]
+EV_WEST = ['kg1-west-fence-2026-12-31', 'github-issue-1-2026-12-30']
+# Corners of the OSM territory polygon. A and D are not real corners: the plot goes on to the path by the White House.
+A, B, C, D = [625.294, 479.921], [728.03, 393.103], [664.726, 322.693], [566.899, 413.752]
+GATE_S = -6.6          # vehicle gate on the line A-B, measured from A (2010 and 2021 panoramas)
+RING0 = -8.9           # the ring starts at the NW post of that gate
+FENCE = [[618.497, 485.665], B, C, [555.4, 424.45], [563.0, 437.3], [610.9, 495.7], [616.6, 489.3], [618.497, 485.665]]
+K, N = FENCE[4], FENCE[5]                                   # the side facing the White House
+ALONG = ((N[0]-K[0])/math.dist(K, N), (N[1]-K[1])/math.dist(K, N))
+AXIS = (.651, .759)                                         # walls of the kindergarten (footprint edge 0)
 
 
 def look(color, plinth):
@@ -106,16 +118,36 @@ def building(F):
 
 def outbuildings():
     out = {}
-    fp = [[585.0, 435.0], [589.0, 435.0], [589.0, 441.0], [585.0, 441.0]]
-    note = 'Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).'
-    parts = [box(0, [-.3, 4.3], [-6.3, .4], [2.6, 2.8], 'roof'), pane(2, [1.5, 2.5], [0, 2.1], 1, glass='door'), box(2, [2.9, 3.7], [0, .05], [1.0, 1.7], 'boards')]
-    pal = {'roof': {'finish': 'concrete', 'color': '#8f8d88'}, 'door': {'finish': 'paint', 'color': '#6b5a48'},
-           'frame': {'finish': 'paint', 'color': '#5c5246'}, 'glass': {'finish': 'paint', 'color': '#6b5a48'}, 'boards': {'finish': 'paint', 'color': '#7a6a55'}}
-    out['reference-kg1-shed'] = reference_building('reference-kg1-shed', 'Юбилейная улица, 1 · сарай', fp, 'utility', 1, 2.8, [1985, 2005], note, EV_PV, {
-        'wallFinishes': attr([{'from': 1985, 'edges': [0, 1, 2, 3], 'finish': 'brick', 'color': '#d8d4c8'}], EV_PV, note),
-        'presentationPeriods': era_presentations([{'from': 1985, 'edges': [0, 1, 2, 3], 'finish': 'brick', 'color': '#d8d4c8'}], EV_PV, note,
-                                                 observed={1985: 1985, 2005: 1998}),
-        'eraModel': attr({'basis': 'kindergarten1-shed', 'note': note, 'palettes': {'1985': pal, '2005': pal}, 'parts': parts}, EV_PV)})
+    # Front (door) corner S, then E, N, W; the long sides are parallel to the fence by the White House.
+    S, L, W = (574.8, 437.3), 8.1, 4.4
+    out_n = (ALONG[1], -ALONG[0])                           # from the fence into the plot
+
+    def corner(s, d):
+        return [round(S[0]+ALONG[0]*s-out_n[0]*d, 2), round(S[1]+ALONG[1]*s-out_n[1]*d, 2)]
+    fp = [corner(0, 0), corner(L, 0), corner(L, W), corner(0, W)]
+    note = ('Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. '
+            'PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. '
+            'Position from the crossing of those views, about 2 m.')
+    low, high = 2.5, 3.3
+    parts = [{'kind': 'profile-wall', 'edge': 1, 'outline': [[0, low], [W, low], [0, high]], 'd': [-L, 0], 'mat': 'wall'},
+             {'kind': 'profile-wall', 'edge': 1, 'outline': [[-.45, high+.02], [W+.35, low-.1], [W+.35, low+.03], [-.45, high+.15]], 'd': [-L-.4, .4], 'mat': 'roof'},
+             box(0, [-.4, L+.4], [.4, .46], [high-.08, high+.14], 'fascia'),
+             pane(0, [4.65, 5.65], [0, 2.75], 1, glass='door', eras=OLD), box(0, [6.45, 7.4], [0, .05], [2.05, 2.75], 'boards', OLD),
+             box(0, [4.3, 7.75], [0, .04], [2.78, 3.0], 'lintel', OLD),
+             box(0, [.9, 3.3], [0, .06], [0, 2.3], 'gate', NEW), pane(0, [4.7, 5.7], [0, 2.1], 1, glass='door', eras=NEW)]
+    white, cream = '#d8d4c8', '#d9c48d'
+    pal = {'wall': {'finish': 'brick', 'color': white}, 'roof': {'finish': 'concrete', 'color': '#8f8d88'}, 'fascia': {'finish': 'paint', 'color': '#6f6250'},
+           'door': {'finish': 'paint', 'color': '#a39a86'}, 'frame': {'finish': 'paint', 'color': '#6f6250'},
+           'boards': {'finish': 'paint', 'color': '#a39a86'}, 'lintel': {'finish': 'concrete', 'color': '#a9a59b'}, 'gate': {'finish': 'metal', 'color': '#2f5a45'}}
+    pal25 = {**pal, 'wall': {'finish': 'brick', 'color': cream}, 'roof': {'finish': 'metal', 'color': '#8d8f8c'}, 'fascia': {'finish': 'metal', 'color': '#7a3b2e'},
+             'door': {'finish': 'metal', 'color': '#ddd9cd'}, 'frame': {'finish': 'paint', 'color': '#c9c5b8'}}
+    fin = [{'from': 2025, 'edges': [0], 'finish': 'brick', 'color': '#ebe9e2'}, {'from': 2025, 'edges': [1, 2, 3], 'finish': 'brick', 'color': cream},
+           {'from': 1985, 'edges': [0, 1, 2, 3], 'finish': 'brick', 'color': white}]
+    ev = EV_PV+EV_WEST
+    out['reference-kg1-shed'] = reference_building('reference-kg1-shed', 'Юбилейная улица, 1 · сарай', fp, 'utility', 1, low, [1985, 2005, 2025], note, ev, {
+        'wallFinishes': attr(fin, ev, note),
+        'presentationPeriods': era_presentations(fin, ev, 'Bare silicate brick (1985 photographs); the cream paint is seen only from 2021.', observed={1985: 1985, 2005: 1998}),
+        'eraModel': attr({'basis': 'kindergarten1-shed', 'note': note, 'palettes': {'1985': pal, '2005': pal, '2025': pal25}, 'parts': parts}, ev)})
     # Verandas: positions from the 2025 aerial and panoramas; 2005 timber or tan brick, 1985 inferred at the same places.
     timber = {'back': {'finish': 'siding', 'color': '#8a6a4a'}, 'side': {'finish': 'siding', 'color': '#8a6a4a'},
               'post': {'finish': 'metal', 'color': '#5d605f'}, 'floor': {'finish': 'concrete', 'color': '#9a978f'},
@@ -133,9 +165,11 @@ def outbuildings():
             ((655, 665, 340, 348), 'flat', tan, {'back': {'finish': 'paint', 'color': '#f5d23a'}, 'side': {'finish': 'paint', 'color': '#f5d23a'},
                                                  'roof': {'finish': 'metal', 'color': '#8d8f8c'}}, False)]
     note_v = ('Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda '
-              'in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.')
+              'in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. '
+              'Positions ±3 m; 1985 placement inferred.')
     for i, ((x0, x1, z0, z1), roof, old, new, striped) in enumerate(spec):
-        fp = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]
+        cx, cz, hx, hz = (x0+x1)/2, (z0+z1)/2, (x1-x0)/2, (z1-z0)/2
+        fp = [[round(cx+AXIS[1]*dx+AXIS[0]*dz, 2), round(cz-AXIS[0]*dx+AXIS[1]*dz, 2)] for dx, dz in ((-hx, -hz), (hx, -hz), (hx, hz), (-hx, hz))]
         pal25 = {**old, 'post': {'finish': 'metal', 'color': '#e8e6df'}, **new}
         rid = f'reference-kg1-veranda-{i}'
         out[rid] = veranda(rid, 'Юбилейная улица, 1 · веранда', fp, {'1985': old, '2005': old, '2025': pal25}, note_v, EV,
@@ -152,28 +186,31 @@ def along(a, b, s, d):
 
 def grounds():
     out = {'fences': [], 'paths': [], 'trees': [], 'spaces': [], 'objects': []}
-    A, B, C, D = FENCE[:4]
-    ne = math.dist(A, B)
+    ne = math.dist(FENCE[0], B)
     inward = -1   # the fence ring runs clockwise, so the left normal of each side points out of the plot
 
     def gap(s, w):
-        return {'segment': 0, 'start': round(max(0, s-w/2), 2), 'end': round(min(ne, s+w/2), 2)}
-    g1, g2, g3 = gap(2.8, 4.5), gap(50.8, 1.6), gap(84.7, 1.3)
+        return {'segment': 0, 'start': round(max(0, s-RING0-w/2), 2), 'end': round(min(ne, s-RING0+w/2), 2)}
+    g1, g2, g3 = gap(GATE_S, 4.4), gap(50.8, 1.6), gap(84.7, 1.3)
     out['fences'] += [
         {'id': 'kg1-fence-1985', 'points': FENCE, 'style': 'chain-link', 'height': 1.3, 'color': '#d9d6cc', 'from': 1985, 'to': 1985, 'gaps': [g1, g3],
-         'confidence': 'inferred', 'evidence': EV_PV,
-         'note': 'White round concrete posts with chain-link in steel frames about 1.2–1.4 m (PastVu 1318443, 1591348–1591350); wicket G3 from Юбилейная open in 1985.'},
+         'confidence': 'inferred', 'evidence': EV_PV+EV_WEST,
+         'note': 'White round concrete posts with chain-link in steel frames about 1.2–1.4 m (PastVu 1318443, 1591348–1591350); wicket G3 from Юбилейная open in 1985. '
+                 'By the White House it runs beside the path (PastVu 1066781, 1318445).'},
         {'id': 'kg1-fence-2025', 'points': FENCE, 'style': 'picket', 'height': 1.6, 'color': '#2f4a3a', 'from': 2025, 'to': 2025, 'gaps': [g1, g2],
-         'confidence': 'inferred', 'evidence': EV_PANO,
-         'note': 'Dark-green bar panels with a diamond ornament (2018–2025 panoramas); vehicle gate «ДЕТИ» by the N corner and a pedestrian double gate to the red door.'}]
-    out['edit_fence'] = {'to': 2005, 'color': '#2f9a3a', 'height': 1.6, 'gaps': [g1]}
+         'confidence': 'inferred', 'evidence': EV_PANO+EV_WEST,
+         'note': 'Dark-green bar panels with a diamond ornament (2018–2025 panoramas); vehicle gate «ДЕТИ» by the N corner and a pedestrian double gate to the red door. '
+                 'By the White House it runs beside the path (2021, 2024 and 2025 panoramas).'}]
+    out['edit_fence'] = {'to': 2005, 'points': FENCE, 'color': '#2f9a3a', 'height': 1.6, 'gaps': [g1]}
 
     def path(id, name, pts, years, width, note, ev, kind='footway'):
         out['paths'].append({'id': id, 'name': name, 'kind': kind, 'width': width, 'points': pts,
                              'periods': [{'year': y, 'confidence': 'inferred', 'evidence': ev, 'note': note} for y in years]})
-    path('kg1-drive', 'Детский сад №6 · проезд', [along(A, B, 2.8, -6.0*inward), along(A, B, 2.8, 4.0*inward), [612.5, 462.0], [600.0, 446.0], [595.5, 426.0], [603.0, 406.0]],
-         [1985, 2005, 2025], 4.0, 'Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial).', EV, kind='service')
-    loop = [along(A, B, s, 5.5*inward) for s in (8.0, 30.0, 50.8, 70.0, 84.7, 100.0, 118.0)]
+    path('kg1-drive', 'Детский сад №6 · проезд', [along(A, B, GATE_S, -6.5*inward), along(A, B, GATE_S, 4.0*inward), [606.0, 461.5], [593.5, 440.5],
+                                                     [592.5, 432.0], [596.0, 421.0], [603.0, 406.0]],
+         [1985, 2005, 2025], 4.0, 'Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 and 2021 panoramas, aerial).',
+         EV+EV_WEST, kind='service')
+    loop = [along(A, B, s, 5.5*inward) for s in (-5.0, 8.0, 30.0, 50.8, 70.0, 84.7, 100.0, 118.0)]
     path('kg1-loop', 'Детский сад №6 · дорожка вдоль ограды', loop, [1985, 2005, 2025], 2.5,
          'Asphalt loop path about 5 m inside the NE fence (PastVu 1318441, 2010 and 2025 panoramas).', EV)
     path('kg1-g2-walk', 'Детский сад №6 · к красной двери', [along(A, B, 50.8, -5.0*inward), along(A, B, 50.8, 5.5*inward), [641.6, 426.4]], [2025], 1.8,
@@ -185,7 +222,10 @@ def grounds():
                        'note': 'Red-brown rubber sports surface in the E corner (2018–2025 panoramas; position ±3 m).'},
                       {'id': 'kg1-service-yard', 'name': 'Детский сад №6 · хозяйственный двор', 'style': 'asphalt', 'lift': .03, 'from': 1985, 'to': 2025,
                        'points': [[598.0, 396.0], [610.0, 396.0], [612.0, 408.0], [600.0, 410.0]], 'confidence': 'inferred', 'evidence': EV,
-                       'note': 'Light asphalt service yard west of the building (aerial; 1985 drive in PastVu 1318441).'}]
+                       'note': 'Light asphalt service yard west of the building (aerial; 1985 drive in PastVu 1318441).'},
+                      {'id': 'kg1-shed-apron', 'name': 'Детский сад №6 · площадка у сарая', 'style': 'asphalt', 'lift': .03, 'from': 1985, 'to': 2025,
+                       'points': [[574.9, 437.1], [580.6, 444.1], [592.5, 440.5], [592.0, 431.5], [581.0, 431.8]], 'confidence': 'inferred', 'evidence': EV_PV+EV_WEST,
+                       'note': 'Asphalt in front of the store, joined to the drive (PastVu 1318444/1318445; cars park there on the 2021 panorama).'}]
 
     def tree(id, pt, h, r, f, t, note, sp, ev):
         out['trees'].append({'id': id, 'position': [round(pt[0], 2), round(pt[1], 2)], 'height': h, 'species': sp, 'crownRadius': r,
@@ -212,6 +252,18 @@ def grounds():
     for i, pt in enumerate(((582.0, 418.0), (590.0, 426.0), (579.5, 431.0))):
         tree(f'kg1-w-{i}', pt, 19.0, 3.4, 2025, 2025, 'Spruces and birches on the W side (2024–2025 panoramas from the west).', 'spruce' if i % 2 == 0 else 'birch', EV_PANO)
         tree(f'kg1-w-{i}-2005', pt, 14.0, 2.8, 2005, 2005, 'The same W trees, younger (2010 panorama).', 'spruce' if i % 2 == 0 else 'birch', EV_PANO)
+    # Trees by the White House: between the path and the fence in the earlier eras (PastVu 1066781, 1641425);
+    # the present asphalt path lies at the fence and the row stands between it and the road (2015-2025 panoramas).
+
+    def outside(s, d):
+        return K[0]+ALONG[0]*s-ALONG[1]*d, K[1]+ALONG[1]*s+ALONG[0]*d
+    note_w = 'Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated.'
+    for i in range(12):
+        s, thuja = 4.0+6.0*i, i % 3 != 1
+        tree(f'kg1-nw-row-{i}-1985', outside(s, 1.7), 6.0+(i*5 % 4)*.5, 1.5, 1985, 1985, note_w, 'broadleaf', EV_WEST)
+        tree(f'kg1-nw-row-{i}-2005', outside(s, 1.7), 6.0 if thuja else 11.0, 1.0 if thuja else 2.2, 2005, 2005, note_w, 'spruce' if thuja else 'broadleaf', EV_WEST)
+        if s < 60:
+            tree(f'kg1-nw-row-{i}-2025', outside(s, 4.8), 9.0 if thuja else 14.0, 1.2 if thuja else 2.6, 2025, 2025, note_w, 'spruce' if thuja else 'broadleaf', EV_WEST)
     tree('kg1-willow', (628.0, 444.0), 13.0, 4.0, 2025, 2025, 'Weeping willow near the N cross (2021–2025 panoramas).', 'broadleaf', EV_PANO)
     tree('kg1-young-spruce', (676.0, 425.5), 4.5, 1.3, 2025, 2025, 'Young spruce on the E lawn (2024).', 'spruce', EV_PANO)
     out['objects'].append({'id': 'kg1-garden-lantern', 'kind': 'lamp', 'position': [643.5, 428.8], 'from': 2025, 'to': 2025, 'confidence': 'inferred',
@@ -227,7 +279,14 @@ def main():
     fence_fields = g.pop('edit_fence')
     edits = [{'collection': 'fences', 'id': FENCE_ID, 'action': 'set', 'fields': fence_fields,
               'note': 'Limited to the 2005 era: bright-green braced bar panels about 1.6 m (2010 and 2015 panoramas), vehicle gate by the N corner.',
-              'evidence': EV_PANO}]
+              'evidence': EV_PANO+EV_WEST},
+             {'collection': 'roads', 'id': 'osm-way-144324775', 'action': 'periodPoints', 'years': [1985, 2005],
+              'points': [[552.189, 406.583], [551.849, 423.504], [559.84, 439.73], [608.15, 499.18], [612.553, 501.761], [617.197, 507.261], [633.093, 526.063],
+                         [641.53, 527.487], [655.097, 529.792], [663.843, 533.543], [682.237, 536.694], [712.274, 528.189], [730.006, 525.829],
+                         [756.799, 526.229], [791.656, 496.496]],
+              'note': 'By the White House the older slab path ran about 1.7 m nearer to the building than the present one, leaving a strip with trees by the '
+                      'kindergarten fence (PastVu 1066781, 1572067). Offset estimated.',
+              'evidence': EV_WEST}]
     out = {'note': 'Детский сад №6 at Юбилейная улица 1 by era (scripts/generators/kindergarten1.py).',
            'buildings': {BID: building(F), **outbuildings()}, **g, 'eraEdits': edits}
     (ROOT/'data/overrides/kindergarten1.json').write_text(json.dumps(out, ensure_ascii=False, indent=1)+'\n')

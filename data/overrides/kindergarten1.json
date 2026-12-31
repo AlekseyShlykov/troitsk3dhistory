@@ -5360,20 +5360,20 @@
    "address": "Юбилейная улица, 1 · сарай",
    "footprint": [
     [
-     585.0,
-     435.0
+     574.8,
+     437.3
     ],
     [
-     589.0,
-     435.0
+     579.94,
+     443.56
     ],
     [
-     589.0,
-     441.0
+     576.53,
+     446.35
     ],
     [
-     585.0,
-     441.0
+     571.4,
+     440.09
     ]
    ],
    "kind": "utility",
@@ -5381,16 +5381,20 @@
     "value": 1,
     "confidence": "inferred",
     "evidence": [
-     "pastvu-kg1-1975-1998"
+     "pastvu-kg1-1975-1998",
+     "kg1-west-fence-2026-12-31",
+     "github-issue-1-2026-12-30"
     ]
    },
    "height": {
-    "value": 2.8,
+    "value": 2.5,
     "confidence": "inferred",
     "evidence": [
-     "pastvu-kg1-1975-1998"
+     "pastvu-kg1-1975-1998",
+     "kg1-west-fence-2026-12-31",
+     "github-issue-1-2026-12-30"
     ],
-    "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+    "note": "Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. Position from the crossing of those views, about 2 m."
    },
    "completed": {
     "value": null,
@@ -5416,14 +5420,18 @@
     "value": "brick",
     "confidence": "inferred",
     "evidence": [
-     "pastvu-kg1-1975-1998"
+     "pastvu-kg1-1975-1998",
+     "kg1-west-fence-2026-12-31",
+     "github-issue-1-2026-12-30"
     ]
    },
    "presence": {
-    "value": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+    "value": "Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. Position from the crossing of those views, about 2 m.",
     "confidence": "unknown",
     "evidence": [
-     "pastvu-kg1-1975-1998"
+     "pastvu-kg1-1975-1998",
+     "kg1-west-fence-2026-12-31",
+     "github-issue-1-2026-12-30"
     ]
    },
    "states": [],
@@ -5431,28 +5439,51 @@
    "background": false,
    "observedPeriods": [
     1985,
-    2005
+    2005,
+    2025
    ],
    "presencePeriods": [
     {
      "year": 1985,
      "confidence": "inferred",
      "evidence": [
-      "pastvu-kg1-1975-1998"
+      "pastvu-kg1-1975-1998",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+     "note": "Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. Position from the crossing of those views, about 2 m."
     },
     {
      "year": 2005,
      "confidence": "inferred",
      "evidence": [
-      "pastvu-kg1-1975-1998"
+      "pastvu-kg1-1975-1998",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+     "note": "Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. Position from the crossing of those views, about 2 m."
     }
    ],
    "wallFinishes": {
     "value": [
+     {
+      "from": 2025,
+      "edges": [
+       0
+      ],
+      "finish": "brick",
+      "color": "#ebe9e2"
+     },
+     {
+      "from": 2025,
+      "edges": [
+       1,
+       2,
+       3
+      ],
+      "finish": "brick",
+      "color": "#d9c48d"
+     },
      {
       "from": 1985,
       "edges": [
@@ -5467,9 +5498,11 @@
     ],
     "confidence": "inferred",
     "evidence": [
-     "pastvu-kg1-1975-1998"
+     "pastvu-kg1-1975-1998",
+     "kg1-west-fence-2026-12-31",
+     "github-issue-1-2026-12-30"
     ],
-    "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+    "note": "Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. Position from the crossing of those views, about 2 m."
    },
    "presentationPeriods": [
     {
@@ -5477,9 +5510,11 @@
      "observedYear": 1985,
      "confidence": "inferred",
      "evidence": [
-      "pastvu-kg1-1975-1998"
+      "pastvu-kg1-1975-1998",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+     "note": "Bare silicate brick (1985 photographs); the cream paint is seen only from 2021.",
      "model": {
       "wallFinishes": {
        "value": [
@@ -5497,9 +5532,11 @@
        ],
        "confidence": "inferred",
        "evidence": [
-        "pastvu-kg1-1975-1998"
+        "pastvu-kg1-1975-1998",
+        "kg1-west-fence-2026-12-31",
+        "github-issue-1-2026-12-30"
        ],
-       "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+       "note": "Bare silicate brick (1985 photographs); the cream paint is seen only from 2021."
       }
      }
     },
@@ -5508,9 +5545,11 @@
      "observedYear": 1998,
      "confidence": "inferred",
      "evidence": [
-      "pastvu-kg1-1975-1998"
+      "pastvu-kg1-1975-1998",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+     "note": "Bare silicate brick (1985 photographs); the cream paint is seen only from 2021.",
      "model": {
       "wallFinishes": {
        "value": [
@@ -5528,9 +5567,11 @@
        ],
        "confidence": "inferred",
        "evidence": [
-        "pastvu-kg1-1975-1998"
+        "pastvu-kg1-1975-1998",
+        "kg1-west-fence-2026-12-31",
+        "github-issue-1-2026-12-30"
        ],
-       "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998)."
+       "note": "Bare silicate brick (1985 photographs); the cream paint is seen only from 2021."
       }
      }
     }
@@ -5538,77 +5579,267 @@
    "eraModel": {
     "value": {
      "basis": "kindergarten1-shed",
-     "note": "Silicate-brick store with a flat overhanging roof, door and boarded window (PastVu 1318444/1318445, 1985); probably the low shed of 1641425 (1998).",
+     "note": "Silicate-brick store inside the plot, long side parallel to the fence by the White House, single-slope roof falling to the fence. PastVu 1318444/1318445 (1985) show the door front with a boarded window; it still stands on the 2021, 2024 and 2025 panoramas. Position from the crossing of those views, about 2 m.",
      "palettes": {
       "1985": {
+       "wall": {
+        "finish": "brick",
+        "color": "#d8d4c8"
+       },
        "roof": {
         "finish": "concrete",
         "color": "#8f8d88"
        },
+       "fascia": {
+        "finish": "paint",
+        "color": "#6f6250"
+       },
        "door": {
         "finish": "paint",
-        "color": "#6b5a48"
+        "color": "#a39a86"
        },
        "frame": {
         "finish": "paint",
-        "color": "#5c5246"
-       },
-       "glass": {
-        "finish": "paint",
-        "color": "#6b5a48"
+        "color": "#6f6250"
        },
        "boards": {
         "finish": "paint",
-        "color": "#7a6a55"
+        "color": "#a39a86"
+       },
+       "lintel": {
+        "finish": "concrete",
+        "color": "#a9a59b"
+       },
+       "gate": {
+        "finish": "metal",
+        "color": "#2f5a45"
        }
       },
       "2005": {
+       "wall": {
+        "finish": "brick",
+        "color": "#d8d4c8"
+       },
        "roof": {
         "finish": "concrete",
         "color": "#8f8d88"
        },
+       "fascia": {
+        "finish": "paint",
+        "color": "#6f6250"
+       },
        "door": {
         "finish": "paint",
-        "color": "#6b5a48"
+        "color": "#a39a86"
        },
        "frame": {
         "finish": "paint",
-        "color": "#5c5246"
-       },
-       "glass": {
-        "finish": "paint",
-        "color": "#6b5a48"
+        "color": "#6f6250"
        },
        "boards": {
         "finish": "paint",
-        "color": "#7a6a55"
+        "color": "#a39a86"
+       },
+       "lintel": {
+        "finish": "concrete",
+        "color": "#a9a59b"
+       },
+       "gate": {
+        "finish": "metal",
+        "color": "#2f5a45"
+       }
+      },
+      "2025": {
+       "wall": {
+        "finish": "brick",
+        "color": "#d9c48d"
+       },
+       "roof": {
+        "finish": "metal",
+        "color": "#8d8f8c"
+       },
+       "fascia": {
+        "finish": "metal",
+        "color": "#7a3b2e"
+       },
+       "door": {
+        "finish": "metal",
+        "color": "#ddd9cd"
+       },
+       "frame": {
+        "finish": "paint",
+        "color": "#c9c5b8"
+       },
+       "boards": {
+        "finish": "paint",
+        "color": "#a39a86"
+       },
+       "lintel": {
+        "finish": "concrete",
+        "color": "#a9a59b"
+       },
+       "gate": {
+        "finish": "metal",
+        "color": "#2f5a45"
        }
       }
      },
      "parts": [
       {
-       "kind": "box",
-       "edge": 0,
-       "s": [
-        -0.3,
-        4.3
+       "kind": "profile-wall",
+       "edge": 1,
+       "outline": [
+        [
+         0,
+         2.5
+        ],
+        [
+         4.4,
+         2.5
+        ],
+        [
+         0,
+         3.3
+        ]
        ],
        "d": [
-        -6.3,
-        0.4
+        -8.1,
+        0
        ],
-       "y": [
-        2.6,
-        2.8
+       "mat": "wall"
+      },
+      {
+       "kind": "profile-wall",
+       "edge": 1,
+       "outline": [
+        [
+         -0.45,
+         3.32
+        ],
+        [
+         4.75,
+         2.4
+        ],
+        [
+         4.75,
+         2.53
+        ],
+        [
+         -0.45,
+         3.4499999999999997
+        ]
+       ],
+       "d": [
+        -8.5,
+        0.4
        ],
        "mat": "roof"
       },
       {
-       "kind": "pane",
-       "edge": 2,
+       "kind": "box",
+       "edge": 0,
        "s": [
-        1.5,
-        2.5
+        -0.4,
+        8.5
+       ],
+       "d": [
+        0.4,
+        0.46
+       ],
+       "y": [
+        3.22,
+        3.44
+       ],
+       "mat": "fascia"
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        4.65,
+        5.65
+       ],
+       "y": [
+        0,
+        2.75
+       ],
+       "d": 0.1,
+       "glass": "door",
+       "frame": "frame",
+       "divisions": 1,
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        6.45,
+        7.4
+       ],
+       "d": [
+        0,
+        0.05
+       ],
+       "y": [
+        2.05,
+        2.75
+       ],
+       "mat": "boards",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        4.3,
+        7.75
+       ],
+       "d": [
+        0,
+        0.04
+       ],
+       "y": [
+        2.78,
+        3.0
+       ],
+       "mat": "lintel",
+       "eras": [
+        1985,
+        2005
+       ]
+      },
+      {
+       "kind": "box",
+       "edge": 0,
+       "s": [
+        0.9,
+        3.3
+       ],
+       "d": [
+        0,
+        0.06
+       ],
+       "y": [
+        0,
+        2.3
+       ],
+       "mat": "gate",
+       "eras": [
+        2025
+       ]
+      },
+      {
+       "kind": "pane",
+       "edge": 0,
+       "s": [
+        4.7,
+        5.7
        ],
        "y": [
         0,
@@ -5617,30 +5848,18 @@
        "d": 0.1,
        "glass": "door",
        "frame": "frame",
-       "divisions": 1
-      },
-      {
-       "kind": "box",
-       "edge": 2,
-       "s": [
-        2.9,
-        3.7
-       ],
-       "d": [
-        0,
-        0.05
-       ],
-       "y": [
-        1.0,
-        1.7
-       ],
-       "mat": "boards"
+       "divisions": 1,
+       "eras": [
+        2025
+       ]
       }
      ]
     },
     "confidence": "inferred",
     "evidence": [
-     "pastvu-kg1-1975-1998"
+     "pastvu-kg1-1975-1998",
+     "kg1-west-fence-2026-12-31",
+     "github-issue-1-2026-12-30"
     ]
    }
   },
@@ -5650,20 +5869,20 @@
    "address": "Юбилейная улица, 1 · веранда",
    "footprint": [
     [
-     647,
-     440
+     645.36,
+     443.57
     ],
     [
-     655,
-     440
+     651.43,
+     438.36
     ],
     [
-     655,
-     448
+     656.64,
+     444.43
     ],
     [
-     647,
-     448
+     650.57,
+     449.64
     ]
    ],
    "kind": "utility",
@@ -5682,7 +5901,7 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "completed": {
     "value": null,
@@ -5713,7 +5932,7 @@
     ]
    },
    "presence": {
-    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
     "confidence": "unknown",
     "evidence": [
      "pastvu-kg1-1975-1998",
@@ -5736,7 +5955,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     },
     {
      "year": 2005,
@@ -5745,7 +5964,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     }
    ],
    "lowRise": {
@@ -5760,12 +5979,12 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "eraModel": {
     "value": {
      "basis": "kindergarten-veranda",
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
      "palettes": {
       "1985": {
        "back": {
@@ -5864,7 +6083,7 @@
        "edge": 0,
        "s": [
         0,
-        8.0
+        7.999
        ],
        "d": [
         -0.25,
@@ -5900,7 +6119,7 @@
        "edge": 3,
        "s": [
         3.2,
-        8.0
+        7.999
        ],
        "d": [
         -0.2,
@@ -5934,8 +6153,8 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        7.7,
-        7.9
+        7.699,
+        7.899
        ],
        "d": [
         -0.3,
@@ -5952,10 +6171,10 @@
        "edge": 2,
        "s": [
         0.2,
-        7.8
+        7.799
        ],
        "d": [
-        -7.6,
+        -7.599,
         -0.2
        ],
        "y": [
@@ -5990,7 +6209,7 @@
        "edge": 0,
        "s": [
         1.333,
-        2.667
+        2.666
        ],
        "d": [
         0.0,
@@ -6009,7 +6228,7 @@
        "kind": "box",
        "edge": 0,
        "s": [
-        2.667,
+        2.666,
         4.0
        ],
        "d": [
@@ -6050,7 +6269,7 @@
        "edge": 0,
        "s": [
         5.333,
-        6.667
+        6.666
        ],
        "d": [
         0.0,
@@ -6069,8 +6288,8 @@
        "kind": "box",
        "edge": 0,
        "s": [
-        6.667,
-        8.0
+        6.666,
+        7.999
        ],
        "d": [
         0.0,
@@ -6090,10 +6309,10 @@
        "edge": 0,
        "s": [
         -0.3,
-        8.3
+        8.299
        ],
        "d": [
-        -8.3,
+        -8.299,
         0.3
        ],
        "y": [
@@ -6117,20 +6336,20 @@
    "address": "Юбилейная улица, 1 · веранда",
    "footprint": [
     [
-     668,
-     412
+     666.6,
+     416.22
     ],
     [
-     678,
-     412
+     674.19,
+     409.71
     ],
     [
-     678,
-     420
+     679.4,
+     415.78
     ],
     [
-     668,
-     420
+     671.81,
+     422.29
     ]
    ],
    "kind": "utility",
@@ -6149,7 +6368,7 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "completed": {
     "value": null,
@@ -6180,7 +6399,7 @@
     ]
    },
    "presence": {
-    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
     "confidence": "unknown",
     "evidence": [
      "pastvu-kg1-1975-1998",
@@ -6203,7 +6422,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     },
     {
      "year": 2005,
@@ -6212,7 +6431,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     }
    ],
    "lowRise": {
@@ -6227,12 +6446,12 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "eraModel": {
     "value": {
      "basis": "kindergarten-veranda",
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
      "palettes": {
       "1985": {
        "back": {
@@ -6307,7 +6526,7 @@
        "edge": 0,
        "s": [
         0,
-        10.0
+        9.999
        ],
        "d": [
         -0.25,
@@ -6343,7 +6562,7 @@
        "edge": 3,
        "s": [
         3.2,
-        8.0
+        7.999
        ],
        "d": [
         -0.2,
@@ -6377,8 +6596,8 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        9.7,
-        9.9
+        9.699,
+        9.899
        ],
        "d": [
         -0.3,
@@ -6395,10 +6614,10 @@
        "edge": 2,
        "s": [
         0.2,
-        9.8
+        9.799
        ],
        "d": [
-        -7.6,
+        -7.599,
         -0.2
        ],
        "y": [
@@ -6413,10 +6632,10 @@
        "edge": 0,
        "s": [
         0,
-        10.0
+        9.999409982594027
        ],
        "d": [
-        -8.0,
+        -7.99931247045639,
         0
        ],
        "y": 2.3,
@@ -6439,20 +6658,20 @@
    "address": "Юбилейная улица, 1 · веранда",
    "footprint": [
     [
-     588,
-     398
+     586.84,
+     402.87
     ],
     [
-     600,
-     398
+     595.95,
+     395.06
     ],
     [
-     600,
-     406
+     601.16,
+     401.13
     ],
     [
-     588,
-     406
+     592.05,
+     408.94
     ]
    ],
    "kind": "utility",
@@ -6471,7 +6690,7 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "completed": {
     "value": null,
@@ -6502,7 +6721,7 @@
     ]
    },
    "presence": {
-    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
     "confidence": "unknown",
     "evidence": [
      "pastvu-kg1-1975-1998",
@@ -6525,7 +6744,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     },
     {
      "year": 2005,
@@ -6534,7 +6753,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     }
    ],
    "lowRise": {
@@ -6549,12 +6768,12 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "eraModel": {
     "value": {
      "basis": "kindergarten-veranda",
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
      "palettes": {
       "1985": {
        "back": {
@@ -6665,7 +6884,7 @@
        "edge": 3,
        "s": [
         3.2,
-        8.0
+        7.999
        ],
        "d": [
         -0.2,
@@ -6720,7 +6939,7 @@
         11.8
        ],
        "d": [
-        -7.6,
+        -7.599,
         -0.2
        ],
        "y": [
@@ -6735,10 +6954,10 @@
        "edge": 0,
        "s": [
         0,
-        12.0
+        11.999508323260594
        ],
        "d": [
-        -8.0,
+        -7.99931247045639,
         0
        ],
        "y": 2.3,
@@ -6761,20 +6980,20 @@
    "address": "Юбилейная улица, 1 · веранда",
    "footprint": [
     [
-     612,
-     460
+     610.6,
+     464.22
     ],
     [
-     622,
-     460
+     618.19,
+     457.71
     ],
     [
-     622,
-     468
+     623.4,
+     463.78
     ],
     [
-     612,
-     468
+     615.81,
+     470.29
     ]
    ],
    "kind": "utility",
@@ -6793,7 +7012,7 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "completed": {
     "value": null,
@@ -6824,7 +7043,7 @@
     ]
    },
    "presence": {
-    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
     "confidence": "unknown",
     "evidence": [
      "pastvu-kg1-1975-1998",
@@ -6847,7 +7066,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     },
     {
      "year": 2005,
@@ -6856,7 +7075,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     }
    ],
    "lowRise": {
@@ -6871,12 +7090,12 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "eraModel": {
     "value": {
      "basis": "kindergarten-veranda",
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
      "palettes": {
       "1985": {
        "back": {
@@ -6951,7 +7170,7 @@
        "edge": 0,
        "s": [
         0,
-        10.0
+        9.999
        ],
        "d": [
         -0.25,
@@ -6987,7 +7206,7 @@
        "edge": 3,
        "s": [
         3.2,
-        8.0
+        7.999
        ],
        "d": [
         -0.2,
@@ -7021,8 +7240,8 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        9.7,
-        9.9
+        9.699,
+        9.899
        ],
        "d": [
         -0.3,
@@ -7039,10 +7258,10 @@
        "edge": 2,
        "s": [
         0.2,
-        9.8
+        9.799
        ],
        "d": [
-        -7.6,
+        -7.599,
         -0.2
        ],
        "y": [
@@ -7057,10 +7276,10 @@
        "edge": 0,
        "s": [
         0,
-        10.0
+        9.999409982594027
        ],
        "d": [
-        -8.0,
+        -7.99931247045639,
         0
        ],
        "y": 2.3,
@@ -7083,20 +7302,20 @@
    "address": "Юбилейная улица, 1 · веранда",
    "footprint": [
     [
-     655,
-     340
+     653.6,
+     344.22
     ],
     [
-     665,
-     340
+     661.19,
+     337.71
     ],
     [
-     665,
-     348
+     666.4,
+     343.78
     ],
     [
-     655,
-     348
+     658.81,
+     350.29
     ]
    ],
    "kind": "utility",
@@ -7115,7 +7334,7 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "completed": {
     "value": null,
@@ -7146,7 +7365,7 @@
     ]
    },
    "presence": {
-    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+    "value": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
     "confidence": "unknown",
     "evidence": [
      "pastvu-kg1-1975-1998",
@@ -7169,7 +7388,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     },
     {
      "year": 2005,
@@ -7178,7 +7397,7 @@
       "pastvu-kg1-1975-1998",
       "kg1-panoramas-2010-2025"
      ],
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
     }
    ],
    "lowRise": {
@@ -7193,12 +7412,12 @@
      "pastvu-kg1-1975-1998",
      "kg1-panoramas-2010-2025"
     ],
-    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred."
+    "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred."
    },
    "eraModel": {
     "value": {
      "basis": "kindergarten-veranda",
-     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Positions ±3 m; 1985 placement inferred.",
+     "note": "Group veranda of Детский сад №6: colourful panel shelters on the 2018–2025 panoramas; timber plank and one tan-brick flat-roof veranda in 2010/2015; shed-roof verandas in 1987 (PastVu 1591348). Turned parallel to the building walls as on the 2024 aerial. Positions ±3 m; 1985 placement inferred.",
      "palettes": {
       "1985": {
        "back": {
@@ -7273,7 +7492,7 @@
        "edge": 0,
        "s": [
         0,
-        10.0
+        9.999
        ],
        "d": [
         -0.25,
@@ -7309,7 +7528,7 @@
        "edge": 3,
        "s": [
         3.2,
-        8.0
+        7.999
        ],
        "d": [
         -0.2,
@@ -7343,8 +7562,8 @@
        "kind": "box",
        "edge": 2,
        "s": [
-        9.7,
-        9.9
+        9.699,
+        9.899
        ],
        "d": [
         -0.3,
@@ -7361,10 +7580,10 @@
        "edge": 2,
        "s": [
         0.2,
-        9.8
+        9.799
        ],
        "d": [
-        -7.6,
+        -7.599,
         -0.2
        ],
        "y": [
@@ -7379,10 +7598,10 @@
        "edge": 0,
        "s": [
         -0.3,
-        10.3
+        10.299
        ],
        "d": [
-        -8.3,
+        -8.299,
         0.3
        ],
        "y": [
@@ -7406,8 +7625,8 @@
    "id": "kg1-fence-1985",
    "points": [
     [
-     625.294,
-     479.921
+     618.497,
+     485.665
     ],
     [
      728.03,
@@ -7418,12 +7637,24 @@
      322.693
     ],
     [
-     566.899,
-     413.752
+     555.4,
+     424.45
     ],
     [
-     625.294,
-     479.921
+     563.0,
+     437.3
+    ],
+    [
+     610.9,
+     495.7
+    ],
+    [
+     616.6,
+     489.3
+    ],
+    [
+     618.497,
+     485.665
     ]
    ],
    "style": "chain-link",
@@ -7434,27 +7665,29 @@
    "gaps": [
     {
      "segment": 0,
-     "start": 0.55,
-     "end": 5.05
+     "start": 0.1,
+     "end": 4.5
     },
     {
      "segment": 0,
-     "start": 84.05,
-     "end": 85.35
+     "start": 92.95,
+     "end": 94.25
     }
    ],
    "confidence": "inferred",
    "evidence": [
-    "pastvu-kg1-1975-1998"
+    "pastvu-kg1-1975-1998",
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
    ],
-   "note": "White round concrete posts with chain-link in steel frames about 1.2–1.4 m (PastVu 1318443, 1591348–1591350); wicket G3 from Юбилейная open in 1985."
+   "note": "White round concrete posts with chain-link in steel frames about 1.2–1.4 m (PastVu 1318443, 1591348–1591350); wicket G3 from Юбилейная open in 1985. By the White House it runs beside the path (PastVu 1066781, 1318445)."
   },
   {
    "id": "kg1-fence-2025",
    "points": [
     [
-     625.294,
-     479.921
+     618.497,
+     485.665
     ],
     [
      728.03,
@@ -7465,12 +7698,24 @@
      322.693
     ],
     [
-     566.899,
-     413.752
+     555.4,
+     424.45
     ],
     [
-     625.294,
-     479.921
+     563.0,
+     437.3
+    ],
+    [
+     610.9,
+     495.7
+    ],
+    [
+     616.6,
+     489.3
+    ],
+    [
+     618.497,
+     485.665
     ]
    ],
    "style": "picket",
@@ -7481,20 +7726,22 @@
    "gaps": [
     {
      "segment": 0,
-     "start": 0.55,
-     "end": 5.05
+     "start": 0.1,
+     "end": 4.5
     },
     {
      "segment": 0,
-     "start": 50.0,
-     "end": 51.6
+     "start": 58.9,
+     "end": 60.5
     }
    ],
    "confidence": "inferred",
    "evidence": [
-    "kg1-panoramas-2010-2025"
+    "kg1-panoramas-2010-2025",
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
    ],
-   "note": "Dark-green bar panels with a diamond ornament (2018–2025 panoramas); vehicle gate «ДЕТИ» by the N corner and a pedestrian double gate to the red door."
+   "note": "Dark-green bar panels with a diamond ornament (2018–2025 panoramas); vehicle gate «ДЕТИ» by the N corner and a pedestrian double gate to the red door. By the White House it runs beside the path (2021, 2024 and 2025 panoramas)."
   }
  ],
  "paths": [
@@ -7505,24 +7752,28 @@
    "width": 4.0,
    "points": [
     [
-     631.31,
-     482.7
+     624.45,
+     489.15
     ],
     [
-     624.85,
-     475.06
+     617.67,
+     481.13
     ],
     [
-     612.5,
-     462.0
+     606.0,
+     461.5
     ],
     [
-     600.0,
-     446.0
+     593.5,
+     440.5
     ],
     [
-     595.5,
-     426.0
+     592.5,
+     432.0
+    ],
+    [
+     596.0,
+     421.0
     ],
     [
      603.0,
@@ -7535,27 +7786,33 @@
      "confidence": "inferred",
      "evidence": [
       "pastvu-kg1-1975-1998",
-      "kg1-panoramas-2010-2025"
+      "kg1-panoramas-2010-2025",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial)."
+     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 and 2021 panoramas, aerial)."
     },
     {
      "year": 2005,
      "confidence": "inferred",
      "evidence": [
       "pastvu-kg1-1975-1998",
-      "kg1-panoramas-2010-2025"
+      "kg1-panoramas-2010-2025",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial)."
+     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 and 2021 panoramas, aerial)."
     },
     {
      "year": 2025,
      "confidence": "inferred",
      "evidence": [
       "pastvu-kg1-1975-1998",
-      "kg1-panoramas-2010-2025"
+      "kg1-panoramas-2010-2025",
+      "kg1-west-fence-2026-12-31",
+      "github-issue-1-2026-12-30"
      ],
-     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 panorama, aerial)."
+     "note": "Inner asphalt drive from the vehicle gate along the NW side to the service yard (PastVu 1318441, 2010 and 2021 panoramas, aerial)."
     }
    ]
   },
@@ -7565,6 +7822,10 @@
    "kind": "footway",
    "width": 2.5,
    "points": [
+    [
+     617.93,
+     478.95
+    ],
     [
      627.85,
      470.56
@@ -9081,6 +9342,618 @@
    "note": "The same W trees, younger (2010 panorama)."
   },
   {
+   "id": "kg1-nw-row-0-1985",
+   "position": [
+    564.22,
+    441.47
+   ],
+   "height": 6.0,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-0-2005",
+   "position": [
+    564.22,
+    441.47
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-0-2025",
+   "position": [
+    561.83,
+    443.44
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-1-1985",
+   "position": [
+    568.03,
+    446.11
+   ],
+   "height": 6.5,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-1-2005",
+   "position": [
+    568.03,
+    446.11
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-1-2025",
+   "position": [
+    565.63,
+    448.08
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-2-1985",
+   "position": [
+    571.83,
+    450.75
+   ],
+   "height": 7.0,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-2-2005",
+   "position": [
+    571.83,
+    450.75
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-2-2025",
+   "position": [
+    569.44,
+    452.72
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-3-1985",
+   "position": [
+    575.64,
+    455.39
+   ],
+   "height": 7.5,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-3-2005",
+   "position": [
+    575.64,
+    455.39
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-3-2025",
+   "position": [
+    573.24,
+    457.35
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-4-1985",
+   "position": [
+    579.44,
+    460.03
+   ],
+   "height": 6.0,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-4-2005",
+   "position": [
+    579.44,
+    460.03
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-4-2025",
+   "position": [
+    577.05,
+    461.99
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-5-1985",
+   "position": [
+    583.25,
+    464.67
+   ],
+   "height": 6.5,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-5-2005",
+   "position": [
+    583.25,
+    464.67
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-5-2025",
+   "position": [
+    580.85,
+    466.63
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-6-1985",
+   "position": [
+    587.05,
+    469.31
+   ],
+   "height": 7.0,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-6-2005",
+   "position": [
+    587.05,
+    469.31
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-6-2025",
+   "position": [
+    584.66,
+    471.27
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-7-1985",
+   "position": [
+    590.86,
+    473.94
+   ],
+   "height": 7.5,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-7-2005",
+   "position": [
+    590.86,
+    473.94
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-7-2025",
+   "position": [
+    588.46,
+    475.91
+   ],
+   "height": 14.0,
+   "species": "broadleaf",
+   "crownRadius": 2.6,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-8-1985",
+   "position": [
+    594.66,
+    478.58
+   ],
+   "height": 6.0,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-8-2005",
+   "position": [
+    594.66,
+    478.58
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-8-2025",
+   "position": [
+    592.27,
+    480.55
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-9-1985",
+   "position": [
+    598.47,
+    483.22
+   ],
+   "height": 6.5,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-9-2005",
+   "position": [
+    598.47,
+    483.22
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-9-2025",
+   "position": [
+    596.07,
+    485.19
+   ],
+   "height": 9.0,
+   "species": "spruce",
+   "crownRadius": 1.2,
+   "from": 2025,
+   "to": 2025,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-10-1985",
+   "position": [
+    602.27,
+    487.86
+   ],
+   "height": 7.0,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-10-2005",
+   "position": [
+    602.27,
+    487.86
+   ],
+   "height": 11.0,
+   "species": "broadleaf",
+   "crownRadius": 2.2,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-11-1985",
+   "position": [
+    606.08,
+    492.5
+   ],
+   "height": 7.5,
+   "species": "broadleaf",
+   "crownRadius": 1.5,
+   "from": 1985,
+   "to": 1985,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
+   "id": "kg1-nw-row-11-2005",
+   "position": [
+    606.08,
+    492.5
+   ],
+   "height": 6.0,
+   "species": "spruce",
+   "crownRadius": 1.0,
+   "from": 2005,
+   "to": 2005,
+   "confidence": "inferred",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Row by the White House (PastVu 1066781 and 1641425, 2015–2025 panoramas); trunks, species and heights estimated."
+  },
+  {
    "id": "kg1-willow",
    "position": [
     628.0,
@@ -9178,6 +10051,43 @@
     "kg1-panoramas-2010-2025"
    ],
    "note": "Light asphalt service yard west of the building (aerial; 1985 drive in PastVu 1318441)."
+  },
+  {
+   "id": "kg1-shed-apron",
+   "name": "Детский сад №6 · площадка у сарая",
+   "style": "asphalt",
+   "lift": 0.03,
+   "from": 1985,
+   "to": 2025,
+   "points": [
+    [
+     574.9,
+     437.1
+    ],
+    [
+     580.6,
+     444.1
+    ],
+    [
+     592.5,
+     440.5
+    ],
+    [
+     592.0,
+     431.5
+    ],
+    [
+     581.0,
+     431.8
+    ]
+   ],
+   "confidence": "inferred",
+   "evidence": [
+    "pastvu-kg1-1975-1998",
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ],
+   "note": "Asphalt in front of the store, joined to the drive (PastVu 1318444/1318445; cars park there on the 2021 panorama)."
   }
  ],
  "objects": [
@@ -9204,19 +10114,131 @@
    "action": "set",
    "fields": {
     "to": 2005,
+    "points": [
+     [
+      618.497,
+      485.665
+     ],
+     [
+      728.03,
+      393.103
+     ],
+     [
+      664.726,
+      322.693
+     ],
+     [
+      555.4,
+      424.45
+     ],
+     [
+      563.0,
+      437.3
+     ],
+     [
+      610.9,
+      495.7
+     ],
+     [
+      616.6,
+      489.3
+     ],
+     [
+      618.497,
+      485.665
+     ]
+    ],
     "color": "#2f9a3a",
     "height": 1.6,
     "gaps": [
      {
       "segment": 0,
-      "start": 0.55,
-      "end": 5.05
+      "start": 0.1,
+      "end": 4.5
      }
     ]
    },
    "note": "Limited to the 2005 era: bright-green braced bar panels about 1.6 m (2010 and 2015 panoramas), vehicle gate by the N corner.",
    "evidence": [
-    "kg1-panoramas-2010-2025"
+    "kg1-panoramas-2010-2025",
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
+   ]
+  },
+  {
+   "collection": "roads",
+   "id": "osm-way-144324775",
+   "action": "periodPoints",
+   "years": [
+    1985,
+    2005
+   ],
+   "points": [
+    [
+     552.189,
+     406.583
+    ],
+    [
+     551.849,
+     423.504
+    ],
+    [
+     559.84,
+     439.73
+    ],
+    [
+     608.15,
+     499.18
+    ],
+    [
+     612.553,
+     501.761
+    ],
+    [
+     617.197,
+     507.261
+    ],
+    [
+     633.093,
+     526.063
+    ],
+    [
+     641.53,
+     527.487
+    ],
+    [
+     655.097,
+     529.792
+    ],
+    [
+     663.843,
+     533.543
+    ],
+    [
+     682.237,
+     536.694
+    ],
+    [
+     712.274,
+     528.189
+    ],
+    [
+     730.006,
+     525.829
+    ],
+    [
+     756.799,
+     526.229
+    ],
+    [
+     791.656,
+     496.496
+    ]
+   ],
+   "note": "By the White House the older slab path ran about 1.7 m nearer to the building than the present one, leaving a strip with trees by the kindergarten fence (PastVu 1066781, 1572067). Offset estimated.",
+   "evidence": [
+    "kg1-west-fence-2026-12-31",
+    "github-issue-1-2026-12-30"
    ]
   }
  ]

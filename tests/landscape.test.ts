@@ -113,7 +113,7 @@ describe('positive period-specific landscape evidence',()=>{
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
       }else if(/^(kg1|kg4|kg9|pool17|s11a)-/.test(tree.id)){
         // Kindergarten, pool and Сиреневый 11 grounds reviewed 2026-12-16: dated by photographs or panoramas.
-        expect(tree.evidence!.some(id=>/^(pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(id)),tree.id).toBe(true);
+        expect(tree.evidence!.some(id=>/^(kg1-west-fence|pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(id)),tree.id).toBe(true);
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
       }else if(/^sirenevy1-/.test(tree.id)){
         // Сиреневый 1 grounds reviewed 2026-12-16: dated by 1977–2000 photographs or 2010–2025 panoramas.
