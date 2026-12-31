@@ -137,6 +137,13 @@
 /* Nothing moves behind a hidden cover. */
 #time-transition:not(.traveling) .bar-track::after{animation:none}
 #time-transition.traveling{pointer-events:auto;z-index:30}
+#radio-toggle{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;white-space:nowrap;color:var(--cream);background:#20332dc9;border:1px solid #e8edde52;border-radius:22px}
+#radio-toggle:hover{background:#30483e}
+#radio-toggle[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+/* Where the row of buttons is short of room, the picture says enough. */
+@media(max-width:1000px){#radio-toggle{width:40px;padding:0}#radio-toggle span{display:none}}
+@media(max-width:750px){#radio-toggle{width:36px}}
+@media(max-width:370px){#radio-toggle{width:30px}}
 #vr-link,#photo-toggle{white-space:nowrap}
 #vr-link:not([hidden]){display:grid;place-items:center}
 #vr-link{padding:8px 12px;border:1px solid var(--gold);border-radius:4px;color:var(--ink);background:var(--gold);font-weight:700;text-decoration:none}

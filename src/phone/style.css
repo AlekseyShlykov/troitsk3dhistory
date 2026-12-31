@@ -15,8 +15,13 @@
 .map-open :is(#joystick,#modes){display:none}
 .on-phone .masthead{display:block;top:calc(var(--edge-top) + 54px);left:calc(var(--edge-left) + 6px);right:var(--edge-right)}
 .on-phone .location{display:block;font-size:15px;line-height:1.3;max-width:none;text-shadow:0 1px 3px #101e18,0 0 8px #101e18}
-#phone-menu-toggle{position:fixed;z-index:2;top:var(--edge-top);right:var(--edge-right);width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:#20332dd9;color:var(--cream)}
-#phone-menu-toggle svg{width:24px;height:24px;stroke-width:1.8}
+/* What is always at hand: the radio and the menu. */
+#phone-menu-toggle,.on-phone #radio-toggle{position:fixed;z-index:2;top:var(--edge-top);right:var(--edge-right);width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:#20332dd9;color:var(--cream)}
+#phone-menu-toggle svg,.on-phone #radio-toggle svg{width:24px;height:24px;stroke-width:1.8}
+.on-phone #radio-toggle{right:calc(var(--edge-right) + 54px);padding:0}
+.on-phone #radio-toggle span{display:none}
+.on-phone #radio-toggle[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+@media(max-width:359px){.on-phone .year{padding:0 9px}}
 
 #joystick{position:fixed;z-index:2;left:var(--edge-left);bottom:var(--edge-bottom);width:136px;height:136px;border-radius:50%;background:#20332d8c;border:2px solid #eeeadd80;touch-action:none;display:grid;place-items:center}
 #joystick::before{content:'';position:absolute;top:9px;border:7px solid transparent;border-top:0;border-bottom:9px solid #eeeadd99}
@@ -59,7 +64,7 @@
 @media(max-height:480px){
   #modes{grid-auto-flow:column}
   #modes button{width:78px}
-  .on-phone .masthead{top:calc(var(--edge-top) + 13px);left:calc(var(--edge-left) + 236px);right:calc(var(--edge-right) + 60px)}
+  .on-phone .masthead{top:calc(var(--edge-top) + 13px);left:calc(var(--edge-left) + 236px);right:calc(var(--edge-right) + 114px)}
   .on-phone #onboarding[data-step]{top:50%;max-height:calc(100dvh - 20px)}
   #phone-menu>div{grid-template-columns:1fr 1fr 1fr}
 }

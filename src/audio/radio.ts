@@ -24,8 +24,8 @@ export class Radio {
     }
     await this.load();
     this.on=!this.on;
-    if(!this.on){this.audio?.pause();this.notify('Радио выключено · R');return false;}
-    if(!this.tracks.length){this.notify('Радио включено · треков пока нет · R — выключить');return true;}
+    if(!this.on){this.audio?.pause();this.notify('Радио выключено');return false;}
+    if(!this.tracks.length){this.notify('Радио включено · треков пока нет');return true;}
     this.volume(volume);this.next();return true;
   }
   /** Every track is heard once before any comes again. */

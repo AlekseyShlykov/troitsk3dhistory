@@ -53,7 +53,7 @@ import {loadSurfaceTextures} from './environment/materials';
 import {phone,sharpness,viewAngle} from './phone/device';
 import {countVisit} from './app/visits';
 import {flightHeight,type Mode} from './phone/drive';
-import {PhoneControls,phoneMenu} from './phone/controls';
+import {PhoneControls,phoneMenu,tap} from './phone/controls';
 import {forgetCanvases,smallTextures} from './phone/textures';
 import {Ease} from './vr/ease';
 import type { Building, Point, Year } from './world/types';
@@ -143,7 +143,6 @@ async function start() {
       {name:'Время и погода',act:press('climate-toggle')},
       {name:'Дом рядом и комментарии',act:press('inspect-nearby')},
       {name:'Добавить фото',act:openPhoto},
-      {name:'Радио',act:()=>{void radio.toggle(settings.volume);},on:()=>radio.on},
       {name:'Звуки улицы',act:press('audio-toggle'),on:()=>$('#audio-toggle').getAttribute('aria-pressed')==='true'},
       {name:'На весь экран',shown:()=>!!document.fullscreenEnabled,on:()=>!!document.fullscreenElement,act:()=>{void (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{/* The browser has refused. */});}},
       {name:'Прогулка в VR',shown:()=>!$('#vr-link').hidden,act:press('vr-link')},
@@ -152,7 +151,7 @@ async function start() {
       {name:'О проекте',act:press('help-toggle')}
     ]);
     opener.addEventListener('pointerdown',()=>input.clear());
-    document.body.append(controls.root,opener,dialog);
+    document.body.append(controls.root,$('#radio-toggle'),opener,dialog);
     $('.map-top span').textContent='Нажмите, куда перенестись';$('#map-toggle').textContent='×';
   }
   const dialogs=Array.from(document.querySelectorAll<HTMLDialogElement>('dialog'));
@@ -287,7 +286,7 @@ async function start() {
     }
     if(dialogs.some(d=>d.open))return;
     if(code==='Digit1')void changeYear(1985);if(code==='Digit2')void changeYear(2005);if(code==='Digit3')void changeYear(2025);
-    if(code==='KeyM'){editor.player=[player.position[0],player.position[1]];editor.toggle(true,year);input.release();}if(code==='KeyT')setResearch();if(code==='KeyR')void radio.toggle(settings.volume);if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
+    if(code==='KeyM'){editor.player=[player.position[0],player.position[1]];editor.toggle(true,year);input.release();}if(code==='KeyT')setResearch();if(code==='KeyR')switchRadio();if(code==='KeyE')inspect(world.nearestBuilding(player.position,70));
     if(code==='KeyN')climateUI.toggleNight();
     if(code==='KeyP')toast(climateUI.nextWeather());
     if(code==='KeyX')toggleBike();
@@ -346,6 +345,7 @@ async function start() {
   // The walk goes on in the headset from the same place and year.
   for(const id of ['#vr-link','#vr-help']){const link=$<HTMLAnchorElement>(id);link.onclick=()=>{saveClimate(climate);link.hash=linkTo({year,at:player.position,heading:orbit.yaw});};}
   void navigator.xr?.isSessionSupported?.('immersive-vr').then(there=>{$('#vr-link').hidden=!there;},()=>{/* No headset here. */});
+  function switchRadio(){void radio.toggle(settings.volume).then(on=>$('#radio-toggle').setAttribute('aria-pressed',String(on)));}
   function updateRun(){const on=input.movement.running;$('#run-toggle').setAttribute('aria-pressed',String(on));$('#run-toggle').textContent=on?'Бег · 7 м/с':'Бег · Shift';}
   $('#run-toggle').onclick=focusCanvas(()=>{input.runToggled=!input.runToggled;updateRun();});
   function updatePlaceLabel(){$('#city-label').textContent=cityAt(year);$('#current-street').textContent=streetAt(data,player.position,year);}
@@ -367,6 +367,7 @@ async function start() {
     dialog.addEventListener('close',()=>{if(editor.open)editor.root.focus();else canvas.focus();});
   }
   $('#restart-tour').onclick=()=>{$<HTMLDialogElement>('#help-dialog').close();input.clear();input.release();intro.restart();};
+  tap($('#radio-toggle'),focusCanvas(switchRadio));
   $('#audio-toggle').onclick=focusCanvas(()=>{void ambience.toggle(settings.volume).then(on=>{
     const button=$('#audio-toggle');button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',on?'Mute ambience':'Enable ambience');button.title=on?'Mute ambience':'Enable ambience';
     button.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 6 6m0-6-6 6"/></svg>';

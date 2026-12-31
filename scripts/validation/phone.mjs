@@ -23,7 +23,7 @@ const now=()=>page.evaluate(()=>{const s=__SOLNECHNAYA__.state();return {at:s.po
 const wait=ms=>page.waitForTimeout(ms),settled=()=>page.waitForFunction(()=>__SOLNECHNAYA__.state().settled);
 const apart=(a,b)=>Math.hypot(a.at[0]-b.at[0],a.at[1]-b.at[1]);
 const middle=async selector=>{const b=await page.locator(selector).boundingBox();return [b.x+b.width/2,b.y+b.height/2];};
-const inside=()=>page.evaluate(()=>{const [w,h]=[innerWidth,innerHeight],all=['.timeline','#phone-menu-toggle','#joystick','#modes','#current-street'].map(q=>document.querySelector(q).getBoundingClientRect());
+const inside=()=>page.evaluate(()=>{const [w,h]=[innerWidth,innerHeight],all=['.timeline','#radio-toggle','#phone-menu-toggle','#joystick','#modes','#current-street'].map(q=>document.querySelector(q).getBoundingClientRect());
   return all.every(r=>r.width&&r.left>=0&&r.top>=0&&r.right<=w+.5&&r.bottom<=h+.5)&&!all.some((a,i)=>all.some((b,j)=>j>i&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom))&&document.documentElement.scrollWidth<=w;});
 
 const begun=Date.now();await page.goto(site);
@@ -35,7 +35,7 @@ const picture=await page.evaluate(()=>{const s=__SOLNECHNAYA__.state(),e=__SOLNE
   return {dots:e.getRenderWidth()*e.getRenderHeight(),shadows:s.settings.shadows,metres:s.settings.renderDistance,textures:big.length};});
 check('opens for fingers, with a picture that a phone can fill',picture.dots<.85e6&&picture.dots>.4e6&&!picture.shadows&&picture.metres<=220,{...start,...picture});
 await shot('intro');await page.tap('#onboarding-next');await settled();
-check('only the years, the street, the joystick, the ways of moving and the menu are on the screen',await inside()&&!await page.isVisible('#map-panel')&&!await page.isVisible('.tools'));
+check('only the years, the radio, the street, the joystick, the ways of moving and the menu are on the screen',await inside()&&!await page.isVisible('#map-panel')&&!await page.isVisible('.tools'));
 await shot('street');
 const [x,y]=await middle('#joystick');let was=await now(),is;
 // First of all, along the open street: later a parked car may stand in the way.
@@ -61,6 +61,9 @@ for(const year of [1985,2005,2025]){
   check('a touch opens '+year+' in the same place',is.year===year&&apart(was,is)<25,{seconds:+((Date.now()-from)/1000).toFixed(1)});await shot(String(year));
 }
 await settled();check('no picture was lost on the way through the years',await page.evaluate(()=>window.__EMPTY__===0));
+const radio=()=>page.evaluate(()=>[__SOLNECHNAYA__.state().radio.on,document.querySelector('#radio-toggle').getAttribute('aria-pressed')].join());
+await page.tap('#radio-toggle');await page.waitForFunction(()=>document.querySelector('#toast').textContent.startsWith('Радио · '));const on=await radio();await shot('radio');await page.tap('#radio-toggle');await wait(200);
+check('the radio plays at a touch and stops at another',on==='true,true'&&await radio()==='false,false',await page.evaluate(()=>__SOLNECHNAYA__.state().radio.current));
 await page.tap('#phone-menu-toggle');await wait(200);await shot('menu');
 const menu=await page.evaluate(()=>{const r=document.querySelector('#phone-menu').getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight+.5;});
 await page.tap('#phone-menu button:text-is("Карта")');await wait(400);await shot('map');check('the menu opens the map over the whole screen',menu&&await page.isVisible('#minimap')&&!await page.isVisible('#joystick'));
