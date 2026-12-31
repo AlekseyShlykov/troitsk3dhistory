@@ -115,6 +115,10 @@ describe('positive period-specific landscape evidence',()=>{
         // Kindergarten, pool and Сиреневый 11 grounds reviewed 2026-12-16: dated by photographs or panoramas.
         expect(tree.evidence!.some(id=>/^(kg1-west-fence|pastvu-(kg\d|pool17|sirenevy11a)|(kg\d|pool17|sirenevy11)-panoramas)/.test(id)),tree.id).toBe(true);
         expect(tree.confidence).toBe('inferred');expect(tree.from).toBeLessThanOrEqual(tree.to!);
+      }else if(/^izmiran7-/.test(tree.id)){
+        // The wood on the ИЗМИРАН ground, by photographs of 1975 and 1985 and panoramas (owner 2026-12-31).
+        expect(tree.evidence).toContain('owner-izmiran7-trees-2026-12-31');expect(tree.evidence!.some(id=>/^izmiran7-(photographs|panoramas)/.test(id)),tree.id).toBe(true);
+        expect(tree.confidence).toBe('inferred');expect(tree.from).toBe(tree.to);
       }else if(/^sirenevy1-/.test(tree.id)){
         // Сиреневый 1 grounds reviewed 2026-12-16: dated by 1977–2000 photographs or 2010–2025 panoramas.
         expect(tree.evidence!.some(id=>/^(pastvu-sirenevy1-|sirenevy1-panoramas)/.test(id)),tree.id).toBe(true);
