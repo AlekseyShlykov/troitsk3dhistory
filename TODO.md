@@ -1,5 +1,11 @@
 # Work queue
 
+## 31 декабря 2026 года · Музыка на радио
+
+- [x] Проверить и принять 44 трека группы «Унганга».
+- [ ] Радио: следующий трек, случайный порядок, одинаковая громкость (сейчас треки различаются на 13 дБ).
+- [ ] Проверить на iPhone, включается ли следующий трек сам.
+
 ## 31 декабря 2026 года · Счётчик заходов
 
 - [x] Считать заходы и время на своём сервере без cookie.
@@ -362,7 +368,7 @@
 - [x] Show Central30A, new TP502, kindergartens Sirenevy9/4 and the October6 school in all eras (owner statement).
 - [x] Release the mouse when leaving flight; R toggles an (empty) radio playlist, research moved to T.
 - [x] Extend the scope across Oktyabrsky and along Central to Pushkovykh; panorama storeys for22 undated non-residential outlines plus Shkolnaya1; 2005 presence for37 undated outlines; reuse the low-panel asset (Shkolnaya3/5/7/8) and October4 tower generator (Oktyabrsky9/13/15/17). Details: reports/pushkovykh_expansion.md.
-- [ ] Add radio tracks with verified licences to public/audio/radio/playlist.json.
+- [x] Add radio tracks with verified licences to public/audio/radio/playlist.json. 44 tracks by «Унганга», 2026-12-31.
 - [ ] 1985 roads/paths of the Pushkovykh quarter (dated1949–69 houses currently stand without 1985 routes); yard trees there; canopy review of park83914101.
 - [x] Cross-check years/storeys/series against the house registry (ГИС ЖКХ via openaddress.ru, archived Talion list, Pastvu); correct Oktyabrsky9 (1990, 16 floors), Shkolnaya1 (2000, 9), Shkolnaya4/5, Pushkovykh9 (1975), «Квант» (2007); restore the demolished 1-515 houses Sportivnaya3/5 (1966–67, OSM v6 outlines) for 1985/2005.
 - [x] Panorama finishes: facade material/colour for 63 extension buildings (2025), separate 2005 colour where the 2010 view differs; hipped roofs for12 low houses.
